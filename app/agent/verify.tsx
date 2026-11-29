@@ -3,10 +3,11 @@ import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
   Alert, ActivityIndicator, Image, KeyboardAvoidingView, Platform, Modal,
 } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { WebView } from 'react-native-webview';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
+import MapView, { Polygon as MapPolygon, Marker } from 'react-native-maps';
 import { useTheme } from '../../src/theme';
 import { supabase } from '../../src/api/supabase';
 
@@ -84,6 +85,7 @@ export default function AgentVerify() {
   const [gpsLng, setGpsLng] = useState<number | null>(null);
   const [gpsBusy, setGpsBusy] = useState(false);
   const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
+  const [farmPolygon, setFarmPolygon] = useState<{ latitude: number; longitude: number }[]>([]);
 
   // ── Payment ──
   const [busy, setBusy] = useState(false);
@@ -118,6 +120,29 @@ export default function AgentVerify() {
       setLoading(false);
     })();
   }, [params.farmerId]);
+
+  const loadFarmPolygon = async () => {
+    if (!selected) { setFarmPolygon([]); return; }
+    try {
+      const { data, error } = await supabase.rpc('agent_get_farm_polygon', { p_farmer_id: selected.user_id });
+      if (error) return;
+      const geojson = data?.geojson;
+      if (geojson?.coordinates?.[0]) {
+        const ring = geojson.coordinates[0]
+          .map(([lon, lat]: any) => ({ latitude: Number(lat), longitude: Number(lon) }))
+          .filter((c: any) => Number.isFinite(c.latitude) && Number.isFinite(c.longitude));
+        setFarmPolygon(ring);
+      } else {
+        setFarmPolygon([]);
+      }
+    } catch {}
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      loadFarmPolygon();
+    }, [selected?.user_id])
+  );
 
   const pickImage = async (setter: (v: string) => void) => {
     const res = await ImagePicker.launchCameraAsync({ quality: 0.7 });
@@ -548,9 +573,41 @@ export default function AgentVerify() {
           {gpsBusy ? <ActivityIndicator color="#00ff88" /> :
             <Text style={styles.actionBtnTxt}>{gpsLat ? `📍 ${gpsLat.toFixed(5)}, ${gpsLng?.toFixed(5)}` : '📍 CAPTURE FARM GPS *'}</Text>}
         </Pressable>
-        <Pressable onPress={() => router.push('/farm-mapping' as any)} style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
+        <Pressable onPress={() => router.push(`/farm-mapping?farmerId=${selected.user_id}` as any)} style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
           <Text style={[styles.actionBtnTxt, { color: '#b388ff' }]}>🗺️ DRAW FARM POLYGON (NDFR)</Text>
         </Pressable>
+
+        {farmPolygon.length >= 3 ? (
+          <View style={{ marginBottom: 16 }}>
+            <Text style={styles.label}>POLYGON PREVIEW</Text>
+            <View style={{ height: 200, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: '#00ff88' }}>
+              <MapView
+                style={{ flex: 1 }}
+                initialRegion={{
+                  latitude: farmPolygon[0].latitude,
+                  longitude: farmPolygon[0].longitude,
+                  latitudeDelta: 0.02,
+                  longitudeDelta: 0.02,
+                }}
+                scrollEnabled={false}
+                zoomEnabled={false}
+                pitchEnabled={false}
+                rotateEnabled={false}
+              >
+                <MapPolygon
+                  coordinates={farmPolygon}
+                  strokeColor="#00ff88"
+                  fillColor="rgba(0,255,136,0.25)"
+                  strokeWidth={3}
+                />
+                <Marker coordinate={farmPolygon[0]} pinColor="#00ff88" />
+              </MapView>
+            </View>
+            <Text style={{ fontSize: 11, color: '#00ff88', fontWeight: '800', marginTop: 6, textAlign: 'center' }}>
+              ✅ Boundary saved · {farmPolygon.length} points
+            </Text>
+          </View>
+        ) : null}
 
         <Text style={styles.label}>{assetName.toUpperCase()} PHOTO *</Text>
         <Pressable onPress={() => pickImage(setAssetPhoto)} style={[styles.photoBtn, assetPhoto && styles.photoBtnFilled]}>

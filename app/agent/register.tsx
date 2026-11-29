@@ -18,7 +18,7 @@ export default function AgentRegister() {
   const user = useAuth((s: any) => s.user);
   const styles = createStyles(palette);
 
-  // ── Personal ──
+  // Personal (auto-fillable by NIN)
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -26,30 +26,29 @@ export default function AgentRegister() {
   const [dob, setDob] = useState('');
   const [sex, setSex] = useState('');
 
-  // ── Location ──
+  // Location
   const [stateName, setStateName] = useState('Kaduna');
   const [lga, setLga] = useState('');
   const [ward, setWard] = useState('');
   const [community, setCommunity] = useState('');
 
-  // ── Identity ──
+  // Identity
   const [nin, setNin] = useState('');
   const [ninVerified, setNinVerified] = useState(false);
   const [verifyingNin, setVerifyingNin] = useState(false);
+  const [ninAutoFilled, setNinAutoFilled] = useState(false);
   const [portraitPhoto, setPortraitPhoto] = useState<string | null>(null);
   const [idPhoto, setIdPhoto] = useState<string | null>(null);
 
-  // ── Consent ──
+  // Consent
   const [ndpaConsent, setNdpaConsent] = useState(false);
 
-  // ── UI state ──
+  // UI
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>(null);
 
-  const pickPhoto = async (setter: (v: string) => void, camera = true) => {
-    const r = camera
-      ? await ImagePicker.launchCameraAsync({ quality: 0.7, allowsEditing: true })
-      : await ImagePicker.launchImageLibraryAsync({ quality: 0.7, allowsEditing: true });
+  const pickPhoto = async (setter: (v: string) => void) => {
+    const r = await ImagePicker.launchCameraAsync({ quality: 0.7, allowsEditing: true });
     if (!r.canceled) setter(r.assets[0].uri);
   };
 
@@ -76,18 +75,55 @@ export default function AgentRegister() {
       const res = await fetch(API_BASE + '/verify-nin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ nin, first_name: fullName.split(' ')[0], last_name: fullName.split(' ')[1] || '' }),
+        body: JSON.stringify({
+          nin,
+          first_name: fullName.split(' ')[0] || null,
+          last_name: fullName.split(' ').slice(-1)[0] || null,
+        }),
       });
       const data = await res.json();
+
       if (data.verified) {
         setNinVerified(true);
-        Alert.alert('Success', 'NIN verified against NIMC records.');
+
+        // ── AUTO-FILL from Ninja response ──
+        let filled = 0;
+        if (data.full_name && data.full_name.trim().length > 2) {
+          setFullName(data.full_name.trim());
+          filled++;
+        }
+        if (data.date_of_birth) {
+          // Normalize to YYYY-MM-DD
+          const dobStr = String(data.date_of_birth).trim();
+          let normalized = dobStr;
+          // Handle DD/MM/YYYY or DD-MM-YYYY
+          const ddmm = dobStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+          if (ddmm) normalized = `${ddmm[3]}-${ddmm[2].padStart(2,'0')}-${ddmm[1].padStart(2,'0')}`;
+          // Handle YYYY/MM/DD
+          const yyyymm = dobStr.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+          if (yyyymm) normalized = `${yyyymm[1]}-${yyyymm[2].padStart(2,'0')}-${yyyymm[3].padStart(2,'0')}`;
+          setDob(normalized);
+          filled++;
+        }
+        if (data.sex) {
+          setSex(data.sex.toLowerCase());
+          filled++;
+        }
+
+        if (filled > 0) {
+          setNinAutoFilled(true);
+          Alert.alert('NIN Verified ✅', `Auto-filled ${filled} field${filled === 1 ? '' : 's'} from NIMC records.\n\nVerify the details match and take a photo of the farmer.`);
+        } else {
+          Alert.alert('NIN Verified', 'NIN verified but no name/DOB returned. Fill manually.');
+        }
       } else {
-        Alert.alert('Failed', data.detail || 'Could not verify NIN');
+        Alert.alert('NIN verification failed', data.error || data.detail || 'Could not verify NIN. Check the number and try again.');
       }
     } catch (e: any) {
       Alert.alert('Error', e.message);
-    } finally { setVerifyingNin(false); }
+    } finally {
+      setVerifyingNin(false);
+    }
   };
 
   const submit = async () => {
@@ -105,7 +141,6 @@ export default function AgentRegister() {
       const token = sess.data.session?.access_token;
       if (!token) throw new Error('Not authenticated');
 
-      // 1. Create farmer auth user via external API
       const r = await fetch(API_BASE + '/agent/register-farmer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
@@ -125,7 +160,6 @@ export default function AgentRegister() {
       const data = await r.json();
       if (!r.ok) throw new Error(data.detail || data.error || 'HTTP ' + r.status);
 
-      // 2. Upload identity photos
       let portraitUrl: string | null = null;
       let idUrl: string | null = null;
       if (data.farmer_id) {
@@ -136,7 +170,6 @@ export default function AgentRegister() {
         ]);
       }
 
-      // 3. Write identity to farmer_registry (farm fields intentionally null)
       const { error: rpcErr } = await supabase.rpc('agent_complete_farmer_registration', {
         p_farmer_user_id: data.farmer_id,
         p_full_name: fullName.trim(),
@@ -172,7 +205,7 @@ export default function AgentRegister() {
       <View style={styles.container}>
         <ScrollView contentContainerStyle={styles.scroll}>
           <Text style={styles.successTitle}>Farmer Registered ✅</Text>
-          <Text style={styles.successSub}>Next: visit the farm and tap VERIFY FARMER</Text>
+          <Text style={styles.successSub}>Next: tap VERIFY tab, pick this farmer, capture farm details</Text>
           <View style={styles.successCard}>
             <Text style={styles.successLbl}>PHONE</Text>
             <Text style={styles.successVal}>{result.phone}</Text>
@@ -182,12 +215,13 @@ export default function AgentRegister() {
           <Pressable onPress={() => {
             setResult(null); setFullName(''); setPhone(''); setEmail(''); setPassword('');
             setDob(''); setSex(''); setLga(''); setWard(''); setCommunity('');
-            setNin(''); setNinVerified(false); setPortraitPhoto(null); setIdPhoto(null);
+            setNin(''); setNinVerified(false); setNinAutoFilled(false);
+            setPortraitPhoto(null); setIdPhoto(null);
           }} style={styles.cta}>
             <Text style={styles.ctaText}>REGISTER ANOTHER</Text>
           </Pressable>
           <Pressable onPress={() => router.push('/verify' as any)} style={[styles.cta, { backgroundColor: '#3b82f6', marginTop: 12 }]}>
-            <Text style={styles.ctaText}>GO TO VERIFY FARMER</Text>
+            <Text style={styles.ctaText}>GO TO VERIFY FARM</Text>
           </Pressable>
         </ScrollView>
       </View>
@@ -199,19 +233,34 @@ export default function AgentRegister() {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Register Farmer</Text>
-        <Text style={styles.sub}>Step 1 of 2 — Identity only. Farm details captured separately.</Text>
+        <Text style={styles.sub}>Step 1 of 2 — Identity. Farm details captured separately.</Text>
 
-        <Text style={styles.sectionLabel}>PERSONAL</Text>
+        <Text style={styles.sectionLabel}>IDENTITY</Text>
+
+        {/* NIN FIRST — trigger auto-fill */}
+        <Text style={styles.label}>NIN (11 digits) *</Text>
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
+          <TextInput value={nin} onChangeText={(t) => { setNin(t); setNinVerified(false); setNinAutoFilled(false); }}
+            keyboardType="number-pad" maxLength={11}
+            style={[styles.input, { flex: 1, marginBottom: 0 }]} placeholderTextColor="#888" placeholder="12345678901" />
+          <Pressable onPress={verifyNIN} disabled={verifyingNin || ninVerified}
+            style={{ backgroundColor: ninVerified ? 'rgba(0,255,136,0.2)' : '#222', borderWidth: 1, borderColor: '#00ff88', paddingHorizontal: 16, justifyContent: 'center', borderRadius: 12 }}>
+            {verifyingNin ? <ActivityIndicator color="#00ff88" /> :
+              <Text style={{ color: '#00ff88', fontWeight: '900', fontSize: 11 }}>{ninVerified ? '✅ VERIFIED' : 'VERIFY NIN'}</Text>}
+          </Pressable>
+        </View>
+        {ninVerified && ninAutoFilled ? (
+          <View style={styles.autoFillBanner}>
+            <Text style={styles.autoFillTxt}>✨ Auto-filled from NIMC — verify and adjust if needed</Text>
+          </View>
+        ) : null}
+
         <Text style={styles.label}>FULL NAME *</Text>
-        <TextInput value={fullName} onChangeText={setFullName} style={styles.input} placeholderTextColor="#888" placeholder="First Last" />
-        <Text style={styles.label}>PHONE *</Text>
-        <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor="#888" />
-        <Text style={styles.label}>EMAIL (optional)</Text>
-        <TextInput value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" style={styles.input} placeholderTextColor="#888" />
-        <Text style={styles.label}>PASSWORD * (min 6)</Text>
-        <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.input} placeholderTextColor="#888" />
-        <Text style={styles.label}>DATE OF BIRTH</Text>
-        <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-15" placeholderTextColor="#888" style={styles.input} />
+        <TextInput value={fullName} onChangeText={setFullName} style={[styles.input, ninAutoFilled && styles.inputHighlighted]} placeholderTextColor="#888" placeholder="First Middle Last" />
+
+        <Text style={styles.label}>DATE OF BIRTH (YYYY-MM-DD)</Text>
+        <TextInput value={dob} onChangeText={setDob} style={[styles.input, ninAutoFilled && styles.inputHighlighted]} placeholderTextColor="#888" placeholder="1990-01-15" />
+
         <Text style={styles.label}>SEX</Text>
         <View style={{ flexDirection: 'row', gap: 6, marginBottom: 12 }}>
           {['male', 'female', 'other'].map(opt => (
@@ -221,6 +270,13 @@ export default function AgentRegister() {
           ))}
         </View>
 
+        <Text style={styles.label}>PHONE *</Text>
+        <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor="#888" />
+        <Text style={styles.label}>EMAIL (optional)</Text>
+        <TextInput value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" style={styles.input} placeholderTextColor="#888" />
+        <Text style={styles.label}>PASSWORD * (min 6)</Text>
+        <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.input} placeholderTextColor="#888" />
+
         <Text style={styles.sectionLabel}>LOCATION</Text>
         <Text style={styles.label}>STATE *</Text>
         <TextInput value={stateName} onChangeText={setStateName} style={styles.input} placeholderTextColor="#888" />
@@ -229,25 +285,14 @@ export default function AgentRegister() {
         <Text style={styles.label}>WARD</Text>
         <TextInput value={ward} onChangeText={setWard} style={styles.input} placeholderTextColor="#888" />
         <Text style={styles.label}>COMMUNITY</Text>
-        <TextInput value={community} onChangeText={setCommunity} style={styles.input} placeholderTextColor="#888" placeholder="Village / community name" />
+        <TextInput value={community} onChangeText={setCommunity} style={styles.input} placeholderTextColor="#888" />
 
-        <Text style={styles.sectionLabel}>IDENTITY</Text>
-        <Text style={styles.label}>NIN (11 digits) *</Text>
-        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
-          <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11}
-            style={[styles.input, { flex: 1, marginBottom: 0 }]} placeholderTextColor="#888" />
-          <Pressable onPress={verifyNIN} disabled={verifyingNin || ninVerified}
-            style={{ backgroundColor: ninVerified ? 'rgba(0,255,136,0.2)' : '#222', borderWidth: 1, borderColor: '#00ff88', paddingHorizontal: 16, justifyContent: 'center', borderRadius: 12 }}>
-            {verifyingNin ? <ActivityIndicator color="#00ff88" /> :
-              <Text style={{ color: '#00ff88', fontWeight: '900' }}>{ninVerified ? '✅ VERIFIED' : 'VERIFY'}</Text>}
-          </Pressable>
-        </View>
-
+        <Text style={styles.sectionLabel}>PHOTOS</Text>
         <Text style={styles.label}>FARMER PORTRAIT *</Text>
         <Pressable onPress={() => pickPhoto(setPortraitPhoto)} style={[styles.photoBtn, portraitPhoto && styles.photoBtnFilled]}>
           {portraitPhoto
             ? <Image source={{ uri: portraitPhoto }} style={{ width: '100%', height: 140, borderRadius: 10 }} />
-            : <Text style={styles.photoTxt}>📸 TAKE PORTRAIT (face)</Text>}
+            : <Text style={styles.photoTxt}>📸 TAKE PORTRAIT</Text>}
         </Pressable>
 
         <Text style={styles.label}>GOVERNMENT ID PHOTO *</Text>
@@ -258,21 +303,19 @@ export default function AgentRegister() {
         </Pressable>
 
         <View style={{ marginTop: 24, padding: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, borderWidth: 1, borderColor: '#333' }}>
-          <Text style={{ fontSize: 11, fontWeight: '900', color: '#00ff88', letterSpacing: 1.5, marginBottom: 10 }}>
-            DATA PROTECTION & CONSENT (NDPA 2023)
-          </Text>
+          <Text style={{ fontSize: 11, fontWeight: '900', color: '#00ff88', letterSpacing: 1.5, marginBottom: 10 }}>NDPA CONSENT</Text>
           <Pressable onPress={() => setNdpaConsent(!ndpaConsent)} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
             <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: ndpaConsent ? '#00ff88' : '#888', backgroundColor: ndpaConsent ? '#00ff88' : 'transparent', alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
               {ndpaConsent ? <Text style={{ fontSize: 14, fontWeight: '900', color: '#000' }}>✓</Text> : null}
             </View>
             <Text style={{ fontSize: 12, color: '#ccc', lineHeight: 18, flex: 1 }}>
-              The farmer has given explicit consent to GAIA to collect, process, and share their identity data, GPS, and farm information for agricultural services, per the Nigeria Data Protection Act 2023.
+              The farmer has given explicit consent to GAIA to collect, process, and share their identity data per NDPA 2023.
             </Text>
           </Pressable>
         </View>
 
         <Pressable onPress={submit} disabled={busy} style={[styles.cta, busy && { opacity: 0.5 }]}>
-          {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaText}>REGISTER & CONTINUE TO VERIFY</Text>}
+          {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaText}>REGISTER & CONTINUE</Text>}
         </Pressable>
 
         <View style={{ height: 80 }} />
@@ -290,6 +333,9 @@ const createStyles = (p: any) => StyleSheet.create({
   sectionLabel: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: p.neon, marginTop: 24, marginBottom: 12 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginTop: 12, marginBottom: 6 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15, marginBottom: 10 },
+  inputHighlighted: { borderColor: '#00ff88', backgroundColor: 'rgba(0,255,136,0.05)' },
+  autoFillBanner: { padding: 10, borderRadius: 8, backgroundColor: 'rgba(0,255,136,0.1)', borderWidth: 1, borderColor: p.neon, marginBottom: 8 },
+  autoFillTxt: { fontSize: 11, fontWeight: '800', color: p.neon },
   photoBtn: { padding: 20, borderRadius: 12, borderWidth: 1.5, borderColor: '#00ff88', borderStyle: 'dashed', alignItems: 'center', marginBottom: 12, backgroundColor: 'rgba(0,255,136,0.05)' },
   photoBtnFilled: { borderStyle: 'solid', padding: 4 },
   photoTxt: { color: '#00ff88', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
