@@ -6,9 +6,9 @@ import {
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { NIGERIA_STATES, lgasForState, wardsForLga } from '../src/data/nigeria_locations';
+import { useTheme } from '../../src/theme';
+import { supabase } from '../../src/api/supabase';
+import { NIGERIA_STATES, lgasForState, wardsForLga } from '../../src/data/nigeria_locations';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
