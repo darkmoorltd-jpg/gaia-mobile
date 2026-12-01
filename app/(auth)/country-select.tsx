@@ -4,9 +4,9 @@ import {
   ActivityIndicator, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { supabase } from '../src/api/supabase';
-import { useTheme, spacing, typography } from '../src/theme';
-import { useLocale, flagEmoji, regionGroup, CountryInfo } from '../src/store/locale';
+import { supabase } from '../../src/api/supabase';
+import { useTheme, spacing, typography } from '../../src/theme';
+import { useLocale, flagEmoji, regionGroup, CountryInfo } from '../../src/store/locale';
 
 export default function CountrySelect() {
   const router = useRouter();

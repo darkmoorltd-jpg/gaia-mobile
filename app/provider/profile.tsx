@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, RefreshControl, Pressable, Alert } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { categoryLabel } from '../src/data/input_categories';
+import { useTheme } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { supabase } from '../../src/api/supabase';
+import { categoryLabel } from '../../src/data/input_categories';
 
 export default function ProviderProfile() {
   const router = useRouter();

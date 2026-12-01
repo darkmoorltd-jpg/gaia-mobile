@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { ALL_DOCS } from '../src/legal/content';
+import { useTheme } from '../../src/theme';
+import { ALL_DOCS } from '../../src/legal/content';
 
 export default function LegalIndex() {
   const router = useRouter();

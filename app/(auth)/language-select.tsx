@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme, spacing, typography } from '../src/theme';
-import { useLocale, langName, flagEmoji } from '../src/store/locale';
+import { useTheme, spacing, typography } from '../../src/theme';
+import { useLocale, langName, flagEmoji } from '../../src/store/locale';
 
 export default function LanguageSelect() {
   const router = useRouter();

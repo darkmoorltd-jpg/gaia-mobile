@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet, type ColorValue } from 'react-native';
-import { useTheme } from '../src/theme';
+import { useTheme } from '../../src/theme';
 
 function TabIcon({ emoji, focused, color }: { emoji: string; focused: boolean; color: ColorValue }) {
   return (

@@ -6,9 +6,9 @@ import {
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { NIGERIA_STATES, lgasForState, wardsForLga } from '../src/data/nigeria_locations';
+import { useTheme } from '../../src/theme';
+import { supabase } from '../../src/api/supabase';
+import { NIGERIA_STATES, lgasForState, wardsForLga } from '../../src/data/nigeria_locations';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
@@ -110,43 +110,43 @@ export default function AgentRegister() {
     } catch { return null; }
   };
 
-  const verifyNIN = async () => {
-    const ninDigits = (nin || '').replace(/\D/g, '');
-    if (ninDigits.length !== 11) return Alert.alert('Invalid NIN', 'NIN must be 11 digits');
-    if (!fullName.trim()) return Alert.alert('Missing', 'Enter full name from the ID document');
-    if (!dob) return Alert.alert('Missing', 'Enter date of birth from the ID document');
-
-    const parts = fullName.trim().split(/\s+/);
-    const firstName = parts[0] || '';
-    const lastName = parts[parts.length - 1] || '';
-    const middleName = parts.length > 2 ? parts.slice(1, -1).join(' ') : '';
-
+    const verifyNIN = async () => {
+    const clean = nin.replace(/\D/g, '');
+    if (clean.length !== 11) {
+      Alert.alert('Invalid NIN', 'NIN must be exactly 11 digits');
+      return;
+    }
     setVerifyingNin(true);
     try {
+      const sess = await supabase.auth.getSession();
+      const token = sess.data.session?.access_token;
       const res = await fetch(API_BASE + '/verify-nin', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nin: ninDigits,
-          first_name: firstName,
-          middle_name: middleName || null,
-          last_name: lastName,
-          date_of_birth: dob,
-        }),
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ nin: clean }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.detail || data.error || 'HTTP ' + res.status);
 
-      if (data.verified && data.matched) {
+      if (data.verified && data.full_name) {
+        setFullName(data.full_name);
+        if (data.date_of_birth) setDob(String(data.date_of_birth).slice(0, 10));
+        if (data.gender) {
+          const g = String(data.gender).toLowerCase();
+          if (g.startsWith('m')) setSex('male');
+          else if (g.startsWith('f')) setSex('female');
+          else setSex('other');
+        }
         setNinVerified(true);
-        Alert.alert('Verified ✅', 'Name, DOB, and NIN match NIMC records.');
+        const dobNote = data.dob_redacted ? '\n\nDOB not released on Ninja Basic plan — enter manually.' : '';
+        Alert.alert('NIN Verified ✅', `${data.full_name}${data.age ? ' · age ' + data.age : ''}${dobNote}\n\nName, DOB and sex filled and locked.`);
       } else if (data.reason === 'not_found') {
         Alert.alert('Not Found', 'No NIMC record matches that NIN.');
       } else {
-        Alert.alert('No Match', 'The NIN, name, or DOB does not match NIMC records. Check the ID document.');
+        Alert.alert('Verification Failed', data.detail || data.message || 'Could not verify NIN');
       }
     } catch (e: any) {
-      Alert.alert('Verification Error', e.message);
+      Alert.alert('Verification Error', e.message || 'Network error');
     } finally {
       setVerifyingNin(false);
     }

@@ -4,12 +4,12 @@ import {
   ActivityIndicator, RefreshControl, Image, Alert, Animated,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { useChatStore } from '../src/store/chat';
-import { blockUser, hideConversation, listBlockedIds, listHiddenIds } from '../src/utils/friends';
-import { SkeletonList } from '../src/components/Skeleton';
+import { useTheme, spacing, radius } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { supabase } from '../../src/api/supabase';
+import { useChatStore } from '../../src/store/chat';
+import { blockUser, hideConversation, listBlockedIds, listHiddenIds } from '../../src/utils/friends';
+import { SkeletonList } from '../../src/components/Skeleton';
 import { useTranslation } from 'react-i18next';
 
 interface Row {

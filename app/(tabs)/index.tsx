@@ -8,15 +8,15 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
-import i18n from '../src/i18n';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { useSettings } from '../src/store/settings';
-import { supabase } from '../src/api/supabase';
-import { useBoaAccess } from '../src/hooks/useBoaAccess';
-import { walletMe } from '../src/utils/wallet';
-import WeatherWidget from '../src/components/WeatherWidget';
-import PlantIDCard from '../src/components/PlantIDCard';
+import i18n from '../../src/i18n';
+import { useTheme } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { useSettings } from '../../src/store/settings';
+import { supabase } from '../../src/api/supabase';
+import { useBoaAccess } from '../../src/hooks/useBoaAccess';
+import { walletMe } from '../../src/utils/wallet';
+import WeatherWidget from '../../src/components/WeatherWidget';
+import PlantIDCard from '../../src/components/PlantIDCard';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
