@@ -4,12 +4,12 @@ import {
   Dimensions, ActivityIndicator, Alert,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTheme, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import {
   fetchListingById, addToCart, naira, getSellerProfile, Listing,
-} from '../src/utils/marketplace';
-import { displayName } from '../src/utils/friends';
+} from 'src/utils/marketplace';
+import { displayName } from 'src/utils/friends';
 
 const { width } = Dimensions.get('window');
 

@@ -5,10 +5,10 @@ import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { WebView } from 'react-native-webview';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import Dropdown from '../src/components/Dropdown';
-import { NIGERIA_STATES_WITH_LGAS, NIGERIA_STATES, lgasForState } from '../src/data/nigeria_lgas';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import Dropdown from 'src/components/Dropdown';
+import { NIGERIA_STATES_WITH_LGAS, NIGERIA_STATES, lgasForState } from 'src/data/nigeria_lgas';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_KOBO = 300000;

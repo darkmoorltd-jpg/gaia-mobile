@@ -1,8 +1,8 @@
 import { View, Text, ScrollView, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { palette, typography, spacing, radius } from '../src/theme';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
+import { palette, typography, spacing, radius } from 'src/theme';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
 
 export default function ResultScreen() {
   const router = useRouter();

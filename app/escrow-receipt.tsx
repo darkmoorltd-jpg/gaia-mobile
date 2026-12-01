@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { generateAndShareReceipt, ReceiptOrder } from '../src/utils/receiptPdf';
-import { success as hapticSuccess } from '../src/utils/haptics';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { generateAndShareReceipt, ReceiptOrder } from 'src/utils/receiptPdf';
+import { success as hapticSuccess } from 'src/utils/haptics';
 
 export default function EscrowReceipt() {
   const router = useRouter();

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, Linking } from 'react-native';
-import { useTheme, spacing, typography, radius } from '../src/theme';
-import { Pill, GlassCard, NeonButton } from '../src/components';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, typography, radius } from 'src/theme';
+import { Pill, GlassCard, NeonButton } from 'src/components';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 // Sponsor ad shown to farmers — agro-input companies pay to display
 export default function SponsoredAds() {

@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 const fmtN = (n: any, dp: number = 0) => 'N' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: dp });

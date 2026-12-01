@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, Linking, RefreshControl } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { categoryEmoji, categoryLabel } from '../src/data/input_categories';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { categoryEmoji, categoryLabel } from 'src/data/input_categories';
 
 const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
 

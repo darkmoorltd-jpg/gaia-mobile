@@ -6,13 +6,13 @@ import {
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Speech from 'expo-speech';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
-import CountUp from '../src/components/CountUp';
-import ConfettiBurst from '../src/components/ConfettiBurst';
-import { success as hapticSuccess, tap as hapticTap, bump as hapticBump, warn as hapticWarn } from '../src/utils/haptics';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
+import CountUp from 'src/components/CountUp';
+import ConfettiBurst from 'src/components/ConfettiBurst';
+import { success as hapticSuccess, tap as hapticTap, bump as hapticBump, warn as hapticWarn } from 'src/utils/haptics';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const ACRE_M2 = 4046.86;

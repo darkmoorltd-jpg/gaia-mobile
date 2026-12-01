@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { WebView } from 'react-native-webview';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 export default function CallScreen() {
   const router = useRouter();

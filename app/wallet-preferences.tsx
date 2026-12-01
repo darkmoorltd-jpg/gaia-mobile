@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator, Switch } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 import {
   loadPreferences, savePreferences, DEFAULT_PREFS, fmtN, type WalletPrefs,
-} from '../src/utils/wallet';
+} from 'src/utils/wallet';
 
 const LANGS = [
   { k: 'en', label: 'English' },

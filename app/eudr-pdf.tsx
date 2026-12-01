@@ -4,8 +4,8 @@ import { useRouter } from 'expo-router';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 export default function EUDRPDF() {
   const router = useRouter();

@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl, Alert } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 import {
   walletStatement, fmtN, downloadStatementPDF, downloadStatementJPG, shareFile,
   type WalletTxn, type StatementRange,
-} from '../src/utils/wallet';
+} from 'src/utils/wallet';
 
 type RangeKey = '7' | '30' | '90' | '180' | '365' | 'custom';
 

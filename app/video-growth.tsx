@@ -3,10 +3,10 @@ import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import Sparkline from '../src/components/Sparkline';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import Sparkline from 'src/components/Sparkline';
 
 export default function VideoGrowth() {
   const router = useRouter();

@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { useBoaAccess } from '../src/hooks/useBoaAccess';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { useBoaAccess } from 'src/hooks/useBoaAccess';
 
 export default function BoaPortal() {
   const router = useRouter();

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 const API = 'https://gaia-api-xuly.onrender.com';
 const CONSENT = 'By claiming this record, I agree to share my farm data with GAIA partners (banks, insurers, Ministry of Agriculture) for agricultural services in accordance with NDPA 2023.';

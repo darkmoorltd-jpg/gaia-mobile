@@ -4,9 +4,9 @@ import {
   ActivityIndicator, RefreshControl, Alert,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 type Tab = 'pending' | 'needs_info' | 'approved' | 'rejected' | 'all';

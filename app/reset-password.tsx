@@ -4,8 +4,8 @@ import {
   KeyboardAvoidingView, Platform, ActivityIndicator, Alert, Keyboard,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 type Step = 'otp' | 'password' | 'done';
 

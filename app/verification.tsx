@@ -5,11 +5,11 @@ import { WebView } from 'react-native-webview';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import TextRecognition from '@react-native-ml-kit/text-recognition';
-import { useTheme } from '../src/theme';
-import Dropdown from '../src/components/Dropdown';
-import { NIGERIA_STATES, lgasForState } from '../src/data/nigeria_lgas';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import Dropdown from 'src/components/Dropdown';
+import { NIGERIA_STATES, lgasForState } from 'src/data/nigeria_lgas';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_KOBO = 200000;

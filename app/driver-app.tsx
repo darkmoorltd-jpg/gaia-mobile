@@ -9,11 +9,11 @@ import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import NetInfo from '@react-native-community/netinfo';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { startBackgroundTracking, stopBackgroundTracking } from '../src/utils/backgroundLocation';
-import { DRIVER_AGREEMENT } from '../src/legal/content';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { startBackgroundTracking, stopBackgroundTracking } from 'src/utils/backgroundLocation';
+import { DRIVER_AGREEMENT } from 'src/legal/content';
 
 type Tab = 'home' | 'wallet' | 'profile';
 

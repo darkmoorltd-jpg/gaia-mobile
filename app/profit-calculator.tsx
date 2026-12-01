@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput } from 'react-native';
-import { useTheme, spacing, typography } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
+import { useTheme, spacing, typography } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
 
 export default function ProfitCalculator() {
   const { palette } = useTheme();

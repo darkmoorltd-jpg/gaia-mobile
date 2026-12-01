@@ -8,11 +8,11 @@ import QRCode from 'react-native-qrcode-svg';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { enclosedArea } from '../src/utils/farms';
-import { eudrPdfUrl } from '../src/utils/logistics';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { enclosedArea } from 'src/utils/farms';
+import { eudrPdfUrl } from 'src/utils/logistics';
 
 const CROPS = ['Maize','Rice','Cassava','Yam','Cocoa','Coffee','Soybean','Groundnut','Sorghum','Millet','Sesame','Palm Oil'];
 const QUALITY = ['A','B','C'];

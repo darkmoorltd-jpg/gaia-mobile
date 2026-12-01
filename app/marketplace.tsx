@@ -1,10 +1,10 @@
 import { useCallback, useState, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Image, Dimensions, ActivityIndicator, RefreshControl } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { fetchListings, isVerifiedSeller, CATEGORIES, naira, Listing } from '../src/utils/marketplace';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { fetchListings, isVerifiedSeller, CATEGORIES, naira, Listing } from 'src/utils/marketplace';
+import { supabase } from 'src/api/supabase';
 
 const { width } = Dimensions.get('window');
 const CARD_W = (width - 42) / 2;

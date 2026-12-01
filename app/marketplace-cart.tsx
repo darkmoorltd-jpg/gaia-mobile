@@ -3,9 +3,9 @@ import {
   View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { fetchCart, updateCartQty, naira } from '../src/utils/marketplace';
+import { useTheme, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { fetchCart, updateCartQty, naira } from 'src/utils/marketplace';
 
 export default function Cart() {
   const router = useRouter();

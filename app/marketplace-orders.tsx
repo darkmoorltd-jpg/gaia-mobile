@@ -5,14 +5,14 @@ import {
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import {
   fetchBuyerOrders, fetchSellerOrders, releaseEscrow,
   getSellerProfile, naira, statusColor, API_BASE,
-} from '../src/utils/marketplace';
-import { displayName } from '../src/utils/friends';
-import { supabase } from '../src/api/supabase';
+} from 'src/utils/marketplace';
+import { displayName } from 'src/utils/friends';
+import { supabase } from 'src/api/supabase';
 
 export default function Orders() {
   const router = useRouter();

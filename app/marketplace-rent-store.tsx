@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 
 // DEPRECATED: The rent-store flow has been replaced by the unified seller tier system.
 // Redirect users to /seller-verify, which handles KYC + tier subscription.

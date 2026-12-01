@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import * as Location from 'expo-location';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 export default function BoaVisit() {
   const router = useRouter();

@@ -2,9 +2,9 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator, Alert, Share } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const JITSI_DOMAIN = 'meet.jit.si';
 

@@ -7,8 +7,8 @@ import Animated, {
   useSharedValue, useAnimatedStyle, withTiming, withDelay,
   withRepeat, withSequence, Easing, interpolate,
 } from 'react-native-reanimated';
-import { typography, spacing } from '../src/theme';
-import { useTheme } from '../src/theme';
+import { typography, spacing } from 'src/theme';
+import { useTheme } from 'src/theme';
 
 const { width, height } = Dimensions.get('window');
 

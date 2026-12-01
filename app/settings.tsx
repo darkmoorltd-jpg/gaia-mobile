@@ -6,10 +6,10 @@ import {
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../src/theme';
-import { useLocale, langName } from '../src/store/locale';
-import { useAuth } from '../src/store/auth';
-import { useThemeMode, ThemeMode } from '../src/store/themeMode';
+import { useTheme } from 'src/theme';
+import { useLocale, langName } from 'src/store/locale';
+import { useAuth } from 'src/store/auth';
+import { useThemeMode, ThemeMode } from 'src/store/themeMode';
 
 const ALL_LANGUAGES: { code: string; region: string }[] = [
   { code: 'en', region: 'Global' },

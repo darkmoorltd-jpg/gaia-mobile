@@ -4,10 +4,10 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 

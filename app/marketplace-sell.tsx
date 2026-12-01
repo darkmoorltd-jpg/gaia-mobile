@@ -5,13 +5,13 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { useTheme, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import {
   createListing, uploadListingImage, isVerifiedSeller,
   CATEGORIES, UNITS,
-} from '../src/utils/marketplace';
-import { supabase } from '../src/api/supabase';
+} from 'src/utils/marketplace';
+import { supabase } from 'src/api/supabase';
 
 const { width } = Dimensions.get('window');
 const PICK_W = (width - 60) / 3;

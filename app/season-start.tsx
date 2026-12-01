@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const CROPS = ['Maize','Rice','Sorghum','Millet','Cowpea (Beans)','Soybean','Groundnut','Tomato','Pepper','Onion','Cassava','Yam','Cabbage'];
 const VARIETIES: Record<string,string[]> = {

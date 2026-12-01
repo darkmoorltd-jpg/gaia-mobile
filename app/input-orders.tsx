@@ -2,9 +2,9 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl, Alert } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import ReviewModal from '../src/components/ReviewModal';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import ReviewModal from 'src/components/ReviewModal';
 
 const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
 const fmt = (s?: string) => s ? new Date(s).toLocaleString() : '—';

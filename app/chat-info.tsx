@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, Alert, ActivityIndicator, Linking } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { blockUser, listBlockedIds } from '../src/utils/friends';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { blockUser, listBlockedIds } from 'src/utils/friends';
 
 export default function ChatInfo() {
   const router = useRouter();

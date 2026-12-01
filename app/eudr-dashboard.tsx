@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { generateEUDRPdf, shareEUDRPdf } from '../src/utils/logistics';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { generateEUDRPdf, shareEUDRPdf } from 'src/utils/logistics';
 
 export default function EUDRDashboard() {
   const router = useRouter();

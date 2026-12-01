@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme, spacing } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
-import { tap as hapticTap } from '../src/utils/haptics';
+import { useTheme, spacing } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { tap as hapticTap } from 'src/utils/haptics';
 
 interface Msg { id: string; order_id: number; sender_id: string; message: string; created_at: string; }
 

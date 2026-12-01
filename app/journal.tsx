@@ -8,10 +8,10 @@ import * as Location from 'expo-location';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const SUPABASE_URL = 'https://pxvtvuwlpzwlkdoxjrep.supabase.co';
 

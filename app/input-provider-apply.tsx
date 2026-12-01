@@ -4,9 +4,9 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { INPUT_CATEGORIES } from '../src/data/input_categories';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { INPUT_CATEGORIES } from 'src/data/input_categories';
 
 const TIERS = [
   { id: 'starter', name: 'Starter', price: 10000, limit: '5 products' },

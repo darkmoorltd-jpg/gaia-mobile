@@ -4,10 +4,10 @@ import {
   RefreshControl, Modal, Alert, Linking, Image,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { useIsAdmin } from '../src/utils/admin';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { useIsAdmin } from 'src/utils/admin';
+import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 const money = (n: any) => 'N' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });

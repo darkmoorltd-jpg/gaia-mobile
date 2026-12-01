@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { fetchBanks, resolveAccount, withdrawToBank, fmtN } from '../src/utils/wallet';
+import { useTheme } from 'src/theme';
+import { fetchBanks, resolveAccount, withdrawToBank, fmtN } from 'src/utils/wallet';
 
 export default function WalletWithdraw() {
   const router = useRouter();

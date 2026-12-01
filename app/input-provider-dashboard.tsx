@@ -5,9 +5,9 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { WebView } from 'react-native-webview';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { INPUT_CATEGORIES, categoryEmoji } from '../src/data/input_categories';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { INPUT_CATEGORIES, categoryEmoji } from 'src/data/input_categories';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const TIERS = {

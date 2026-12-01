@@ -1,11 +1,11 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet, type ColorValue } from 'react-native';
-import { useTheme } from '../../src/theme';
-import { useSettings } from '../../src/store/settings';
+import { useTheme } from '../src/theme';
+import { useSettings } from '../src/store/settings';
 import { useTranslation } from 'react-i18next';
 
-import NotificationSetup from '../../src/components/NotificationSetup';
-import FloatingBell from '../../src/components/FloatingBell';
+import NotificationSetup from '../src/components/NotificationSetup';
+import FloatingBell from '../src/components/FloatingBell';
 function TabIcon({ emoji, focused, color }: {
   emoji: string; focused: boolean; color: ColorValue;
 }) {

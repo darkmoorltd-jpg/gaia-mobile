@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert, ActivityIndicator, Modal, Switch } from 'react-native';
 import { useRouter } from 'expo-router';
 import { WebView } from 'react-native-webview';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { walletMe } from '../src/utils/wallet';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { walletMe } from 'src/utils/wallet';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 

@@ -4,9 +4,9 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { listBlockedUsers, unblockUser, displayName } from '../src/utils/friends';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { listBlockedUsers, unblockUser, displayName } from 'src/utils/friends';
 
 export default function BlockedUsers() {
   const router = useRouter();

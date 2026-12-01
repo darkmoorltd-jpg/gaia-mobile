@@ -2,9 +2,9 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme } from '../../src/theme';
-import { useAuth } from '../../src/store/auth';
-import { supabase } from '../../src/api/supabase';
+import { useTheme } from '../src/theme';
+import { useAuth } from '../src/store/auth';
+import { supabase } from '../src/api/supabase';
 import * as Updates from 'expo-updates';
 
 const num = (n: any, dp: number = 0) => Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: dp });

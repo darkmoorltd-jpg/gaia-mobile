@@ -4,9 +4,9 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as Speech from 'expo-speech';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 

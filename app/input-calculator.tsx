@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput } from 'react-native';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
 
 const NPK = { maize: 250, rice: 300, cassava: 200, tomato: 400, pepper: 300, yam: 200 };
 

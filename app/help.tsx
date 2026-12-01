@@ -6,9 +6,9 @@ import {
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const WHATSAPP = '2347054647903';
 const EMAIL = 'darkmoorltd@gmail.com';

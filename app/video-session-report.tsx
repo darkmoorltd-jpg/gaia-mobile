@@ -4,9 +4,9 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
 
 export default function VideoSessionReport() {
   const router = useRouter();

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, KeyboardAvoidingView, Platform, TextInput, ActivityIndicator, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../../src/theme';
-import { useAuth } from '../../src/store/auth';
+import { useTheme } from '../src/theme';
+import { useAuth } from '../src/store/auth';
 
 export default function ForgotPassword() {
   const router = useRouter();

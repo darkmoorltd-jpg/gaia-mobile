@@ -3,9 +3,9 @@ import { View, Text, StyleSheet, Pressable, Animated, Alert, ActivityIndicator, 
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 

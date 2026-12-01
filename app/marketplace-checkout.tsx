@@ -4,11 +4,11 @@ import {
   ActivityIndicator, Alert, Modal, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { fetchCart, placeMarketplaceOrder, naira } from '../src/utils/marketplace';
-import { walletMe, hasWalletPin } from '../src/utils/wallet';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { fetchCart, placeMarketplaceOrder, naira } from 'src/utils/marketplace';
+import { walletMe, hasWalletPin } from 'src/utils/wallet';
 
 export default function Checkout() {
   const router = useRouter();

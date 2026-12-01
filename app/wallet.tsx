@@ -7,13 +7,13 @@ import { WebView } from 'react-native-webview';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 import {
   walletMe, depositInit, depositVerify, buyScansWithWallet, fmtN, relTime,
   type WalletInfo, type WalletTxn,
-} from '../src/utils/wallet';
+} from 'src/utils/wallet';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const QUICK = [500, 1000, 2000, 5000, 10000, 20000];

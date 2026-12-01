@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import NotificationBell from '../src/components/NotificationBell';
-import { usePushRegistration } from '../src/hooks/usePushRegistration';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import NotificationBell from 'src/components/NotificationBell';
+import { usePushRegistration } from 'src/hooks/usePushRegistration';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 

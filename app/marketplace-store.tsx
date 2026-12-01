@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, Alert, RefreshControl } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { fetchSellerListings, deleteListing, naira, getSellerSummary, SellerSummary } from '../src/utils/marketplace';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { fetchSellerListings, deleteListing, naira, getSellerSummary, SellerSummary } from 'src/utils/marketplace';
 
 export default function SellerStore() {
   const router = useRouter();

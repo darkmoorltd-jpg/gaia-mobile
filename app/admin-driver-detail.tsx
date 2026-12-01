@@ -4,9 +4,9 @@ import {
   ActivityIndicator, Alert, Modal, Image, Linking,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 const CHECK_ITEMS = ['license_verified', 'nin_verified', 'vehicle_docs_verified', 'documents_expiry_ok', 'bank_matches_name'] as const;

@@ -5,12 +5,12 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
-import { Screen, GlassCard, Pill } from '../src/components';
-import { useTheme, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { Screen, GlassCard, Pill } from 'src/components';
+import { useTheme, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import {
   uploadDocument, listDocuments, deleteDocument, askRag, Document,
-} from '../src/utils/rag';
+} from 'src/utils/rag';
 
 interface Msg { role: 'user' | 'ai'; text: string; }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useTheme, spacing, typography } from '../src/theme';
-import { Pill, GlassCard, NeonButton } from '../src/components';
+import { useTheme, spacing, typography } from 'src/theme';
+import { Pill, GlassCard, NeonButton } from 'src/components';
 
 const SOILS = ['sandy', 'loamy', 'clay', 'laterite', 'black'];
 const CLIMATES = ['rainforest', 'savanna', 'sahel', 'highland'];

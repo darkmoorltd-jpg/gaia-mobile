@@ -4,9 +4,9 @@ import {
   Alert, RefreshControl, Share,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 function fmt(iso?: string) {
   if (!iso) return '';

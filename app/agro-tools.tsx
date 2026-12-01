@@ -5,12 +5,12 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme, spacing, radius } from '../src/theme';
+import { useTheme, spacing, radius } from 'src/theme';
 import {
   runAgroTool, NIGERIAN_CROPS, NIGERIAN_STATES,
   GROWTH_STAGES, PLANTING_MONTHS,
   type AgroTool,
-} from '../src/utils/agro';
+} from 'src/utils/agro';
 
 interface ToolDef {
   key: AgroTool;

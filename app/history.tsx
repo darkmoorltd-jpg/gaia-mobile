@@ -10,9 +10,9 @@ import * as Speech from 'expo-speech';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const FAV_KEY = 'gaia_history_favorites';
 

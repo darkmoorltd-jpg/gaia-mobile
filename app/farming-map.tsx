@@ -5,8 +5,8 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme, typography, spacing, radius, shadows } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme, typography, spacing, radius, shadows } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 
 const { width: SW } = Dimensions.get('window');
 

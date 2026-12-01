@@ -8,11 +8,11 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { useTheme, spacing, radius } from '../../src/theme';
-import { useAuth } from '../../src/store/auth';
-import { useLocale, countryFlag } from '../../src/store/locale';
-import { supabase } from '../../src/api/supabase';
-import Dropdown from '../../src/components/Dropdown';
+import { useTheme, spacing, radius } from '../src/theme';
+import { useAuth } from '../src/store/auth';
+import { useLocale, countryFlag } from '../src/store/locale';
+import { supabase } from '../src/api/supabase';
+import Dropdown from '../src/components/Dropdown';
 
 
 const COUNTRY_CODES = [

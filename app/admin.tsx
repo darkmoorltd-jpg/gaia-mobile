@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 

@@ -7,14 +7,14 @@ import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } fr
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Speech from 'expo-speech';
 import { useRouter } from 'expo-router';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { MarkdownOutput } from '../src/components/MarkdownOutput';
-import { speak as speakSmart } from '../src/utils/voice';
-import { LANGUAGES } from '../src/utils/voice';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { MarkdownOutput } from 'src/components/MarkdownOutput';
+import { speak as speakSmart } from 'src/utils/voice';
+import { LANGUAGES } from 'src/utils/voice';
 import * as Clipboard from 'expo-clipboard';
-import { resolveLanguage } from '../src/utils/language';
+import { resolveLanguage } from 'src/utils/language';
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';

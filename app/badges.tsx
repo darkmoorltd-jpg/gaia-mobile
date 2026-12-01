@@ -7,10 +7,10 @@ import { WebView } from 'react-native-webview';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useFocusEffect } from 'expo-router';
-import { Screen, GlassCard } from '../src/components';
-import { useTheme, typography, spacing, radius, shadows } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { Screen, GlassCard } from 'src/components';
+import { useTheme, typography, spacing, radius, shadows } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';

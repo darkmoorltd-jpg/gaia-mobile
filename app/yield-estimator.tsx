@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput } from 'react-native';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
 
 const CROPS = {
   maize:    { yieldPerHa: 2500, unit: 'kg/ha', price: 500,  days: 90  },

@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
 
 const fmtDate = (s?: string) => s ? new Date(s).toLocaleDateString() : '-';
 const FILTERS = [

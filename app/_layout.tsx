@@ -4,16 +4,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StatusBar } from 'expo-status-bar';
 import { View, ActivityIndicator, StyleSheet, AppState } from 'react-native';
 import * as Updates from 'expo-updates';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
-import { useSettings } from '../src/store/settings';
-import { syncQueue } from '../src/utils/offlineQueue';
-import { syncPendingFarms } from '../src/utils/farmSync';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { useSettings } from 'src/store/settings';
+import { syncQueue } from 'src/utils/offlineQueue';
+import { syncPendingFarms } from 'src/utils/farmSync';
 import NetInfo from '@react-native-community/netinfo';
-import { useLocation } from '../src/store/location';
-import { palette } from '../src/theme';
+import { useLocation } from 'src/store/location';
+import { palette } from 'src/theme';
 
-import NotificationSetup from '../src/components/NotificationSetup';
+import NotificationSetup from 'src/components/NotificationSetup';
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });

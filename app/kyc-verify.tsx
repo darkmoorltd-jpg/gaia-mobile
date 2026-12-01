@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator, Alert, ScrollView, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { verifyBVN, verifyNIN, verifyDocumentAndFace, KYCResult } from '../src/utils/dojah';
-import { tap as hapticTap, success as hapticSuccess } from '../src/utils/haptics';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { verifyBVN, verifyNIN, verifyDocumentAndFace, KYCResult } from 'src/utils/dojah';
+import { tap as hapticTap, success as hapticSuccess } from 'src/utils/haptics';
 
 const COUNTRIES = [
   { code: 'NG', name: 'Nigeria', types: ['BVN', 'NIN', 'PASSPORT', 'DRIVERS_LICENSE', 'VOTERS_CARD'] },

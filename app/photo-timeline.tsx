@@ -4,8 +4,8 @@ import {
   RefreshControl, Image,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme, typography } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme, typography } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 const TYPE_LABEL: Record<string, string> = {
   crops: 'Crop', pests: 'Pest', soil: 'Soil', livestock: 'Livestock', video: 'Video',

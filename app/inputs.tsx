@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { INPUT_CATEGORIES, categoryEmoji } from '../src/data/input_categories';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { INPUT_CATEGORIES, categoryEmoji } from 'src/data/input_categories';
 import NetInfo from '@react-native-community/netinfo';
-import { cacheCatalog, getCachedCatalog } from '../src/utils/offlineInputs';
+import { cacheCatalog, getCachedCatalog } from 'src/utils/offlineInputs';
 
 const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
 

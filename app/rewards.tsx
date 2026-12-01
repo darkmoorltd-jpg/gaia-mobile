@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Alert, Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { useTheme, spacing, typography } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, typography } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const CHALLENGES = [
   { id: 'c1', title: 'Scan 10 leaves this week', reward: 20, target: 10, type: 'scans' },

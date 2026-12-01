@@ -4,10 +4,10 @@ import {
   Modal, Alert, ActivityIndicator, RefreshControl, Image, Linking,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { useIsAdmin } from '../src/utils/admin';
-import { supabase } from '../src/api/supabase';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { useIsAdmin } from 'src/utils/admin';
+import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 const ONLINE_MS = 120_000;

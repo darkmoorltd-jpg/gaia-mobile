@@ -3,10 +3,10 @@ import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { naira } from '../src/utils/marketplace'; // using existing util if available, or fallback
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { naira } from 'src/utils/marketplace'; // using existing util if available, or fallback
 
 export default function FarmsList() {
   const router = useRouter();

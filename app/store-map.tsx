@@ -3,8 +3,8 @@ import { View, Text, StyleSheet, Pressable, ActivityIndicator, Alert, Linking, D
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 const { width, height } = Dimensions.get('window');
 

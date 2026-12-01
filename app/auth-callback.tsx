@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import * as Linking from 'expo-linking';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
-import { useTheme } from '../src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { useTheme } from 'src/theme';
 
 function parseParamsFromUrl(url: string): Record<string, string> {
   const out: Record<string, string> = {};

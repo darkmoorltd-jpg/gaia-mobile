@@ -8,8 +8,8 @@ import { WebView } from 'react-native-webview';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import MapView, { Polygon as MapPolygon, Marker } from 'react-native-maps';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';

@@ -4,11 +4,11 @@ import {
   Alert, ActivityIndicator, Switch, Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { useIsAdmin } from '../src/utils/admin';
-import { supabase } from '../src/api/supabase';
-import { useSettings } from '../src/store/settings';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { useIsAdmin } from 'src/utils/admin';
+import { supabase } from 'src/api/supabase';
+import { useSettings } from 'src/store/settings';
 
 const FLAG_KEYS = [
   'crops', 'pests', 'soil', 'livestock', 'marketplace', 'insurance',

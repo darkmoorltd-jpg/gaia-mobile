@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme, spacing, radius, typography } from '../src/theme';
+import { useTheme, spacing, radius, typography } from 'src/theme';
 
 export default function VerifyGate() {
   const router = useRouter();

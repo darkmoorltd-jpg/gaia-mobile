@@ -6,9 +6,9 @@ import {
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { NeonButton, GlassCard, Pill } from '../src/components';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { NeonButton, GlassCard, Pill } from 'src/components';
+import { useAuth } from 'src/store/auth';
 import {
   listMyGroups, getGroupDetail, createGroup, joinGroup,
   startCycle, contribute, approveContribution, triggerPayout,
@@ -17,7 +17,7 @@ import {
   fmtN, fmtDate, fmtDateTime,
   FREQUENCIES, VARIANTS,
   type Group, type GroupDetail, type TrustScore,
-} from '../src/utils/rosca';
+} from 'src/utils/rosca';
 
 type Screen = 'list' | 'detail';
 

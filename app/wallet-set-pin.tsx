@@ -4,10 +4,10 @@ import {
   ActivityIndicator, ScrollView, Modal, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 import {
   setWalletPin, resetPinWithPassword, hasWalletPin, verifyPin,
-} from '../src/utils/wallet';
+} from 'src/utils/wallet';
 
 export default function WalletSetPin() {
   const router = useRouter();

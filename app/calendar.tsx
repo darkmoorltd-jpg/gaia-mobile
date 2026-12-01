@@ -1,13 +1,13 @@
-import { gateScreen } from '../src/components/FeatureGate';
+import { gateScreen } from 'src/components/FeatureGate';
 import React, { useCallback, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
   ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme, spacing, radius, typography } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { useTheme, spacing, radius, typography } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 

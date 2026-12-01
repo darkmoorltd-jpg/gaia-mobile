@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, Pressable, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
-import MinistryLeafletMap from '../../src/components/MinistryLeafletMap';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
+import MinistryLeafletMap from '../src/components/MinistryLeafletMap';
 
 export default function MinistryMap() {
   const router = useRouter();

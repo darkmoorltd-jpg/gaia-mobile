@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import * as Location from 'expo-location';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 
 const SOILGRIDS_URL = 'https://rest.isric.org/soilgrids/v2.0/properties/query';
 const ARCGIS_URL = 'https://services.arcgis.com/P8Cok4qAP1sTVE59/ArcGIS/rest/services/Nigeria_soils_data/FeatureServer/0/query';

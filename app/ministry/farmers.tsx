@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
 
 export default function MinistryFarmers() {
   const router = useRouter();

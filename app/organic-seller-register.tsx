@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
+import { useTheme } from 'src/theme';
 
 // DEPRECATED: Organic seller registration is now part of the unified seller tier flow.
 // Redirect to /seller-dashboard, which routes through verify → subscribe → organic setup.

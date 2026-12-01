@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { Screen, GlassCard } from '../src/components';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
-import { typography, spacing } from '../src/theme';
-import { useTheme } from '../src/theme';
+import { Screen, GlassCard } from 'src/components';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { typography, spacing } from 'src/theme';
+import { useTheme } from 'src/theme';
 
 export default function PaymentHistory() {
   const { palette } = useTheme();

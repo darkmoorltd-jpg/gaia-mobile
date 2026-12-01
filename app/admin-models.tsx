@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import axios from 'axios';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';

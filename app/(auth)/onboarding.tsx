@@ -5,8 +5,8 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { typography, spacing, radius, useTheme } from '../../src/theme';
-import { NeonButton } from '../../src/components';
+import { typography, spacing, radius, useTheme } from '../src/theme';
+import { NeonButton } from '../src/components';
 
 const { width } = Dimensions.get('window');
 

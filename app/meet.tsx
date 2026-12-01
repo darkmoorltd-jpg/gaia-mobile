@@ -4,9 +4,9 @@ import {
   ActivityIndicator, Alert, RefreshControl, Share, Modal,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useTheme, typography, spacing, radius } from '../src/theme';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, typography, spacing, radius } from 'src/theme';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 type Tab = 'requests' | 'live' | 'history';

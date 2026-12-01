@@ -3,12 +3,12 @@ import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, Activi
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import NotificationBell from '../src/components/NotificationBell';
-import { usePushRegistration } from '../src/hooks/usePushRegistration';
-import { initiateDriverPayout } from '../src/utils/payouts';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import NotificationBell from 'src/components/NotificationBell';
+import { usePushRegistration } from 'src/hooks/usePushRegistration';
+import { initiateDriverPayout } from 'src/utils/payouts';
 
 export default function WarehouseManager() {
   const router = useRouter();

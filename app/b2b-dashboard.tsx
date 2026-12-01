@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
-import { useTheme, spacing, typography, radius } from '../src/theme';
-import { Pill, GlassCard, NeonButton } from '../src/components';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
+import { useTheme, spacing, typography, radius } from 'src/theme';
+import { Pill, GlassCard, NeonButton } from 'src/components';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 

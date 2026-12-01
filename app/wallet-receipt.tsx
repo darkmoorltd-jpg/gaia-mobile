@@ -2,8 +2,8 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, Share } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useTheme } from '../src/theme';
-import { walletReceipt, fmtN, downloadReceiptPDF, downloadReceiptJPG, shareFile } from '../src/utils/wallet';
+import { useTheme } from 'src/theme';
+import { walletReceipt, fmtN, downloadReceiptPDF, downloadReceiptJPG, shareFile } from 'src/utils/wallet';
 
 export default function WalletReceipt() {
   const router = useRouter();

@@ -1,10 +1,10 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import DriverRouteMap from '../src/components/DriverRouteMap';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import DriverRouteMap from 'src/components/DriverRouteMap';
 
 const STATUS_FLOW = ['loading', 'shipped', 'arrived'];
 const STATUS_META: Record<string, { label: string; color: string; icon: string }> = {

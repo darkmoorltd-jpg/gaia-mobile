@@ -10,10 +10,10 @@ import {
   Pressable,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Screen, GlassCard, NeonButton, Pill } from '../src/components';
-import { MapLibreMap } from '../src/components/MapLibreMap';
-import { loadFarms, deleteFarm, enclosedArea } from '../src/utils/farms';
-import { palette, typography, spacing, radius, shadows } from '../src/theme';
+import { Screen, GlassCard, NeonButton, Pill } from 'src/components';
+import { MapLibreMap } from 'src/components/MapLibreMap';
+import { loadFarms, deleteFarm, enclosedArea } from 'src/utils/farms';
+import { palette, typography, spacing, radius, shadows } from 'src/theme';
 
 interface Point { latitude: number; longitude: number; }
 

@@ -3,8 +3,8 @@ import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
-import { useTheme } from '../src/theme';
-import { walletMe, type WalletInfo } from '../src/utils/wallet';
+import { useTheme } from 'src/theme';
+import { walletMe, type WalletInfo } from 'src/utils/wallet';
 
 export default function WalletReceive() {
   const router = useRouter();

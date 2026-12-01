@@ -7,18 +7,18 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { useTheme, spacing, radius } from '../../src/theme';
-import { useAuth } from '../../src/store/auth';
+import { useTheme, spacing, radius } from '../src/theme';
+import { useAuth } from '../src/store/auth';
 import { useTranslation } from 'react-i18next';
-import { useLocale, countryFlag } from '../../src/store/locale';
-import { ALL_COUNTRIES } from '../../src/data/countries';
-import Dropdown from '../../src/components/Dropdown';
-import { supabase } from '../../src/api/supabase';
+import { useLocale, countryFlag } from '../src/store/locale';
+import { ALL_COUNTRIES } from '../src/data/countries';
+import Dropdown from '../src/components/Dropdown';
+import { supabase } from '../src/api/supabase';
 import {
   checkBiometricSupport, enableBiometric, isBiometricEnabled,
   promptBiometric, getBiometricEmail,
-} from '../../src/utils/biometric';
-import { registerForPushNotifications } from '../../src/utils/push';
+} from '../src/utils/biometric';
+import { registerForPushNotifications } from '../src/utils/push';
 
 type Tab = 'password' | 'google' | 'agent';
 

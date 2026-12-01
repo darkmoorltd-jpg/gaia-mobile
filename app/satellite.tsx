@@ -5,11 +5,11 @@ import {
 } from 'react-native';
 import MapView, { UrlTile, Marker, Polygon } from 'react-native-maps';
 import { useRouter } from 'expo-router';
-import { useTheme, typography, spacing, radius } from '../src/theme';
+import { useTheme, typography, spacing, radius } from 'src/theme';
 import * as FileSystem from 'expo-file-system/legacy';
-import { supabase } from '../src/api/supabase';
-import { useAuth } from '../src/store/auth';
-import { useLocation } from '../src/store/location';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { useLocation } from 'src/store/location';
 
 // ============================================================
 // 🔑 CDSE CREDENTIALS
