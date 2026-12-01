@@ -110,7 +110,7 @@ export default function AgentRegister() {
     } catch { return null; }
   };
 
-    const verifyNIN = async () => {
+      const verifyNIN = async () => {
     const clean = nin.replace(/\D/g, '');
     if (clean.length !== 11) {
       Alert.alert('Invalid NIN', 'NIN must be exactly 11 digits');
@@ -118,35 +118,44 @@ export default function AgentRegister() {
     }
     setVerifyingNin(true);
     try {
-      const sess = await supabase.auth.getSession();
-      const token = sess.data.session?.access_token;
       const res = await fetch(API_BASE + '/verify-nin', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nin: clean }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || data.error || 'HTTP ' + res.status);
 
-      if (data.verified && data.full_name) {
-        setFullName(data.full_name);
-        if (data.date_of_birth) setDob(String(data.date_of_birth).slice(0, 10));
-        if (data.gender) {
-          const g = String(data.gender).toLowerCase();
-          if (g.startsWith('m')) setSex('male');
-          else if (g.startsWith('f')) setSex('female');
-          else setSex('other');
-        }
-        setNinVerified(true);
-        const dobNote = data.dob_redacted ? '\n\nDOB not released on Ninja Basic plan — enter manually.' : '';
-        Alert.alert('NIN Verified ✅', `${data.full_name}${data.age ? ' · age ' + data.age : ''}${dobNote}\n\nName, DOB and sex filled and locked.`);
-      } else if (data.reason === 'not_found') {
-        Alert.alert('Not Found', 'No NIMC record matches that NIN.');
-      } else {
-        Alert.alert('Verification Failed', data.detail || data.message || 'Could not verify NIN');
+      if (!res.ok) {
+        throw new Error(data.detail || data.error || 'HTTP ' + res.status);
       }
+
+      if (!data.verified || !data.full_name) {
+        Alert.alert('NIN Not Found', 'No NIMC record for that NIN. Check the digits.');
+        return;
+      }
+
+      // ── Just populate the fields ──
+      setFullName(data.full_name);
+      if (data.date_of_birth) {
+        setDob(String(data.date_of_birth).slice(0, 10));
+      }
+      if (data.gender) {
+        const g = String(data.gender).toLowerCase();
+        if (g.startsWith('m')) setSex('male');
+        else if (g.startsWith('f')) setSex('female');
+        else if (g.startsWith('o')) setSex('other');
+      }
+      setNinVerified(true);
+
+      const dobNote = data.dob_redacted || !data.date_of_birth
+        ? '\n\nDOB not released on this Ninja plan — enter manually.'
+        : '';
+      Alert.alert(
+        'NIMC Verified ✅',
+        `${data.full_name}${data.age ? ' · age ' + data.age : ''}${dobNote}\n\nName, DOB, sex filled from NIMC.`,
+      );
     } catch (e: any) {
-      Alert.alert('Verification Error', e.message || 'Network error');
+      Alert.alert('Verification Error', e.message || 'Network error — try again');
     } finally {
       setVerifyingNin(false);
     }
