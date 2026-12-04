@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  View, Text, StyleSheet, Pressable, ActivityIndicator, Alert,
+  View, Text, StyleSheet, Pressable, ActivityIndicator, Alert, Modal, ScrollView,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import MapView, { Marker, Polygon } from 'react-native-maps';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
+import * as Location from 'expo-location';
+import { useTheme } from 'src/theme';
+import { supabase } from 'src/api/supabase';
 
 interface LatLng { latitude: number; longitude: number; }
 
@@ -49,6 +50,64 @@ function coordsToGeojson(coords: LatLng[]): any {
   return { type: 'Polygon', coordinates: [ring] };
 }
 
+function haversineMeters(a: LatLng, b: LatLng): number {
+  const R = 6371000;
+  const dLat = ((b.latitude - a.latitude) * Math.PI) / 180;
+  const dLon = ((b.longitude - a.longitude) * Math.PI) / 180;
+  const lat1 = (a.latitude * Math.PI) / 180;
+  const lat2 = (b.latitude * Math.PI) / 180;
+  const h = Math.sin(dLat / 2) ** 2 + Math.sin(dLon / 2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function bearingDeg(a: LatLng, b: LatLng): number {
+  const lat1 = (a.latitude * Math.PI) / 180;
+  const lat2 = (b.latitude * Math.PI) / 180;
+  const dLon = ((b.longitude - a.longitude) * Math.PI) / 180;
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function formatBearing(deg: number): string {
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const idx = Math.round((deg % 360) / 45) % 8;
+  return `${deg.toFixed(1)}° ${dirs[idx]}`;
+}
+
+function interiorAngleDeg(prev: LatLng, curr: LatLng, next: LatLng): number {
+  const b1 = bearingDeg(curr, prev);
+  const b2 = bearingDeg(curr, next);
+  let diff = Math.abs(b1 - b2);
+  if (diff > 180) diff = 360 - diff;
+  return diff;
+}
+
+interface SurveySide { from: number; to: number; length: number; bearing: number; }
+interface SurveyAngle { at: number; angle: number; }
+interface Survey { sides: SurveySide[]; angles: SurveyAngle[]; perimeter: number; area: number; }
+
+function computeSurvey(coords: LatLng[]): Survey | null {
+  const n = coords.length;
+  if (n < 3) return null;
+  const sides: SurveySide[] = [];
+  let perimeter = 0;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const length = haversineMeters(coords[i], coords[j]);
+    sides.push({ from: i + 1, to: j + 1, length, bearing: bearingDeg(coords[i], coords[j]) });
+    perimeter += length;
+  }
+  const angles: SurveyAngle[] = [];
+  for (let i = 0; i < n; i++) {
+    const prev = coords[(i - 1 + n) % n];
+    const curr = coords[i];
+    const next = coords[(i + 1) % n];
+    angles.push({ at: i + 1, angle: interiorAngleDeg(prev, curr, next) });
+  }
+  return { sides, angles, perimeter, area: polygonAreaHectares(coords) };
+}
+
 export default function FarmMapping() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmerId?: string }>();
@@ -59,6 +118,8 @@ export default function FarmMapping() {
   const [coords, setCoords] = useState<LatLng[]>([]);
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [pinning, setPinning] = useState(false);
+  const [showSurvey, setShowSurvey] = useState(false);
   const [farmerName, setFarmerName] = useState('');
   const [region, setRegion] = useState({
     latitude: 9.0765, longitude: 8.6753,
@@ -75,7 +136,6 @@ export default function FarmMapping() {
         if (error) throw error;
         const f = data?.farmer || {};
         setFarmerName(f.full_name || 'Farmer');
-
         const existing = geojsonToCoords(f.farm_polygon_geojson);
         if (existing.length >= 3) {
           setCoords(existing);
@@ -96,6 +156,24 @@ export default function FarmMapping() {
     const { latitude, longitude } = e.nativeEvent.coordinate;
     setCoords(prev => [...prev, { latitude, longitude }]);
   };
+
+  const pinCurrentLocation = async () => {
+    setPinning(true);
+    try {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (perm.status !== 'granted') {
+        Alert.alert('Permission required', 'Enable location access to pin your current position.');
+        return;
+      }
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+      setCoords(prev => [...prev, { latitude: pos.coords.latitude, longitude: pos.coords.longitude }]);
+    } catch (e: any) {
+      Alert.alert('Location failed', e.message);
+    } finally {
+      setPinning(false);
+    }
+  };
+
   const undo = () => setCoords(prev => prev.slice(0, -1));
   const clearAll = () => Alert.alert('Clear?', 'Remove all vertices?', [
     { text: 'Cancel', style: 'cancel' },
@@ -105,13 +183,11 @@ export default function FarmMapping() {
   const save = async () => {
     if (!params.farmerId) return Alert.alert('No farmer', 'Open from a farmer record');
     if (coords.length < 3) return Alert.alert('Too few points', 'Tap map to add at least 3 vertices');
-
     setSaving(true);
     try {
       const geojson = coordsToGeojson(coords);
       const area = polygonAreaHectares(coords);
       const c = centroidOf(coords);
-
       const { error } = await supabase.rpc('agent_update_farm_details', {
         p_farmer_id: params.farmerId,
         p_data: {
@@ -122,9 +198,7 @@ export default function FarmMapping() {
         },
       });
       if (error) throw error;
-
-      Alert.alert('Saved ✅', `${coords.length} vertices · ${area.toFixed(2)} ha`,
-        [{ text: 'Done', onPress: () => router.back() }]);
+      setShowSurvey(true);
     } catch (e: any) {
       Alert.alert('Save failed', e.message);
     } finally {
@@ -135,6 +209,7 @@ export default function FarmMapping() {
   if (busy) return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
 
   const area = polygonAreaHectares(coords);
+  const survey = computeSurvey(coords);
 
   return (
     <View style={styles.container}>
@@ -154,41 +229,114 @@ export default function FarmMapping() {
         </View>
       </View>
 
-      <MapView
-        ref={mapRef}
-        style={styles.map}
-        initialRegion={region}
-        onPress={addVertex}
-        showsUserLocation={true}
-        mapType="hybrid"
-      >
-        {coords.map((c, i) => (
-          <Marker key={i} coordinate={c} pinColor="#00ff88" />
-        ))}
-        {coords.length >= 3 && (
-          <Polygon
-            coordinates={coords}
-            fillColor="rgba(179,136,255,0.25)"
-            strokeColor="#b388ff"
-            strokeWidth={3}
-          />
-        )}
-      </MapView>
+      <View style={{ flex: 1 }}>
+        <MapView
+          ref={mapRef}
+          style={styles.map}
+          initialRegion={region}
+          onPress={addVertex}
+          showsUserLocation={true}
+          mapType="hybrid"
+        >
+          {coords.map((c, i) => <Marker key={i} coordinate={c} pinColor="#00ff88" />)}
+          {coords.length >= 3 && (
+            <Polygon coordinates={coords} fillColor="rgba(179,136,255,0.25)" strokeColor="#b388ff" strokeWidth={3} />
+          )}
+        </MapView>
+
+        <Pressable onPress={pinCurrentLocation} disabled={pinning} style={[styles.fab, pinning && { opacity: 0.6 }]}>
+          {pinning ? <ActivityIndicator color="#000" size="small" /> : <Text style={styles.fabIcon}>📍</Text>}
+        </Pressable>
+      </View>
 
       <View style={styles.footer}>
-        <Pressable onPress={undo} disabled={coords.length === 0}
-          style={[styles.footerBtn, coords.length === 0 && { opacity: 0.4 }]}>
+        <Pressable onPress={undo} disabled={coords.length === 0} style={[styles.footerBtn, coords.length === 0 && { opacity: 0.4 }]}>
           <Text style={styles.footerTxt}>UNDO</Text>
         </Pressable>
-        <Pressable onPress={clearAll} disabled={coords.length === 0}
-          style={[styles.footerBtn, { borderColor: '#ff3b5c' }, coords.length === 0 && { opacity: 0.4 }]}>
+        <Pressable onPress={clearAll} disabled={coords.length === 0} style={[styles.footerBtn, { borderColor: '#ff3b5c' }, coords.length === 0 && { opacity: 0.4 }]}>
           <Text style={[styles.footerTxt, { color: '#ff3b5c' }]}>CLEAR</Text>
         </Pressable>
-        <Pressable onPress={save} disabled={saving || coords.length < 3}
-          style={[styles.saveBtn, (saving || coords.length < 3) && { opacity: 0.4 }]}>
+        <Pressable onPress={save} disabled={saving || coords.length < 3} style={[styles.saveBtn, (saving || coords.length < 3) && { opacity: 0.4 }]}>
           {saving ? <ActivityIndicator color="#000" /> : <Text style={styles.saveTxt}>SAVE POLYGON</Text>}
         </Pressable>
       </View>
+
+      <Modal visible={showSurvey} animationType="slide" onRequestClose={() => setShowSurvey(false)}>
+        <View style={styles.surveyContainer}>
+          <View style={styles.surveyHeader}>
+            <Pressable onPress={() => setShowSurvey(false)}><Text style={styles.surveyClose}>CLOSE</Text></Pressable>
+            <Text style={styles.surveyTitle}>Survey Plan</Text>
+            <Text style={styles.surveySub}>{farmerName || 'Farm'}</Text>
+          </View>
+          <ScrollView contentContainerStyle={styles.surveyScroll}>
+            <View style={styles.surveySummary}>
+              <View style={styles.surveySummaryBox}>
+                <Text style={styles.surveyBigNum}>{area.toFixed(3)}</Text>
+                <Text style={styles.surveyBigLbl}>HECTARES</Text>
+              </View>
+              <View style={styles.surveySummaryBox}>
+                <Text style={styles.surveyBigNum}>{(area * 10000).toFixed(0)}</Text>
+                <Text style={styles.surveyBigLbl}>SQUARE METERS</Text>
+              </View>
+              <View style={styles.surveySummaryBox}>
+                <Text style={styles.surveyBigNum}>{survey?.perimeter.toFixed(1)}</Text>
+                <Text style={styles.surveyBigLbl}>PERIMETER M</Text>
+              </View>
+            </View>
+
+            <Text style={styles.surveySection}>SIDES & DIMENSIONS</Text>
+            <View style={styles.surveyTable}>
+              <View style={styles.surveyRowHead}>
+                <Text style={[styles.surveyCellHead, { flex: 1 }]}>FROM</Text>
+                <Text style={[styles.surveyCellHead, { flex: 1 }]}>TO</Text>
+                <Text style={[styles.surveyCellHead, { flex: 2, textAlign: 'right' }]}>LENGTH (M)</Text>
+                <Text style={[styles.surveyCellHead, { flex: 2, textAlign: 'right' }]}>BEARING</Text>
+              </View>
+              {survey?.sides.map((s, i) => (
+                <View key={i} style={styles.surveyRow}>
+                  <Text style={[styles.surveyCell, { flex: 1 }]}>{s.from}</Text>
+                  <Text style={[styles.surveyCell, { flex: 1 }]}>{s.to}</Text>
+                  <Text style={[styles.surveyCell, { flex: 2, textAlign: 'right' }]}>{s.length.toFixed(2)}</Text>
+                  <Text style={[styles.surveyCell, { flex: 2, textAlign: 'right' }]}>{formatBearing(s.bearing)}</Text>
+                </View>
+              ))}
+            </View>
+
+            <Text style={styles.surveySection}>INTERIOR ANGLES</Text>
+            <View style={styles.surveyTable}>
+              <View style={styles.surveyRowHead}>
+                <Text style={[styles.surveyCellHead, { flex: 1 }]}>AT VERTEX</Text>
+                <Text style={[styles.surveyCellHead, { flex: 3, textAlign: 'right' }]}>ANGLE (°)</Text>
+              </View>
+              {survey?.angles.map((a, i) => (
+                <View key={i} style={styles.surveyRow}>
+                  <Text style={[styles.surveyCell, { flex: 1 }]}>{a.at}</Text>
+                  <Text style={[styles.surveyCell, { flex: 3, textAlign: 'right' }]}>{a.angle.toFixed(1)}</Text>
+                </View>
+              ))}
+            </View>
+
+            <Text style={styles.surveySection}>VERTEX COORDINATES</Text>
+            <View style={styles.surveyTable}>
+              <View style={styles.surveyRowHead}>
+                <Text style={[styles.surveyCellHead, { flex: 1 }]}>#</Text>
+                <Text style={[styles.surveyCellHead, { flex: 3, textAlign: 'right' }]}>LATITUDE</Text>
+                <Text style={[styles.surveyCellHead, { flex: 3, textAlign: 'right' }]}>LONGITUDE</Text>
+              </View>
+              {coords.map((c, i) => (
+                <View key={i} style={styles.surveyRow}>
+                  <Text style={[styles.surveyCell, { flex: 1 }]}>{i + 1}</Text>
+                  <Text style={[styles.surveyCell, { flex: 3, textAlign: 'right', fontFamily: 'monospace' }]}>{c.latitude.toFixed(6)}</Text>
+                  <Text style={[styles.surveyCell, { flex: 3, textAlign: 'right', fontFamily: 'monospace' }]}>{c.longitude.toFixed(6)}</Text>
+                </View>
+              ))}
+            </View>
+
+            <Text style={styles.surveyFoot}>Generated by GAIA · {new Date().toLocaleString()}</Text>
+            <View style={{ height: 60 }} />
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -210,4 +358,23 @@ const createStyles = (p: any) => StyleSheet.create({
   footerTxt: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 1 },
   saveBtn: { flex: 1, backgroundColor: p.neon, paddingVertical: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   saveTxt: { fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  fab: { position: 'absolute', bottom: 16, right: 16, width: 56, height: 56, borderRadius: 28, backgroundColor: p.neon, alignItems: 'center', justifyContent: 'center', elevation: 6, shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.4, shadowRadius: 5 },
+  fabIcon: { fontSize: 24 },
+  surveyContainer: { flex: 1, backgroundColor: p.obsidian },
+  surveyHeader: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: p.border },
+  surveyClose: { fontSize: 11, fontWeight: '800', color: p.neon, letterSpacing: 1.5, marginBottom: 8 },
+  surveyTitle: { fontSize: 26, fontWeight: '900', color: p.text, letterSpacing: -0.5 },
+  surveySub: { fontSize: 12, color: p.textMuted, marginTop: 4 },
+  surveyScroll: { padding: 20 },
+  surveySummary: { flexDirection: 'row', gap: 8, marginBottom: 24 },
+  surveySummaryBox: { flex: 1, backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
+  surveyBigNum: { fontSize: 20, fontWeight: '900', color: p.neon },
+  surveyBigLbl: { fontSize: 8, fontWeight: '800', color: p.textMuted, marginTop: 4, letterSpacing: 0.8, textAlign: 'center' },
+  surveySection: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 20, marginBottom: 10 },
+  surveyTable: { backgroundColor: p.surface, borderRadius: 12, borderWidth: 1, borderColor: p.border, overflow: 'hidden' },
+  surveyRowHead: { flexDirection: 'row', paddingVertical: 10, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: p.border, backgroundColor: 'rgba(0,255,136,0.05)' },
+  surveyRow: { flexDirection: 'row', paddingVertical: 10, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.04)' },
+  surveyCellHead: { fontSize: 9, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  surveyCell: { fontSize: 12, color: p.text, fontWeight: '600' },
+  surveyFoot: { fontSize: 10, color: p.textDim, textAlign: 'center', marginTop: 24, fontStyle: 'italic' },
 });
