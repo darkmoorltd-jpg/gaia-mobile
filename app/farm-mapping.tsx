@@ -5,8 +5,8 @@ import {
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import MapView, { Marker, Polygon } from 'react-native-maps';
 import * as Location from 'expo-location';
-import { useTheme } from 'src/theme';
-import { supabase } from 'src/api/supabase';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
 
 interface LatLng { latitude: number; longitude: number; }
 
