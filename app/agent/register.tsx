@@ -9,6 +9,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
+import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
