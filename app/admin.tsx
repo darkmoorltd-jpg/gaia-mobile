@@ -73,6 +73,7 @@ const SECTIONS: Section[] = [
       { label: 'Disputes', route: '/admin-disputes' },
       { label: 'Ministry Access', route: '/admin-ministry-access' },
       { label: 'Ministry Users', route: '/admin-ministry-users' },
+      { label: 'Farmer Verifications', route: '/admin-farmer-verifications' },
     ],
   },
   {

@@ -105,7 +105,9 @@
     "extra": {
       "eas": {
         "projectId": "48d7bb48-df02-4d67-b566-793649a2d0a6"
-      }
+      },
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4dnR2dXdscHp3bGtkb3hqcmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMTA0NTcsImV4cCI6MjA5OTc4NjQ1N30.gZH1uepXwrCrxC6ElRzkzvGEyGlp-Ep-o4CHXgBMXiY",
+      "supabaseUrl": "https://pxvtvuwlpzwlkdoxjrep.supabase.co"
     },
     "owner": "darkmoorai",
     "runtimeVersion": "1.0.1",
