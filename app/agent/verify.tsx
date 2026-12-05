@@ -115,7 +115,12 @@ export default function AgentVerify() {
       } catch {}
       try {
         const wr = await supabase.rpc('agent_wallet_get');
-        if (!wr.error && wr.data) setWalletBalance(Number(wr.data.balance || 0));
+        if (!wr.error && wr.data) setWalletBalance(Number(wr.data.balance || 0))
+        } catch {
+          try {
+            const { data: bal } = await supabase.from('farmer_wallets').select('balance').eq('user_id', (await supabase.auth.getUser()).data.user?.id).maybeSingle();
+            if (bal) setWalletBalance(Number(bal.balance || 0));
+          } catch {};
       } catch {}
       setLoading(false);
     })();
@@ -622,12 +627,14 @@ export default function AgentVerify() {
           <Text style={styles.feeSub}>Wallet: ₦{walletBalance.toLocaleString()} · earn ₦500 on approval</Text>
         </View>
 
-        <Pressable onPress={completeFarmAndPay} disabled={busy} style={[styles.cta, busy && { opacity: 0.5 }]}>
-          {busy ? <ActivityIndicator color="#000" /> :
-            <Text style={styles.ctaText}>
-              {selected.farm_details_complete ? 'PAY ₦2,000 VERIFICATION FEE' : 'SAVE FARM & PAY ₦2,000'}
-            </Text>}
-        </Pressable>
+        <Pressable onPress={handleWalletTap} disabled={busy} style={[styles.cta, busy && { opacity: 0.5 }]}>
+              {busy ? <ActivityIndicator color="#000" /> :
+                <Text style={styles.ctaText}>💳 PAY ₦2,000 FROM WALLET</Text>}
+            </Pressable>
+            <Pressable onPress={handleCardTap} disabled={busy} style={[styles.cta, { backgroundColor: '#3b82f6', marginTop: 10 }, busy && { opacity: 0.5 }]}>
+              {busy ? <ActivityIndicator color="#fff" /> :
+                <Text style={[styles.ctaText, { color: '#fff' }]}>💰 PAY ₦2,000 WITH CARD</Text>}
+            </Pressable>
 
         <View style={{ height: 80 }} />
       </ScrollView>
