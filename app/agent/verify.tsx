@@ -11,6 +11,8 @@ import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
 import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
+import { NIGERIAN_BANKS, NIGERIAN_BANK_NAMES, findBankCode } from '../../src/data/nigerian_banks';
+import Dropdown from '../../src/components/Dropdown';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_NAIRA = 2000;
@@ -62,6 +64,7 @@ export default function Verify() {
 
   const [farmers, setFarmers] = useState<any[]>([]);
   const [selected, setSelected] = useState<any>(null);
+  const [existingRegistry, setExistingRegistry] = useState<any>(null);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -69,6 +72,8 @@ export default function Verify() {
   const [phone, setPhone] = useState('');
   const [stateVal, setStateVal] = useState('Kaduna');
   const [lga, setLga] = useState('');
+  const [ward, setWard] = useState('');
+  const [community, setCommunity] = useState('');
   const [address, setAddress] = useState('');
   const [bvn, setBvn] = useState('');
   const [nin, setNin] = useState('');
@@ -97,6 +102,12 @@ export default function Verify() {
   const [gpsLng, setGpsLng] = useState<number | null>(null);
   const [gpsBusy, setGpsBusy] = useState(false);
   const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
+
+  // ── Bank ──
+  const [bankName, setBankName] = useState('');
+  const [accountNumber, setAccountNumber] = useState('');
+  const [resolvedName, setResolvedName] = useState('');
+  const [resolving, setResolving] = useState(false);
 
   const [busy, setBusy] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
@@ -128,14 +139,12 @@ export default function Verify() {
 
   const loadWallet = useCallback(async () => {
     if (!user) return;
-    // Try agent wallet first
     const { data: agentRow } = await supabase.from('agent_wallets').select('balance').eq('user_id', user.id).maybeSingle();
     if (agentRow) {
       setWalletBalance(Number(agentRow.balance || 0));
       setWalletSource('agent');
       return;
     }
-    // Fallback: farmer wallet
     const { data: farmerRow } = await supabase.from('farmer_wallets').select('balance').eq('user_id', user.id).maybeSingle();
     if (farmerRow) {
       setWalletBalance(Number(farmerRow.balance || 0));
@@ -149,22 +158,40 @@ export default function Verify() {
   useEffect(() => { loadFarmers(); }, [loadFarmers]);
   useFocusEffect(useCallback(() => { loadWallet(); }, [loadWallet]));
 
-  const applyFarmer = (f: any) => {
+  const applyFarmer = async (f: any) => {
     setSelected(f);
-    setFullName(f.name || '');
-    setPhone(f.phone || '');
-    setStateVal(f.state || 'Kaduna');
-    setLga(f.lga || '');
+    // Load registry to see what's already locked
+    const { data: reg } = await supabase
+      .from('farmer_registry')
+      .select('*')
+      .eq('user_id', f.user_id)
+      .maybeSingle();
+    setExistingRegistry(reg);
+
+    // Pre-fill all fields from registry (locked ones will be non-editable)
+    setFullName(reg?.full_name || f.name || '');
+    setPhone(reg?.phone || f.phone || '');
+    setStateVal(reg?.state || f.state || 'Kaduna');
+    setLga(reg?.lga || f.lga || '');
+    setWard(reg?.ward || '');
+    setCommunity(reg?.community || '');
+    setNin(reg?.nin || '');
+    setBvn(reg?.bvn || '');
+    setBankName(reg?.bank_name || '');
+    setAccountNumber(reg?.bank_account_number || '');
+    setResolvedName(reg?.bank_account_name || '');
   };
 
   const pickFarmer = (f: any) => applyFarmer(f);
 
   const backToList = () => {
     setSelected(null);
+    setExistingRegistry(null);
     setFullName(''); setPhone(''); setLga(''); setAddress('');
     setBvn(''); setNin(''); setIdNumber('');
     setIdImage(null); setSelfie(null); setAssetPhoto(null);
     setGpsLat(null); setGpsLng(null);
+    setBankName(''); setAccountNumber(''); setResolvedName('');
   };
 
   const toggleArr = (arr: string[], set: (a: string[]) => void, v: string) =>
@@ -203,6 +230,28 @@ export default function Verify() {
     return signed.data?.signedUrl || '';
   };
 
+  // ── Paystack resolve ──
+  const resolveBank = async () => {
+    if (!bankName) return Alert.alert('Pick a bank first');
+    if (accountNumber.length !== 10) return Alert.alert('Enter 10-digit account number');
+    const code = findBankCode(bankName);
+    if (!code) return Alert.alert('Bank not supported', 'Pick another bank');
+
+    setResolving(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('paystack-verify-account', {
+        body: { account_number: accountNumber, bank_code: code },
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error(data?.error || 'Could not resolve');
+      setResolvedName(data.account_name);
+    } catch (e: any) {
+      Alert.alert('Verification failed', e.message);
+    } finally {
+      setResolving(false);
+    }
+  };
+
   const validate = (): string | null => {
     if (!selected) return 'Pick a farmer first';
     if (!fullName.trim()) return 'Full name required';
@@ -211,11 +260,14 @@ export default function Verify() {
     if (!lga) return 'LGA required';
     if (nin && nin.replace(/\D/g, '').length !== 11) return 'NIN must be 11 digits';
     if (bvn && bvn.replace(/\D/g, '').length !== 11) return 'BVN must be 11 digits';
-    if (!idImage) return 'ID photo required';
+    if (!idImage && !existingRegistry?.id_document_url) return 'ID photo required';
     if (!selfie) return 'Selfie required';
     if (!farmSize || Number(farmSize) <= 0) return 'Farm size required';
     if (gpsLat == null || gpsLng == null) return 'Capture farm GPS';
     if (!assetPhoto) return assetName + ' photo required';
+    if (!bankName) return 'Select bank';
+    if (accountNumber.length !== 10) return 'Enter 10-digit account number';
+    if (!resolvedName) return 'Verify bank account first';
     return null;
   };
 
@@ -225,17 +277,22 @@ export default function Verify() {
 
     setBusy(true);
     try {
-      const idUrl = await uploadPhoto(idImage!, 'id');
       const selfieUrl = await uploadPhoto(selfie!, 'selfie');
       const assetUrl = await uploadPhoto(assetPhoto!, 'asset');
+      const idUrl = idImage ? await uploadPhoto(idImage, 'id') : (existingRegistry?.id_document_url || null);
 
       const kyc = {
         full_name: fullName.trim(), phone: phone.trim(),
-        state: stateVal, lga, address: address.trim() || null,
+        state: stateVal, lga, ward: ward || null, community: community || null,
+        address: address.trim() || null,
         bvn: bvn || null, nin: nin || null,
         id_type: idType, id_number: idNumber || null,
         id_image_url: idUrl, selfie_url: selfieUrl,
         gps_lat: gpsLat, gps_lon: gpsLng,
+        bank_name: bankName,
+        bank_code: findBankCode(bankName) || null,
+        bank_account_number: accountNumber,
+        bank_account_name: resolvedName,
       };
       const farm = {
         primary_crops: crop,
@@ -271,6 +328,18 @@ export default function Verify() {
         }
         throw new Error(data?.error || 'Submission failed');
       }
+
+      // Save bank details after success
+      try {
+        await supabase.rpc('agent_save_bank_details', {
+          p_farmer_id: selected.user_id,
+          p_bank_name: bankName,
+          p_bank_code: findBankCode(bankName) || '',
+          p_account_number: accountNumber,
+          p_account_name: resolvedName,
+        });
+      } catch (e) { console.warn('bank save failed', e); }
+
       Alert.alert('Submitted ✅', 'Admin will review within 1-3 days.', [
         { text: 'OK', onPress: backToList },
       ]);
@@ -325,7 +394,6 @@ export default function Verify() {
     try {
       const msg = JSON.parse(raw);
       if (msg.status !== 'success') { setPayRef(null); return; }
-      // Wait up to 15s for webhook to mark pending_payments completed
       for (let i = 0; i < 15; i++) {
         await new Promise(r => setTimeout(r, 1000));
         const { data: pp } = await supabase
@@ -342,9 +410,7 @@ export default function Verify() {
     }
   };
 
-  // ────────────────────────────────────────────────────────────
-  // RENDER: picker
-  // ────────────────────────────────────────────────────────────
+  // ── RENDER ──
   if (loading) {
     return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
   }
@@ -398,9 +464,6 @@ export default function Verify() {
     );
   }
 
-  // ────────────────────────────────────────────────────────────
-  // Locked states
-  // ────────────────────────────────────────────────────────────
   const bucket = selected.bucket || 'registered';
   if (bucket === 'approved' || bucket === 'pending') {
     const color = bucket === 'approved' ? palette.neon : '#ffb300';
@@ -428,9 +491,10 @@ export default function Verify() {
     );
   }
 
-  // ────────────────────────────────────────────────────────────
-  // Edit form
-  // ────────────────────────────────────────────────────────────
+  // Locked if existingRegistry has a value
+  const locked = (field: string) => !!(existingRegistry && existingRegistry[field]);
+  const lockedStyle = (field: string) => locked(field) ? styles.inputLocked : null;
+
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
@@ -438,35 +502,65 @@ export default function Verify() {
         <Text style={styles.title}>Verify: {selected.name}</Text>
         <Text style={styles.sub}>{selected.email}</Text>
 
-        <Text style={styles.section}>IDENTITY</Text>
+        <View style={styles.lockNotice}>
+          <Text style={styles.lockNoticeTxt}>
+            🔒 Identity fields are locked from registration. Contact admin to change them.
+          </Text>
+        </View>
+
+        <Text style={styles.section}>IDENTITY (LOCKED)</Text>
         <Text style={styles.label}>FULL NAME *</Text>
-        <TextInput value={fullName} onChangeText={setFullName} style={styles.input} placeholderTextColor={palette.textDim} />
+        <TextInput value={fullName} onChangeText={setFullName} editable={!locked('full_name')}
+          style={[styles.input, lockedStyle('full_name')]} placeholderTextColor={palette.textDim} />
         <Text style={styles.label}>PHONE *</Text>
-        <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+        <TextInput value={phone} onChangeText={setPhone} editable={!locked('phone')}
+          keyboardType="phone-pad" style={[styles.input, lockedStyle('phone')]} placeholderTextColor={palette.textDim} />
 
         <Text style={styles.label}>STATE *</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-          {NIGERIA_STATES.map(s => (
-            <Pressable key={s} onPress={() => { setStateVal(s); setLga(''); }} style={[styles.chip, stateVal === s && styles.chipOn]}>
-              <Text style={[styles.chipTxt, stateVal === s && styles.chipTxtOn]}>{s}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {locked('state') ? (
+          <TextInput value={stateVal} editable={false} style={[styles.input, styles.inputLocked]} />
+        ) : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
+            {NIGERIA_STATES.map(s => (
+              <Pressable key={s} onPress={() => { setStateVal(s); setLga(''); }} style={[styles.chip, stateVal === s && styles.chipOn]}>
+                <Text style={[styles.chipTxt, stateVal === s && styles.chipTxtOn]}>{s}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
+
         <Text style={styles.label}>LGA * ({lgaOptions.length})</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-          {lgaOptions.map(l => (
-            <Pressable key={l} onPress={() => setLga(l)} style={[styles.chip, lga === l && styles.chipOn]}>
-              <Text style={[styles.chipTxt, lga === l && styles.chipTxtOn]}>{l}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {locked('lga') ? (
+          <TextInput value={lga} editable={false} style={[styles.input, styles.inputLocked]} />
+        ) : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
+            {lgaOptions.map(l => (
+              <Pressable key={l} onPress={() => setLga(l)} style={[styles.chip, lga === l && styles.chipOn]}>
+                <Text style={[styles.chipTxt, lga === l && styles.chipTxtOn]}>{l}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
+
+        <Text style={styles.label}>WARD</Text>
+        <TextInput value={ward} onChangeText={setWard} editable={!locked('ward')}
+          style={[styles.input, lockedStyle('ward')]} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>COMMUNITY</Text>
+        <TextInput value={community} onChangeText={setCommunity} editable={!locked('community')}
+          style={[styles.input, lockedStyle('community')]} placeholderTextColor={palette.textDim} />
+
         <Text style={styles.label}>ADDRESS</Text>
-        <TextInput value={address} onChangeText={setAddress} style={styles.input} placeholderTextColor={palette.textDim} />
+        <TextInput value={address} onChangeText={setAddress} editable={!locked('address')}
+          style={[styles.input, lockedStyle('address')]} placeholderTextColor={palette.textDim} />
 
         <Text style={styles.label}>NIN (11 digits)</Text>
-        <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+        <TextInput value={nin} onChangeText={setNin} editable={!locked('nin')}
+          keyboardType="number-pad" maxLength={11} style={[styles.input, lockedStyle('nin')]} placeholderTextColor={palette.textDim} />
+
         <Text style={styles.label}>BVN (11 digits)</Text>
-        <TextInput value={bvn} onChangeText={setBvn} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+        <TextInput value={bvn} onChangeText={setBvn} editable={!locked('bvn')}
+          keyboardType="number-pad" maxLength={11} style={[styles.input, lockedStyle('bvn')]} placeholderTextColor={palette.textDim} />
 
         <Text style={styles.label}>ID TYPE</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
@@ -479,15 +573,56 @@ export default function Verify() {
         <Text style={styles.label}>ID NUMBER</Text>
         <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
 
-        <Text style={styles.label}>ID PHOTO *</Text>
+        <Text style={styles.label}>ID PHOTO {existingRegistry?.id_document_url ? '(ON FILE)' : '*'}</Text>
         <Pressable onPress={() => pickImage(setIdImage)} style={styles.photoBtn}>
-          {idImage ? <Image source={{ uri: idImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
+          {idImage ? <Image source={{ uri: idImage }} style={styles.photo} />
+            : existingRegistry?.id_document_url
+              ? <Text style={styles.photoTxt}>✅ ID ON FILE</Text>
+              : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
         </Pressable>
         <Text style={styles.label}>SELFIE WITH ID *</Text>
         <Pressable onPress={() => pickImage(setSelfie)} style={styles.photoBtn}>
           {selfie ? <Image source={{ uri: selfie }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE SELFIE</Text>}
         </Pressable>
 
+        {/* ── BANK SECTION ── */}
+        <Text style={styles.section}>BANK ACCOUNT</Text>
+        <Dropdown
+          label="BANK *"
+          value={bankName}
+          options={NIGERIAN_BANK_NAMES}
+          onChange={(v: string) => { setBankName(v); setResolvedName(''); }}
+        />
+        <Text style={styles.label}>ACCOUNT NUMBER * (10 digits)</Text>
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
+          <TextInput
+            value={accountNumber}
+            onChangeText={(t) => { setAccountNumber(t.replace(/\D/g, '').slice(0, 10)); setResolvedName(''); }}
+            keyboardType="number-pad"
+            maxLength={10}
+            style={[styles.input, { flex: 1, marginBottom: 0 }]}
+            placeholderTextColor={palette.textDim}
+          />
+          <Pressable
+            onPress={resolveBank}
+            disabled={resolving || accountNumber.length !== 10 || !bankName}
+            style={[styles.resolveBtn, (resolving || accountNumber.length !== 10 || !bankName) && { opacity: 0.4 }]}
+          >
+            {resolving ? <ActivityIndicator color="#000" size="small" /> : <Text style={styles.resolveBtnTxt}>VERIFY</Text>}
+          </Pressable>
+        </View>
+
+        {resolvedName ? (
+          <View style={styles.resolvedBox}>
+            <Text style={styles.resolvedLbl}>✅ VERIFIED ACCOUNT NAME</Text>
+            <Text style={styles.resolvedTxt}>{resolvedName}</Text>
+            <Pressable onPress={() => setResolvedName('')} style={{ marginTop: 6 }}>
+              <Text style={styles.resolvedClear}>Clear</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {/* ── FARM SECTION ── */}
         <Text style={styles.section}>FARM CATEGORY</Text>
         {['CROPS','LIVESTOCK','WATER','SERVICES'].map(group => (
           <View key={group} style={{ marginBottom: 10 }}>
@@ -677,6 +812,9 @@ const createStyles = (p: any) => StyleSheet.create({
   groupLbl: { fontSize: 10, fontWeight: '900', color: '#666', letterSpacing: 1.5, marginBottom: 6 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginTop: 14, marginBottom: 6 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15, marginBottom: 4 },
+  inputLocked: { backgroundColor: 'rgba(255,255,255,0.02)', borderColor: 'rgba(255,255,255,0.05)', color: '#888' },
+  lockNotice: { marginTop: 12, marginBottom: 8, padding: 12, backgroundColor: 'rgba(0,255,136,0.06)', borderRadius: 10, borderWidth: 1, borderColor: 'rgba(0,255,136,0.2)' },
+  lockNoticeTxt: { fontSize: 11, color: p.neon, lineHeight: 16 },
   hint: { fontSize: 12, fontWeight: '800', color: p.neon, marginBottom: 8 },
   empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', padding: 40, fontStyle: 'italic' },
   personRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
@@ -706,4 +844,10 @@ const createStyles = (p: any) => StyleSheet.create({
   lockBox: { padding: 24, borderRadius: 20, backgroundColor: p.surface, borderWidth: 2, alignItems: 'center', marginTop: 20 },
   lockTitle: { fontSize: 22, fontWeight: '900' },
   lockSub: { fontSize: 13, color: p.textMuted, marginTop: 8, textAlign: 'center', lineHeight: 20 },
+  resolveBtn: { backgroundColor: p.neon, paddingHorizontal: 20, borderRadius: 12, justifyContent: 'center', alignItems: 'center', minWidth: 100 },
+  resolveBtnTxt: { fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  resolvedBox: { marginTop: 12, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.1)', borderWidth: 1, borderColor: p.neon, alignItems: 'center' },
+  resolvedLbl: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  resolvedTxt: { fontSize: 16, fontWeight: '900', color: p.text, marginTop: 6, textAlign: 'center' },
+  resolvedClear: { fontSize: 11, color: p.textMuted, textDecorationLine: 'underline' },
 });

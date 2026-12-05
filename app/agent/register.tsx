@@ -10,6 +10,7 @@ import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
 import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
+import Dropdown from '../../src/components/Dropdown';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
@@ -90,8 +91,7 @@ export default function AgentRegister() {
           else if (g.startsWith('f')) setSex('female');
         }
         setNinVerified(true);
-        const dobNote = data.dob_redacted ? '\n\nDOB not released on your Ninja plan — enter manually.' : '';
-        Alert.alert('NIN Verified ✅', `${data.full_name}${data.age ? ' · age ' + data.age : ''}${dobNote}`);
+        Alert.alert('NIN Verified ✅', data.full_name);
       } else if (data.reason === 'not_found') {
         Alert.alert('Not Found', 'No NIMC record matches that NIN.');
       } else {
@@ -122,7 +122,6 @@ export default function AgentRegister() {
       const token = sess.data.session?.access_token;
       if (!token) throw new Error('Not authenticated');
 
-      // ── PRE-CHECK: is this phone already registered by this agent? ──
       let existing: any = null;
       try {
         const { data, error } = await supabase.rpc('agent_lookup_farmer_by_phone', { p_phone: phone.trim() });
@@ -149,7 +148,6 @@ export default function AgentRegister() {
         }
       }
 
-      // ── Not found — proceed with registration ──
       const r = await fetch(API_BASE + '/agent/register-farmer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
@@ -162,37 +160,8 @@ export default function AgentRegister() {
       });
       const data = await r.json();
 
-      if (!r.ok) {
-        const msg = String(data.detail || data.error || '').toLowerCase();
-        const isPhoneConflict = msg.includes('phone') &&
-          (msg.includes('already') || msg.includes('exist') || msg.includes('unique'));
-        if (isPhoneConflict) {
-          try {
-            const { data: ex2 } = await supabase.rpc('agent_lookup_farmer_by_phone', { p_phone: phone.trim() });
-            if (ex2 && ex2.found && ex2.owned_by_you) {
-              setBusy(false);
-              Alert.alert('Farmer already registered',
-                `${ex2.name} is already on your account. Continue to verify?`,
-                [
-                  { text: 'Cancel', style: 'cancel' },
-                  { text: 'Continue to verify', onPress: () => navigateToVerify(ex2.farmer_id) },
-                ]);
-              return;
-            }
-            if (ex2 && ex2.found && !ex2.owned_by_you) {
-              setBusy(false);
-              return Alert.alert('Phone already in use',
-                `Registered by ${ex2.registered_by_agent_name}. Contact admin to transfer.`);
-            }
-          } catch {}
-          setBusy(false);
-          return Alert.alert('Phone already has an account',
-            'A GAIA account exists with this phone but no farmer record. Contact admin.');
-        }
-        throw new Error(data.detail || data.error || 'HTTP ' + r.status);
-      }
+      if (!r.ok) throw new Error(data.detail || data.error || 'HTTP ' + r.status);
 
-      // ── Upload photos ──
       let portraitUrl: string | null = null;
       let idUrl: string | null = null;
       if (data.farmer_id) {
@@ -203,7 +172,6 @@ export default function AgentRegister() {
         ]);
       }
 
-      // ── Write identity to farmer_registry ──
       const { error: rpcErr } = await supabase.rpc('agent_complete_farmer_registration', {
         p_farmer_user_id: data.farmer_id,
         p_full_name: fullName.trim(), p_phone: phone.trim(),
@@ -220,7 +188,6 @@ export default function AgentRegister() {
       });
       if (rpcErr) throw rpcErr;
 
-      // ── Auto-navigate to verify ──
       navigateToVerify(data.farmer_id);
     } catch (e: any) {
       Alert.alert('Failed', e.message);
@@ -260,10 +227,19 @@ export default function AgentRegister() {
         </View>
 
         <Text style={styles.sectionLabel}>LOCATION</Text>
-        <Text style={styles.label}>STATE *</Text>
-        <TextInput value={stateName} onChangeText={setStateName} style={styles.input} placeholderTextColor="#888" />
-        <Text style={styles.label}>LGA *</Text>
-        <TextInput value={lga} onChangeText={setLga} style={styles.input} placeholderTextColor="#888" />
+        <Dropdown
+          label="STATE *"
+          value={stateName}
+          options={NIGERIA_STATES}
+          onChange={(v: string) => { setStateName(v); setLga(''); }}
+        />
+        <Dropdown
+          label="LGA *"
+          value={lga}
+          options={lgasForState(stateName)}
+          onChange={setLga}
+          placeholder={stateName ? `Select LGA in ${stateName}` : 'Pick a state first'}
+        />
         <Text style={styles.label}>WARD</Text>
         <TextInput value={ward} onChangeText={setWard} style={styles.input} placeholderTextColor="#888" />
         <Text style={styles.label}>COMMUNITY</Text>
