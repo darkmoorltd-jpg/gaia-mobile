@@ -120,8 +120,8 @@ export default function AgentVerify() {
           try {
             const { data: bal } = await supabase.from('farmer_wallets').select('balance').eq('user_id', (await supabase.auth.getUser()).data.user?.id).maybeSingle();
             if (bal) setWalletBalance(Number(bal.balance || 0));
-          } catch {};
-      } catch {}
+          } catch {}
+        }
       setLoading(false);
     })();
   }, [params.farmerId]);
