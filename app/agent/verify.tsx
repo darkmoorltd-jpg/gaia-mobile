@@ -1,121 +1,709 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert,
+  View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert,
+  ActivityIndicator, Image, Modal, KeyboardAvoidingView, Platform,
 } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { useTheme } from '../src/theme';
-import { supabase } from '../src/api/supabase';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import * as Location from 'expo-location';
+import * as ImagePicker from 'expo-image-picker';
+import { WebView } from 'react-native-webview';
+import { useTheme } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { supabase } from '../../src/api/supabase';
+import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
+
+const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
+const FEE_NAIRA = 2000;
+const FEE_KOBO = 200000;
+
+const FARMER_CATEGORIES: Record<string, { icon: string; subs: string[]; group: string; assetName: string; countLabel?: string; countUnit?: string; isLivestock?: boolean }> = {
+  'Arable Crops': { group: 'CROPS', icon: '🌾', subs: ['Maize','Rice','Sorghum','Millet','Cowpea','Soybean','Groundnut','Sesame','Wheat'], assetName: 'Crop Field' },
+  'Tree Crops': { group: 'CROPS', icon: '🌴', subs: ['Cocoa','Oil Palm','Coconut','Cashew','Rubber','Coffee','Kola Nut','Shea'], countLabel: 'Number of Trees', countUnit: 'trees', assetName: 'Tree Plantation' },
+  'Horticulture': { group: 'CROPS', icon: '🥬', subs: ['Tomato','Pepper','Onion','Cabbage','Lettuce','Carrot','Cucumber','Okra'], assetName: 'Vegetable Garden' },
+  'Roots & Tubers': { group: 'CROPS', icon: '🥔', subs: ['Cassava','Yam','Potato','Sweet Potato','Cocoyam','Ginger'], assetName: 'Roots Field' },
+  'Cash Crops': { group: 'CROPS', icon: '💵', subs: ['Cotton','Sugarcane','Tobacco','Jute','Kenaf'], assetName: 'Cash Crop Field' },
+  'Agro-Forestry': { group: 'CROPS', icon: '🌳', subs: ['Teak','Iroko','Mahogany','Bamboo','Eucalyptus'], countLabel: 'Number of Trees', countUnit: 'trees', assetName: 'Forest Plot' },
+  'Medicinal & Herbs': { group: 'CROPS', icon: '🌿', subs: ['Moringa','Bitter Leaf','Neem','Aloe Vera','Scent Leaf'], assetName: 'Herb Farm' },
+  'Mushroom': { group: 'CROPS', icon: '🍄', subs: ['Oyster','Button','Shiitake'], countLabel: 'Number of Bags', countUnit: 'bags', assetName: 'Mushroom Farm' },
+  'Cattle': { group: 'LIVESTOCK', icon: '🐄', subs: ['Beef Cattle','Dairy Cattle','Breeding'], countLabel: 'Number of Cattle', countUnit: 'heads', assetName: 'Cattle Ranch', isLivestock: true },
+  'Sheep & Goats': { group: 'LIVESTOCK', icon: '🐐', subs: ['Sheep','Goats','Both'], countLabel: 'Number of Animals', countUnit: 'animals', assetName: 'Sheep/Goat Pen', isLivestock: true },
+  'Poultry': { group: 'LIVESTOCK', icon: '🐔', subs: ['Broilers','Layers','Turkeys','Ducks'], countLabel: 'Number of Birds', countUnit: 'birds', assetName: 'Poultry House', isLivestock: true },
+  'Micro Livestock': { group: 'LIVESTOCK', icon: '🐇', subs: ['Rabbits','Guinea Pigs','Grasscutter'], countLabel: 'Number of Units', countUnit: 'units', assetName: 'Micro Livestock Pen', isLivestock: true },
+  'Beekeeping': { group: 'LIVESTOCK', icon: '🐝', subs: ['Honey Production','Bee Products'], countLabel: 'Number of Hives', countUnit: 'hives', assetName: 'Apiary', isLivestock: true },
+  'Aquaculture': { group: 'WATER', icon: '🐟', subs: ['Catfish','Tilapia','Mixed Fish'], countLabel: 'Number of Ponds', countUnit: 'ponds', assetName: 'Fish Pond', isLivestock: true },
+  'Wild Fishery': { group: 'WATER', icon: '🎣', subs: ['Freshwater','Coastal','Riverine'], countLabel: 'Number of Boats', countUnit: 'boats', assetName: 'Fishing Site' },
+  'Pasture': { group: 'SERVICES', icon: '🌱', subs: ['Natural','Improved','Fodder'], assetName: 'Pasture Land' },
+  'Agro-Processing': { group: 'SERVICES', icon: '🏭', subs: ['Garri','Palm Oil','Rice Milling','Feed'], assetName: 'Processing Facility' },
+  'Seed/Nursery': { group: 'SERVICES', icon: '🌾', subs: ['Seed Production','Seedlings','Grafting'], assetName: 'Nursery' },
+  'Hydroponics/Greenhouse': { group: 'SERVICES', icon: '🏠', subs: ['Hydroponics','Greenhouse','Vertical Farming'], assetName: 'Greenhouse' },
+  'Compost/Fertilizer': { group: 'SERVICES', icon: '♻️', subs: ['Compost','Organic Fertilizer','Biogas'], assetName: 'Compost Site' },
+  'Logistics/Transporter': { group: 'SERVICES', icon: '🚛', subs: ['Cold Truck','Dry Truck','Motorcycle','Boat'], assetName: 'Vehicle' },
+  'Cooperative/Association': { group: 'SERVICES', icon: '🤝', subs: ['Crop Coop','Livestock Coop','Mixed Coop'], countLabel: 'Number of Members', countUnit: 'members', assetName: 'Meeting Hall' },
+};
+
+function computeFarmScale(hectares: number): string {
+  if (hectares < 1) return 'Subsistence (< 1 Ha)';
+  if (hectares < 2) return 'Small (< 2 Ha)';
+  if (hectares < 10) return 'Medium (2-10 Ha)';
+  if (hectares < 100) return 'Large (10-100 Ha)';
+  return 'Commercial (> 100 Ha)';
+}
+
+function newRef() {
+  return 'GAIA_VER_' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+}
 
 export default function Verify() {
   const router = useRouter();
-  const { palette } = useTheme();
   const params = useLocalSearchParams<{ farmerId?: string }>();
-  const styles = createStyles(palette);
+  const { palette } = useTheme();
+  const user = useAuth((s: any) => s.user);
+  const styles = useMemo(() => createStyles(palette), [palette]);
 
+  const [farmers, setFarmers] = useState<any[]>([]);
+  const [selected, setSelected] = useState<any>(null);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [farmer, setFarmer] = useState<any>(null);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        if (!params.farmerId) {
-          setError('No farmer selected');
-          setLoading(false);
-          return;
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [stateVal, setStateVal] = useState('Kaduna');
+  const [lga, setLga] = useState('');
+  const [address, setAddress] = useState('');
+  const [bvn, setBvn] = useState('');
+  const [nin, setNin] = useState('');
+  const [idType, setIdType] = useState('National ID Card');
+  const [idNumber, setIdNumber] = useState('');
+  const [idImage, setIdImage] = useState<string | null>(null);
+  const [selfie, setSelfie] = useState<string | null>(null);
+
+  const [farmerCategory, setFarmerCategory] = useState('Arable Crops');
+  const [crop, setCrop] = useState('Maize');
+  const [enterpriseCount, setEnterpriseCount] = useState('');
+  const [farmSize, setFarmSize] = useState('');
+  const [landAreaHectares, setLandAreaHectares] = useState('');
+  const [landTenure, setLandTenure] = useState('Owned');
+  const [titleType, setTitleType] = useState('None');
+  const [farmOrientation, setFarmOrientation] = useState('Stand Alone');
+  const [practices, setPractices] = useState<string[]>([]);
+  const [season, setSeason] = useState('Rainy');
+  const [waterSource, setWaterSource] = useState('Rain-fed');
+  const [storageType, setStorageType] = useState('None');
+  const [assets, setAssets] = useState<string[]>([]);
+  const [livestockBreed, setLivestockBreed] = useState('');
+  const [vaccinationStatus, setVaccinationStatus] = useState('Not Vaccinated');
+
+  const [gpsLat, setGpsLat] = useState<number | null>(null);
+  const [gpsLng, setGpsLng] = useState<number | null>(null);
+  const [gpsBusy, setGpsBusy] = useState(false);
+  const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
+
+  const [busy, setBusy] = useState(false);
+  const [walletBalance, setWalletBalance] = useState(0);
+  const [walletSource, setWalletSource] = useState<'agent'|'farmer'|'none'>('none');
+  const [payRef, setPayRef] = useState<string | null>(null);
+
+  const isLivestock = FARMER_CATEGORIES[farmerCategory]?.isLivestock === true;
+  const assetName = FARMER_CATEGORIES[farmerCategory]?.assetName || 'Farm';
+  const lgaOptions = useMemo(() => lgasForState(stateVal), [stateVal]);
+
+  const loadFarmers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.rpc('agent_my_farmers', {
+        p_filter: 'all', p_search: null, p_limit: 300,
+      });
+      if (!error && data) {
+        const list = Array.isArray(data) ? data : [];
+        setFarmers(list);
+        const fid = params.farmerId;
+        if (fid) {
+          const found = list.find((x: any) => x.user_id === fid);
+          if (found) applyFarmer(found);
         }
-        const { data, error: dbErr } = await supabase
-          .from('farmer_registry')
-          .select('user_id, full_name, phone, state, lga, kyc_status')
-          .eq('user_id', params.farmerId)
-          .maybeSingle();
-        if (dbErr) { setError(dbErr.message); }
-        else { setFarmer(data); }
-      } catch (e: any) {
-        setError(e?.message || 'Failed to load');
-      } finally {
-        setLoading(false);
       }
-    })();
+    } catch {}
+    setLoading(false);
   }, [params.farmerId]);
 
+  const loadWallet = useCallback(async () => {
+    if (!user) return;
+    // Try agent wallet first
+    const { data: agentRow } = await supabase.from('agent_wallets').select('balance').eq('user_id', user.id).maybeSingle();
+    if (agentRow) {
+      setWalletBalance(Number(agentRow.balance || 0));
+      setWalletSource('agent');
+      return;
+    }
+    // Fallback: farmer wallet
+    const { data: farmerRow } = await supabase.from('farmer_wallets').select('balance').eq('user_id', user.id).maybeSingle();
+    if (farmerRow) {
+      setWalletBalance(Number(farmerRow.balance || 0));
+      setWalletSource('farmer');
+      return;
+    }
+    setWalletBalance(0);
+    setWalletSource('none');
+  }, [user]);
+
+  useEffect(() => { loadFarmers(); }, [loadFarmers]);
+  useFocusEffect(useCallback(() => { loadWallet(); }, [loadWallet]));
+
+  const applyFarmer = (f: any) => {
+    setSelected(f);
+    setFullName(f.name || '');
+    setPhone(f.phone || '');
+    setStateVal(f.state || 'Kaduna');
+    setLga(f.lga || '');
+  };
+
+  const pickFarmer = (f: any) => applyFarmer(f);
+
+  const backToList = () => {
+    setSelected(null);
+    setFullName(''); setPhone(''); setLga(''); setAddress('');
+    setBvn(''); setNin(''); setIdNumber('');
+    setIdImage(null); setSelfie(null); setAssetPhoto(null);
+    setGpsLat(null); setGpsLng(null);
+  };
+
+  const toggleArr = (arr: string[], set: (a: string[]) => void, v: string) =>
+    set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
+
+  const captureGps = async () => {
+    setGpsBusy(true);
+    try {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (perm.status !== 'granted') { Alert.alert('Permission denied'); return; }
+      const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+      setGpsLat(loc.coords.latitude);
+      setGpsLng(loc.coords.longitude);
+    } catch (e: any) { Alert.alert('GPS failed', e.message); }
+    finally { setGpsBusy(false); }
+  };
+
+  const pickImage = async (setter: (s: string | null) => void) => {
+    const r = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images, quality: 0.7,
+    });
+    if (!r.canceled) setter(r.assets[0].uri);
+  };
+
+  const uploadPhoto = async (uri: string, key: string): Promise<string> => {
+    if (!user) throw new Error('not authenticated');
+    const resp = await fetch(uri);
+    const blob = await resp.blob();
+    const ext = (uri.split('.').pop() || 'jpg').toLowerCase();
+    const path = user.id + '/verify-' + key + '-' + Date.now() + '.' + ext;
+    const up = await supabase.storage.from('verifications').upload(path, blob, {
+      contentType: blob.type || 'image/jpeg', upsert: false,
+    });
+    if (up.error) throw up.error;
+    const signed = await supabase.storage.from('verifications').createSignedUrl(path, 60 * 60 * 24 * 30);
+    return signed.data?.signedUrl || '';
+  };
+
+  const validate = (): string | null => {
+    if (!selected) return 'Pick a farmer first';
+    if (!fullName.trim()) return 'Full name required';
+    if (!phone.trim() || phone.replace(/\D/g, '').length < 10) return 'Valid phone required';
+    if (!stateVal) return 'State required';
+    if (!lga) return 'LGA required';
+    if (nin && nin.replace(/\D/g, '').length !== 11) return 'NIN must be 11 digits';
+    if (bvn && bvn.replace(/\D/g, '').length !== 11) return 'BVN must be 11 digits';
+    if (!idImage) return 'ID photo required';
+    if (!selfie) return 'Selfie required';
+    if (!farmSize || Number(farmSize) <= 0) return 'Farm size required';
+    if (gpsLat == null || gpsLng == null) return 'Capture farm GPS';
+    if (!assetPhoto) return assetName + ' photo required';
+    return null;
+  };
+
+  const submitWithMethod = async (method: 'wallet' | 'card', cardRef: string | null) => {
+    const err = validate();
+    if (err) { Alert.alert('Missing', err); return; }
+
+    setBusy(true);
+    try {
+      const idUrl = await uploadPhoto(idImage!, 'id');
+      const selfieUrl = await uploadPhoto(selfie!, 'selfie');
+      const assetUrl = await uploadPhoto(assetPhoto!, 'asset');
+
+      const kyc = {
+        full_name: fullName.trim(), phone: phone.trim(),
+        state: stateVal, lga, address: address.trim() || null,
+        bvn: bvn || null, nin: nin || null,
+        id_type: idType, id_number: idNumber || null,
+        id_image_url: idUrl, selfie_url: selfieUrl,
+        gps_lat: gpsLat, gps_lon: gpsLng,
+      };
+      const farm = {
+        primary_crops: crop,
+        farmer_category: farmerCategory, farmer_subcategory: crop,
+        enterprise_count: enterpriseCount ? Number(enterpriseCount) : null,
+        enterprise_unit: enterpriseCount ? (FARMER_CATEGORIES[farmerCategory]?.countUnit || null) : null,
+        farm_size_acres: Number(farmSize),
+        land_area_hectares: landAreaHectares ? Number(landAreaHectares) : null,
+        farm_size_scale: computeFarmScale(Number(farmSize) * 0.4047),
+        land_tenure: landTenure,
+        title_type: titleType !== 'None' ? titleType : null,
+        farm_orientation: farmOrientation,
+        farming_practices: practices, farming_season: season, current_season: season,
+        livestock_breed: isLivestock ? (livestockBreed || null) : null,
+        vaccination_status: isLivestock ? vaccinationStatus : null,
+        water_source: waterSource, storage_type: storageType, assets: assets,
+        asset_photo_url: assetUrl,
+      };
+
+      const { data, error } = await supabase.rpc('submit_verification', {
+        p_farmer_id: selected.user_id,
+        p_kyc: kyc, p_farm: farm,
+        p_payment_method: method,
+        p_payment_ref: cardRef,
+      });
+      if (error) throw error;
+      if (!data?.ok) {
+        if (data?.error === 'insufficient_balance') {
+          Alert.alert('Insufficient wallet',
+            'Balance: ₦' + Number(data.balance || 0).toLocaleString() + ' · need ₦2,000',
+            [{ text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]);
+          return;
+        }
+        throw new Error(data?.error || 'Submission failed');
+      }
+      Alert.alert('Submitted ✅', 'Admin will review within 1-3 days.', [
+        { text: 'OK', onPress: backToList },
+      ]);
+      await loadWallet();
+    } catch (e: any) {
+      Alert.alert('Failed', e.message);
+    } finally {
+      setBusy(false);
+      setPayRef(null);
+    }
+  };
+
+  const payWithWallet = async () => {
+    if (walletSource === 'none') {
+      Alert.alert('No wallet', 'Top up a wallet before paying.', [
+        { text: 'Open profile', onPress: () => router.push('/profile' as any) },
+        { text: 'Cancel', style: 'cancel' },
+      ]);
+      return;
+    }
+    if (walletBalance < FEE_NAIRA) {
+      Alert.alert('Insufficient wallet',
+        'Balance: ₦' + walletBalance.toLocaleString() + ' · need ₦2,000',
+        [{ text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]);
+      return;
+    }
+    await submitWithMethod('wallet', null);
+  };
+
+  const payWithCard = () => {
+    const err = validate();
+    if (err) { Alert.alert('Missing', err); return; }
+    setPayRef(newRef());
+  };
+
+  const paystackHTML = () => {
+    if (!payRef) return '';
+    return '<html><body style="margin:0;background:#000;">' +
+      '<script src="https://js.paystack.co/v1/inline.js"></script>' +
+      '<script>PaystackPop.setup({' +
+      'key:\'' + PAYSTACK_PUBLIC + '\',' +
+      'email:\'' + (user?.email || 'user@gaia.app') + '\',' +
+      'amount:' + FEE_KOBO + ',' +
+      'currency:\'NGN\',' +
+      'ref:\'' + payRef + '\',' +
+      'callback:function(r){window.ReactNativeWebView.postMessage(JSON.stringify({status:\'success\',reference:r.reference}));},' +
+      'onClose:function(){window.ReactNativeWebView.postMessage(JSON.stringify({status:\'closed\'}));}' +
+      '}).openIframe();</script></body></html>';
+  };
+
+  const onPaystackMessage = async (raw: string) => {
+    try {
+      const msg = JSON.parse(raw);
+      if (msg.status !== 'success') { setPayRef(null); return; }
+      // Wait up to 15s for webhook to mark pending_payments completed
+      for (let i = 0; i < 15; i++) {
+        await new Promise(r => setTimeout(r, 1000));
+        const { data: pp } = await supabase
+          .from('pending_payments')
+          .select('status')
+          .eq('reference', msg.reference)
+          .maybeSingle();
+        if (pp?.status === 'completed') break;
+      }
+      await submitWithMethod('card', msg.reference);
+    } catch (e: any) {
+      Alert.alert('Card verify failed', e.message);
+      setPayRef(null);
+    }
+  };
+
+  // ────────────────────────────────────────────────────────────
+  // RENDER: picker
+  // ────────────────────────────────────────────────────────────
   if (loading) {
+    return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
+  }
+
+  if (!selected) {
+    const filtered = search.trim()
+      ? farmers.filter((f: any) =>
+          ((f.name || '') + ' ' + (f.email || '') + ' ' + (f.phone || ''))
+            .toLowerCase().includes(search.trim().toLowerCase()))
+      : farmers;
+
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={palette.neon} />
+      <View style={styles.container}>
+        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+          <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
+          <Text style={styles.title}>Pick a Farmer</Text>
+          <Text style={styles.sub}>Search the farmers you registered</Text>
+          <TextInput
+            value={search}
+            onChangeText={setSearch}
+            placeholder="Search name, phone, email..."
+            placeholderTextColor={palette.textDim}
+            style={styles.input}
+            autoCapitalize="none"
+          />
+          {filtered.length === 0 ? (
+            <Text style={styles.empty}>No farmers found. Register one first.</Text>
+          ) : null}
+          {filtered.map((f: any) => {
+            const status = f.bucket || 'registered';
+            const color = status === 'approved' ? palette.neon
+                        : status === 'pending' ? '#ffb300'
+                        : status === 'rejected' ? '#ff3b5c' : '#8899a6';
+            return (
+              <Pressable key={f.user_id} onPress={() => pickFarmer(f)} style={styles.personRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.personName} numberOfLines={1}>{f.name || f.email}</Text>
+                  <Text style={styles.personMeta} numberOfLines={1}>
+                    {(f.phone || 'no phone') + ' · ' + (f.state || 'no state')}
+                  </Text>
+                  <Text style={{ fontSize: 10, fontWeight: '900', color, marginTop: 4 }}>
+                    {status.toUpperCase()}
+                  </Text>
+                </View>
+                <Text style={styles.chevron}>›</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
     );
   }
 
-  if (error) {
+  // ────────────────────────────────────────────────────────────
+  // Locked states
+  // ────────────────────────────────────────────────────────────
+  const bucket = selected.bucket || 'registered';
+  if (bucket === 'approved' || bucket === 'pending') {
+    const color = bucket === 'approved' ? palette.neon : '#ffb300';
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorTxt}>{error}</Text>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnTxt}>GO BACK</Text>
-        </Pressable>
+      <View style={styles.container}>
+        <ScrollView contentContainerStyle={styles.scroll}>
+          <Pressable onPress={backToList}><Text style={styles.back}>CHANGE FARMER</Text></Pressable>
+          <Text style={styles.title}>{selected.name}</Text>
+          <Text style={styles.sub}>{selected.email}</Text>
+          <View style={[styles.lockBox, { borderColor: color }]}>
+            <Text style={[styles.lockTitle, { color }]}>
+              {bucket === 'approved' ? 'Farmer Verified ✅' : 'Under Review ⏳'}
+            </Text>
+            <Text style={styles.lockSub}>
+              {bucket === 'approved'
+                ? 'This farmer is fully verified. Fields are locked.'
+                : 'Submitted. Awaiting admin review.'}
+            </Text>
+          </View>
+          <Pressable onPress={backToList} style={styles.cta}>
+            <Text style={styles.ctaTxt}>BACK TO LIST</Text>
+          </Pressable>
+        </ScrollView>
       </View>
     );
   }
 
-  if (!farmer) {
-    return (
-      <View style={styles.center}>
-        <Text style={styles.errorTxt}>Farmer not found</Text>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnTxt}>GO BACK</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
+  // ────────────────────────────────────────────────────────────
+  // Edit form
+  // ────────────────────────────────────────────────────────────
   return (
-    <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
-        <Text style={styles.title}>Verify Farmer</Text>
-        <Text style={styles.sub}>{farmer.full_name || 'Farmer'}</Text>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <Pressable onPress={backToList}><Text style={styles.back}>CHANGE FARMER</Text></Pressable>
+        <Text style={styles.title}>Verify: {selected.name}</Text>
+        <Text style={styles.sub}>{selected.email}</Text>
 
-        <View style={styles.card}>
-          <Text style={styles.cardLbl}>NAME</Text>
-          <Text style={styles.cardVal}>{farmer.full_name || '—'}</Text>
-          <Text style={styles.cardLbl}>PHONE</Text>
-          <Text style={styles.cardVal}>{farmer.phone || '—'}</Text>
-          <Text style={styles.cardLbl}>STATE / LGA</Text>
-          <Text style={styles.cardVal}>{farmer.state || '—'} / {farmer.lga || '—'}</Text>
-          <Text style={styles.cardLbl}>KYC STATUS</Text>
-          <Text style={[styles.cardVal, { color: farmer.kyc_status === 'approved' ? palette.neon : '#ffb300' }]}>
-            {String(farmer.kyc_status || 'unverified').toUpperCase()}
+        <Text style={styles.section}>IDENTITY</Text>
+        <Text style={styles.label}>FULL NAME *</Text>
+        <TextInput value={fullName} onChangeText={setFullName} style={styles.input} placeholderTextColor={palette.textDim} />
+        <Text style={styles.label}>PHONE *</Text>
+        <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>STATE *</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
+          {NIGERIA_STATES.map(s => (
+            <Pressable key={s} onPress={() => { setStateVal(s); setLga(''); }} style={[styles.chip, stateVal === s && styles.chipOn]}>
+              <Text style={[styles.chipTxt, stateVal === s && styles.chipTxtOn]}>{s}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+        <Text style={styles.label}>LGA * ({lgaOptions.length})</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
+          {lgaOptions.map(l => (
+            <Pressable key={l} onPress={() => setLga(l)} style={[styles.chip, lga === l && styles.chipOn]}>
+              <Text style={[styles.chipTxt, lga === l && styles.chipTxtOn]}>{l}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+        <Text style={styles.label}>ADDRESS</Text>
+        <TextInput value={address} onChangeText={setAddress} style={styles.input} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>NIN (11 digits)</Text>
+        <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+        <Text style={styles.label}>BVN (11 digits)</Text>
+        <TextInput value={bvn} onChangeText={setBvn} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>ID TYPE</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
+          {['National ID','License','Passport','Voter Card','NIN Slip'].map(t => (
+            <Pressable key={t} onPress={() => setIdType(t)} style={[styles.chip, idType === t && styles.chipOn]}>
+              <Text style={[styles.chipTxt, idType === t && styles.chipTxtOn]}>{t}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+        <Text style={styles.label}>ID NUMBER</Text>
+        <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>ID PHOTO *</Text>
+        <Pressable onPress={() => pickImage(setIdImage)} style={styles.photoBtn}>
+          {idImage ? <Image source={{ uri: idImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
+        </Pressable>
+        <Text style={styles.label}>SELFIE WITH ID *</Text>
+        <Pressable onPress={() => pickImage(setSelfie)} style={styles.photoBtn}>
+          {selfie ? <Image source={{ uri: selfie }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE SELFIE</Text>}
+        </Pressable>
+
+        <Text style={styles.section}>FARM CATEGORY</Text>
+        {['CROPS','LIVESTOCK','WATER','SERVICES'].map(group => (
+          <View key={group} style={{ marginBottom: 10 }}>
+            <Text style={styles.groupLbl}>{group}</Text>
+            <View style={styles.grid}>
+              {Object.entries(FARMER_CATEGORIES).filter(([_, v]) => v.group === group).map(([cat, v]) => (
+                <Pressable key={cat} onPress={() => { setFarmerCategory(cat); setCrop(v.subs[0]); }}
+                  style={[styles.catTile, farmerCategory === cat && styles.catTileOn]}>
+                  <Text style={{ fontSize: 18 }}>{v.icon}</Text>
+                  <Text style={[styles.catTxt, farmerCategory === cat && { color: '#000' }]} numberOfLines={2}>{cat}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        ))}
+
+        <Text style={styles.label}>PRIMARY ENTERPRISE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {FARMER_CATEGORIES[farmerCategory]?.subs.map(s => (
+            <Pressable key={s} onPress={() => setCrop(s)} style={[styles.chip, crop === s && styles.chipOn]}>
+              <Text style={[styles.chipTxt, crop === s && styles.chipTxtOn]}>{s}</Text>
+            </Pressable>
+          ))}
+        </View>
+        {FARMER_CATEGORIES[farmerCategory]?.countLabel ? (
+          <>
+            <Text style={styles.label}>{FARMER_CATEGORIES[farmerCategory].countLabel!.toUpperCase()}</Text>
+            <TextInput value={enterpriseCount} onChangeText={setEnterpriseCount} keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+          </>
+        ) : null}
+
+        <Text style={styles.label}>FARM SIZE (ACRES) *</Text>
+        <TextInput value={farmSize} onChangeText={setFarmSize} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
+        {farmSize ? <Text style={styles.hint}>{computeFarmScale(parseFloat(farmSize) * 0.4047)}</Text> : null}
+        <Text style={styles.label}>PRECISE HECTARES</Text>
+        <TextInput value={landAreaHectares} onChangeText={setLandAreaHectares} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
+
+        <Text style={styles.label}>LAND TENURE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Owned','Leased','Communal','Cooperative'].map(o => (
+            <Pressable key={o} onPress={() => setLandTenure(o)} style={[styles.chip, landTenure === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, landTenure === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>TITLE DOCUMENT</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['None','C of O','Deed','Survey Plan','Family Land'].map(o => (
+            <Pressable key={o} onPress={() => setTitleType(o)} style={[styles.chip, titleType === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, titleType === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>ORIENTATION</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Stand Alone','Isolated','Contiguous','Both'].map(o => (
+            <Pressable key={o} onPress={() => setFarmOrientation(o)} style={[styles.chip, farmOrientation === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, farmOrientation === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>PRACTICES</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Crop rotation','Land rotation','Organic','Irrigation'].map(o => (
+            <Pressable key={o} onPress={() => toggleArr(practices, setPractices, o)} style={[styles.chip, practices.includes(o) && styles.chipOn]}>
+              <Text style={[styles.chipTxt, practices.includes(o) && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>SEASON</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Rainy','Dry','Both'].map(o => (
+            <Pressable key={o} onPress={() => setSeason(o)} style={[styles.chip, season === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, season === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {isLivestock ? (
+          <>
+            <Text style={styles.section}>LIVESTOCK</Text>
+            <Text style={styles.label}>BREED</Text>
+            <TextInput value={livestockBreed} onChangeText={setLivestockBreed} style={styles.input} placeholderTextColor={palette.textDim} />
+            <Text style={styles.label}>VACCINATION</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+              {['Fully Vaccinated','Partially','Not Vaccinated'].map(o => (
+                <Pressable key={o} onPress={() => setVaccinationStatus(o)} style={[styles.chip, vaccinationStatus === o && styles.chipOn]}>
+                  <Text style={[styles.chipTxt, vaccinationStatus === o && styles.chipTxtOn]}>{o}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </>
+        ) : null}
+
+        <Text style={styles.label}>WATER SOURCE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Rain-fed','Well','Borehole','River','Dam','Irrigation'].map(o => (
+            <Pressable key={o} onPress={() => setWaterSource(o)} style={[styles.chip, waterSource === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, waterSource === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={styles.label}>STORAGE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['None','Granary','Warehouse','Cold Storage'].map(o => (
+            <Pressable key={o} onPress={() => setStorageType(o)} style={[styles.chip, storageType === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, storageType === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={styles.label}>EQUIPMENT</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Tractor','Plough','Water Pump','Sprayer','Motorcycle','Truck','Hand Tools'].map(o => (
+            <Pressable key={o} onPress={() => toggleArr(assets, setAssets, o)} style={[styles.chip, assets.includes(o) && styles.chipOn]}>
+              <Text style={[styles.chipTxt, assets.includes(o) && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.section}>GPS & POLYGON</Text>
+        <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.actionBtn, gpsLat && styles.actionBtnOn]}>
+          {gpsBusy ? <ActivityIndicator color={palette.neon} />
+            : <Text style={styles.actionBtnTxt}>
+                {gpsLat ? '📍 ' + gpsLat.toFixed(5) + ', ' + gpsLng?.toFixed(5) : '📍 CAPTURE FARM GPS *'}
+              </Text>}
+        </Pressable>
+        <Pressable onPress={() => router.push(('/farm-mapping?farmerId=' + selected.user_id) as any)}
+          style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
+          <Text style={[styles.actionBtnTxt, { color: '#b388ff' }]}>🗺️ DRAW FARM POLYGON</Text>
+        </Pressable>
+
+        <Text style={styles.label}>{assetName.toUpperCase()} PHOTO *</Text>
+        <Pressable onPress={() => pickImage(setAssetPhoto)} style={styles.photoBtn}>
+          {assetPhoto ? <Image source={{ uri: assetPhoto }} style={styles.photo} />
+            : <Text style={styles.photoTxt}>📸 TAKE {assetName.toUpperCase()} PHOTO</Text>}
+        </Pressable>
+
+        <View style={styles.feeBox}>
+          <Text style={styles.feeLbl}>VERIFICATION FEE</Text>
+          <Text style={styles.feeVal}>₦{FEE_NAIRA.toLocaleString()}</Text>
+          <Text style={styles.feeSub}>
+            {walletSource === 'none' ? 'No wallet — top up from profile'
+              : walletSource === 'agent' ? 'Agent wallet: ₦' + walletBalance.toLocaleString()
+              : 'Farmer wallet: ₦' + walletBalance.toLocaleString()}
           </Text>
         </View>
 
-        <Pressable onPress={() => router.push(`/farm-mapping?farmerId=${farmer.user_id}` as any)} style={styles.cta}>
-          <Text style={styles.ctaTxt}>DRAW FARM POLYGON</Text>
+        <Pressable onPress={payWithWallet} disabled={busy}
+          style={[styles.cta, { marginTop: 20 }, busy && { opacity: 0.5 }]}>
+          {busy ? <ActivityIndicator color="#000" />
+            : <Text style={styles.ctaTxt}>💳 PAY ₦2,000 FROM WALLET (₦{walletBalance.toLocaleString()})</Text>}
+        </Pressable>
+        <Pressable onPress={payWithCard} disabled={busy}
+          style={[styles.cta, { backgroundColor: '#3b82f6', marginTop: 10 }, busy && { opacity: 0.5 }]}>
+          {busy ? <ActivityIndicator color="#fff" />
+            : <Text style={[styles.ctaTxt, { color: '#fff' }]}>💰 PAY ₦2,000 WITH CARD</Text>}
         </Pressable>
 
-        <Pressable onPress={() => router.push('/wallet' as any)} style={[styles.cta, { backgroundColor: '#3b82f6', marginTop: 10 }]}>
-          <Text style={[styles.ctaTxt, { color: '#fff' }]}>TOP UP WALLET</Text>
-        </Pressable>
-
-        <View style={{ height: 60 }} />
+        <View style={{ height: 80 }} />
       </ScrollView>
-    </View>
+
+      <Modal visible={!!payRef} animationType="slide" onRequestClose={() => setPayRef(null)}>
+        <View style={{ flex: 1, backgroundColor: '#000' }}>
+          {payRef ? (
+            <WebView originWhitelist={['*']} source={{ html: paystackHTML() }}
+              onMessage={(e) => onPaystackMessage(e.nativeEvent.data)}
+              javaScriptEnabled domStorageEnabled startInLoadingState />
+          ) : null}
+        </View>
+      </Modal>
+    </KeyboardAvoidingView>
   );
 }
 
 const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian, padding: 20 },
-  errorTxt: { fontSize: 14, color: '#ff3b5c', fontWeight: '800', textAlign: 'center', marginBottom: 20 },
-  backBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: p.neon },
-  backBtnTxt: { fontSize: 12, fontWeight: '900', color: p.neon, letterSpacing: 1 },
-  scroll: { padding: 20, paddingTop: 60, paddingBottom: 60 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian },
+  scroll: { padding: 20, paddingTop: 60, paddingBottom: 80 },
   back: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginBottom: 12 },
-  title: { fontSize: 26, fontWeight: '900', color: p.text },
-  sub: { fontSize: 13, color: p.textMuted, marginTop: 4, marginBottom: 20 },
-  card: { backgroundColor: p.surface, padding: 20, borderRadius: 16, borderWidth: 1, borderColor: p.border, marginBottom: 20 },
-  cardLbl: { fontSize: 10, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginTop: 12 },
-  cardVal: { fontSize: 15, fontWeight: '800', color: p.text, marginTop: 4 },
-  cta: { backgroundColor: p.neon, paddingVertical: 16, borderRadius: 12, alignItems: 'center' },
-  ctaTxt: { fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  title: { fontSize: 26, fontWeight: '900', color: p.text, letterSpacing: -1 },
+  sub: { fontSize: 12, color: p.textMuted, marginTop: 4, marginBottom: 16 },
+  section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: p.neon, marginTop: 24, marginBottom: 12 },
+  groupLbl: { fontSize: 10, fontWeight: '900', color: '#666', letterSpacing: 1.5, marginBottom: 6 },
+  label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginTop: 14, marginBottom: 6 },
+  input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15, marginBottom: 4 },
+  hint: { fontSize: 12, fontWeight: '800', color: p.neon, marginBottom: 8 },
+  empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', padding: 40, fontStyle: 'italic' },
+  personRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
+  personName: { fontSize: 14, fontWeight: '800', color: p.text },
+  personMeta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
+  chevron: { fontSize: 22, color: p.textDim },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
+  chipOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.12)' },
+  chipTxt: { fontSize: 11, fontWeight: '700', color: p.textDim },
+  chipTxtOn: { color: p.neon },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  catTile: { width: '31%', padding: 10, borderRadius: 8, backgroundColor: p.surface, alignItems: 'center', marginBottom: 4 },
+  catTileOn: { backgroundColor: p.neon },
+  catTxt: { fontSize: 9, fontWeight: '800', color: p.textDim, marginTop: 2, textAlign: 'center' },
+  photoBtn: { padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: p.neon, borderStyle: 'dashed', alignItems: 'center', backgroundColor: 'rgba(0,255,136,0.05)', marginBottom: 10 },
+  photo: { width: '100%', height: 140, borderRadius: 8 },
+  photoTxt: { color: p.neon, fontWeight: '900', fontSize: 12, letterSpacing: 1 },
+  actionBtn: { padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: '#00ff88', alignItems: 'center', marginBottom: 10 },
+  actionBtnOn: { backgroundColor: 'rgba(0,255,136,0.2)' },
+  actionBtnTxt: { color: '#00ff88', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
+  feeBox: { padding: 16, borderRadius: 14, backgroundColor: 'rgba(0,255,136,0.06)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', marginTop: 20, alignItems: 'center' },
+  feeLbl: { fontSize: 10, fontWeight: '900', letterSpacing: 2, color: p.textMuted },
+  feeVal: { fontSize: 32, fontWeight: '900', color: '#00ff88', marginTop: 4 },
+  feeSub: { fontSize: 11, color: p.textMuted, marginTop: 6, textAlign: 'center' },
+  cta: { padding: 18, borderRadius: 14, backgroundColor: p.neon, alignItems: 'center' },
+  ctaTxt: { fontSize: 12, fontWeight: '900', color: p.obsidian, letterSpacing: 1 },
+  lockBox: { padding: 24, borderRadius: 20, backgroundColor: p.surface, borderWidth: 2, alignItems: 'center', marginTop: 20 },
+  lockTitle: { fontSize: 22, fontWeight: '900' },
+  lockSub: { fontSize: 13, color: p.textMuted, marginTop: 8, textAlign: 'center', lineHeight: 20 },
 });
