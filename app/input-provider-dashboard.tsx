@@ -18,8 +18,8 @@ const TIERS = {
   enterprise: { name: 'Enterprise', price: 75000 },
 };
 const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
-const GREEN = '#36E982';
-const PURPLE = '#B388FF';
+const GREEN = '#16A34A';
+const PURPLE = '#7C3AED';
 
 export default function InputProviderDashboard() {
   const router = useRouter();
@@ -205,7 +205,7 @@ export default function InputProviderDashboard() {
     } finally { setAdding(false); }
   };
 
-  if (busy) return <View style={styles.loading}><StatusBar barStyle="light-content" /><ActivityIndicator color={GREEN} size="large" /><Text style={styles.loadingText}>Loading your business...</Text></View>;
+  if (busy) return <View style={styles.loading}><StatusBar barStyle="dark-content" /><ActivityIndicator color={GREEN} size="large" /><Text style={styles.loadingText}>Loading your business...</Text></View>;
 
   if (!provider) return (
     <View style={styles.loading}>
@@ -217,7 +217,7 @@ export default function InputProviderDashboard() {
 
   const payHtml = payRef ? `
     <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-    <body style="margin:0;background:#070B10;color:white;font-family:Arial">
+    <body style="margin:0;background:#FFFFFF;color:#0F172A;font-family:Arial">
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script>
       const handler = PaystackPop.setup({
@@ -231,7 +231,7 @@ export default function InputProviderDashboard() {
 
   if (!provider.onboarding_fee_paid) return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <ScrollView contentContainerStyle={styles.paywall}>
         <Text style={styles.kicker}>GAIA INPUT PROVIDER</Text>
         <Text style={styles.pageTitle}>Launch your{'\n'}agri-input business.</Text>
@@ -249,7 +249,7 @@ export default function InputProviderDashboard() {
         <Text style={styles.secureNote}>Payments are processed securely. Subscription activation requires server-side payment verification.</Text>
       </ScrollView>
       <Modal visible={!!payRef} animationType="slide" onRequestClose={() => setPayRef(null)}>
-        <View style={{ flex: 1, backgroundColor: '#070B10' }}>
+        <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
           <Pressable onPress={() => setPayRef(null)} style={{ padding: 18 }}><Text style={{ color: GREEN, fontWeight: '900' }}>CLOSE PAYMENT</Text></Pressable>
           {!!payRef && <WebView source={{ html: payHtml }} onMessage={e => onPayMsg(e.nativeEvent.data)} javaScriptEnabled domStorageEnabled originWhitelist={['https://*', 'about:blank']} style={{ flex: 1 }} />}
         </View>
@@ -257,8 +257,8 @@ export default function InputProviderDashboard() {
       <Modal visible={showPin} animationType="slide" transparent onRequestClose={() => setShowPin(false)}>
         <View style={styles.modalBackdrop}><View style={styles.pinSheet}>
           <Text style={styles.modalTitle}>Authorize wallet payment</Text><Text style={styles.muted}>Enter your 4-digit GAIA wallet PIN.</Text>
-          <TextInput value={pin} onChangeText={setPin} secureTextEntry keyboardType="number-pad" maxLength={4} style={styles.input} placeholder="••••" placeholderTextColor="#718078" />
-          <Pressable onPress={confirmPin} disabled={pinBusy} style={styles.primaryButton}>{pinBusy ? <ActivityIndicator color="#04130A" /> : <Text style={styles.primaryButtonText}>AUTHORIZE {money(tierData.price)}</Text>}</Pressable>
+          <TextInput value={pin} onChangeText={setPin} secureTextEntry keyboardType="number-pad" maxLength={4} style={styles.input} placeholder="••••" placeholderTextColor="#94A3B8" />
+          <Pressable onPress={confirmPin} disabled={pinBusy} style={styles.primaryButton}>{pinBusy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryButtonText}>AUTHORIZE {money(tierData.price)}</Text>}</Pressable>
           <Pressable onPress={() => setShowPin(false)}><Text style={styles.cancelText}>Cancel</Text></Pressable>
         </View></View>
       </Modal>
@@ -270,7 +270,7 @@ export default function InputProviderDashboard() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <ScrollView contentContainerStyle={styles.dashboardScroll} showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={GREEN} />}>
         <View style={styles.header}>
@@ -331,18 +331,18 @@ export default function InputProviderDashboard() {
         <View style={styles.modalRoot}>
           <View style={styles.modalHeader}><View><Text style={styles.kicker}>CATALOGUE MANAGEMENT</Text><Text style={styles.modalTitle}>New product</Text></View><Pressable onPress={() => !adding && setShowAdd(false)}><Text style={styles.close}>×</Text></Pressable></View>
           <ScrollView contentContainerStyle={styles.formContent} keyboardShouldPersistTaps="handled">
-            <Text style={styles.label}>PRODUCT NAME</Text><TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. NPK 15-15-15 Fertilizer" placeholderTextColor="#718078" />
+            <Text style={styles.label}>PRODUCT NAME</Text><TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. NPK 15-15-15 Fertilizer" placeholderTextColor="#94A3B8" />
             <Text style={styles.label}>CATEGORY</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
               {INPUT_CATEGORIES.map(c => <Pressable key={c.key} onPress={() => setCategory(c.key)} style={[styles.chip, category === c.key && styles.chipOn]}><Text style={[styles.chipText, category === c.key && styles.chipTextOn]}>{c.emoji} {c.label}</Text></Pressable>)}
             </ScrollView>
-            <View style={styles.formRow}><View style={{ flex: 1 }}><Text style={styles.label}>PRICE (₦)</Text><TextInput value={price} onChangeText={setPrice} keyboardType="decimal-pad" style={styles.input} placeholder="25000" placeholderTextColor="#718078" /></View><View style={{ flex: 1 }}><Text style={styles.label}>UNIT</Text><TextInput value={unit} onChangeText={setUnit} style={styles.input} placeholder="kg, bag..." placeholderTextColor="#718078" /></View></View>
-            <Text style={styles.label}>AVAILABLE QUANTITY</Text><TextInput value={stock} onChangeText={setStock} keyboardType="decimal-pad" style={styles.input} placeholder="100" placeholderTextColor="#718078" />
-            <Text style={styles.label}>DESCRIPTION</Text><TextInput value={desc} onChangeText={setDesc} multiline style={[styles.input, styles.multiline]} placeholder="Describe quality, packaging and specifications..." placeholderTextColor="#718078" />
-            <Text style={styles.label}>APPLICATION / RECOMMENDATIONS</Text><TextInput value={application} onChangeText={setApplication} multiline style={[styles.input, styles.multiline]} placeholder="How should farmers use this product?" placeholderTextColor="#718078" />
+            <View style={styles.formRow}><View style={{ flex: 1 }}><Text style={styles.label}>PRICE (₦)</Text><TextInput value={price} onChangeText={setPrice} keyboardType="decimal-pad" style={styles.input} placeholder="25000" placeholderTextColor="#94A3B8" /></View><View style={{ flex: 1 }}><Text style={styles.label}>UNIT</Text><TextInput value={unit} onChangeText={setUnit} style={styles.input} placeholder="kg, bag..." placeholderTextColor="#94A3B8" /></View></View>
+            <Text style={styles.label}>AVAILABLE QUANTITY</Text><TextInput value={stock} onChangeText={setStock} keyboardType="decimal-pad" style={styles.input} placeholder="100" placeholderTextColor="#94A3B8" />
+            <Text style={styles.label}>DESCRIPTION</Text><TextInput value={desc} onChangeText={setDesc} multiline style={[styles.input, styles.multiline]} placeholder="Describe quality, packaging and specifications..." placeholderTextColor="#94A3B8" />
+            <Text style={styles.label}>APPLICATION / RECOMMENDATIONS</Text><TextInput value={application} onChangeText={setApplication} multiline style={[styles.input, styles.multiline]} placeholder="How should farmers use this product?" placeholderTextColor="#94A3B8" />
             <Pressable onPress={pickMedia} style={styles.mediaPicker}><Text style={styles.mediaIcon}>▧</Text><View style={{ flex: 1 }}><Text style={styles.mediaTitle}>Add product media</Text><Text style={styles.muted}>{images.length}/20 images · {video ? '1 video selected' : 'No video selected'}</Text></View><Text style={styles.mediaAction}>SELECT</Text></Pressable>
             {!!images.length && <ScrollView horizontal contentContainerStyle={{ gap: 8, marginTop: 10 }}>{images.map((uri, i) => <Image key={`${uri}-${i}`} source={{ uri }} style={styles.preview} />)}</ScrollView>}
-            <Pressable onPress={addProduct} disabled={adding} style={[styles.primaryButton, adding && { opacity: .65 }]}>{adding ? <ActivityIndicator color="#04130A" /> : <Text style={styles.primaryButtonText}>PUBLISH PRODUCT  ↗</Text>}</Pressable>
+            <Pressable onPress={addProduct} disabled={adding} style={[styles.primaryButton, adding && { opacity: .65 }]}>{adding ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryButtonText}>PUBLISH PRODUCT  ↗</Text>}</Pressable>
             <View style={{ height: 35 }} />
           </ScrollView>
         </View>
@@ -351,8 +351,8 @@ export default function InputProviderDashboard() {
       <Modal visible={showPin} animationType="slide" transparent onRequestClose={() => setShowPin(false)}>
         <View style={styles.modalBackdrop}><View style={styles.pinSheet}>
           <Text style={styles.modalTitle}>Authorize wallet payment</Text><Text style={styles.muted}>Enter your 4-digit GAIA wallet PIN.</Text>
-          <TextInput value={pin} onChangeText={setPin} secureTextEntry keyboardType="number-pad" maxLength={4} style={styles.input} placeholder="••••" placeholderTextColor="#718078" />
-          <Pressable onPress={confirmPin} disabled={pinBusy} style={styles.primaryButton}>{pinBusy ? <ActivityIndicator color="#04130A" /> : <Text style={styles.primaryButtonText}>AUTHORIZE {money(tierData.price)}</Text>}</Pressable>
+          <TextInput value={pin} onChangeText={setPin} secureTextEntry keyboardType="number-pad" maxLength={4} style={styles.input} placeholder="••••" placeholderTextColor="#94A3B8" />
+          <Pressable onPress={confirmPin} disabled={pinBusy} style={styles.primaryButton}>{pinBusy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryButtonText}>AUTHORIZE {money(tierData.price)}</Text>}</Pressable>
           <Pressable onPress={() => setShowPin(false)}><Text style={styles.cancelText}>Cancel</Text></Pressable>
         </View></View>
       </Modal>
@@ -361,97 +361,97 @@ export default function InputProviderDashboard() {
 }
 
 const createStyles = (p: any) => StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#070B10' },
-  loading: { flex: 1, backgroundColor: '#070B10', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  loadingText: { color: '#91A39A', marginTop: 14, fontSize: 12 },
-  logo: { color: '#F4FFF8', fontSize: 27, fontWeight: '900', letterSpacing: -1 },
-  noProvider: { color: '#A5B5AC', textAlign: 'center', marginVertical: 20, lineHeight: 20 },
+  container: { flex: 1, backgroundColor: '#F6F8FB' },
+  loading: { flex: 1, backgroundColor: '#F6F8FB', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  loadingText: { color: '#64748B', marginTop: 14, fontSize: 12 },
+  logo: { color: '#0F172A', fontSize: 27, fontWeight: '900', letterSpacing: -1 },
+  noProvider: { color: '#64748B', textAlign: 'center', marginVertical: 20, lineHeight: 20 },
   dashboardScroll: { paddingTop: 58, paddingHorizontal: 17 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 19 },
   kicker: { color: GREEN, fontSize: 8, fontWeight: '900', letterSpacing: 2 },
-  avatar: { width: 43, height: 43, borderRadius: 15, backgroundColor: '#173D2A', borderWidth: 1, borderColor: GREEN, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: '#D9FFE6', fontWeight: '900', fontSize: 19 },
-  statusBanner: { backgroundColor: '#10271A', borderWidth: 1, borderColor: '#276B42', padding: 14, borderRadius: 15, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  avatar: { width: 43, height: 43, borderRadius: 15, backgroundColor: '#DCFCE7', borderWidth: 1, borderColor: GREEN, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { color: '#166534', fontWeight: '900', fontSize: 19 },
+  statusBanner: { backgroundColor: '#DCFCE7', borderWidth: 1, borderColor: '#86EFAC', padding: 14, borderRadius: 15, flexDirection: 'row', alignItems: 'center', gap: 10 },
   statusDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: GREEN },
-  statusTitle: { color: '#F2FFF6', fontWeight: '900', fontSize: 12 },
-  statusSub: { color: '#8EAA98', fontSize: 10, marginTop: 3 },
+  statusTitle: { color: '#0F172A', fontWeight: '900', fontSize: 12 },
+  statusSub: { color: '#15803D', fontSize: 10, marginTop: 3 },
   statusCheck: { color: GREEN, fontSize: 20, fontWeight: '900' },
-  heroCard: { marginTop: 15, borderRadius: 20, padding: 20, backgroundColor: '#161128', borderWidth: 1, borderColor: '#7650B2', overflow: 'hidden' },
-  heroGlow: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: '#482778', opacity: .32, right: -50, top: -75 },
-  heroKicker: { color: '#C5A5FF', fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
-  businessName: { color: '#FFFFFF', fontSize: 25, fontWeight: '900', marginTop: 12, maxWidth: '90%' },
-  heroCaption: { color: '#C2B6D7', fontSize: 11, marginTop: 5 },
+  heroCard: { marginTop: 15, borderRadius: 20, padding: 20, backgroundColor: '#F5F3FF', borderWidth: 1, borderColor: '#A78BFA', overflow: 'hidden' },
+  heroGlow: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: '#DDD6FE', opacity: .55, right: -50, top: -75 },
+  heroKicker: { color: PURPLE, fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
+  businessName: { color: '#1E1B4B', fontSize: 25, fontWeight: '900', marginTop: 12, maxWidth: '90%' },
+  heroCaption: { color: '#4C1D95', fontSize: 11, marginTop: 5 },
   heroFooter: { flexDirection: 'row', gap: 18, marginTop: 22 },
-  heroTier: { color: '#D7C0FF', fontSize: 8, fontWeight: '900', letterSpacing: .8 },
+  heroTier: { color: PURPLE, fontSize: 8, fontWeight: '900', letterSpacing: .8 },
   heroVerified: { color: GREEN, fontSize: 8, fontWeight: '900', letterSpacing: .8 },
   statsRow: { flexDirection: 'row', gap: 9, marginTop: 13 },
-  statCard: { flex: 1, minHeight: 103, backgroundColor: '#101820', borderWidth: 1, borderColor: '#263642', borderRadius: 15, padding: 11 },
-  statIcon: { color: '#48E98B', fontSize: 18, fontWeight: '900' },
-  statValue: { color: '#FFFFFF', fontSize: 17, fontWeight: '900', marginTop: 8 },
-  statLabel: { color: '#8FA39A', fontSize: 9, marginTop: 3 },
+  statCard: { flex: 1, minHeight: 103, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 15, padding: 11 },
+  statIcon: { color: GREEN, fontSize: 18, fontWeight: '900' },
+  statValue: { color: '#0F172A', fontSize: 17, fontWeight: '900', marginTop: 8 },
+  statLabel: { color: '#64748B', fontSize: 9, marginTop: 3 },
   sectionHeader: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 27, marginBottom: 12 },
-  sectionTitle: { color: '#F4FFF8', fontSize: 20, fontWeight: '900', marginTop: 4, letterSpacing: -.5 },
+  sectionTitle: { color: '#0F172A', fontSize: 20, fontWeight: '900', marginTop: 4, letterSpacing: -.5 },
   addButton: { borderWidth: 1, borderColor: GREEN, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 9 },
   addButtonText: { color: GREEN, fontSize: 9, fontWeight: '900' },
-  emptyCard: { backgroundColor: '#101820', borderWidth: 1, borderColor: '#263642', borderRadius: 15, padding: 17 },
-  emptyTitle: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', marginBottom: 6 },
-  muted: { color: '#91A39A', fontSize: 10, lineHeight: 16 },
+  emptyCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 15, padding: 17 },
+  emptyTitle: { color: '#0F172A', fontSize: 14, fontWeight: '900', marginBottom: 6 },
+  muted: { color: '#64748B', fontSize: 10, lineHeight: 16 },
   emptyLink: { color: GREEN, fontSize: 11, fontWeight: '900', marginTop: 12 },
   productList: { gap: 8 },
-  productRow: { backgroundColor: '#101820', borderWidth: 1, borderColor: '#263642', borderRadius: 14, padding: 11, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  productEmoji: { width: 47, height: 47, borderRadius: 12, backgroundColor: '#1A2A21', alignItems: 'center', justifyContent: 'center' },
-  productName: { color: '#F2FFF6', fontSize: 12, fontWeight: '900' },
-  productMeta: { color: '#91A39A', fontSize: 10, marginTop: 5 },
-  activeBadge: { backgroundColor: '#123D28', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 5 },
+  productRow: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 14, padding: 11, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  productEmoji: { width: 47, height: 47, borderRadius: 12, backgroundColor: '#F0FDF4', alignItems: 'center', justifyContent: 'center' },
+  productName: { color: '#0F172A', fontSize: 12, fontWeight: '900' },
+  productMeta: { color: '#64748B', fontSize: 10, marginTop: 5 },
+  activeBadge: { backgroundColor: '#DCFCE7', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 5 },
   activeBadgeText: { color: GREEN, fontSize: 7, fontWeight: '900' },
-  escrowCount: { color: '#D5B1FF', fontSize: 8, fontWeight: '900' },
-  orderCard: { backgroundColor: '#101820', borderWidth: 1, borderColor: '#263642', borderRadius: 14, padding: 14, marginBottom: 8 },
+  escrowCount: { color: PURPLE, fontSize: 8, fontWeight: '900' },
+  orderCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 14, padding: 14, marginBottom: 8 },
   orderTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  orderName: { color: '#F3FFF7', fontSize: 12, fontWeight: '900', flex: 1 },
+  orderName: { color: '#0F172A', fontSize: 12, fontWeight: '900', flex: 1 },
   orderStatus: { fontSize: 8, fontWeight: '900' },
-  statusGreen: { color: GREEN }, statusAmber: { color: '#FFC857' },
-  orderTotal: { color: '#FFFFFF', fontSize: 19, fontWeight: '900', marginTop: 10 },
-  orderMeta: { color: '#849A8D', fontSize: 9, marginTop: 3 },
-  shipButton: { backgroundColor: '#B388FF', borderRadius: 9, padding: 11, alignItems: 'center', marginTop: 12 },
-  shipButtonText: { color: '#160B25', fontSize: 9, fontWeight: '900', letterSpacing: .8 },
-  upgradeCard: { marginTop: 18, padding: 17, borderRadius: 16, backgroundColor: '#19152A', borderWidth: 1, borderColor: '#65459A' },
-  upgradeKicker: { color: '#C5A5FF', fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
-  upgradeTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '900', marginTop: 7 },
-  upgradeCopy: { color: '#AFA2C3', fontSize: 10, lineHeight: 16, marginTop: 5 },
+  statusGreen: { color: GREEN }, statusAmber: { color: '#D97706' },
+  orderTotal: { color: '#0F172A', fontSize: 19, fontWeight: '900', marginTop: 10 },
+  orderMeta: { color: '#94A3B8', fontSize: 9, marginTop: 3 },
+  shipButton: { backgroundColor: PURPLE, borderRadius: 9, padding: 11, alignItems: 'center', marginTop: 12 },
+  shipButtonText: { color: '#FFFFFF', fontSize: 9, fontWeight: '900', letterSpacing: .8 },
+  upgradeCard: { marginTop: 18, padding: 17, borderRadius: 16, backgroundColor: '#FAF5FF', borderWidth: 1, borderColor: '#C4B5FD' },
+  upgradeKicker: { color: PURPLE, fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
+  upgradeTitle: { color: '#0F172A', fontSize: 17, fontWeight: '900', marginTop: 7 },
+  upgradeCopy: { color: '#64748B', fontSize: 10, lineHeight: 16, marginTop: 5 },
   paywall: { padding: 22, paddingTop: 85, flexGrow: 1 },
-  pageTitle: { color: '#FFFFFF', fontSize: 34, fontWeight: '900', lineHeight: 38, marginTop: 13 },
-  planCard: { backgroundColor: '#131A23', borderWidth: 1, borderColor: '#7954B6', borderRadius: 21, padding: 22, marginTop: 27 },
+  pageTitle: { color: '#0F172A', fontSize: 34, fontWeight: '900', lineHeight: 38, marginTop: 13 },
+  planCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#C4B5FD', borderRadius: 21, padding: 22, marginTop: 27 },
   planTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  planTag: { color: '#8FA39A', fontSize: 8, fontWeight: '900', letterSpacing: 1.4 },
-  planBadge: { color: '#D3B8FF', fontSize: 9, fontWeight: '900' },
-  planPrice: { color: '#FFFFFF', fontSize: 34, fontWeight: '900', marginTop: 20 },
-  planPeriod: { color: '#9AA9A1', fontSize: 12, fontWeight: '600' },
-  divider: { height: 1, backgroundColor: '#29333F', marginVertical: 18 },
-  benefit: { color: '#D7E4DB', fontSize: 11, marginBottom: 12 },
+  planTag: { color: '#64748B', fontSize: 8, fontWeight: '900', letterSpacing: 1.4 },
+  planBadge: { color: PURPLE, fontSize: 9, fontWeight: '900' },
+  planPrice: { color: '#0F172A', fontSize: 34, fontWeight: '900', marginTop: 20 },
+  planPeriod: { color: '#64748B', fontSize: 12, fontWeight: '600' },
+  divider: { height: 1, backgroundColor: '#E2E8F0', marginVertical: 18 },
+  benefit: { color: '#334155', fontSize: 11, marginBottom: 12 },
   primaryButton: { backgroundColor: GREEN, borderRadius: 12, padding: 15, alignItems: 'center', justifyContent: 'center', marginTop: 18, minHeight: 49 },
-  primaryButtonText: { color: '#04130A', fontSize: 10, fontWeight: '900', letterSpacing: .8 },
-  secondaryButton: { borderWidth: 1, borderColor: '#7B57B7', borderRadius: 12, padding: 14, alignItems: 'center', marginTop: 10 },
-  secondaryButtonText: { color: '#D4B9FF', fontSize: 10, fontWeight: '900' },
-  secureNote: { color: '#718078', fontSize: 9, textAlign: 'center', lineHeight: 15, marginTop: 16 },
-  modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,.78)', justifyContent: 'flex-end' },
-  pinSheet: { backgroundColor: '#101820', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 38 },
-  modalTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', marginBottom: 7 },
-  input: { backgroundColor: '#0B1118', borderWidth: 1, borderColor: '#344351', borderRadius: 11, padding: 14, color: '#FFFFFF', marginTop: 8, fontSize: 13 },
-  cancelText: { color: '#A8B6AE', textAlign: 'center', marginTop: 17, fontSize: 11 },
-  modalRoot: { flex: 1, backgroundColor: '#070B10', paddingTop: 55 },
-  modalHeader: { paddingHorizontal: 20, paddingBottom: 15, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#25313A' },
-  close: { color: '#FFFFFF', fontSize: 30, paddingHorizontal: 5 },
+  primaryButtonText: { color: '#FFFFFF', fontSize: 10, fontWeight: '900', letterSpacing: .8 },
+  secondaryButton: { borderWidth: 1, borderColor: PURPLE, borderRadius: 12, padding: 14, alignItems: 'center', marginTop: 10 },
+  secondaryButtonText: { color: PURPLE, fontSize: 10, fontWeight: '900' },
+  secureNote: { color: '#94A3B8', fontSize: 9, textAlign: 'center', lineHeight: 15, marginTop: 16 },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,.55)', justifyContent: 'flex-end' },
+  pinSheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 38 },
+  modalTitle: { color: '#0F172A', fontSize: 20, fontWeight: '900', marginBottom: 7 },
+  input: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 11, padding: 14, color: '#0F172A', marginTop: 8, fontSize: 13 },
+  cancelText: { color: '#64748B', textAlign: 'center', marginTop: 17, fontSize: 11 },
+  modalRoot: { flex: 1, backgroundColor: '#F6F8FB', paddingTop: 55 },
+  modalHeader: { paddingHorizontal: 20, paddingBottom: 15, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#E2E8F0' },
+  close: { color: '#0F172A', fontSize: 30, paddingHorizontal: 5 },
   formContent: { padding: 20 },
-  label: { color: '#8FA39A', fontSize: 8, fontWeight: '900', letterSpacing: 1.3, marginTop: 16, marginBottom: 5 },
+  label: { color: '#64748B', fontSize: 8, fontWeight: '900', letterSpacing: 1.3, marginTop: 16, marginBottom: 5 },
   multiline: { height: 85, textAlignVertical: 'top' },
   formRow: { flexDirection: 'row', gap: 10 },
-  chip: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: 9, backgroundColor: '#111A22', borderWidth: 1, borderColor: '#2B3945' },
-  chipOn: { backgroundColor: '#20203A', borderColor: PURPLE },
-  chipText: { color: '#9EADA5', fontSize: 10, fontWeight: '700' },
-  chipTextOn: { color: '#D7C1FF' },
-  mediaPicker: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 13, backgroundColor: '#111A22', borderWidth: 1, borderColor: '#344351', marginTop: 19 },
+  chip: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: 9, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0' },
+  chipOn: { backgroundColor: '#F5F3FF', borderColor: PURPLE },
+  chipText: { color: '#64748B', fontSize: 10, fontWeight: '700' },
+  chipTextOn: { color: PURPLE },
+  mediaPicker: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', marginTop: 19 },
   mediaIcon: { color: GREEN, fontSize: 25 },
-  mediaTitle: { color: '#FFFFFF', fontSize: 11, fontWeight: '900', marginBottom: 4 },
+  mediaTitle: { color: '#0F172A', fontSize: 11, fontWeight: '900', marginBottom: 4 },
   mediaAction: { color: GREEN, fontSize: 9, fontWeight: '900' },
-  preview: { width: 65, height: 65, borderRadius: 9, backgroundColor: '#1A2830' },
+  preview: { width: 65, height: 65, borderRadius: 9, backgroundColor: '#F1F5F9' },
 });
