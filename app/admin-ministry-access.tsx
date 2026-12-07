@@ -144,7 +144,7 @@ export default function AdminMinistryAccess() {
             <Text style={styles.title}>Grant Ministry Access</Text>
 
             <Text style={styles.label}>EMAIL *</Text>
-            <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" style={styles.input} placeholderTextColor={palette.textDim} placeholder="user@ministry.gov.ng" />
+            <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" style={styles.input} placeholderTextColor={palette.textMuted} placeholder="user@ministry.gov.ng" />
 
             <Text style={styles.label}>LEVEL *</Text>
             {LEVELS.map(l => (
@@ -171,7 +171,7 @@ export default function AdminMinistryAccess() {
             ) : null}
 
             <Text style={styles.label}>ORGANIZATION</Text>
-            <TextInput value={org} onChangeText={setOrg} style={styles.input} placeholderTextColor={palette.textDim} placeholder="Federal Ministry of Agriculture" />
+            <TextInput value={org} onChangeText={setOrg} style={styles.input} placeholderTextColor={palette.textMuted} placeholder="Federal Ministry of Agriculture" />
 
             <Pressable onPress={submit} disabled={granting} style={[styles.cta, granting && { opacity: 0.5 }]}>
               {granting ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>GRANT ACCESS</Text>}
@@ -207,7 +207,7 @@ const createStyles = (p: any) => StyleSheet.create({
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.95)' },
   modalSheet: { backgroundColor: p.obsidian, padding: 20, paddingTop: 60, flex: 1 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 16, marginBottom: 8, letterSpacing: 1 },
-  input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 15 },
+  input: { padding: 14, borderRadius: 12, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 15 },
   levelOpt: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1.5, borderColor: p.border, backgroundColor: p.surface, marginBottom: 8 },
   levelOptOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.08)' },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: p.border },

@@ -361,7 +361,7 @@ export default function AdminSellerVerify() {
         <View style={styles.modalBgCenter}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Reject verification</Text>
-            <TextInput value={rejectReason} onChangeText={setRejectReason} multiline placeholder="Reason shown to seller…" placeholderTextColor={palette.textDim} style={styles.notesInput} />
+            <TextInput value={rejectReason} onChangeText={setRejectReason} multiline placeholder="Reason shown to seller…" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
               <Pressable onPress={() => setRejectModal(null)} style={[styles.bigBtn, { borderColor: palette.border }]}>
                 <Text style={[styles.bigBtnTxt, { color: palette.text }]}>CANCEL</Text>
@@ -383,18 +383,18 @@ export default function AdminSellerVerify() {
             <Text style={styles.cardMeta}>{inspectionForm?.legal_name}</Text>
 
             <Text style={styles.label}>INSPECTION DATE</Text>
-            <TextInput value={insForm.date} onChangeText={d => setInsForm(s => ({ ...s, date: d }))} style={styles.input} placeholder="YYYY-MM-DD" placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.date} onChangeText={d => setInsForm(s => ({ ...s, date: d }))} style={styles.input} placeholder="YYYY-MM-DD" placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>INSPECTOR 1 NAME *</Text>
-            <TextInput value={insForm.inspector1} onChangeText={v => setInsForm(s => ({ ...s, inspector1: v }))} style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.inspector1} onChangeText={v => setInsForm(s => ({ ...s, inspector1: v }))} style={styles.input} placeholderTextColor={palette.textMuted} />
             <Text style={styles.label}>INSPECTOR 1 PHONE</Text>
-            <TextInput value={insForm.inspector1Phone} onChangeText={v => setInsForm(s => ({ ...s, inspector1Phone: v }))} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.inspector1Phone} onChangeText={v => setInsForm(s => ({ ...s, inspector1Phone: v }))} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>INSPECTOR 2 NAME (for organic)</Text>
-            <TextInput value={insForm.inspector2} onChangeText={v => setInsForm(s => ({ ...s, inspector2: v }))} style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.inspector2} onChangeText={v => setInsForm(s => ({ ...s, inspector2: v }))} style={styles.input} placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>FARM AREA (HECTARES)</Text>
-            <TextInput value={insForm.area} onChangeText={v => setInsForm(s => ({ ...s, area: v }))} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.area} onChangeText={v => setInsForm(s => ({ ...s, area: v }))} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textMuted} />
 
             <Pressable onPress={() => setInsForm(s => ({ ...s, compost: !s.compost }))} style={styles.toggleRow}>
               <Text style={styles.toggleLbl}>Compost use observed</Text><Text style={styles.toggleVal}>{insForm.compost ? '✅' : '—'}</Text>
@@ -425,7 +425,7 @@ export default function AdminSellerVerify() {
             </Pressable>
 
             <Text style={styles.label}>OBSERVATIONS</Text>
-            <TextInput value={insForm.observations} onChangeText={v => setInsForm(s => ({ ...s, observations: v }))} multiline style={[styles.input, { minHeight: 80 }]} placeholderTextColor={palette.textDim} />
+            <TextInput value={insForm.observations} onChangeText={v => setInsForm(s => ({ ...s, observations: v }))} multiline style={[styles.input, { minHeight: 80 }]} placeholderTextColor={palette.textMuted} />
 
             <Pressable onPress={submitInspection} disabled={insSubmitting} style={[styles.bigBtn, { borderColor: palette.neon, backgroundColor: palette.neon, marginTop: 20, flex: 0 }]}>
               {insSubmitting ? <ActivityIndicator color="#000" /> : <Text style={[styles.bigBtnTxt, { color: '#000' }]}>SUBMIT INSPECTION</Text>}
@@ -489,7 +489,7 @@ const createStyles = (p: any) => StyleSheet.create({
   modalCard: { backgroundColor: p.surface, padding: 20, borderRadius: 16 },
   modalTitle: { fontSize: 22, fontWeight: '900', color: p.text, marginBottom: 12, flex: 1 },
   notesInput: { padding: 12, borderRadius: 10, backgroundColor: p.obsidian, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
-  input: { padding: 12, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 14, marginBottom: 8 },
+  input: { padding: 12, borderRadius: 10, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 14, marginBottom: 8 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 12, marginBottom: 6, letterSpacing: 1 },
   docRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.border },
   docLabel: { fontSize: 13, color: p.text },

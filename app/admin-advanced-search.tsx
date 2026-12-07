@@ -72,7 +72,7 @@ export default function AdminAdvancedSearch() {
             value={query}
             onChangeText={setQuery}
             placeholder="e.g. Ibrahim, 0803, 12345678901, Kaduna"
-            placeholderTextColor={palette.textDim}
+            placeholderTextColor={palette.textMuted}
             style={[styles.input, { flex: 1, marginBottom: 0 }]}
             autoCapitalize="none"
             onSubmitEditing={search}

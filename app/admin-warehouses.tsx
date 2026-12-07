@@ -126,7 +126,7 @@ export default function AdminWarehouses() {
           value={search}
           onChangeText={setSearch}
           placeholder="Search company or CAC…"
-          placeholderTextColor={palette.textDim}
+          placeholderTextColor={palette.textMuted}
           style={styles.search}
           autoCapitalize="none"
         />
@@ -225,7 +225,7 @@ const createStyles = (p: any) => StyleSheet.create({
   tabActive: { backgroundColor: p.neon, borderColor: p.neon },
   tabTxt: { fontSize: 9, fontWeight: '900', color: p.textMuted, letterSpacing: 0.5 },
   searchWrap: { paddingHorizontal: 20, marginBottom: 8 },
-  search: { padding: 12, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 14 },
+  search: { padding: 12, borderRadius: 10, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 14 },
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
   empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', marginTop: 40, fontStyle: 'italic' },
   card: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 10 },

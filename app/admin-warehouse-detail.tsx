@@ -387,7 +387,7 @@ export default function AdminWarehouseDetail() {
           onChangeText={t => { setNotes(t); setNotesDirty(true); }}
           multiline
           placeholder="Internal notes — not visible to applicant"
-          placeholderTextColor={palette.textDim}
+          placeholderTextColor={palette.textMuted}
           style={styles.notesInput}
         />
         {notesDirty ? (
@@ -548,7 +548,7 @@ export default function AdminWarehouseDetail() {
                   onChangeText={setReason}
                   multiline
                   placeholder="Additional detail…"
-                  placeholderTextColor={palette.textDim}
+                  placeholderTextColor={palette.textMuted}
                   style={styles.reasonInput}
                 />
 
@@ -655,7 +655,7 @@ const createStyles = (p: any) => StyleSheet.create({
   docThumb: { width: '100%', height: '70%', borderRadius: 6, resizeMode: 'cover' },
   docIcon: { fontSize: 36, marginVertical: 8 },
   docLabel: { fontSize: 10, color: p.text, textAlign: 'center', marginTop: 4, fontWeight: '700' },
-  notesInput: { padding: 12, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
+  notesInput: { padding: 12, borderRadius: 10, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
   saveNotesBtn: { marginTop: 8, alignSelf: 'flex-start', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: p.neon, borderRadius: 8 },
   saveNotesTxt: { fontSize: 11, fontWeight: '900', color: '#000', letterSpacing: 1 },
   checkGroup: { fontSize: 10, fontWeight: '900', color: p.textMuted, letterSpacing: 1.5, marginBottom: 8 },

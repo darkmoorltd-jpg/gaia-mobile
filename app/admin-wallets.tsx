@@ -83,7 +83,7 @@ export default function AdminWallets() {
             value={search}
             onChangeText={setSearch}
             placeholder="Search by virtual account…"
-            placeholderTextColor={palette.textDim}
+            placeholderTextColor={palette.textMuted}
             style={styles.search}
           />
         </View>
@@ -119,7 +119,7 @@ export default function AdminWallets() {
               value={amount}
               onChangeText={setAmount}
               placeholder="+5000 or -2000"
-              placeholderTextColor={palette.textDim}
+              placeholderTextColor={palette.textMuted}
               keyboardType="numbers-and-punctuation"
               style={styles.modalInput}
             />

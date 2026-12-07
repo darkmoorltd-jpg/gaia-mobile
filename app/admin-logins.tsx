@@ -45,7 +45,7 @@ export default function AdminLogins() {
         <Text style={s.sub}>{filtered.length} records</Text>
 
         <TextInput style={s.input} placeholder="Filter by email, device, IP…"
-          placeholderTextColor={palette.textDim} value={q} onChangeText={setQ} autoCapitalize="none" />
+          placeholderTextColor={palette.textMuted} value={q} onChangeText={setQ} autoCapitalize="none" />
 
         {busy ? <ActivityIndicator color={palette.neon} /> : null}
 

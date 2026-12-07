@@ -260,7 +260,7 @@ export default function AdminFarmerDetail() {
                   value={String(v ?? '')}
                   onChangeText={(text) => setEditFields((prev: any) => ({ ...prev, [k]: text }))}
                   style={styles.input}
-                  placeholderTextColor={palette.textDim}
+                  placeholderTextColor={palette.textMuted}
                   autoCapitalize="none"
                 />
               </View>
@@ -328,7 +328,7 @@ const createStyles = (p: any) => StyleSheet.create({
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.95)' },
   modalSheet: { backgroundColor: p.obsidian, padding: 20, paddingTop: 60, flex: 1 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 14, marginBottom: 6, letterSpacing: 1 },
-  input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 15 },
+  input: { padding: 14, borderRadius: 12, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 15 },
   cta: { padding: 18, borderRadius: 14, backgroundColor: p.neon, alignItems: 'center', marginTop: 24 },
   ctaTxt: { fontSize: 14, fontWeight: '900', color: '#000', letterSpacing: 1 },
 });

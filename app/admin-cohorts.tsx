@@ -191,19 +191,19 @@ function NewCohortModal({ courses, onClose, onCreated }: any) {
             </ScrollView>
 
             <Text style={styles.label}>TITLE</Text>
-            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Week 3 Q&A — Fall Armyworm" placeholderTextColor={palette.textDim} />
+            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Week 3 Q&A — Fall Armyworm" placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>DESCRIPTION</Text>
-            <TextInput value={desc} onChangeText={setDesc} style={[styles.input, { minHeight: 70 }]} multiline placeholder="What will we cover?" placeholderTextColor={palette.textDim} />
+            <TextInput value={desc} onChangeText={setDesc} style={[styles.input, { minHeight: 70 }]} multiline placeholder="What will we cover?" placeholderTextColor={palette.textMuted} />
 
             <View style={styles.twoCol}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.label}>DATE (YYYY-MM-DD)</Text>
-                <TextInput value={dateStr} onChangeText={setDateStr} style={styles.input} placeholder="2026-10-15" placeholderTextColor={palette.textDim} />
+                <TextInput value={dateStr} onChangeText={setDateStr} style={styles.input} placeholder="2026-10-15" placeholderTextColor={palette.textMuted} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.label}>TIME (HH:MM)</Text>
-                <TextInput value={timeStr} onChangeText={setTimeStr} style={styles.input} placeholder="14:00" placeholderTextColor={palette.textDim} />
+                <TextInput value={timeStr} onChangeText={setTimeStr} style={styles.input} placeholder="14:00" placeholderTextColor={palette.textMuted} />
               </View>
             </View>
 

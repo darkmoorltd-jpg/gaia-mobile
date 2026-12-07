@@ -88,7 +88,7 @@ export default function AdminFarmerVerifications() {
       <View style={styles.searchWrap}>
         <TextInput value={search} onChangeText={setSearch}
           placeholder="Search name, phone, agent…"
-          placeholderTextColor={palette.textDim} style={styles.search} />
+          placeholderTextColor={palette.textMuted} style={styles.search} />
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}
@@ -166,16 +166,16 @@ const createStyles = (p: any) => StyleSheet.create({
   tabRow: { flexDirection: 'row', paddingHorizontal: 20, gap: 4, marginBottom: 10 },
   tabBtn: { flex: 1, paddingVertical: 8, borderRadius: 8, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
   tabActive: { backgroundColor: p.neon, borderColor: p.neon },
-  tabTxt: { fontSize: 9, fontWeight: '900', color: p.textMuted, letterSpacing: 0.5 },
+  tabTxt: { fontSize: 9, fontWeight: '900', color: '#aaaaaa', letterSpacing: 0.5 },
   searchWrap: { paddingHorizontal: 20, marginBottom: 8 },
-  search: { padding: 12, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 14 },
+  search: { padding: 14, borderRadius: 10, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1.5, borderColor: 'rgba(0,255,136,0.35)', fontSize: 14, fontWeight: '600' },
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
-  empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', paddingVertical: 40, fontStyle: 'italic' },
+  empty: { fontSize: 13, color: '#999999', textAlign: 'center', paddingVertical: 40, fontStyle: 'italic' },
   card: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 10 },
   cardRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
   name: { fontSize: 15, fontWeight: '900', color: p.text, flex: 1, paddingRight: 8 },
   sla: { fontSize: 11, fontWeight: '900' },
   badge: { borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
   badgeTxt: { fontSize: 8, fontWeight: '900', letterSpacing: 0.5 },
-  meta: { fontSize: 11, color: p.textMuted, marginTop: 3 },
+  meta: { fontSize: 11, color: '#999999', marginTop: 3 },
 });

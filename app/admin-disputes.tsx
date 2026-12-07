@@ -208,7 +208,7 @@ export default function AdminDisputes() {
                   onChangeText={setNotes}
                   multiline
                   placeholder="Optional notes for both parties…"
-                  placeholderTextColor={palette.textDim}
+                  placeholderTextColor={palette.textMuted}
                   style={styles.notesInput}
                 />
 
@@ -281,7 +281,7 @@ const createStyles = (p: any) => StyleSheet.create({
   docRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.border },
   docLabel: { fontSize: 13, color: p.text },
   docOpen: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
-  notesInput: { padding: 12, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 70, textAlignVertical: 'top', marginBottom: 8 },
+  notesInput: { padding: 12, borderRadius: 10, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 70, textAlignVertical: 'top', marginBottom: 8 },
   resolveBtn: { borderWidth: 2, paddingVertical: 14, borderRadius: 10, alignItems: 'center' },
   resolveTxt: { fontSize: 12, fontWeight: '900', letterSpacing: 1 },
   resolvedBox: { marginTop: 20, padding: 14, backgroundColor: 'rgba(0,255,136,0.08)', borderRadius: 12, borderWidth: 1, borderColor: p.neon },

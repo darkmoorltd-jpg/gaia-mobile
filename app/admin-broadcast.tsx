@@ -68,13 +68,13 @@ export default function AdminBroadcast() {
         <Text style={styles.label}>TITLE</Text>
         <TextInput value={title} onChangeText={setTitle}
           placeholder="e.g. New maize model is live"
-          placeholderTextColor={palette.textDim}
+          placeholderTextColor={palette.textMuted}
           style={styles.input} />
 
         <Text style={styles.label}>MESSAGE</Text>
         <TextInput value={body} onChangeText={setBody}
           placeholder="Type the notification body…"
-          placeholderTextColor={palette.textDim}
+          placeholderTextColor={palette.textMuted}
           multiline style={[styles.input, { minHeight: 120 }]} />
 
         <Pressable disabled={busy} onPress={send} style={styles.send}>

@@ -230,17 +230,17 @@ export default function AdminMinistryUsers() {
 
             <Text style={styles.label}>EMAIL *</Text>
             <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address"
-              style={styles.input} placeholderTextColor={palette.textDim} placeholder="director@ministry.gov.ng" />
+              style={styles.input} placeholderTextColor={palette.textMuted} placeholder="director@ministry.gov.ng" />
 
             {mode === 'create' ? (
               <>
                 <Text style={styles.label}>PASSWORD * (min 6 chars)</Text>
                 <TextInput value={password} onChangeText={setPassword} secureTextEntry
-                  style={styles.input} placeholderTextColor={palette.textDim} placeholder="••••••" />
+                  style={styles.input} placeholderTextColor={palette.textMuted} placeholder="••••••" />
 
                 <Text style={styles.label}>FULL NAME</Text>
                 <TextInput value={fullName} onChangeText={setFullName}
-                  style={styles.input} placeholderTextColor={palette.textDim} placeholder="Adebayo Ogunlesi" />
+                  style={styles.input} placeholderTextColor={palette.textMuted} placeholder="Adebayo Ogunlesi" />
               </>
             ) : null}
 
@@ -272,7 +272,7 @@ export default function AdminMinistryUsers() {
 
             <Text style={styles.label}>ORGANIZATION</Text>
             <TextInput value={organization} onChangeText={setOrganization}
-              style={styles.input} placeholderTextColor={palette.textDim} placeholder="Ministry of Agriculture" />
+              style={styles.input} placeholderTextColor={palette.textMuted} placeholder="Ministry of Agriculture" />
 
             <Pressable
               onPress={mode === 'create' ? submitCreate : submitGrant}
@@ -320,7 +320,7 @@ const createStyles = (p: any) => StyleSheet.create({
   modeTxtOn: { color: p.neon },
   hint: { fontSize: 11, color: p.textMuted, lineHeight: 16, marginBottom: 8, fontStyle: 'italic' },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 16, marginBottom: 8, letterSpacing: 1 },
-  input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 15 },
+  input: { padding: 14, borderRadius: 12, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 15 },
   levelOpt: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, borderWidth: 1.5, borderColor: p.border, backgroundColor: p.surface, marginBottom: 8 },
   levelOptOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.08)' },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: p.border },

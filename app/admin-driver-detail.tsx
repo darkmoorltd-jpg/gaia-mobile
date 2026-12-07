@@ -264,7 +264,7 @@ export default function AdminDriverDetail() {
         </View>
 
         <Text style={styles.sectionLabel}>ADMIN NOTES</Text>
-        <TextInput value={notes} onChangeText={t => { setNotes(t); setNotesDirty(true); }} multiline placeholder="Internal notes" placeholderTextColor={palette.textDim} style={styles.notesInput} />
+        <TextInput value={notes} onChangeText={t => { setNotes(t); setNotesDirty(true); }} multiline placeholder="Internal notes" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
         {notesDirty ? <Pressable onPress={saveNotes} style={styles.saveBtn}><Text style={styles.saveTxt}>SAVE</Text></Pressable> : null}
 
         <Text style={styles.sectionLabel}>WITHDRAWALS</Text>
@@ -341,7 +341,7 @@ export default function AdminDriverDetail() {
             {decision !== 'active' ? (
               <>
                 <Text style={styles.hint}>Reason:</Text>
-                <TextInput value={reason} onChangeText={setReason} multiline placeholder="Reason…" placeholderTextColor={palette.textDim} style={styles.notesInput} />
+                <TextInput value={reason} onChangeText={setReason} multiline placeholder="Reason…" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
               </>
             ) : <Text style={styles.hint}>Driver can go online and receive jobs.</Text>}
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
@@ -358,7 +358,7 @@ export default function AdminDriverDetail() {
         <View style={styles.modalBgCenter}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Reject withdrawal</Text>
-            <TextInput value={wdReason} onChangeText={setWdReason} multiline placeholder="Reason…" placeholderTextColor={palette.textDim} style={styles.notesInput} />
+            <TextInput value={wdReason} onChangeText={setWdReason} multiline placeholder="Reason…" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
               <Pressable onPress={() => setWdModal(null)} style={[styles.decBtn, { borderColor: palette.border }]}><Text style={[styles.decTxt, { color: palette.text }]}>CANCEL</Text></Pressable>
               <Pressable onPress={rejectWd} style={[styles.decBtn, { borderColor: '#ff3b5c' }]}><Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>

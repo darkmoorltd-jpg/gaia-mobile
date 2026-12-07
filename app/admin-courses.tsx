@@ -331,10 +331,10 @@ function CourseEditorModal({ data, onClose, onSaved }: any) {
             <Text style={styles.modalTitle}>{data.is_new ? 'New Course' : 'Edit Course'}</Text>
 
             <Text style={styles.label}>ID (SLUG)</Text>
-            <TextInput value={id} onChangeText={setId} editable={data.is_new} style={[styles.input, !data.is_new && { opacity: 0.5 }]} placeholder="maize" autoCapitalize="none" placeholderTextColor={palette.textDim} />
+            <TextInput value={id} onChangeText={setId} editable={data.is_new} style={[styles.input, !data.is_new && { opacity: 0.5 }]} placeholder="maize" autoCapitalize="none" placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>TITLE</Text>
-            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Maize Agronomist" placeholderTextColor={palette.textDim} />
+            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Maize Agronomist" placeholderTextColor={palette.textMuted} />
 
             <View style={styles.twoCol}>
               <View style={{ flex: 1 }}>
@@ -343,12 +343,12 @@ function CourseEditorModal({ data, onClose, onSaved }: any) {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.label}>LEVEL</Text>
-                <TextInput value={level} onChangeText={setLevel} style={styles.input} placeholder="beginner" placeholderTextColor={palette.textDim} />
+                <TextInput value={level} onChangeText={setLevel} style={styles.input} placeholder="beginner" placeholderTextColor={palette.textMuted} />
               </View>
             </View>
 
             <Text style={styles.label}>DESCRIPTION</Text>
-            <TextInput value={description} onChangeText={setDescription} style={[styles.input, { minHeight: 70 }]} multiline placeholder="Short description" placeholderTextColor={palette.textDim} />
+            <TextInput value={description} onChangeText={setDescription} style={[styles.input, { minHeight: 70 }]} multiline placeholder="Short description" placeholderTextColor={palette.textMuted} />
 
             <View style={styles.twoCol}>
               <View style={{ flex: 1 }}>
@@ -483,7 +483,7 @@ function LessonEditorModal({ data, onClose, onSaved }: any) {
             <Text style={styles.modalTitle}>{data.id ? 'Edit Lesson' : 'New Lesson'}</Text>
 
             <Text style={styles.label}>TITLE</Text>
-            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Lesson title" placeholderTextColor={palette.textDim} />
+            <TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="Lesson title" placeholderTextColor={palette.textMuted} />
 
             <Text style={styles.label}>BODY</Text>
             <TextInput
@@ -492,11 +492,11 @@ function LessonEditorModal({ data, onClose, onSaved }: any) {
               style={[styles.input, { minHeight: 180, textAlignVertical: 'top' }]}
               multiline
               placeholder="Lesson content..."
-              placeholderTextColor={palette.textDim}
+              placeholderTextColor={palette.textMuted}
             />
 
             <Text style={styles.label}>VIDEO URL (OPTIONAL)</Text>
-            <TextInput value={videoUrl} onChangeText={setVideoUrl} style={styles.input} placeholder="https://... .mp4" placeholderTextColor={palette.textDim} autoCapitalize="none" />
+            <TextInput value={videoUrl} onChangeText={setVideoUrl} style={styles.input} placeholder="https://... .mp4" placeholderTextColor={palette.textMuted} autoCapitalize="none" />
             <View style={styles.twoCol}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.label}>ORDER</Text>
@@ -584,7 +584,7 @@ function QuizEditorModal({ data, onClose, onSaved }: any) {
                   value={q.q}
                   onChangeText={(v) => updateQ(qi, { q: v })}
                   placeholder="Question text"
-                  placeholderTextColor={palette.textDim}
+                  placeholderTextColor={palette.textMuted}
                   style={[styles.input, { marginBottom: 8 }]}
                   multiline
                 />
@@ -605,7 +605,7 @@ function QuizEditorModal({ data, onClose, onSaved }: any) {
                         updateQ(qi, { opts });
                       }}
                       placeholder={'Option ' + String.fromCharCode(65 + oi)}
-                      placeholderTextColor={palette.textDim}
+                      placeholderTextColor={palette.textMuted}
                       style={[styles.input, { flex: 1, marginBottom: 0 }]}
                     />
                   </View>

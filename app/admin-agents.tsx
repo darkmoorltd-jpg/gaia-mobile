@@ -354,17 +354,17 @@ function CreateAgentModal({ visible, onClose, palette, styles }: any) {
 
               <Text style={styles.sectionHeader}>ACCOUNT</Text>
               <Text style={styles.label}>EMAIL *</Text>
-              <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" style={styles.input} placeholderTextColor={palette.textDim} placeholder="existing user email" />
+              <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" style={styles.input} placeholderTextColor={palette.textMuted} placeholder="existing user email" />
               <Text style={styles.label}>PASSWORD (unused — kept for API compat)</Text>
-              <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={password} onChangeText={setPassword} secureTextEntry style={styles.input} placeholderTextColor={palette.textMuted} />
 
               <Text style={styles.sectionHeader}>PERSONAL</Text>
               <Text style={styles.label}>FIRST NAME *</Text>
-              <TextInput value={firstName} onChangeText={setFirstName} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={firstName} onChangeText={setFirstName} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>MIDDLE NAME</Text>
-              <TextInput value={middleName} onChangeText={setMiddleName} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={middleName} onChangeText={setMiddleName} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>LAST NAME *</Text>
-              <TextInput value={lastName} onChangeText={setLastName} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={lastName} onChangeText={setLastName} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Dropdown
                 label="GENDER"
                 value={gender}
@@ -372,15 +372,15 @@ function CreateAgentModal({ visible, onClose, palette, styles }: any) {
                 onChange={setGender}
               />
               <Text style={styles.label}>DATE OF BIRTH (YYYY-MM-DD)</Text>
-              <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-15" placeholderTextColor={palette.textDim} style={styles.input} />
+              <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-15" placeholderTextColor={palette.textMuted} style={styles.input} />
               <Text style={styles.label}>PHONE *</Text>
-              <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>WHATSAPP</Text>
-              <TextInput value={whatsapp} onChangeText={setWhatsapp} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={whatsapp} onChangeText={setWhatsapp} keyboardType="phone-pad" style={styles.input} placeholderTextColor={palette.textMuted} />
 
               <Text style={styles.sectionHeader}>ADDRESS</Text>
               <Text style={styles.label}>STREET ADDRESS</Text>
-              <TextInput value={streetAddress} onChangeText={setStreetAddress} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor={palette.textDim} />
+              <TextInput value={streetAddress} onChangeText={setStreetAddress} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor={palette.textMuted} />
               <Dropdown
                 label="STATE"
                 value={stateVal}
@@ -388,15 +388,15 @@ function CreateAgentModal({ visible, onClose, palette, styles }: any) {
                 onChange={setStateVal}
               />
               <Text style={styles.label}>LGA</Text>
-              <TextInput value={lga} onChangeText={setLga} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={lga} onChangeText={setLga} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>CITY</Text>
-              <TextInput value={city} onChangeText={setCity} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={city} onChangeText={setCity} style={styles.input} placeholderTextColor={palette.textMuted} />
 
               <Text style={styles.sectionHeader}>KYC</Text>
               <Text style={styles.label}>BVN (11 DIGITS)</Text>
-              <TextInput value={bvn} onChangeText={setBvn} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={bvn} onChangeText={setBvn} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>NIN (11 DIGITS)</Text>
-              <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Dropdown
                 label="ID TYPE"
                 value={idType}
@@ -404,7 +404,7 @@ function CreateAgentModal({ visible, onClose, palette, styles }: any) {
                 onChange={setIdType}
               />
               <Text style={styles.label}>ID NUMBER</Text>
-              <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textMuted} />
 
               <Text style={styles.label}>ID IMAGE</Text>
               <Pressable onPress={() => pickImage(setIdImage)} style={styles.uploadBtn}>
@@ -420,22 +420,22 @@ function CreateAgentModal({ visible, onClose, palette, styles }: any) {
 
               <Text style={styles.sectionHeader}>BANK</Text>
               <Text style={styles.label}>BANK NAME</Text>
-              <TextInput value={bankName} onChangeText={setBankName} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={bankName} onChangeText={setBankName} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>ACCOUNT NUMBER</Text>
-              <TextInput value={accountNumber} onChangeText={setAccountNumber} keyboardType="number-pad" maxLength={10} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={accountNumber} onChangeText={setAccountNumber} keyboardType="number-pad" maxLength={10} style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>ACCOUNT NAME</Text>
-              <TextInput value={accountName} onChangeText={setAccountName} style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={accountName} onChangeText={setAccountName} style={styles.input} placeholderTextColor={palette.textMuted} />
 
               <Text style={styles.sectionHeader}>AGENT</Text>
               <Text style={styles.label}>AGENT CODE</Text>
-              <TextInput value={agentCode} onChangeText={setAgentCode} autoCapitalize="characters" style={styles.input} placeholderTextColor={palette.textDim} />
+              <TextInput value={agentCode} onChangeText={setAgentCode} autoCapitalize="characters" style={styles.input} placeholderTextColor={palette.textMuted} />
               <Text style={styles.label}>ZONE</Text>
-              <TextInput value={zone} onChangeText={setZone} placeholder="e.g. Kaduna North" placeholderTextColor={palette.textDim} style={styles.input} />
+              <TextInput value={zone} onChangeText={setZone} placeholder="e.g. Kaduna North" placeholderTextColor={palette.textMuted} style={styles.input} />
               <Text style={styles.label}>ORGANIZATION</Text>
-              <TextInput value={org} onChangeText={setOrg} placeholder="e.g. BOA Kaduna" placeholderTextColor={palette.textDim} style={styles.input} />
+              <TextInput value={org} onChangeText={setOrg} placeholder="e.g. BOA Kaduna" placeholderTextColor={palette.textMuted} style={styles.input} />
 
               <Text style={styles.label}>ADMIN NOTES (internal)</Text>
-              <TextInput value={notes} onChangeText={setNotes} multiline style={[styles.input, { minHeight: 80 }]} placeholderTextColor={palette.textDim} />
+              <TextInput value={notes} onChangeText={setNotes} multiline style={[styles.input, { minHeight: 80 }]} placeholderTextColor={palette.textMuted} />
 
               <Pressable onPress={submit} disabled={busy} style={[styles.cta, busy && { opacity: 0.5 }]}>
                 {busy ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>CREATE AGENT</Text>}

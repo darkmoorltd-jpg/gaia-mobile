@@ -252,7 +252,7 @@ export default function AdminFarmers() {
                     value={customReason}
                     onChangeText={setCustomReason}
                     placeholder="Type the reason..."
-                    placeholderTextColor={palette.textDim}
+                    placeholderTextColor={palette.textMuted}
                     style={styles.reasonInput}
                   />
                 ) : null}
@@ -292,7 +292,7 @@ export default function AdminFarmers() {
             value={search}
             onChangeText={setSearch}
             placeholder="Search by name, state, phone..."
-            placeholderTextColor={palette.textDim}
+            placeholderTextColor={palette.textMuted}
             style={styles.search}
           />
         </View>
@@ -369,7 +369,7 @@ const createStyles = (p: any) => StyleSheet.create({
   reasonRowOn: { borderColor: p.danger, backgroundColor: 'rgba(255,59,92,0.1)' },
   reasonTxt: { fontSize: 13, color: p.text },
   reasonTxtOn: { color: p.danger, fontWeight: '800' },
-  reasonInput: { marginTop: 8, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface, color: p.text, fontSize: 13 },
+  reasonInput: { marginTop: 8, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: '#0f1729', color: '#ffffff', fontSize: 13 },
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 16 },
   cancelBtn: { flex: 1, padding: 14, borderRadius: 10, borderWidth: 1.5, borderColor: p.border, alignItems: 'center' },
   cancelTxt: { fontSize: 11, fontWeight: '900', letterSpacing: 1.5, color: p.text },

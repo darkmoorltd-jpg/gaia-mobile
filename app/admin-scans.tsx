@@ -283,7 +283,7 @@ export default function AdminScans() {
               value={userSearch}
               onChangeText={setUserSearch}
               placeholder="Search label, farmer, or state..."
-              placeholderTextColor={palette.textDim}
+              placeholderTextColor={palette.textMuted}
               style={styles.search}
             />
 

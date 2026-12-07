@@ -84,7 +84,7 @@ export default function AdminAccess() {
           <Text style={styles.cardTitle}>GRANT ACCESS</Text>
           <Text style={styles.label}>EMAIL</Text>
           <TextInput value={email} onChangeText={setEmail} placeholder="user@example.com"
-            placeholderTextColor={palette.textDim} style={styles.input} autoCapitalize="none" keyboardType="email-address" />
+            placeholderTextColor={palette.textMuted} style={styles.input} autoCapitalize="none" keyboardType="email-address" />
 
           <Text style={styles.label}>ROLE</Text>
           <View style={styles.rolesGrid}>
@@ -99,7 +99,7 @@ export default function AdminAccess() {
 
           <Text style={styles.label}>EXPIRES IN DAYS (optional)</Text>
           <TextInput value={expiresDays} onChangeText={setExpiresDays} keyboardType="numeric"
-            placeholder="leave blank = never expires" placeholderTextColor={palette.textDim} style={styles.input} />
+            placeholder="leave blank = never expires" placeholderTextColor={palette.textMuted} style={styles.input} />
 
           <Pressable onPress={grant} disabled={act} style={styles.cta}>
             {act ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaText}>GRANT ACCESS</Text>}

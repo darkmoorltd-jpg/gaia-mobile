@@ -75,7 +75,7 @@ export default function AdminSupport() {
         </View>
 
         <TextInput style={s.input} placeholder="Filter by email or subject…"
-          placeholderTextColor={palette.textDim} value={q} onChangeText={setQ} autoCapitalize="none" />
+          placeholderTextColor={palette.textMuted} value={q} onChangeText={setQ} autoCapitalize="none" />
 
         {busy ? <ActivityIndicator color={palette.neon} /> : null}
 
@@ -96,7 +96,7 @@ export default function AdminSupport() {
               ) : null}
 
               <TextInput style={[s.input, { marginTop: 10, minHeight: 60 }]}
-                placeholder="Write a reply…" placeholderTextColor={palette.textDim}
+                placeholder="Write a reply…" placeholderTextColor={palette.textMuted}
                 value={draft[t.id] || ''} onChangeText={(v) => setDraft((d) => ({ ...d, [t.id]: v }))}
                 multiline />
 

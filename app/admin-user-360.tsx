@@ -47,7 +47,7 @@ export default function AdminUser360() {
           <Text style={styles.sub}>Search by name, phone, or email</Text>
 
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 20 }}>
-            <TextInput value={query} onChangeText={setQuery} onSubmitEditing={search} placeholder="e.g. Musa, 080..." placeholderTextColor={palette.textDim} style={[styles.input, { flex: 1, marginBottom: 0 }]} />
+            <TextInput value={query} onChangeText={setQuery} onSubmitEditing={search} placeholder="e.g. Musa, 080..." placeholderTextColor={palette.textMuted} style={[styles.input, { flex: 1, marginBottom: 0 }]} />
             <Pressable onPress={search} style={styles.searchBtn}>
               {searching ? <ActivityIndicator color="#000" /> : <Text style={styles.searchTxt}>FIND</Text>}
             </Pressable>

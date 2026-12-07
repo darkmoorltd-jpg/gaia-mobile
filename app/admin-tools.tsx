@@ -101,7 +101,7 @@ export default function AdminTools() {
 
         {tab === 'bulk' ? (
           <>
-            <TextInput style={s.input} placeholder="Filter users…" placeholderTextColor={palette.textDim} value={bulkQ} onChangeText={setBulkQ} />
+            <TextInput style={s.input} placeholder="Filter users…" placeholderTextColor={palette.textMuted} value={bulkQ} onChangeText={setBulkQ} />
             <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
               <Pressable onPress={selectAll} style={[s.small, { borderColor: palette.borderHi, flex: 1 }]}>
                 <Text style={[s.smallText, { color: palette.text }]}>SELECT ALL ({filtered.length})</Text>
@@ -143,9 +143,9 @@ export default function AdminTools() {
         ) : (
           <>
             <Text style={s.label}>TITLE</Text>
-            <TextInput style={s.input} value={pushTitle} onChangeText={setPushTitle} placeholderTextColor={palette.textDim} />
+            <TextInput style={s.input} value={pushTitle} onChangeText={setPushTitle} placeholderTextColor={palette.textMuted} />
             <Text style={s.label}>BODY</Text>
-            <TextInput style={[s.input, { minHeight: 100 }]} value={pushBody} onChangeText={setPushBody} multiline placeholderTextColor={palette.textDim} />
+            <TextInput style={[s.input, { minHeight: 100 }]} value={pushBody} onChangeText={setPushBody} multiline placeholderTextColor={palette.textMuted} />
             <Pressable disabled={act} onPress={sendPush} style={s.btn}>
               <Text style={s.btnText}>SEND TEST PUSH TO ME</Text>
             </Pressable>

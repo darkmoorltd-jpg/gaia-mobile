@@ -101,7 +101,7 @@ export default function AdminProviderPayouts() {
             <Text style={styles.title}>Reject Payout</Text>
             <Text style={styles.meta}>{reject?.business_name} · {money(reject?.amount)}</Text>
             <Text style={styles.label}>REASON</Text>
-            <TextInput value={reason} onChangeText={setReason} multiline style={[styles.input, { minHeight: 80 }]} placeholder="e.g. Bank details do not match business name" placeholderTextColor={palette.textDim} />
+            <TextInput value={reason} onChangeText={setReason} multiline style={[styles.input, { minHeight: 80 }]} placeholder="e.g. Bank details do not match business name" placeholderTextColor={palette.textMuted} />
             <Pressable onPress={doReject} style={styles.cta}>
               <Text style={styles.ctaText}>REJECT</Text>
             </Pressable>

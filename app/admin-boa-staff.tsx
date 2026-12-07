@@ -96,7 +96,7 @@ export default function AdminBoaStaff() {
             value={identifier} 
             onChangeText={setIdentifier} 
             placeholder="Email or Phone (e.g. 08031234567)"
-            placeholderTextColor={palette.textDim} 
+            placeholderTextColor={palette.textMuted} 
             style={styles.input} 
             autoCapitalize="none" 
             keyboardType="email-address"
@@ -179,7 +179,7 @@ export default function AdminBoaStaff() {
 
             <Text style={styles.label}>ZONE (for officers)</Text>
             <TextInput value={zone} onChangeText={setZone} placeholder="e.g. Kaduna North"
-              placeholderTextColor={palette.textDim} style={styles.input} />
+              placeholderTextColor={palette.textMuted} style={styles.input} />
 
             <Pressable onPress={promote} disabled={busy} style={styles.cta}>
               {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaText}>GRANT BOA ACCESS</Text>}

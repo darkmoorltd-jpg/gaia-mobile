@@ -338,7 +338,7 @@ export default function AdminFarmerReview() {
           <Text style={styles.sectionLbl}>ADMIN NOTES (internal)</Text>
           <TextInput value={notes} onChangeText={setNotes} multiline
             placeholder="Optional internal notes on this decision"
-            placeholderTextColor={palette.textDim}
+            placeholderTextColor={palette.textMuted}
             style={styles.notesInput} />
 
           <View style={{ height: 120 }} />
@@ -385,7 +385,7 @@ export default function AdminFarmerReview() {
               <Text style={styles.rejectHint}>Reason shown to agent + farmer</Text>
               <TextInput value={rejectReason} onChangeText={setRejectReason} multiline
                 placeholder="e.g. ID image is blurry and unreadable"
-                placeholderTextColor={palette.textDim}
+                placeholderTextColor={palette.textMuted}
                 style={styles.rejectInput} />
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
                 <Pressable onPress={() => setRejectModal(false)}
@@ -448,7 +448,7 @@ const createStyles = (p: any) => StyleSheet.create({
   batchRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
   batchCode: { fontSize: 12, fontWeight: '900', color: p.text, fontFamily: 'monospace' },
   batchMeta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
-  notesInput: { padding: 14, borderRadius: 12, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
+  notesInput: { padding: 14, borderRadius: 12, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
   footer: { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', gap: 10, padding: 16, paddingBottom: 30, backgroundColor: p.obsidian, borderTopWidth: 1, borderTopColor: p.border },
   footerBtn: { flex: 1, paddingVertical: 16, borderRadius: 12, borderWidth: 2, alignItems: 'center' },
   footerBtnTxt: { fontSize: 13, fontWeight: '900', letterSpacing: 1 },

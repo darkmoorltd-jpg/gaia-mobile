@@ -237,15 +237,15 @@ export default function AdminConfig() {
                   <Text style={s.meta}>→ {model}</Text>
                   <TextInput style={[s.input, { marginTop: 8 }]}
                     defaultValue={model as string} placeholder="model_key"
-                    placeholderTextColor={palette.textDim}
+                    placeholderTextColor={palette.textMuted}
                     onSubmitEditing={(e) => setModel(crop, e.nativeEvent.text)} />
                 </View>
               ))}
             <Text style={s.label}>ADD / REPLACE</Text>
             <TextInput style={s.input} placeholder="crop (e.g. rice)"
-              placeholderTextColor={palette.textDim} value={newCrop} onChangeText={setNewCrop} />
+              placeholderTextColor={palette.textMuted} value={newCrop} onChangeText={setNewCrop} />
             <TextInput style={[s.input, { marginTop: 8 }]} placeholder="model_key"
-              placeholderTextColor={palette.textDim} value={newModel} onChangeText={setNewModel} />
+              placeholderTextColor={palette.textMuted} value={newModel} onChangeText={setNewModel} />
             <Pressable disabled={saveBusy} onPress={() => setModel(newCrop, newModel)} style={s.btn}>
               <Text style={s.btnText}>SAVE MAPPING</Text>
             </Pressable>
@@ -256,7 +256,7 @@ export default function AdminConfig() {
           <>
             <TextInput style={[s.input, { marginBottom: 12 }]}
               placeholder="Search country or code…"
-              placeholderTextColor={palette.textDim}
+              placeholderTextColor={palette.textMuted}
               value={countrySearch} onChangeText={setCountrySearch}
               autoCapitalize="none" />
             {matrixBusy ? <ActivityIndicator color={palette.neon} /> : null}
