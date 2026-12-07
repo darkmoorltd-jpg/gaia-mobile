@@ -409,8 +409,8 @@ export default function AdminFarmerReview() {
 function KV({ k, v, mono }: any) {
   return (
     <View style={{ flexDirection: 'row', paddingVertical: 6, alignItems: 'flex-start' }}>
-      <Text style={{ fontSize: 12, color: '#888', width: 130 }}>{k}</Text>
-      <Text style={{ flex: 1, fontSize: 13, color: '#fff', fontFamily: mono ? 'monospace' : undefined }}>{v}</Text>
+      <Text style={{ fontSize: 12, color: '#444444', width: 130 }}>{k}</Text>
+      <Text style={{ flex: 1, fontSize: 13, color: '#000000', fontFamily: mono ? 'monospace' : undefined }}>{v}</Text>
     </View>
   );
 }
@@ -428,7 +428,7 @@ const createStyles = (p: any) => StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
   sectionLbl: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 20, marginBottom: 8 },
   hint: { fontSize: 12, color: p.textMuted, fontStyle: 'italic', marginBottom: 8 },
-  block: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
+  block: { backgroundColor: '#ffffff', padding: 14, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(0,0,0,0.12)', marginBottom: 8 },
   imageGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
   imageTile: { width: '31%', aspectRatio: 1, backgroundColor: p.surface, borderRadius: 10, borderWidth: 1, borderColor: p.border, overflow: 'hidden' },
   imageThumb: { width: '100%', height: '75%' },
@@ -448,7 +448,7 @@ const createStyles = (p: any) => StyleSheet.create({
   batchRow: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
   batchCode: { fontSize: 12, fontWeight: '900', color: p.text, fontFamily: 'monospace' },
   batchMeta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
-  notesInput: { padding: 14, borderRadius: 12, backgroundColor: '#0f1729', color: '#ffffff', borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
+  notesInput: { backgroundColor: '#ffffff', color: '#000000', padding: 12, borderRadius: 10, fontSize: 13, minHeight: 80, textAlignVertical: 'top', borderWidth: 1, borderColor: 'rgba(0,0,0,0.2)' },
   footer: { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', gap: 10, padding: 16, paddingBottom: 30, backgroundColor: p.obsidian, borderTopWidth: 1, borderTopColor: p.border },
   footerBtn: { flex: 1, paddingVertical: 16, borderRadius: 12, borderWidth: 2, alignItems: 'center' },
   footerBtnTxt: { fontSize: 13, fontWeight: '900', letterSpacing: 1 },
@@ -457,7 +457,7 @@ const createStyles = (p: any) => StyleSheet.create({
   rejectCard: { backgroundColor: p.surface, padding: 20, borderRadius: 16 },
   rejectTitle: { fontSize: 18, fontWeight: '900', color: p.text, marginBottom: 4 },
   rejectHint: { fontSize: 11, color: p.textMuted, marginBottom: 12 },
-  rejectInput: { padding: 12, borderRadius: 10, backgroundColor: p.obsidian, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
+  rejectInput: { backgroundColor: '#ffffff', color: '#000000', padding: 12, borderRadius: 10, fontSize: 13, minHeight: 80, textAlignVertical: 'top', borderWidth: 1, borderColor: 'rgba(0,0,0,0.2)' },
   rejectBtn: { flex: 1, paddingVertical: 14, borderWidth: 2, borderRadius: 10, alignItems: 'center' },
   rejectBtnTxt: { fontSize: 11, fontWeight: '900', letterSpacing: 1 },
 });
