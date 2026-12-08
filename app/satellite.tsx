@@ -1,16 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
-  RefreshControl,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
-
-// This screen is now a farm picker. All satellite intelligence
-// (NDVI, NDMI, trends, alerts) lives in /satellite-intelligence.
-// No Copernicus credentials, no JPEG analysis, no client-side secrets.
 
 export default function SatellitePicker() {
   const router = useRouter();
@@ -25,12 +18,8 @@ export default function SatellitePicker() {
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const { data } = await supabase
-      .from('farms')
-      .select('id, name, crop, state, area_hectares, polygon, centroid_lat, centroid_lng')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-    setFarms(data || []);
+    const { data, error } = await supabase.rpc('list_my_farms');
+    if (!error) setFarms(Array.isArray(data) ? data : []);
     setLoading(false);
   }, [user]);
 
@@ -44,7 +33,6 @@ export default function SatellitePicker() {
   const openFarm = (farm: any) => {
     router.push(`/satellite-intelligence?farmId=${farm.id}` as any);
   };
-
   const drawBoundary = (farm: any) => {
     router.push(`/farm-mapping?farmerId=${farm.id}` as any);
   };
@@ -63,16 +51,14 @@ export default function SatellitePicker() {
         <Text style={styles.kicker}>SATELLITE INTELLIGENCE</Text>
         <Text style={styles.title}>Your Farms</Text>
         <Text style={styles.sub}>
-          Real Sentinel-2 NDVI · {farms.length} farm{farms.length === 1 ? '' : 's'}
+          Sentinel-2 NDVI · {farms.length} farm{farms.length === 1 ? '' : 's'}
         </Text>
 
         {farms.length === 0 ? (
           <View style={styles.empty}>
             <Text style={styles.emptyIcon}>🛰️</Text>
             <Text style={styles.emptyTitle}>No farms yet</Text>
-            <Text style={styles.emptyBody}>
-              Register a farm with its boundary first, then come back to see live Sentinel-2 vegetation data.
-            </Text>
+            <Text style={styles.emptyBody}>Register a farm with its boundary first, then come back to see live Sentinel-2 vegetation data.</Text>
           </View>
         ) : null}
 
@@ -85,8 +71,7 @@ export default function SatellitePicker() {
                   <View style={{ flex: 1 }}>
                     <Text style={styles.farmName} numberOfLines={1}>{f.name}</Text>
                     <Text style={styles.farmMeta}>
-                      {[f.crop, f.state, f.area_hectares ? `${Number(f.area_hectares).toFixed(2)} ha` : null]
-                        .filter(Boolean).join(' · ')}
+                      {[f.crop, f.state, f.area_hectares ? `${Number(f.area_hectares).toFixed(2)} ha` : null].filter(Boolean).join(' · ')}
                     </Text>
                   </View>
                   <View style={[styles.statusPill, hasPolygon ? styles.statusOk : styles.statusWarn]}>

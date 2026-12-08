@@ -177,7 +177,16 @@ export default function FarmDetail() {
         />
 
         <View style={{ height: 120 }} />
-      </ScrollView>
+              
+        <Pressable
+          onPress={() => router.push(`/satellite-intelligence?farmId=${(params as any)?.farmId || (params as any)?.id || ''}` as any)}
+          style={{ marginTop: 20, padding: 16, borderRadius: 12, backgroundColor: palette.neon, alignItems: 'center' }}
+        >
+          <Text style={{ fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 }}>
+            🛰️ SATELLITE INTELLIGENCE
+          </Text>
+        </Pressable>
+        </ScrollView>
     </Screen>
   );
 }

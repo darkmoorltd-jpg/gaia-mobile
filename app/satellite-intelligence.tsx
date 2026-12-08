@@ -1,10 +1,11 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
   Alert, RefreshControl, Dimensions,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import MapView, { UrlTile, Polygon, Marker } from 'react-native-maps';
+import Svg, { Polyline, Circle } from 'react-native-svg';
 import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 
@@ -36,28 +37,33 @@ export default function SatelliteIntelligence() {
   const { farmId } = useLocalSearchParams<{ farmId: string }>();
   const { palette } = useTheme();
   const styles = createStyles(palette);
+  const mapRef = useRef<MapView>(null);
 
   const [farm, setFarm] = useState<any>(null);
-  const [polygon, setPolygon] = useState<any>(null);
+  const [polygon, setPolygon] = useState<any[] | null>(null);
   const [summary, setSummary] = useState<any>(null);
   const [indexType, setIndexType] = useState('NDVI');
   const [rangeDays, setRangeDays] = useState(30);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [computing, setComputing] = useState(false);
+  const [tileYear, setTileYear] = useState(2024);
 
   const loadLocal = useCallback(async () => {
     if (!farmId) return;
     setLoading(true);
     const [{ data: farmData }, { data: summaryData }] = await Promise.all([
-      supabase.from('farms').select('id, name, crop, area_hectares, perimeter_meters, polygon, centroid_lat, centroid_lng').eq('id', farmId).maybeSingle(),
+      supabase.from('farms').select('id, name, crop, area_hectares, polygon, centroid_lat, centroid_lng').eq('id', farmId).maybeSingle(),
       supabase.rpc('get_farm_satellite_summary', { p_farm_id: farmId }),
     ]);
     setFarm(farmData);
     if (farmData?.polygon) {
       const poly = typeof farmData.polygon === 'string' ? JSON.parse(farmData.polygon) : farmData.polygon;
       if (poly?.coordinates?.[0]) {
-        setPolygon(poly.coordinates[0].map(([lon, lat]: any) => ({ latitude: lat, longitude: lon })));
+        const coords = poly.coordinates[0]
+          .map(([lon, lat]: any) => ({ latitude: Number(lat), longitude: Number(lon) }))
+          .filter((c: any) => Number.isFinite(c.latitude) && Number.isFinite(c.longitude));
+        setPolygon(coords);
       }
     }
     setSummary(summaryData);
@@ -74,6 +80,7 @@ export default function SatelliteIntelligence() {
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || 'Compute failed');
       await loadLocal();
+      Alert.alert('Analysis complete', `${data.rows_written || 0} readings (${data.source || 'unknown'})`);
     } catch (e: any) {
       Alert.alert('Compute failed', e.message);
     } finally {
@@ -88,24 +95,47 @@ export default function SatelliteIntelligence() {
 
   useFocusEffect(useCallback(() => { loadLocal(); }, [loadLocal]));
 
+  // Fit map to polygon whenever it loads
+  useEffect(() => {
+    if (polygon && polygon.length >= 3 && mapRef.current) {
+      setTimeout(() => {
+        mapRef.current?.fitToCoordinates(polygon, {
+          edgePadding: { top: 100, right: 40, bottom: 280, left: 40 },
+          animated: true,
+        });
+      }, 300);
+    }
+  }, [polygon]);
+
+  const dismissAlert = async (alertId: string) => {
+    try {
+      await supabase.rpc('dismiss_farm_alert', { p_alert_id: alertId });
+      await loadLocal();
+    } catch (e: any) {
+      Alert.alert('Failed', e.message);
+    }
+  };
+
   if (loading && !farm) {
     return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
   }
   if (!farm) {
-    return (
-      <View style={styles.center}>
-        <Text style={styles.muted}>Farm not found</Text>
-      </View>
-    );
+    return <View style={styles.center}><Text style={styles.muted}>Farm not found</Text></View>;
   }
 
-  const latestNdvi = summary?.ndvi || null;
-  const latestNdmi = summary?.ndmi || null;
+  // FIX #1 — handle all 4 index types, not just NDVI
+  const byIndex: Record<string, any> = {
+    NDVI: summary?.ndvi,
+    NDMI: summary?.ndmi,
+    NDWI: summary?.ndwi,
+    SAVI: summary?.savi,
+  };
+  const currentReading = byIndex[indexType] || null;
+  const currentHealth = healthOf(currentReading?.mean_value ?? null);
+  const latestNdmi = summary?.ndmi;
+
   const trend = summary?.trend_90d || [];
   const alerts = summary?.alerts || [];
-
-  const currentIndex = indexType === 'NDVI' ? latestNdvi : null;
-  const currentHealth = healthOf(currentIndex?.mean_value ?? null);
 
   const point = polygon && polygon.length > 0
     ? { latitude: polygon[0].latitude, longitude: polygon[0].longitude }
@@ -115,39 +145,37 @@ export default function SatelliteIntelligence() {
 
   return (
     <View style={styles.container}>
-      {/* FULL-BLEED MAP */}
       <View style={{ width: SW, height: SH * 0.52, backgroundColor: '#000' }}>
         {point ? (
           <MapView
+            ref={mapRef}
             style={{ flex: 1 }}
             initialRegion={{
-              latitude: point.latitude,
-              longitude: point.longitude,
-              latitudeDelta: 0.008,
-              longitudeDelta: 0.008,
+              latitude: point.latitude, longitude: point.longitude,
+              latitudeDelta: 0.008, longitudeDelta: 0.008,
             }}
             mapType="none"
           >
             <UrlTile
-              urlTemplate={`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg`}
+              urlTemplate={`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${tileYear}_3857/default/g/{z}/{y}/{x}.jpg`}
               maximumZ={15}
             />
             {polygon && polygon.length >= 3 ? (
-              <Polygon coordinates={polygon} strokeColor={currentHealth.color} fillColor={`${currentHealth.color}22`} strokeWidth={3} />
+              <Polygon
+                coordinates={polygon}
+                strokeColor={currentHealth.color}
+                fillColor={currentHealth.color + '22'}
+                strokeWidth={3}
+              />
             ) : null}
             {point ? <Marker coordinate={point} /> : null}
           </MapView>
         ) : (
-          <View style={styles.center}>
-            <Text style={styles.muted}>No polygon yet — draw boundary first</Text>
-          </View>
+          <View style={styles.center}><Text style={styles.muted}>No polygon yet — draw boundary first</Text></View>
         )}
 
-        {/* OVERLAY HEADER */}
         <View style={styles.mapHeader}>
-          <Pressable onPress={() => router.back()} style={styles.headerBtn}>
-            <Text style={styles.headerBtnTxt}>‹</Text>
-          </Pressable>
+          <Pressable onPress={() => router.back()} style={styles.headerBtn}><Text style={styles.headerBtnTxt}>‹</Text></Pressable>
           <View style={{ flex: 1, alignItems: 'center' }}>
             <Text style={styles.farmName} numberOfLines={1}>{farm.name}</Text>
             <Text style={styles.farmSub}>
@@ -155,22 +183,17 @@ export default function SatelliteIntelligence() {
               {farm.crop ? ` · ${farm.crop}` : ''}
             </Text>
           </View>
-          <Pressable onPress={refresh} style={styles.headerBtn}>
-            <Text style={styles.headerBtnTxt}>↻</Text>
-          </Pressable>
+          <Pressable onPress={refresh} style={styles.headerBtn}><Text style={styles.headerBtnTxt}>↻</Text></Pressable>
         </View>
 
-        {/* BOTTOM SHEET OVERLAY — big NDVI */}
         <View style={styles.heroCard}>
           <View style={{ flex: 1 }}>
             <Text style={styles.heroLabel}>LATEST {indexType}</Text>
             <Text style={[styles.heroValue, { color: currentHealth.color }]}>
-              {currentIndex?.mean_value != null ? Number(currentIndex.mean_value).toFixed(3) : '—'}
+              {currentReading?.mean_value != null ? Number(currentReading.mean_value).toFixed(3) : '—'}
             </Text>
             <Text style={[styles.heroStatus, { color: currentHealth.color }]}>{currentHealth.label}</Text>
-            {currentIndex?.captured_date ? (
-              <Text style={styles.heroDate}>{currentIndex.captured_date}</Text>
-            ) : null}
+            {currentReading?.captured_date ? <Text style={styles.heroDate}>{currentReading.captured_date}</Text> : null}
           </View>
           <View style={{ width: 1, backgroundColor: palette.border, marginHorizontal: 16 }} />
           <View style={{ flex: 1 }}>
@@ -185,51 +208,50 @@ export default function SatelliteIntelligence() {
         </View>
       </View>
 
-      {/* SCROLL CONTENT BELOW MAP */}
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={palette.neon} />}
       >
-        {/* INDEX SELECTOR */}
         <Text style={styles.sectionLbl}>INDEX</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {INDEXES.map(i => (
-            <Pressable
-              key={i.id}
-              onPress={() => setIndexType(i.id)}
-              style={[styles.indexCard, indexType === i.id && { borderColor: i.color, backgroundColor: `${i.color}15` }]}
-            >
+            <Pressable key={i.id} onPress={() => setIndexType(i.id)}
+              style={[styles.indexCard, indexType === i.id && { borderColor: i.color, backgroundColor: i.color + '15' }]}>
               <Text style={[styles.indexCode, indexType === i.id && { color: i.color }]}>{i.label}</Text>
               <Text style={styles.indexDesc}>{i.desc}</Text>
             </Pressable>
           ))}
         </ScrollView>
 
-        {/* TIME RANGE */}
         <Text style={styles.sectionLbl}>TIME RANGE</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {RANGES.map(r => (
-            <Pressable
-              key={r.id}
-              onPress={() => setRangeDays(r.id)}
-              style={[styles.rangeBtn, rangeDays === r.id && { borderColor: palette.neon, backgroundColor: `${palette.neon}15` }]}
-            >
+            <Pressable key={r.id} onPress={() => setRangeDays(r.id)}
+              style={[styles.rangeBtn, rangeDays === r.id && { borderColor: palette.neon, backgroundColor: palette.neon + '15' }]}>
               <Text style={[styles.rangeTxt, rangeDays === r.id && { color: palette.neon }]}>{r.label}</Text>
             </Pressable>
           ))}
         </View>
 
-        {/* COMPUTE BUTTON */}
+        <Text style={styles.sectionLbl}>SATELLITE IMAGERY YEAR</Text>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {[2020, 2021, 2022, 2023, 2024].map(y => (
+            <Pressable key={y} onPress={() => setTileYear(y)}
+              style={[styles.rangeBtn, tileYear === y && { borderColor: palette.neon, backgroundColor: palette.neon + '15' }]}>
+              <Text style={[styles.rangeTxt, tileYear === y && { color: palette.neon }]}>{y}</Text>
+            </Pressable>
+          ))}
+        </View>
+
         <Pressable onPress={computeFresh} disabled={computing} style={[styles.cta, computing && { opacity: 0.5 }]}>
           {computing ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>ANALYZE {rangeDays}D OF SENTINEL-2</Text>}
         </Pressable>
 
-        {/* TREND CHART */}
         {trend.length > 0 ? (
           <>
             <Text style={styles.sectionLbl}>90-DAY TREND</Text>
             <View style={styles.chart}>
-              <TrendChart data={trend} color={currentHealth.color} height={100} />
+              <TrendChart data={trend} color={currentHealth.color} width={SW - 72} height={100} />
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
                 <Text style={styles.chartAxis}>earliest</Text>
                 <Text style={styles.chartAxis}>{trend.length} samples</Text>
@@ -239,49 +261,44 @@ export default function SatelliteIntelligence() {
           </>
         ) : null}
 
-        {/* DISTRIBUTION */}
-        {currentIndex ? (
+        {currentReading ? (
           <>
             <Text style={styles.sectionLbl}>VEGETATION DISTRIBUTION</Text>
             <View style={styles.distRow}>
-              <DistBar label="HEALTHY" pct={currentIndex.healthy_pct} color="#00ff88" />
-              <DistBar label="MODERATE" pct={currentIndex.moderate_pct} color="#ffb300" />
-              <DistBar label="STRESSED" pct={currentIndex.stressed_pct} color="#ff6b35" />
-              <DistBar label="BARE" pct={currentIndex.bare_pct} color="#ff3b5c" />
+              <DistBar label="HEALTHY" pct={Number(currentReading.healthy_pct) || 0} color="#00ff88" />
+              <DistBar label="MODERATE" pct={Number(currentReading.moderate_pct) || 0} color="#ffb300" />
+              <DistBar label="STRESSED" pct={Number(currentReading.stressed_pct) || 0} color="#ff6b35" />
+              <DistBar label="BARE" pct={Number(currentReading.bare_pct) || 0} color="#ff3b5c" />
             </View>
-            <Text style={styles.distMeta}>
-              Pixel-level classification from Copernicus Statistical API
-            </Text>
+            <Text style={styles.distMeta}>Pixel-level classification from Sentinel-2</Text>
           </>
         ) : null}
 
-        {/* ALERTS */}
         {alerts.length > 0 ? (
           <>
             <Text style={styles.sectionLbl}>ALERTS ({alerts.length})</Text>
-            {alerts.map((a: any) => (
-              <View key={a.id} style={[
-                styles.alertCard,
-                { borderColor: a.severity === 'critical' ? '#ff3b5c' : a.severity === 'warning' ? '#ffb300' : '#3b82f6' },
-              ]}>
-                <Text style={[
-                  styles.alertTitle,
-                  { color: a.severity === 'critical' ? '#ff3b5c' : a.severity === 'warning' ? '#ffb300' : '#3b82f6' },
-                ]}>
-                  {a.title}
-                </Text>
-                <Text style={styles.alertBody}>{a.body}</Text>
-                <Text style={styles.alertTime}>{new Date(a.triggered_at).toLocaleString()}</Text>
-              </View>
-            ))}
+            {alerts.map((a: any) => {
+              const sevColor = a.severity === 'critical' ? '#ff3b5c'
+                : a.severity === 'warning' ? '#ffb300' : '#3b82f6';
+              return (
+                <View key={a.id} style={[styles.alertCard, { borderColor: sevColor }]}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={[styles.alertTitle, { color: sevColor }]}>{a.title}</Text>
+                    <Pressable onPress={() => dismissAlert(a.id)}>
+                      <Text style={{ color: '#888', fontSize: 16 }}>✕</Text>
+                    </Pressable>
+                  </View>
+                  <Text style={styles.alertBody}>{a.body}</Text>
+                  <Text style={styles.alertTime}>{new Date(a.triggered_at).toLocaleString()}</Text>
+                </View>
+              );
+            })}
           </>
         ) : null}
 
-        {/* FARM INFO */}
         <Text style={styles.sectionLbl}>BOUNDARY</Text>
         <View style={styles.block}>
           <KV k="Area" v={farm.area_hectares ? `${Number(farm.area_hectares).toFixed(2)} ha` : '—'} />
-          <KV k="Perimeter" v={farm.perimeter_meters ? `${Math.round(Number(farm.perimeter_meters))} m` : '—'} />
           <KV k="Vertices" v={polygon ? String(polygon.length) : '0'} />
           <KV k="Centroid" v={farm.centroid_lat ? `${Number(farm.centroid_lat).toFixed(5)}, ${Number(farm.centroid_lng).toFixed(5)}` : '—'} mono />
         </View>
@@ -292,67 +309,39 @@ export default function SatelliteIntelligence() {
   );
 }
 
-// ── Sub-components ──
-
-function TrendChart({ data, color, height }: { data: any[]; color: string; height: number }) {
-  if (data.length === 0) return null;
+function TrendChart({ data, color, width, height }: { data: any[]; color: string; width: number; height: number }) {
+  if (!data || data.length < 2) {
+    return <Text style={{ color: '#666', fontSize: 12, textAlign: 'center', padding: 20 }}>Not enough data</Text>;
+  }
   const values = data.map(d => Number(d.mean_value ?? 0));
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min || 1;
-  const width = SW - 80;
+  const pts = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * width;
+    const y = height - ((v - min) / range) * height;
+    return `${x},${y}`;
+  }).join(' ');
 
   return (
-    <View style={{ height, width, position: 'relative' }}>
-      {/* Gridlines */}
-      {[0, 0.25, 0.5, 0.75, 1].map(p => (
-        <View key={p} style={{ position: 'absolute', top: height * p, left: 0, right: 0, height: 1, backgroundColor: 'rgba(255,255,255,0.04)' }} />
-      ))}
-      {/* Line */}
-      {data.map((d, i) => {
-        if (i === 0) return null;
-        const prevVal = values[i - 1];
-        const currVal = values[i];
-        const x1 = ((i - 1) / (data.length - 1)) * width;
-        const x2 = (i / (data.length - 1)) * width;
-        const y1 = height - ((prevVal - min) / range) * height;
-        const y2 = height - ((currVal - min) / range) * height;
-        const len = Math.hypot(x2 - x1, y2 - y1);
-        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
-        return (
-          <View
-            key={i}
-            style={{
-              position: 'absolute',
-              left: x1,
-              top: y1,
-              width: len,
-              height: 2,
-              backgroundColor: color,
-              transform: [{ rotate: `${angle}deg` }],
-              transformOrigin: '0 50%',
-            }}
-          />
-        );
+    <Svg width={width} height={height}>
+      <Polyline points={pts} fill="none" stroke={color} strokeWidth="2" />
+      {values.map((v, i) => {
+        const x = (i / (values.length - 1)) * width;
+        const y = height - ((v - min) / range) * height;
+        return <Circle key={i} cx={x} cy={y} r={3} fill={color} />;
       })}
-      {/* Points */}
-      {data.map((d, i) => {
-        const x = (i / (data.length - 1)) * width - 3;
-        const y = height - ((values[i] - min) / range) * height - 3;
-        return <View key={`pt-${i}`} style={{ position: 'absolute', left: x, top: y, width: 6, height: 6, borderRadius: 3, backgroundColor: color }} />;
-      })}
-    </View>
+    </Svg>
   );
 }
 
 function DistBar({ label, pct, color }: { label: string; pct: number; color: string }) {
-  const safe = Number(pct) || 0;
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ height: 60, backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: 8, overflow: 'hidden', flexDirection: 'column', justifyContent: 'flex-end' }}>
-        <View style={{ height: `${safe}%`, backgroundColor: color, borderRadius: 8 }} />
+      <View style={{ height: 60, backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: 8, overflow: 'hidden', justifyContent: 'flex-end' }}>
+        <View style={{ height: `${Math.min(100, Math.max(0, pct))}%`, backgroundColor: color, borderRadius: 8 }} />
       </View>
-      <Text style={{ fontSize: 9, fontWeight: '900', color, marginTop: 6, textAlign: 'center', letterSpacing: 0.5 }}>{safe.toFixed(0)}%</Text>
+      <Text style={{ fontSize: 9, fontWeight: '900', color, marginTop: 6, textAlign: 'center' }}>{pct.toFixed(0)}%</Text>
       <Text style={{ fontSize: 8, color: '#888', marginTop: 2, textAlign: 'center' }}>{label}</Text>
     </View>
   );
@@ -390,12 +379,12 @@ const createStyles = (p: any) => StyleSheet.create({
   rangeTxt: { fontSize: 11, fontWeight: '900', color: p.textMuted, letterSpacing: 1 },
   cta: { marginTop: 20, padding: 18, borderRadius: 14, backgroundColor: p.neon, alignItems: 'center' },
   ctaTxt: { fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 },
-  chart: { backgroundColor: p.surface, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: p.border },
+  chart: { backgroundColor: p.surface, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
   chartAxis: { fontSize: 9, color: p.textDim, fontWeight: '700' },
   distRow: { flexDirection: 'row', gap: 6 },
   distMeta: { fontSize: 10, color: p.textDim, marginTop: 10, fontStyle: 'italic', textAlign: 'center' },
   alertCard: { padding: 14, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1.5, marginBottom: 8 },
-  alertTitle: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5 },
+  alertTitle: { fontSize: 12, fontWeight: '900', letterSpacing: 0.5, flex: 1 },
   alertBody: { fontSize: 12, color: p.text, marginTop: 4, lineHeight: 17 },
   alertTime: { fontSize: 9, color: p.textDim, marginTop: 6 },
   block: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border },
