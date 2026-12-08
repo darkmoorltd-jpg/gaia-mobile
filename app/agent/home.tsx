@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -25,23 +25,54 @@ export default function AgentHome() {
   const signOut = useAuth((s) => s.signOut);
 
   const [stats, setStats] = useState<any>(null);
+  const [live, setLive] = useState(false);
+  const [walletPulse, setWalletPulse] = useState(false);
+  const prevWalletRef = useRef<number | null>(null);
+  const reloadTimerRef = useRef<any>(null);
   const [recent, setRecent] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
 
   const load = useCallback(async () => {
-    setBusy(true);
-    const [s, r] = await Promise.all([
-      supabase.rpc('agent_dashboard'),
-      supabase.rpc('agent_my_farmers', { p_filter: 'all', p_search: null, p_limit: 6 }),
-    ]);
-    if (!s.error) setStats(s.data);
-    if (!r.error) setRecent(r.data || []);
-    setBusy(false);
-    setRef(false);
+    try {
+      const [s, r] = await Promise.all([
+        supabase.rpc('agent_dashboard'),
+        supabase.rpc('agent_my_farmers', { p_filter: 'all', p_search: null, p_limit: 6 }),
+      ]);
+      if (!s.error && s.data) {
+        const newBal = Number(s.data.wallet_balance || 0);
+        if (prevWalletRef.current !== null && prevWalletRef.current !== newBal) {
+          setWalletPulse(true);
+          setTimeout(() => setWalletPulse(false), 900);
+        }
+        prevWalletRef.current = newBal;
+        setStats(s.data);
+      }
+      if (!r.error) setRecent(r.data || []);
+    } finally {
+      setBusy(false);
+      setRef(false);
+    }
   }, []);
 
+  const scheduleReload = useCallback(() => {
+    if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
+    reloadTimerRef.current = setTimeout(() => { load(); }, 400);
+  }, [load]);
+
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    const uid = useAuth.getState?.()?.user?.id;
+    if (!uid) return;
+    const channel = supabase
+      .channel(`agent-home-${uid}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_verifications', filter: `submitted_by_agent=eq.${uid}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${uid}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${uid}` }, scheduleReload)
+      .subscribe((status) => { setLive(status === 'SUBSCRIBED'); });
+    return () => { supabase.removeChannel(channel); };
+  }, [scheduleReload]);
 
   const logout = async () => { await signOut(); router.replace('/(auth)/login'); };
 
@@ -54,8 +85,11 @@ export default function AgentHome() {
         <View style={styles.head}>
           <View style={{ flex: 1 }}>
             <View style={styles.badgeRow}>
-              <View style={styles.badgeDot} />
+              <View style={[styles.badgeDot, { backgroundColor: live ? palette.neon : '#ffb300' }]} />
               <Text style={styles.badge}>GAIA AGENT</Text>
+              <Text style={{ fontSize: 8, fontWeight: '900', color: live ? palette.neon : '#ffb300', marginLeft: 6, letterSpacing: 1 }}>
+                {live ? '• LIVE' : '• CONNECTING…'}
+              </Text>
             </View>
             <Text style={styles.name} numberOfLines={1}>{stats?.agent_name || 'Agent'}</Text>
             <Text style={styles.meta}>
@@ -95,7 +129,7 @@ export default function AgentHome() {
         </LinearGradient>
 
 
-        <Pressable onPress={() => router.push('/agent/wallet' as any)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.3)', marginBottom: 12 }}>
+        <Pressable onPress={() => router.push('/agent/wallet' as any)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16, backgroundColor: walletPulse ? 'rgba(0,255,136,0.25)' : 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.3)', marginBottom: 12 }}>
           <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#00ff88', alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ fontSize: 20, fontWeight: '900', color: '#060B18' }}>₦</Text>
           </View>
