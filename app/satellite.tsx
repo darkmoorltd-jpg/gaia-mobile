@@ -14,8 +14,8 @@ import { useLocation } from 'src/store/location';
 // ============================================================
 // 🔑 CDSE CREDENTIALS
 // ============================================================
-const CDSE_CLIENT_ID = 'sh-866fb988-5387-4d82-bb2d-6c2c2aab2e60';
-const CDSE_CLIENT_SECRET = 'jG8r1sNnkLLHYAuhUMzDSwcwSwywvu3IV0nhRdAinNDeadueT5qANvRIgy4lo9rd2K1qzVPt21e5lQ7pEazC7h';
+// CDSE_CLIENT_ID removed — server-side secret in edge function `satellite-stats`
+// CDSE_CLIENT_SECRET removed — server-side secret in edge function `satellite-stats`
 const CDSE_INSTANCE_ID = '575061f7-641d-4d0c-afd2-7cc9516e1848';
 
 const TOKEN_URL = 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token';
