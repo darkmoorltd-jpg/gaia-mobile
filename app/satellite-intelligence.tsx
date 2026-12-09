@@ -11,8 +11,10 @@ import {
   Dimensions,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import { Image } from 'react-native';
 import MapView, { UrlTile, Polygon, Marker } from 'react-native-maps';
 import Svg, { Polyline, Circle } from 'react-native-svg';
+import * as ImagePicker from 'expo-image-picker';
 import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 import { parseBoundary, P } from '../src/utils/geo';
@@ -78,6 +80,10 @@ export default function SatelliteIntelligence() {
   const [refreshing, setRefreshing] = useState(false);
   const [computing, setComputing] = useState(false);
   const [tileYear, setTileYear] = useState(2024);
+  const [environment, setEnvironment] = useState<any[]>([]);
+  const [polygonHistory, setPolygonHistory] = useState<any[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const [scanPhotos, setScanPhotos] = useState<any[]>([]);
 
   const loadLocal = useCallback(async () => {
     if (!farmId) return;
@@ -104,6 +110,16 @@ export default function SatelliteIntelligence() {
     }
 
     setSummary(summaryData);
+    try {
+      const [{ data: env }, { data: hist }, { data: photos }] = await Promise.all([
+        supabase.rpc('get_farm_environment', { p_farm_id: farmId }),
+        supabase.rpc('get_farm_polygon_history', { p_farm_id: farmId }),
+        supabase.rpc('get_farm_scan_photos', { p_farm_id: farmId }),
+      ]);
+      setEnvironment(Array.isArray(env) ? env : []);
+      setPolygonHistory(Array.isArray(hist) ? hist : []);
+      setScanPhotos(Array.isArray(photos) ? photos : []);
+    } catch {}
     setLoading(false);
   }, [farmId]);
 
@@ -154,6 +170,9 @@ export default function SatelliteIntelligence() {
       }, 300);
     }
   }, [polygon]);
+
+  const envFor = (type: string) =>
+    environment.find((e: any) => e.reading_type === type)?.value ?? null;
 
   const dismissAlert = async (alertId: string) => {
     try {
@@ -224,6 +243,20 @@ export default function SatelliteIntelligence() {
               urlTemplate={`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${tileYear}_3857/default/g/{z}/{y}/{x}.jpg`}
               maximumZ={15}
             />
+            {showHistory && polygonHistory.length > 0 ? polygonHistory.map((h: any, idx: number) => {
+              const hpts = parseBoundary(h.polygon);
+              if (hpts.length < 3) return null;
+              return (
+                <Polygon
+                  key={`hist-${idx}`}
+                  coordinates={hpts}
+                  strokeColor="#ffb300"
+                  fillColor="rgba(255,179,0,0.08)"
+                  strokeWidth={2}
+                  lineDashPattern={[8, 6]}
+                />
+              );
+            }) : null}
             {polygon && polygon.length >= 3 ? (
               <Polygon
                 coordinates={polygon}
@@ -519,6 +552,102 @@ export default function SatelliteIntelligence() {
           </>
         ) : null}
 
+        {/* ENVIRONMENT */}
+        <Text style={styles.sectionLbl}>ENVIRONMENT</Text>
+        <View style={styles.envGrid}>
+          <EnvTile
+            label="SOIL MOISTURE"
+            value={envFor('soil_moisture')}
+            unit="%"
+            icon="💧"
+            color="#3b82f6"
+          />
+          <EnvTile
+            label="SOIL TEMP"
+            value={envFor('soil_temp')}
+            unit="°C"
+            icon="🌡️"
+            color="#ff6b35"
+          />
+          <EnvTile
+            label="AIR TEMP"
+            value={envFor('air_temp')}
+            unit="°C"
+            icon="☀️"
+            color="#ffb300"
+          />
+          <EnvTile
+            label="HUMIDITY"
+            value={envFor('humidity')}
+            unit="%"
+            icon="💨"
+            color="#06b6d4"
+          />
+          <EnvTile
+            label="RAINFALL"
+            value={envFor('rainfall')}
+            unit="mm"
+            icon="🌧️"
+            color="#a855f7"
+          />
+          <View style={styles.envTile}>
+            <Text style={styles.envIcon}>📊</Text>
+            <Text style={styles.envVal}>—</Text>
+            <Text style={styles.envLbl}>NO SENSOR</Text>
+          </View>
+        </View>
+        <Text style={styles.distMeta}>
+          Readings come from farm sensors or manual entry. Connect a sensor to see live values here.
+        </Text>
+
+        {/* HISTORICAL POLYGON */}
+        {polygonHistory.length > 0 ? (
+          <>
+            <View style={styles.sectionHead}>
+              <Text style={styles.sectionLbl}>BOUNDARY HISTORY ({polygonHistory.length})</Text>
+              <Pressable
+                onPress={() => setShowHistory((v) => !v)}
+                style={[styles.toggleBtn, showHistory && { backgroundColor: '#ffb300' }]}
+              >
+                <Text style={[styles.toggleTxt, showHistory && { color: '#000' }]}>
+                  {showHistory ? 'HIDE OVERLAY' : 'SHOW OVERLAY'}
+                </Text>
+              </Pressable>
+            </View>
+            {polygonHistory.slice(0, 5).map((h: any, i: number) => (
+              <View key={h.id || i} style={styles.historyRow}>
+                <Text style={styles.historyDate}>
+                  {new Date(h.archived_at).toLocaleDateString()}
+                </Text>
+                <Text style={styles.historyArea}>
+                  {h.area_hectares ? `${Number(h.area_hectares).toFixed(2)} ha` : '—'}
+                </Text>
+                <Text style={styles.historyChip}>{i === 0 ? 'PENULTIMATE' : `${i + 1}`}</Text>
+              </View>
+            ))}
+          </>
+        ) : null}
+
+        {/* SCAN PHOTO TIMELINE */}
+        {scanPhotos.length > 0 ? (
+          <>
+            <Text style={styles.sectionLbl}>SCAN PHOTO TIMELINE ({scanPhotos.length})</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
+              {scanPhotos.map((p: any) => (
+                <Pressable
+                  key={p.id}
+                  onPress={() => p.image_url ? require('react-native').Linking.openURL(p.image_url) : null}
+                  style={styles.scanPhotoWrap}
+                >
+                  <Image source={{ uri: p.image_url }} style={styles.scanPhoto} />
+                  <Text style={styles.scanPhotoType}>{String(p.scan_type || 'scan').toUpperCase()}</Text>
+                  <Text style={styles.scanPhotoDate}>{new Date(p.created_at).toLocaleDateString()}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </>
+        ) : null}
+
         <Text style={styles.sectionLbl}>BOUNDARY</Text>
         <View style={styles.block}>
           <KV
@@ -642,6 +771,22 @@ function DistBar({
       >
         {label}
       </Text>
+    </View>
+  );
+}
+
+function EnvTile({ label, value, unit, icon, color }: {
+  label: string; value: number | null; unit: string; icon: string; color: string;
+}) {
+  const has = value != null;
+  return (
+    <View style={{ flex: 1, minWidth: '30%', padding: 12, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1, borderColor: has ? color + '60' : 'rgba(255,255,255,0.06)', alignItems: 'center' }}>
+      <Text style={{ fontSize: 18 }}>{icon}</Text>
+      <Text style={{ fontSize: 16, fontWeight: '900', color: has ? color : '#666', marginTop: 4 }}>
+        {has ? Number(value).toFixed(1) : '—'}
+        <Text style={{ fontSize: 10, fontWeight: '700' }}>{has ? unit : ''}</Text>
+      </Text>
+      <Text style={{ fontSize: 8, color: '#888', fontWeight: '900', letterSpacing: 0.5, marginTop: 2 }}>{label}</Text>
     </View>
   );
 }
@@ -842,6 +987,22 @@ const createStyles = (p: any) =>
       lineHeight: 17,
     },
     alertTime: { fontSize: 9, color: p.textDim, marginTop: 6 },
+    sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 20, marginBottom: 10 },
+    toggleBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6, borderWidth: 1, borderColor: '#ffb300' },
+    toggleTxt: { fontSize: 9, fontWeight: '900', color: '#ffb300', letterSpacing: 1 },
+    envGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+    envTile: { flex: 1, minWidth: '30%', padding: 12, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.03)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', alignItems: 'center' },
+    envIcon: { fontSize: 18 },
+    envVal: { fontSize: 16, fontWeight: '900', color: '#666', marginTop: 4 },
+    envLbl: { fontSize: 8, color: '#888', fontWeight: '900', letterSpacing: 0.5, marginTop: 2 },
+    historyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 10, backgroundColor: 'rgba(255,179,0,0.06)', borderWidth: 1, borderColor: 'rgba(255,179,0,0.25)', marginBottom: 6 },
+    historyDate: { flex: 1, fontSize: 12, color: p.text, fontWeight: '700' },
+    historyArea: { fontSize: 12, color: '#ffb300', fontWeight: '900' },
+    historyChip: { fontSize: 8, fontWeight: '900', color: '#ffb300', letterSpacing: 0.5, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, borderWidth: 1, borderColor: '#ffb300' },
+    scanPhotoWrap: { width: 90 },
+    scanPhoto: { width: 90, height: 90, borderRadius: 8, backgroundColor: p.surface },
+    scanPhotoType: { fontSize: 8, fontWeight: '900', color: p.neon, letterSpacing: 0.5, marginTop: 4, textAlign: 'center' },
+    scanPhotoDate: { fontSize: 8, color: p.textDim, marginTop: 2, textAlign: 'center' },
     block: {
       backgroundColor: p.surface,
       padding: 14,

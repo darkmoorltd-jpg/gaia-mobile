@@ -222,3 +222,30 @@ export function parseBoundary(raw: any): P[] {
   } catch {}
   return [];
 }
+
+
+// Fit-to-view region for a polygon
+export function boundingBox(points: P[]): {
+  minLat: number; maxLat: number; minLon: number; maxLon: number;
+  centerLat: number; centerLon: number; latDelta: number; lonDelta: number;
+} | null {
+  if (!points || points.length === 0) return null;
+  let minLat = points[0].latitude;
+  let maxLat = points[0].latitude;
+  let minLon = points[0].longitude;
+  let maxLon = points[0].longitude;
+  for (const p of points) {
+    if (p.latitude < minLat) minLat = p.latitude;
+    if (p.latitude > maxLat) maxLat = p.latitude;
+    if (p.longitude < minLon) minLon = p.longitude;
+    if (p.longitude > maxLon) maxLon = p.longitude;
+  }
+  const latDelta = Math.max(maxLat - minLat, 0.001) * 1.4;
+  const lonDelta = Math.max(maxLon - minLon, 0.001) * 1.4;
+  return {
+    minLat, maxLat, minLon, maxLon,
+    centerLat: (minLat + maxLat) / 2,
+    centerLon: (minLon + maxLon) / 2,
+    latDelta, lonDelta,
+  };
+}
