@@ -279,8 +279,15 @@ export default function FarmDetail() {
         </View>
 
         <Pressable
+          onPress={() => router.push(`/survey-plan?farmId=${farm.id}` as any)}
+          style={[styles.cta, { backgroundColor: '#00c853' }]}
+        >
+          <Text style={[styles.ctaTxt, { color: '#000' }]}>📐 VIEW SURVEY PLAN</Text>
+        </Pressable>
+
+        <Pressable
           onPress={() => router.push(`/farm-mapping?farmerId=${farm.id}` as any)}
-          style={[styles.cta, { borderWidth: 1.5, backgroundColor: 'transparent', borderColor: palette.neon }]}
+          style={[styles.cta, { borderWidth: 1.5, backgroundColor: 'transparent', borderColor: palette.neon, marginTop: 12 }]}
         >
           <Text style={[styles.ctaTxt, { color: palette.neon }]}>RE-MAP BOUNDARY</Text>
         </Pressable>

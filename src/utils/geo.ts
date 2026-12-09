@@ -249,3 +249,189 @@ export function boundingBox(points: P[]): {
     latDelta, lonDelta,
   };
 }
+
+
+// ═══════════════════════════════════════════════════════════════
+// SURVEY PLAN MATH
+// ═══════════════════════════════════════════════════════════════
+
+export const METERS_PER_FOOT = 0.3048;
+export const SQ_M_PER_HA = 10000;
+export const SQ_M_PER_ACRE = 4046.86;
+export const SQ_FT_PER_SQ_M = 10.7639;
+
+// Total walking distance around the polygon
+export function polygonPerimeter(points: P[]): number {
+  if (points.length < 2) return 0;
+  let total = 0;
+  for (let i = 0; i < points.length; i++) {
+    total += haversineDistance(points[i], points[(i + 1) % points.length]);
+  }
+  return total;
+}
+
+// Azimuth from point A to B (0=North, 90=East, 180=South, 270=West)
+export function bearingDegrees(from: P, to: P): number {
+  const dLon = ((to.longitude - from.longitude) * Math.PI) / 180;
+  const lat1 = (from.latitude * Math.PI) / 180;
+  const lat2 = (to.latitude * Math.PI) / 180;
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x =
+    Math.cos(lat1) * Math.sin(lat2) -
+    Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  const brng = (Math.atan2(y, x) * 180) / Math.PI;
+  return (brng + 360) % 360;
+}
+
+// Surveyor-style quadrant bearing: "N 45° 23' 14" E"
+export function bearingDMS(from: P, to: P): string {
+  const deg = bearingDegrees(from, to);
+  let ns: string;
+  let ew: string;
+  let angle: number;
+
+  if (deg < 90) {
+    ns = 'N'; ew = 'E'; angle = deg;
+  } else if (deg < 180) {
+    ns = 'S'; ew = 'E'; angle = 180 - deg;
+  } else if (deg < 270) {
+    ns = 'S'; ew = 'W'; angle = deg - 180;
+  } else {
+    ns = 'N'; ew = 'W'; angle = 360 - deg;
+  }
+
+  const d = Math.floor(angle);
+  const mFloat = (angle - d) * 60;
+  const m = Math.floor(mFloat);
+  const s = Math.round((mFloat - m) * 60);
+  const s2 = s === 60 ? 0 : s;
+  const m2 = s === 60 ? (m + 1) % 60 : m;
+
+  return `${ns} ${d}\u00b0 ${String(m2).padStart(2, '0')}' ${String(s2).padStart(2, '0')}" ${ew}`;
+}
+
+// Interior angle at a vertex (prev, curr, next)
+export function interiorAngle(prev: P, curr: P, next: P): number {
+  const v1 = {
+    x: prev.longitude - curr.longitude,
+    y: prev.latitude - curr.latitude,
+  };
+  const v2 = {
+    x: next.longitude - curr.longitude,
+    y: next.latitude - curr.latitude,
+  };
+  const dot = v1.x * v2.x + v1.y * v2.y;
+  const m1 = Math.sqrt(v1.x * v1.x + v1.y * v1.y);
+  const m2 = Math.sqrt(v2.x * v2.x + v2.y * v2.y);
+  if (m1 === 0 || m2 === 0) return 0;
+  const cos = Math.max(-1, Math.min(1, dot / (m1 * m2)));
+  return (Math.acos(cos) * 180) / Math.PI;
+}
+
+// A, B, C ... Z, AA, AB
+export function cornerLabel(idx: number): string {
+  let s = '';
+  let n = idx;
+  do {
+    s = String.fromCharCode(65 + (n % 26)) + s;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return s;
+}
+
+export interface EdgeDetail {
+  index: number;
+  fromLabel: string;
+  toLabel: string;
+  from: P;
+  to: P;
+  midpoint: P;
+  lengthM: number;
+  lengthFt: number;
+  bearingDeg: number;
+  bearingDMS: string;
+}
+
+export interface CornerDetail {
+  label: string;
+  point: P;
+  interiorAngle: number;
+}
+
+export interface SurveySummary {
+  areaHa: number;
+  areaAc: number;
+  areaSqm: number;
+  areaSqft: number;
+  perimeterM: number;
+  perimeterFt: number;
+  edges: EdgeDetail[];
+  corners: CornerDetail[];
+  centroid: P;
+}
+
+export function computeSurvey(points: P[]): SurveySummary {
+  const empty: SurveySummary = {
+    areaHa: 0, areaAc: 0, areaSqm: 0, areaSqft: 0,
+    perimeterM: 0, perimeterFt: 0,
+    edges: [], corners: [],
+    centroid: { latitude: 0, longitude: 0 },
+  };
+  if (points.length < 3) return empty;
+
+  const areaHa = polygonArea(points);
+  const areaSqm = areaHa * SQ_M_PER_HA;
+  const areaAc = areaSqm / SQ_M_PER_ACRE;
+  const areaSqft = areaSqm * SQ_FT_PER_SQ_M;
+  const perimeterM = polygonPerimeter(points);
+  const perimeterFt = perimeterM / METERS_PER_FOOT;
+  const centroid = polygonCentroid(points);
+
+  const edges: EdgeDetail[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const from = points[i];
+    const to = points[(i + 1) % points.length];
+    const lengthM = haversineDistance(from, to);
+    edges.push({
+      index: i,
+      fromLabel: cornerLabel(i),
+      toLabel: cornerLabel((i + 1) % points.length),
+      from,
+      to,
+      midpoint: {
+        latitude: (from.latitude + to.latitude) / 2,
+        longitude: (from.longitude + to.longitude) / 2,
+      },
+      lengthM,
+      lengthFt: lengthM / METERS_PER_FOOT,
+      bearingDeg: bearingDegrees(from, to),
+      bearingDMS: bearingDMS(from, to),
+    });
+  }
+
+  const corners: CornerDetail[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const prev = points[(i - 1 + points.length) % points.length];
+    const curr = points[i];
+    const next = points[(i + 1) % points.length];
+    corners.push({
+      label: cornerLabel(i),
+      point: curr,
+      interiorAngle: interiorAngle(prev, curr, next),
+    });
+  }
+
+  return {
+    areaHa, areaAc, areaSqm, areaSqft,
+    perimeterM, perimeterFt,
+    edges, corners, centroid,
+  };
+}
+
+// Font-rotation for edge label so text never reads upside-down
+export function readableRotation(bearingDeg: number): number {
+  let r = bearingDeg;
+  if (r > 90 && r < 270) r -= 180;
+  if (r > 180) r -= 360;
+  return r;
+}
