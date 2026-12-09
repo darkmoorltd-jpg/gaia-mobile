@@ -10,6 +10,12 @@ import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 import { parseBoundary, polygonArea, boundingBox, P } from '../src/utils/geo';
 import { FarmPhoto, uploadFarmPhoto, listFarmPhotos } from '../src/lib/farmPhotos';
+import {
+  FarmHealthScore,
+  WeatherStrip,
+  IrrigationAdvisory,
+  YieldBenchmark,
+} from '../src/components/farm/FarmIntelligence';
 
 const { width: SW } = Dimensions.get('window');
 
@@ -22,6 +28,10 @@ export default function FarmDetail() {
   const [farm, setFarm] = useState<any>(null);
   const [points, setPoints] = useState<P[]>([]);
   const [photos, setPhotos] = useState<FarmPhoto[]>([]);
+  const [intelligence, setIntelligence] = useState<any>({
+    health: null, weather: null, advisory: null, benchmark: null,
+  });
+  const [weatherLoading, setWeatherLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
 
@@ -37,6 +47,22 @@ export default function FarmDetail() {
       setFarm(data);
       setPoints(parseBoundary(data.polygon));
       try { setPhotos(await listFarmPhotos(id)); } catch {}
+
+      // Fetch all farm intelligence in parallel
+      try {
+        const [healthR, weatherR, advR, benchR] = await Promise.all([
+          supabase.rpc('get_farm_health_score', { p_farm_id: id }),
+          supabase.functions.invoke('weather-fetch', { body: { farm_id: id } }),
+          supabase.rpc('get_irrigation_advisory', { p_farm_id: id }),
+          supabase.rpc('get_yield_benchmark', { p_farm_id: id }),
+        ]);
+        setIntelligence({
+          health: healthR.data,
+          weather: weatherR.data,
+          advisory: advR.data,
+          benchmark: benchR.data,
+        });
+      } catch {}
     } else {
       setFarm(null);
     }
@@ -44,6 +70,21 @@ export default function FarmDetail() {
   }, [id]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  const refreshWeather = async () => {
+    if (!farm) return;
+    setWeatherLoading(true);
+    try {
+      const { data } = await supabase.functions.invoke('weather-fetch', {
+        body: { farm_id: farm.id, force: true },
+      });
+      setIntelligence((prev: any) => ({ ...prev, weather: data }));
+    } catch (e: any) {
+      Alert.alert('Weather fetch failed', e.message);
+    } finally {
+      setWeatherLoading(false);
+    }
+  };
 
   const addPhoto = async () => {
     if (!farm) return;
@@ -125,6 +166,12 @@ export default function FarmDetail() {
           </View>
         </View>
 
+        <FarmHealthScore health={intelligence.health} />
+
+        <WeatherStrip weather={intelligence.weather} onRefresh={refreshWeather} loading={weatherLoading} />
+
+        <IrrigationAdvisory advisory={intelligence.advisory} />
+
         {/* MAP PREVIEW */}
         {bbox ? (
           <View style={styles.mapBox}>
@@ -204,6 +251,8 @@ export default function FarmDetail() {
             ))}
           </ScrollView>
         )}
+
+        <YieldBenchmark benchmark={intelligence.benchmark} />
 
         <View style={styles.infoCard}>
           <Text style={styles.label}>CREATED</Text>
