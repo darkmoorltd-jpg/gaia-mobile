@@ -25,6 +25,7 @@ export default function SurveyPlan() {
   const [points, setPoints] = useState<P[]>([]);
   const [loading, setLoading] = useState(true);
   const [showDims, setShowDims] = useState(true);
+  const [showBearings, setShowBearings] = useState(true);
   const [exporting, setExporting] = useState(false);
 
   const load = useCallback(async () => {
@@ -126,15 +127,25 @@ export default function SurveyPlan() {
                 strokeWidth={3}
               />
 
-              {/* Corner labels (A, B, C...) */}
+              {/* Corner labels (A, B, C...) with optional interior-angle pill */}
               {survey.corners.map((c) => (
                 <Marker
                   key={`corner-${c.label}`}
                   coordinate={c.point}
                   anchor={{ x: 0.5, y: 0.5 }}
                 >
-                  <View style={styles.cornerLabel}>
-                    <Text style={styles.cornerLabelTxt}>{c.label}</Text>
+                  <View style={styles.cornerStack}>
+                    <View style={styles.cornerLabel}>
+                      <Text style={styles.cornerLabelTxt}>{c.label}</Text>
+                    </View>
+                    {showBearings ? (
+                      <View style={styles.anglePill}>
+                        <Text style={styles.angleTxt}>
+                          {String.fromCharCode(8736)}{c.interiorAngle.toFixed(1)}
+                          {String.fromCharCode(176)}
+                        </Text>
+                      </View>
+                    ) : null}
                   </View>
                 </Marker>
               ))}
@@ -179,14 +190,24 @@ export default function SurveyPlan() {
               </Marker>
             </MapView>
 
-            <Pressable
-              onPress={() => setShowDims((v) => !v)}
-              style={[styles.dimToggle, showDims && styles.dimToggleOn]}
-            >
-              <Text style={[styles.dimToggleTxt, showDims && { color: '#000' }]}>
-                {showDims ? 'HIDE DIMENSIONS' : 'SHOW DIMENSIONS'}
-              </Text>
-            </Pressable>
+            <View style={styles.toggleRow}>
+              <Pressable
+                onPress={() => setShowDims((v) => !v)}
+                style={[styles.dimToggle, showDims && styles.dimToggleOn]}
+              >
+                <Text style={[styles.dimToggleTxt, showDims && { color: '#000' }]}>
+                  {showDims ? 'EDGES ON' : 'EDGES OFF'}
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setShowBearings((v) => !v)}
+                style={[styles.dimToggle, showBearings && styles.dimToggleOn]}
+              >
+                <Text style={[styles.dimToggleTxt, showBearings && { color: '#000' }]}>
+                  {showBearings ? 'ANGLES ON' : 'ANGLES OFF'}
+                </Text>
+              </Pressable>
+            </View>
           </View>
         ) : null}
 
@@ -455,7 +476,7 @@ const createStyles = (p: any) => StyleSheet.create({
   dimLabel: { backgroundColor: 'rgba(0,0,0,0.85)', paddingHorizontal: 6, paddingVertical: 3, borderRadius: 4, borderWidth: 1, borderColor: p.neon, alignItems: 'center' },
   dimLabelTxt: { fontSize: 10, fontWeight: '900', color: p.neon },
   dimLabelFt: { fontSize: 8, color: 'rgba(255,255,255,0.7)', fontWeight: '700' },
-  dimToggle: { position: 'absolute', top: 10, left: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.75)', borderWidth: 1, borderColor: p.neon },
+  dimToggle: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.75)', borderWidth: 1, borderColor: p.neon },
   dimToggleOn: { backgroundColor: p.neon },
   dimToggleTxt: { fontSize: 9, fontWeight: '900', color: p.neon, letterSpacing: 0.5 },
   northArrow: { alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.75)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, borderWidth: 1, borderColor: '#fff' },

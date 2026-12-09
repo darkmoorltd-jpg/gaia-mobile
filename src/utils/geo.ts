@@ -307,7 +307,13 @@ export function bearingDMS(from: P, to: P): string {
   const s2 = s === 60 ? 0 : s;
   const m2 = s === 60 ? (m + 1) % 60 : m;
 
-  return `${ns} ${d}\u00b0 ${String(m2).padStart(2, '0')}' ${String(s2).padStart(2, '0')}" ${ew}`;
+  const minStr = String(m2).padStart(2, '0');
+  const secStr = String(s2).padStart(2, '0');
+  const degSym = String.fromCharCode(176);
+  const minSym = String.fromCharCode(39);
+  const secSym = String.fromCharCode(34);
+
+  return ns + ' ' + String(d) + degSym + ' ' + minStr + minSym + ' ' + secStr + secSym + ' ' + ew;
 }
 
 // Interior angle at a vertex (prev, curr, next)
