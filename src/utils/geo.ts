@@ -1,0 +1,224 @@
+export type P = { latitude: number; longitude: number };
+
+const EARTH_RADIUS_M = 6371000;
+
+// Haversine distance between two coordinates (meters)
+export function haversineDistance(a: P, b: P): number {
+  const dLat = ((b.latitude - a.latitude) * Math.PI) / 180;
+  const dLon = ((b.longitude - a.longitude) * Math.PI) / 180;
+  const lat1 = (a.latitude * Math.PI) / 180;
+  const lat2 = (b.latitude * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
+}
+
+// WGS84-corrected meters-per-degree at a given latitude
+function metersPerDegree(latRad: number) {
+  const mLat =
+    111132.92 -
+    559.82 * Math.cos(2 * latRad) +
+    1.175 * Math.cos(4 * latRad) -
+    0.0023 * Math.cos(6 * latRad);
+  const mLon =
+    111412.84 * Math.cos(latRad) -
+    93.5 * Math.cos(3 * latRad) +
+    0.118 * Math.cos(5 * latRad);
+  return { mLat, mLon };
+}
+
+// Proper polygon area — shoelace on local tangent plane at centroid latitude
+export function polygonArea(points: P[]): number {
+  if (points.length < 3) return 0;
+  const cLat =
+    points.reduce((s, p) => s + p.latitude, 0) / points.length;
+  const cLon =
+    points.reduce((s, p) => s + p.longitude, 0) / points.length;
+  const { mLat, mLon } = metersPerDegree((cLat * Math.PI) / 180);
+
+  let area = 0;
+  for (let i = 0; i < points.length; i++) {
+    const p1 = points[i];
+    const p2 = points[(i + 1) % points.length];
+    const x1 = (p1.longitude - cLon) * mLon;
+    const y1 = (p1.latitude - cLat) * mLat;
+    const x2 = (p2.longitude - cLon) * mLon;
+    const y2 = (p2.latitude - cLat) * mLat;
+    area += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(area / 2) / 10000; // m² → hectares
+}
+
+// Area-weighted centroid — true polygon centroid, not vertex average
+export function polygonCentroid(points: P[]): P {
+  if (points.length === 0) return { latitude: 0, longitude: 0 };
+  if (points.length < 3) {
+    return {
+      latitude:
+        points.reduce((s, p) => s + p.latitude, 0) / points.length,
+      longitude:
+        points.reduce((s, p) => s + p.longitude, 0) / points.length,
+    };
+  }
+
+  const cLat =
+    points.reduce((s, p) => s + p.latitude, 0) / points.length;
+  const cLon =
+    points.reduce((s, p) => s + p.longitude, 0) / points.length;
+  const { mLat, mLon } = metersPerDegree((cLat * Math.PI) / 180);
+
+  let area = 0;
+  let cx = 0;
+  let cy = 0;
+
+  for (let i = 0; i < points.length; i++) {
+    const p1 = points[i];
+    const p2 = points[(i + 1) % points.length];
+    const x1 = (p1.longitude - cLon) * mLon;
+    const y1 = (p1.latitude - cLat) * mLat;
+    const x2 = (p2.longitude - cLon) * mLon;
+    const y2 = (p2.latitude - cLat) * mLat;
+    const cross = x1 * y2 - x2 * y1;
+    area += cross;
+    cx += (x1 + x2) * cross;
+    cy += (y1 + y2) * cross;
+  }
+  area /= 2;
+  if (Math.abs(area) < 1e-9) {
+    return { latitude: cLat, longitude: cLon };
+  }
+  cx /= 6 * area;
+  cy /= 6 * area;
+
+  return {
+    latitude: cLat + cy / mLat,
+    longitude: cLon + cx / mLon,
+  };
+}
+
+// Robust segment-intersection — all 4 orientations + collinear overlap handling
+export function segmentsIntersect(a: P, b: P, c: P, d: P): boolean {
+  const orient = (p: P, q: P, r: P): 0 | 1 | 2 => {
+    const val =
+      (q.longitude - p.longitude) * (r.latitude - p.latitude) -
+      (q.latitude - p.latitude) * (r.longitude - p.longitude);
+    if (Math.abs(val) < 1e-12) return 0;
+    return val > 0 ? 1 : 2;
+  };
+
+  const onSegment = (p: P, q: P, r: P): boolean =>
+    q.longitude <= Math.max(p.longitude, r.longitude) &&
+    q.longitude >= Math.min(p.longitude, r.longitude) &&
+    q.latitude <= Math.max(p.latitude, r.latitude) &&
+    q.latitude >= Math.min(p.latitude, r.latitude);
+
+  const o1 = orient(a, b, c);
+  const o2 = orient(a, b, d);
+  const o3 = orient(c, d, a);
+  const o4 = orient(c, d, b);
+
+  if (o1 !== o2 && o3 !== o4) return true;
+  if (o1 === 0 && onSegment(a, c, b)) return true;
+  if (o2 === 0 && onSegment(a, d, b)) return true;
+  if (o3 === 0 && onSegment(c, a, d)) return true;
+  if (o4 === 0 && onSegment(c, b, d)) return true;
+  return false;
+}
+
+// Full validation: point count, duplicates, self-intersection, area bounds
+export function validatePolygon(points: P[]): string | null {
+  if (points.length < 3) return 'Need at least 3 points';
+
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const d = haversineDistance(points[i], points[j]);
+      if (d < 0.5) {
+        return `Points ${i + 1} and ${j + 1} are too close (${d.toFixed(1)}m)`;
+      }
+    }
+  }
+
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 2; j < points.length; j++) {
+      if (i === 0 && j === points.length - 1) continue;
+      const a = points[i];
+      const b = points[(i + 1) % points.length];
+      const c = points[j];
+      const d = points[(j + 1) % points.length];
+      if (segmentsIntersect(a, b, c, d)) {
+        return `Boundary crosses itself (edge ${i + 1} ↔ edge ${j + 1})`;
+      }
+    }
+  }
+
+  const area = polygonArea(points);
+  if (area < 0.01) return `Too small (${area.toFixed(4)} ha) — min 0.01 ha`;
+  if (area > 10000) return `Too large (${area.toFixed(0)} ha) — max 10,000 ha`;
+
+  return null;
+}
+
+// Build GeoJSON Polygon from points
+export function toGeoJSON(points: P[]) {
+  if (points.length < 3) return null;
+  const ring = points.map((p) => [p.longitude, p.latitude]);
+  ring.push([points[0].longitude, points[0].latitude]);
+  return { type: 'Polygon' as const, coordinates: [ring] };
+}
+
+// Parse boundary in any of 3 formats: GeoJSON, [lat,lon][] pairs, {latitude,longitude}[] objects
+export function parseBoundary(raw: any): P[] {
+  if (!raw) return [];
+  try {
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+
+    if (
+      parsed?.type === 'Polygon' &&
+      Array.isArray(parsed.coordinates?.[0])
+    ) {
+      const ring = parsed.coordinates[0].map(([lon, lat]: [number, number]) => ({
+        latitude: Number(lat),
+        longitude: Number(lon),
+      }));
+      if (ring.length > 1) {
+        const first = ring[0];
+        const last = ring[ring.length - 1];
+        if (
+          first.latitude === last.latitude &&
+          first.longitude === last.longitude
+        ) {
+          ring.pop();
+        }
+      }
+      return ring.filter(
+        (p: P) => Number.isFinite(p.latitude) && Number.isFinite(p.longitude),
+      );
+    }
+
+    if (Array.isArray(parsed)) {
+      if (parsed.length === 0) return [];
+      if (Array.isArray(parsed[0])) {
+        return parsed
+          .map((p: any) => ({
+            latitude: Number(p[0]),
+            longitude: Number(p[1]),
+          }))
+          .filter(
+            (p: P) =>
+              Number.isFinite(p.latitude) && Number.isFinite(p.longitude),
+          );
+      }
+      return parsed
+        .map((p: any) => ({
+          latitude: Number(p.latitude),
+          longitude: Number(p.longitude),
+        }))
+        .filter(
+          (p: P) =>
+            Number.isFinite(p.latitude) && Number.isFinite(p.longitude),
+        );
+    }
+  } catch {}
+  return [];
+}
