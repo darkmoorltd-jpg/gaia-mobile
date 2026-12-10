@@ -66,7 +66,25 @@ function healthOf(
 
 export default function SatelliteIntelligence() {
   const router = useRouter();
-  const { farmId, plotId } = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
+  const params = useLocalSearchParams<{
+    farmId?: string;
+    farmerId?: string;
+    plotId?: string;
+    id?: string;
+  }>();
+
+  // Accept farmId, farmerId, or bare id — trim and reject "undefined"/"null" strings
+  const _sanitize = (v: any): string | null => {
+    if (v == null) return null;
+    const s = String(v).trim();
+    if (!s || s === 'undefined' || s === 'null') return null;
+    return s;
+  };
+  const farmId =
+    _sanitize(params.farmId) ||
+    _sanitize(params.farmerId) ||
+    _sanitize(params.id);
+  const plotId = _sanitize(params.plotId);
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView>(null);
@@ -85,43 +103,105 @@ export default function SatelliteIntelligence() {
   const [showHistory, setShowHistory] = useState(false);
   const [scanPhotos, setScanPhotos] = useState<any[]>([]);
 
+  const [error, setError] = useState<string | null>(null);
+
   const loadLocal = useCallback(async () => {
-    if (!farmId) return;
-    setLoading(true);
-
-    const [{ data: farmData }, { data: summaryData }] = await Promise.all([
-      supabase
-        .from('farms')
-        .select(
-          'id, name, crop, area_hectares, polygon, centroid_lat, centroid_lng, centroid_lon',
-        )
-        .eq('id', farmId)
-        .maybeSingle(),
-      supabase.rpc('get_farm_satellite_summary', { p_farm_id: farmId }),
-    ]);
-
-    setFarm(farmData);
-
-    // FIX #4: parseBoundary handles GeoJSON + arrays + [lat,lon] pairs
-    if (farmData?.polygon) {
-      setPolygon(parseBoundary(farmData.polygon));
-    } else {
-      setPolygon([]);
+    if (!farmId) {
+      setError('No farm ID in URL — open this from Farm Detail');
+      setLoading(false);
+      return;
     }
+    setLoading(true);
+    setError(null);
 
-    setSummary(summaryData);
     try {
-      const [{ data: env }, { data: hist }, { data: photos }] = await Promise.all([
-        supabase.rpc('get_farm_environment', { p_farm_id: farmId }),
-        supabase.rpc('get_farm_polygon_history', { p_farm_id: farmId }),
-        supabase.rpc('get_farm_scan_photos', { p_farm_id: farmId }),
-      ]);
-      setEnvironment(Array.isArray(env) ? env : []);
-      setPolygonHistory(Array.isArray(hist) ? hist : []);
-      setScanPhotos(Array.isArray(photos) ? photos : []);
-    } catch {}
-    setLoading(false);
-  }, [farmId]);
+      // ── Try farm query ──
+      const { data: farmData, error: farmErr } = await supabase
+        .from('farms')
+        .select('id, name, crop, area_hectares, polygon, centroid_lat, centroid_lon, created_at')
+        .eq('id', farmId)
+        .maybeSingle();
+
+      if (farmErr) {
+        console.warn('[satellite] farm query error:', farmErr);
+      }
+
+      // ── Load summary regardless ──
+      const { data: summaryData } = await supabase.rpc(
+        'get_farm_satellite_summary',
+        { p_farm_id: farmId },
+      );
+      setSummary(summaryData);
+
+      // ── Decide polygon source ──
+      let resolvedPolygon: any[] | null = null;
+
+      if (plotId) {
+        // Prefer plot-specific polygon
+        const { data: plots } = await supabase.rpc('list_farm_plots', {
+          p_farm_id: farmId,
+        });
+        if (Array.isArray(plots)) {
+          const plot = plots.find((x: any) => x.id === plotId);
+          if (plot?.polygon) resolvedPolygon = parseBoundary(plot.polygon);
+        }
+      }
+
+      // ── Fallbacks ──
+      if (!farmData) {
+        // Farm row not found → try first plot as substitute
+        const { data: plots } = await supabase.rpc('list_farm_plots', {
+          p_farm_id: farmId,
+        });
+        if (Array.isArray(plots) && plots.length > 0) {
+          const fallbackPlot = plots.find((x: any) => x.id === plotId) || plots[0];
+          console.warn('[satellite] farm row missing, using plot fallback:', fallbackPlot.id);
+          setFarm({
+            id: farmId,
+            name: fallbackPlot.plot_name || 'Farm',
+            crop: fallbackPlot.crop,
+            area_hectares: fallbackPlot.area_hectares,
+            polygon: fallbackPlot.polygon,
+            centroid_lat: fallbackPlot.centroid_lat,
+            centroid_lon: fallbackPlot.centroid_lon,
+          });
+          if (!resolvedPolygon && fallbackPlot.polygon) {
+            resolvedPolygon = parseBoundary(fallbackPlot.polygon);
+          }
+        } else {
+          setError(
+            farmErr?.message
+              ? `Could not load farm: ${farmErr.message}`
+              : 'Farm not found — check the URL or open from Farm Detail',
+          );
+          setLoading(false);
+          return;
+        }
+      } else {
+        setFarm(farmData);
+        if (!resolvedPolygon && farmData.polygon) {
+          resolvedPolygon = parseBoundary(farmData.polygon);
+        }
+      }
+
+      setPolygon(resolvedPolygon || []);
+
+      // Fit map after render
+      if (resolvedPolygon && resolvedPolygon.length >= 3) {
+        setTimeout(() => {
+          mapRef.current?.fitToCoordinates(resolvedPolygon!, {
+            edgePadding: { top: 100, right: 40, bottom: 280, left: 40 },
+            animated: true,
+          });
+        }, 300);
+      }
+    } catch (e: any) {
+      console.warn('[satellite] loadLocal exception:', e);
+      setError(e?.message || 'Failed to load farm');
+    } finally {
+      setLoading(false);
+    }
+  }, [farmId, plotId]);
 
   const computeFresh = useCallback(async () => {
     if (!farmId) return;
@@ -201,6 +281,36 @@ export default function SatelliteIntelligence() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={palette.neon} />
+        <Text style={[styles.muted, { marginTop: 12 }]}>Loading farm…</Text>
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.center}>
+        <Text style={{ fontSize: 40, marginBottom: 12 }}>🛰️</Text>
+        <Text style={[styles.muted, { marginBottom: 8, fontWeight: '900', color: '#ff3b5c' }]}>
+          {error}
+        </Text>
+        <Text style={[styles.muted, { fontSize: 11, marginTop: 4, marginBottom: 20, textAlign: 'center', paddingHorizontal: 20 }]}>
+          farmId: {farmId || '(missing)'}
+          {plotId ? `\nplotId: ${plotId}` : ''}
+        </Text>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Pressable
+            onPress={() => router.back()}
+            style={{ paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10, borderWidth: 1.5, borderColor: palette.border }}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '900', color: palette.text, letterSpacing: 1 }}>GO BACK</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => { setError(null); loadLocal(); }}
+            style={{ paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10, backgroundColor: palette.neon }}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 }}>RETRY</Text>
+          </Pressable>
+        </View>
       </View>
     );
   }
@@ -283,9 +393,20 @@ export default function SatelliteIntelligence() {
           </MapView>
         ) : (
           <View style={styles.center}>
-            <Text style={styles.muted}>
-              No polygon yet — draw boundary first
-            </Text>
+            <Text style={styles.muted}>No polygon yet</Text>
+            <Pressable
+              onPress={() =>
+                router.replace(
+                  (`/farm-mapping?farmId=${farmId}` +
+                    (plotId ? `&plotId=${plotId}` : '')) as any,
+                )
+              }
+              style={{ marginTop: 16, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10, backgroundColor: palette.neon }}
+            >
+              <Text style={{ fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 }}>
+                ✏️ DRAW BOUNDARY
+              </Text>
+            </Pressable>
           </View>
         )}
 

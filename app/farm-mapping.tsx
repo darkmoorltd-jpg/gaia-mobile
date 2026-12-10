@@ -627,29 +627,32 @@ export default function FarmMapping() {
       if (farmId) await AsyncStorage.removeItem(DRAFT_KEY(farmId));
       setVerifyOpen(false);
 
-      // Build satellite URL for the just-saved plot
+      // Build satellite URL — validate farmId is a real UUID first
+      const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(farmId || '');
       const targetPlotId = newPlotId || currentPlotId;
-      const satUrl = targetPlotId
-        ? `/satellite-intelligence?farmId=${farmId}&plotId=${targetPlotId}`
-        : `/satellite-intelligence?farmId=${farmId}`;
+      const satUrl = isUUID
+        ? (targetPlotId
+            ? `/satellite-intelligence?farmId=${farmId}&plotId=${targetPlotId}`
+            : `/satellite-intelligence?farmId=${farmId}`)
+        : null;
+      if (!isUUID) {
+        console.warn('[farm-mapping] farmId is not a valid UUID:', farmId);
+      }
 
+      const buttons: any[] = [
+        { text: 'Back to Farm', onPress: () => router.back() },
+      ];
+      if (satUrl) {
+        buttons.push({
+          text: 'View Satellite',
+          onPress: () => router.replace(satUrl as any),
+        });
+      }
       Alert.alert(
         'Boundary saved ✅',
-        `${plotName}\n${area.toFixed(2)} ha · ${perimeter.toFixed(0)}m · ${points.length} vertices\n\nOpening satellite view…`,
-        [
-          {
-            text: 'Back to Farm',
-            onPress: () => router.back(),
-          },
-          {
-            text: 'View Satellite',
-            onPress: () => {
-              // replace, not push — so back from satellite goes to farm-detail,
-              // not to the now-empty mapping screen
-              router.replace(satUrl as any);
-            },
-          },
-        ],
+        `${plotName}\n${area.toFixed(2)} ha · ${perimeter.toFixed(0)}m · ${points.length} vertices` +
+          (satUrl ? '\n\nOpening satellite view…' : ''),
+        buttons,
         { cancelable: false },
       );
     } catch (e: any) {
