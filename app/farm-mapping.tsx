@@ -693,11 +693,15 @@ export default function FarmMapping() {
           </View>
         </View>
 
-        {/* Map modes */}
-        <View style={styles.mapModes}>
+        {/* Map mode pill (bottom-left, horizontal) */}
+        <View style={styles.mapModesPill}>
           {MAP_MODES.map((m) => (
-            <Pressable key={m.id} onPress={() => setMapType(m.id)} style={[styles.modeBtn, mapType === m.id && styles.modeBtnActive]}>
-              <Text style={styles.modeIcon}>{m.icon}</Text>
+            <Pressable
+              key={m.id}
+              onPress={() => setMapType(m.id)}
+              style={[styles.mapModeBtn, mapType === m.id && styles.mapModeBtnActive]}
+            >
+              <Text style={styles.mapModeIcon}>{m.icon}</Text>
             </Pressable>
           ))}
         </View>
@@ -718,17 +722,24 @@ export default function FarmMapping() {
           </View>
         ) : null}
 
-        {/* Floating dock */}
+        {/* Floating dock — capture group above, edit group below */}
         {!walkMode ? (
           <View style={styles.dock}>
-            <DockBtn icon="📍" label="LOCATE" onPress={recenter} disabled={!liveLocation} />
-            <DockBtn icon="＋" label="ADD" onPress={addPointAtMe} disabled={!liveLocation} />
-            <DockBtn icon="↶" label="UNDO" onPress={undoLast} disabled={points.length === 0} />
-            <DockBtn icon="↷" label="REDO" onPress={redoLast} disabled={redoStack.length === 0} />
-            <DockBtn icon="🚶" label="WALK" onPress={startWalk} active={walkMode} />
-            <DockBtn icon="📷" label="PHOTO" onPress={() => setPhotoMode((v) => !v)} active={photoMode} disabled={points.length === 0} />
-            <DockBtn icon="✋" label="MANUAL" onPress={() => setManualMode((v) => !v)} active={manualMode} />
-            <DockBtn icon="✕" label="CLEAR" onPress={clearAll} disabled={points.length === 0} danger />
+            <Text style={styles.dockGroupLabel}>CAPTURE</Text>
+            <View style={styles.dockGroup}>
+              <DockBtn icon="📍" label="LOCATE" onPress={recenter} disabled={!liveLocation} />
+              <DockBtn icon="＋" label="ADD" onPress={addPointAtMe} disabled={!liveLocation} />
+              <DockBtn icon="🚶" label="WALK" onPress={startWalk} />
+              <DockBtn icon="📷" label="PHOTO" onPress={() => setPhotoMode((v) => !v)} active={photoMode} disabled={points.length === 0} />
+            </View>
+            <View style={styles.dockSeparator} />
+            <Text style={styles.dockGroupLabel}>EDIT</Text>
+            <View style={styles.dockGroup}>
+              <DockBtn icon="↶" label="UNDO" onPress={undoLast} disabled={points.length === 0} />
+              <DockBtn icon="↷" label="REDO" onPress={redoLast} disabled={redoStack.length === 0} />
+              <DockBtn icon="✋" label="MANUAL" onPress={() => setManualMode((v) => !v)} active={manualMode} />
+              <DockBtn icon="✕" label="CLEAR" onPress={clearAll} disabled={points.length === 0} danger />
+            </View>
           </View>
         ) : null}
 
@@ -948,14 +959,41 @@ const createStyles = (p: any) => StyleSheet.create({
   statVal: { fontSize: 14, fontWeight: '900', color: '#fff', letterSpacing: -0.3 },
   statLbl: { fontSize: 7, fontWeight: '800', color: '#888', letterSpacing: 0.8, marginTop: 2 },
   statDivider: { width: 1, backgroundColor: 'rgba(255,255,255,0.08)' },
-  mapModes: { position: 'absolute', top: 70, right: 12, gap: 6 },
+  mapModesPill: {
+    position: 'absolute',
+    bottom: 16,
+    left: 16,
+    flexDirection: 'row',
+    gap: 4,
+    padding: 4,
+    backgroundColor: 'rgba(0,0,0,0.78)',
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  mapModeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mapModeBtnActive: {
+    backgroundColor: 'rgba(0,255,136,0.22)',
+    borderWidth: 1,
+    borderColor: '#00ff88',
+  },
+  mapModeIcon: { fontSize: 16 },
   modeBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.75)', borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
   modeBtnActive: { borderColor: '#00ff88', backgroundColor: 'rgba(0,255,136,0.2)' },
   modeIcon: { fontSize: 16 },
   marker: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#00ff88', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
   markerTxt: { fontSize: 12, fontWeight: '900', color: '#000' },
   photoBadge: { position: 'absolute', top: -4, right: -4, width: 14, height: 14, borderRadius: 7, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  dock: { position: 'absolute', right: 12, top: '50%', marginTop: -250 },
+  dock: { position: 'absolute', right: 12, top: '50%', marginTop: -290, alignItems: 'center' },
+  dockGroup: { alignItems: 'center' },
+  dockGroupLabel: { fontSize: 7, fontWeight: '900', color: 'rgba(0,255,136,0.7)', letterSpacing: 1.5, marginBottom: 6 },
+  dockSeparator: { width: 40, height: 1, backgroundColor: 'rgba(0,255,136,0.35)', marginVertical: 10 },
   walkBanner: { position: 'absolute', top: 70, left: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,179,0,0.95)', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14 },
   walkTitle: { fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 },
   walkMeta: { fontSize: 10, color: 'rgba(0,0,0,0.7)', marginTop: 2, fontWeight: '700' },
@@ -963,7 +1001,7 @@ const createStyles = (p: any) => StyleSheet.create({
   walkStopTxt: { fontSize: 11, fontWeight: '900', color: '#ffb300', letterSpacing: 1 },
   walkCancelBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.2)', alignItems: 'center', justifyContent: 'center' },
   walkCancelTxt: { fontSize: 14, color: '#000', fontWeight: '900' },
-  hintBar: { position: 'absolute', bottom: 20, alignSelf: 'center', backgroundColor: 'rgba(0,255,136,0.9)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
+  hintBar: { position: 'absolute', bottom: 76, alignSelf: 'center', backgroundColor: 'rgba(0,255,136,0.9)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10, maxWidth: '80%' },
   hintTxt: { fontSize: 11, fontWeight: '900', color: '#000', letterSpacing: 0.3 },
   gpsOverlay: { position: 'absolute', top: '50%', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.75)', marginTop: -20 },
   gpsOverlayTxt: { fontSize: 11, color: '#fff', fontWeight: '700' },
