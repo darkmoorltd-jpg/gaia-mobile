@@ -71,11 +71,32 @@ export default function FarmMapping() {
   // Resolve farmId from farmId OR farmerId (farms.id, user_id, or auto-create)
   useEffect(() => {
     if (farmId) return;
-    const rawId = farmerIdParam || farmIdParam;
+    const rawId = (farmerIdParam || farmIdParam)?.trim() || null;
+
+    // No param → fall back to current user's own farm (auto-create if missing)
     if (!rawId) {
-      setFarmResolveError('Open this screen from a farm or farmer profile.');
+      (async () => {
+        try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) {
+            setFarmResolveError('Please sign in to draw a farm boundary.');
+            return;
+          }
+          const { data: own } = await supabase
+            .from('farms').select('id').eq('user_id', user.id).maybeSingle();
+          if (own?.id) { setFarmId(own.id); return; }
+          const { data: newId, error } = await supabase.rpc('ensure_farm_for_farmer', {
+            p_user_id: user.id,
+          });
+          if (error) throw error;
+          if (newId) setFarmId(newId);
+        } catch (e: any) {
+          setFarmResolveError('Could not prepare farm: ' + e.message);
+        }
+      })();
       return;
     }
+
     (async () => {
       // 1. Try as farms.id
       const { data: byId } = await supabase
