@@ -626,10 +626,31 @@ export default function FarmMapping() {
 
       if (farmId) await AsyncStorage.removeItem(DRAFT_KEY(farmId));
       setVerifyOpen(false);
+
+      // Build satellite URL for the just-saved plot
+      const targetPlotId = newPlotId || currentPlotId;
+      const satUrl = targetPlotId
+        ? `/satellite-intelligence?farmId=${farmId}&plotId=${targetPlotId}`
+        : `/satellite-intelligence?farmId=${farmId}`;
+
       Alert.alert(
-        'Saved ✅',
-        `${plotName}: ${area.toFixed(2)} ha · ${perimeter.toFixed(0)}m · ${points.length} vertices`,
-        [{ text: 'OK', onPress: () => router.back() }],
+        'Boundary saved ✅',
+        `${plotName}\n${area.toFixed(2)} ha · ${perimeter.toFixed(0)}m · ${points.length} vertices\n\nOpening satellite view…`,
+        [
+          {
+            text: 'Back to Farm',
+            onPress: () => router.back(),
+          },
+          {
+            text: 'View Satellite',
+            onPress: () => {
+              // replace, not push — so back from satellite goes to farm-detail,
+              // not to the now-empty mapping screen
+              router.replace(satUrl as any);
+            },
+          },
+        ],
+        { cancelable: false },
       );
     } catch (e: any) {
       Alert.alert('Save failed', e.message);

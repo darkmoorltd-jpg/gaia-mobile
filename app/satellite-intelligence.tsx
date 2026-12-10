@@ -684,6 +684,62 @@ export default function SatelliteIntelligence() {
           />
         </View>
 
+        <Pressable
+          onPress={() =>
+            router.replace(
+              (`/farm-mapping?farmId=${farmId}` +
+                (plotId ? `&plotId=${plotId}` : '')) as any,
+            )
+          }
+          style={{
+            marginTop: 16,
+            padding: 14,
+            borderRadius: 12,
+            borderWidth: 1.5,
+            borderColor: palette.neon,
+            alignItems: 'center',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: '900',
+              color: palette.neon,
+              letterSpacing: 1,
+            }}
+          >
+            ✏️ EDIT BOUNDARY
+          </Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() =>
+            router.replace(
+              (`/farm-mapping?farmId=${farmId}` +
+                (plotId ? `&plotId=${plotId}` : '')) as any,
+            )
+          }
+          style={{
+            marginTop: 16,
+            padding: 14,
+            borderRadius: 12,
+            borderWidth: 1.5,
+            borderColor: palette.neon,
+            alignItems: 'center',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: '900',
+              color: palette.neon,
+              letterSpacing: 1,
+            }}
+          >
+            ✏️ EDIT BOUNDARY
+          </Text>
+        </Pressable>
+
         <View style={{ height: 60 }} />
       </ScrollView>
     </View>
