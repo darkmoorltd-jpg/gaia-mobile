@@ -55,9 +55,50 @@ function gpsTier(m: number | null) {
 
 export default function FarmMapping() {
   const router = useRouter();
-  const { farmId: farmIdParam, plotId: plotIdParam } =
-    useLocalSearchParams<{ farmId?: string; plotId?: string }>();
-  const farmId = farmIdParam;
+  const {
+    farmId: farmIdParam,
+    farmerId: farmerIdParam,
+    plotId: plotIdParam,
+  } = useLocalSearchParams<{
+    farmId?: string;
+    farmerId?: string;
+    plotId?: string;
+  }>();
+
+  const [farmId, setFarmId] = useState<string | null>(farmIdParam || null);
+  const [farmResolveError, setFarmResolveError] = useState<string | null>(null);
+
+  // Resolve farmId from farmId OR farmerId (farms.id, user_id, or auto-create)
+  useEffect(() => {
+    if (farmId) return;
+    const rawId = farmerIdParam || farmIdParam;
+    if (!rawId) {
+      setFarmResolveError('Open this screen from a farm or farmer profile.');
+      return;
+    }
+    (async () => {
+      // 1. Try as farms.id
+      const { data: byId } = await supabase
+        .from('farms').select('id').eq('id', rawId).maybeSingle();
+      if (byId?.id) { setFarmId(byId.id); return; }
+
+      // 2. Try as user_id (farmer's profile)
+      const { data: byUser } = await supabase
+        .from('farms').select('id').eq('user_id', rawId).maybeSingle();
+      if (byUser?.id) { setFarmId(byUser.id); return; }
+
+      // 3. Auto-create a farm for this farmer
+      try {
+        const { data: newId, error } = await supabase.rpc('ensure_farm_for_farmer', {
+          p_user_id: rawId,
+        });
+        if (error) throw error;
+        if (newId) { setFarmId(newId); return; }
+      } catch (e: any) {
+        setFarmResolveError('Could not create farm: ' + e.message);
+      }
+    })();
+  }, [farmId, farmerIdParam, farmIdParam]);
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView>(null);
@@ -518,7 +559,12 @@ export default function FarmMapping() {
   };
 
   const doSave = async () => {
-    if (!farmId) return Alert.alert('Missing farmId');
+    if (!farmId) {
+      return Alert.alert(
+        'No farm selected',
+        farmResolveError || 'Open this screen from a farm or farmer profile to save the boundary.',
+      );
+    }
     setSaving(true);
     try {
       const geojson = toGeoJSON(points);
@@ -578,6 +624,20 @@ export default function FarmMapping() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={palette.neon} />
+        <Text style={styles.loadingTxt}>Loading farm…</Text>
+      </View>
+    );
+  }
+
+  if (farmResolveError && !farmId) {
+    return (
+      <View style={styles.center}>
+        <Text style={[styles.loadingTxt, { fontSize: 14, color: '#ff3b5c', textAlign: 'center', paddingHorizontal: 20 }]}>
+          {farmResolveError}
+        </Text>
+        <Pressable onPress={() => router.back()} style={{ marginTop: 20 }}>
+          <Text style={{ color: palette.textMuted }}>Go back</Text>
+        </Pressable>
       </View>
     );
   }
