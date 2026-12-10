@@ -66,7 +66,7 @@ function healthOf(
 
 export default function SatelliteIntelligence() {
   const router = useRouter();
-  const { farmId } = useLocalSearchParams<{ farmId: string }>();
+  const { farmId, plotId } = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView>(null);
@@ -158,6 +158,20 @@ export default function SatelliteIntelligence() {
   }, [loadLocal]);
 
   useFocusEffect(useCallback(() => { loadLocal(); }, [loadLocal]));
+
+  // If a specific plotId is passed, load that plot's polygon instead
+  useEffect(() => {
+    (async () => {
+      if (!plotId) return;
+      const { data } = await supabase.rpc('list_farm_plots', { p_farm_id: farmId });
+      if (Array.isArray(data)) {
+        const plot = data.find((p: any) => p.id === plotId);
+        if (plot?.polygon) {
+          setPolygon(parseBoundary(plot.polygon));
+        }
+      }
+    })();
+  }, [plotId, farmId]);
 
   // Fit map to polygon
   useEffect(() => {

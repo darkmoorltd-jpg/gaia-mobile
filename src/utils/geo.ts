@@ -441,3 +441,52 @@ export function readableRotation(bearingDeg: number): number {
   if (r > 180) r -= 360;
   return r;
 }
+
+
+// ────────────────────────────────────────────────────────────
+// Douglas-Peucker simplification
+// Reduces dense GPS traces to essential corner vertices.
+// tolerance is in meters — 3-10m works well for farm boundaries.
+// ────────────────────────────────────────────────────────────
+
+function perpDistanceMeters(p: P, a: P, b: P): number {
+  const dLon = b.longitude - a.longitude;
+  const dLat = b.latitude - a.latitude;
+  const mag = Math.sqrt(dLon * dLon + dLat * dLat);
+  if (mag < 1e-12) return haversineDistance(p, a);
+
+  // Project p onto line a→b (in degree-space approximation)
+  const u =
+    ((p.longitude - a.longitude) * dLon + (p.latitude - a.latitude) * dLat) /
+    (mag * mag);
+
+  const projLon = a.longitude + u * dLon;
+  const projLat = a.latitude + u * dLat;
+
+  return haversineDistance(p, { latitude: projLat, longitude: projLon });
+}
+
+export function douglasPeucker(points: P[], toleranceMeters: number): P[] {
+  if (points.length <= 2) return points.slice();
+
+  let maxDist = 0;
+  let maxIdx = 0;
+  const first = points[0];
+  const last = points[points.length - 1];
+
+  for (let i = 1; i < points.length - 1; i++) {
+    const d = perpDistanceMeters(points[i], first, last);
+    if (d > maxDist) {
+      maxDist = d;
+      maxIdx = i;
+    }
+  }
+
+  if (maxDist > toleranceMeters) {
+    const left = douglasPeucker(points.slice(0, maxIdx + 1), toleranceMeters);
+    const right = douglasPeucker(points.slice(maxIdx), toleranceMeters);
+    return [...left.slice(0, -1), ...right];
+  }
+
+  return [first, last];
+}
