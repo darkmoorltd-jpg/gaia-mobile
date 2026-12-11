@@ -1,8 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
-  ActivityIndicator, Alert, Modal, Image, Linking,
-  RefreshControl, KeyboardAvoidingView, Platform,
+  ActivityIndicator, Alert, Modal, Image, Linking, RefreshControl,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useTheme } from '../src/theme';
@@ -10,6 +9,16 @@ import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
+const MANDATORY = ['id_matches_name', 'selfie_matches_id', 'location_consistent'] as const;
+const OPTIONAL = ['called_farmer', 'nin_manually_verified'] as const;
+const ALL_ITEMS = [...MANDATORY, ...OPTIONAL];
+const LABELS: Record<string, string> = {
+  id_matches_name: 'ID document is legible and matches typed name',
+  selfie_matches_id: 'Selfie matches ID photo',
+  location_consistent: 'State/LGA consistent with address',
+  called_farmer: 'Called farmer to confirm submission',
+  nin_manually_verified: 'NIN manually cross-checked against NIMDC slip',
+};
 
 export default function AdminFarmerReview() {
   const router = useRouter();
@@ -17,129 +26,156 @@ export default function AdminFarmerReview() {
   const { palette } = useTheme();
   const user = useAuth((s: any) => s.user);
   const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL;
-  const styles = createStyles(palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [data, setData] = useState<any>(null);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [notes, setNotes] = useState('');
+  const [notesDirty, setNotesDirty] = useState(false);
+  const [docModal, setDocModal] = useState<{ label: string; url: string } | null>(null);
 
-  const [decision, setDecision] = useState<null | 'approved' | 'rejected'>(null);
-  const [reason, setReason] = useState('');
-  const [acting, setActing] = useState(false);
+  const [rejectModal, setRejectModal] = useState(false);
+  const [rejectReason, setRejectReason] = useState('');
+  const [deciding, setDeciding] = useState(false);
 
   const load = useCallback(async () => {
     if (!isAdmin || !id) return;
     setBusy(true);
-    setError(null);
     try {
-      const { data: resp, error: err } = await supabase.rpc('admin_get_verification_detail', {
-        p_farmer_id: id,
-      });
-      if (err) throw err;
-      setData(resp);
+      const { data: rpc, error } = await supabase.rpc('admin_review_farmer_verification', { p_farmer_id: id });
+      if (error) throw error;
+      setData(rpc);
+      setNotes(rpc?.verification?.admin_notes || '');
+      setNotesDirty(false);
     } catch (e: any) {
-      setError(e.message || 'Failed to load');
+      Alert.alert('Load failed', e.message);
     } finally {
       setBusy(false);
     }
   }, [isAdmin, id]);
 
-  const refresh = useCallback(async () => {
-    setRefreshing(true);
-    try { await load(); } finally { setRefreshing(false); }
-  }, [load]);
-
+  const refresh = useCallback(async () => { setRefreshing(true); try { await load(); } finally { setRefreshing(false); } }, [load]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const submitDecision = async () => {
-    if (!data || !decision) return;
-    if (decision === 'rejected' && reason.trim().length < 3) {
-      Alert.alert('Reason required', 'Please provide a rejection reason.');
-      return;
-    }
-    setActing(true);
+  const reg = data?.registry || {};
+  const ver = data?.verification || {};
+  const prof = data?.profile || {};
+  const agent = data?.agent || {};
+  const enterprises = Array.isArray(data?.enterprises) ? data.enterprises : [];
+
+  const checklist = ver.checklist || {};
+  const isDone = (k: string) => checklist[k]?.done === true;
+  const mandatoryDone = MANDATORY.every(isDone);
+  const doneCount = ALL_ITEMS.filter(isDone).length;
+
+  const toggleCheck = async (k: string) => {
+    const next = { ...checklist };
+    if (next[k]?.done) delete next[k];
+    else next[k] = { done: true, by: user?.id, at: new Date().toISOString() };
+    setData({ ...data, verification: { ...ver, checklist: next } });
     try {
-      const { data: resp, error: err } = await supabase.rpc('admin_review_verification', {
-        p_farmer_id: id,
-        p_action: decision,
-        p_reason: decision === 'rejected' ? reason.trim() : null,
-      });
-      if (err) throw err;
-      setDecision(null);
-      setReason('');
-      await load();
-      Alert.alert(
-        decision === 'approved' ? 'Approved ✅' : 'Rejected',
-        decision === 'approved'
-          ? `Agent credited ₦${resp.agent_credited || 0}`
-          : 'Agent notified of rejection',
-        [{ text: 'OK', onPress: () => router.back() }],
-      );
+      await supabase.rpc('admin_save_verification_checklist', { p_farmer_id: id, p_checklist: next });
     } catch (e: any) {
-      Alert.alert('Failed', e.message);
-    } finally {
-      setActing(false);
+      Alert.alert('Save failed', e.message);
+      await load();
     }
   };
 
-  if (!isAdmin) {
-    return <View style={styles.blocked}><Text style={styles.blockedTxt}>Access denied</Text></View>;
-  }
-  if (busy && !data) {
-    return <View style={styles.blocked}><ActivityIndicator size="large" color={palette.neon} /></View>;
-  }
-  if (error) {
-    return (
-      <View style={styles.blocked}>
-        <Text style={styles.blockedTxt}>{error}</Text>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backBtnTxt}>GO BACK</Text>
-        </Pressable>
-      </View>
-    );
-  }
-  if (!data) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Not found</Text></View>;
+  const saveNotes = async () => {
+    try {
+      await supabase.from('farmer_verifications').update({ admin_notes: notes }).eq('user_id', id);
+      setNotesDirty(false);
+      await load();
+    } catch (e: any) { Alert.alert('Failed', e.message); }
+  };
 
-  const idn = data.identity || {};
-  const kyc = data.kyc || {};
-  const addr = data.address || {};
-  const farm = data.farm || {};
-  const bank = data.banking || {};
-  const emg = data.emergency || {};
-  const docs = data.documents || {};
-  const pay = data.payment || {};
-  const agent = data.agent || {};
+  const approve = () => {
+    if (!mandatoryDone) return Alert.alert('Cannot approve', 'Complete the 3 mandatory checklist items first.');
+    Alert.alert('Approve farmer?', `${reg.full_name || 'This farmer'} will be verified and agent earns ₦500.`, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Approve', onPress: async () => {
+        setDeciding(true);
+        try {
+          const { error } = await supabase.rpc('admin_approve_farmer_verification', {
+            p_farmer_id: id,
+            p_notes: notes.trim() || null,
+          });
+          if (error) throw error;
+          await load();
+          Alert.alert('Approved ✅', 'Agent commission queued (₦500).');
+        } catch (e: any) { Alert.alert('Approve failed', e.message); }
+        finally { setDeciding(false); }
+      }},
+    ]);
+  };
 
+  const reject = async () => {
+    if (rejectReason.trim().length < 3) return Alert.alert('Reason required');
+    setDeciding(true);
+    try {
+      const { error } = await supabase.rpc('admin_reject_farmer_verification', {
+        p_farmer_id: id,
+        p_reason: rejectReason.trim(),
+      });
+      if (error) throw error;
+      setRejectModal(false);
+      setRejectReason('');
+      await load();
+      Alert.alert('Rejected', 'Farmer will see reason and can resubmit.');
+    } catch (e: any) { Alert.alert('Reject failed', e.message); }
+    finally { setDeciding(false); }
+  };
+
+  const getDocUrl = (stored: string | null | undefined): string | null => {
+    if (!stored) return null;
+    if (stored.startsWith('http')) return stored;
+    return null;
+  };
+
+  const docs = useMemo(() => {
+    const list: { label: string; url: string }[] = [];
+    const add = (label: string, stored: any) => {
+      const url = getDocUrl(stored);
+      if (url) list.push({ label, url });
+    };
+    add('ID Document', ver.id_image_url);
+    add('Selfie with ID', ver.selfie_url);
+    add('Farm Photo', reg.asset_photo_url);
+    add('Farmer Portrait', reg.farmer_portrait_url);
+    add('Government ID (registry)', reg.id_document_url);
+    return list;
+  }, [ver, reg]);
+
+  if (!isAdmin) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Access denied</Text></View>;
+  if (busy && !data) return <View style={styles.blocked}><ActivityIndicator color={palette.neon} size="large" /></View>;
+  if (!data) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Farmer not found</Text></View>;
+
+  const status = String(ver.status || 'pending').toLowerCase();
   const statusColor =
-    data.status === 'approved' ? palette.neon :
-    data.status === 'pending' ? '#ffb300' :
-    data.status === 'rejected' ? '#ff3b5c' : '#888';
-
-  const age = data.submitted_at
-    ? Math.floor((Date.now() - new Date(data.submitted_at).getTime()) / 3600000)
+    status === 'approved' ? palette.neon :
+    status === 'rejected' ? '#ff3b5c' :
+    status === 'needs_fix' ? '#3b82f6' : '#ffb300';
+  const age = ver.resubmitted_at || ver.created_at
+    ? Math.floor((Date.now() - new Date(ver.resubmitted_at || ver.created_at).getTime()) / 3600000)
     : null;
 
-  const ageOfFarmer = idn.age;
-
-  const Section = ({ title, children }: any) => (
-    <View>
+  const section = (title: string, children: React.ReactNode) => (
+    <View key={title}>
       <Text style={styles.sectionLbl}>{title}</Text>
       <View style={styles.block}>{children}</View>
     </View>
   );
-
-  const KV = ({ k, v, mono, action, actionLabel }: any) => (
-    <View style={styles.kvRow}>
+  const KV = (k: string, v: any, mono = false) => (
+    <View style={styles.kvRow} key={k}>
       <Text style={styles.kvK}>{k}</Text>
-      <Text style={[styles.kvV, mono && { fontFamily: 'monospace' }]} numberOfLines={3}>
-        {v != null && v !== '' ? String(v) : '—'}
-      </Text>
-      {action ? (
-        <Pressable onPress={action} style={styles.miniBtn}>
-          <Text style={styles.miniBtnTxt}>{actionLabel}</Text>
-        </Pressable>
-      ) : null}
+      <Text style={[styles.kvV, mono && { fontFamily: 'monospace' }]}>{v ?? '—'}</Text>
+    </View>
+  );
+  const Row = (ok: boolean, text: string) => (
+    <View key={text} style={{ flexDirection: 'row', gap: 8, paddingVertical: 6, alignItems: 'flex-start' }}>
+      <Text style={{ fontSize: 14 }}>{ok ? '✅' : '⏳'}</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: ok ? '#fff' : '#ffb300' }}>{text}</Text>
     </View>
   );
 
@@ -147,222 +183,229 @@ export default function AdminFarmerReview() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Text style={styles.title} numberOfLines={1}>{idn.full_name || 'Farmer'}</Text>
-          {kyc.nin_verified_at ? <Text style={{ fontSize: 18 }}>✅</Text> : null}
-        </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 }}>
-          <View style={[styles.badge, { borderColor: statusColor }]}>
-            <Text style={[styles.badgeTxt, { color: statusColor }]}>
-              {String(data.status).toUpperCase()}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={styles.title} numberOfLines={1}>{reg.full_name || 'Farmer'}</Text>
+          {age != null && status === 'pending' ? (
+            <Text style={{ fontSize: 12, fontWeight: '900', color: age >= 48 ? '#ff3b5c' : age >= 24 ? '#ffb300' : palette.neon }}>
+              ⏱ {age}h
             </Text>
-          </View>
-          {age != null && data.status === 'pending' ? (
-            <Text style={[styles.sla, {
-              color: age >= 48 ? '#ff3b5c' : age >= 24 ? '#ffb300' : palette.neon,
-            }]}>⏱ {age}h in queue</Text>
           ) : null}
         </View>
-        {data.rejection_reason ? (
-          <View style={styles.rejectBanner}>
-            <Text style={styles.rejectLbl}>PREVIOUS REJECTION</Text>
-            <Text style={styles.rejectTxt}>{data.rejection_reason}</Text>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 6, alignItems: 'center' }}>
+          <View style={[styles.statusBadge, { borderColor: statusColor }]}>
+            <Text style={[styles.statusTxt, { color: statusColor }]}>{status.toUpperCase()}</Text>
           </View>
-        ) : null}
+          {reg.nin_verified ? <Text style={{ fontSize: 14 }}>✅ NIN</Text> : null}
+          {reg.unique_farmer_id ? <Text style={styles.mono}>{reg.unique_farmer_id}</Text> : null}
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={palette.neon} />}>
 
-        {Section({ title: 'IDENTITY', children: (
-          <>
-            <KV k="Full name" v={idn.full_name} />
-            <KV k="Email" v={idn.email} />
-            <KV k="Phone" v={idn.phone} action={idn.phone ? () => Linking.openURL(`tel:${idn.phone}`) : undefined} actionLabel="Call" />
-            <KV k="WhatsApp" v={idn.whatsapp} action={idn.whatsapp ? () => Linking.openURL(`https://wa.me/${idn.whatsapp.replace(/\D/g,'')}`) : undefined} actionLabel="Chat" />
-            <KV k="Date of birth" v={idn.date_of_birth ? `${idn.date_of_birth}${ageOfFarmer ? ' (' + ageOfFarmer + ' yrs)' : ''}` : null} />
-            <KV k="Gender" v={idn.gender} />
-            <KV k="Marital status" v={idn.marital_status} />
-          </>
-        )})}
+        {section('VERIFICATION STATUS', <>
+          {Row(!!ver.id_image_url, ver.id_image_url ? 'ID document uploaded' : 'ID document missing')}
+          {Row(!!ver.selfie_url, ver.selfie_url ? 'Selfie with ID uploaded' : 'Selfie missing')}
+          {Row(!!reg.nin && reg.nin_verified, reg.nin ? `NIN: ${reg.nin}${reg.nin_verified ? ' (verified)' : ' (unverified)'}` : 'NIN not provided')}
+          {Row(!!reg.bank_account_number, reg.bank_account_number ? `Bank: ${reg.bank_name || '—'} · ${reg.bank_account_number}` : 'Bank not provided')}
+          {Row(!!reg.gps_lat, reg.gps_lat ? `GPS: ${Number(reg.gps_lat).toFixed(4)}, ${Number(reg.gps_lon).toFixed(4)}` : 'GPS missing')}
+          {Row(!!reg.asset_photo_url, reg.asset_photo_url ? 'Farm photo uploaded' : 'Farm photo missing')}
+          {ver.rejection_reason ? (
+            <View style={{ marginTop: 8, padding: 10, backgroundColor: 'rgba(255,59,92,0.1)', borderRadius: 8 }}>
+              <Text style={{ fontSize: 11, color: '#ff3b5c', fontWeight: '800' }}>Previous rejection: {ver.rejection_reason}</Text>
+            </View>
+          ) : null}
+        </>)}
 
-        {Section({ title: 'KYC / IDENTITY DOCUMENTS', children: (
-          <>
-            <KV k="NIN" v={kyc.nin} mono />
-            <KV k="NIN verified" v={kyc.nin_verified_at ? '✅ ' + new Date(kyc.nin_verified_at).toLocaleDateString() : '⏳ Not verified'} />
-            <KV k="BVN" v={kyc.bvn} mono />
-            <KV k="ID type" v={kyc.id_type} />
-            <KV k="ID number" v={kyc.id_number} mono />
-            <KV k="ID status" v={kyc.id_status} />
-            <KV k="Selfie status" v={kyc.selfie_status} />
-          </>
-        )})}
+        {section('IDENTITY', <>
+          {KV('Full name', reg.full_name)}
+          {KV('Phone', reg.phone)}
+          {KV('Email', prof.email || '—')}
+          {KV('Date of birth', reg.date_of_birth || '—')}
+          {KV('Age', reg.date_of_birth ? `${Math.floor((Date.now() - new Date(reg.date_of_birth).getTime()) / (365.25 * 86400000))} years` : '—')}
+          {KV('Sex', reg.sex || '—')}
+          {KV('NIN', reg.nin, true)}
+          {KV('NIN verified', reg.nin_verified ? '✅ Yes' : '⏳ No')}
+          {KV('BVN', reg.bvn, true)}
+          {KV('KYC status', reg.kyc_status || '—')}
+        </>)}
 
-        {Section({ title: 'ADDRESS', children: (
-          <>
-            <KV k="State" v={addr.state} />
-            <KV k="LGA" v={addr.lga} />
-            <KV k="City" v={addr.city} />
-            <KV k="Street" v={addr.street_address} />
-            <KV k="Full address" v={addr.address} />
-            <KV k="Landmark" v={addr.landmark} />
-            <KV k="Postal code" v={addr.postal_code} />
-            <KV k="Country" v={addr.country} />
-          </>
-        )})}
+        {section('LOCATION', <>
+          {KV('State', reg.state)}
+          {KV('LGA', reg.lga)}
+          {KV('Ward', reg.ward)}
+          {KV('Community', reg.community)}
+          {KV('Address', reg.address || ver.address)}
+          {KV('GPS', reg.gps_lat ? `${Number(reg.gps_lat).toFixed(6)}, ${Number(reg.gps_lon).toFixed(6)}` : '—', true)}
+          {reg.gps_lat ? (
+            <Pressable onPress={() => Linking.openURL(`https://maps.google.com/?q=${reg.gps_lat},${reg.gps_lon}`)} style={styles.actionBtn}>
+              <Text style={styles.actionTxt}>OPEN IN MAPS</Text>
+            </Pressable>
+          ) : null}
+        </>)}
 
-        {Section({ title: '🏾 FARM DETAILS', children: (
+        {section(`FARM ENTERPRISES (${enterprises.length})`, <>
+          {enterprises.length === 0 ? <Text style={styles.hint}>No enterprise records captured.</Text> : null}
+          {enterprises.map((e: any, i: number) => (
+            <View key={i} style={[styles.entCard, e.is_primary && { borderColor: palette.neon }]}>
+              <Text style={[styles.entBadge, e.is_primary && { color: palette.neon }]}>
+                {e.is_primary ? '★ PRIMARY' : `ENTERPRISE ${i + 1}`}
+              </Text>
+              {KV('Category', e.category)}
+              {KV('Type', e.subcategory)}
+              {e.count != null ? KV('Count', `${e.count} ${e.count_unit || ''}`) : null}
+              {e.size_acres != null ? KV('Size', `${e.size_acres} acres`) : null}
+            </View>
+          ))}
+          {enterprises.length === 0 ? null : (
+            <Text style={styles.hint}>
+              Total: {enterprises.reduce((s: number, e: any) => s + (Number(e.size_acres) || 0), 0).toFixed(2)} acres across {enterprises.length} enterprise{enterprises.length > 1 ? 's' : ''}
+            </Text>
+          )}
+        </>)}
+
+        {section('FARM OPERATIONS (PRIMARY)', <>
+          {KV('Primary crops', reg.primary_crops)}
+          {KV('Farm category', reg.farmer_category)}
+          {KV('Farm size (acres)', reg.farm_size_acres)}
+          {KV('Size (hectares)', reg.land_area_hectares)}
+          {KV('Farm scale', reg.farm_size_scale)}
+          {KV('Land tenure', reg.land_tenure)}
+          {KV('Title type', reg.title_type)}
+          {KV('Title #', reg.title_number)}
+          {KV('Orientation', reg.farm_orientation)}
+          {KV('Farming start year', reg.farming_start_year)}
+          {KV('Season', reg.farming_season)}
+          {KV('Current season', reg.current_season)}
+          {KV('Expected yield', reg.expected_yield_kg ? `${reg.expected_yield_kg} kg` : '—')}
+          {KV('Last harvest', reg.last_harvest_yield_kg ? `${reg.last_harvest_yield_kg} kg` : '—')}
+          {KV('Practices', Array.isArray(reg.farming_practices) ? reg.farming_practices.join(', ') : '—')}
+          {KV('Water source', reg.water_source)}
+          {KV('Storage', reg.storage_type)}
+          {KV('Equipment', Array.isArray(reg.farm_assets) ? reg.farm_assets.join(', ') : '—')}
+          {reg.livestock_breed ? KV('Livestock breed', reg.livestock_breed) : null}
+          {reg.vaccination_status ? KV('Vaccination', reg.vaccination_status) : null}
+        </>)}
+
+        {section('BANKING', <>
+          {KV('Bank', reg.bank_name)}
+          {KV('Account name', reg.bank_account_name)}
+          {KV('Account #', reg.bank_account_number, true)}
+          {KV('Verified at', reg.bank_verified_at ? new Date(reg.bank_verified_at).toLocaleString() : 'Not verified')}
+        </>)}
+
+        {section(`DOCUMENTS (${docs.length})`, <>
+          {docs.length === 0 ? <Text style={styles.hint}>No documents on file.</Text> : null}
+          {docs.map((d, i) => (
+            <Pressable key={i} onPress={() => setDocModal(d)} style={styles.docRow}>
+              <Text style={styles.docLabel}>📄 {d.label}</Text>
+              <Text style={styles.docOpen}>OPEN →</Text>
+            </Pressable>
+          ))}
+        </>)}
+
+        {section('AGENT PROVENANCE', <>
+          {KV('Agent name', agent.name || '—')}
+          {KV('Agent phone', agent.phone || '—')}
+          {KV('Agent email', agent.email || '—')}
+          {KV('Registered at', reg.created_at ? new Date(reg.created_at).toLocaleString() : '—')}
+        </>)}
+
+        {section('ADMIN NOTES (internal)', <>
+          <TextInput
+            value={notes}
+            onChangeText={t => { setNotes(t); setNotesDirty(true); }}
+            multiline
+            placeholder="Internal notes, not shown to farmer"
+            placeholderTextColor={palette.textDim}
+            style={styles.notesInput}
+          />
+          {notesDirty ? (
+            <Pressable onPress={saveNotes} style={styles.saveNotesBtn}>
+              <Text style={styles.saveNotesTxt}>SAVE NOTES</Text>
+            </Pressable>
+          ) : null}
+        </>)}
+
+        {section(`CHECKLIST (${doneCount}/5)`, <>
+          <Text style={{ fontSize: 10, fontWeight: '900', color: '#888', letterSpacing: 1.5, marginBottom: 8 }}>
+            MANDATORY (blocks approval)
+          </Text>
+          {MANDATORY.map(k => (
+            <Pressable key={k} onPress={() => toggleCheck(k)} style={styles.checkRow}>
+              <View style={[styles.cb, isDone(k) && styles.cbOn]}>{isDone(k) ? <Text style={styles.cm}>✓</Text> : null}</View>
+              <Text style={styles.cbLabel}>{LABELS[k]}</Text>
+            </Pressable>
+          ))}
+          <Text style={{ fontSize: 10, fontWeight: '900', color: '#888', letterSpacing: 1.5, marginTop: 12, marginBottom: 8 }}>
+            OPTIONAL
+          </Text>
+          {OPTIONAL.map(k => (
+            <Pressable key={k} onPress={() => toggleCheck(k)} style={styles.checkRow}>
+              <View style={[styles.cb, isDone(k) && styles.cbOn]}>{isDone(k) ? <Text style={styles.cm}>✓</Text> : null}</View>
+              <Text style={styles.cbLabel}>{LABELS[k]}</Text>
+            </Pressable>
+          ))}
+        </>)}
+
+        {status !== 'approved' ? (
           <>
-            <KV k="Primary crop" v={farm.primary_crops} />
-            <KV k="All crops" v={farm.crops} />
-            <KV k="Farm state" v={farm.farm_state} />
-            <KV k="Farm LGA" v={farm.farm_lga} />
-            <KV k="Farm size (acres)" v={farm.farm_size_acres} />
-            <KV k="Farm size (text)" v={farm.farm_size_text} />
-            <KV k="Farming type" v={farm.farming_type} />
-            <KV k="Years experience" v={farm.years_experience} />
-            <KV k="Farm address" v={farm.farm_address} />
-            <KV k="Household size" v={farm.household_size} />
-            <KV k="Literacy level" v={farm.literacy_level === 3 ? 'Literate' : farm.literacy_level === 2 ? 'Semi-literate' : farm.literacy_level === 1 ? 'Illiterate' : null} />
-            <KV k="Education" v={farm.education_level === 3 ? 'Tertiary' : farm.education_level === 2 ? 'Secondary' : farm.education_level === 1 ? 'Primary' : farm.education_level === 0 ? 'None' : null} />
-            <KV k="Youth (<35)" v={farm.youth ? 'Yes' : 'No'} />
-            <KV k="Disability" v={farm.disability} />
-            <KV k="GPS" v={farm.gps_lat && farm.gps_lon ? `${Number(farm.gps_lat).toFixed(5)}, ${Number(farm.gps_lon).toFixed(5)}` : null}
-              action={farm.gps_lat ? () => Linking.openURL(`https://maps.google.com/?q=${farm.gps_lat},${farm.gps_lon}`) : undefined}
-              actionLabel="Map" />
-            {farm.farm_polygon ? (
-              <Pressable
-                onPress={() => Linking.openURL(`https://maps.google.com/?q=${farm.gps_lat},${farm.gps_lon}`)}
-                style={styles.actionBtn}>
-                <Text style={styles.actionTxt}>🗺️ VIEW FARM POLYGON ({farm.polygon_area_ha} ha)</Text>
+            <Text style={styles.sectionLbl}>DECISION</Text>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Pressable onPress={() => setRejectModal(true)} style={[styles.decBtn, { borderColor: '#ff3b5c' }]}>
+                <Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text>
               </Pressable>
-            ) : null}
-            {farm.latest_ndvi ? (
-              <KV k="Satellite NDVI" v={`${Number(farm.latest_ndvi).toFixed(3)} · ${farm.latest_ndvi_health}`} />
-            ) : null}
-          </>
-        )})}
-
-        {Section({ title: 'BANKING', children: (
-          <>
-            <KV k="Bank" v={bank.bank_name} />
-            <KV k="Account name" v={bank.account_name} />
-            <KV k="Account number" v={bank.account_number} mono />
-          </>
-        )})}
-
-        {Section({ title: 'EMERGENCY CONTACT', children: (
-          <>
-            <KV k="Name" v={emg.name} />
-            <KV k="Phone" v={emg.phone} action={emg.phone ? () => Linking.openURL(`tel:${emg.phone}`) : undefined} actionLabel="Call" />
-            <KV k="Relationship" v={emg.relationship} />
-          </>
-        )})}
-
-        <Text style={styles.sectionLbl}>📷 DOCUMENTS</Text>
-        <View style={styles.docsRow}>
-          {docs.id_image_url ? (
-            <Pressable onPress={() => Linking.openURL(docs.id_image_url)} style={styles.docTile}>
-              <Image source={{ uri: docs.id_image_url }} style={styles.docImg} />
-              <Text style={styles.docLbl}>ID DOCUMENT</Text>
-            </Pressable>
-          ) : (
-            <View style={[styles.docTile, styles.docEmpty]}>
-              <Text style={styles.docLbl}>NO ID</Text>
+              <Pressable
+                onPress={() => mandatoryDone ? approve() : Alert.alert('Checklist incomplete', 'Complete the 3 mandatory items first.')}
+                disabled={deciding}
+                style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: mandatoryDone ? palette.neon : 'transparent' }]}>
+                {deciding ? <ActivityIndicator color="#000" /> : (
+                  <Text style={[styles.decTxt, { color: mandatoryDone ? '#000' : palette.neon }]}>APPROVE</Text>
+                )}
+              </Pressable>
             </View>
-          )}
-          {docs.selfie_url ? (
-            <Pressable onPress={() => Linking.openURL(docs.selfie_url)} style={styles.docTile}>
-              <Image source={{ uri: docs.selfie_url }} style={styles.docImg} />
-              <Text style={styles.docLbl}>SELFIE + ID</Text>
-            </Pressable>
-          ) : (
-            <View style={[styles.docTile, styles.docEmpty]}>
-              <Text style={styles.docLbl}>NO SELFIE</Text>
-            </View>
-          )}
-        </View>
-
-        {Section({ title: 'PAYMENT', children: (
-          <>
-            <KV k="Status" v={pay.payment_status} />
-            <KV k="Method" v={pay.payment_method} />
-            <KV k="Reference" v={pay.payment_reference} mono />
-            <KV k="Fee" v={pay.fee_naira ? `₦${Number(pay.fee_naira).toLocaleString()}` : null} />
           </>
-        )})}
-
-        {agent.agent_name ? (
-          Section({ title: 'SUBMITTED BY AGENT', children: (
-            <>
-              <KV k="Agent" v={agent.agent_name} />
-              <KV k="Code" v={agent.agent_code} mono />
-              <KV k="Zone" v={agent.agent_zone} />
-              <KV k="Phone" v={agent.agent_phone} action={agent.agent_phone ? () => Linking.openURL(`tel:${agent.agent_phone}`) : undefined} actionLabel="Call" />
-              <KV k="Agent status" v={agent.agent_status} />
-              <KV k="Submitted" v={data.submitted_at ? new Date(data.submitted_at).toLocaleString() : null} />
-            </>
-          )})
         ) : null}
 
-        {data.status === 'pending' ? (
-          <View style={styles.decisionRow}>
-            <Pressable
-              onPress={() => setDecision('rejected')}
-              style={[styles.decBtn, { borderColor: '#ff3b5c' }]}>
-              <Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setDecision('approved')}
-              style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: palette.neon }]}>
-              <Text style={[styles.decTxt, { color: '#000' }]}>APPROVE</Text>
-            </Pressable>
-          </View>
-        ) : null}
-
-        <View style={{ height: 80 }} />
+        <View style={{ height: 100 }} />
       </ScrollView>
 
-      <Modal visible={!!decision} transparent animationType="slide">
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBg}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>
-              {decision === 'approved' ? 'Approve this farmer?' : 'Reject this verification'}
-            </Text>
-            {decision === 'approved' ? (
-              <>
-                <Text style={styles.modalBody}>
-                  {idn.full_name} will be marked verified. Agent will be credited ₦500 commission.
-                </Text>
-                <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
-                  <Pressable onPress={() => setDecision(null)} style={[styles.modalBtn, { borderColor: palette.border }]}>
-                    <Text style={[styles.modalBtnTxt, { color: palette.text }]}>CANCEL</Text>
-                  </Pressable>
-                  <Pressable onPress={submitDecision} disabled={acting}
-                    style={[styles.modalBtn, { borderColor: palette.neon, backgroundColor: palette.neon }]}>
-                    {acting ? <ActivityIndicator color="#000" /> : <Text style={[styles.modalBtnTxt, { color: '#000' }]}>CONFIRM</Text>}
-                  </Pressable>
-                </View>
-              </>
-            ) : (
-              <>
-                <Text style={styles.modalBody}>Reason shown to agent:</Text>
-                <TextInput value={reason} onChangeText={setReason} multiline
-                  placeholder="e.g. ID photo illegible, NIN doesn't match name…"
-                  placeholderTextColor={palette.textDim} style={styles.notesInput} />
-                <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
-                  <Pressable onPress={() => setDecision(null)} style={[styles.modalBtn, { borderColor: palette.border }]}>
-                    <Text style={[styles.modalBtnTxt, { color: palette.text }]}>CANCEL</Text>
-                  </Pressable>
-                  <Pressable onPress={submitDecision} disabled={acting}
-                    style={[styles.modalBtn, { borderColor: '#ff3b5c' }]}>
-                    {acting ? <ActivityIndicator color="#fff" /> : <Text style={[styles.modalBtnTxt, { color: '#ff3b5c' }]}>REJECT</Text>}
-                  </Pressable>
-                </View>
-              </>
-            )}
+      <Modal visible={!!docModal} transparent animationType="fade" onRequestClose={() => setDocModal(null)}>
+        <View style={styles.docModalBg}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, paddingTop: 60 }}>
+            <Pressable onPress={() => setDocModal(null)}><Text style={{ fontSize: 24, color: '#fff' }}>✕</Text></Pressable>
+            <Text style={{ fontSize: 15, fontWeight: '900', color: '#fff' }}>{docModal?.label}</Text>
+            <View style={{ width: 30 }} />
           </View>
-        </KeyboardAvoidingView>
+          {docModal?.url ? (
+            <Image source={{ uri: docModal.url }} style={{ flex: 1, width: '100%' }} resizeMode="contain" />
+          ) : <Text style={{ color: '#fff', textAlign: 'center', marginTop: 40 }}>No document</Text>}
+        </View>
+      </Modal>
+
+      <Modal visible={rejectModal} transparent animationType="slide" onRequestClose={() => setRejectModal(false)}>
+        <View style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Reject verification</Text>
+            <Text style={styles.label}>REASON (shown to agent)</Text>
+            <TextInput
+              value={rejectReason}
+              onChangeText={setRejectReason}
+              multiline
+              placeholder="e.g. Selfie does not match ID photo"
+              placeholderTextColor={palette.textDim}
+              style={styles.notesInput}
+            />
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
+              <Pressable onPress={() => setRejectModal(false)} style={[styles.decBtn, { borderColor: palette.border }]}>
+                <Text style={[styles.decTxt, { color: palette.text }]}>CANCEL</Text>
+              </Pressable>
+              <Pressable onPress={reject} disabled={deciding} style={[styles.decBtn, { borderColor: '#ff3b5c' }]}>
+                {deciding ? <ActivityIndicator color="#ff3b5c" /> : <Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text>}
+              </Pressable>
+            </View>
+          </View>
+        </View>
       </Modal>
     </View>
   );
@@ -370,42 +413,41 @@ export default function AdminFarmerReview() {
 
 const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
-  blocked: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian, padding: 20 },
-  blockedTxt: { fontSize: 15, fontWeight: '800', color: '#ff3b5c', textAlign: 'center', marginBottom: 20 },
-  backBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: p.neon },
-  backBtnTxt: { fontSize: 12, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  blocked: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian },
+  blockedTxt: { fontSize: 18, fontWeight: '900', color: '#ff3b5c' },
   header: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 12 },
   back: { fontSize: 11, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginBottom: 8 },
   title: { fontSize: 22, fontWeight: '900', color: p.text, flex: 1 },
-  badge: { borderWidth: 1.5, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
-  badgeTxt: { fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  sla: { fontSize: 11, fontWeight: '900' },
-  rejectBanner: { marginTop: 12, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: '#ff3b5c', backgroundColor: 'rgba(255,59,92,0.08)' },
-  rejectLbl: { fontSize: 9, fontWeight: '900', color: '#ff3b5c', letterSpacing: 1.5 },
-  rejectTxt: { fontSize: 12, color: p.text, marginTop: 4 },
+  statusBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1.5 },
+  statusTxt: { fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  mono: { fontSize: 11, color: p.textMuted, fontFamily: 'monospace' },
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
   sectionLbl: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 20, marginBottom: 8 },
-  block: { backgroundColor: p.surface, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
-  kvRow: { flexDirection: 'row', paddingVertical: 5, alignItems: 'flex-start', gap: 6 },
-  kvK: { fontSize: 12, color: '#888', width: 130 },
+  block: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
+  kvRow: { flexDirection: 'row', paddingVertical: 6, alignItems: 'flex-start' },
+  kvK: { fontSize: 12, color: '#888', width: 120 },
   kvV: { flex: 1, fontSize: 13, color: p.text, fontWeight: '600' },
-  miniBtn: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: p.neon },
-  miniBtnTxt: { fontSize: 9, fontWeight: '900', color: p.neon, letterSpacing: 0.5 },
-  actionBtn: { marginTop: 8, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: p.neon, alignItems: 'center' },
-  actionTxt: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
-  docsRow: { flexDirection: 'row', gap: 10, marginBottom: 8 },
-  docTile: { flex: 1, aspectRatio: 0.9, backgroundColor: p.surface, borderRadius: 12, borderWidth: 1, borderColor: p.border, overflow: 'hidden', alignItems: 'center' },
-  docEmpty: { justifyContent: 'center' },
-  docImg: { width: '100%', flex: 1, resizeMode: 'cover' },
-  docLbl: { fontSize: 9, fontWeight: '900', color: p.text, paddingVertical: 6, letterSpacing: 0.5 },
-  decisionRow: { flexDirection: 'row', gap: 10, marginTop: 24 },
-  decBtn: { flex: 1, paddingVertical: 16, borderRadius: 12, borderWidth: 2, alignItems: 'center' },
-  decTxt: { fontSize: 13, fontWeight: '900', letterSpacing: 1.5 },
+  hint: { fontSize: 11, color: p.textMuted, fontStyle: 'italic', marginTop: 8 },
+  entCard: { padding: 12, marginBottom: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: 'rgba(255,255,255,0.02)' },
+  entBadge: { fontSize: 10, fontWeight: '900', letterSpacing: 1.5, color: p.textMuted, marginBottom: 6 },
+  actionBtn: { marginTop: 10, padding: 12, borderRadius: 8, borderWidth: 1, borderColor: p.neon, alignItems: 'center' },
+  actionTxt: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  docRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
+  docLabel: { fontSize: 13, color: p.text },
+  docOpen: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  notesInput: { padding: 12, borderRadius: 10, backgroundColor: p.obsidian, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
+  saveNotesBtn: { marginTop: 8, alignSelf: 'flex-start', paddingHorizontal: 16, paddingVertical: 8, backgroundColor: p.neon, borderRadius: 8 },
+  saveNotesTxt: { fontSize: 11, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
+  cb: { width: 22, height: 22, borderRadius: 5, borderWidth: 2, borderColor: p.border, alignItems: 'center', justifyContent: 'center' },
+  cbOn: { borderColor: p.neon, backgroundColor: p.neon },
+  cm: { fontSize: 14, fontWeight: '900', color: '#000' },
+  cbLabel: { flex: 1, fontSize: 13, color: p.text },
+  decBtn: { flex: 1, paddingVertical: 14, borderWidth: 2, borderRadius: 10, alignItems: 'center' },
+  decTxt: { fontSize: 12, fontWeight: '900', letterSpacing: 1 },
+  docModalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.97)' },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', padding: 20 },
   modalCard: { backgroundColor: p.surface, padding: 20, borderRadius: 16 },
-  modalTitle: { fontSize: 20, fontWeight: '900', color: p.text, marginBottom: 12 },
-  modalBody: { fontSize: 13, color: p.textMuted, lineHeight: 20 },
-  notesInput: { marginTop: 12, padding: 12, borderRadius: 10, backgroundColor: p.obsidian, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 13, minHeight: 80, textAlignVertical: 'top' },
-  modalBtn: { flex: 1, paddingVertical: 14, borderRadius: 10, borderWidth: 2, alignItems: 'center' },
-  modalBtnTxt: { fontSize: 12, fontWeight: '900', letterSpacing: 1 },
+  modalTitle: { fontSize: 18, fontWeight: '900', color: p.text, marginBottom: 12 },
+  label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginBottom: 6, marginTop: 8, letterSpacing: 1 },
 });
