@@ -104,7 +104,7 @@ export default function AgentRegister() {
 
   const navigateToVerify = (farmerId: string) => {
     resetForm();
-    router.replace('/agent/verify?farmerId=' + farmerId as any);
+    router.replace('/verify?farmerId=' + farmerId as any);
   };
 
   const submit = async () => {
@@ -200,7 +200,7 @@ export default function AgentRegister() {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Register Farmer</Text>
-        <Text style={styles.sub}>Step 1 of 2 — Identity. Farm details captured in Verify.</Text>
+        <Text style={styles.sub}>Step 1 of 2 — Identity. Farm enterprises captured in Verify.</Text>
 
         <Text style={styles.sectionLabel}>PERSONAL</Text>
         <Text style={styles.label}>FULL NAME *</Text>
