@@ -59,7 +59,6 @@
     "react-i18next": "^15.7.4",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~3.3.0",
-    "react-native-maps": "1.29.11",
     "react-native-markdown-display": "^7.0.2",
     "react-native-paper": "^5.12.5",
     "react-native-qrcode-svg": "^6.3.49",
