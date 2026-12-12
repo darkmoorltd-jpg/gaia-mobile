@@ -13,6 +13,7 @@ import { supabase } from '../../src/api/supabase';
 import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
 import { NIGERIAN_BANKS, NIGERIAN_BANK_NAMES, findBankCode } from '../../src/data/nigerian_banks';
 import Dropdown from '../../src/components/Dropdown';
+import FarmPolygonPreview from '../../src/components/FarmPolygonPreview';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_NAIRA = 2000;
@@ -806,6 +807,20 @@ export default function Verify() {
           style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
           <Text style={[styles.actionBtnTxt, { color: '#b388ff' }]}>🗺️ DRAW FARM POLYGON</Text>
         </Pressable>
+        {existingRegistry?.farm_polygon_geojson ? (
+          <>
+            <Text style={styles.label}>SAVED BOUNDARY PREVIEW</Text>
+            <View style={{ marginBottom: 12 }}>
+              <FarmPolygonPreview
+                geojson={existingRegistry.farm_polygon_geojson}
+                areaHectares={existingRegistry.polygon_area_hectares}
+                perimeterMeters={existingRegistry.polygon_perimeter_meters}
+                verticesCount={existingRegistry.polygon_vertices_count}
+                height={220}
+              />
+            </View>
+          </>
+        ) : null}
         <Text style={styles.label}>{assetName.toUpperCase()} PHOTO *</Text>
         <Pressable onPress={() => pickImage(setAssetPhoto)} style={styles.photoBtn}>
           {assetPhoto ? <Image source={{ uri: assetPhoto }} style={styles.photo} />
