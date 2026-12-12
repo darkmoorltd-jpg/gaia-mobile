@@ -7,13 +7,10 @@ import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import { WebView } from 'react-native-webview';
-import { useTheme } from '../../src/theme';
-import { useAuth } from '../../src/store/auth';
-import { supabase } from '../../src/api/supabase';
-import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
-import { NIGERIAN_BANKS, NIGERIAN_BANK_NAMES, findBankCode } from '../../src/data/nigerian_banks';
-import Dropdown from '../../src/components/Dropdown';
-import FarmPolygonPreview from '../../src/components/FarmPolygonPreview';
+import { useTheme } from '../src/theme';
+import { useAuth } from '../src/store/auth';
+import { supabase } from '../src/api/supabase';
+import FarmPolygonPreview from '../src/components/FarmPolygonPreview';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_NAIRA = 2000;
@@ -66,12 +63,8 @@ type Enterprise = {
 };
 
 const newEnterprise = (isPrimary = false): Enterprise => ({
-  category: 'Arable Crops',
-  subcategory: 'Maize',
-  count: '',
-  countUnit: '',
-  sizeAcres: '',
-  isPrimary,
+  category: 'Arable Crops', subcategory: 'Maize',
+  count: '', countUnit: '', sizeAcres: '', isPrimary,
 });
 
 export default function Verify() {
@@ -91,25 +84,15 @@ export default function Verify() {
   const [phone, setPhone] = useState('');
   const [stateVal, setStateVal] = useState('Kaduna');
   const [lga, setLga] = useState('');
-  const [ward, setWard] = useState('');
-  const [community, setCommunity] = useState('');
-  const [address, setAddress] = useState('');
-  const [bvn, setBvn] = useState('');
-  const [nin, setNin] = useState('');
-  const [idType, setIdType] = useState('National ID Card');
-  const [idNumber, setIdNumber] = useState('');
-  const [idImage, setIdImage] = useState<string | null>(null);
-  const [selfie, setSelfie] = useState<string | null>(null);
 
-  // ── MULTI-ENTERPRISE STATE ──
+  // Multi-enterprise
   const [enterprises, setEnterprises] = useState<Enterprise[]>([newEnterprise(true)]);
-
-  // Legacy fields still driven by primary enterprise
   const primaryCategory = enterprises[0]?.category || 'Arable Crops';
   const primaryMeta = FARMER_CATEGORIES[primaryCategory];
   const isLivestock = primaryMeta?.isLivestock === true;
   const assetName = primaryMeta?.assetName || 'Farm';
 
+  // Farm ops
   const [landTenure, setLandTenure] = useState('Owned');
   const [titleType, setTitleType] = useState('None');
   const [farmOrientation, setFarmOrientation] = useState('Stand Alone');
@@ -121,44 +104,17 @@ export default function Verify() {
   const [livestockBreed, setLivestockBreed] = useState('');
   const [vaccinationStatus, setVaccinationStatus] = useState('Not Vaccinated');
 
+  // Location + polygon
   const [gpsLat, setGpsLat] = useState<number | null>(null);
   const [gpsLng, setGpsLng] = useState<number | null>(null);
   const [gpsBusy, setGpsBusy] = useState(false);
   const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
 
-  const [bankName, setBankName] = useState('');
-  const [accountNumber, setAccountNumber] = useState('');
-  const [resolvedName, setResolvedName] = useState('');
-  const [resolving, setResolving] = useState(false);
-
+  // Payment
   const [busy, setBusy] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
   const [walletSource, setWalletSource] = useState<'agent'|'farmer'|'none'>('none');
   const [payRef, setPayRef] = useState<string | null>(null);
-
-  const lgaOptions = useMemo(() => lgasForState(stateVal), [stateVal]);
-
-  // ── MULTI-ENTERPRISE HELPERS ──
-  const addEnterprise = () => {
-    if (enterprises.length >= 4) return Alert.alert('Limit', 'Maximum 4 enterprises (1 primary + 3 additional)');
-    setEnterprises([...enterprises, newEnterprise(false)]);
-  };
-
-  const removeEnterprise = (idx: number) => {
-    if (idx === 0) return;
-    setEnterprises(enterprises.filter((_, i) => i !== idx));
-  };
-
-  const updateEnterprise = (idx: number, field: keyof Enterprise, value: string) => {
-    setEnterprises(enterprises.map((e, i) => i === idx ? { ...e, [field]: value } : e));
-  };
-
-  const setEnterpriseCategory = (idx: number, cat: string) => {
-    const meta = FARMER_CATEGORIES[cat];
-    setEnterprises(enterprises.map((e, i) => i === idx
-      ? { ...e, category: cat, subcategory: meta?.subs[0] || '', countUnit: meta?.countUnit || '' }
-      : e));
-  };
 
   const loadFarmers = useCallback(async () => {
     setLoading(true);
@@ -183,8 +139,7 @@ export default function Verify() {
     if (agentRow) { setWalletBalance(Number(agentRow.balance || 0)); setWalletSource('agent'); return; }
     const { data: farmerRow } = await supabase.from('farmer_wallets').select('balance').eq('user_id', user.id).maybeSingle();
     if (farmerRow) { setWalletBalance(Number(farmerRow.balance || 0)); setWalletSource('farmer'); return; }
-    setWalletBalance(0);
-    setWalletSource('none');
+    setWalletBalance(0); setWalletSource('none');
   }, [user]);
 
   useEffect(() => { loadFarmers(); }, [loadFarmers]);
@@ -199,19 +154,10 @@ export default function Verify() {
     setPhone(reg?.phone || f.phone || '');
     setStateVal(reg?.state || f.state || 'Kaduna');
     setLga(reg?.lga || f.lga || '');
-    setWard(reg?.ward || '');
-    setCommunity(reg?.community || '');
-    setNin(reg?.nin || '');
-    setBvn(reg?.bvn || '');
-    setBankName(reg?.bank_name || '');
-    setAccountNumber(reg?.bank_account_number || '');
-    setResolvedName(reg?.bank_account_name || '');
 
-    // Load existing enterprises if any
     if (Array.isArray(reg?.enterprises) && reg.enterprises.length > 0) {
       setEnterprises(reg.enterprises.map((e: any, i: number) => ({
-        category: e.category || 'Arable Crops',
-        subcategory: e.subcategory || '',
+        category: e.category || 'Arable Crops', subcategory: e.subcategory || '',
         count: e.count != null ? String(e.count) : '',
         countUnit: e.count_unit || '',
         sizeAcres: e.size_acres != null ? String(e.size_acres) : '',
@@ -219,8 +165,7 @@ export default function Verify() {
       })));
     } else if (reg?.farmer_category) {
       setEnterprises([{
-        category: reg.farmer_category,
-        subcategory: reg.farmer_subcategory || '',
+        category: reg.farmer_category, subcategory: reg.farmer_subcategory || '',
         count: reg.enterprise_count != null ? String(reg.enterprise_count) : '',
         countUnit: reg.enterprise_unit || '',
         sizeAcres: reg.farm_size_acres != null ? String(reg.farm_size_acres) : '',
@@ -232,13 +177,9 @@ export default function Verify() {
   const pickFarmer = (f: any) => applyFarmer(f);
 
   const backToList = () => {
-    setSelected(null);
-    setExistingRegistry(null);
-    setFullName(''); setPhone(''); setLga(''); setAddress('');
-    setBvn(''); setNin(''); setIdNumber('');
-    setIdImage(null); setSelfie(null); setAssetPhoto(null);
-    setGpsLat(null); setGpsLng(null);
-    setBankName(''); setAccountNumber(''); setResolvedName('');
+    setSelected(null); setExistingRegistry(null);
+    setFullName(''); setPhone(''); setLga('');
+    setAssetPhoto(null); setGpsLat(null); setGpsLng(null);
     setEnterprises([newEnterprise(true)]);
   };
 
@@ -276,35 +217,24 @@ export default function Verify() {
     return signed.data?.signedUrl || '';
   };
 
-  const resolveBank = async () => {
-    if (!bankName) return Alert.alert('Pick a bank first');
-    if (accountNumber.length !== 10) return Alert.alert('Enter 10-digit account number');
-    const code = findBankCode(bankName);
-    if (!code) return Alert.alert('Bank not supported', 'Pick another bank');
-    setResolving(true);
-    try {
-      const { data, error } = await supabase.functions.invoke('paystack-verify-account', {
-        body: { account_number: accountNumber, bank_code: code },
-      });
-      if (error) throw error;
-      if (!data?.ok) throw new Error(data?.error || 'Could not resolve');
-      setResolvedName(data.account_name);
-    } catch (e: any) { Alert.alert('Verification failed', e.message); }
-    finally { setResolving(false); }
+  const addEnterprise = () => {
+    if (enterprises.length >= 4) return Alert.alert('Limit', 'Maximum 4 enterprises');
+    setEnterprises([...enterprises, newEnterprise(false)]);
+  };
+  const removeEnterprise = (idx: number) => {
+    if (idx === 0) return;
+    setEnterprises(enterprises.filter((_, i) => i !== idx));
+  };
+  const updateEnterprise = (idx: number, field: keyof Enterprise, value: string) => {
+    setEnterprises(enterprises.map((e, i) => i === idx ? { ...e, [field]: value } : e));
+  };
+  const setEnterpriseCategory = (idx: number, cat: string) => {
+    const meta = FARMER_CATEGORIES[cat];
+    setEnterprises(enterprises.map((e, i) => i === idx ? { ...e, category: cat, subcategory: meta?.subs[0] || '', countUnit: meta?.countUnit || '' } : e));
   };
 
   const validate = (): string | null => {
     if (!selected) return 'Pick a farmer first';
-    if (!fullName.trim()) return 'Full name required';
-    if (!phone.trim() || phone.replace(/\D/g, '').length < 10) return 'Valid phone required';
-    if (!stateVal) return 'State required';
-    if (!lga) return 'LGA required';
-    if (nin && nin.replace(/\D/g, '').length !== 11) return 'NIN must be 11 digits';
-    if (bvn && bvn.replace(/\D/g, '').length !== 11) return 'BVN must be 11 digits';
-    if (!idImage && !existingRegistry?.id_document_url) return 'ID photo required';
-    if (!selfie) return 'Selfie required';
-
-    // Multi-enterprise validation
     if (!enterprises[0]?.category) return 'Primary enterprise category required';
     if (!enterprises[0]?.subcategory) return 'Primary enterprise type required';
     if (!enterprises[0]?.sizeAcres || Number(enterprises[0].sizeAcres) <= 0) return 'Primary enterprise size required';
@@ -312,12 +242,8 @@ export default function Verify() {
       if (!enterprises[i].category) return `Enterprise ${i + 1}: category required`;
       if (!enterprises[i].subcategory) return `Enterprise ${i + 1}: type required`;
     }
-
     if (gpsLat == null || gpsLng == null) return 'Capture farm GPS';
     if (!assetPhoto) return assetName + ' photo required';
-    if (!bankName) return 'Select bank';
-    if (accountNumber.length !== 10) return 'Enter 10-digit account number';
-    if (!resolvedName) return 'Verify bank account first';
     return null;
   };
 
@@ -327,28 +253,10 @@ export default function Verify() {
 
     setBusy(true);
     try {
-      const selfieUrl = await uploadPhoto(selfie!, 'selfie');
       const assetUrl = await uploadPhoto(assetPhoto!, 'asset');
-      const idUrl = idImage ? await uploadPhoto(idImage, 'id') : (existingRegistry?.id_document_url || null);
 
-      const kyc = {
-        full_name: fullName.trim(), phone: phone.trim(),
-        state: stateVal, lga, ward: ward || null, community: community || null,
-        address: address.trim() || null,
-        bvn: bvn || null, nin: nin || null,
-        id_type: idType, id_number: idNumber || null,
-        id_image_url: idUrl, selfie_url: selfieUrl,
-        gps_lat: gpsLat, gps_lon: gpsLng,
-        bank_name: bankName,
-        bank_code: findBankCode(bankName) || null,
-        bank_account_number: accountNumber,
-        bank_account_name: resolvedName,
-      };
-
-      // ── Build enterprises payload ──
       const enterprisePayload = enterprises.map(e => ({
-        category: e.category,
-        subcategory: e.subcategory,
+        category: e.category, subcategory: e.subcategory,
         count: e.count ? Number(e.count) : null,
         count_unit: e.countUnit || null,
         size_acres: e.sizeAcres ? Number(e.sizeAcres) : null,
@@ -360,7 +268,6 @@ export default function Verify() {
       const totalAcres = enterprises.reduce((sum, e) => sum + (e.sizeAcres ? Number(e.sizeAcres) : 0), 0);
 
       const farm = {
-        // Backward-compat legacy fields (primary only)
         primary_crops: primary.subcategory,
         farmer_category: primary.category,
         farmer_subcategory: primary.subcategory,
@@ -372,17 +279,18 @@ export default function Verify() {
         land_tenure: landTenure,
         title_type: titleType !== 'None' ? titleType : null,
         farm_orientation: farmOrientation,
-        farming_practices: practices,
-        farming_season: season,
-        current_season: season,
+        farming_practices: practices, farming_season: season, current_season: season,
         livestock_breed: isLivestock ? (livestockBreed || null) : null,
         vaccination_status: isLivestock ? vaccinationStatus : null,
-        water_source: waterSource,
-        storage_type: storageType,
-        assets,
+        water_source: waterSource, storage_type: storageType, assets,
         asset_photo_url: assetUrl,
-        // New: full enterprises array
         enterprises: enterprisePayload,
+        gps_lat: gpsLat, gps_lon: gpsLng,
+      };
+
+      const kyc = {
+        full_name: fullName.trim(), phone: phone.trim(),
+        state: stateVal, lga, gps_lat: gpsLat, gps_lon: gpsLng,
       };
 
       const { data, error } = await supabase.rpc('submit_verification', {
@@ -402,48 +310,25 @@ export default function Verify() {
         throw new Error(data?.error || 'Submission failed');
       }
 
-      // ── Store enterprises separately ──
       try {
         await supabase.rpc('submit_farmer_enterprises', {
-          p_farmer_id: selected.user_id,
-          p_enterprises: enterprisePayload,
+          p_farmer_id: selected.user_id, p_enterprises: enterprisePayload,
         });
       } catch (e) { console.warn('enterprises save failed', e); }
 
-      // Save bank
-      try {
-        await supabase.rpc('agent_save_bank_details', {
-          p_farmer_id: selected.user_id,
-          p_bank_name: bankName,
-          p_bank_code: findBankCode(bankName) || '',
-          p_account_number: accountNumber,
-          p_account_name: resolvedName,
-        });
-      } catch (e) { console.warn('bank save failed', e); }
-
-      Alert.alert('Submitted ✅', `${enterprises.length} enterprise${enterprises.length > 1 ? 's' : ''} saved. Admin will review in 1-3 days.`, [
-        { text: 'OK', onPress: backToList },
-      ]);
+      Alert.alert('Submitted ✅', `${enterprises.length} enterprise${enterprises.length > 1 ? 's' : ''} saved. Admin will review in 1-3 days.`,
+        [{ text: 'OK', onPress: backToList }]);
       await loadWallet();
     } catch (e: any) {
       Alert.alert('Failed', e.message);
     } finally {
-      setBusy(false);
-      setPayRef(null);
+      setBusy(false); setPayRef(null);
     }
   };
 
   const payWithWallet = async () => {
-    if (walletSource === 'none') {
-      Alert.alert('No wallet', 'Top up a wallet before paying.', [
-        { text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]);
-      return;
-    }
-    if (walletBalance < FEE_NAIRA) {
-      Alert.alert('Insufficient wallet', 'Balance: ₦' + walletBalance.toLocaleString() + ' · need ₦2,000',
-        [{ text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]);
-      return;
-    }
+    if (walletSource === 'none') { Alert.alert('No wallet', 'Top up a wallet before paying.', [{ text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]); return; }
+    if (walletBalance < FEE_NAIRA) { Alert.alert('Insufficient wallet', 'Balance: ₦' + walletBalance.toLocaleString(), [{ text: 'Open profile', onPress: () => router.push('/profile' as any) }, { text: 'Cancel', style: 'cancel' }]); return; }
     await submitWithMethod('wallet', null);
   };
 
@@ -478,16 +363,11 @@ export default function Verify() {
         if (pp?.status === 'completed') break;
       }
       await submitWithMethod('card', msg.reference);
-    } catch (e: any) {
-      Alert.alert('Card verify failed', e.message);
-      setPayRef(null);
-    }
+    } catch (e: any) { Alert.alert('Card verify failed', e.message); setPayRef(null); }
   };
 
   // ── RENDER ──
-  if (loading) {
-    return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
-  }
+  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
 
   if (!selected) {
     const filtered = search.trim()
@@ -499,8 +379,7 @@ export default function Verify() {
           <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
           <Text style={styles.title}>Pick a Farmer</Text>
           <Text style={styles.sub}>Search the farmers you registered</Text>
-          <TextInput value={search} onChangeText={setSearch} placeholder="Search name, phone, email..."
-            placeholderTextColor={palette.textDim} style={styles.input} autoCapitalize="none" />
+          <TextInput value={search} onChangeText={setSearch} placeholder="Search name, phone, email..." placeholderTextColor={palette.textDim} style={styles.input} autoCapitalize="none" />
           {filtered.length === 0 ? <Text style={styles.empty}>No farmers found. Register one first.</Text> : null}
           {filtered.map((f: any) => {
             const status = f.bucket || 'registered';
@@ -532,7 +411,7 @@ export default function Verify() {
           <Text style={styles.sub}>{selected.email}</Text>
           <View style={[styles.lockBox, { borderColor: color }]}>
             <Text style={[styles.lockTitle, { color }]}>{bucket === 'approved' ? 'Farmer Verified ✅' : 'Under Review ⏳'}</Text>
-            <Text style={styles.lockSub}>{bucket === 'approved' ? 'This farmer is fully verified. Fields are locked.' : 'Submitted. Awaiting admin review.'}</Text>
+            <Text style={styles.lockSub}>{bucket === 'approved' ? 'Fully verified. Fields locked.' : 'Submitted. Awaiting admin.'}</Text>
           </View>
           <Pressable onPress={backToList} style={styles.cta}><Text style={styles.ctaTxt}>BACK TO LIST</Text></Pressable>
         </ScrollView>
@@ -540,9 +419,7 @@ export default function Verify() {
     );
   }
 
-  const locked = (field: string) => !!(existingRegistry && existingRegistry[field]);
-  const lockedStyle = (field: string) => locked(field) ? styles.inputLocked : null;
-
+  // ── FORM ──
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
@@ -551,126 +428,32 @@ export default function Verify() {
         <Text style={styles.sub}>{selected.email}</Text>
 
         <View style={styles.lockNotice}>
-          <Text style={styles.lockNoticeTxt}>🔒 Identity fields locked from registration. Contact admin to change.</Text>
+          <Text style={styles.lockNoticeTxt}>✅ Identity, BVN, bank accounts, ID docs captured in Register. Review them on the admin farmer page if needed.</Text>
         </View>
 
-        <Text style={styles.section}>IDENTITY</Text>
-        <Text style={styles.label}>FULL NAME *</Text>
-        <TextInput value={fullName} onChangeText={setFullName} editable={!locked('full_name')} style={[styles.input, lockedStyle('full_name')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>PHONE *</Text>
-        <TextInput value={phone} onChangeText={setPhone} editable={!locked('phone')} keyboardType="phone-pad" style={[styles.input, lockedStyle('phone')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>STATE *</Text>
-        {locked('state') ? <TextInput value={stateVal} editable={false} style={[styles.input, styles.inputLocked]} /> : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-            {NIGERIA_STATES.map(s => (
-              <Pressable key={s} onPress={() => { setStateVal(s); setLga(''); }} style={[styles.chip, stateVal === s && styles.chipOn]}>
-                <Text style={[styles.chipTxt, stateVal === s && styles.chipTxtOn]}>{s}</Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        )}
-        <Text style={styles.label}>LGA * ({lgaOptions.length})</Text>
-        {locked('lga') ? <TextInput value={lga} editable={false} style={[styles.input, styles.inputLocked]} /> : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-            {lgaOptions.map(l => (
-              <Pressable key={l} onPress={() => setLga(l)} style={[styles.chip, lga === l && styles.chipOn]}>
-                <Text style={[styles.chipTxt, lga === l && styles.chipTxtOn]}>{l}</Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        )}
-        <Text style={styles.label}>WARD</Text>
-        <TextInput value={ward} onChangeText={setWard} editable={!locked('ward')} style={[styles.input, lockedStyle('ward')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>COMMUNITY</Text>
-        <TextInput value={community} onChangeText={setCommunity} editable={!locked('community')} style={[styles.input, lockedStyle('community')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>ADDRESS</Text>
-        <TextInput value={address} onChangeText={setAddress} editable={!locked('address')} style={[styles.input, lockedStyle('address')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>NIN (11 digits)</Text>
-        <TextInput value={nin} onChangeText={setNin} editable={!locked('nin')} keyboardType="number-pad" maxLength={11} style={[styles.input, lockedStyle('nin')]} placeholderTextColor={palette.textDim} />
-        <Text style={styles.label}>BVN (11 digits)</Text>
-        <TextInput value={bvn} onChangeText={setBvn} editable={!locked('bvn')} keyboardType="number-pad" maxLength={11} style={[styles.input, lockedStyle('bvn')]} placeholderTextColor={palette.textDim} />
-
-        <Text style={styles.label}>ID TYPE</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-          {['National ID','License','Passport','Voter Card','NIN Slip'].map(t => (
-            <Pressable key={t} onPress={() => setIdType(t)} style={[styles.chip, idType === t && styles.chipOn]}>
-              <Text style={[styles.chipTxt, idType === t && styles.chipTxtOn]}>{t}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-        <Text style={styles.label}>ID NUMBER</Text>
-        <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
-
-        <Text style={styles.label}>ID PHOTO {existingRegistry?.id_document_url ? '(ON FILE)' : '*'}</Text>
-        <Pressable onPress={() => pickImage(setIdImage)} style={styles.photoBtn}>
-          {idImage ? <Image source={{ uri: idImage }} style={styles.photo} />
-            : existingRegistry?.id_document_url ? <Text style={styles.photoTxt}>✅ ID ON FILE</Text>
-            : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
-        </Pressable>
-        <Text style={styles.label}>SELFIE WITH ID *</Text>
-        <Pressable onPress={() => pickImage(setSelfie)} style={styles.photoBtn}>
-          {selfie ? <Image source={{ uri: selfie }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE SELFIE</Text>}
-        </Pressable>
-
-        <Text style={styles.section}>BANK ACCOUNT</Text>
-        <Dropdown label="BANK *" value={bankName} options={NIGERIAN_BANK_NAMES}
-          onChange={(v: string) => { setBankName(v); setResolvedName(''); }} />
-        <Text style={styles.label}>ACCOUNT NUMBER * (10 digits)</Text>
-        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
-          <TextInput value={accountNumber}
-            onChangeText={(t) => { setAccountNumber(t.replace(/\D/g, '').slice(0, 10)); setResolvedName(''); }}
-            keyboardType="number-pad" maxLength={10}
-            style={[styles.input, { flex: 1, marginBottom: 0 }]} placeholderTextColor={palette.textDim} />
-          <Pressable onPress={resolveBank} disabled={resolving || accountNumber.length !== 10 || !bankName}
-            style={[styles.resolveBtn, (resolving || accountNumber.length !== 10 || !bankName) && { opacity: 0.4 }]}>
-            {resolving ? <ActivityIndicator color="#000" size="small" /> : <Text style={styles.resolveBtnTxt}>VERIFY</Text>}
-          </Pressable>
-        </View>
-        {resolvedName ? (
-          <View style={styles.resolvedBox}>
-            <Text style={styles.resolvedLbl}>✅ VERIFIED ACCOUNT NAME</Text>
-            <Text style={styles.resolvedTxt}>{resolvedName}</Text>
-            <Pressable onPress={() => setResolvedName('')} style={{ marginTop: 6 }}>
-              <Text style={styles.resolvedClear}>Clear</Text>
-            </Pressable>
-          </View>
-        ) : null}
-
-        {/* ═══════════════════════════════════════════════════════════
-            MULTI-ENTERPRISE SECTION
-            ═══════════════════════════════════════════════════════════ */}
+        {/* ── FARM ENTERPRISES ── */}
         <Text style={styles.section}>FARM ENTERPRISES</Text>
-        <Text style={styles.hint}>One farmer can have multiple businesses. Primary is required, up to 3 additional allowed.</Text>
-
+        <Text style={styles.hint}>Primary + up to 3 additional businesses.</Text>
         {enterprises.map((ent, idx) => {
           const catMeta = FARMER_CATEGORIES[ent.category];
           const isPrimary = idx === 0;
-          const showCount = catMeta?.countLabel;
           return (
             <View key={idx} style={[styles.enterpriseCard, isPrimary && styles.enterpriseCardPrimary]}>
               <View style={styles.enterpriseHeader}>
-                <Text style={[styles.enterpriseBadge, isPrimary && { color: palette.neon }]}>
-                  {isPrimary ? '★ PRIMARY ENTERPRISE' : `ENTERPRISE ${idx + 1}`}
-                </Text>
-                {!isPrimary ? (
-                  <Pressable onPress={() => removeEnterprise(idx)}>
-                    <Text style={styles.removeTxt}>✕ REMOVE</Text>
-                  </Pressable>
-                ) : null}
+                <Text style={[styles.enterpriseBadge, isPrimary && { color: palette.neon }]}>{isPrimary ? '★ PRIMARY' : `ENTERPRISE ${idx + 1}`}</Text>
+                {!isPrimary ? <Pressable onPress={() => removeEnterprise(idx)}><Text style={styles.removeTxt}>✕ REMOVE</Text></Pressable> : null}
               </View>
-
               <Text style={styles.label}>CATEGORY GROUP *</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
                 {['CROPS', 'LIVESTOCK', 'WATER', 'SERVICES'].map(g => (
                   <Pressable key={g} onPress={() => {
-                    const firstInGroup = Object.entries(FARMER_CATEGORIES).find(([_, v]) => v.group === g);
-                    if (firstInGroup) setEnterpriseCategory(idx, firstInGroup[0]);
+                    const first = Object.entries(FARMER_CATEGORIES).find(([_, v]) => v.group === g);
+                    if (first) setEnterpriseCategory(idx, first[0]);
                   }} style={[styles.chip, catMeta?.group === g && styles.chipOn]}>
                     <Text style={[styles.chipTxt, catMeta?.group === g && styles.chipTxtOn]}>{g}</Text>
                   </Pressable>
                 ))}
               </ScrollView>
-
               <Text style={styles.label}>BUSINESS TYPE *</Text>
               <View style={styles.grid}>
                 {Object.entries(FARMER_CATEGORIES).filter(([_, v]) => v.group === catMeta?.group).map(([name, v]) => (
@@ -681,7 +464,6 @@ export default function Verify() {
                   </Pressable>
                 ))}
               </View>
-
               <Text style={styles.label}>SPECIFIC ENTERPRISE *</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
                 {(catMeta?.subs || []).map(s => (
@@ -691,31 +473,25 @@ export default function Verify() {
                   </Pressable>
                 ))}
               </View>
-
               <Text style={styles.label}>SIZE (ACRES) {isPrimary ? '*' : ''}</Text>
-              <TextInput value={ent.sizeAcres} onChangeText={v => updateEnterprise(idx, 'sizeAcres', v)}
-                keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
-
-              {showCount ? (
+              <TextInput value={ent.sizeAcres} onChangeText={v => updateEnterprise(idx, 'sizeAcres', v)} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
+              {catMeta?.countLabel ? (
                 <>
-                  <Text style={styles.label}>{catMeta?.countLabel?.toUpperCase()}</Text>
-                  <TextInput value={ent.count} onChangeText={v => updateEnterprise(idx, 'count', v)}
-                    keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+                  <Text style={styles.label}>{catMeta.countLabel.toUpperCase()}</Text>
+                  <TextInput value={ent.count} onChangeText={v => updateEnterprise(idx, 'count', v)} keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} />
                 </>
               ) : null}
             </View>
           );
         })}
-
         {enterprises.length < 4 ? (
           <Pressable onPress={addEnterprise} style={styles.addEnterpriseBtn}>
-            <Text style={styles.addEnterpriseTxt}>+ ADD ANOTHER BUSINESS ({4 - enterprises.length} more allowed)</Text>
+            <Text style={styles.addEnterpriseTxt}>+ ADD ANOTHER BUSINESS ({4 - enterprises.length} more)</Text>
           </Pressable>
-        ) : (
-          <Text style={styles.hint}>Maximum 4 enterprises reached.</Text>
-        )}
+        ) : null}
 
-        <Text style={styles.section}>FARM OPERATIONS (PRIMARY)</Text>
+        {/* ── FARM OPS ── */}
+        <Text style={styles.section}>FARM OPERATIONS</Text>
         <Text style={styles.label}>LAND TENURE</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
           {['Owned','Leased','Communal','Cooperative'].map(o => (
@@ -732,22 +508,6 @@ export default function Verify() {
             </Pressable>
           ))}
         </View>
-        <Text style={styles.label}>ORIENTATION</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {['Stand Alone','Isolated','Contiguous','Both'].map(o => (
-            <Pressable key={o} onPress={() => setFarmOrientation(o)} style={[styles.chip, farmOrientation === o && styles.chipOn]}>
-              <Text style={[styles.chipTxt, farmOrientation === o && styles.chipTxtOn]}>{o}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <Text style={styles.label}>PRACTICES</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {['Crop rotation','Land rotation','Organic','Irrigation'].map(o => (
-            <Pressable key={o} onPress={() => toggleArr(practices, setPractices, o)} style={[styles.chip, practices.includes(o) && styles.chipOn]}>
-              <Text style={[styles.chipTxt, practices.includes(o) && styles.chipTxtOn]}>{o}</Text>
-            </Pressable>
-          ))}
-        </View>
         <Text style={styles.label}>SEASON</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
           {['Rainy','Dry','Both'].map(o => (
@@ -756,11 +516,17 @@ export default function Verify() {
             </Pressable>
           ))}
         </View>
-
+        <Text style={styles.label}>WATER SOURCE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Rain-fed','Well','Borehole','River','Dam','Irrigation'].map(o => (
+            <Pressable key={o} onPress={() => setWaterSource(o)} style={[styles.chip, waterSource === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, waterSource === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
         {isLivestock ? (
           <>
-            <Text style={styles.section}>LIVESTOCK DETAILS (PRIMARY)</Text>
-            <Text style={styles.label}>BREED</Text>
+            <Text style={styles.label}>LIVESTOCK BREED</Text>
             <TextInput value={livestockBreed} onChangeText={setLivestockBreed} style={styles.input} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>VACCINATION</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
@@ -773,40 +539,15 @@ export default function Verify() {
           </>
         ) : null}
 
-        <Text style={styles.label}>WATER SOURCE</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {['Rain-fed','Well','Borehole','River','Dam','Irrigation'].map(o => (
-            <Pressable key={o} onPress={() => setWaterSource(o)} style={[styles.chip, waterSource === o && styles.chipOn]}>
-              <Text style={[styles.chipTxt, waterSource === o && styles.chipTxtOn]}>{o}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <Text style={styles.label}>STORAGE</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {['None','Granary','Warehouse','Cold Storage'].map(o => (
-            <Pressable key={o} onPress={() => setStorageType(o)} style={[styles.chip, storageType === o && styles.chipOn]}>
-              <Text style={[styles.chipTxt, storageType === o && styles.chipTxtOn]}>{o}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <Text style={styles.label}>EQUIPMENT</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {['Tractor','Plough','Water Pump','Sprayer','Motorcycle','Truck','Hand Tools'].map(o => (
-            <Pressable key={o} onPress={() => toggleArr(assets, setAssets, o)} style={[styles.chip, assets.includes(o) && styles.chipOn]}>
-              <Text style={[styles.chipTxt, assets.includes(o) && styles.chipTxtOn]}>{o}</Text>
-            </Pressable>
-          ))}
-        </View>
-
-        <Text style={styles.section}>GPS & PHOTO</Text>
+        {/* ── GPS + POLYGON ── */}
+        <Text style={styles.section}>GPS & POLYGON</Text>
         <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.actionBtn, gpsLat && styles.actionBtnOn]}>
-          {gpsBusy ? <ActivityIndicator color={palette.neon} /> :
-            <Text style={styles.actionBtnTxt}>{gpsLat ? '📍 ' + gpsLat.toFixed(5) + ', ' + gpsLng?.toFixed(5) : '📍 CAPTURE FARM GPS *'}</Text>}
+          {gpsBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.actionBtnTxt}>{gpsLat ? '📍 ' + gpsLat.toFixed(5) + ', ' + gpsLng?.toFixed(5) : '📍 CAPTURE FARM GPS *'}</Text>}
         </Pressable>
-        <Pressable onPress={() => router.push(('/farm-mapping?farmerId=' + selected.user_id) as any)}
-          style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
+        <Pressable onPress={() => router.push(('/farm-mapping?farmerId=' + selected.user_id) as any)} style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
           <Text style={[styles.actionBtnTxt, { color: '#b388ff' }]}>🗺️ DRAW FARM POLYGON</Text>
         </Pressable>
+
         {existingRegistry?.farm_polygon_geojson ? (
           <>
             <Text style={styles.label}>SAVED BOUNDARY PREVIEW</Text>
@@ -821,29 +562,24 @@ export default function Verify() {
             </View>
           </>
         ) : null}
+
         <Text style={styles.label}>{assetName.toUpperCase()} PHOTO *</Text>
         <Pressable onPress={() => pickImage(setAssetPhoto)} style={styles.photoBtn}>
-          {assetPhoto ? <Image source={{ uri: assetPhoto }} style={styles.photo} />
-            : <Text style={styles.photoTxt}>📸 TAKE {assetName.toUpperCase()} PHOTO</Text>}
+          {assetPhoto ? <Image source={{ uri: assetPhoto }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE {assetName.toUpperCase()} PHOTO</Text>}
         </Pressable>
 
+        {/* ── FEE ── */}
         <View style={styles.feeBox}>
           <Text style={styles.feeLbl}>VERIFICATION FEE</Text>
           <Text style={styles.feeVal}>₦{FEE_NAIRA.toLocaleString()}</Text>
-          <Text style={styles.feeSub}>
-            {walletSource === 'none' ? 'No wallet — top up from profile'
-              : walletSource === 'agent' ? 'Agent wallet: ₦' + walletBalance.toLocaleString()
-              : 'Farmer wallet: ₦' + walletBalance.toLocaleString()}
-          </Text>
+          <Text style={styles.feeSub}>{walletSource === 'none' ? 'No wallet — top up' : walletSource === 'agent' ? 'Agent wallet: ₦' + walletBalance.toLocaleString() : 'Farmer wallet: ₦' + walletBalance.toLocaleString()}</Text>
         </View>
 
         <Pressable onPress={payWithWallet} disabled={busy} style={[styles.cta, { marginTop: 20 }, busy && { opacity: 0.5 }]}>
-          {busy ? <ActivityIndicator color="#000" />
-            : <Text style={styles.ctaTxt}>💳 PAY ₦2,000 FROM WALLET (₦{walletBalance.toLocaleString()})</Text>}
+          {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>💳 PAY ₦2,000 FROM WALLET (₦{walletBalance.toLocaleString()})</Text>}
         </Pressable>
         <Pressable onPress={payWithCard} disabled={busy} style={[styles.cta, { backgroundColor: '#3b82f6', marginTop: 10 }, busy && { opacity: 0.5 }]}>
-          {busy ? <ActivityIndicator color="#fff" />
-            : <Text style={[styles.ctaTxt, { color: '#fff' }]}>💰 PAY ₦2,000 WITH CARD</Text>}
+          {busy ? <ActivityIndicator color="#fff" /> : <Text style={[styles.ctaTxt, { color: '#fff' }]}>💰 PAY ₦2,000 WITH CARD</Text>}
         </Pressable>
 
         <View style={{ height: 80 }} />
@@ -851,11 +587,7 @@ export default function Verify() {
 
       <Modal visible={!!payRef} animationType="slide" onRequestClose={() => setPayRef(null)}>
         <View style={{ flex: 1, backgroundColor: '#000' }}>
-          {payRef ? (
-            <WebView originWhitelist={['*']} source={{ html: paystackHTML() }}
-              onMessage={(e) => onPaystackMessage(e.nativeEvent.data)}
-              javaScriptEnabled domStorageEnabled startInLoadingState />
-          ) : null}
+          {payRef ? <WebView originWhitelist={['*']} source={{ html: paystackHTML() }} onMessage={(e) => onPaystackMessage(e.nativeEvent.data)} javaScriptEnabled domStorageEnabled startInLoadingState /> : null}
         </View>
       </Modal>
     </KeyboardAvoidingView>
@@ -870,13 +602,11 @@ const createStyles = (p: any) => StyleSheet.create({
   title: { fontSize: 26, fontWeight: '900', color: p.text, letterSpacing: -1 },
   sub: { fontSize: 12, color: p.textMuted, marginTop: 4, marginBottom: 16 },
   section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: p.neon, marginTop: 24, marginBottom: 12 },
-  groupLbl: { fontSize: 10, fontWeight: '900', color: '#666', letterSpacing: 1.5, marginBottom: 6 },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginTop: 14, marginBottom: 6 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15, marginBottom: 4 },
-  inputLocked: { backgroundColor: 'rgba(255,255,255,0.02)', borderColor: 'rgba(255,255,255,0.05)', color: '#888' },
+  hint: { fontSize: 11, color: p.textMuted, lineHeight: 16, marginBottom: 8, fontStyle: 'italic' },
   lockNotice: { marginTop: 12, marginBottom: 8, padding: 12, backgroundColor: 'rgba(0,255,136,0.06)', borderRadius: 10, borderWidth: 1, borderColor: 'rgba(0,255,136,0.2)' },
   lockNoticeTxt: { fontSize: 11, color: p.neon, lineHeight: 16 },
-  hint: { fontSize: 11, color: p.textMuted, lineHeight: 16, marginBottom: 8, fontStyle: 'italic' },
   empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', padding: 40, fontStyle: 'italic' },
   personRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
   personName: { fontSize: 14, fontWeight: '800', color: p.text },
@@ -912,10 +642,4 @@ const createStyles = (p: any) => StyleSheet.create({
   lockBox: { padding: 24, borderRadius: 20, backgroundColor: p.surface, borderWidth: 2, alignItems: 'center', marginTop: 20 },
   lockTitle: { fontSize: 22, fontWeight: '900' },
   lockSub: { fontSize: 13, color: p.textMuted, marginTop: 8, textAlign: 'center', lineHeight: 20 },
-  resolveBtn: { backgroundColor: p.neon, paddingHorizontal: 20, borderRadius: 12, justifyContent: 'center', alignItems: 'center', minWidth: 100 },
-  resolveBtnTxt: { fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 },
-  resolvedBox: { marginTop: 12, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.1)', borderWidth: 1, borderColor: p.neon, alignItems: 'center' },
-  resolvedLbl: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
-  resolvedTxt: { fontSize: 16, fontWeight: '900', color: p.text, marginTop: 6, textAlign: 'center' },
-  resolvedClear: { fontSize: 11, color: p.textMuted, textDecorationLine: 'underline' },
 });

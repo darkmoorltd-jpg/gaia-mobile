@@ -67,6 +67,11 @@ export default function FarmMapping() {
   const [manualMode, setManualMode] = useState(false);
   const [removeMode, setRemoveMode] = useState(false);
   const [boundaryLocked, setBoundaryLocked] = useState(false);
+  const [mappingMode, setMappingMode] = useState<'walk' | 'manual' | 'draw'>('draw');
+  const [walkRunning, setWalkRunning] = useState(false);
+  const [lastWalkPoint, setLastWalkPoint] = useState<P | null>(null);
+  const [overlap, setOverlap] = useState<any>(null);
+  const [versions, setVersions] = useState<any[]>([]);
 
   // Location
   const [liveLocation, setLiveLocation] = useState<{ latitude: number; longitude: number; accuracy: number; timestamp: number } | null>(null);
@@ -207,6 +212,41 @@ export default function FarmMapping() {
     return () => { cancelled = true; watchSubRef.current?.remove(); watchSubRef.current = null; };
   }, []);
 
+  // ── Walk-mode auto-capture ── walk-auto-capture
+  useEffect(() => {
+    if (mappingMode !== 'walk' || !walkRunning || !liveLocation || boundaryLocked) return;
+    const MIN_DISTANCE_M = 5;
+    if (lastWalkPoint) {
+      const d = haversineDistance(lastWalkPoint, liveLocation as any);
+      if (d < MIN_DISTANCE_M) return;
+    }
+    setPoints(prev => [...prev, { latitude: liveLocation.latitude, longitude: liveLocation.longitude }]);
+    setLastWalkPoint({ latitude: liveLocation.latitude, longitude: liveLocation.longitude });
+  }, [liveLocation, mappingMode, walkRunning, boundaryLocked, lastWalkPoint]);
+
+  // ── Overlap check — run on each save ──
+  const checkOverlap = async (poly: P[]) => {
+    if (poly.length < 3 || !params.farmerId) return;
+    try {
+      const geojson = toGeoJSON(poly);
+      if (!geojson) return;
+      const { data } = await supabase.rpc('check_polygon_overlap', {
+        p_farmer_id: params.farmerId,
+        p_polygon: geojson,
+      });
+      setOverlap(data);
+    } catch { setOverlap(null); }
+  };
+
+  // ── Version history fetch ──
+  const loadVersions = async () => {
+    if (!params.farmerId) return;
+    try {
+      const { data } = await supabase.rpc('get_farm_polygon_versions', { p_farmer_id: params.farmerId });
+      if (Array.isArray(data)) setVersions(data);
+    } catch {}
+  };
+
   // ── Draft auto-save ──
   useEffect(() => {
     if (!params.farmerId || points.length === 0) return;
@@ -340,6 +380,9 @@ export default function FarmMapping() {
     try {
       const geojson = toGeoJSON(points);
       if (!geojson) throw new Error('Could not build polygon');
+      // Check overlap before saving
+      await checkOverlap(points);
+
       try {
         const { error } = await supabase.rpc('update_farm_polygon', {
           p_farmer_id: params.farmerId,
@@ -409,6 +452,45 @@ export default function FarmMapping() {
         </View>
         <Text style={styles.subtitle}>GEOSPATIAL INTELLIGENCE</Text>
         <Text style={styles.title}>Farm Boundary Mapping</Text>
+      </View>
+
+      {/* ═══════════════ MODE SELECTOR ═══════════════ */}
+      <View style={styles.modeSelWrap}>
+        <Text style={styles.modeSelLbl}>MAPPING MODE</Text>
+        <View style={styles.modeSelRow}>
+          {([
+            { id: 'walk' as const, icon: '🚶', label: 'WALK' },
+            { id: 'manual' as const, icon: '📍', label: 'MANUAL' },
+            { id: 'draw' as const, icon: '🛰️', label: 'DRAW' },
+          ]).map(m => (
+            <Pressable key={m.id} onPress={() => {
+              setMappingMode(m.id);
+              setManualMode(m.id === 'draw');
+              if (m.id !== 'walk') { setWalkRunning(false); }
+            }} style={[styles.modeSelBtn, mappingMode === m.id && styles.modeSelBtnOn]}>
+              <Text style={styles.modeSelIcon}>{m.icon}</Text>
+              <Text style={[styles.modeSelTxt, mappingMode === m.id && { color: '#000' }]}>{m.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+        {mappingMode === 'walk' ? (
+          <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
+            <Pressable onPress={() => { setWalkRunning(r => !r); setLastWalkPoint(null); }}
+              style={[styles.walkBtn, walkRunning && { backgroundColor: '#ff3b5c', borderColor: '#ff3b5c' }]}>
+              <Text style={[styles.walkBtnTxt, walkRunning && { color: '#fff' }]}>{walkRunning ? '⏸ STOP WALK' : '▶ START WALK'}</Text>
+            </Pressable>
+            {walkRunning ? <Text style={styles.walkHint}>Auto-captures every 5m you move</Text> : null}
+          </View>
+        ) : null}
+        {overlap?.has_overlap ? (
+          <View style={styles.overlapWarn}>
+            <Text style={styles.overlapTxt}>
+              ⚠ Overlaps with {overlap.count} other farm{overlap.count > 1 ? 's' : ''}
+              {Array.isArray(overlap.overlapping_farmers) && overlap.overlapping_farmers.length > 0
+                ? `: ${overlap.overlapping_farmers.slice(0, 3).map((f: any) => f.full_name || f.unique_farmer_id).join(', ')}` : ''}
+            </Text>
+          </View>
+        ) : null}
       </View>
 
       {/* ═══════════════ FARMER INTEL CARD ═══════════════ */}
@@ -813,6 +895,18 @@ const createStyles = (p: any) => StyleSheet.create({
 
   marker: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#00ff88', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#000' },
   markerTxt: { fontSize: 11, fontWeight: '900', color: '#000' },
+  modeSelWrap: { paddingHorizontal: 20, marginBottom: 8 },
+  modeSelLbl: { fontSize: 10, fontWeight: '900', color: p.textMuted, letterSpacing: 2, marginBottom: 6 },
+  modeSelRow: { flexDirection: 'row', gap: 6 },
+  modeSelBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
+  modeSelBtnOn: { backgroundColor: p.neon, borderColor: p.neon },
+  modeSelIcon: { fontSize: 16 },
+  modeSelTxt: { fontSize: 9, fontWeight: '900', color: p.textMuted, letterSpacing: 1, marginTop: 2 },
+  walkBtn: { flex: 1, paddingVertical: 10, borderRadius: 8, borderWidth: 1.5, borderColor: p.neon, alignItems: 'center', backgroundColor: 'rgba(0,255,136,0.1)' },
+  walkBtnTxt: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  walkHint: { fontSize: 10, color: p.textMuted, fontStyle: 'italic', alignSelf: 'center' },
+  overlapWarn: { marginTop: 8, padding: 10, borderRadius: 8, backgroundColor: 'rgba(255,59,92,0.1)', borderWidth: 1, borderColor: '#ff3b5c' },
+  overlapTxt: { fontSize: 11, color: '#ff3b5c', fontWeight: '700' },
 
   dock: { position: 'absolute', right: 12, top: '50%', marginTop: -220 },
   hint: { position: 'absolute', bottom: 20, alignSelf: 'center', backgroundColor: 'rgba(0,255,136,0.9)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
