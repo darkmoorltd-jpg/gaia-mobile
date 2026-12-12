@@ -7,10 +7,10 @@ import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import { WebView } from 'react-native-webview';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import FarmPolygonPreview from '../src/components/FarmPolygonPreview';
+import { useTheme } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { supabase } from '../../src/api/supabase';
+import FarmPolygonPreview from '../../src/components/FarmPolygonPreview';
 
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_NAIRA = 2000;

@@ -5,12 +5,12 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { useTheme } from '../src/theme';
-import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
-import { NIGERIA_STATES, lgasForState } from '../src/data/nigeria_locations';
-import { NIGERIAN_BANK_NAMES, findBankCode } from '../src/data/nigerian_banks';
-import Dropdown from '../src/components/Dropdown';
+import { useTheme } from '../../src/theme';
+import { useAuth } from '../../src/store/auth';
+import { supabase } from '../../src/api/supabase';
+import { NIGERIA_STATES, lgasForState } from '../../src/data/nigeria_locations';
+import { NIGERIAN_BANK_NAMES, findBankCode } from '../../src/data/nigerian_banks';
+import Dropdown from '../../src/components/Dropdown';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
