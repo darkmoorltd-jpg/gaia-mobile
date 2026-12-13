@@ -96,6 +96,7 @@ export default function AdminFarmerReview() {
   const market = detail.market || {};
   const inputs = detail.inputs || {};
   const ndfrComplete = detail.ndfr_complete === true;
+  const consent = detail.consent || {};
 
   const statusColor =
     verif.status === 'approved' ? palette.neon :
@@ -151,6 +152,60 @@ export default function AdminFarmerReview() {
             </View>
           ) : null}
         </View>
+
+        {/* CONSENT AUDIT */}
+        <Text style={styles.sectionLbl}>NDPA CONSENT</Text>
+        <View style={styles.block}>
+          <Row label="Status" value={consent?.valid ? '✅ Valid (current version)' : '⚠️ Invalid or outdated'} />
+          <Row label="Current notice" value={`v${consent?.current_privacy_version || '—'}`} />
+          {consent?.latest ? (
+            <>
+              <Row label="Consented version" value={`v${consent.latest.privacy_notice_version}`} />
+              <Row label="Consent form" value={consent.latest.consent_version} />
+              <Row label="Method" value={consent.latest.method} />
+              <Row label="Timestamp" value={new Date(consent.latest.timestamp).toLocaleString()} />
+              <Row label="IP address" value={consent.latest.ip_address || '(not captured)'} mono />
+              {consent.latest.captured_by_agent ? (
+                <Row label="Captured by" value={`Agent (id ${consent.latest.captured_by_agent.slice(0,8)}…)`} />
+              ) : null}
+            </>
+          ) : (
+            <Row label="Consent" value="❌ NEVER RECORDED" />
+          )}
+        </View>
+
+        {Array.isArray(consent?.history) && consent.history.length > 0 ? (
+          <>
+            <Text style={styles.sectionLbl}>CONSENT AUDIT TRAIL ({consent.history.length})</Text>
+            {consent.history.map((h: any) => (
+              <View key={h.id} style={styles.block}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={{ fontSize: 13, fontWeight: '900', color: h.status === 'granted' ? '#00ff88' : '#ff3b5c' }}>
+                    {String(h.status).toUpperCase()}
+                  </Text>
+                  <Text style={{ fontSize: 10, color: '#888', fontFamily: 'monospace' }}>
+                    {new Date(h.timestamp).toLocaleString()}
+                  </Text>
+                </View>
+                <Row label="Notice" value={`v${h.privacy_notice_version} · form ${h.consent_version}`} />
+                <Row label="Method" value={h.method} />
+                <Row label="IP" value={h.ip_address || '(not captured)'} mono />
+                {h.user_agent ? (
+                  <Row label="User agent" value={String(h.user_agent).slice(0, 80) + (String(h.user_agent).length > 80 ? '…' : '')} />
+                ) : null}
+                {h.device ? (
+                  <Row label="Device" value={
+                    [h.device.device_model, h.device.device_os, 'v' + (h.device.device_os_version || '?')]
+                      .filter(Boolean).join(' · ')
+                  } />
+                ) : null}
+                {h.agent_name ? <Row label="Captured by" value={`Agent ${h.agent_name}`} /> : null}
+                {h.withdrawn_at ? <Row label="Withdrawn" value={new Date(h.withdrawn_at).toLocaleString()} /> : null}
+                {h.withdrawal_reason ? <Row label="Reason" value={h.withdrawal_reason} /> : null}
+              </View>
+            ))}
+          </>
+        ) : null}
 
         {/* IDENTITY */}
         <Text style={styles.sectionLbl}>IDENTITY</Text>
