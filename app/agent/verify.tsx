@@ -54,18 +54,22 @@ function newRef() {
 }
 
 type Enterprise = {
-  category: string;
-  subcategory: string;
-  count: string;
-  countUnit: string;
-  sizeAcres: string;
-  isPrimary: boolean;
+  category: string; subcategory: string; count: string; countUnit: string;
+  sizeAcres: string; isPrimary: boolean;
 };
 
 const newEnterprise = (isPrimary = false): Enterprise => ({
   category: 'Arable Crops', subcategory: 'Maize',
   count: '', countUnit: '', sizeAcres: '', isPrimary,
 });
+
+type Farm = {
+  id: string; name: string;
+  polygon_geojson: any; polygon_area_hectares: number | null;
+  polygon_perimeter_meters: number | null; polygon_vertices_count: number | null;
+  centroid_lat: number | null; centroid_lon: number | null;
+  is_primary: boolean;
+};
 
 export default function Verify() {
   const router = useRouter();
@@ -76,7 +80,6 @@ export default function Verify() {
 
   const [farmers, setFarmers] = useState<any[]>([]);
   const [selected, setSelected] = useState<any>(null);
-  const [existingRegistry, setExistingRegistry] = useState<any>(null);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -85,14 +88,18 @@ export default function Verify() {
   const [stateVal, setStateVal] = useState('Kaduna');
   const [lga, setLga] = useState('');
 
-  // Multi-enterprise
+  // MULTIPLE FARMS
+  const [farms, setFarms] = useState<Farm[]>([]);
+  const [farmsBusy, setFarmsBusy] = useState(false);
+  const [farmModal, setFarmModal] = useState<{ mode: 'add' | 'rename'; farm?: Farm } | null>(null);
+  const [farmNameDraft, setFarmNameDraft] = useState('');
+
   const [enterprises, setEnterprises] = useState<Enterprise[]>([newEnterprise(true)]);
   const primaryCategory = enterprises[0]?.category || 'Arable Crops';
   const primaryMeta = FARMER_CATEGORIES[primaryCategory];
   const isLivestock = primaryMeta?.isLivestock === true;
   const assetName = primaryMeta?.assetName || 'Farm';
 
-  // Farm ops
   const [landTenure, setLandTenure] = useState('Owned');
   const [titleType, setTitleType] = useState('None');
   const [farmOrientation, setFarmOrientation] = useState('Stand Alone');
@@ -104,13 +111,11 @@ export default function Verify() {
   const [livestockBreed, setLivestockBreed] = useState('');
   const [vaccinationStatus, setVaccinationStatus] = useState('Not Vaccinated');
 
-  // Location + polygon
   const [gpsLat, setGpsLat] = useState<number | null>(null);
   const [gpsLng, setGpsLng] = useState<number | null>(null);
   const [gpsBusy, setGpsBusy] = useState(false);
   const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
 
-  // Payment
   const [busy, setBusy] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
   const [walletSource, setWalletSource] = useState<'agent'|'farmer'|'none'>('none');
@@ -142,45 +147,40 @@ export default function Verify() {
     setWalletBalance(0); setWalletSource('none');
   }, [user]);
 
+  const loadFarms = useCallback(async (farmerId: string) => {
+    setFarmsBusy(true);
+    try {
+      const { data } = await supabase.rpc('agent_list_farmer_farms', { p_farmer_id: farmerId });
+      if (Array.isArray(data)) setFarms(data);
+    } catch {}
+    setFarmsBusy(false);
+  }, []);
+
   useEffect(() => { loadFarmers(); }, [loadFarmers]);
   useFocusEffect(useCallback(() => { loadWallet(); }, [loadWallet]));
+
+  // Reload farms every time screen refocuses (after polygon draw)
+  useFocusEffect(useCallback(() => {
+    if (selected?.user_id) loadFarms(selected.user_id);
+  }, [selected?.user_id, loadFarms]));
 
   const applyFarmer = async (f: any) => {
     setSelected(f);
     const { data: reg } = await supabase.from('farmer_registry').select('*').eq('user_id', f.user_id).maybeSingle();
-    setExistingRegistry(reg);
-
     setFullName(reg?.full_name || f.name || '');
     setPhone(reg?.phone || f.phone || '');
     setStateVal(reg?.state || f.state || 'Kaduna');
     setLga(reg?.lga || f.lga || '');
-
-    if (Array.isArray(reg?.enterprises) && reg.enterprises.length > 0) {
-      setEnterprises(reg.enterprises.map((e: any, i: number) => ({
-        category: e.category || 'Arable Crops', subcategory: e.subcategory || '',
-        count: e.count != null ? String(e.count) : '',
-        countUnit: e.count_unit || '',
-        sizeAcres: e.size_acres != null ? String(e.size_acres) : '',
-        isPrimary: i === 0 || e.is_primary === true,
-      })));
-    } else if (reg?.farmer_category) {
-      setEnterprises([{
-        category: reg.farmer_category, subcategory: reg.farmer_subcategory || '',
-        count: reg.enterprise_count != null ? String(reg.enterprise_count) : '',
-        countUnit: reg.enterprise_unit || '',
-        sizeAcres: reg.farm_size_acres != null ? String(reg.farm_size_acres) : '',
-        isPrimary: true,
-      }]);
-    }
+    await loadFarms(f.user_id);
   };
 
   const pickFarmer = (f: any) => applyFarmer(f);
 
   const backToList = () => {
-    setSelected(null); setExistingRegistry(null);
-    setFullName(''); setPhone(''); setLga('');
+    setSelected(null); setFullName(''); setPhone(''); setLga('');
     setAssetPhoto(null); setGpsLat(null); setGpsLng(null);
     setEnterprises([newEnterprise(true)]);
+    setFarms([]);
   };
 
   const toggleArr = (arr: string[], set: (a: string[]) => void, v: string) =>
@@ -217,6 +217,71 @@ export default function Verify() {
     return signed.data?.signedUrl || '';
   };
 
+  // ── FARMS management ──
+  const openAddFarm = () => {
+    setFarmNameDraft('Farm ' + (farms.length + 1));
+    setFarmModal({ mode: 'add' });
+  };
+  const openRenameFarm = (farm: Farm) => {
+    setFarmNameDraft(farm.name);
+    setFarmModal({ mode: 'rename', farm });
+  };
+
+  const saveFarmName = async () => {
+    if (!selected) return;
+    if (!farmNameDraft.trim() || farmNameDraft.trim().length < 2) {
+      return Alert.alert('Name required', 'At least 2 characters');
+    }
+    setBusy(true);
+    try {
+      const { data, error } = await supabase.rpc('agent_save_farm_polygon', {
+        p_farmer_id: selected.user_id,
+        p_farm_id: farmModal?.mode === 'rename' ? farmModal.farm?.id || null : null,
+        p_name: farmNameDraft.trim(),
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error('Save failed');
+      setFarmModal(null);
+      setFarmNameDraft('');
+      await loadFarms(selected.user_id);
+
+      // If new farm, immediately go draw polygon
+      if (farmModal?.mode === 'add' && data.farm_id) {
+        router.push(`/farm-mapping?farmId=${data.farm_id}&farmerId=${selected.user_id}` as any);
+      }
+    } catch (e: any) {
+      Alert.alert('Failed', e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const deleteFarm = (farm: Farm) => {
+    Alert.alert('Delete farm?', farm.name, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'DELETE', style: 'destructive', onPress: async () => {
+        try {
+          const { error } = await supabase.rpc('agent_delete_farm', { p_farm_id: farm.id });
+          if (error) throw error;
+          await loadFarms(selected.user_id);
+        } catch (e: any) { Alert.alert('Failed', e.message); }
+      }},
+    ]);
+  };
+
+  const setPrimary = async (farm: Farm) => {
+    try {
+      const { error } = await supabase.rpc('agent_set_primary_farm', { p_farm_id: farm.id });
+      if (error) throw error;
+      await loadFarms(selected.user_id);
+    } catch (e: any) { Alert.alert('Failed', e.message); }
+  };
+
+  const drawPolygon = (farm: Farm) => {
+    router.push(`/farm-mapping?farmId=${farm.id}&farmerId=${selected.user_id}` as any);
+  };
+
+  // ── Enterprises ──
   const addEnterprise = () => {
     if (enterprises.length >= 4) return Alert.alert('Limit', 'Maximum 4 enterprises');
     setEnterprises([...enterprises, newEnterprise(false)]);
@@ -233,20 +298,22 @@ export default function Verify() {
     setEnterprises(enterprises.map((e, i) => i === idx ? { ...e, category: cat, subcategory: meta?.subs[0] || '', countUnit: meta?.countUnit || '' } : e));
   };
 
+  // ── Validation ──
   const validate = (): string | null => {
     if (!selected) return 'Pick a farmer first';
+    if (farms.length === 0) return 'Add at least one farm';
+    const primary = farms.find(f => f.is_primary);
+    if (!primary) return 'Mark a farm as primary';
+    if (!primary.polygon_geojson) return 'Draw polygon for primary farm';
     if (!enterprises[0]?.category) return 'Primary enterprise category required';
     if (!enterprises[0]?.subcategory) return 'Primary enterprise type required';
     if (!enterprises[0]?.sizeAcres || Number(enterprises[0].sizeAcres) <= 0) return 'Primary enterprise size required';
-    for (let i = 1; i < enterprises.length; i++) {
-      if (!enterprises[i].category) return `Enterprise ${i + 1}: category required`;
-      if (!enterprises[i].subcategory) return `Enterprise ${i + 1}: type required`;
-    }
     if (gpsLat == null || gpsLng == null) return 'Capture farm GPS';
     if (!assetPhoto) return assetName + ' photo required';
     return null;
   };
 
+  // ── Submit ──
   const submitWithMethod = async (method: 'wallet' | 'card', cardRef: string | null) => {
     const err = validate();
     if (err) { Alert.alert('Missing', err); return; }
@@ -266,6 +333,7 @@ export default function Verify() {
       const primary = enterprises[0];
       const primaryAcres = primary.sizeAcres ? Number(primary.sizeAcres) : 0;
       const totalAcres = enterprises.reduce((sum, e) => sum + (e.sizeAcres ? Number(e.sizeAcres) : 0), 0);
+      const primaryFarm = farms.find(f => f.is_primary)!;
 
       const farm = {
         primary_crops: primary.subcategory,
@@ -286,6 +354,11 @@ export default function Verify() {
         asset_photo_url: assetUrl,
         enterprises: enterprisePayload,
         gps_lat: gpsLat, gps_lon: gpsLng,
+        // legacy mirror of primary farm polygon
+        farm_polygon_geojson: primaryFarm.polygon_geojson,
+        polygon_area_hectares: primaryFarm.polygon_area_hectares,
+        polygon_centroid_lat: primaryFarm.centroid_lat,
+        polygon_centroid_lon: primaryFarm.centroid_lon,
       };
 
       const kyc = {
@@ -316,7 +389,8 @@ export default function Verify() {
         });
       } catch (e) { console.warn('enterprises save failed', e); }
 
-      Alert.alert('Submitted ✅', `${enterprises.length} enterprise${enterprises.length > 1 ? 's' : ''} saved. Admin will review in 1-3 days.`,
+      Alert.alert('Submitted ✅',
+        `${farms.length} farm${farms.length > 1 ? 's' : ''}, ${enterprises.length} enterprise${enterprises.length > 1 ? 's' : ''} saved. Admin will review in 1-3 days.`,
         [{ text: 'OK', onPress: backToList }]);
       await loadWallet();
     } catch (e: any) {
@@ -366,9 +440,10 @@ export default function Verify() {
     } catch (e: any) { Alert.alert('Card verify failed', e.message); setPayRef(null); }
   };
 
-  // ── RENDER ──
+  // ── RENDER: loading ──
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
 
+  // ── RENDER: picker ──
   if (!selected) {
     const filtered = search.trim()
       ? farmers.filter((f: any) => ((f.name || '') + ' ' + (f.email || '') + ' ' + (f.phone || '')).toLowerCase().includes(search.trim().toLowerCase()))
@@ -400,6 +475,7 @@ export default function Verify() {
     );
   }
 
+  // ── RENDER: locked states ──
   const bucket = selected.bucket || 'registered';
   if (bucket === 'approved' || bucket === 'pending') {
     const color = bucket === 'approved' ? palette.neon : '#ffb300';
@@ -419,7 +495,7 @@ export default function Verify() {
     );
   }
 
-  // ── FORM ──
+  // ── RENDER: form ──
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
@@ -428,10 +504,76 @@ export default function Verify() {
         <Text style={styles.sub}>{selected.email}</Text>
 
         <View style={styles.lockNotice}>
-          <Text style={styles.lockNoticeTxt}>✅ Identity, BVN, bank accounts, ID docs captured in Register. Review them on the admin farmer page if needed.</Text>
+          <Text style={styles.lockNoticeTxt}>✅ Identity, BVN, bank accounts, ID docs captured in Register.</Text>
         </View>
 
-        {/* ── FARM ENTERPRISES ── */}
+        {/* ── FARMS ── */}
+        <Text style={styles.section}>FARMS & POLYGONS ({farms.length})</Text>
+        <Text style={styles.hint}>Add every farm the farmer owns. Each gets a name and polygon.</Text>
+
+        {farmsBusy ? <ActivityIndicator color={palette.neon} style={{ marginVertical: 12 }} /> : null}
+
+        {!farmsBusy && farms.length === 0 ? (
+          <View style={styles.emptyFarmsBox}>
+            <Text style={styles.emptyFarmsTxt}>No farms yet. Tap ADD FARM below.</Text>
+          </View>
+        ) : null}
+
+        {farms.map(farm => (
+          <View key={farm.id} style={[styles.farmCard, farm.is_primary && styles.farmCardPrimary]}>
+            <View style={styles.farmHeader}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.farmName}>{farm.name}</Text>
+                {farm.is_primary ? <Text style={styles.farmPrimaryBadge}>★ PRIMARY</Text> : null}
+              </View>
+              <Pressable onPress={() => openRenameFarm(farm)}>
+                <Text style={styles.farmRename}>RENAME</Text>
+              </Pressable>
+            </View>
+
+            {farm.polygon_geojson ? (
+              <>
+                <FarmPolygonPreview
+                  geojson={farm.polygon_geojson}
+                  areaHectares={farm.polygon_area_hectares}
+                  perimeterMeters={farm.polygon_perimeter_meters}
+                  verticesCount={farm.polygon_vertices_count}
+                  height={180}
+                />
+                <View style={styles.farmMetaRow}>
+                  <Text style={styles.farmMeta}>📐 {farm.polygon_area_hectares?.toFixed(2) || '?'} ha</Text>
+                  <Text style={styles.farmMeta}>📍 {farm.polygon_vertices_count || 0} vertices</Text>
+                </View>
+              </>
+            ) : (
+              <Pressable onPress={() => drawPolygon(farm)} style={styles.drawBtn}>
+                <Text style={styles.drawBtnTxt}>🗺️ DRAW POLYGON</Text>
+              </Pressable>
+            )}
+
+            <View style={styles.farmBtnRow}>
+              {farm.polygon_geojson ? (
+                <Pressable onPress={() => drawPolygon(farm)} style={[styles.farmBtn, { borderColor: '#b388ff' }]}>
+                  <Text style={[styles.farmBtnTxt, { color: '#b388ff' }]}>EDIT POLYGON</Text>
+                </Pressable>
+              ) : null}
+              {!farm.is_primary && farm.polygon_geojson ? (
+                <Pressable onPress={() => setPrimary(farm)} style={[styles.farmBtn, { borderColor: palette.neon }]}>
+                  <Text style={[styles.farmBtnTxt, { color: palette.neon }]}>SET PRIMARY</Text>
+                </Pressable>
+              ) : null}
+              <Pressable onPress={() => deleteFarm(farm)} style={[styles.farmBtn, { borderColor: '#ff3b5c' }]}>
+                <Text style={[styles.farmBtnTxt, { color: '#ff3b5c' }]}>DELETE</Text>
+              </Pressable>
+            </View>
+          </View>
+        ))}
+
+        <Pressable onPress={openAddFarm} style={styles.addFarmBtn}>
+          <Text style={styles.addFarmTxt}>+ ADD FARM</Text>
+        </Pressable>
+
+        {/* ── ENTERPRISES ── */}
         <Text style={styles.section}>FARM ENTERPRISES</Text>
         <Text style={styles.hint}>Primary + up to 3 additional businesses.</Text>
         {enterprises.map((ent, idx) => {
@@ -539,29 +681,11 @@ export default function Verify() {
           </>
         ) : null}
 
-        {/* ── GPS + POLYGON ── */}
-        <Text style={styles.section}>GPS & POLYGON</Text>
+        {/* ── GPS + PHOTO ── */}
+        <Text style={styles.section}>GPS & PRIMARY PHOTO</Text>
         <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.actionBtn, gpsLat && styles.actionBtnOn]}>
           {gpsBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.actionBtnTxt}>{gpsLat ? '📍 ' + gpsLat.toFixed(5) + ', ' + gpsLng?.toFixed(5) : '📍 CAPTURE FARM GPS *'}</Text>}
         </Pressable>
-        <Pressable onPress={() => router.push(('/farm-mapping?farmerId=' + selected.user_id) as any)} style={[styles.actionBtn, { borderColor: '#b388ff' }]}>
-          <Text style={[styles.actionBtnTxt, { color: '#b388ff' }]}>🗺️ DRAW FARM POLYGON</Text>
-        </Pressable>
-
-        {existingRegistry?.farm_polygon_geojson ? (
-          <>
-            <Text style={styles.label}>SAVED BOUNDARY PREVIEW</Text>
-            <View style={{ marginBottom: 12 }}>
-              <FarmPolygonPreview
-                geojson={existingRegistry.farm_polygon_geojson}
-                areaHectares={existingRegistry.polygon_area_hectares}
-                perimeterMeters={existingRegistry.polygon_perimeter_meters}
-                verticesCount={existingRegistry.polygon_vertices_count}
-                height={220}
-              />
-            </View>
-          </>
-        ) : null}
 
         <Text style={styles.label}>{assetName.toUpperCase()} PHOTO *</Text>
         <Pressable onPress={() => pickImage(setAssetPhoto)} style={styles.photoBtn}>
@@ -585,6 +709,37 @@ export default function Verify() {
         <View style={{ height: 80 }} />
       </ScrollView>
 
+      {/* ── FARM NAME MODAL ── */}
+      <Modal visible={!!farmModal} transparent animationType="fade">
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.85)', justifyContent: 'center', padding: 24 }}>
+          <View style={{ backgroundColor: '#1a1a1a', padding: 24, borderRadius: 20 }}>
+            <Text style={{ fontSize: 20, fontWeight: '900', color: '#fff', marginBottom: 8 }}>
+              {farmModal?.mode === 'rename' ? 'Rename Farm' : 'Name your farm'}
+            </Text>
+            <Text style={{ fontSize: 12, color: '#888', marginBottom: 16 }}>
+              {farmModal?.mode === 'add' ? 'You\'ll draw the polygon next.' : 'Keep it descriptive.'}
+            </Text>
+            <TextInput
+              value={farmNameDraft}
+              onChangeText={setFarmNameDraft}
+              placeholder="e.g. Plot 1 · Maize (North)"
+              placeholderTextColor="#666"
+              autoFocus
+              style={{ padding: 14, borderRadius: 12, backgroundColor: '#000', color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#333', marginBottom: 16 }}
+            />
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Pressable onPress={() => setFarmModal(null)} style={{ flex: 1, padding: 14, borderRadius: 10, borderWidth: 1, borderColor: '#333', alignItems: 'center' }}>
+                <Text style={{ color: '#fff', fontWeight: '900' }}>CANCEL</Text>
+              </Pressable>
+              <Pressable onPress={saveFarmName} disabled={busy} style={{ flex: 1, padding: 14, borderRadius: 10, backgroundColor: palette.neon, alignItems: 'center' }}>
+                {busy ? <ActivityIndicator color="#000" /> : <Text style={{ color: '#000', fontWeight: '900' }}>{farmModal?.mode === 'add' ? 'CREATE' : 'SAVE'}</Text>}
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* ── PAYSTACK MODAL ── */}
       <Modal visible={!!payRef} animationType="slide" onRequestClose={() => setPayRef(null)}>
         <View style={{ flex: 1, backgroundColor: '#000' }}>
           {payRef ? <WebView originWhitelist={['*']} source={{ html: paystackHTML() }} onMessage={(e) => onPaystackMessage(e.nativeEvent.data)} javaScriptEnabled domStorageEnabled startInLoadingState /> : null}
@@ -616,6 +771,27 @@ const createStyles = (p: any) => StyleSheet.create({
   chipOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.12)' },
   chipTxt: { fontSize: 11, fontWeight: '700', color: p.textDim },
   chipTxtOn: { color: p.neon },
+
+  // Farms
+  emptyFarmsBox: { padding: 20, borderRadius: 12, borderWidth: 1.5, borderColor: p.border, borderStyle: 'dashed', alignItems: 'center', marginBottom: 12 },
+  emptyFarmsTxt: { fontSize: 12, color: p.textMuted, fontStyle: 'italic' },
+  farmCard: { padding: 14, marginBottom: 12, borderRadius: 12, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
+  farmCardPrimary: { borderColor: p.neon, borderWidth: 1.5 },
+  farmHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  farmName: { fontSize: 15, fontWeight: '900', color: p.text },
+  farmPrimaryBadge: { fontSize: 9, fontWeight: '900', color: p.neon, letterSpacing: 1, marginTop: 2 },
+  farmRename: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+  farmMetaRow: { flexDirection: 'row', gap: 16, marginTop: 8, marginBottom: 4 },
+  farmMeta: { fontSize: 11, color: p.textMuted, fontWeight: '700' },
+  drawBtn: { padding: 16, borderRadius: 10, borderWidth: 1.5, borderColor: '#b388ff', borderStyle: 'dashed', alignItems: 'center', backgroundColor: 'rgba(179,136,255,0.08)', marginVertical: 8 },
+  drawBtnTxt: { fontSize: 12, fontWeight: '900', color: '#b388ff', letterSpacing: 1 },
+  farmBtnRow: { flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' },
+  farmBtn: { flex: 1, minWidth: 90, padding: 10, borderRadius: 8, borderWidth: 1.5, alignItems: 'center' },
+  farmBtnTxt: { fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  addFarmBtn: { padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: p.neon, borderStyle: 'dashed', alignItems: 'center', backgroundColor: 'rgba(0,255,136,0.05)' },
+  addFarmTxt: { fontSize: 12, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+
+  // Enterprises (same as before)
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   catTile: { width: '31%', padding: 10, borderRadius: 8, backgroundColor: p.surface, alignItems: 'center', marginBottom: 4 },
   catTileOn: { backgroundColor: p.neon },
@@ -627,6 +803,8 @@ const createStyles = (p: any) => StyleSheet.create({
   removeTxt: { fontSize: 10, fontWeight: '900', color: '#ff3b5c', letterSpacing: 1 },
   addEnterpriseBtn: { padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: p.neon, borderStyle: 'dashed', alignItems: 'center', marginTop: 8, backgroundColor: 'rgba(0,255,136,0.05)' },
   addEnterpriseTxt: { fontSize: 12, fontWeight: '900', color: p.neon, letterSpacing: 1 },
+
+  // Photos + fee
   photoBtn: { padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: p.neon, borderStyle: 'dashed', alignItems: 'center', backgroundColor: 'rgba(0,255,136,0.05)', marginBottom: 10 },
   photo: { width: '100%', height: 140, borderRadius: 8 },
   photoTxt: { color: p.neon, fontWeight: '900', fontSize: 12, letterSpacing: 1 },
