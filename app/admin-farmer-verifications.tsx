@@ -135,7 +135,7 @@ export default function AdminFarmerVerifications() {
                 {[r.state, r.lga].filter(Boolean).join(' · ') || 'No location'}
               </Text>
               <Text style={styles.meta}>
-                📞 {r.phone || '—'} · 📷 {r.image_count || 0}/5 images
+                📞 {r.phone || '—'} · 📷 {r.image_count || 0}/5 · 🗺️ {r.farms_with_polygon || 0}/{r.farms_count || 0} farms · 🏦 {r.bank_accounts_count || 0} banks
               </Text>
               {r.agent_name ? (
                 <Text style={styles.meta} numberOfLines={1}>👤 Agent: {r.agent_name}</Text>
