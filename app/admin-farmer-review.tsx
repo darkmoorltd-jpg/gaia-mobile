@@ -91,6 +91,11 @@ export default function AdminFarmerReview() {
   const photos = detail.photos || {};
   const verif = detail.verification || {};
   const agent = detail.agent || {};
+  const financial = detail.financial || {};
+  const cooperative = detail.cooperative || {};
+  const market = detail.market || {};
+  const inputs = detail.inputs || {};
+  const ndfrComplete = detail.ndfr_complete === true;
 
   const statusColor =
     verif.status === 'approved' ? palette.neon :
@@ -114,6 +119,15 @@ export default function AdminFarmerReview() {
         <Text style={styles.sub}>
           {[loc.state, loc.lga, loc.ward].filter(Boolean).join(' · ') || 'No location'}
         </Text>
+        {ndfrComplete ? (
+          <View style={{ flexDirection: 'row', marginTop: 6, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, backgroundColor: 'rgba(0,255,136,0.15)', borderWidth: 1, borderColor: palette.neon }}>
+            <Text style={{ fontSize: 9, fontWeight: '900', color: palette.neon, letterSpacing: 1 }}>🏛️ NDFR COMPLETE</Text>
+          </View>
+        ) : (
+          <View style={{ flexDirection: 'row', marginTop: 6, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300' }}>
+            <Text style={{ fontSize: 9, fontWeight: '900', color: '#ffb300', letterSpacing: 1 }}>⏳ NDFR PARTIAL</Text>
+          </View>
+        )}
         {idn.unique_farmer_id ? (
           <Text style={styles.uidText}>ID: {idn.unique_farmer_id}</Text>
         ) : null}
@@ -279,6 +293,58 @@ export default function AdminFarmerReview() {
           {Array.isArray(demog.vulnerability_status) && demog.vulnerability_status.length > 0 ? (
             <Row label="Vulnerability" value={demog.vulnerability_status.join(', ')} />
           ) : null}
+        </View>
+
+        {/* FINANCIAL */}
+        <Text style={styles.sectionLbl}>FINANCIAL ACCESS</Text>
+        <View style={styles.block}>
+          <Row label="Credit access" value={financial.has_credit_access ? '✅ Yes' : 'No'} />
+          <Row label="Insurance" value={financial.has_insurance ? '✅ Yes' : 'No'} />
+          {financial.has_insurance ? (
+            <>
+              <Row label="Provider" value={financial.insurance_provider || '—'} />
+              <Row label="Policy #" value={financial.insurance_policy_number || '—'} mono />
+            </>
+          ) : null}
+          <Row label="Subsidy received" value={financial.received_subsidy ? '✅ Yes' : 'No'} />
+          {financial.other_income_source ? (
+            <Row label="Other income" value={financial.other_income_source} />
+          ) : null}
+        </View>
+
+        {/* COOPERATIVE */}
+        {cooperative.is_member ? (
+          <>
+            <Text style={styles.sectionLbl}>COOPERATIVE</Text>
+            <View style={styles.block}>
+              <Row label="Coop name" value={cooperative.coop_name || '—'} />
+              <Row label="Role" value={cooperative.coop_role || '—'} />
+              <Row label="Joined" value={String(cooperative.joined_year || '—')} />
+            </View>
+          </>
+        ) : null}
+
+        {/* MARKET */}
+        <Text style={styles.sectionLbl}>MARKET ACCESS</Text>
+        <View style={styles.block}>
+          <Row label="Sells to" value={
+            Array.isArray(market.sells_to) && market.sells_to.length > 0
+              ? market.sells_to.join(', ')
+              : '—'
+          } />
+          <Row label="Contract farming" value={market.has_contract_farming ? '✅ Yes' : 'No'} />
+          {market.has_contract_farming ? (
+            <Row label="Contract buyer" value={market.contract_buyer || '—'} />
+          ) : null}
+        </View>
+
+        {/* INPUTS */}
+        <Text style={styles.sectionLbl}>INPUT USAGE</Text>
+        <View style={styles.block}>
+          <Row label="Fertilizer" value={inputs.fertilizer_brand || '—'} />
+          <Row label="Kg/season" value={inputs.fertilizer_kg ? String(inputs.fertilizer_kg) : '—'} />
+          <Row label="Seed source" value={inputs.seed_source || '—'} />
+          <Row label="Pesticides" value={inputs.pesticide_usage || '—'} />
         </View>
 
         {/* PHOTOS */}

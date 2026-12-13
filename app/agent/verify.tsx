@@ -116,6 +116,39 @@ export default function Verify() {
   const [gpsBusy, setGpsBusy] = useState(false);
   const [assetPhoto, setAssetPhoto] = useState<string | null>(null);
 
+  // Social & Demographic
+  const [householdSize, setHouseholdSize] = useState('');
+  const [literacyLevel, setLiteracyLevel] = useState<0|1|2|3>(0);
+  const [educationLevel, setEducationLevel] = useState<0|1|2|3|4>(0);
+  const [disability, setDisability] = useState('');
+  const [vulnerability, setVulnerability] = useState<string[]>([]);
+  const [dateOfBirth, setDateOfBirth] = useState<string | null>(null);
+
+  // Financial
+  const [hasCredit, setHasCredit] = useState(false);
+  const [hasInsurance, setHasInsurance] = useState(false);
+  const [insuranceProvider, setInsuranceProvider] = useState('');
+  const [insurancePolicy, setInsurancePolicy] = useState('');
+  const [receivedSubsidy, setReceivedSubsidy] = useState(false);
+  const [otherIncome, setOtherIncome] = useState('');
+
+  // Cooperative
+  const [isCoopMember, setIsCoopMember] = useState(false);
+  const [coopName, setCoopName] = useState('');
+  const [coopRole, setCoopRole] = useState('Member');
+  const [coopJoinedYear, setCoopJoinedYear] = useState('');
+
+  // Market
+  const [sellsTo, setSellsTo] = useState<string[]>([]);
+  const [hasContract, setHasContract] = useState(false);
+  const [contractBuyer, setContractBuyer] = useState('');
+
+  // Inputs
+  const [fertilizerBrand, setFertilizerBrand] = useState('');
+  const [fertilizerKg, setFertilizerKg] = useState('');
+  const [seedSource, setSeedSource] = useState('Own Saved');
+  const [pesticideUsage, setPesticideUsage] = useState('None');
+
   const [busy, setBusy] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
   const [walletSource, setWalletSource] = useState<'agent'|'farmer'|'none'>('none');
@@ -171,6 +204,7 @@ export default function Verify() {
     setPhone(reg?.phone || f.phone || '');
     setStateVal(reg?.state || f.state || 'Kaduna');
     setLga(reg?.lga || f.lga || '');
+    setDateOfBirth(reg?.date_of_birth || null);
     await loadFarms(f.user_id);
   };
 
@@ -180,6 +214,14 @@ export default function Verify() {
     setSelected(null); setFullName(''); setPhone(''); setLga('');
     setAssetPhoto(null); setGpsLat(null); setGpsLng(null);
     setEnterprises([newEnterprise(true)]);
+    setHouseholdSize(''); setLiteracyLevel(0); setEducationLevel(0);
+    setDisability(''); setVulnerability([]); setDateOfBirth(null);
+    setHasCredit(false); setHasInsurance(false); setInsuranceProvider('');
+    setInsurancePolicy(''); setReceivedSubsidy(false); setOtherIncome('');
+    setIsCoopMember(false); setCoopName(''); setCoopRole('Member'); setCoopJoinedYear('');
+    setSellsTo([]); setHasContract(false); setContractBuyer('');
+    setFertilizerBrand(''); setFertilizerKg(''); setSeedSource('Own Saved'); setPesticideUsage('None');
+
     setFarms([]);
   };
 
@@ -680,6 +722,156 @@ export default function Verify() {
             </View>
           </>
         ) : null}
+
+        {/* ── SOCIAL & DEMOGRAPHIC ── */}
+        <Text style={styles.section}>SOCIAL & DEMOGRAPHIC</Text>
+        <Text style={styles.label}>HOUSEHOLD SIZE</Text>
+        <TextInput value={householdSize} onChangeText={setHouseholdSize} keyboardType="number-pad"
+          style={styles.input} placeholderTextColor={palette.textDim} placeholder="e.g. 6" />
+
+        <Text style={styles.label}>LITERACY LEVEL</Text>
+        <View style={{ flexDirection: 'row', gap: 6, marginBottom: 10 }}>
+          {[{v:1,l:'Illiterate'},{v:2,l:'Semi-literate'},{v:3,l:'Literate'}].map(o => (
+            <Pressable key={o.v} onPress={() => setLiteracyLevel(o.v as 1|2|3)}
+              style={[styles.chip, literacyLevel === o.v && styles.chipOn]}>
+              <Text style={[styles.chipTxt, literacyLevel === o.v && styles.chipTxtOn]}>{o.l}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>EDUCATION LEVEL</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {[{v:0,l:'None'},{v:1,l:'Primary'},{v:2,l:'Secondary'},{v:3,l:'Tertiary'},{v:4,l:'Other'}].map(o => (
+            <Pressable key={o.v} onPress={() => setEducationLevel(o.v as 0|1|2|3|4)}
+              style={[styles.chip, educationLevel === o.v && styles.chipOn]}>
+              <Text style={[styles.chipTxt, educationLevel === o.v && styles.chipTxtOn]}>{o.l}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {dateOfBirth ? (
+          <Text style={styles.hint}>
+            Youth (under 35): {Math.floor((Date.now() - new Date(dateOfBirth).getTime()) / (365.25 * 86400000)) < 35 ? 'Yes — auto from DOB' : 'No — auto from DOB'}
+          </Text>
+        ) : null}
+
+        <Text style={styles.label}>DISABILITY (if any)</Text>
+        <TextInput value={disability} onChangeText={setDisability} style={styles.input}
+          placeholderTextColor={palette.textDim} placeholder="e.g. None / Visual impairment" />
+
+        <Text style={styles.label}>VULNERABILITY STATUS (select all that apply)</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['IDP','Refugee','Disabled','Elderly (60+)','Single Mother','Orphan-headed','Chronically Ill','Extremely Poor'].map(v => (
+            <Pressable key={v} onPress={() => setVulnerability(prev =>
+              prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v])}
+              style={[styles.chip, vulnerability.includes(v) && styles.chipOn]}>
+              <Text style={[styles.chipTxt, vulnerability.includes(v) && styles.chipTxtOn]}>{v}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        {/* ── FINANCIAL ACCESS ── */}
+        <Text style={styles.section}>FINANCIAL ACCESS</Text>
+        <Pressable onPress={() => setHasCredit(!hasCredit)} style={[styles.chip, hasCredit && styles.chipOn, { paddingVertical: 12 }]}>
+          <Text style={[styles.chipTxt, hasCredit && styles.chipTxtOn]}>{hasCredit ? '✅' : '⭕'} Has agricultural credit access</Text>
+        </Pressable>
+
+        <Pressable onPress={() => setHasInsurance(!hasInsurance)} style={[styles.chip, hasInsurance && styles.chipOn, { paddingVertical: 12, marginTop: 6 }]}>
+          <Text style={[styles.chipTxt, hasInsurance && styles.chipTxtOn]}>{hasInsurance ? '✅' : '⭕'} Has crop/livestock insurance</Text>
+        </Pressable>
+        {hasInsurance ? (
+          <>
+            <Text style={styles.label}>INSURANCE PROVIDER</Text>
+            <TextInput value={insuranceProvider} onChangeText={setInsuranceProvider} style={styles.input}
+              placeholderTextColor={palette.textDim} placeholder="e.g. NAIC, Leadway" />
+            <Text style={styles.label}>POLICY NUMBER</Text>
+            <TextInput value={insurancePolicy} onChangeText={setInsurancePolicy} style={styles.input}
+              placeholderTextColor={palette.textDim} />
+          </>
+        ) : null}
+
+        <Pressable onPress={() => setReceivedSubsidy(!receivedSubsidy)} style={[styles.chip, receivedSubsidy && styles.chipOn, { paddingVertical: 12, marginTop: 6 }]}>
+          <Text style={[styles.chipTxt, receivedSubsidy && styles.chipTxtOn]}>{receivedSubsidy ? '✅' : '⭕'} Received government subsidy</Text>
+        </Pressable>
+
+        <Text style={styles.label}>OTHER INCOME SOURCE</Text>
+        <TextInput value={otherIncome} onChangeText={setOtherIncome} style={styles.input}
+          placeholderTextColor={palette.textDim} placeholder="e.g. Trading, Transport, None" />
+
+        {/* ── COOPERATIVE & MARKET ── */}
+        <Text style={styles.section}>COOPERATIVE & MARKET</Text>
+        <Pressable onPress={() => setIsCoopMember(!isCoopMember)} style={[styles.chip, isCoopMember && styles.chipOn, { paddingVertical: 12 }]}>
+          <Text style={[styles.chipTxt, isCoopMember && styles.chipTxtOn]}>{isCoopMember ? '✅' : '⭕'} Member of a cooperative</Text>
+        </Pressable>
+        {isCoopMember ? (
+          <>
+            <Text style={styles.label}>COOPERATIVE NAME</Text>
+            <TextInput value={coopName} onChangeText={setCoopName} style={styles.input} placeholderTextColor={palette.textDim} />
+            <Text style={styles.label}>ROLE</Text>
+            <View style={{ flexDirection: 'row', gap: 6, marginBottom: 10 }}>
+              {['Member','Leader','Officer','Treasurer'].map(r => (
+                <Pressable key={r} onPress={() => setCoopRole(r)}
+                  style={[styles.chip, coopRole === r && styles.chipOn]}>
+                  <Text style={[styles.chipTxt, coopRole === r && styles.chipTxtOn]}>{r}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Text style={styles.label}>YEAR JOINED</Text>
+            <TextInput value={coopJoinedYear} onChangeText={setCoopJoinedYear} keyboardType="number-pad"
+              maxLength={4} style={styles.input} placeholderTextColor={palette.textDim} placeholder="e.g. 2019" />
+          </>
+        ) : null}
+
+        <Text style={styles.label}>WHO DO YOU SELL TO? (select all)</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Local Market','Aggregator','Cooperative','Exporter','Processor','Direct Consumer','Online'].map(s => (
+            <Pressable key={s} onPress={() => setSellsTo(prev =>
+              prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])}
+              style={[styles.chip, sellsTo.includes(s) && styles.chipOn]}>
+              <Text style={[styles.chipTxt, sellsTo.includes(s) && styles.chipTxtOn]}>{s}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Pressable onPress={() => setHasContract(!hasContract)} style={[styles.chip, hasContract && styles.chipOn, { paddingVertical: 12 }]}>
+          <Text style={[styles.chipTxt, hasContract && styles.chipTxtOn]}>{hasContract ? '✅' : '⭕'} Has contract farming agreement</Text>
+        </Pressable>
+        {hasContract ? (
+          <>
+            <Text style={styles.label}>CONTRACT BUYER</Text>
+            <TextInput value={contractBuyer} onChangeText={setContractBuyer} style={styles.input}
+              placeholderTextColor={palette.textDim} placeholder="Company name" />
+          </>
+        ) : null}
+
+        {/* ── INPUT USAGE ── */}
+        <Text style={styles.section}>INPUT USAGE</Text>
+        <Text style={styles.label}>FERTILIZER BRAND</Text>
+        <TextInput value={fertilizerBrand} onChangeText={setFertilizerBrand} style={styles.input}
+          placeholderTextColor={palette.textDim} placeholder="e.g. NPK 15-15-15, Urea" />
+        <Text style={styles.label}>FERTILIZER KG/SEASON</Text>
+        <TextInput value={fertilizerKg} onChangeText={setFertilizerKg} keyboardType="numeric"
+          style={styles.input} placeholderTextColor={palette.textDim} placeholder="e.g. 200" />
+
+        <Text style={styles.label}>SEED SOURCE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['Own Saved','Certified','Agro-Dealer','Cooperative','Government'].map(o => (
+            <Pressable key={o} onPress={() => setSeedSource(o)}
+              style={[styles.chip, seedSource === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, seedSource === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.label}>PESTICIDE USAGE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {['None','Organic','Synthetic','Both'].map(o => (
+            <Pressable key={o} onPress={() => setPesticideUsage(o)}
+              style={[styles.chip, pesticideUsage === o && styles.chipOn]}>
+              <Text style={[styles.chipTxt, pesticideUsage === o && styles.chipTxtOn]}>{o}</Text>
+            </Pressable>
+          ))}
+        </View>
 
         {/* ── GPS + PHOTO ── */}
         <Text style={styles.section}>GPS & PRIMARY PHOTO</Text>

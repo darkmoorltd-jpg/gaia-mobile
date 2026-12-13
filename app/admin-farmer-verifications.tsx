@@ -137,6 +137,11 @@ export default function AdminFarmerVerifications() {
               <Text style={styles.meta}>
                 📞 {r.phone || '—'} · 📷 {r.image_count || 0}/5 · 🗺️ {r.farms_with_polygon || 0}/{r.farms_count || 0} farms · 🏦 {r.bank_accounts_count || 0} banks
               </Text>
+              {r.ndfr_complete ? (
+                <Text style={[styles.meta, { color: '#00ff88', fontWeight: '900' }]}>🏛️ NDFR COMPLETE</Text>
+              ) : (
+                <Text style={[styles.meta, { color: '#ffb300' }]}>⏳ NDFR PARTIAL — social/financial data missing</Text>
+              )}
               {r.agent_name ? (
                 <Text style={styles.meta} numberOfLines={1}>👤 Agent: {r.agent_name}</Text>
               ) : null}
