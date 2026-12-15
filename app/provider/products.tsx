@@ -1,209 +1,314 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl, Modal, Alert } from 'react-native';
+import {
+  View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert,
+  Modal, TextInput, Image, RefreshControl,
+} from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import { useTheme } from '../../src/theme';
-import { supabase } from '../../src/api/supabase';
-import { INPUT_CATEGORIES, categoryEmoji, categoryLabel } from '../../src/data/input_categories';
-
-const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
+import * as ImagePicker from 'expo-image-picker';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import { INPUT_CATEGORIES } from 'src/data/input_categories';
 
 export default function ProviderProducts() {
   const router = useRouter();
   const { palette } = useTheme();
+  const user = useAuth((s: any) => s.user);
   const styles = createStyles(palette);
 
   const [products, setProducts] = useState<any[]>([]);
+  const [provider, setProvider] = useState<any>(null);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
-  const [showAdd, setShowAdd] = useState(false);
+
+  const [addModal, setAddModal] = useState(false);
+  const [editModal, setEditModal] = useState<any>(null);
+  const [acting, setActing] = useState(false);
+
+  const [form, setForm] = useState({
+    title: '', description: '', category: '', price: '', unit: 'kg', quantity: '', images: [] as string[],
+  });
 
   const load = useCallback(async () => {
+    if (!user) return;
     setBusy(true);
-    const { data } = await supabase.rpc('provider_my_products');
-    setProducts(Array.isArray(data) ? data : []);
-    setBusy(false); setRef(false);
-  }, []);
+    const [{ data: prov }, { data: prods }, { data: prodJson }] = await Promise.all([
+      supabase.from('input_providers').select('*').eq('user_id', user.id).maybeSingle(),
+      supabase.rpc('input_provider_list_products'),
+      supabase.rpc('input_provider_list_products'),
+    ]);
+    setProvider(prov);
+    setProducts(Array.isArray(prodJson) ? prodJson : []);
+    setBusy(false);
+    setRef(false);
+  }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const deleteProduct = (id: string) => {
-    Alert.alert('Delete product?', 'This cannot be undone.', [
+  const tierCap = provider ? (provider.tier_id === 'starter' ? 5 : provider.tier_id === 'growth' ? 20 : -1) : 0;
+  const capLabel = tierCap < 0 ? 'Unlimited' : String(tierCap);
+
+  const pickImages = async () => {
+    const r = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsMultipleSelection: true,
+      selectionLimit: 5,
+      quality: 0.6,
+    });
+    if (!r.canceled) setForm(f => ({ ...f, images: r.assets.map(a => a.uri) }));
+  };
+
+  const uploadImage = async (uri: string): Promise<string | null> => {
+    try {
+      const resp = await fetch(uri);
+      const blob = await resp.blob();
+      if (blob.size > 4 * 1024 * 1024) return null;
+      const path = `${user!.id}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.jpg`;
+      const { error } = await supabase.storage.from('input-product-media').upload(path, blob, { contentType: 'image/jpeg' });
+      if (error) return null;
+      return path;
+    } catch { return null; }
+  };
+
+  const submitAdd = async () => {
+    if (!form.title.trim() || !form.category || !form.price) {
+      Alert.alert('Missing', 'Title, category, and price required.');
+      return;
+    }
+    setActing(true);
+    try {
+      const imagePaths: string[] = [];
+      for (const uri of form.images) {
+        if (uri.startsWith('http')) { imagePaths.push(uri); continue; }
+        const up = await uploadImage(uri);
+        if (up) imagePaths.push(up);
+      }
+      const { data, error } = await supabase.rpc('input_provider_add_product', {
+        p_title: form.title.trim(),
+        p_description: form.description.trim(),
+        p_category: form.category,
+        p_price: parseFloat(form.price),
+        p_unit: form.unit,
+        p_quantity: parseFloat(form.quantity) || 0,
+        p_images: imagePaths,
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error('add failed');
+      setAddModal(false);
+      setForm({ title: '', description: '', category: '', price: '', unit: 'kg', quantity: '', images: [] });
+      Alert.alert('Submitted', 'Product is pending admin approval.');
+      await load();
+    } catch (e: any) { Alert.alert('Failed', e.message); }
+    finally { setActing(false); }
+  };
+
+  const submitEdit = async () => {
+    if (!editModal) return;
+    setActing(true);
+    try {
+      const imagePaths: string[] = [];
+      for (const uri of form.images) {
+        if (uri.startsWith('http')) { imagePaths.push(uri); continue; }
+        const up = await uploadImage(uri);
+        if (up) imagePaths.push(up);
+      }
+      const { error } = await supabase.rpc('input_provider_update_product', {
+        p_product_id: editModal.id,
+        p_title: form.title.trim(),
+        p_description: form.description.trim(),
+        p_price: parseFloat(form.price),
+        p_quantity: parseFloat(form.quantity) || 0,
+        p_images: imagePaths,
+      });
+      if (error) throw error;
+      setEditModal(null);
+      Alert.alert('Updated', 'Product re-submitted for review.');
+      await load();
+    } catch (e: any) { Alert.alert('Failed', e.message); }
+    finally { setActing(false); }
+  };
+
+  const confirmDelete = (p: any) => {
+    Alert.alert('Delete product?', p.title, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'DELETE', style: 'destructive', onPress: async () => {
-        await supabase.from('input_products').delete().eq('id', id);
-        load();
+        setActing(true);
+        const { error } = await supabase.rpc('input_provider_delete_product', { p_product_id: p.id });
+        setActing(false);
+        if (error) { Alert.alert('Failed', error.message); return; }
+        await load();
       }},
     ]);
   };
 
-  const toggleActive = async (p: any) => {
-    await supabase.from('input_products').update({ active: !p.active }).eq('id', p.id);
-    load();
+  const openAdd = () => {
+    if (!provider) return Alert.alert('Not a provider');
+    if (provider.status !== 'approved') return Alert.alert('Not approved');
+    if (!provider.onboarding_fee_paid) return Alert.alert('Pay tier fee first');
+    const activeCount = products.filter(p => p.approval_status !== 'rejected').length;
+    if (tierCap >= 0 && activeCount >= tierCap) {
+      return Alert.alert('Tier cap', `You've reached ${tierCap} products on ${provider.tier_id}. Upgrade to add more.`);
+    }
+    setForm({ title: '', description: '', category: provider.categories?.[0] || '', price: '', unit: 'kg', quantity: '', images: [] });
+    setAddModal(true);
   };
+
+  const openEdit = (p: any) => {
+    setEditModal(p);
+    setForm({
+      title: p.title || '', description: p.description || '',
+      category: p.category || '', price: String(p.price || ''), unit: p.unit || 'kg',
+      quantity: String(p.quantity || p.stock_quantity || ''), images: p.images || [],
+    });
+  };
+
+  if (busy && !provider) return <View style={styles.center}><ActivityIndicator color="#b388ff" /></View>;
+  if (!provider) return <View style={styles.center}><Text style={styles.emptyTxt}>Not a provider</Text></View>;
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll}
-        refreshControl={<RefreshControl refreshing={ref} onRefresh={() => { setRef(true); load(); }} tintColor={palette.neon} />}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        refreshControl={<RefreshControl refreshing={ref} onRefresh={() => { setRef(true); load(); }} tintColor="#b388ff" />}
+      >
         <Text style={styles.title}>My Products</Text>
-        <Text style={styles.sub}>{products.length} listing(s)</Text>
+        <Text style={styles.sub}>{products.length} of {capLabel} on {provider.tier_id} tier</Text>
 
-        <Pressable onPress={() => setShowAdd(true)} style={styles.addBtn}>
-          <Text style={styles.addBtnText}>+ ADD NEW PRODUCT</Text>
+        <Pressable onPress={openAdd} style={styles.addBtn}>
+          <Text style={styles.addBtnTxt}>+ ADD PRODUCT</Text>
         </Pressable>
 
-        {busy && products.length === 0 ? <ActivityIndicator color={palette.neon} style={{ marginTop: 20 }} /> : null}
-
-        {!busy && products.length === 0 ? (
-          <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>No products yet</Text>
-            <Text style={styles.emptySub}>Tap ADD NEW PRODUCT to list your first input</Text>
-          </View>
+        {products.length === 0 ? (
+          <Text style={styles.emptyTxt}>No products yet.</Text>
         ) : null}
 
-        {products.map((p) => (
-          <View key={p.id} style={styles.card}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Text style={{ fontSize: 28 }}>{categoryEmoji(p.category)}</Text>
+        {products.map(p => {
+          const statusColor =
+            p.approval_status === 'approved' ? '#00ff88' :
+            p.approval_status === 'rejected' ? '#ff3b5c' : '#ffb300';
+          return (
+            <View key={p.id} style={styles.card}>
+              {(p.images && p.images[0]) ? (
+                <Image source={{ uri: p.images[0] }} style={styles.thumb} />
+              ) : (
+                <View style={styles.thumbFallback}><Text>📦</Text></View>
+              )}
               <View style={{ flex: 1 }}>
-                <Text style={styles.name}>{p.name}</Text>
-                <Text style={styles.meta}>{categoryLabel(p.category)}{p.brand ? ' · ' + p.brand : ''}</Text>
+                <Text style={styles.name} numberOfLines={2}>{p.title}</Text>
+                <Text style={styles.meta}>₦{Number(p.price).toLocaleString()} / {p.unit}</Text>
+                <Text style={styles.meta}>{Number(p.stock_quantity || 0).toFixed(0)} in stock</Text>
+                <View style={[styles.chip, { borderColor: statusColor, alignSelf: 'flex-start', marginTop: 6 }]}>
+                  <Text style={[styles.chipTxt, { color: statusColor }]}>
+                    {String(p.approval_status || 'pending').toUpperCase()}
+                  </Text>
+                </View>
               </View>
-              <Pressable onPress={() => toggleActive(p)} style={[styles.toggle, { borderColor: p.active ? '#00ff88' : '#64748b' }]}>
-                <Text style={[styles.toggleText, { color: p.active ? '#00ff88' : '#64748b' }]}>{p.active ? 'ACTIVE' : 'HIDDEN'}</Text>
-              </Pressable>
+              <View style={{ gap: 6 }}>
+                <Pressable onPress={() => openEdit(p)} style={styles.smallBtn}>
+                  <Text style={styles.smallBtnTxt}>EDIT</Text>
+                </Pressable>
+                <Pressable onPress={() => confirmDelete(p)} style={[styles.smallBtn, { borderColor: '#ff3b5c' }]}>
+                  <Text style={[styles.smallBtnTxt, { color: '#ff3b5c' }]}>DEL</Text>
+                </Pressable>
+              </View>
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-              <Text style={styles.price}>{money(p.price_ngn)} / {p.unit}</Text>
-              <Text style={styles.stock}>{p.quantity_available} {p.unit} in stock</Text>
-            </View>
-            <Pressable onPress={() => deleteProduct(p.id)} style={{ marginTop: 10 }}>
-              <Text style={{ fontSize: 11, color: '#ff3b5c', fontWeight: '700' }}>🗑 Delete</Text>
-            </Pressable>
-          </View>
-        ))}
-
-        <View style={{ height: 60 }} />
+          );
+        })}
+        <View style={{ height: 80 }} />
       </ScrollView>
 
-      <AddProductModal visible={showAdd} onClose={() => { setShowAdd(false); load(); }} palette={palette} styles={styles} />
-    </View>
-  );
-}
+      {/* Add/Edit modal — reuse */}
+      <Modal visible={addModal || !!editModal} animationType="slide" transparent onRequestClose={() => { setAddModal(false); setEditModal(null); }}>
+        <View style={styles.modalBg}>
+          <ScrollView style={styles.modalSheet}>
+            <Pressable onPress={() => { setAddModal(false); setEditModal(null); }}>
+              <Text style={styles.back}>CANCEL</Text>
+            </Pressable>
+            <Text style={styles.title}>{editModal ? 'Edit Product' : 'New Product'}</Text>
 
-function AddProductModal({ visible, onClose, palette, styles }: any) {
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState('fertilizer');
-  const [brand, setBrand] = useState('');
-  const [description, setDescription] = useState('');
-  const [unit, setUnit] = useState('bag');
-  const [quantity, setQuantity] = useState('10');
-  const [price, setPrice] = useState('');
-  const [busy, setBusy] = useState(false);
+            <Text style={styles.label}>TITLE *</Text>
+            <TextInput value={form.title} onChangeText={t => setForm(f => ({ ...f, title: t }))} style={styles.input} placeholderTextColor={palette.textDim} />
 
-  const submit = async () => {
-    if (!name.trim() || !price) { Alert.alert('Missing', 'Name and price required'); return; }
-    const p = parseFloat(price);
-    if (!p || p <= 0) { Alert.alert('Invalid price'); return; }
-    setBusy(true);
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setBusy(false); return; }
-    const { error } = await supabase.from('input_products').insert({
-      provider_id: user.id,
-      name: name.trim(),
-      category,
-      brand: brand.trim() || null,
-      description: description.trim() || null,
-      unit,
-      quantity_available: parseFloat(quantity) || 0,
-      price_ngn: p,
-      active: true,
-    });
-    setBusy(false);
-    if (error) { Alert.alert('Failed', error.message); return; }
-    setName(''); setBrand(''); setDescription(''); setQuantity('10'); setPrice('');
-    onClose();
-  };
+            <Text style={styles.label}>CATEGORY *</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+              {(provider.categories || []).map((c: string) => {
+                const cat = INPUT_CATEGORIES.find(x => x.key === c);
+                return (
+                  <Pressable key={c} onPress={() => setForm(f => ({ ...f, category: c }))}
+                    style={[styles.chip2, form.category === c && styles.chip2On]}>
+                    <Text style={[styles.chip2Txt, form.category === c && styles.chip2TxtOn]}>
+                      {cat ? cat.emoji + ' ' + cat.label : c}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
 
-  return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.modalBg}>
-        <View style={styles.modalSheet}>
-          <ScrollView keyboardShouldPersistTaps="handled">
-            <Pressable onPress={onClose}><Text style={styles.back}>CANCEL</Text></Pressable>
-            <Text style={styles.title}>Add Product</Text>
+            <Text style={styles.label}>PRICE (₦) *</Text>
+            <TextInput value={form.price} onChangeText={t => setForm(f => ({ ...f, price: t }))} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
 
-            <Text style={styles.label}>NAME *</Text>
-            <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="e.g. NPK 20-10-10" placeholderTextColor={palette.textDim} />
-
-            <Text style={styles.label}>CATEGORY</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-              {INPUT_CATEGORIES.map(c => (
-                <Pressable key={c.key} onPress={() => setCategory(c.key)} style={[styles.chip, category === c.key && styles.chipOn]}>
-                  <Text style={[styles.chipText, category === c.key && styles.chipTextOn]}>{c.emoji} {c.label}</Text>
+            <Text style={styles.label}>UNIT *</Text>
+            <View style={{ flexDirection: 'row', gap: 6, marginTop: 6 }}>
+              {['kg','bag','litre','unit','tonne'].map(u => (
+                <Pressable key={u} onPress={() => setForm(f => ({ ...f, unit: u }))}
+                  style={[styles.chip2, form.unit === u && styles.chip2On]}>
+                  <Text style={[styles.chip2Txt, form.unit === u && styles.chip2TxtOn]}>{u}</Text>
                 </Pressable>
               ))}
-            </ScrollView>
+            </View>
 
-            <Text style={styles.label}>BRAND</Text>
-            <TextInput value={brand} onChangeText={setBrand} style={styles.input} placeholder="e.g. Notore" placeholderTextColor={palette.textDim} />
-
-            <Text style={styles.label}>UNIT</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
-              {['bag', 'kg', 'litre', 'bottle', 'pack', 'piece'].map(u => (
-                <Pressable key={u} onPress={() => setUnit(u)} style={[styles.chip, unit === u && styles.chipOn]}>
-                  <Text style={[styles.chipText, unit === u && styles.chipTextOn]}>{u}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-
-            <Text style={styles.label}>QUANTITY IN STOCK</Text>
-            <TextInput value={quantity} onChangeText={setQuantity} keyboardType="decimal-pad" style={styles.input} placeholderTextColor={palette.textDim} />
-
-            <Text style={styles.label}>PRICE (₦ per {unit}) *</Text>
-            <TextInput value={price} onChangeText={setPrice} keyboardType="decimal-pad" style={styles.input} placeholder="25000" placeholderTextColor={palette.textDim} />
+            <Text style={styles.label}>QUANTITY IN STOCK *</Text>
+            <TextInput value={form.quantity} onChangeText={t => setForm(f => ({ ...f, quantity: t }))} keyboardType="numeric" style={styles.input} placeholderTextColor={palette.textDim} />
 
             <Text style={styles.label}>DESCRIPTION</Text>
-            <TextInput value={description} onChangeText={setDescription} multiline style={[styles.input, { minHeight: 80 }]} placeholderTextColor={palette.textDim} />
+            <TextInput value={form.description} onChangeText={t => setForm(f => ({ ...f, description: t }))} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor={palette.textDim} />
 
-            <Pressable onPress={submit} disabled={busy} style={[styles.cta, busy && { opacity: 0.5 }]}>
-              {busy ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>PUBLISH PRODUCT</Text>}
+            <Text style={styles.label}>IMAGES (up to 5)</Text>
+            <Pressable onPress={pickImages} style={styles.uploadBox}>
+              <Text style={{ color: '#b388ff', fontWeight: '800' }}>
+                {form.images.length > 0 ? `✓ ${form.images.length} image(s)` : '📸 PICK IMAGES'}
+              </Text>
             </Pressable>
 
+            <Pressable onPress={editModal ? submitEdit : submitAdd} disabled={acting}
+              style={[styles.addBtn, acting && { opacity: 0.5 }]}>
+              {acting ? <ActivityIndicator color="#000" /> :
+                <Text style={styles.addBtnTxt}>{editModal ? 'UPDATE PRODUCT' : 'CREATE PRODUCT'}</Text>}
+            </Pressable>
             <View style={{ height: 40 }} />
           </ScrollView>
         </View>
-      </View>
-    </Modal>
+      </Modal>
+    </View>
   );
 }
 
 const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian },
   scroll: { padding: 20, paddingTop: 60, paddingBottom: 80 },
-  title: { fontSize: 28, fontWeight: '900', color: p.text, letterSpacing: -1 },
+  title: { fontSize: 26, fontWeight: '900', color: p.text },
   sub: { fontSize: 12, color: p.textMuted, marginTop: 4, marginBottom: 16 },
-  addBtn: { padding: 16, borderRadius: 12, backgroundColor: '#b388ff', alignItems: 'center', marginBottom: 16 },
-  addBtnText: { fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 },
-  empty: { padding: 24, borderRadius: 14, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: p.text },
-  emptySub: { fontSize: 11, color: p.textMuted, marginTop: 6, textAlign: 'center' },
-  card: { padding: 14, borderRadius: 14, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 10 },
-  name: { fontSize: 15, fontWeight: '800', color: p.text },
-  meta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
-  toggle: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, borderWidth: 1 },
-  toggleText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
-  price: { fontSize: 16, fontWeight: '900', color: '#b388ff' },
-  stock: { fontSize: 11, color: p.textMuted },
-  modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.85)', justifyContent: 'flex-end' },
-  modalSheet: { backgroundColor: p.abyss, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, maxHeight: '92%' },
-  back: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginBottom: 12 },
-  label: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginTop: 14, marginBottom: 6 },
+  addBtn: { backgroundColor: '#b388ff', padding: 16, borderRadius: 12, alignItems: 'center', marginBottom: 16 },
+  addBtnTxt: { fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  emptyTxt: { fontSize: 13, color: p.textMuted, textAlign: 'center', paddingVertical: 40, fontStyle: 'italic' },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 14, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
+  thumb: { width: 70, height: 70, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.2)' },
+  thumbFallback: { width: 70, height: 70, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.05)', alignItems: 'center', justifyContent: 'center' },
+  name: { fontSize: 14, fontWeight: '800', color: p.text },
+  meta: { fontSize: 11, color: p.textMuted, marginTop: 3 },
+  chip: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: p.border },
+  chipTxt: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
+  smallBtn: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: '#b388ff' },
+  smallBtnTxt: { fontSize: 10, fontWeight: '900', color: '#b388ff', letterSpacing: 0.5 },
+  back: { fontSize: 11, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginBottom: 12 },
+  modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'flex-end' },
+  modalSheet: { backgroundColor: p.abyss, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, maxHeight: '94%' },
+  label: { fontSize: 10, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginTop: 14, marginBottom: 6 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
-  chipOn: { borderColor: '#b388ff', backgroundColor: 'rgba(179,136,255,0.12)' },
-  chipText: { fontSize: 11, fontWeight: '700', color: p.textDim },
-  chipTextOn: { color: '#b388ff' },
-  cta: { padding: 18, borderRadius: 14, backgroundColor: '#b388ff', alignItems: 'center', marginTop: 20 },
-  ctaText: { fontSize: 14, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  chip2: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
+  chip2On: { borderColor: '#b388ff', backgroundColor: 'rgba(179,136,255,0.12)' },
+  chip2Txt: { fontSize: 11, fontWeight: '700', color: p.textDim },
+  chip2TxtOn: { color: '#b388ff' },
+  uploadBox: { padding: 16, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1.5, borderColor: '#b388ff', borderStyle: 'dashed', alignItems: 'center' },
 });
