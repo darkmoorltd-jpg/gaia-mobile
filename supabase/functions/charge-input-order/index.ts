@@ -1,0 +1,63 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  try {
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: authHeader } } });
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error("not authenticated");
+    if (!user.email) throw new Error("no email");
+
+    const body = await req.json();
+    const { product_id, quantity, delivery_address, buyer_name, buyer_phone, buyer_notes } = body;
+    if (!product_id) throw new Error("product_id required");
+    const q = Number(quantity);
+    if (!Number.isFinite(q) || q <= 0) throw new Error("invalid quantity");
+
+    // Create order (server-side, RLS bypassed via RPC security definer)
+    const ref = `GAIA_INPUT_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+    const { data: ord, error: ordErr } = await supabase.rpc("input_create_order", {
+      p_product_id: product_id, p_quantity: q,
+      p_delivery_address: delivery_address, p_buyer_name: buyer_name,
+      p_buyer_phone: buyer_phone, p_buyer_notes: buyer_notes || null,
+      p_payment_ref: ref,
+    });
+    if (ordErr) throw ordErr;
+    if (!ord?.ok) throw new Error("order creation failed");
+
+    const amountKobo = Math.round(Number(ord.total) * 100);
+    if (amountKobo < 100) throw new Error("amount too small");
+
+    const secret = Deno.env.get("PAYSTACK_SECRET_KEY")!;
+    const origin = req.headers.get("origin") || "https://gaia.app";
+
+    const initRes = await fetch("https://api.paystack.co/transaction/initialize", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: user.email, amount: amountKobo, reference: ref,
+        callback_url: `${origin}/input-orders?status=success&order_id=${ord.order_id}`,
+        metadata: { type: "input_order", order_id: ord.order_id, product_id, quantity: q },
+      }),
+    });
+    const initJson = await initRes.json();
+    if (!initJson.status) throw new Error(initJson.message || "Paystack init failed");
+
+    await admin.from("pending_payments").upsert({
+      reference: ref, user_id: user.id, amount: Number(ord.total), currency: "NGN",
+      purpose: "input_order", metadata: { order_id: ord.order_id }, status: "pending",
+    }, { onConflict: "reference" });
+
+    return new Response(JSON.stringify({ ok: true, order_id: ord.order_id, authorization_url: initJson.data.authorization_url, reference: ref, total: ord.total }),
+      { headers: { ...cors, "Content-Type": "application/json" } });
+  } catch (e: any) {
+    return new Response(JSON.stringify({ ok: false, error: e.message }),
+      { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
+  }
+});

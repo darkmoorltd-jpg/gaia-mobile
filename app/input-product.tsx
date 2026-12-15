@@ -1,360 +1,229 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Linking, View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, Alert, Modal } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Image, Alert, ActivityIndicator, Modal, Linking } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { WebView } from 'react-native-webview';
+import * as WebBrowser from 'expo-web-browser';
 import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
-import { categoryEmoji, categoryLabel } from 'src/data/input_categories';
-import NetInfo from '@react-native-community/netinfo';
-import { queueOrder } from 'src/utils/offlineInputs';
-import ReviewModal from 'src/components/ReviewModal';
-import { walletMe } from 'src/utils/wallet';
 
-const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
-const money = (n: any) => '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
-
-export default function InputProductDetail() {
+export default function InputProduct() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id?: string }>();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const { palette } = useTheme();
+  const user = useAuth((s: any) => s.user);
   const styles = createStyles(palette);
 
-  const [product, setProduct] = useState<any>(null);
-  const [provider, setProvider] = useState<any>(null);
-  const [userEmail, setUserEmail] = useState('');
+  const [data, setData] = useState<any>(null);
   const [busy, setBusy] = useState(true);
   const [qty, setQty] = useState('1');
-  const [delivery, setDelivery] = useState<'pickup'|'delivery'>('pickup');
-  const [deliveryAddr, setDeliveryAddr] = useState('');
-  const [payRef, setPayRef] = useState<string | null>(null);
-  const [orderId, setOrderId] = useState<string | null>(null);
-  const [totalNgn, setTotalNgn] = useState(0);
-  const [buyBusy, setBuyBusy] = useState(false);
-  const [reviews, setReviews] = useState<any>({ average: 0, count: 0, reviews: [] });
-  const [walletBal, setWalletBal] = useState<number>(0);
-  const [walletLoading, setWalletLoading] = useState(true);
-  const [showPin, setShowPin] = useState(false);
-  const [pin, setPin] = useState('');
+  const [showBuy, setShowBuy] = useState(false);
+  const [address, setAddress] = useState('');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [notes, setNotes] = useState('');
+  const [paying, setPaying] = useState(false);
 
-  useEffect(() => {
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      setUserEmail(user?.email || '');
-      if (!params.id) { setBusy(false); return; }
-      const { data } = await supabase.rpc('input_product_detail', { p_product_id: params.id });
-      if (data) { setProduct(data.product); setProvider(data.provider); }
-      setBusy(false);
-    })();
-    (async () => {
-      if (!params.id) return;
-      const { data: rv } = await supabase.rpc('input_reviews_for_product', { p_product_id: params.id });
-      if (rv) setReviews(rv);
-    })();
-
-    (async () => {
-      try {
-        const res = await walletMe();
-        setWalletBal(Number(res?.wallet?.balance || 0));
-      } catch {}
-      setWalletLoading(false);
-    })();
-  }, [params.id]);
-
-  const computeTotal = () => {
-    const q = parseFloat(qty) || 0;
-    return Number(product?.price_ngn || 0) * q + (delivery === 'delivery' ? 500 : 0);
-  };
-
-  const startBuy = async () => {
-    if (!product) return;
-    const q = parseFloat(qty) || 0;
-    if (q <= 0) { Alert.alert('Quantity must be > 0'); return; }
-    if (delivery === 'delivery' && !deliveryAddr.trim()) { Alert.alert('Delivery address required'); return; }
-    
-    setBuyBusy(true);
-    const net = await NetInfo.fetch();
-
-    // OFFLINE QUEUE LOGIC
-    if (!net.isConnected) {
-      const saved = await queueOrder({
-        product_id: product.id, quantity: q,
-        delivery_method: delivery,
-        delivery_address: delivery === 'delivery' ? deliveryAddr.trim() : null,
-      });
-      setBuyBusy(false);
-      if (saved) {
-        Alert.alert('Order Queued!', 'You are offline. This order has been saved and will automatically process the next time you have internet.');
-        router.replace('/input-orders' as any);
-      } else {
-        Alert.alert('Error', 'Could not save order offline.');
-      }
-      return;
-    }
-
-    setBuyBusy(false);
-    setShowPin(true); // Show PIN modal instead of immediately buying
-  };
-
-  const confirmPinAndBuy = async () => {
-    if (!pin || pin.length < 4) { Alert.alert('Enter your 4-digit PIN'); return; }
-    const q = parseFloat(qty) || 0;
-    setBuyBusy(true);
+  const load = useCallback(async () => {
+    if (!id) return;
+    setBusy(true);
     try {
-      const { data, error } = await supabase.rpc('input_buy_with_wallet_pin', {
-        p_product_id: product.id, p_quantity: q,
-        p_delivery_method: delivery,
-        p_delivery_address: delivery === 'delivery' ? deliveryAddr.trim() : null,
-        p_pin: pin
+      const { data: res, error } = await supabase.rpc('input_get_product', { p_product_id: id });
+      if (error) throw error;
+      setData(res);
+    } catch (e: any) {
+      Alert.alert('Could not load product', e.message);
+    } finally { setBusy(false); }
+  }, [id]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const startCheckout = async () => {
+    if (!user) { Alert.alert('Sign in required'); return; }
+    if (!data) return;
+    const q = parseFloat(qty);
+    if (!Number.isFinite(q) || q <= 0) return Alert.alert('Invalid quantity');
+    if (q > Number(data.product.stock_quantity)) return Alert.alert('Insufficient stock');
+    if (!address.trim()) return Alert.alert('Delivery address required');
+    if (!name.trim()) return Alert.alert('Your name is required');
+    if (phone.replace(/\D/g,'').length < 10) return Alert.alert('Valid phone required');
+
+    setPaying(true);
+    try {
+      const { data: charge, error } = await supabase.functions.invoke('charge-input-order', {
+        body: {
+          product_id: data.product.id, quantity: q,
+          delivery_address: address.trim(),
+          buyer_name: name.trim(), buyer_phone: phone.trim(),
+          buyer_notes: notes.trim() || null,
+        },
       });
-      if (error) {
-        const msg = error.message || '';
-        if (msg.includes('INVALID_PIN')) {
-          Alert.alert('Incorrect PIN', 'Please try again.');
-        } else if (msg.includes('INSUFFICIENT_WALLET')) {
-          Alert.alert('Insufficient Balance', 'Please top up your wallet from the Home screen, then try again.');
-        } else {
-          Alert.alert('Failed', msg);
+      if (error) throw error;
+      if (!charge?.ok) throw new Error(charge?.error || 'Payment init failed');
+
+      const r = await WebBrowser.openAuthSessionAsync(charge.authorization_url, 'gaia://input-orders');
+      if (r.type === 'success') {
+        // Poll for webhook to mark paid
+        let paid = false;
+        for (let i = 0; i < 15; i++) {
+          await new Promise(res => setTimeout(res, 1000));
+          const { data: ord } = await supabase.from('input_orders')
+            .select('status, payment_status').eq('id', charge.order_id).maybeSingle();
+          if (ord?.payment_status === 'paid') { paid = true; break; }
         }
-        setBuyBusy(false); return;
+        if (paid) {
+          Alert.alert('Order placed', 'Provider has been notified. Track delivery in My Orders.', [
+            { text: 'View orders', onPress: () => router.replace('/input-orders' as any) },
+          ]);
+        } else {
+          Alert.alert('Payment processing', 'Open My Orders in 30 seconds to see confirmation.');
+        }
       }
-      
-      Alert.alert('Order Placed!', `₦${Number(data.total_ngn).toLocaleString()} has been held in Escrow. It will be released to the seller once you confirm delivery.`);
-      router.replace('/input-orders' as any);
-      
-    } catch (e: any) { Alert.alert('Failed', e.message); }
-    finally { setBuyBusy(false); }
+    } catch (e: any) {
+      Alert.alert('Checkout failed', e.message);
+    } finally { setPaying(false); }
   };
 
-  const onPayMsg = async (raw: string) => {
-    try {
-      const d = JSON.parse(raw);
-      if (d.status === 'success' && orderId) {
-        await supabase.rpc('input_mark_paid', { p_order_id: orderId, p_reference: d.reference });
-        setPayRef(null);
-        Alert.alert('Order placed!', 'Provider will confirm and ship soon.');
-        router.replace('/input-orders' as any);
-      } else if (d.status === 'closed') {
-        setPayRef(null);
-      }
-    } catch {}
-  };
+  if (busy) return <View style={styles.center}><ActivityIndicator color="#b388ff" size="large" /></View>;
+  if (!data) return <View style={styles.center}><Text style={{ color: '#ff3b5c', fontWeight: '900' }}>Not available</Text></View>;
 
-  if (busy) return <View style={styles.container}><ActivityIndicator color="#b388ff" style={{ marginTop: 100 }} /></View>;
-  if (!product) return <View style={styles.container}><Text style={{ color: palette.text, padding: 20 }}>Product not found.</Text></View>;
-
-  const total = computeTotal();
-  // Escrow note
-  const payHtml = payRef ? '<html><body style="background:#000;margin:0"><script src="https://js.paystack.co/v1/inline.js"></script><script>PaystackPop.setup({key:"' + PAYSTACK_PUBLIC + '",email:"' + userEmail + '",amount:' + Math.round(totalNgn * 100) + ',currency:"NGN",ref:"' + payRef + '",callback:function(r){window.ReactNativeWebView.postMessage(JSON.stringify({status:"success",reference:r.reference}));},onClose:function(){window.ReactNativeWebView.postMessage(JSON.stringify({status:"closed"}));}}).openIframe();</script></body></html>' : '';
+  const p = data.product; const prov = data.provider;
+  const img = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1595246140625-573b715d11dc?w=800';
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.scroll}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
-        <View style={styles.hero}><Text style={{ fontSize: 64 }}>{categoryEmoji(product.category)}</Text></View>
-        <Text style={styles.title}>{product.name}</Text>
-        <Text style={styles.sub}>{categoryLabel(product.category)}{product.brand ? ' · ' + product.brand : ''}</Text>
-        <Text style={styles.price}>{money(product.price_ngn)} <Text style={styles.unit}>/ {product.unit}</Text></Text>
-        <Text style={styles.stock}>{product.quantity_available} {product.unit} in stock</Text>
+        <Image source={{ uri: img }} style={styles.hero} />
 
-        {product.description ? (
-          <>
-            <Text style={styles.section}>ABOUT</Text>
-            <Text style={styles.body}>{product.description}</Text>
-          </>
+        <Text style={styles.title}>{p.title}</Text>
+        <Text style={styles.category}>{String(p.category || '').toUpperCase()}</Text>
+        <Text style={styles.price}>₦{Number(p.price).toLocaleString()} <Text style={styles.unit}>/ {p.unit}</Text></Text>
+        <Text style={styles.stock}>In stock: {p.stock_quantity} {p.unit}</Text>
+
+        {prov.nafdac_verified || prov.nasc_verified ? (
+          <View style={styles.regBadges}>
+            {prov.nafdac_verified ? (
+              <View style={styles.regBadge}>
+                <Text style={styles.regBadgeTxt}>✅ NAFDAC VERIFIED</Text>
+              </View>
+            ) : null}
+            {prov.nasc_verified ? (
+              <View style={styles.regBadge}>
+                <Text style={styles.regBadgeTxt}>✅ NASC VERIFIED</Text>
+              </View>
+            ) : null}
+          </View>
         ) : null}
 
-        
-        {product?.images && product.images.length > 0 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 16 }}>
-            {product.images.map((img: string, i: number) => (
-              <Image key={i} source={{ uri: img }} style={{ width: 200, height: 200, borderRadius: 12, marginRight: 10 }} />
+        <Text style={styles.sectionLbl}>PROVIDER</Text>
+        <View style={styles.card}>
+          <Text style={styles.provName}>{prov.business_name}</Text>
+          <Text style={styles.meta}>📍 {[prov.city, prov.lga, prov.state].filter(Boolean).join(', ')}</Text>
+          {prov.nafdac_reg_number ? <Text style={styles.meta}>NAFDAC: {prov.nafdac_reg_number}</Text> : null}
+          {prov.nasc_reg_number ? <Text style={styles.meta}>NASC: {prov.nasc_reg_number}</Text> : null}
+          <Pressable onPress={() => Linking.openURL(`tel:${prov.phone}`)} style={styles.callBtn}>
+            <Text style={styles.callBtnTxt}>📞 CALL PROVIDER</Text>
+          </Pressable>
+        </View>
+
+        <Text style={styles.sectionLbl}>DESCRIPTION</Text>
+        <Text style={styles.body}>{p.description || 'No description provided.'}</Text>
+
+        {data.reviews && data.reviews.length > 0 ? (
+          <>
+            <Text style={styles.sectionLbl}>REVIEWS ({data.reviews.length})</Text>
+            <Text style={styles.rating}>⭐ {Number(data.rating_avg).toFixed(1)} ({data.rating_count} reviews)</Text>
+            {data.reviews.slice(0, 5).map((r: any, i: number) => (
+              <View key={i} style={styles.reviewRow}>
+                <Text style={styles.reviewName}>{r.buyer_name || 'Buyer'}</Text>
+                <Text style={styles.reviewStars}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</Text>
+                {r.comment ? <Text style={styles.reviewBody}>{r.comment}</Text> : null}
+              </View>
             ))}
-          </ScrollView>
-        ) : null}
-
-        {product?.video_url ? (
-          <View style={{ marginTop: 16 }}>
-            <Text style={styles.section}>VIDEO DEMO</Text>
-            <WebView source={{ uri: product.video_url }} style={{ height: 220, borderRadius: 12 }} allowsFullscreenVideo />
-          </View>
-        ) : null}
-
-        {product?.application ? (
-          <>
-            <Text style={styles.section}>APPLICATION / RECOMMENDATION</Text>
-            <View style={{ backgroundColor: 'rgba(179,136,255,0.06)', padding: 16, borderRadius: 12 }}>
-              <Text style={styles.body}>{product.application}</Text>
-            </View>
           </>
         ) : null}
 
-        <Text style={styles.section}>SELLER</Text>
-        <Pressable
-          onPress={() => router.push(('/input-store?id=' + provider.user_id) as any)}
-          style={styles.providerCard}
-        >
-          <View style={styles.providerAvatar}><Text style={styles.providerAvatarText}>{(provider?.business_name || 'P').charAt(0)}</Text></View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.providerName}>{provider?.business_name}</Text>
-            <Text style={styles.providerMeta}>{provider?.city || provider?.lga}, {provider?.state}</Text>
-            {provider?.phone ? <Text style={styles.providerMeta}>📞 {provider.phone}</Text> : null}
-            <Text style={{ color: '#b388ff', fontSize: 11, fontWeight: '800', marginTop: 6 }}>Tap to view full store →</Text>
-          </View>
-        </Pressable>
-
-        {provider?.store_images && provider.store_images.length > 0 ? (
-          <>
-            <Text style={styles.section}>STORE PHOTOS</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
-              {provider.store_images.map((img: string, i: number) => (
-                <Image key={i} source={{ uri: img }} style={{ width: 200, height: 140, borderRadius: 12 }} />
-              ))}
-            </ScrollView>
-          </>
-        ) : null}
-
-        <Text style={styles.section}>QUANTITY</Text>
-        <TextInput value={qty} onChangeText={setQty} keyboardType="decimal-pad" style={styles.input} placeholderTextColor={palette.textDim} />
-
-        <Text style={styles.section}>DELIVERY</Text>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Pressable onPress={() => setDelivery('pickup')} style={[styles.chip, delivery === 'pickup' && styles.chipOn]}>
-            <Text style={[styles.chipText, delivery === 'pickup' && styles.chipTextOn]}>Pickup</Text>
-          </Pressable>
-          <Pressable onPress={() => setDelivery('delivery')} style={[styles.chip, delivery === 'delivery' && styles.chipOn]}>
-            <Text style={[styles.chipText, delivery === 'delivery' && styles.chipTextOn]}>Delivery (+₦500)</Text>
-          </Pressable>
-        </View>
-        {delivery === 'delivery' ? (
-          <TextInput value={deliveryAddr} onChangeText={setDeliveryAddr}
-            placeholder="Delivery address" placeholderTextColor={palette.textDim}
-            style={[styles.input, { marginTop: 10 }]} />
-        ) : null}
-
-        <Text style={styles.section}>RATINGS & REVIEWS</Text>
-        <View style={styles.reviewSummary}>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={styles.avgRating}>{reviews.average || '—'}</Text>
-            <Text style={{ fontSize: 10, color: palette.textMuted }}>{reviews.count || 0} review{(reviews.count||0) === 1 ? '' : 's'}</Text>
-          </View>
-          <View style={{ flex: 1, marginLeft: 16 }}>
-            <Text style={{ color: '#ffd700', fontSize: 20 }}>
-              {reviews.count > 0 ? '★'.repeat(Math.round(Number(reviews.average))) + '☆'.repeat(5 - Math.round(Number(reviews.average))) : '☆☆☆☆☆'}
-            </Text>
-          </View>
-        </View>
-        {(reviews.reviews || []).slice(0, 5).map((r: any, i: number) => (
-          <View key={i} style={styles.reviewCard}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={styles.reviewAuthor}>{r.reviewer_name}</Text>
-              <Text style={{ color: '#ffd700' }}>{'★'.repeat(r.rating)}</Text>
-            </View>
-            {r.comment ? <Text style={styles.reviewText}>{r.comment}</Text> : null}
-            <Text style={styles.reviewDate}>{new Date(r.created_at).toLocaleDateString()}</Text>
-          </View>
-        ))}
-
-        <View style={styles.totalBox}>
-          <Text style={styles.totalLabel}>TOTAL</Text>
-          <Text style={styles.totalVal}>{money(total)}</Text>
-        </View>
-
-        <View style={{ padding: 12, backgroundColor: 'rgba(179,136,255,0.08)', borderRadius: 8, marginTop: 16 }}>
-          <Text style={{ fontSize: 11, color: '#b388ff', textAlign: 'center' }}>
-            🔒 Secure Escrow: Your money is held safely. The seller only gets paid after you confirm delivery.
-          </Text>
-        </View>
-
-        {!walletLoading && walletBal < total ? (
-          <View style={{ padding: 14, backgroundColor: 'rgba(255,59,92,0.1)', borderRadius: 10, borderWidth: 1, borderColor: '#ff3b5c', marginTop: 8 }}>
-            <Text style={{ color: '#ff3b5c', fontSize: 12, fontWeight: '800', textAlign: 'center' }}>
-              Insufficient wallet balance
-            </Text>
-            <Text style={{ color: p.textMuted, fontSize: 11, textAlign: 'center', marginTop: 4 }}>
-              Need {money(total)} · You have {money(walletBal)}
-            </Text>
-            <Pressable onPress={() => router.push('/wallet' as any)} style={{ marginTop: 12, paddingVertical: 14, borderRadius: 10, backgroundColor: '#00ff88', alignItems: 'center' }}>
-              <Text style={{ color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 }}>TOP UP WALLET</Text>
-            </Pressable>
-          </View>
-        ) : (
-          <Pressable onPress={startBuy} disabled={buyBusy || walletLoading} style={[styles.cta, (buyBusy || walletLoading) && { opacity: 0.5 }]}>
-            {buyBusy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaText}>PLACE ORDER · {money(total)}</Text>}
-          </Pressable>
-        )}
-
-        <View style={{ height: 60 }} />
+        <View style={{ height: 100 }} />
       </ScrollView>
 
-      <Modal visible={!!payRef} animationType="slide" onRequestClose={() => setPayRef(null)}>
-        <View style={{ flex: 1, backgroundColor: '#000' }}>
-          <Pressable onPress={() => setPayRef(null)} style={{ padding: 16 }}>
-            <Text style={{ color: '#b388ff', fontWeight: '900', letterSpacing: 1 }}>CANCEL</Text>
-          </Pressable>
-          {payRef ? <WebView source={{ html: payHtml }} onMessage={(e) => onPayMsg(e.nativeEvent.data)} javaScriptEnabled domStorageEnabled style={{ flex: 1 }} /> : null}
+      <View style={styles.footer}>
+        <Pressable onPress={() => setShowBuy(true)} style={styles.buyBtn}>
+          <Text style={styles.buyBtnTxt}>BUY NOW</Text>
+        </Pressable>
+      </View>
+
+      <Modal visible={showBuy} animationType="slide" transparent onRequestClose={() => setShowBuy(false)}>
+        <View style={styles.modalBg}>
+          <ScrollView style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Order {p.title}</Text>
+            <Text style={styles.label}>QUANTITY ({p.unit})</Text>
+            <TextInput value={qty} onChangeText={setQty} keyboardType="numeric" style={styles.input} placeholderTextColor="#666" />
+            <Text style={styles.label}>DELIVERY ADDRESS</Text>
+            <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor="#666" />
+            <Text style={styles.label}>YOUR NAME</Text>
+            <TextInput value={name} onChangeText={setName} style={styles.input} placeholderTextColor="#666" />
+            <Text style={styles.label}>PHONE</Text>
+            <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" style={styles.input} placeholderTextColor="#666" />
+            <Text style={styles.label}>NOTES</Text>
+            <TextInput value={notes} onChangeText={setNotes} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor="#666" />
+
+            {qty && !isNaN(parseFloat(qty)) ? (
+              <View style={styles.totalBox}>
+                <Text style={styles.totalLbl}>TOTAL</Text>
+                <Text style={styles.totalVal}>₦{(Number(p.price) * parseFloat(qty || '0')).toLocaleString()}</Text>
+                <Text style={styles.totalSub}>Paid via Paystack · held until delivery confirmed</Text>
+              </View>
+            ) : null}
+
+            <Pressable onPress={startCheckout} disabled={paying} style={[styles.buyBtn, { marginTop: 16 }, paying && { opacity: 0.5 }]}>
+              {paying ? <ActivityIndicator color="#000" /> : <Text style={styles.buyBtnTxt}>PAY WITH PAYSTACK</Text>}
+            </Pressable>
+            <Pressable onPress={() => setShowBuy(false)} style={{ marginTop: 12, alignItems: 'center', padding: 12 }}>
+              <Text style={{ color: '#888' }}>Cancel</Text>
+            </Pressable>
+          </ScrollView>
         </View>
       </Modal>
-
-      <Modal visible={showPin} animationType="slide" transparent onRequestClose={() => setShowPin(false)}>
-        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', padding: 20 }}>
-          <View style={{ backgroundColor: palette.surface, padding: 24, borderRadius: 20, alignItems: 'center' }}>
-            <Text style={{ fontSize: 24, fontWeight: '900', color: palette.text }}>Enter Wallet PIN</Text>
-            <Text style={{ fontSize: 12, color: palette.textMuted, marginTop: 4 }}>To authorize {money(total)}</Text>
-            <TextInput
-              value={pin}
-              onChangeText={setPin}
-              secureTextEntry
-              keyboardType="number-pad"
-              maxLength={4}
-              style={{ width: '100%', textAlign: 'center', fontSize: 24, letterSpacing: 10, backgroundColor: palette.obsidian, color: palette.text, padding: 16, borderRadius: 12, marginTop: 20 }}
-              placeholder="••••"
-              placeholderTextColor={palette.textDim}
-            />
-            <Pressable onPress={confirmPinAndBuy} style={[styles.cta, { width: '100%', marginTop: 20 }]}>
-              <Text style={styles.ctaText}>AUTHORIZE PAYMENT</Text>
-            </Pressable>
-            <Pressable onPress={() => setShowPin(false)} style={{ marginTop: 16 }}>
-              <Text style={{ color: palette.textMuted }}>Cancel</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
-
     </View>
   );
 }
 
 const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian },
   scroll: { padding: 20, paddingTop: 60, paddingBottom: 80 },
-  back: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginBottom: 12 },
-  hero: { alignItems: 'center', marginVertical: 20 },
-  title: { fontSize: 26, fontWeight: '900', color: p.text, letterSpacing: -1 },
-  sub: { fontSize: 12, color: p.textMuted, marginTop: 4 },
-  price: { fontSize: 28, fontWeight: '900', color: '#b388ff', marginTop: 12 },
-  unit: { fontSize: 14, fontWeight: '500', color: p.textMuted },
+  back: { fontSize: 11, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginBottom: 12 },
+  hero: { width: '100%', height: 240, borderRadius: 16, backgroundColor: p.surface, marginBottom: 16 },
+  title: { fontSize: 22, fontWeight: '900', color: p.text },
+  category: { fontSize: 10, color: '#b388ff', letterSpacing: 1.5, fontWeight: '900', marginTop: 6 },
+  price: { fontSize: 30, fontWeight: '900', color: '#b388ff', marginTop: 8 },
+  unit: { fontSize: 13, color: p.textMuted, fontWeight: '500' },
   stock: { fontSize: 12, color: p.textMuted, marginTop: 4 },
-  section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: '#b388ff', marginTop: 24, marginBottom: 8 },
+  regBadges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  regBadge: { backgroundColor: 'rgba(0,255,136,0.15)', borderWidth: 1, borderColor: '#00ff88', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
+  regBadgeTxt: { fontSize: 10, fontWeight: '900', color: '#00ff88', letterSpacing: 1 },
+  sectionLbl: { fontSize: 11, fontWeight: '900', color: p.textMuted, letterSpacing: 2, marginTop: 24, marginBottom: 8 },
+  card: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border },
+  provName: { fontSize: 16, fontWeight: '900', color: p.text },
+  meta: { fontSize: 12, color: p.textMuted, marginTop: 4 },
+  callBtn: { marginTop: 12, padding: 12, borderRadius: 10, backgroundColor: 'rgba(179,136,255,0.15)', borderWidth: 1, borderColor: '#b388ff', alignItems: 'center' },
+  callBtnTxt: { fontSize: 12, fontWeight: '900', color: '#b388ff', letterSpacing: 1 },
   body: { fontSize: 13, color: p.text, lineHeight: 20 },
-  providerCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border },
-  providerAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(179,136,255,0.15)', alignItems: 'center', justifyContent: 'center' },
-  providerAvatarText: { fontSize: 20, fontWeight: '900', color: '#b388ff' },
-  providerName: { fontSize: 15, fontWeight: '800', color: p.text },
-  providerMeta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
-  input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15 },
-  chip: { paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
-  chipOn: { borderColor: '#b388ff', backgroundColor: 'rgba(179,136,255,0.12)' },
-  chipText: { fontSize: 11, fontWeight: '700', color: p.textDim },
-  chipTextOn: { color: '#b388ff' },
-  reviewSummary: { flexDirection: 'row', alignItems: 'center', padding: 16, borderRadius: 14, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 10 },
-  avgRating: { fontSize: 32, fontWeight: '900', color: '#ffd700' },
-  reviewCard: { padding: 12, borderRadius: 10, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
-  reviewAuthor: { fontSize: 13, fontWeight: '800', color: p.text },
-  reviewText: { fontSize: 12, color: p.text, marginTop: 4, lineHeight: 18 },
-  reviewDate: { fontSize: 10, color: p.textDim, marginTop: 4 },
-  totalBox: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, borderRadius: 14, backgroundColor: 'rgba(179,136,255,0.08)', borderWidth: 1, borderColor: 'rgba(179,136,255,0.3)', marginTop: 24 },
-  totalLabel: { fontSize: 11, fontWeight: '900', letterSpacing: 1.5, color: p.textMuted },
-  totalVal: { fontSize: 24, fontWeight: '900', color: '#b388ff' },
-  cta: { padding: 18, borderRadius: 14, backgroundColor: '#b388ff', alignItems: 'center', marginTop: 16 },
-  ctaText: { fontSize: 14, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  rating: { fontSize: 14, fontWeight: '900', color: '#ffd700', marginBottom: 8 },
+  reviewRow: { padding: 12, backgroundColor: p.surface, borderRadius: 10, borderWidth: 1, borderColor: p.border, marginBottom: 6 },
+  reviewName: { fontSize: 13, fontWeight: '900', color: p.text },
+  reviewStars: { fontSize: 14, color: '#ffd700', marginTop: 4 },
+  reviewBody: { fontSize: 12, color: p.textMuted, marginTop: 6 },
+  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 20, backgroundColor: p.obsidian, borderTopWidth: 1, borderTopColor: p.border },
+  buyBtn: { backgroundColor: '#b388ff', padding: 18, borderRadius: 14, alignItems: 'center' },
+  buyBtnTxt: { fontSize: 14, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', padding: 20 },
+  modalCard: { backgroundColor: p.abyss, padding: 24, borderRadius: 16, maxHeight: '90%' },
+  modalTitle: { fontSize: 20, fontWeight: '900', color: p.text, marginBottom: 12 },
+  label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 12, marginBottom: 6, letterSpacing: 1 },
+  input: { padding: 14, borderRadius: 10, backgroundColor: p.surface, color: p.text, borderWidth: 1, borderColor: p.border, fontSize: 14 },
+  totalBox: { marginTop: 16, padding: 16, backgroundColor: 'rgba(179,136,255,0.08)', borderRadius: 12, alignItems: 'center' },
+  totalLbl: { fontSize: 10, fontWeight: '900', color: '#b388ff', letterSpacing: 1 },
+  totalVal: { fontSize: 28, fontWeight: '900', color: p.text, marginTop: 4 },
+  totalSub: { fontSize: 10, color: p.textMuted, marginTop: 4 },
 });
