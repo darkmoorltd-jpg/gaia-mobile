@@ -499,7 +499,7 @@ export default function AdminFarmerReview() {
                   onChangeText={setReason}
                   multiline
                   placeholder="e.g. NIN photo illegible — please retake"
-                  placeholderTextColor={palette.textDim}
+                  placeholderTextColor="#888888"
                   style={styles.reasonInput}
                 />
               </>

@@ -252,7 +252,7 @@ export default function AdminFarmers() {
                     value={customReason}
                     onChangeText={setCustomReason}
                     placeholder="Type the reason..."
-                    placeholderTextColor={palette.textMuted}
+                    placeholderTextColor="#888888"
                     style={styles.reasonInput}
                   />
                 ) : null}
@@ -292,7 +292,7 @@ export default function AdminFarmers() {
             value={search}
             onChangeText={setSearch}
             placeholder="Search by name, state, phone..."
-            placeholderTextColor={palette.textMuted}
+            placeholderTextColor="#888888"
             style={styles.search}
           />
         </View>

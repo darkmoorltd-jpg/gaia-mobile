@@ -88,7 +88,7 @@ export default function AdminFarmerVerifications() {
       <View style={styles.searchWrap}>
         <TextInput value={search} onChangeText={setSearch}
           placeholder="Search name, phone, agent…"
-          placeholderTextColor="#666666"
+          placeholderTextColor="#888888"
           selectionColor="#00ff88"
           keyboardAppearance="dark"
           autoCapitalize="none"
@@ -178,7 +178,7 @@ const createStyles = (p: any) => StyleSheet.create({
   tabActive: { backgroundColor: p.neon, borderColor: p.neon },
   tabTxt: { fontSize: 9, fontWeight: '900', color: '#aaaaaa', letterSpacing: 0.5 },
   searchWrap: { paddingHorizontal: 20, marginBottom: 8 },
-  search: { padding: 14, borderRadius: 10, backgroundColor: '#000000', color: '#ffffff', borderWidth: 1.5, borderColor: 'rgba(0,255,136,0.35)', fontSize: 14, fontWeight: '600' },
+  search: { padding: 14, borderRadius: 10, backgroundColor: '#ffffff', color: '#000000', borderWidth: 1.5, borderColor: 'rgba(0,255,136,0.55)', fontSize: 14, fontWeight: '600' },
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
   empty: { fontSize: 13, color: '#999999', textAlign: 'center', paddingVertical: 40, fontStyle: 'italic' },
   card: { backgroundColor: p.surface, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: p.border, marginBottom: 10 },

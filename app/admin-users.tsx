@@ -473,9 +473,9 @@ export default function AdminUsers() {
         </View>
 
         <View style={styles.searchWrap}>
-          <TextInput value={search} onChangeText={setSearch}
+          <TextInput selectionColor="#00ff88" value={search} onChangeText={setSearch}
             placeholder="Search name, email, phone, state…"
-            placeholderTextColor={palette.textMuted}
+            placeholderTextColor="#888888"
             style={styles.search} autoCapitalize="none" />
         </View>
 
@@ -1073,7 +1073,7 @@ export default function AdminUsers() {
                             value={replyDraft[t.id] || ''}
                             onChangeText={(v) => setReplyDraft((d) => ({ ...d, [t.id]: v }))}
                             placeholder="Type a reply…"
-                            placeholderTextColor={palette.textMuted}
+                            placeholderTextColor="#888888"
                             style={[styles.search, { marginTop: 10 }]}
                             multiline
                           />
