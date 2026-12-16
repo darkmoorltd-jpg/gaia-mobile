@@ -209,7 +209,7 @@ export default function EarlyWarning() {
                 <Pressable onPress={() => router.push('/(tabs)/crops' as any)} style={styles.miniBtn}>
                   <Text style={styles.miniBtnText}>DIAGNOSE</Text>
                 </Pressable>
-                <Pressable onPress={() => router.push('/(tabs)/voice' as any)} style={styles.miniBtn}>
+                <Pressable onPress={() => router.push('/voice' as any)} style={styles.miniBtn}>
                   <Text style={styles.miniBtnText}>ASK GAIA</Text>
                 </Pressable>
                 <Pressable onPress={() => router.push('/marketplace' as any)} style={styles.miniBtn}>

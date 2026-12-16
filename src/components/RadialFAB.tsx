@@ -18,7 +18,7 @@ const SPOKES: Spoke[] = [
   { emoji: '\uD83C\uDF3F', label: 'Crops',  route: '/(tabs)/crops',      color: '#00c853' },
   { emoji: '\uD83C\uDFE0', label: 'Soil',   route: '/(tabs)/soil',       color: '#8d6e63' },
   { emoji: '\uD83D\uDC04', label: 'Animal', route: '/(tabs)/livestock',  color: '#7c4dff' },
-  { emoji: '\uD83C\uDFA4', label: 'Voice',  route: '/(tabs)/voice',      color: '#00bcd4' },
+  { emoji: '\uD83C\uDFA4', label: 'Voice',  route: '/voice',      color: '#00bcd4' },
 ];
 
 export default function RadialFAB() {
