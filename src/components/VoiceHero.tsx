@@ -1,87 +1,112 @@
-// src/components/VoiceHero.tsx
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import VoiceOrb from './VoiceOrb';
-import { VoicePalette, VoiceState } from '../theme/voiceTheme';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator, Animated, Easing } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import type { VoiceState, VoicePalette } from '../theme/voiceTheme';
 
-export default function VoiceHero({
-  state,
-  active,
-  theme,
-  statusLabel,
-  onMicPress,
-  lastUser,
-  lastAssistant,
-}: {
+interface Props {
   state: VoiceState;
   active: boolean;
   theme: VoicePalette;
   statusLabel: string;
+  statusSub?: string;
   onMicPress: () => void;
-  lastUser?: string;
-  lastAssistant?: string;
-}) {
-  const orbState: VoiceState = active ? state : 'idle';
+}
+
+export default function VoiceHero({ state, active, theme, statusLabel, statusSub }: Props) {
+  const rotate1 = useRef(new Animated.Value(0)).current;
+  const rotate2 = useRef(new Animated.Value(0)).current;
+  const pulse = useRef(new Animated.Value(1)).current;
+
+  const color =
+    state === 'thinking' ? theme.thinkingColor :
+    state === 'speaking' ? theme.speakingColor :
+    theme.listeningColor;
+
+  // Orbital ring rotation — continuous while active
+  useEffect(() => {
+    if (!active) return;
+    const a1 = Animated.loop(Animated.timing(rotate1, {
+      toValue: 1, duration: 10000, easing: Easing.linear, useNativeDriver: true,
+    }));
+    const a2 = Animated.loop(Animated.timing(rotate2, {
+      toValue: 1, duration: 14000, easing: Easing.linear, useNativeDriver: true,
+    }));
+    a1.start(); a2.start();
+    return () => { a1.stop(); a2.stop(); };
+  }, [active, rotate1, rotate2]);
+
+  // Listening pulse
+  useEffect(() => {
+    if (state !== 'listening') { pulse.setValue(1); return; }
+    const p = Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 1.06, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+      Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+    ]));
+    p.start();
+    return () => p.stop();
+  }, [state, pulse]);
+
+  const rot1 = rotate1.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
+  const rot2 = rotate2.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '-360deg'] });
 
   return (
     <View style={styles.wrap}>
-      <VoiceOrb state={orbState} theme={theme} onPress={onMicPress} />
+      <Animated.View style={[styles.orb, { transform: [{ scale: state === 'listening' ? pulse : 1 }] }]}>
+        <View style={[styles.ringOuter, { borderColor: color + '20' }]} />
+        <View style={[styles.ringMid, { borderColor: color + '3a' }]} />
 
-      <Text style={[styles.title, { color: theme.ink }]}>{statusLabel}</Text>
-      <Text style={[styles.sub, { color: theme.muted }]}>
-        {active
-          ? 'Speak naturally. Say "thank you", "goodbye", or "stop" to end.'
-          : 'Tap the orb to start a hands-free conversation with GAIA.'}
-      </Text>
+        <Animated.View style={[styles.orbit, { transform: [{ rotate: rot1 }] }]}>
+          <View style={[styles.orbitRing, { borderColor: color + '66' }]} />
+          <View style={[styles.orbitDot, { backgroundColor: color, top: 4, left: '50%', marginLeft: -4 }]} />
+        </Animated.View>
 
-      {lastUser ? (
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: theme.surface, borderColor: theme.border },
-          ]}
-        >
-          <Text style={[styles.lbl, { color: theme.accent }]}>YOU</Text>
-          <Text style={[styles.txt, { color: theme.ink }]}>{lastUser}</Text>
+        <Animated.View style={[styles.orbit, { transform: [{ rotate: rot2 }] }]}>
+          <View style={[styles.orbitRing2, { borderColor: color + '44' }]} />
+          <View style={[styles.orbitDot, { backgroundColor: color + 'dd', bottom: 8, right: 14 }]} />
+        </Animated.View>
+
+        <View style={[styles.core, { borderColor: color, backgroundColor: theme.surface }]}>
+          {state === 'speaking' ? (
+            <View style={styles.waveInline}>
+              {Array.from({ length: 9 }).map((_, i) => (
+                <View key={i} style={[styles.waveInlineBar, {
+                  height: 10 + ((i * 3) % 30),
+                  backgroundColor: color,
+                }]} />
+              ))}
+            </View>
+          ) : state === 'thinking' ? (
+            <ActivityIndicator color={color} size="large" />
+          ) : (
+            <MaterialCommunityIcons name="leaf" size={54} color={color} />
+          )}
         </View>
-      ) : null}
+      </Animated.View>
 
-      {lastAssistant ? (
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: theme.surface,
-              borderColor:
-                orbState === 'speaking' ? theme.speakingColor : theme.border,
-            },
-          ]}
-        >
-          <Text style={[styles.lbl, { color: theme.accent }]}>GAIA</Text>
-          <Text style={[styles.txt, { color: theme.ink }]}>{lastAssistant}</Text>
-        </View>
-      ) : null}
+      <Text style={[styles.status, { color: theme.ink }]}>{statusLabel}</Text>
+      {statusSub ? <Text style={[styles.statusSub, { color: theme.muted }]}>{statusSub}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', paddingHorizontal: 20, paddingVertical: 16 },
-  title: { fontSize: 22, fontWeight: '900', marginTop: 12 },
-  sub: {
-    fontSize: 12,
-    textAlign: 'center',
-    marginTop: 6,
-    lineHeight: 18,
-    paddingHorizontal: 16,
+  wrap: { alignItems: 'center', justifyContent: 'center', paddingVertical: 20 },
+  orb: { width: 230, height: 230, alignItems: 'center', justifyContent: 'center' },
+  ringOuter: { position: 'absolute', width: 230, height: 230, borderRadius: 115, borderWidth: 1 },
+  ringMid: { position: 'absolute', width: 200, height: 200, borderRadius: 100, borderWidth: 2 },
+  orbit: { position: 'absolute', width: 195, height: 195, alignItems: 'center', justifyContent: 'center' },
+  orbitRing: { position: 'absolute', width: 195, height: 195, borderRadius: 97, borderWidth: 1 },
+  orbitRing2: { position: 'absolute', width: 175, height: 175, borderRadius: 87, borderWidth: 1 },
+  orbitDot: { position: 'absolute', width: 8, height: 8, borderRadius: 4 },
+  core: {
+    width: 156, height: 156, borderRadius: 78,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 3,
+    shadowOpacity: 0.5, shadowRadius: 24,
+    shadowOffset: { width: 0, height: 0 }, elevation: 10,
   },
-  card: {
-    width: '100%',
-    padding: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    marginTop: 12,
-  },
-  lbl: { fontSize: 10, fontWeight: '900', letterSpacing: 1, marginBottom: 4 },
-  txt: { fontSize: 13, lineHeight: 19 },
+  status: { fontSize: 20, fontWeight: '900', marginTop: 22, letterSpacing: 0.4 },
+  statusSub: { fontSize: 13, marginTop: 6, textAlign: 'center', paddingHorizontal: 30 },
+  waveInline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  waveInlineBar: { width: 4, borderRadius: 2 },
 });

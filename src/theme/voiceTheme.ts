@@ -1,96 +1,86 @@
-// src/theme/voiceTheme.ts
-// Dark/Light theme for the GAIA Agronomist experience.
-
 export type ThemeMode = 'dark' | 'light';
 export type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking';
 
-export type VoicePalette = {
+export interface VoicePalette {
   mode: ThemeMode;
   bg: string;
   surface: string;
   surfaceElevated: string;
-  heroBg: string;
-  heroGlow: string;
+  border: string;
   ink: string;
   inkInverse: string;
   muted: string;
-  border: string;
   accent: string;
   accentDeep: string;
   accentSoftBg: string;
+  danger: string;
   userBubble: string;
   userBubbleBorder: string;
   userBubbleText: string;
   assistantBubble: string;
-  danger: string;
-  warningBg: string;
-  warningText: string;
-  modalBackdrop: string;
+  heroBg: string;
+  heroGlow: string;
   listeningColor: string;
   thinkingColor: string;
   speakingColor: string;
-};
-
-export const DARK_VOICE: VoicePalette = {
-  mode: 'dark',
-  bg: '#020604',
-  surface: '#08130F',
-  surfaceElevated: '#09291B',
-  heroBg: '#073D27',
-  heroGlow: '#00FF88',
-  ink: '#F1FFF7',
-  inkInverse: '#02150B',
-  muted: '#91A69A',
-  border: '#123D2B',
-  accent: '#00FF88',
-  accentDeep: '#00D979',
-  accentSoftBg: '#06130C',
-  userBubble: '#063D27',
-  userBubbleBorder: '#087A48',
-  userBubbleText: '#F1FFF7',
-  assistantBubble: '#08130F',
-  danger: '#FF5C5C',
-  warningBg: '#2B2410',
-  warningText: '#E9D9A8',
-  modalBackdrop: 'rgba(0, 8, 4, 0.78)',
-  listeningColor: '#00FF88',
-  thinkingColor: '#00C8E6',
-  speakingColor: '#F5B82E',
-};
-
-export const LIGHT_VOICE: VoicePalette = {
-  mode: 'light',
-  bg: '#F6FAF7',
-  surface: '#FFFFFF',
-  surfaceElevated: '#EAF6EF',
-  heroBg: '#DFF4E8',
-  heroGlow: '#10B96B',
-  ink: '#0D2418',
-  inkInverse: '#FFFFFF',
-  muted: '#587063',
-  border: '#D2E5DA',
-  accent: '#00A859',
-  accentDeep: '#008B4A',
-  accentSoftBg: '#EBF7F0',
-  userBubble: '#DCF5E7',
-  userBubbleBorder: '#8CD3AC',
-  userBubbleText: '#0D2418',
-  assistantBubble: '#FFFFFF',
-  danger: '#D9383A',
-  warningBg: '#FFF6DB',
-  warningText: '#6E5209',
-  modalBackdrop: 'rgba(13, 36, 24, 0.45)',
-  listeningColor: '#00A859',
-  thinkingColor: '#0284C7',
-  speakingColor: '#D98A00',
-};
-
-export function getVoicePalette(mode: ThemeMode): VoicePalette {
-  return mode === 'dark' ? DARK_VOICE : LIGHT_VOICE;
+  modalBackdrop: string;
+  warningBg: string;
+  warningText: string;
 }
 
-export function stateColor(state: VoiceState, palette: VoicePalette): string {
-  if (state === 'thinking') return palette.thinkingColor;
-  if (state === 'speaking') return palette.speakingColor;
-  return palette.listeningColor;
+export function getVoicePalette(mode: ThemeMode): VoicePalette {
+  if (mode === 'light') {
+    return {
+      mode: 'light',
+      bg: '#f4f7f5',
+      surface: '#ffffff',
+      surfaceElevated: '#f0f7f2',
+      border: '#d7e2dc',
+      ink: '#0b1a10',
+      inkInverse: '#ffffff',
+      muted: '#5b6f64',
+      accent: '#00a05a',
+      accentDeep: '#007a45',
+      accentSoftBg: 'rgba(0,160,90,0.08)',
+      danger: '#d92c3e',
+      userBubble: '#dcf3e6',
+      userBubbleBorder: '#b0e0c5',
+      userBubbleText: '#0b1a10',
+      assistantBubble: '#ffffff',
+      heroBg: '#e9f4ee',
+      heroGlow: '#00a05a',
+      listeningColor: '#00a05a',
+      thinkingColor: '#c07a00',
+      speakingColor: '#b88900',
+      modalBackdrop: 'rgba(0,0,0,0.4)',
+      warningBg: '#fdf6e3',
+      warningText: '#7a5a00',
+    };
+  }
+  return {
+    mode: 'dark',
+    bg: '#060B18',
+    surface: '#0F1419',
+    surfaceElevated: '#1A2028',
+    border: 'rgba(255,255,255,0.08)',
+    ink: '#ffffff',
+    inkInverse: '#000000',
+    muted: '#8899a6',
+    accent: '#00ff88',
+    accentDeep: '#00b45f',
+    accentSoftBg: 'rgba(0,255,136,0.10)',
+    danger: '#ff3b5c',
+    userBubble: '#00ff88',
+    userBubbleBorder: '#00cc6a',
+    userBubbleText: '#000000',
+    assistantBubble: '#1A2028',
+    heroBg: 'rgba(0,255,136,0.06)',
+    heroGlow: '#00ff88',
+    listeningColor: '#00ff88',
+    thinkingColor: '#00d977',
+    speakingColor: '#ffd700',
+    modalBackdrop: 'rgba(0,0,0,0.75)',
+    warningBg: 'rgba(255,179,0,0.12)',
+    warningText: '#ffb300',
+  };
 }
