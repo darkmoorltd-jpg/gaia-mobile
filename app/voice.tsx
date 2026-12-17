@@ -285,6 +285,8 @@ function Voice() {
   const [muted, setMuted] = useState(false);
   const [autoContinue, setAutoContinue] = useState(true);
   const [interruptEnabled, setInterruptEnabled] = useState(true);
+  const [knowledgeEnabled, setKnowledgeEnabled] = useState(false);
+  const [lastCitations, setLastCitations] = useState<any[]>([]);
   const [voiceSpeed, setVoiceSpeed] = useState<'slow'|'normal'|'fast'>('normal');
 
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
@@ -372,12 +374,34 @@ function Voice() {
     const t = session?.access_token;
     if (!t) return '';
     try {
+      // ── If knowledge mode is on, try RAG first ──
+      if (knowledgeEnabled) {
+        try {
+          const kr = await fetch(API_BASE + '/knowledge/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+            body: JSON.stringify({ question, top_k: 6 }),
+          });
+          if (kr.ok) {
+            const kd = await kr.json();
+            if (kd.found > 0 && kd.answer) {
+              setLastCitations(kd.citations || []);
+              return kd.answer + (kd.citations?.length
+                ? '\n\n_Sources: ' + kd.citations.map((c: any) => `[${c.id}] ${c.document_title}${c.page ? ' p.' + c.page : ''}`).join(' · ') + '_'
+                : '');
+            }
+          }
+        } catch (ke) { console.log('knowledge lookup failed', ke); }
+        // Fall through to normal chat if RAG found nothing
+      }
+
+      setLastCitations([]);
       const history = msgRef.current.slice(-MAX_HISTORY_SENT).map(m=>({ role: m.role, content: m.content }));
       const r = await fetch(API_BASE + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
         body: JSON.stringify({
-          language: lang || voiceLang || resolveLanguage(question || ''),  // ← uses lang arg
+          language: lang || voiceLang || resolveLanguage(question || ''),
           message: question,
           history,
         }),
@@ -591,6 +615,10 @@ function Voice() {
               <Text style={[styles.chatEmptySub,{color:theme.muted}]}>
                 I'm GAIA, your AI Agronomist.{'\n'}How can I help you today?
               </Text>
+              <Pressable onPress={()=>router.push('/knowledge' as any)} style={{marginTop:12,paddingHorizontal:14,paddingVertical:8,borderRadius:10,borderWidth:1,borderColor:theme.accent,flexDirection:'row',alignItems:'center',gap:6}}>
+                <MaterialCommunityIcons name="book-open-variant" size={14} color={theme.accent} />
+                <Text style={{fontSize:11,fontWeight:'800',color:theme.accent}}>Open Knowledge Centre</Text>
+              </Pressable>
               <Pressable onPress={()=>setInput('What is the best fertilizer for tomatoes in Rivers State?')}
                 style={[styles.chatSuggest,{backgroundColor:theme.surface,borderColor:theme.border}]}>
                 <Text style={[styles.chatSuggestTxt,{color:theme.ink}]}>What is the best fertilizer for tomatoes?</Text>
@@ -619,9 +647,17 @@ function Voice() {
         </ScrollView>
 
         <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}>
+          {knowledgeEnabled || lastCitations.length > 0 ? (
+            <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',paddingHorizontal:16,paddingBottom:6,gap:8}}>
+              <Pressable onPress={()=>setKnowledgeEnabled(v=>!v)} style={{flexDirection:'row',alignItems:'center',gap:6,paddingHorizontal:10,paddingVertical:5,borderRadius:12,backgroundColor:knowledgeEnabled?theme.accentSoftBg:'transparent',borderWidth:1,borderColor:knowledgeEnabled?theme.accent:theme.border}}>
+                <MaterialCommunityIcons name="database" size={12} color={knowledgeEnabled?theme.accent:theme.muted} />
+                <Text style={{fontSize:10,fontWeight:'800',color:knowledgeEnabled?theme.accent:theme.muted}}>{knowledgeEnabled?'Knowledge ON':'Knowledge OFF'}</Text>
+              </Pressable>
+            </View>
+          ) : null}
           <View style={[styles.composerWrap,{backgroundColor:theme.bg}]}>
-            <Pressable onPress={()=>setScreen('history')} style={[styles.attachBtn,{backgroundColor:theme.surface,borderColor:theme.border}]}>
-              <Ionicons name="add" size={22} color={theme.accent} />
+            <Pressable onPress={()=>router.push('/knowledge/upload' as any)} style={[styles.attachBtn,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+              <Ionicons name="document-attach-outline" size={20} color={theme.accent} />
             </Pressable>
             <TextInput value={input} onChangeText={setInput}
               placeholder="Ask GAIA anything..." placeholderTextColor={theme.muted}
