@@ -71,10 +71,18 @@ export default function KnowledgeHome() {
 
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
           <Pressable onPress={() => router.push('/knowledge/ask' as any)} style={[styles.halfBtn, { backgroundColor: '#3b82f6' }]}>
-            <Text style={styles.halfBtnTxt}>💬 ASK QUESTIONS</Text>
+            <Text style={styles.halfBtnTxt}>💬 ASK</Text>
           </Pressable>
           <Pressable onPress={() => router.push('/knowledge/documents' as any)} style={[styles.halfBtn, { backgroundColor: palette.neon }]}>
-            <Text style={[styles.halfBtnTxt, { color: '#000' }]}>📄 ALL DOCS</Text>
+            <Text style={[styles.halfBtnTxt, { color: '#000' }]}>📄 DOCS</Text>
+          </Pressable>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+          <Pressable onPress={() => router.push('/knowledge/collections' as any)} style={[styles.halfBtn, { backgroundColor: '#b388ff' }]}>
+            <Text style={styles.halfBtnTxt}>📁 COLLECTIONS</Text>
+          </Pressable>
+          <Pressable onPress={() => router.push('/knowledge/compare' as any)} style={[styles.halfBtn, { backgroundColor: '#ffb300' }]}>
+            <Text style={[styles.halfBtnTxt, { color: '#000' }]}>⚖️ COMPARE</Text>
           </Pressable>
         </View>
 

@@ -97,6 +97,9 @@ export default function DocumentDetail() {
           </Pressable>
         ) : null}
 
+        <Pressable onPress={() => router.push(`/knowledge/graph?doc_id=${doc.id}` as any)} style={[styles.retryBtn, { backgroundColor: '#b388ff' }]}>
+          <Text style={styles.retryBtnTxt}>🕸️ EXTRACT ENTITIES + GRAPH</Text>
+        </Pressable>
         <Pressable onPress={remove} style={styles.deleteBtn}>
           <Text style={styles.deleteBtnTxt}>DELETE DOCUMENT</Text>
         </Pressable>
