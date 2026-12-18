@@ -10,6 +10,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync, createAudioPlayer } from 'expo-audio';
 import { useTheme, spacing, radius, typography } from 'src/theme';
+import { GaiaThemeMode, GAIA_PALETTES } from 'src/theme/gaiaTheme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 

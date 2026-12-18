@@ -98,3 +98,5 @@ export function useSyncTheme() {
     setTheme(effective);
   }, [mode, loaded, system, setTheme]);
 }
+
+export * from './gaiaTheme';
