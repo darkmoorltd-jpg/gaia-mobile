@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, Alert, ActivityIndicator, Linking } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useTheme } from 'src/theme';
+import { useGaiaMode, useGaiaPalette } from 'src/store/gaiaTheme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { blockUser, listBlockedIds } from 'src/utils/friends';
@@ -9,7 +10,8 @@ import { blockUser, listBlockedIds } from 'src/utils/friends';
 export default function ChatInfo() {
   const router = useRouter();
   const { uid } = useLocalSearchParams<{ uid: string }>();
-  const { palette } = useTheme();
+  const _gaiaMode = useGaiaMode();
+  const palette = useGaiaPalette();
   const styles = createStyles(palette);
   const user = useAuth((s) => s.user);
   const [profile, setProfile] = useState<any>(null);
@@ -125,7 +127,7 @@ export default function ChatInfo() {
           {profile?.primary_crops ? <Text style={styles.meta}>Grows: {profile.primary_crops}</Text> : null}
         </View>
 
-        <View styleRow={styles.action}>
+        <View style={styles.action}>
           {profile?.phone ? (
             <Pressable onPress={() => Linking.openURL('tel:' + profile.phone)} style={styles.actionBtn}>
               <Text style={styles.actionTxt}>Call</Text>

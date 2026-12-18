@@ -44,6 +44,11 @@ export const GAIA_PALETTES: Record<GaiaThemeMode, GaiaPalette> = {
     danger: '#EF4444',
     callBgStart: '#0EA5E9',
     callBgEnd: '#15803D',
+    obsidian: '#F4FBF5',
+    abyss: '#F4FBF5',
+    neon: '#16A34A',
+    neonSoft: 'rgba(22, 163, 74, 0.14)',
+    warning: '#FFB300',
   },
   dark: {
     mode: 'dark',
@@ -64,6 +69,11 @@ export const GAIA_PALETTES: Record<GaiaThemeMode, GaiaPalette> = {
     danger: '#EF4444',
     callBgStart: '#052E16',
     callBgEnd: '#020617',
+    obsidian: '#060D09',
+    abyss: '#060D09',
+    neon: '#22C55E',
+    neonSoft: 'rgba(34, 197, 94, 0.16)',
+    warning: '#FFB300',
   },
 };
 

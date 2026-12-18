@@ -100,3 +100,5 @@ export function useSyncTheme() {
 }
 
 export * from './gaiaTheme';
+
+export { useGaiaThemeStore, useGaiaMode, useGaiaPalette, useGaiaToggle } from '../store/gaiaTheme';

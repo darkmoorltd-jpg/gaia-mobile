@@ -10,6 +10,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync, createAudioPlayer } from 'expo-audio';
 import { useTheme, spacing, radius, typography } from 'src/theme';
+import { useGaiaMode, useGaiaPalette } from 'src/store/gaiaTheme';
 import { GaiaThemeMode, GAIA_PALETTES } from 'src/theme/gaiaTheme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
@@ -64,7 +65,9 @@ function dayLabel(iso: string) {
 export default function ChatRoom() {
   const router = useRouter();
   const { uid, room, group } = useLocalSearchParams<{ uid?: string; room?: string; group?: string }>();
-  const { palette } = useTheme();
+  const _gaiaMode = useGaiaMode();
+  const _gaiaPalette = useGaiaPalette();
+  const palette = _gaiaPalette;  // legacy fields still work via gaiaTheme aliases
   const styles = createStyles(palette);
   const user = useAuth((s) => s.user);
 

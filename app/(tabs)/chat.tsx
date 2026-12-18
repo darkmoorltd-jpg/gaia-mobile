@@ -6,6 +6,7 @@ import {
 import { useRouter, useFocusEffect } from 'expo-router';
 import { spacing, radius } from 'src/theme';
 import { GaiaThemeMode, GAIA_PALETTES } from 'src/theme/gaiaTheme';
+import { useGaiaMode, useGaiaPalette, useGaiaToggle, useGaiaThemeStore } from 'src/store/gaiaTheme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 
@@ -44,8 +45,11 @@ export default function Chat() {
   const router = useRouter();
   const user = useAuth((s) => s.user);
 
-  const [mode, setMode] = useState<GaiaThemeMode>('dark');
-  const palette = GAIA_PALETTES[mode];
+  const mode = useGaiaMode();
+  const palette = useGaiaPalette();
+  const toggle = useGaiaToggle();
+  // Hydrate persisted theme on first mount
+  useGaiaThemeStore.getState().hydrate();
   const styles = useMemo(() => createChatStyles(palette), [palette]);
 
   const [threads, setThreads] = useState<ChatThread[]>([]);
@@ -145,7 +149,7 @@ export default function Chat() {
             </View>
           </View>
           <View style={styles.actions}>
-            <Pressable onPress={() => setMode((m) => (m === 'dark' ? 'light' : 'dark'))} style={styles.pillBtn}>
+            <Pressable onPress={toggle} style={styles.pillBtn}>
               <Text style={styles.pillBtnText}>{mode === 'dark' ? '☀ Light' : '🌙 Dark'}</Text>
             </Pressable>
             <Pressable onPress={() => router.push('/friend-requests' as any)} style={styles.iconBtn}>
