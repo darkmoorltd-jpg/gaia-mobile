@@ -71,6 +71,7 @@ const SECTIONS: Section[] = [
       { label: 'Certify Organic Seller', route: '/organic-certification' },
       { label: 'Seller Verification', route: '/admin-seller-verify' },
       { label: 'Disputes', route: '/admin-disputes' },
+      { label: 'Outbreak Control', route: '/admin-outbreak' },
       { label: 'Ministry Access', route: '/admin-ministry-access' },
       { label: 'Ministry Users', route: '/admin-ministry-users' },
       { label: 'Farmer Verifications', route: '/admin-farmer-verifications' },

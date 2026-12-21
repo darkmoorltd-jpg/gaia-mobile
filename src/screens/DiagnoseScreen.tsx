@@ -9,6 +9,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme, typography, spacing, radius } from '../theme';
 import { useAuth } from '../store/auth';
+import { STATE_TO_REGION_CODE } from '../utils/regionCodes';
 import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
@@ -185,6 +186,23 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [viewTag, setViewTag] = useState<'upper_blade'|'underside_shade'|'stalk_split'|'root_washed'>('upper_blade');
   const [growthStage, setGrowthStage] = useState<'VE_V3'|'V4_V8'|'VT_R1'|'R2_R5'|'R6_STORAGE'>('V4_V8');
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
+  const [regionCode, setRegionCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      if (!user?.id) return;
+      try {
+        const { data } = await supabase
+          .from('user_profiles')
+          .select('state')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (data?.state && STATE_TO_REGION_CODE[data.state]) {
+          setRegionCode(STATE_TO_REGION_CODE[data.state]);
+        }
+      } catch {}
+    })();
+  }, [user?.id]);
   const [confettiFire, setConfettiFire] = React.useState(false);
   React.useEffect(() => { primeSounds(); }, []);
 
@@ -283,7 +301,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
         console.warn('[diagnose] on-device threw — falling back to server', e);
       }
       if (!res || !res.recommendations) {
-        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label, viewTag, growthStage });
+        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label, viewTag, growthStage, regionCode });
       }
 
       // L6: clamp confidence — single upper-leaf view capped at 70%
@@ -307,6 +325,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           follow_up_of: followUpOf,
           view_tag: viewTag,
           growth_stage: growthStage,
+          region_code: regionCode,
         });
         if (sid) setScanId(sid);
         setFollowUpOf(null);
