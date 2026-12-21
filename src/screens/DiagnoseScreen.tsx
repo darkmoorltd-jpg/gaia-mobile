@@ -11,6 +11,8 @@ import { useTheme, typography, spacing, radius } from '../theme';
 import { useAuth } from '../store/auth';
 import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
+import { qualityCheck } from '../api/quality';
+import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
 import { getSession, runModel, softmax, imageUriToTensor, ensureModel, getLabels } from '../utils/onDeviceModel';
 import ConfettiBurst from '../components/ConfettiBurst';
@@ -260,6 +262,16 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       const token = session?.access_token ?? '';
       if (!token) throw new Error(t('diagnose.sessionExpired'));      let res: any = null;
 
+      // L1: quality gate — blocks bad photos before spending a scan
+      {
+        const qc = await qualityCheck(imageUri, token);
+        if (!qc.ok) {
+          setError(qc.reason || 'Photo did not pass quality check');
+          setLoading(false);
+          return;
+        }
+      }
+
       // Try on-device first — any failure is silent, we fall back to server
       try {
         const od = await onDeviceDiagnose(imageUri, selected.key);
@@ -268,9 +280,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
         console.warn('[diagnose] on-device threw — falling back to server', e);
       }
       if (!res || !res.recommendations) {
-        res = await diagnose(imageUri, selected.key, token);
+        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label });
       }
 
+      // L6: clamp confidence — single upper-leaf view capped at 70%
+      const clamp = applyClamp(res.top?.confidence || 0, 'upper_blade');
+      res = { ...res, top: { ...res.top, confidence: clamp.clamped },
+              confidenceClamped: clamp.wasClamped, clampReason: clamp.reason,
+              needsRetake: clamp.needsRetake, retakePrompt: clamp.retakePrompt };
       setResult(res);
 
       // Persist to scan_history (non-blocking)

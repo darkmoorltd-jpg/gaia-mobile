@@ -41,6 +41,7 @@ export async function diagnose(
   imageUri: string,
   modelKey: string,
   token: string,
+  opts?: { growthStage?: string; viewTag?: string; cropHint?: string; regionCode?: string },
   context: DiagnoseContext = {},
 ): Promise<DiagnosisResult> {
   if (!token) throw new DiagnosisError('Not authenticated', 401);
