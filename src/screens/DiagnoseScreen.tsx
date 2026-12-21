@@ -182,6 +182,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   }, []);
   const [result, setResult] = useState<any | null>(null);
   const [scanId, setScanId] = useState<string | null>(null);
+  const [viewTag, setViewTag] = useState<'upper_blade'|'underside_shade'|'stalk_split'|'root_washed'>('upper_blade');
+  const [growthStage, setGrowthStage] = useState<'VE_V3'|'V4_V8'|'VT_R1'|'R2_R5'|'R6_STORAGE'>('V4_V8');
+  const [followUpOf, setFollowUpOf] = useState<string | null>(null);
   const [confettiFire, setConfettiFire] = React.useState(false);
   React.useEffect(() => { primeSounds(); }, []);
 
@@ -280,11 +283,11 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
         console.warn('[diagnose] on-device threw — falling back to server', e);
       }
       if (!res || !res.recommendations) {
-        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label });
+        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label, viewTag, growthStage });
       }
 
       // L6: clamp confidence — single upper-leaf view capped at 70%
-      const clamp = applyClamp(res.top?.confidence || 0, 'upper_blade');
+      const clamp = applyClamp(res.top?.confidence || 0, viewTag as any);
       res = { ...res, top: { ...res.top, confidence: clamp.clamped },
               confidenceClamped: clamp.wasClamped, clampReason: clamp.reason,
               needsRetake: clamp.needsRetake, retakePrompt: clamp.retakePrompt };
@@ -301,9 +304,12 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           image_uri: imageUri,
           on_device: (res.model || '').toLowerCase().includes('on-device'),
           inference_ms: res.processingMs || 0,
-          follow_up_of: null,
+          follow_up_of: followUpOf,
+          view_tag: viewTag,
+          growth_stage: growthStage,
         });
         if (sid) setScanId(sid);
+        setFollowUpOf(null);
       } catch (e) {
         console.warn('[diagnose] scan log failed', e);
       }
@@ -344,7 +350,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           <ConfettiBurst fire={confettiFire} origin="top" />
           <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)'] as any} style={styles.overlay}>
             <ScrollView contentContainerStyle={styles.scroll}>
-              <Pressable onPress={() => setResult(null)}>
+              <Pressable onPress={() => { setResult(null); setFollowUpOf(null); }}>
                 <Text style={styles.back}>NEW SCAN</Text>
               </Pressable>
 
@@ -355,6 +361,44 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                   {typeof top?.confidence === 'number' ? top.confidence.toFixed(1) : '0'}% CONFIDENCE
                 </Text>
               </LinearGradient>
+
+              {result.confidenceClamped ? (
+                <View style={{ marginBottom: 16, padding: 14, borderRadius: 12, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300' }}>
+                  <Text style={{ fontSize: 12, fontWeight: '900', color: '#ffb300', letterSpacing: 1, marginBottom: 8 }}>
+                    ⚠ CONFIDENCE CAPPED AT {typeof result.top?.confidence === 'number' ? result.top.confidence.toFixed(0) : '70'}%
+                  </Text>
+                  {result.clampReason ? (
+                    <Text style={{ fontSize: 12, color: '#fff', lineHeight: 18, marginBottom: 8 }}>
+                      {result.clampReason}
+                    </Text>
+                  ) : null}
+                  {result.retakePrompt ? (
+                    <Text style={{ fontSize: 11, color: '#ffb300', fontStyle: 'italic', marginBottom: 12 }}>
+                      {result.retakePrompt}
+                    </Text>
+                  ) : null}
+                  <Pressable
+                    onPress={() => {
+                      const prevId = scanId;
+                      setResult(null);
+                      setImageUri(null);
+                      setScanId(null);
+                      setFollowUpOf(prevId);
+                      // Auto-switch view tag based on retake suggestion
+                      const p = (result.retakePrompt || '').toLowerCase();
+                      if (p.includes('underside')) setViewTag('underside_shade');
+                      else if (p.includes('stalk')) setViewTag('stalk_split');
+                      else if (p.includes('root')) setViewTag('root_washed');
+                    }}
+                    style={{ paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, backgroundColor: '#ffb300', alignItems: 'center' }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: '900', color: '#000', letterSpacing: 1 }}>
+                      RETAKE WITH RECOMMENDED VIEW
+                    </Text>
+                  </Pressable>
+                </View>
+              ) : null}
+
 
               <Text style={styles.sectionLabel}>ALL PREDICTIONS</Text>
               {(result.predictions || []).slice(0, 8).map((p: any, i: number) => (
@@ -414,6 +458,64 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               <Text style={styles.selectorLabel}>{selected.label}</Text>
               <Text style={styles.selectorCaret}>v</Text>
             </Pressable>
+        <Text style={styles.sectionLabel}>VIEW TAG</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+          {[
+            { k: 'upper_blade', l: 'Upper Leaf' },
+            { k: 'underside_shade', l: 'Underside' },
+            { k: 'stalk_split', l: 'Stalk Split' },
+            { k: 'root_washed', l: 'Root Wash' },
+          ].map((v) => (
+            <Pressable
+              key={v.k}
+              onPress={() => setViewTag(v.k as any)}
+              style={{
+                width: '48%',
+                padding: 11,
+                borderRadius: 10,
+                alignItems: 'center',
+                backgroundColor: viewTag === v.k ? palette.neon : 'rgba(0,0,0,0.55)',
+                borderWidth: 1,
+                borderColor: viewTag === v.k ? palette.neon : palette.border,
+              }}
+            >
+              <Text style={{
+                fontSize: 11, fontWeight: '900',
+                color: viewTag === v.k ? palette.obsidian : '#fff',
+                letterSpacing: 0.5,
+              }}>{v.l}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Text style={styles.sectionLabel}>GROWTH STAGE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+          {[
+            { k: 'VE_V3', l: 'VE–V3' },
+            { k: 'V4_V8', l: 'V4–V8' },
+            { k: 'VT_R1', l: 'VT–R1' },
+            { k: 'R2_R5', l: 'R2–R5' },
+            { k: 'R6_STORAGE', l: 'R6' },
+          ].map((s) => (
+            <Pressable
+              key={s.k}
+              onPress={() => setGrowthStage(s.k as any)}
+              style={{
+                paddingHorizontal: 12, paddingVertical: 8,
+                borderRadius: 999,
+                backgroundColor: growthStage === s.k ? palette.neon : 'rgba(0,0,0,0.55)',
+                borderWidth: 1,
+                borderColor: growthStage === s.k ? palette.neon : palette.border,
+              }}
+            >
+              <Text style={{
+                fontSize: 11, fontWeight: '800',
+                color: growthStage === s.k ? palette.obsidian : '#fff',
+              }}>{s.l}</Text>
+            </Pressable>
+          ))}
+        </View>
+
 
             {imageUri ? (
               <View style={styles.previewBox}>
