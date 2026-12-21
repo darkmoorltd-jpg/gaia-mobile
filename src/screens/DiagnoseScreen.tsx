@@ -413,6 +413,134 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 </View>
               ))}
 
+              {result.l5_analysis && result.l5_analysis.differential ? (
+                <>
+                  <Text style={styles.sectionLabel}>L5 DEEPSEEK DIFFERENTIAL</Text>
+                  {result.l5_analysis.safety_flags && result.l5_analysis.safety_flags.length > 0 ? (
+                    <View style={{ marginBottom: 12 }}>
+                      {result.l5_analysis.safety_flags.map((flag, idx) => (
+                        <View
+                          key={idx}
+                          style={{
+                            padding: 12, borderRadius: 10, marginBottom: 6,
+                            backgroundColor: flag.severity === 'high' ? 'rgba(255,59,92,0.15)' :
+                                            flag.severity === 'medium' ? 'rgba(255,179,0,0.15)' :
+                                            'rgba(59,130,246,0.15)',
+                            borderWidth: 1,
+                            borderColor: flag.severity === 'high' ? '#ff3b5c' :
+                                        flag.severity === 'medium' ? '#ffb300' : '#3b82f6',
+                          }}
+                        >
+                          <Text style={{
+                            fontSize: 11, fontWeight: '900', letterSpacing: 1,
+                            color: flag.severity === 'high' ? '#ff3b5c' :
+                                   flag.severity === 'medium' ? '#ffb300' : '#3b82f6',
+                            marginBottom: 4,
+                          }}>
+                            ⚠ {String(flag.type || '').toUpperCase().replace('_', ' ')} · {String(flag.severity || '').toUpperCase()}
+                          </Text>
+                          <Text style={{ fontSize: 12, color: '#fff', lineHeight: 18 }}>
+                            {flag.message}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  ) : null}
+
+                  {result.l5_analysis.differential
+                    .filter((d) => d.evidence_for && d.evidence_for.length > 0)
+                    .slice(0, 4)
+                    .map((d, idx) => {
+                      const match = result.l5_analysis!.differential.find(
+                        (x) => x.card_id === result.l5_analysis!.best_candidate_id
+                      );
+                      const isBest = d.card_id === result.l5_analysis!.best_candidate_id;
+                      return (
+                        <View
+                          key={idx}
+                          style={{
+                            padding: 14, borderRadius: 12, marginBottom: 8,
+                            backgroundColor: isBest ? 'rgba(0,255,136,0.08)' : 'rgba(0,0,0,0.5)',
+                            borderWidth: 1,
+                            borderColor: isBest ? '#00ff88' : '#333',
+                          }}
+                        >
+                          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+                            <Text style={{
+                              fontSize: 13, fontWeight: '900', color: '#fff', flex: 1,
+                            }}>
+                              {d.card_id}
+                            </Text>
+                            <Text style={{
+                              fontSize: 13, fontWeight: '900',
+                              color: isBest ? '#00ff88' : '#8899a6',
+                            }}>
+                              {typeof d.match_score === 'number' ? `${d.match_score}%` : '—'}
+                            </Text>
+                          </View>
+
+                          {d.evidence_for && d.evidence_for.length > 0 ? (
+                            <>
+                              <Text style={{ fontSize: 10, fontWeight: '900', color: '#00ff88', letterSpacing: 1, marginBottom: 4 }}>
+                                ✓ EVIDENCE FOR
+                              </Text>
+                              {d.evidence_for.slice(0, 3).map((e, i) => (
+                                <Text key={i} style={{ fontSize: 11, color: '#e5e7eb', lineHeight: 16, marginBottom: 2 }}>
+                                  • {e}
+                                </Text>
+                              ))}
+                            </>
+                          ) : null}
+
+                          {d.evidence_against && d.evidence_against.length > 0 ? (
+                            <>
+                              <Text style={{ fontSize: 10, fontWeight: '900', color: '#ff3b5c', letterSpacing: 1, marginTop: 8, marginBottom: 4 }}>
+                                ✗ EVIDENCE AGAINST
+                              </Text>
+                              {d.evidence_against.slice(0, 2).map((e, i) => (
+                                <Text key={i} style={{ fontSize: 11, color: '#8899a6', lineHeight: 16, marginBottom: 2 }}>
+                                  • {e}
+                                </Text>
+                              ))}
+                            </>
+                          ) : null}
+                        </View>
+                      );
+                    })}
+
+                  {result.l5_analysis.reasoning ? (
+                    <View style={{
+                      padding: 14, borderRadius: 12, marginBottom: 12,
+                      backgroundColor: 'rgba(59,130,246,0.08)',
+                      borderWidth: 1, borderColor: 'rgba(59,130,246,0.3)',
+                    }}>
+                      <Text style={{ fontSize: 10, fontWeight: '900', color: '#3b82f6', letterSpacing: 1, marginBottom: 6 }}>
+                        L5 REASONING
+                      </Text>
+                      <Text style={{ fontSize: 12, color: '#e5e7eb', lineHeight: 18 }}>
+                        {result.l5_analysis.reasoning}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  {result.l5_analysis.lab_confirmation_required ? (
+                    <View style={{
+                      padding: 12, borderRadius: 10, marginBottom: 12,
+                      backgroundColor: 'rgba(255,179,0,0.15)',
+                      borderWidth: 1, borderColor: '#ffb300',
+                    }}>
+                      <Text style={{ fontSize: 11, fontWeight: '900', color: '#ffb300', letterSpacing: 1 }}>
+                        🧪 LAB CONFIRMATION RECOMMENDED
+                      </Text>
+                      <Text style={{ fontSize: 11, color: '#fff', marginTop: 4, lineHeight: 16 }}>
+                        Visual evidence alone is insufficient for a definitive diagnosis. Contact your nearest extension office for a sample test.
+                      </Text>
+                    </View>
+                  ) : null}
+                </>
+              ) : null}
+
+
               <Text style={styles.sectionLabel}>GAIA'S ACTION PLAN</Text>
               {result.recommendations ? (
                 <View style={styles.adviceCard}>

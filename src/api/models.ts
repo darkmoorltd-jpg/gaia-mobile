@@ -10,6 +10,30 @@ export interface Prediction {
   confidence: number;
 }
 
+export interface L5Evidence {
+  card_id: string;
+  evidence_for: string[];
+  evidence_against: string[];
+  match_score: number;
+}
+
+export interface L5SafetyFlag {
+  type: 'mycotoxin' | 'quarantine' | 'notifiable' | 'misdiagnosis_risk';
+  severity: 'low' | 'medium' | 'high';
+  message: string;
+}
+
+export interface L5Analysis {
+  differential: L5Evidence[];
+  best_candidate_id: string;
+  confidence_delta: number;
+  safety_flags: L5SafetyFlag[];
+  lab_confirmation_required: boolean;
+  reasoning: string;
+  model: string;
+  elapsed_ms: number;
+}
+
 export interface DiagnosisResult {
   predictions: Prediction[];
   top: Prediction;
@@ -19,6 +43,7 @@ export interface DiagnosisResult {
   gradcam_image?: string | null;
   top_class_index?: number;
   recommendations?: string | null;
+  l5_analysis?: L5Analysis;
 }
 
 export class DiagnosisError extends Error {
