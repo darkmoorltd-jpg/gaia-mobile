@@ -111,6 +111,12 @@ export default function QuickScanScreen() {
 
   const runAnalyze = async () => {
     if (!imageUri || !user) return;
+    // Client-side scan check — server is authoritative, but this saves Pl@ntNet quota
+    if (scansRemaining <= 0) {
+      setError('No scans left. Please buy more scans.');
+      setStage('error');
+      return;
+    }
     setStage('checking');
     setError('');
 
