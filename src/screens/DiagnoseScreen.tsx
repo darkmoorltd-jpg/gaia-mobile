@@ -93,7 +93,29 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [confettiFire, setConfettiFire] = React.useState(false);
   React.useEffect(() => { primeSounds(); }, []);
 
-  const [error, setError] = useState('');
+    const [error, setError] = useState('');
+
+  // Auto-start support — set by QuickScan bridge (auto-detected crop + image)
+  const autoCrop = (config as any).autoCrop;
+  const autoImage = (config as any).autoImage;
+  const autoStart = (config as any).autoStart;
+  const [autoTrigger, setAutoTrigger] = React.useState(false);
+  
+  React.useEffect(() => {
+    if (!autoStart || !autoCrop || !autoImage) return;
+    // Find matching option
+    const opt = config.options.find((o: any) => o.key === autoCrop);
+    if (opt) setSelected(opt);
+    setImageUri(autoImage);
+    // Trigger analyze after state settles
+    setTimeout(() => setAutoTrigger(true), 250);
+  }, []);
+  
+  React.useEffect(() => {
+    if (!autoTrigger || !imageUri) return;
+    setAutoTrigger(false);
+    analyze();
+  }, [autoTrigger, imageUri]);
   const cameraRef = useRef<CameraView>(null);
 
   // Load pest labels (102 class names) on mount
