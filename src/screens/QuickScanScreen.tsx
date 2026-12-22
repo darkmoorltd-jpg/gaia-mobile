@@ -11,6 +11,7 @@ import { useTheme } from '../theme';
 import { useAuth } from '../store/auth';
 import { supabase } from '../api/supabase';
 import { qualityCheck } from '../api/quality';
+import * as FileSystem from 'expo-file-system/legacy';
 
 type Stage =
   | 'camera'         // initial — camera open
@@ -132,30 +133,35 @@ export default function QuickScanScreen() {
 
       // ── L2 CROP IDENTIFICATION ──
       setStage('identifying');
-      const form = new FormData();
-      form.append('image', { uri: imageUri, name: 'photo.jpg', type: 'image/jpeg' } as any);
-      form.append('organ', 'auto');
+      // Expo SDK 56+ global fetch is expo/fetch; its FormData serializer rejects
+      // the RN { uri, name, type } part shape with
+      // "Unsupported FormDataPart implementation". Use native FileSystem upload.
+      const upload = await FileSystem.uploadAsync(
+        API_BASE + '/identify-crop',
+        imageUri,
+        {
+          httpMethod: 'POST',
+          uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+          fieldName: 'image',
+          mimeType: 'image/jpeg',
+          headers: { Authorization: 'Bearer ' + token },
+          parameters: { organ: 'auto' },
+        },
+      );
 
-      const resp = await fetch(API_BASE + '/identify-crop', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token },
-        body: form,
-      });
-
-      if (resp.status === 503) {
+      if (upload.status === 503) {
         // No PLANTNET_API_KEY — fall back to manual mode
         setStage('manual_pick');
         return;
       }
 
-      if (!resp.ok) {
-        const txt = await resp.text().catch(() => '');
-        setError('Identification failed: ' + (txt || 'HTTP ' + resp.status));
+      if (upload.status < 200 || upload.status >= 300) {
+        setError('Identification failed: ' + (upload.body || ('HTTP ' + upload.status)));
         setStage('error');
         return;
       }
 
-      const data = await resp.json();
+      const data = JSON.parse(upload.body);
 
       if (!data.ok || !data.is_plant) {
         setError(data.message || 'This does not look like a plant');

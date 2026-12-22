@@ -1,8 +1,4 @@
-// ============================================================
-// L1 QUALITY GATE — client
-// Calls /quality-check before the main /diagnose to save scans.
-// ============================================================
-
+import * as FileSystem from 'expo-file-system/legacy';
 import { DiagnosisError } from './models';
 import type { QualityCheckResult } from '../utils/cascadePolicy';
 
@@ -25,41 +21,36 @@ export async function qualityCheck(
   token: string,
 ): Promise<QualityCheckResult> {
   try {
-    const form = new FormData();
-    form.append('image', {
-      uri: imageUri,
-      name: 'photo.jpg',
-      type: 'image/jpeg',
-    } as any);
+    // Expo SDK 56+ replaces global fetch with expo/fetch (winter-fetch polyfill).
+    // Its convertFormDataAsync rejects the RN { uri, name, type } part shape with
+    // "Unsupported FormDataPart implementation" — client-side, before any request.
+    // FileSystem.uploadAsync streams the file from disk via native URLSession
+    // and completely bypasses the polyfill.
+    const upload = await FileSystem.uploadAsync(
+      API_BASE + '/quality-check',
+      imageUri,
+      {
+        httpMethod: 'POST',
+        uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+        fieldName: 'image',
+        mimeType: 'image/jpeg',
+        headers: { Authorization: 'Bearer ' + token },
+      },
+    );
 
-    const resp = await fetch(API_BASE + '/quality-check', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + token },
-      body: form,
-    });
+    // 404 = server hasn't deployed /quality-check yet — pass through
+    if (upload.status === 404) return DEFAULT_OK;
 
-    // If endpoint doesn't exist (old API), pass through — don't block the user
-    if (resp.status === 404) {
-      return DEFAULT_OK;
-    }
-
-    if (!resp.ok) {
-      const body = await resp.text().catch(() => '');
+    if (upload.status < 200 || upload.status >= 300) {
       throw new DiagnosisError(
-        'Quality check failed: ' + (body || `HTTP ${resp.status}`),
-        resp.status,
+        'Quality check failed: ' + (upload.body || ('HTTP ' + upload.status)),
+        upload.status,
       );
     }
 
-    const data = (await resp.json()) as QualityCheckResult;
-    return data;
+    return JSON.parse(upload.body) as QualityCheckResult;
   } catch (e) {
     if (e instanceof DiagnosisError) throw e;
-
-    // Network error — do NOT block. Let the main scan fail on its own terms.
-    // Returning ok:true here means the user sees the real diagnosis error
-    // (which will be "offline queue" if truly disconnected) rather than a
-    // misleading quality-gate error.
     console.warn('[quality-check] failed:', e);
     return DEFAULT_OK;
   }
