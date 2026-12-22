@@ -192,7 +192,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       // Try on-device first — any failure is silent, we fall back to server
       
       if (!res || !res.recommendations) {
-        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label, viewTag, growthStage, regionCode });
+        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.key, viewTag, growthStage, regionCode });
       }
 
       // L6: clamp confidence — single upper-leaf view capped at 70%
