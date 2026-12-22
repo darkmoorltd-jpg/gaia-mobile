@@ -15,7 +15,7 @@ import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
 import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
-import { getSession, runModel, softmax, imageUriToTensor, ensureModel, getLabels } from '../utils/onDeviceModel';
+
 import ConfettiBurst from '../components/ConfettiBurst';
 import { playSound, primeSounds } from '../utils/sounds';
 import { success as hapticSuccess, warn as hapticWarn, error as hapticError, tap as hapticTap } from '../utils/haptics';
@@ -27,60 +27,7 @@ import { useTranslation } from 'react-i18next';
 // ============================================================
 // On-device diagnostics
 // ============================================================
-const ON_DEVICE_MAP: Record<string, { key: string; H: number; W: number; labels: string[] } | undefined> = {
-  // pests
-  pests_102class: { key: 'pests_102class_v2', H: 224, W: 224, labels: [] },
-  millet: { key: 'millet', H: 224, W: 224, labels: [] },
-  cotton: { key: 'cotton', H: 224, W: 224, labels: [] },
-  okra: { key: 'okra', H: 224, W: 224, labels: [] },
-  groundnut: { key: 'groundnut', H: 224, W: 224, labels: [] },
-  // soil
-  soil_11class:   { key: 'soil_11class',   H: 384, W: 384, labels: [] },
-  // livestock — server still uses 'cattle'/'poultry'; we ship poultry on-device
-  poultry:        { key: 'poultry',        H: 224, W: 224, labels: [] },
-  pineapple:      { key: 'pineapple',      H: 224, W: 224, labels: [] },
-  potato:         { key: 'potato',         H: 224, W: 224, labels: [] },
-  soybean:        { key: 'soybean',        H: 224, W: 224, labels: [] },
-};
 
-async function onDeviceDiagnose(imageUri: string, modelKey: string): Promise<any | null> {
-  try {
-    const meta = ON_DEVICE_MAP[modelKey];
-    if (!meta) return null;
-
-    const sess = await getSession(meta.key);
-    if (!sess) {
-      console.log('[diagnose] on-device ORT not available — will use server');
-      return null;
-    }
-
-    const tensor = await imageUriToTensor(imageUri, meta.H, meta.W);
-    if (!tensor) return null;
-
-    const t0 = Date.now();
-    const out = await runModel(meta.key, tensor, meta.H, meta.W);
-    if (!out) return null;
-
-    const probs = softmax(out.logits);
-    const topIdx = probs.indexOf(Math.max(...probs));
-    const labels = meta.labels.length ? meta.labels : probs.map((_, i) => 'Class ' + i);
-
-    const predictions = probs
-      .map((p, i) => ({ label: labels[i] || ('Class ' + i), confidence: p * 100 }))
-      .sort((a, b) => b.confidence - a.confidence)
-      .slice(0, 5);
-
-    return {
-      predictions,
-      top: predictions[0],
-      model: meta.key + ' (on-device)',
-      processingMs: Date.now() - t0,
-    };
-  } catch (e) {
-    console.warn('[diagnose] on-device failed silently:', e);
-    return null;
-  }
-}
 
 const { width } = Dimensions.get('window');
 
@@ -113,74 +60,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    (async () => {
-      const labels = await getLabels('pests_102class_v2');
-      if (labels.length > 0 && ON_DEVICE_MAP.pests_102class) {
-        ON_DEVICE_MAP.pests_102class.labels = labels;
-      }
-    })();
-  }, []);
 
   // Load millet labels
-  useEffect(() => {
-    (async () => {
-      try {
-        const labels = await getLabels('millet');
-        if (labels.length > 0 && ON_DEVICE_MAP.millet) {
-          ON_DEVICE_MAP.millet.labels = labels;
-          console.log('[diagnose] loaded', labels.length, 'millet labels');
-        }
-      } catch (e) {
-        console.warn('[diagnose] millet labels failed', e);
-      }
-    })();
-  }, []);
 
   // Load cotton labels
-  useEffect(() => {
-    (async () => {
-      try {
-        const labels = await getLabels('cotton');
-        if (labels.length > 0 && ON_DEVICE_MAP.cotton) {
-          ON_DEVICE_MAP.cotton.labels = labels;
-          console.log('[diagnose] loaded', labels.length, 'cotton labels');
-        }
-      } catch (e) {
-        console.warn('[diagnose] cotton labels failed', e);
-      }
-    })();
-  }, []);
 
   // Load okra labels
-  useEffect(() => {
-    (async () => {
-      try {
-        const labels = await getLabels('okra');
-        if (labels.length > 0 && ON_DEVICE_MAP.okra) {
-          ON_DEVICE_MAP.okra.labels = labels;
-          console.log('[diagnose] loaded', labels.length, 'okra labels');
-        }
-      } catch (e) {
-        console.warn('[diagnose] okra labels failed', e);
-      }
-    })();
-  }, []);
 
   // Load groundnut labels
-  useEffect(() => {
-    (async () => {
-      try {
-        const labels = await getLabels('groundnut');
-        if (labels.length > 0 && ON_DEVICE_MAP.groundnut) {
-          ON_DEVICE_MAP.groundnut.labels = labels;
-          console.log('[diagnose] loaded', labels.length, 'groundnut labels');
-        }
-      } catch (e) {
-        console.warn('[diagnose] groundnut labels failed', e);
-      }
-    })();
-  }, []);
   const [result, setResult] = useState<any | null>(null);
   const [scanId, setScanId] = useState<string | null>(null);
   const [viewTag, setViewTag] = useState<'upper_blade'|'underside_shade'|'stalk_split'|'root_washed'>('upper_blade');
@@ -210,19 +97,6 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const cameraRef = useRef<CameraView>(null);
 
   // Load pest labels (102 class names) on mount
-  useEffect(() => {
-    (async () => {
-      try {
-        const labels = await getLabels('pests_102class_v2');
-        if (labels.length > 0 && ON_DEVICE_MAP.pests_102class) {
-          ON_DEVICE_MAP.pests_102class.labels = labels;
-          console.log('[diagnose] loaded', labels.length, 'pest labels');
-        }
-      } catch (e) {
-        console.warn('[diagnose] labels load failed', e);
-      }
-    })();
-  }, []);
 
 
   const backdrop = BACKDROPS[config.key] || BACKDROPS.crops;
@@ -294,12 +168,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       }
 
       // Try on-device first — any failure is silent, we fall back to server
-      try {
-        const od = await onDeviceDiagnose(imageUri, selected.key);
-        if (od) res = od;
-      } catch (e: any) {
-        console.warn('[diagnose] on-device threw — falling back to server', e);
-      }
+      
       if (!res || !res.recommendations) {
         res = await diagnose(imageUri, selected.key, token, { cropHint: selected.label, viewTag, growthStage, regionCode });
       }
