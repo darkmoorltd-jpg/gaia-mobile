@@ -221,6 +221,9 @@ export default function FarmMapping() {
 
   // ─── Core boundary ───
   const [points, setPoints] = useState<P[]>([]);
+  const [plotName, setPlotName] = useState('');
+  const [plotId, setPlotId] = useState<string | null>(null);
+  const [nameModalOpen, setNameModalOpen] = useState(false);
   const [redoStack, setRedoStack] = useState<P[]>([]);
   const [mapType, setMapType] = useState<MapType>('satellite');
   const [mode, setMode] = useState<Mode>('manual');
@@ -528,11 +531,20 @@ export default function FarmMapping() {
       const geojson = toGeoJSON(points);
       if (!geojson) throw new Error('Could not build polygon');
       await checkOverlap(points);
+      // Save to farm_plots (multi-plot — naming, editing, history)
       try {
-        const { error } = await supabase.rpc('update_farm_polygon', {
-          p_farmer_id: params.farmerId, p_polygon: geojson, p_area: area,
-          p_centroid_lat: centroid.latitude, p_centroid_lon: centroid.longitude,
-          p_perimeter: perimeter, p_vertices: points.length,
+        const { error } = await supabase.rpc('save_farm_plot', {
+          p_plot_id: plotId,
+          p_farm_id: null,  // auto-linked below via farmer_id lookup
+          p_farmer_id: params.farmerId,
+          p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
+          p_crop: null,
+          p_polygon: geojson,
+          p_area: area,
+          p_centroid_lat: centroid.latitude,
+          p_centroid_lon: centroid.longitude,
+          p_perimeter: perimeter,
+          p_vertices: points.length,
         });
         if (error) throw error;
       } catch (e: any) {
