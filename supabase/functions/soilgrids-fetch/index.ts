@@ -89,14 +89,23 @@ serve(async (req) => {
       quality_score = Number(cached.soil_quality_score) || 0;
     } else {
       // ── call SoilGrids REST API ──
-      const propList = Object.keys(PROPERTIES).join(",");
-      const depths = DEPTHS.map(d => "depth=" + d).join("&");
-      const url = `https://rest.isric.org/soilgrids/v2.0/properties/query?lon=${rlon}&lat=${rlat}&property=${propList}&value=mean&${depths}`;
+      // SoilGrids v2.0 expects repeated property= params, NOT comma-separated
+      const propParams = Object.keys(PROPERTIES).map(p => `property=${p}`).join("&");
+      const depthParams = DEPTHS.map(d => `depth=${d}`).join("&");
+      const url = `https://rest.isric.org/soilgrids/v2.0/properties/query?lon=${rlon}&lat=${rlat}&${propParams}&value=mean&${depthParams}`;
 
-      const resp = await fetch(url, { headers: { "Accept": "application/json" } });
-      if (!resp.ok) {
-        const text = await resp.text();
-        throw new Error(`SoilGrids ${resp.status}: ${text.slice(0, 200)}`);
+      // Retry up to 3 times with backoff (SoilGrids has occasional 500s)
+      let resp: Response | null = null;
+      let lastError = "";
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        resp = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (resp.ok) break;
+        lastError = `SoilGrids ${resp.status}: ${(await resp.text()).slice(0, 200)}`;
+        console.warn(`[soilgrids] attempt ${attempt} failed: ${lastError}`);
+        if (attempt < 3) await new Promise(r => setTimeout(r, 1000 * attempt));
+      }
+      if (!resp || !resp.ok) {
+        throw new Error(`SoilGrids failed after 3 attempts: ${lastError}`);
       }
       response_json = await resp.json();
 
