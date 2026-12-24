@@ -109,7 +109,40 @@ serve(async (req) => {
       }
       response_json = await resp.json();
 
-      // ── extract summary (0-30cm mean as topsoil average) ──
+      // ── Proximity fallback: if ALL values are null, try 500m offsets ──
+      // SoilGrids masks urban areas; nearby rural point may still have coverage
+      const _hasValues = (resp: any) =>
+        (resp.properties?.layers || []).some((l: any) =>
+          (l.depths || []).some((d: any) => d.values?.mean != null));
+
+      if (!_hasValues(response_json)) {
+        console.log(`[soilgrids] null at (${rlon},${rlat}), trying nearby points`);
+        // 500m ≈ 0.0045° lat, 0.0049° lon at equator
+        const offsets = [
+          [0.0045, 0], [-0.0045, 0], [0, 0.0049], [0, -0.0049],
+          [0.0045, 0.0049], [-0.0045, -0.0049], [0.0045, -0.0049], [-0.0045, 0.0049],
+          [0.009, 0], [-0.009, 0], [0, 0.0098], [0, -0.0098],
+        ];
+        for (const [dlat, dlon] of offsets) {
+          const tryLat = rlat + dlat;
+          const tryLon = rlon + dlon;
+          const tryUrl = `https://rest.isric.org/soilgrids/v2.0/properties/query?lon=${tryLon}&lat=${tryLat}&${propParams}&value=mean&${depthParams}`;
+          try {
+            const tryResp = await fetch(tryUrl, { headers: { "Accept": "application/json" } });
+            if (tryResp.ok) {
+              const tryJson = await tryResp.json();
+              if (_hasValues(tryJson)) {
+                console.log(`[soilgrids] found values at (${tryLon.toFixed(5)},${tryLat.toFixed(5)}) — offset ${dlat},${dlon}`);
+                response_json = tryJson;
+                response_json._fallback_offset = { dlat, dlon };
+                break;
+              }
+            }
+          } catch (e) { /* continue */ }
+        }
+      }
+
+      // ── extract summary ──
       properties_summary = {};
       for (const layer of response_json.properties?.layers || []) {
         const prop = layer.name;
