@@ -49,6 +49,7 @@ export default function SatelliteIntelligence() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
   const farmId = params.farmId || params.plotId;
+  const plotId = params.plotId;
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView>(null);
@@ -72,14 +73,41 @@ export default function SatelliteIntelligence() {
     }
     setLoading(true);
     try {
-      const [{ data: farmData }, { data: summaryData }] = await Promise.all([
-        supabase
+      let farmData: any = null;
+      if (plotId) {
+        // Multi-plot mode: load from farm_plots (has soil data inline)
+        const { data } = await supabase
+          .from('farm_plots')
+          .select('id, plot_name, crop, area_hectares, polygon, centroid_lat, centroid_lon, soil_quality_score, soil_ph, soil_texture_class, soil_organic_carbon, soil_nitrogen')
+          .eq('id', plotId)
+          .maybeSingle();
+        if (data) {
+          farmData = {
+            id: data.id,
+            name: data.plot_name || 'Plot',
+            crop: data.crop,
+            area_hectares: data.area_hectares,
+            polygon: data.polygon,
+            centroid_lat: data.centroid_lat,
+            centroid_lon: data.centroid_lon,
+            soil_quality_score: data.soil_quality_score,
+            soil_ph: data.soil_ph,
+            soil_texture_class: data.soil_texture_class,
+            soil_organic_carbon: data.soil_organic_carbon,
+            soil_nitrogen: data.soil_nitrogen,
+            is_plot: true,
+          };
+        }
+      } else {
+        // Legacy single-polygon mode
+        const { data } = await supabase
           .from('farms')
           .select('id, name, crop, area_hectares, polygon, centroid_lat, centroid_lng, centroid_lon')
           .eq('id', farmId)
-          .maybeSingle(),
-        supabase.rpc('get_farm_satellite_summary', { p_farm_id: farmId }),
-      ]);
+          .maybeSingle();
+        farmData = data;
+      }
+      const { data: summaryData } = await supabase.rpc('get_farm_satellite_summary', { p_farm_id: farmId });
       setFarm(farmData);
       if (farmData?.polygon) setPolygon(parseBoundary(farmData.polygon));
       setSummary(summaryData);
@@ -204,7 +232,10 @@ export default function SatelliteIntelligence() {
       <View style={styles.header}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title} numberOfLines={1}>{farm.name}</Text>
-        <Text style={styles.sub}>{farm.crop || 'Farm'} · {farm.area_hectares ? `${Number(farm.area_hectares).toFixed(2)} ha` : '—'}</Text>
+        <Text style={styles.sub}>
+          {farm.crop || 'Farm'} · {farm.area_hectares ? `${Number(farm.area_hectares).toFixed(2)} ha` : '—'}
+          {farm.is_plot && farm.soil_quality_score ? `  ·  SOIL ${Math.round(farm.soil_quality_score)}/100` : ''}
+        </Text>
       </View>
 
       <ScrollView
@@ -255,6 +286,39 @@ export default function SatelliteIntelligence() {
               </View>
             </View>
           </View>
+
+          {farm.is_plot && farm.soil_ph != null ? (
+            <>
+              <Text style={styles.sectionLbl}>SOIL PROFILE (ISRIC SoilGrids · 250m)</Text>
+              <View style={{ backgroundColor: p.surface, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: p.border, marginBottom: 12 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                  <View style={{ flex: 1, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: '900', color: farm.soil_ph >= 6 ? '#00ff88' : farm.soil_ph >= 5.5 ? '#ffb300' : '#ff3b5c' }}>
+                      {Number(farm.soil_ph).toFixed(1)}
+                    </Text>
+                    <Text style={{ fontSize: 9, fontWeight: '800', color: '#888', letterSpacing: 1 }}>pH</Text>
+                  </View>
+                  <View style={{ flex: 1, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: '900', color: '#00ff88' }}>
+                      {Number(farm.soil_organic_carbon || 0).toFixed(1)}
+                    </Text>
+                    <Text style={{ fontSize: 9, fontWeight: '800', color: '#888', letterSpacing: 1 }}>C g/kg</Text>
+                  </View>
+                  <View style={{ flex: 1, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 22, fontWeight: '900', color: '#00ff88' }}>
+                      {Number(farm.soil_nitrogen || 0).toFixed(2)}
+                    </Text>
+                    <Text style={{ fontSize: 9, fontWeight: '800', color: '#888', letterSpacing: 1 }}>N g/kg</Text>
+                  </View>
+                </View>
+                {farm.soil_texture_class ? (
+                  <Text style={{ fontSize: 11, color: '#fff', textAlign: 'center', marginTop: 12 }}>
+                    Texture: {String(farm.soil_texture_class).replace(/_/g, ' ').toUpperCase()}
+                  </Text>
+                ) : null}
+              </View>
+            </>
+          ) : null}
 
           <Text style={styles.sectionLbl}>ALL INDICES</Text>
           <View style={styles.indexGrid}>

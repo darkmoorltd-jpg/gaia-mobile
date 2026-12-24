@@ -23,8 +23,31 @@ export default function SatellitePicker() {
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const { data, error } = await supabase.rpc('list_my_farms');
-    if (!error) setFarms(Array.isArray(data) ? data : []);
+    // Try plots first (multi-plot model), fall back to farms (legacy)
+    const [{ data: plots }, { data: farms }] = await Promise.all([
+      supabase.rpc('list_my_plots', {}),
+      supabase.rpc('list_my_farms'),
+    ]);
+    // Normalize plots to the same shape farms use for rendering
+    const plotRows = Array.isArray(plots) ? plots : [];
+    if (plotRows.length > 0) {
+      setFarms(plotRows.map((p: any) => ({
+        id: p.id,                    // plot id
+        farm_id: p.farm_id,
+        name: p.plot_name || 'Plot',
+        crop: p.crop,
+        polygon: p.polygon,
+        area_hectares: p.area_hectares,
+        centroid_lat: p.centroid_lat,
+        centroid_lon: p.centroid_lon,
+        soil_quality_score: p.soil_quality_score,
+        soil_ph: p.soil_ph,
+        soil_texture_class: p.soil_texture_class,
+        is_plot: true,
+      })));
+    } else {
+      setFarms(Array.isArray(farms) ? farms : []);
+    }
     setLoading(false);
   }, [user]);
 
@@ -35,7 +58,17 @@ export default function SatellitePicker() {
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const openFarm = (farm: any) => router.push(`/satellite-intelligence?farmId=${farm.id}` as any);
+  const openFarm = (farm: any) => {
+    // Plot model: pass plot id; farm model: pass farm id
+    const param = farm.is_plot ? `plotId=${farm.id}` : `farmId=${farm.id}`;
+    router.push(`/satellite-intelligence?${param}` as any);
+  };
+
+  const openSoil = (farm: any) => {
+    if (farm.is_plot) {
+      router.push(`/soilid-plot/${farm.id}` as any);
+    }
+  };
   const drawBoundary = (farm: any) => router.push(`/farm-mapping?farmerId=${farm.id}` as any);
 
   if (loading && farms.length === 0) {
@@ -109,10 +142,19 @@ export default function SatellitePicker() {
                       {[f.crop, f.state, f.area_hectares ? `${Number(f.area_hectares).toFixed(2)} ha` : null].filter(Boolean).join(' · ')}
                     </Text>
                   </View>
-                  <View style={[styles.statusPill, hasPolygon ? styles.statusOk : styles.statusWarn]}>
-                    <Text style={[styles.statusTxt, hasPolygon ? { color: '#00ff88' } : { color: '#ffb300' }]}>
-                      {hasPolygon ? 'READY' : 'NO BOUNDARY'}
-                    </Text>
+                  <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                    <View style={[styles.statusPill, hasPolygon ? styles.statusOk : styles.statusWarn]}>
+                      <Text style={[styles.statusTxt, hasPolygon ? { color: '#00ff88' } : { color: '#ffb300' }]}>
+                        {hasPolygon ? 'READY' : 'NO BOUNDARY'}
+                      </Text>
+                    </View>
+                    {f.soil_quality_score ? (
+                      <View style={[styles.statusPill, { borderColor: f.soil_quality_score >= 70 ? '#00ff88' : f.soil_quality_score >= 50 ? '#ffb300' : '#ff3b5c' }]}>
+                        <Text style={[styles.statusTxt, { color: f.soil_quality_score >= 70 ? '#00ff88' : f.soil_quality_score >= 50 ? '#ffb300' : '#ff3b5c' }]}>
+                          SOIL {Math.round(f.soil_quality_score)}
+                        </Text>
+                      </View>
+                    ) : null}
                   </View>
                 </View>
               </Pressable>
@@ -122,6 +164,11 @@ export default function SatellitePicker() {
                   <Pressable onPress={() => openFarm(f)} style={[styles.actionBtn, { borderColor: palette.neon }]}>
                     <Text style={[styles.actionTxt, { color: palette.neon }]}>VIEW INTELLIGENCE →</Text>
                   </Pressable>
+                  {f.is_plot ? (
+                    <Pressable onPress={() => openSoil(f)} style={[styles.actionBtn, { borderColor: '#3b82f6' }]}>
+                      <Text style={[styles.actionTxt, { color: '#3b82f6' }]}>SOIL</Text>
+                    </Pressable>
+                  ) : null}
                   <Pressable onPress={() => drawBoundary(f)} style={[styles.actionBtn, { borderColor: palette.border }]}>
                     <Text style={[styles.actionTxt, { color: palette.textMuted }]}>EDIT BOUNDARY</Text>
                   </Pressable>
