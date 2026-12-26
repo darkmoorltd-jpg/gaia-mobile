@@ -65,7 +65,7 @@ export default function ScientificReviewScreen() {
     if (!token) throw new Error('Your session has expired. Sign in again.');
     const response = await fetch(API_BASE + path, {
       ...init,
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(init.headers || {}) },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...((init.headers || {}) as Record<string, string>) },
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.detail || body.message || 'Review service returned HTTP ' + response.status);
