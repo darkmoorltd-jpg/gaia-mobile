@@ -43,6 +43,7 @@ export default function Home() {
   const SECTIONS = [
     { id: 'diagnose', label: 'DIAGNOSE & AI', tiles: [
       { key: 'crops',     title: 'Crops',     sub: 'Disease detection',     img: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=800', route: '/(tabs)/crops', flag: 'crops' },
+      { key: 'weedid',    title: 'WeedID',    sub: 'Identify weeds & control', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800', route: '/(tabs)/weedid', flag: 'weedid' },
       { key: 'pests',     title: 'Pests',     sub: 'Identify pests',        img: 'https://images.unsplash.com/photo-1590691566903-692bf5ca7493?w=800', route: '/(tabs)/pests', flag: 'pests' },
       { key: 'soil',      title: 'Soil',      sub: 'Type analysis',         img: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800', route: '/(tabs)/soil', flag: 'soil' },
       { key: 'livestock', title: 'Livestock', sub: 'Animal health',         img: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=800', route: '/(tabs)/livestock', flag: 'livestock' },
