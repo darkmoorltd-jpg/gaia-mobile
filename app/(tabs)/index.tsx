@@ -439,7 +439,7 @@ export default function Home() {
             <Text style={styles.adminLabel}>
               BOA PORTAL - {(boaRole || '').replace('boa_', '').toUpperCase()}
             </Text>
-            <Text style={styles.adminArrow}>></Text>
+            <Text style={styles.adminArrow}>{'>'}</Text>
           </Pressable>
         );
 
