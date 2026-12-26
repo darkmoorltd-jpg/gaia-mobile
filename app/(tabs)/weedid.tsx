@@ -354,7 +354,6 @@ const makeStyles = (p: any) => StyleSheet.create({
   shutter: { position: 'absolute', bottom: 48, alignSelf: 'center', width: 78, height: 78, borderRadius: 39, borderWidth: 3, borderColor: '#00ff88', backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' },
   shutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: '#00ff88' },
   resultBackdrop: { flex: 1 },
-  kicker: { color: '#00ff88', fontSize: 9, fontWeight: '900', letterSpacing: 1.8 },
   resultTitle: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: 8 },
   scientific: { color: '#a8b9ae', fontSize: 13, fontStyle: 'italic', marginTop: 3 },
   confidence: { color: '#00ff88', fontSize: 10, fontWeight: '900', letterSpacing: 1.2, marginTop: 12, marginBottom: 16 },
