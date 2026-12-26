@@ -40,8 +40,83 @@ export default function EconomicsIDScreen() {
   const num = (v: string) => Number(v);
   const valid = [area, yieldTotal, price, seed, fertilizer, labour, transport, fixed].every(v => v.trim() !== '' && Number.isFinite(num(v)) && num(v) >= 0) && num(area) > 0 && num(yieldTotal) > 0 && num(price) > 0;
 
+  async function getToken() {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw new Error('Your session has expired. Sign in again.');
+    return token;
+  }
+
+  async function savePlan() {
+    if (!valid || !commodity.trim() || !/^[A-Za-z]{3}$/.test(currency)) {
+      Alert.alert('Check your inputs', 'Enter a commodity, valid area, harvest, price and three-letter currency code.');
+      return;
+    }
+    setPlanBusy(true);
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/plans', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          plan_name: commodity + ' enterprise plan',
+          enterprise_type: commodity,
+          country: 'Nigeria',
+          area_value: num(area),
+          area_unit: areaUnit,
+          currency: currency.toUpperCase(),
+          assumptions: { expected_yield: num(yieldTotal), yield_unit: 'kg', expected_price: num(price) }
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Could not save farm plan.');
+      setFarmPlanId(payload.plan.id);
+      Alert.alert('Farm plan saved', 'Future analyses will be linked to this plan.');
+    } catch (e: any) {
+      Alert.alert('EconomicsID', e?.message || 'Could not save farm plan.');
+    } finally { setPlanBusy(false); }
+  }
+
+  async function searchMarketPrices() {
+    if (commodity.trim().length < 2) {
+      Alert.alert('Enter commodity', 'Enter a commodity name first.');
+      return;
+    }
+    setMarketBusy(true);
+    setMarketPrices([]);
+    setMarketNotice('');
+    try {
+      const token = await getToken();
+      const query = new URLSearchParams({ commodity_name: commodity.trim(), currency: currency.toUpperCase() });
+      if (marketState.trim()) query.set('state', marketState.trim());
+      const response = await fetch(API + '/economicsid/market-prices/search?' + query.toString(), {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Could not retrieve verified market prices.');
+      setMarketPrices(payload.data || []);
+      setMarketNotice(payload.notice || 'Verified price observations only.');
+    } catch (e: any) {
+      Alert.alert('Market intelligence', e?.message || 'Price search failed.');
+    } finally { setMarketBusy(false); }
+  }
+
+  async function loadHistory() {
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/analysis?limit=5', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const payload = await response.json();
+      if (response.ok && payload.ok) setHistory(payload.data || []);
+    } catch {}
+  }
+
   async function analyse() {
-    if (!valid) { Alert.alert('Check your inputs', 'Area, expected yield and selling price must be greater than zero. Costs cannot be negative.'); return; }
+    if (!valid || !commodity.trim() || !/^[A-Za-z]{3}$/.test(currency)) {
+      Alert.alert('Check your inputs', 'Enter a commodity, a three-letter currency code, positive area, harvest and price. Costs cannot be negative.');
+      return;
+    }
     setBusy(true); setResult(null);
     try {
       const token = await getToken();
