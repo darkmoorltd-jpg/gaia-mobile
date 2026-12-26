@@ -27,6 +27,13 @@ export default function EconomicsIDScreen() {
   const [currency, setCurrency] = useState('NGN');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>(null);
+  const [farmPlanId, setFarmPlanId] = useState<string | null>(null);
+  const [planBusy, setPlanBusy] = useState(false);
+  const [marketBusy, setMarketBusy] = useState(false);
+  const [marketState, setMarketState] = useState('');
+  const [marketPrices, setMarketPrices] = useState<any[]>([]);
+  const [marketNotice, setMarketNotice] = useState('');
+  const [history, setHistory] = useState<any[]>([]);
   const [scenarios, setScenarios] = useState<any[]>([]);
   const [scenarioBusy, setScenarioBusy] = useState(false);
 
@@ -37,15 +44,14 @@ export default function EconomicsIDScreen() {
     if (!valid) { Alert.alert('Check your inputs', 'Area, expected yield and selling price must be greater than zero. Costs cannot be negative.'); return; }
     setBusy(true); setResult(null);
     try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const token = await getToken();
       const response = await fetch(API + '/economicsid/analyse', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
         body: JSON.stringify({
           title: commodity + ' enterprise budget',
           commodity_name: commodity,
+          farm_plan_id: farmPlanId || undefined,
           country: 'Nigeria',
           area: num(area),
           area_unit: areaUnit,
@@ -67,6 +73,7 @@ export default function EconomicsIDScreen() {
       const payload = await response.json();
       if (!response.ok || !payload.ok) throw new Error(payload.detail || 'EconomicsID analysis failed.');
       setResult(payload.result);
+      loadHistory();
     } catch (e: any) {
       Alert.alert('EconomicsID', e?.message || 'Unable to calculate this enterprise.');
     } finally { setBusy(false); }
@@ -76,11 +83,10 @@ export default function EconomicsIDScreen() {
     if (!valid) { Alert.alert('Check your inputs', 'Complete the enterprise inputs first.'); return; }
     setScenarioBusy(true);
     try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const token = await getToken();
       const body = {
         commodity_name: commodity, country: 'Nigeria', area: num(area), area_unit: areaUnit,
+        farm_plan_id: farmPlanId || undefined,
         expected_yield: num(yieldTotal), yield_unit: 'kg', expected_price: num(price),
         currency, selling_unit: 'kg', fixed_costs: num(fixed), project_years: 1,
         costs: [
@@ -139,6 +145,27 @@ export default function EconomicsIDScreen() {
           <TextInput value={currency} onChangeText={setCurrency} autoCapitalize="characters" maxLength={3} style={styles.input} />
         </View>
 
+        <View style={styles.row}>
+          <Pressable onPress={savePlan} disabled={planBusy} style={[styles.secondaryButton, planBusy && { opacity: 0.6 }]}>
+            {planBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.secondaryButtonText}>{farmPlanId ? '✓ PLAN SAVED' : 'SAVE FARM PLAN'}</Text>}
+          </Pressable>
+          <Pressable onPress={searchMarketPrices} disabled={marketBusy} style={[styles.secondaryButton, marketBusy && { opacity: 0.6 }]}>
+            {marketBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.secondaryButtonText}>CHECK VERIFIED PRICES</Text>}
+          </Pressable>
+        </View>
+        {marketPrices.length > 0 && <View style={styles.card}>
+          <Text style={styles.noticeTitle}>VERIFIED MARKET OBSERVATIONS</Text>
+          {marketPrices.slice(0, 8).map((item: any) => <View key={item.id} style={styles.costRow}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.costName}>{item.market_name || item.geography_lga || item.geography_state || item.geography_country}</Text>
+              <Text style={styles.footnote}>{item.observed_on} · {item.quality_grade || 'Grade not stated'} · {item.source_id ? 'Source recorded' : 'Source ID missing'}</Text>
+            </View>
+            <Text style={styles.costValue}>{money(item.price, item.currency)} / {item.unit}</Text>
+          </View>)}
+        </View>}
+        {!!marketNotice && <Text style={styles.footnote}>{marketNotice}</Text>}
+        <Text style={styles.label}>Filter market prices by state (optional)</Text>
+        <TextInput value={marketState} onChangeText={setMarketState} style={styles.input} placeholder="e.g. Rivers" placeholderTextColor={palette.textDim} />
         <Text style={styles.section}>PRODUCTION COSTS</Text>
         <View style={styles.card}>
           {[
@@ -192,6 +219,16 @@ export default function EconomicsIDScreen() {
             <Text style={styles.footnote}>These are illustrative deterministic shocks, not probability-weighted forecasts. Replace them with locally justified assumptions.</Text>
           </View>}
           <Text style={styles.footnote}>Method: EconomicsID deterministic model. This is a planning calculation, not a guarantee or a substitute for local market validation.</Text>
+          <Text style={styles.section}>RECENT SAVED ANALYSES</Text>
+          {history.length === 0 ? <Text style={styles.footnote}>Your saved analyses will appear here after calculation.</Text> : history.map((item: any) =>
+            <View key={item.id} style={styles.costRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.costName}>{item.title}</Text>
+                <Text style={styles.footnote}>{new Date(item.created_at).toLocaleString()} · {item.status}</Text>
+              </View>
+              <Text style={styles.costValue}>{item.currency}</Text>
+            </View>
+          )}
         </View>}
       </ScrollView>
     </KeyboardAvoidingView>
@@ -220,6 +257,8 @@ function makeStyles(p: any) {
     chipTextActive: { color: p.neon },
     button: { backgroundColor: p.neon, borderRadius: 13, padding: 17, alignItems: 'center', marginTop: 8 },
     buttonText: { color: '#07110c', fontSize: 12, fontWeight: '900', letterSpacing: 0.4 },
+    secondaryButton: { flex: 1, borderWidth: 1, borderColor: p.neon, borderRadius: 12, padding: 12, alignItems: 'center', justifyContent: 'center' },
+    secondaryButtonText: { color: p.neon, fontSize: 10, fontWeight: '900', textAlign: 'center' },
     results: { marginTop: 8 },
     resultHero: { backgroundColor: p.surface, borderColor: p.neon, borderWidth: 1, borderRadius: 18, padding: 18 },
     resultEyebrow: { color: p.textMuted, fontSize: 10, letterSpacing: 1.5, fontWeight: '900' },
