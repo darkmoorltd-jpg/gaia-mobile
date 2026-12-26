@@ -151,6 +151,14 @@ export default function WeedIDScreen() {
       if (matches[0]?.id) form.append('crop_species_id', matches[0].id);
       if (locationInfo?.latitude != null) form.append('latitude', String(locationInfo.latitude));
       if (locationInfo?.longitude != null) form.append('longitude', String(locationInfo.longitude));
+      if (locationInfo) {
+        form.append('country', locationInfo.country || '');
+        form.append('state', locationInfo.state || '');
+        form.append('lga', locationInfo.lga || '');
+        form.append('community', locationInfo.community || '');
+        form.append('town', locationInfo.town || '');
+        form.append('country_code', locationInfo.countryCode || '');
+      }
       if (cropImageUri) {
         const file = await fetch(cropImageUri);
         const blob = await file.blob();
