@@ -1,0 +1,35 @@
+name: Supabase Edge Functions validation
+
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-functions.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-functions.yml"
+
+jobs:
+  deno-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check each Edge Function in the Deno runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t functions < <(find supabase/functions -mindepth 2 -maxdepth 2 -name index.ts -type f | sort)
+          if [ "${#functions[@]}" -eq 0 ]; then
+            echo "No Supabase Edge Functions found."
+            exit 1
+          fi
+          for function_file in "${functions[@]}"; do
+            echo "::group::deno check ${function_file}"
+            deno check "$function_file"
+            echo "::endgroup::"
+          done
