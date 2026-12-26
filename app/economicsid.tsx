@@ -15,6 +15,7 @@ export default function EconomicsIDScreen() {
   const palette = useTheme((s: any) => s.palette);
   const styles = useMemo(() => makeStyles(palette), [palette]);
   const [commodity, setCommodity] = useState('Maize');
+  const [enterpriseType, setEnterpriseType] = useState<'crop' | 'livestock' | 'aquaculture' | 'mixed' | 'processing' | 'trading' | 'other'>('crop');
   const [area, setArea] = useState('1');
   const [areaUnit, setAreaUnit] = useState<'hectare' | 'acre'>('hectare');
   const [yieldTotal, setYieldTotal] = useState('2500');
@@ -60,7 +61,7 @@ export default function EconomicsIDScreen() {
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
         body: JSON.stringify({
           plan_name: commodity + ' enterprise plan',
-          enterprise_type: commodity,
+          enterprise_type: enterpriseType,
           country: 'Nigeria',
           area_value: num(area),
           area_unit: areaUnit,
@@ -205,6 +206,16 @@ export default function EconomicsIDScreen() {
 
         <Text style={styles.section}>ENTERPRISE PROFILE</Text>
         <View style={styles.card}>
+          <Text style={styles.label}>Production sector</Text>
+          <View style={styles.rowWrap}>
+            {(['crop', 'livestock', 'aquaculture', 'mixed', 'processing', 'trading', 'other'] as const).map(kind =>
+              <Pressable key={kind} onPress={() => setEnterpriseType(kind)} style={[styles.chip, enterpriseType === kind && styles.chipActive]}>
+                <Text style={[styles.chipText, enterpriseType === kind && styles.chipTextActive]}>{kind.toUpperCase()}</Text>
+              </Pressable>
+            )}
+          </View>
+        </View>
+        <View style={styles.card}>
           <Text style={styles.label}>Commodity / enterprise</Text>
           <TextInput value={commodity} onChangeText={setCommodity} style={styles.input} placeholder="e.g. Maize, rice, poultry" placeholderTextColor={palette.textDim} />
           <Text style={styles.label}>Cultivated area</Text>
@@ -326,6 +337,7 @@ function makeStyles(p: any) {
     label: { color: p.textMuted, fontSize: 11, fontWeight: '700', marginTop: 10, marginBottom: 6 },
     input: { backgroundColor: p.input || p.obsidian, color: p.text, borderColor: p.border, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15 },
     row: { flexDirection: 'row', gap: 8, marginTop: 10 },
+    rowWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
     chip: { borderWidth: 1, borderColor: p.border, borderRadius: 30, paddingHorizontal: 14, paddingVertical: 8 },
     chipActive: { borderColor: p.neon, backgroundColor: p.neon + '18' },
     chipText: { color: p.textMuted, fontSize: 10, fontWeight: '800' },
