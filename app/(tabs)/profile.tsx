@@ -54,6 +54,8 @@ function getSections(t: any): Section[] {
   ]},
   { title: t('profile.sections.scansAi'), icon: 'AI', items: [
     { label: 'WeedID', route: '/weedid' },
+    { label: 'AnimalID', route: '/animalid' },
+    { label: 'AquacultureID', route: '/aquacultureid' },
     { label: t('profile.items.voiceAgronomist'), route: '/voice', flag: 'voice' },
     { label: t('profile.items.videoScan'), route: '/video-scan', flag: 'video' },
     { label: t('profile.items.scanHistory'), route: '/history' },
