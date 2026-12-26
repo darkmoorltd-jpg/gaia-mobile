@@ -1,0 +1,196 @@
+import React, { useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useTheme } from '../src/theme';
+import { supabase } from '../src/api/supabase';
+
+const API = 'https://gaia-api-xuly.onrender.com';
+
+function money(value: number | null | undefined, currency: string) {
+  if (value == null || !Number.isFinite(value)) return '—';
+  try { return new Intl.NumberFormat('en-NG', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value); }
+  catch { return currency + ' ' + Math.round(value).toLocaleString(); }
+}
+
+export default function EconomicsIDScreen() {
+  const palette = useTheme((s: any) => s.palette);
+  const styles = useMemo(() => makeStyles(palette), [palette]);
+  const [commodity, setCommodity] = useState('Maize');
+  const [area, setArea] = useState('1');
+  const [areaUnit, setAreaUnit] = useState<'hectare' | 'acre'>('hectare');
+  const [yieldTotal, setYieldTotal] = useState('2500');
+  const [price, setPrice] = useState('650');
+  const [seed, setSeed] = useState('45000');
+  const [fertilizer, setFertilizer] = useState('80000');
+  const [labour, setLabour] = useState('60000');
+  const [transport, setTransport] = useState('25000');
+  const [fixed, setFixed] = useState('0');
+  const [currency, setCurrency] = useState('NGN');
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<any>(null);
+
+  const num = (v: string) => Number(v);
+  const valid = [area, yieldTotal, price, seed, fertilizer, labour, transport, fixed].every(v => v.trim() !== '' && Number.isFinite(num(v)) && num(v) >= 0) && num(area) > 0 && num(yieldTotal) > 0 && num(price) > 0;
+
+  async function analyse() {
+    if (!valid) { Alert.alert('Check your inputs', 'Area, expected yield and selling price must be greater than zero. Costs cannot be negative.'); return; }
+    setBusy(true); setResult(null);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const response = await fetch(API + '/economicsid/analyse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          title: commodity + ' enterprise budget',
+          commodity_name: commodity,
+          country: 'Nigeria',
+          area: num(area),
+          area_unit: areaUnit,
+          expected_yield: num(yieldTotal),
+          yield_unit: 'kg',
+          expected_price: num(price),
+          currency,
+          selling_unit: 'kg',
+          fixed_costs: num(fixed),
+          costs: [
+            { category: 'seed', item: 'Seed', quantity: 1, unit: 'lot', unit_cost: num(seed) },
+            { category: 'fertilizer', item: 'Fertilizer and soil inputs', quantity: 1, unit: 'lot', unit_cost: num(fertilizer) },
+            { category: 'labour', item: 'Labour', quantity: 1, unit: 'lot', unit_cost: num(labour) },
+            { category: 'transport', item: 'Transport and logistics', quantity: 1, unit: 'lot', unit_cost: num(transport) }
+          ],
+          project_years: 1
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'EconomicsID analysis failed.');
+      setResult(payload.result);
+    } catch (e: any) {
+      Alert.alert('EconomicsID', e?.message || 'Unable to calculate this enterprise.');
+    } finally { setBusy(false); }
+  }
+
+  const metric = (label: string, value: string, emphasis = false) => (
+    <View style={[styles.metric, emphasis && styles.metricEmphasis]} key={label}>
+      <Text style={styles.metricLabel}>{label}</Text>
+      <Text style={[styles.metricValue, emphasis && { color: palette.neon }]}>{value}</Text>
+    </View>
+  );
+
+  return (
+    <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <View style={styles.header}>
+          <Text style={styles.kicker}>GAIA FINANCIAL INTELLIGENCE</Text>
+          <Text style={styles.title}>EconomicsID</Text>
+          <Text style={styles.subtitle}>Know your production cost, break-even point and farm profitability before you commit capital.</Text>
+        </View>
+
+        <View style={styles.notice}>
+          <Text style={styles.noticeTitle}>Evidence rule</Text>
+          <Text style={styles.noticeText}>Calculations use the figures you enter. EconomicsID will not invent market prices or promise yields. Verify local prices before making a financial decision.</Text>
+        </View>
+
+        <Text style={styles.section}>ENTERPRISE PROFILE</Text>
+        <View style={styles.card}>
+          <Text style={styles.label}>Commodity / enterprise</Text>
+          <TextInput value={commodity} onChangeText={setCommodity} style={styles.input} placeholder="e.g. Maize, rice, poultry" placeholderTextColor={palette.textDim} />
+          <Text style={styles.label}>Cultivated area</Text>
+          <TextInput value={area} onChangeText={setArea} keyboardType="decimal-pad" style={styles.input} />
+          <View style={styles.row}>
+            {(['hectare', 'acre'] as const).map(u => <Pressable key={u} onPress={() => setAreaUnit(u)} style={[styles.chip, areaUnit === u && styles.chipActive]}><Text style={[styles.chipText, areaUnit === u && styles.chipTextActive]}>{u.toUpperCase()}{u === 'hectare' ? 'S' : 'S'}</Text></Pressable>)}
+          </View>
+          <Text style={styles.label}>Expected total harvest (kg)</Text>
+          <TextInput value={yieldTotal} onChangeText={setYieldTotal} keyboardType="decimal-pad" style={styles.input} />
+          <Text style={styles.label}>Expected selling price per kg ({currency})</Text>
+          <TextInput value={price} onChangeText={setPrice} keyboardType="decimal-pad" style={styles.input} />
+          <Text style={styles.label}>Currency code</Text>
+          <TextInput value={currency} onChangeText={setCurrency} autoCapitalize="characters" maxLength={3} style={styles.input} />
+        </View>
+
+        <Text style={styles.section}>PRODUCTION COSTS</Text>
+        <View style={styles.card}>
+          {[
+            ['Seed', seed, setSeed], ['Fertilizer & soil inputs', fertilizer, setFertilizer],
+            ['Labour', labour, setLabour], ['Transport & logistics', transport, setTransport],
+            ['Other fixed costs', fixed, setFixed]
+          ].map(([label, value, setter]: any) => <View key={label}>
+            <Text style={styles.label}>{label} ({currency})</Text>
+            <TextInput value={value} onChangeText={setter} keyboardType="decimal-pad" style={styles.input} />
+          </View>)}
+        </View>
+
+        <Pressable onPress={analyse} disabled={busy} style={[styles.button, busy && { opacity: 0.65 }]}>
+          {busy ? <ActivityIndicator color="#07110c" /> : <Text style={styles.buttonText}>CALCULATE ENTERPRISE ECONOMICS →</Text>}
+        </Pressable>
+
+        {result && <View style={styles.results}>
+          <Text style={styles.section}>YOUR ENTERPRISE ECONOMICS</Text>
+          <View style={styles.resultHero}>
+            <Text style={styles.resultEyebrow}>NET PROFIT / (LOSS)</Text>
+            <Text style={[styles.profit, { color: result.net_profit >= 0 ? palette.neon : '#ff6b6b' }]}>{money(result.net_profit, currency)}</Text>
+            <Text style={styles.resultHint}>Based on the exact inputs entered above</Text>
+          </View>
+          <View style={styles.grid}>
+            {metric('Expected revenue', money(result.expected_revenue, currency))}
+            {metric('Total production cost', money(result.total_cost, currency))}
+            {metric('Gross margin', money(result.gross_margin, currency))}
+            {metric('Return on investment', result.roi_percent == null ? '—' : result.roi_percent.toFixed(1) + '%')}
+            {metric('Break-even harvest', result.break_even_yield.toLocaleString() + ' kg', true)}
+            {metric('Break-even price', money(result.break_even_price, currency) + '/kg', true)}
+            {metric('Revenue per hectare', money(result.revenue_per_hectare, currency))}
+            {metric('Cost per hectare', money(result.cost_per_hectare, currency))}
+          </View>
+          <View style={styles.notice}>
+            <Text style={styles.noticeTitle}>Decision checks</Text>
+            <Text style={styles.noticeText}>• Expected harvest must exceed {result.break_even_yield.toLocaleString()} kg to cover modeled costs at your entered price.</Text>
+            <Text style={styles.noticeText}>• Your selling price must exceed {money(result.break_even_price, currency)} per kg to break even at your entered harvest.</Text>
+            <Text style={styles.noticeText}>• Taxes, depreciation, financing timing and working capital are excluded unless entered.</Text>
+          </View>
+          <Text style={styles.section}>COST BREAKDOWN</Text>
+          {result.cost_breakdown.map((c: any, i: number) => <View key={i} style={styles.costRow}><Text style={styles.costName}>{c.item}</Text><Text style={styles.costValue}>{money(c.total, currency)}</Text></View>)}
+          <Text style={styles.footnote}>Method: {result ? 'EconomicsID deterministic model' : ''}. This is a planning calculation, not a guarantee or a substitute for local market validation.</Text>
+        </View>}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+function makeStyles(p: any) {
+  return StyleSheet.create({
+    root: { flex: 1, backgroundColor: p.obsidian },
+    content: { padding: 20, paddingBottom: 56 },
+    header: { paddingTop: 24, paddingBottom: 20 },
+    kicker: { color: p.neon, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+    title: { color: p.text, fontSize: 32, fontWeight: '900', marginTop: 8 },
+    subtitle: { color: p.textMuted, fontSize: 13, lineHeight: 20, marginTop: 8 },
+    notice: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14, marginBottom: 18 },
+    noticeTitle: { color: p.neon, fontWeight: '900', fontSize: 12, marginBottom: 6 },
+    noticeText: { color: p.textMuted, fontSize: 12, lineHeight: 19, marginTop: 3 },
+    section: { color: p.textMuted, fontSize: 10, letterSpacing: 1.6, fontWeight: '900', marginTop: 18, marginBottom: 10 },
+    card: { backgroundColor: p.surface, borderColor: p.border, borderWidth: 1, borderRadius: 16, padding: 15, marginBottom: 14 },
+    label: { color: p.textMuted, fontSize: 11, fontWeight: '700', marginTop: 10, marginBottom: 6 },
+    input: { backgroundColor: p.input || p.obsidian, color: p.text, borderColor: p.border, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12, fontSize: 15 },
+    row: { flexDirection: 'row', gap: 8, marginTop: 10 },
+    chip: { borderWidth: 1, borderColor: p.border, borderRadius: 30, paddingHorizontal: 14, paddingVertical: 8 },
+    chipActive: { borderColor: p.neon, backgroundColor: p.neon + '18' },
+    chipText: { color: p.textMuted, fontSize: 10, fontWeight: '800' },
+    chipTextActive: { color: p.neon },
+    button: { backgroundColor: p.neon, borderRadius: 13, padding: 17, alignItems: 'center', marginTop: 8 },
+    buttonText: { color: '#07110c', fontSize: 12, fontWeight: '900', letterSpacing: 0.4 },
+    results: { marginTop: 8 },
+    resultHero: { backgroundColor: p.surface, borderColor: p.neon, borderWidth: 1, borderRadius: 18, padding: 18 },
+    resultEyebrow: { color: p.textMuted, fontSize: 10, letterSpacing: 1.5, fontWeight: '900' },
+    profit: { fontSize: 30, fontWeight: '900', marginTop: 8 },
+    resultHint: { color: p.textDim, fontSize: 11, marginTop: 5 },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+    metric: { width: '48%', backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 13, padding: 12 },
+    metricEmphasis: { borderColor: p.neon + '88' },
+    metricLabel: { color: p.textMuted, fontSize: 10, fontWeight: '700' },
+    metricValue: { color: p.text, fontSize: 14, fontWeight: '900', marginTop: 7 },
+    costRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: p.border },
+    costName: { color: p.textMuted, fontSize: 12 },
+    costValue: { color: p.text, fontWeight: '800', fontSize: 12 },
+    footnote: { color: p.textDim, fontSize: 10, lineHeight: 16, marginTop: 16 }
+  });
+}
