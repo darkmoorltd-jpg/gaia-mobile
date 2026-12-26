@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
@@ -56,7 +56,6 @@ export default function DomainIDScreen({ domain }: Props) {
         {photo ? <Image source={{uri:photo}} style={styles.preview}/> : null}
         {field(aqua?'Species (optional)':'Animal species (optional)',species,setSpecies,aqua?'e.g. Nile tilapia':'e.g. cattle, goat, poultry')}
         {field(aqua?'Life stage':'Age / life stage',age,setAge,'e.g. juvenile, adult')}
-        {aqua && field('Production environment','',()=>{},'Freshwater / brackish / marine')}
         {action('RUN IDENTIFICATION',submitNotice,true)}
       </>}
       {page==='diagnose' && <>
@@ -98,6 +97,6 @@ const styles=StyleSheet.create({
  upload:{height:128,borderWidth:1,borderStyle:'dashed',borderRadius:16,alignItems:'center',justifyContent:'center',backgroundColor:C.panel,marginBottom:12,gap:5},preview:{height:190,width:'100%',borderRadius:14,marginBottom:14,resizeMode:'cover'},
  fieldWrap:{marginBottom:13},fieldLabel:{color:C.muted,fontSize:11,fontWeight:'800',marginBottom:7},input:{backgroundColor:C.panel,borderWidth:1,borderColor:C.border,borderRadius:12,paddingHorizontal:14,paddingVertical:13,color:C.text,fontSize:14},
  action:{padding:16,borderRadius:14,borderWidth:1,alignItems:'center',marginTop:10,marginBottom:12},actionText:{fontSize:12,fontWeight:'900',letterSpacing:1},secondary:{padding:14,borderRadius:12,borderWidth:1,borderColor:C.border,alignItems:'center',marginTop:8},
- disclaimer:{color:C.muted,fontSize:11,lineHeight:17,marginTop:6},empty:{backgroundColor:C.panel,borderWidth:1,borderColor:C.border,borderRadius:18,padding:22,alignItems:'center',gap:10,marginTop:10,textAlign:'center'},
+ disclaimer:{color:C.muted,fontSize:11,lineHeight:17,marginTop:6},empty:{backgroundColor:C.panel,borderWidth:1,borderColor:C.border,borderRadius:18,padding:22,alignItems:'center',gap:10,marginTop:10},
  footer:{minHeight:58,borderTopWidth:1,borderColor:C.border,backgroundColor:C.panel,flexDirection:'row',alignItems:'center',justifyContent:'space-around',paddingHorizontal:4},footerItem:{padding:10}
 });
