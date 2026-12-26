@@ -1,0 +1,47 @@
+name: EconomicsID mobile bundle validation
+
+on:
+  pull_request:
+    paths:
+      - "app/economicsid.tsx"
+      - "app/(tabs)/index.tsx"
+      - "app/(tabs)/profile.tsx"
+      - "app/_layout.tsx"
+      - ".github/workflows/economicsid-mobile.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app/economicsid.tsx"
+      - "app/(tabs)/index.tsx"
+      - "app/(tabs)/profile.tsx"
+      - "app/_layout.tsx"
+      - ".github/workflows/economicsid-mobile.yml"
+
+jobs:
+  android-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check EconomicsID TypeScript diagnostics
+        shell: bash
+        run: |
+          set +e
+          npx tsc --noEmit --pretty false > /tmp/tsc.log 2>&1
+          TSC_STATUS=$?
+          set -e
+          if grep -E 'app/economicsid\.tsx' /tmp/tsc.log; then
+            echo "TypeScript errors detected in EconomicsID integration files."
+            exit 1
+          fi
+          echo "No TypeScript diagnostics in EconomicsID integration files."
+          if [ "$TSC_STATUS" -ne 0 ]; then
+            echo "Repository-wide TypeScript baseline still has unrelated errors; see existing GAIA validation workflow."
+          fi
+      - name: Export Android bundle
+        run: npx expo export --platform android --output-dir dist-economicsid

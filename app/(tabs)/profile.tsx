@@ -63,6 +63,7 @@ function getSections(t: any): Section[] {
   ]},
   { title: t('profile.sections.farmTools'), icon: 'FM', items: [
     { label: t('profile.items.farmMapping'), route: '/farm-mapping' },
+    { label: 'EconomicsID', route: '/economicsid' },
     { label: 'Agro Tools', route: '/agro-tools' },
     { label: t('profile.items.farmJournal'), route: '/journal' },
     { label: t('profile.items.satelliteMonitor'), route: '/satellite', flag: 'satellite' },
