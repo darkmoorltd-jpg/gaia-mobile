@@ -248,11 +248,7 @@ export default function WeedIDScreen() {
         form.append('country_code', loc.countryCode || '');
       }
 
-      form.append('image', {
-        uri,
-        name: 'crop-verification.jpg',
-        type: 'image/jpeg',
-      } as any);
+      form.append('image', formDataFile({ uri: imageUri, name: 'crop-verification.jpg', type: 'image/jpeg' }) as any);
 
       const response = await fetch(API_BASE + '/weed/verify-crop', {
         method: 'POST',
