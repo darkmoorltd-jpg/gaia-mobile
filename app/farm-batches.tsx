@@ -477,7 +477,7 @@ export default function FarmBatches() {
                   </Text>
                   {polygonAreaHa > 50 ? (
                     <Text style={[styles.polygonInfoTxt, { color: '#ffb300', marginTop: 4, fontSize: 10 }]}>
-                      ⚠️ Large farm (>{50}ha). EUDR satellite verification will take longer.
+                      ⚠️ Large farm (&gt;50ha). EUDR satellite verification will take longer.
                     </Text>
                   ) : null}
                 </View>
