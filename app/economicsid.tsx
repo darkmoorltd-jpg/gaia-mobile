@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
@@ -14,7 +14,8 @@ function money(value: number | null | undefined, currency: string) {
 export default function EconomicsIDScreen() {
   const palette = useTheme((s: any) => s.palette);
   const styles = useMemo(() => makeStyles(palette), [palette]);
-  const [commodity, setCommodity] = useState('Maize');
+  const [commodity, setCommodity] = useState('White maize');
+  const [commodities, setCommodities] = useState<any[]>([]);
   const [enterpriseType, setEnterpriseType] = useState<'crop' | 'livestock' | 'aquaculture' | 'mixed' | 'processing' | 'trading' | 'other'>('crop');
   const [area, setArea] = useState('1');
   const [areaUnit, setAreaUnit] = useState<'hectare' | 'acre'>('hectare');
@@ -52,6 +53,17 @@ export default function EconomicsIDScreen() {
 
   const num = (v: string) => Number(v);
   const valid = [area, yieldTotal, price, seed, fertilizer, labour, transport, fixed].every(v => v.trim() !== '' && Number.isFinite(num(v)) && num(v) >= 0) && num(area) > 0 && num(yieldTotal) > 0 && num(price) > 0;
+
+  useEffect(() => { loadCommodities(); }, []);
+
+  async function loadCommodities() {
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/commodities', { headers: { Authorization: 'Bearer ' + token } });
+      const payload = await response.json();
+      if (response.ok && payload.ok) setCommodities(payload.data || []);
+    } catch {}
+  }
 
   async function getToken() {
     const { data } = await supabase.auth.getSession();
@@ -280,8 +292,16 @@ export default function EconomicsIDScreen() {
           </View>
         </View>
         <View style={styles.card}>
-          <Text style={styles.label}>Commodity / enterprise</Text>
-          <TextInput value={commodity} onChangeText={setCommodity} style={styles.input} placeholder="e.g. Maize, rice, poultry" placeholderTextColor={palette.textDim} />
+          <Text style={styles.label}>Registered commodities</Text>
+          <View style={styles.rowWrap}>
+            {commodities.map(item =>
+              <Pressable key={item.id} onPress={() => setCommodity(item.name)} style={[styles.chip, commodity === item.name && styles.chipActive]}>
+                <Text style={[styles.chipText, commodity === item.name && styles.chipTextActive]}>{item.name.toUpperCase()}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Text style={styles.label}>Commodity / enterprise (you can also enter another)</Text>
+          <TextInput value={commodity} onChangeText={setCommodity} style={styles.input} placeholder="e.g. maize, rice, poultry" placeholderTextColor={palette.textDim} />
           <Text style={styles.label}>Cultivated area</Text>
           <TextInput value={area} onChangeText={setArea} keyboardType="decimal-pad" style={styles.input} />
           <View style={styles.row}>
