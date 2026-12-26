@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
+import * as Location from 'expo-location';
 import * as FileSystem from 'expo-file-system/legacy';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -68,15 +69,121 @@ export default function WeedIDScreen() {
   const [error, setError] = useState('');
   const [result, setResult] = useState<WeedResult | null>(null);
   const [showCamera, setShowCamera] = useState(false);
+  const [cropImageUri, setCropImageUri] = useState<string | null>(null);
+  const [cropVerificationId, setCropVerificationId] = useState<string | null>(null);
+  const [cropVerifying, setCropVerifying] = useState(false);
+  const [cropCandidates, setCropCandidates] = useState<any[]>([]);
+  const [locationInfo, setLocationInfo] = useState<any>(null);
+  const [locationBusy, setLocationBusy] = useState(false);
 
   const selectedCrop = CROPS.find((item) => item.key === crop)?.label || crop;
   const cropName = crop === 'other' ? otherCrop.trim() : selectedCrop;
+
+  const detectFieldLocation = async () => {
+    setLocationBusy(true);
+    setError('');
+    try {
+      const permissionResult = await Location.requestForegroundPermissionsAsync();
+      if (!permissionResult.granted) throw new Error('Location permission is needed to detect your field location.');
+      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const reverse = await Location.reverseGeocodeAsync({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+      const place = reverse?.[0] || {};
+      const detected = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        country: place.country || '',
+        state: place.region || '',
+        lga: place.district || place.subregion || '',
+        community: place.subLocality || place.name || '',
+        town: place.city || place.subregion || place.district || '',
+        countryCode: place.isoCountryCode || '',
+      };
+      setLocationInfo(detected);
+    } catch (e: any) {
+      setError(e?.message || 'Could not detect field location. You can retry.');
+    } finally {
+      setLocationBusy(false);
+    }
+  };
+
+  const chooseCropPhoto = async () => {
+    setError('');
+    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permissionResult.granted) {
+      setError('Allow photo-library access to verify the planted crop.');
+      return;
+    }
+    const picked = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'], quality: 0.85, allowsEditing: true, aspect: [4, 5],
+    });
+    if (!picked.canceled && picked.assets?.[0]?.uri) {
+      setCropImageUri(picked.assets[0].uri);
+      setCropConfirmed(false);
+      setCropVerificationId(null);
+    }
+  };
+
+  const verifySelectedCrop = async () => {
+    if (!user) { setError('Sign in to verify the planted crop.'); return; }
+    if (crop === 'other' && !otherCrop.trim()) { setError('Enter the crop name first.'); return; }
+    setCropVerifying(true);
+    setError('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const headers = { Authorization: 'Bearer ' + token };
+      const cropsResponse = await fetch(API_BASE + '/weed/crops', { headers });
+      if (!cropsResponse.ok) throw new Error('Could not load the crop verification catalogue.');
+      const cropPayload = await cropsResponse.json();
+      const declared = crop === 'other' ? otherCrop.trim() : selectedCrop;
+      const normalized = declared.toLowerCase();
+      const matches = (cropPayload.crops || []).filter((item: any) => {
+        const names = [item.scientific_name, ...(item.common_names || [])].filter(Boolean);
+        return names.some((name: string) => name.toLowerCase() === normalized ||
+          name.toLowerCase().includes(normalized) || normalized.includes(name.toLowerCase()));
+      });
+      const form = new FormData();
+      form.append('declared_crop', declared);
+      if (matches[0]?.id) form.append('crop_species_id', matches[0].id);
+      if (locationInfo?.latitude != null) form.append('latitude', String(locationInfo.latitude));
+      if (locationInfo?.longitude != null) form.append('longitude', String(locationInfo.longitude));
+      if (cropImageUri) {
+        const file = await fetch(cropImageUri);
+        const blob = await file.blob();
+        form.append('image', blob, 'crop-verification.jpg');
+      }
+      const response = await fetch(API_BASE + '/weed/verify-crop', {
+        method: 'POST', headers, body: form,
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || payload.error || 'Crop verification failed.');
+      if (!payload.crop_verification_id || !payload.crop_species_id) {
+        throw new Error('The crop could not be matched to WeedID crop knowledge. Choose a supported crop or contact support.');
+      }
+      if (payload.verification_status === 'mismatch' || payload.verification_status === 'unconfirmed') {
+        throw new Error('The photograph and selected crop do not agree. Retake the crop photo or correct the crop selection.');
+      }
+      setCropVerificationId(payload.crop_verification_id);
+      setCropConfirmed(true);
+      setCropCandidates(payload.plantnet_candidates || []);
+    } catch (e: any) {
+      setError(e?.message || 'Crop verification failed. Retry with a clearer crop photo or manual selection.');
+    } finally {
+      setCropVerifying(false);
+    }
+  };
 
   const reset = () => {
     setResult(null);
     setError('');
     setImageUri(null);
     setShowCamera(false);
+    setCropVerificationId(null);
+    setCropConfirmed(false);
   };
 
   const chooseImage = async () => {
@@ -158,7 +265,7 @@ export default function WeedIDScreen() {
         fieldName: 'image',
         mimeType: 'image/jpeg',
         headers: { Authorization: 'Bearer ' + token },
-        parameters: { crop: crop, crop_name: cropName },
+        parameters: { crop_verification_id: cropVerificationId || '', crop_key: cropName, latitude: locationInfo?.latitude != null ? String(locationInfo.latitude) : '', longitude: locationInfo?.longitude != null ? String(locationInfo.longitude) : '' },
       });
 
       let payload: any = {};
@@ -264,12 +371,31 @@ export default function WeedIDScreen() {
           ))}
         </View>
         {crop === 'other' ? <TextInput value={otherCrop} onChangeText={(v) => { setOtherCrop(v); setCropConfirmed(false); }} placeholder="Enter crop name" placeholderTextColor="#718078" style={styles.input} /> : null}
-        <Pressable onPress={() => {
-          if (crop === 'other' && !otherCrop.trim()) { setError('Enter the crop name first.'); return; }
-          setCropConfirmed(true); setError('');
-        }} style={[styles.confirmButton, cropConfirmed && styles.confirmedButton]}>
-          <Text style={styles.confirmText}>{cropConfirmed ? '✓ CROP CONTEXT CONFIRMED' : 'CONFIRM CROP'}</Text>
+        <View style={styles.captureActions}>
+          <Pressable onPress={chooseCropPhoto} style={styles.secondary}><Text style={styles.secondaryText}>{cropImageUri ? 'CHANGE CROP PHOTO' : 'VERIFY WITH CROP PHOTO'}</Text></Pressable>
+          <Pressable onPress={verifySelectedCrop} disabled={cropVerifying} style={styles.primary}>
+            {cropVerifying ? <ActivityIndicator color="#04120b" /> : <Text style={styles.primaryText}>VERIFY SELECTED CROP</Text>}
+          </Pressable>
+        </View>
+        {cropImageUri ? <View style={styles.previewWrap}><Image source={{ uri: cropImageUri }} style={styles.preview} /><Pressable onPress={() => { setCropImageUri(null); setCropVerificationId(null); setCropConfirmed(false); }} style={styles.removePhoto}><Text style={styles.removePhotoText}>REMOVE CROP PHOTO</Text></Pressable></View> : null}
+        {cropConfirmed ? <Text style={styles.muted}>✓ Crop verification saved. {cropCandidates.length ? 'Image candidates checked.' : 'Manual crop selection saved.'}</Text> : null}
+        <View style={styles.stepHeader}>
+          <Text style={styles.stepNumber}>GPS</Text>
+          <View style={{ flex: 1 }}><Text style={styles.sectionTitle}>Field location</Text>
+            <Text style={styles.muted}>Detect country, state, LGA, community and town from GPS.</Text></View>
+        </View>
+        <Pressable onPress={detectFieldLocation} disabled={locationBusy} style={styles.confirmButton}>
+          {locationBusy ? <ActivityIndicator color="#00ff88" /> : <Text style={styles.confirmText}>{locationInfo ? '↻ REFRESH FIELD LOCATION' : '⌖ DETECT FIELD LOCATION'}</Text>}
         </Pressable>
+        {locationInfo ? <View style={styles.card}>
+          <Text style={styles.cardLabel}>GPS LOCATION · {locationInfo.countryCode || '—'}</Text>
+          <Text style={styles.body}>Country: {locationInfo.country || 'Not resolved'}</Text>
+          <Text style={styles.body}>State: {locationInfo.state || 'Not resolved'}</Text>
+          <Text style={styles.body}>LGA: {locationInfo.lga || 'Not resolved'}</Text>
+          <Text style={styles.body}>Community: {locationInfo.community || 'Not resolved'}</Text>
+          <Text style={styles.body}>Town: {locationInfo.town || 'Not resolved'}</Text>
+          <Text style={styles.muted}>GPS: {locationInfo.latitude.toFixed(5)}, {locationInfo.longitude.toFixed(5)}</Text>
+        </View> : null}
 
         <View style={styles.stepHeader}>
           <Text style={styles.stepNumber}>02</Text>
@@ -293,7 +419,7 @@ export default function WeedIDScreen() {
         )}
 
         {error ? <View style={styles.errorCard}><Text style={styles.errorText}>{error}</Text></View> : null}
-        <Pressable disabled={busy || !cropConfirmed || !imageUri} onPress={diagnose} style={[styles.analyzeButton, (busy || !cropConfirmed || !imageUri) && styles.disabled]}>
+        <Pressable disabled={busy || !cropConfirmed || !cropVerificationId || !imageUri} onPress={diagnose} style={[styles.analyzeButton, (busy || !cropConfirmed || !cropVerificationId || !imageUri) && styles.disabled]}>
           {busy ? <ActivityIndicator color="#04120b" /> : <Text style={styles.analyzeText}>IDENTIFY WEED →</Text>}
         </Pressable>
         <Text style={styles.footerNote}>WeedID uses the confirmed crop as context for the server-side identification and recommendations. Do not apply herbicides based only on an AI result.</Text>
