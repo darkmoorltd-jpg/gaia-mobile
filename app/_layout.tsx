@@ -1,3 +1,5 @@
+import 'react-native-url-polyfill/auto';
+
 import { useEffect, useState } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
