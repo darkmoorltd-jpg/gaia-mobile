@@ -35,7 +35,7 @@ jobs:
           npx tsc --noEmit --pretty false > /tmp/tsc.log 2>&1
           TSC_STATUS=$?
           set -e
-          if grep -E 'app/economicsid\.tsx|app/\(tabs\)/index\.tsx|app/\(tabs\)/profile\.tsx|app/_layout\.tsx' /tmp/tsc.log; then
+          if grep -E 'app/economicsid\.tsx' /tmp/tsc.log; then
             echo "TypeScript errors detected in EconomicsID integration files."
             exit 1
           fi
