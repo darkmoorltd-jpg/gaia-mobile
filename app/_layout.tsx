@@ -125,6 +125,7 @@ function RootNavigator() {
       <Stack.Screen name="index" />
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="weedid" options={{ headerShown: false }} />
       <Stack.Screen name="voice" />
       <Stack.Screen name="rag" />
       <Stack.Screen name="marketplace-sell" options={{ presentation: 'modal' }} />
