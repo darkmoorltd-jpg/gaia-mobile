@@ -218,11 +218,13 @@ export default function EconomicsIDScreen() {
   }
 
   async function analyseInvestment() {
-    const flows = annualCashflows.split(',').map(v => Number(v.trim()));
+    const rawFlows = annualCashflows.split(',').map(v => v.trim());
+    const flows = rawFlows.map(v => Number(v));
     const capexValue = Number(capex);
     const rate = Number(discountRate);
     if (!capex.trim() || !Number.isFinite(capexValue) || capexValue <= 0 ||
         !discountRate.trim() || !Number.isFinite(rate) || rate < 0 || rate > 1 ||
+        !annualCashflows.trim() || rawFlows.some(v => v === '') ||
         flows.length < 1 || flows.length > 30 || flows.some(v => !Number.isFinite(v))) {
       Alert.alert('Check investment inputs', 'Enter positive initial capital, a discount rate from 0 to 1, and comma-separated annual net cash flows.');
       return;
@@ -248,7 +250,14 @@ export default function EconomicsIDScreen() {
   }
 
   async function submitRisk() {
+    const likelihood = Number(riskLikelihood);
+    const impact = Number(riskImpact);
     if (!riskName.trim()) { Alert.alert('Risk name required', 'Describe the risk before saving.'); return; }
+    if (!Number.isInteger(likelihood) || likelihood < 1 || likelihood > 5 ||
+        !Number.isInteger(impact) || impact < 1 || impact > 5) {
+      Alert.alert('Invalid risk score', 'Likelihood and impact must each be whole numbers from 1 to 5.');
+      return;
+    }
     setRiskBusy(true); setRiskResult(null);
     try {
       const token = await getToken();
