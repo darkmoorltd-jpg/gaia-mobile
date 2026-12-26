@@ -16,6 +16,7 @@ export default function EconomicsIDScreen() {
   const styles = useMemo(() => makeStyles(palette), [palette]);
   const [commodity, setCommodity] = useState('White maize');
   const [commodities, setCommodities] = useState<any[]>([]);
+  const [economicSources, setEconomicSources] = useState<any[]>([]);
   const [enterpriseType, setEnterpriseType] = useState<'crop' | 'livestock' | 'aquaculture' | 'mixed' | 'processing' | 'trading' | 'other'>('crop');
   const [area, setArea] = useState('1');
   const [areaUnit, setAreaUnit] = useState<'hectare' | 'acre'>('hectare');
@@ -54,7 +55,7 @@ export default function EconomicsIDScreen() {
   const num = (v: string) => Number(v);
   const valid = [area, yieldTotal, price, seed, fertilizer, labour, transport, fixed].every(v => v.trim() !== '' && Number.isFinite(num(v)) && num(v) >= 0) && num(area) > 0 && num(yieldTotal) > 0 && num(price) > 0;
 
-  useEffect(() => { loadCommodities(); }, []);
+  useEffect(() => { loadCommodities(); loadEconomicSources(); }, []);
 
   async function loadCommodities() {
     try {
@@ -62,6 +63,15 @@ export default function EconomicsIDScreen() {
       const response = await fetch(API + '/economicsid/commodities', { headers: { Authorization: 'Bearer ' + token } });
       const payload = await response.json();
       if (response.ok && payload.ok) setCommodities(payload.data || []);
+    } catch {}
+  }
+
+  async function loadEconomicSources() {
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/sources', { headers: { Authorization: 'Bearer ' + token } });
+      const payload = await response.json();
+      if (response.ok && payload.ok) setEconomicSources(payload.data || []);
     } catch {}
   }
 
@@ -336,6 +346,20 @@ export default function EconomicsIDScreen() {
         {!!marketNotice && <Text style={styles.footnote}>{marketNotice}</Text>}
         <Text style={styles.label}>Filter market prices by state (optional)</Text>
         <TextInput value={marketState} onChangeText={setMarketState} style={styles.input} placeholder="e.g. Rivers" placeholderTextColor={palette.textDim} />
+        <Text style={styles.section}>VERIFIED ECONOMIC EVIDENCE SOURCES</Text>
+        <View style={styles.card}>
+          {economicSources.length === 0 ? <Text style={styles.footnote}>No verified source records are currently available.</Text> :
+            economicSources.map((source: any) => <View key={source.id} style={styles.costRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.costName}>{source.source_name}</Text>
+                <Text style={styles.footnote}>{source.publisher} · {source.access_type}</Text>
+                {!!source.limitations && <Text style={styles.footnote}>{source.limitations}</Text>}
+              </View>
+              <Text style={styles.chipTextActive}>VERIFIED</Text>
+            </View>
+          )}
+        </View>
+
         <Text style={styles.section}>INVESTMENT APPRAISAL</Text>
         <View style={styles.card}>
           <Text style={styles.label}>Initial capital expenditure ({currency})</Text>
