@@ -27,6 +27,8 @@ export default function EconomicsIDScreen() {
   const [currency, setCurrency] = useState('NGN');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>(null);
+  const [scenarios, setScenarios] = useState<any[]>([]);
+  const [scenarioBusy, setScenarioBusy] = useState(false);
 
   const num = (v: string) => Number(v);
   const valid = [area, yieldTotal, price, seed, fertilizer, labour, transport, fixed].every(v => v.trim() !== '' && Number.isFinite(num(v)) && num(v) >= 0) && num(area) > 0 && num(yieldTotal) > 0 && num(price) > 0;
@@ -68,6 +70,35 @@ export default function EconomicsIDScreen() {
     } catch (e: any) {
       Alert.alert('EconomicsID', e?.message || 'Unable to calculate this enterprise.');
     } finally { setBusy(false); }
+  }
+
+  async function runSensitivity() {
+    if (!valid) { Alert.alert('Check your inputs', 'Complete the enterprise inputs first.'); return; }
+    setScenarioBusy(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const body = {
+        commodity_name: commodity, country: 'Nigeria', area: num(area), area_unit: areaUnit,
+        expected_yield: num(yieldTotal), yield_unit: 'kg', expected_price: num(price),
+        currency, selling_unit: 'kg', fixed_costs: num(fixed), project_years: 1,
+        costs: [
+          { category: 'seed', item: 'Seed', quantity: 1, unit: 'lot', unit_cost: num(seed) },
+          { category: 'fertilizer', item: 'Fertilizer and soil inputs', quantity: 1, unit: 'lot', unit_cost: num(fertilizer) },
+          { category: 'labour', item: 'Labour', quantity: 1, unit: 'lot', unit_cost: num(labour) },
+          { category: 'transport', item: 'Transport and logistics', quantity: 1, unit: 'lot', unit_cost: num(transport) }
+        ]
+      };
+      const response = await fetch(API + '/economicsid/sensitivity', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(body)
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Sensitivity analysis failed.');
+      setScenarios(payload.scenarios || []);
+    } catch (e: any) { Alert.alert('Sensitivity analysis', e?.message || 'Unable to run scenarios.'); }
+    finally { setScenarioBusy(false); }
   }
 
   const metric = (label: string, value: string, emphasis = false) => (
@@ -149,7 +180,18 @@ export default function EconomicsIDScreen() {
           </View>
           <Text style={styles.section}>COST BREAKDOWN</Text>
           {result.cost_breakdown.map((c: any, i: number) => <View key={i} style={styles.costRow}><Text style={styles.costName}>{c.item}</Text><Text style={styles.costValue}>{money(c.total, currency)}</Text></View>)}
-          <Text style={styles.footnote}>Method: {result ? 'EconomicsID deterministic model' : ''}. This is a planning calculation, not a guarantee or a substitute for local market validation.</Text>
+          <Pressable onPress={runSensitivity} disabled={scenarioBusy} style={[styles.button, { marginTop: 18 }, scenarioBusy && { opacity: 0.65 }]}>
+            {scenarioBusy ? <ActivityIndicator color="#07110c" /> : <Text style={styles.buttonText}>RUN DOWNSIDE / BASE / UPSIDE SCENARIOS</Text>}
+          </Pressable>
+          {scenarios.length > 0 && <View style={{ marginTop: 12 }}>
+            <Text style={styles.section}>SENSITIVITY ANALYSIS</Text>
+            {scenarios.map((s: any) => <View key={s.scenario} style={styles.metric}>
+              <Text style={styles.metricLabel}>{s.scenario.toUpperCase()} CASE · PRICE {s.price_change_percent > 0 ? '+' : ''}{s.price_change_percent}% · YIELD {s.yield_change_percent > 0 ? '+' : ''}{s.yield_change_percent}% · COST {s.cost_change_percent > 0 ? '+' : ''}{s.cost_change_percent}%</Text>
+              <Text style={[styles.metricValue, { color: s.net_profit >= 0 ? palette.neon : '#ff6b6b' }]}>{money(s.net_profit, currency)} net</Text>
+            </View>)}
+            <Text style={styles.footnote}>These are illustrative deterministic shocks, not probability-weighted forecasts. Replace them with locally justified assumptions.</Text>
+          </View>}
+          <Text style={styles.footnote}>Method: EconomicsID deterministic model. This is a planning calculation, not a guarantee or a substitute for local market validation.</Text>
         </View>}
       </ScrollView>
     </KeyboardAvoidingView>
