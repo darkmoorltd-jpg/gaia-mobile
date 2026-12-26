@@ -95,6 +95,7 @@ const SECTIONS: Section[] = [
       { label: 'Remote Config',       route: '/admin-config' },
       { label: 'Model Health',        route: '/admin-models' },
       { label: 'Audit Log',           route: '/admin-audit' },
+      { label: 'Scientific Review & Validation', route: '/admin-scientific-review' },
       { label: 'Bulk Tools',          route: '/admin-tools' },
       { label: 'Export CSV',          route: '/admin-export' },
     ],
