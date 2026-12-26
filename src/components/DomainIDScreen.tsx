@@ -17,6 +17,8 @@ export default function DomainIDScreen({ domain }: Props) {
   const accent = aqua ? C.blue : C.neon;
   const [page, setPage] = useState<'dashboard'|'identify'|'diagnose'|'water'|'history'|'report'>('dashboard');
   const [photo, setPhoto] = useState<string | null>(null);
+  const [visionResult, setVisionResult] = useState<any>(null);
+  const [visionMessage, setVisionMessage] = useState('');
   const [species, setSpecies] = useState('');
   const [age, setAge] = useState('');
   const [symptoms, setSymptoms] = useState('');
@@ -28,11 +30,48 @@ export default function DomainIDScreen({ domain }: Props) {
   const [report, setReport] = useState<any>(null);
   const [history, setHistory] = useState<any[]>([]);
 
+  const setSelectedPhoto = (uri: string) => { setPhoto(uri); setVisionResult(null); setVisionMessage(''); };
   const pickPhoto = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) { Alert.alert('Permission required', 'Allow photo-library access to attach an image.'); return; }
-    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85, allowsEditing: true });
-    if (!result.canceled && result.assets?.[0]?.uri) setPhoto(result.assets[0].uri);
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, allowsEditing: true });
+    if (!result.canceled && result.assets?.[0]?.uri) setSelectedPhoto(result.assets[0].uri);
+  };
+  const takePhoto = async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) { Alert.alert('Permission required', 'Allow camera access to photograph the subject.'); return; }
+    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9, allowsEditing: true });
+    if (!result.canceled && result.assets?.[0]?.uri) setSelectedPhoto(result.assets[0].uri);
+  };
+  const identifyPhoto = async () => {
+    if (!photo) { Alert.alert('Photograph required', 'Take or select a photograph first.'); return; }
+    setBusy(true);
+    setVisionMessage('Checking image quality, then identifying the subject with DeepSeek…');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user?.id) throw new Error('Sign in again before uploading an image.');
+      const response = await fetch(photo);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      const objectPath = session.user.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
+      const upload = await supabase.storage.from('gaia-domain-images').upload(objectPath, bytes, {
+        contentType: 'image/jpeg', upsert: false,
+      });
+      if (upload.error) throw new Error(upload.error.message || 'Secure image upload failed.');
+      const result = await request('/domain-vision/identify', 'POST', { domain, object_path: objectPath });
+      setVisionResult(result);
+      setVisionMessage(result.message || result.identification?.user_message || '');
+      if (result.decision === 'accepted') {
+        const identified = result.identification;
+        const label = identified?.common_name || identified?.scientific_name;
+        if (label) setSpecies(label);
+        Alert.alert('Subject identified', (label || 'Subject accepted') + '. You can continue with the case intake.');
+      } else {
+        Alert.alert('Photograph needs attention', result.message || result.identification?.user_message || 'Please take another photograph.');
+      }
+    } catch (e: any) {
+      setVisionMessage(e?.message || 'Visual identification failed. Please try again.');
+      Alert.alert('Image identification failed', e?.message || 'Please try again.');
+    } finally { setBusy(false); }
   };
 
   const request = async (path: string, method='GET', body?: any) => {
@@ -75,7 +114,7 @@ export default function DomainIDScreen({ domain }: Props) {
       const saved = await request(path,'POST',body);
       setReport(saved);
       setPage('report');
-      if (photo) Alert.alert('Photo not analysed','Your photograph remains on this device. The current API workflow analyses structured case information only; image recognition is not connected yet.');
+      // The image identification is a separate triage step; disease analysis still uses the verified knowledge engine.
     } catch (e:any) { Alert.alert('Unable to submit case',e?.message || 'Please try again.'); }
     finally { setBusy(false); }
   };
@@ -105,7 +144,7 @@ export default function DomainIDScreen({ domain }: Props) {
       <View style={[styles.hero,{borderColor:accent+'66'}]}><Text style={{fontSize:34}}>{aqua?'🐟':'🐾'}</Text><Text style={[styles.title,{color:accent}]}>{title}</Text><Text style={styles.subtitle}>{subtitle}</Text><Text style={styles.muted}>{aqua?'Species • Fish health • Water quality • Pond management':'Species • Clinical signs • Disease assessment • Animal health'}</Text></View>
       {page==='dashboard' && <>
         <Text style={styles.section}>DIAGNOSTIC WORKSPACE</Text>
-        {card('📷',aqua?'Identify aquatic species':'Identify an animal','Photo-based/manual intake; photo recognition adapter is not live yet',()=>setPage('identify'))}
+        {card('📷',aqua?'Identify aquatic species':'Identify an animal','DeepSeek visual identification with image quality checks',()=>setPage('identify'))}
         {card('🧬',aqua?'Fish health diagnosis':'Veterinary diagnosis','Submit structured signs to the specialist knowledge engine',()=>setPage('diagnose'))}
         {aqua && card('💧','Water quality analysis','Save pond readings and screen against approved references',()=>setPage('water'))}
         {card('📁','Report history','Load your authenticated saved cases',loadHistory)}
@@ -113,8 +152,20 @@ export default function DomainIDScreen({ domain }: Props) {
       </>}
       {page==='identify' && <>
         <Text style={styles.section}>SPECIES INTAKE</Text>
-        <Pressable onPress={pickPhoto} style={[styles.upload,{borderColor:accent}]}><Text style={{fontSize:28}}>📷</Text><Text style={styles.moduleTitle}>{photo?'Replace photograph':'Add photograph'}</Text><Text style={styles.muted}>Image is selected locally; automated visual identification is not connected yet.</Text></Pressable>
+        <Pressable onPress={pickPhoto} style={[styles.upload,{borderColor:accent}]}><Text style={{fontSize:28}}>📷</Text><Text style={styles.moduleTitle}>{photo?'Replace photograph':'Add photograph'}</Text><Text style={styles.muted}>Private upload · blur and lighting checks · DeepSeek subject routing.</Text></Pressable>
         {photo ? <Image source={{uri:photo}} style={styles.preview}/> : null}
+        <View style={{flexDirection:'row',gap:8}}>
+          {action('TAKE PHOTO',takePhoto,false)}
+          {action('CHOOSE PHOTO',pickPhoto,false)}
+        </View>
+        {photo ? action('CHECK IMAGE & IDENTIFY WITH DEEPSEEK',identifyPhoto,true) : null}
+        {visionMessage ? <View style={styles.note}><Text style={styles.muted}>{visionMessage}</Text></View> : null}
+        {visionResult?.identification ? <View style={styles.note}>
+          <Text style={styles.noteTitle}>VISUAL IDENTIFICATION</Text>
+          <Text style={styles.moduleTitle}>{visionResult.identification.common_name || 'Subject detected'}</Text>
+          <Text style={styles.muted}>{visionResult.identification.scientific_name || 'Scientific name uncertain'} · {visionResult.identification.organism_type || 'organism'}</Text>
+          <Text style={styles.muted}>Model estimate: {Math.round((visionResult.identification.identification_confidence || 0)*100)}% · Not a calibrated probability</Text>
+        </View> : null}
         {field(aqua?'Species name':'Animal species',species,setSpecies,aqua?'e.g. Nile tilapia':'e.g. cattle, goat, poultry')}
         {field(aqua?'Life stage':'Age / life stage',age,setAge,'e.g. juvenile, adult')}
         {action('CONTINUE TO CASE',()=>setPage('diagnose'),true)}
