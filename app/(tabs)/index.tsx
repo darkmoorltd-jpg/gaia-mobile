@@ -49,6 +49,7 @@ export default function Home() {
       { key: 'livestock', title: 'Livestock', sub: 'Animal health',         img: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=800', route: '/(tabs)/livestock', flag: 'livestock' },
       { key: 'animalid', title: 'AnimalID', sub: 'Veterinary intelligence', img: 'https://images.unsplash.com/photo-1516467508483-a7212f073f3d?w=800', route: '/animalid' },
       { key: 'aquacultureid', title: 'AquacultureID', sub: 'Fish & water intelligence', img: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=800', route: '/aquacultureid' },
+      { key: 'economicsid', title: 'EconomicsID', sub: 'Farm profitability & markets', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800', route: '/economicsid' },
       { key: 'agro',      title: 'Agro Tools',sub: 'Calculators',           img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800', route: '/agro-tools' },
       { key: 'satellite', title: 'Satellite', sub: 'Farm monitoring',       img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800', route: '/satellite', flag: 'satellite' },
       { key: 'video-scan',title: 'Video Scan',sub: 'Walk & scan',           img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800', route: '/video-scan' },
