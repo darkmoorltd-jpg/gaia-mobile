@@ -36,6 +36,8 @@ export default function EconomicsIDScreen() {
   const [marketState, setMarketState] = useState('');
   const [marketPrices, setMarketPrices] = useState<any[]>([]);
   const [marketNotice, setMarketNotice] = useState('');
+  const [costBenchmarks, setCostBenchmarks] = useState<any[]>([]);
+  const [benchmarkBusy, setBenchmarkBusy] = useState(false);
   const [history, setHistory] = useState<any[]>([]);
   const [capex, setCapex] = useState('');
   const [discountRate, setDiscountRate] = useState('0.12');
@@ -134,6 +136,29 @@ export default function EconomicsIDScreen() {
     } catch (e: any) {
       Alert.alert('Market intelligence', e?.message || 'Price search failed.');
     } finally { setMarketBusy(false); }
+  }
+
+  async function searchCostBenchmarks() {
+    const selected = commodities.find(item => item.name.toLowerCase() === commodity.trim().toLowerCase());
+    if (!selected) {
+      Alert.alert('Commodity not registered', 'Choose a registered commodity to retrieve verified cost benchmarks.');
+      return;
+    }
+    setBenchmarkBusy(true);
+    setCostBenchmarks([]);
+    try {
+      const token = await getToken();
+      const query = new URLSearchParams({ commodity_id: selected.id, currency: currency.toUpperCase() });
+      if (marketState.trim()) query.set('state', marketState.trim());
+      const response = await fetch(API + '/economicsid/cost-benchmarks?' + query.toString(), {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Could not retrieve verified cost benchmarks.');
+      setCostBenchmarks(payload.data || []);
+    } catch (e: any) {
+      Alert.alert('Cost intelligence', e?.message || 'Benchmark search failed.');
+    } finally { setBenchmarkBusy(false); }
   }
 
   async function loadHistory() {
@@ -353,7 +378,20 @@ export default function EconomicsIDScreen() {
           </View>)}
         </View>}
         {!!marketNotice && <Text style={styles.footnote}>{marketNotice}</Text>}
-        <Text style={styles.label}>Filter market prices by state (optional)</Text>
+        <Pressable onPress={searchCostBenchmarks} disabled={benchmarkBusy} style={[styles.secondaryButton, { marginTop: 10 }, benchmarkBusy && { opacity: 0.6 }]}>
+          {benchmarkBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.secondaryButtonText}>CHECK VERIFIED PRODUCTION-COST BENCHMARKS</Text>}
+        </Pressable>
+        {costBenchmarks.length > 0 && <View style={styles.card}>
+          <Text style={styles.noticeTitle}>VERIFIED COST BENCHMARKS</Text>
+          {costBenchmarks.slice(0, 8).map((item: any) => <View key={item.id} style={styles.costRow}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.costName}>{item.item_name} · {item.cost_category}</Text>
+              <Text style={styles.footnote}>{item.observed_on} · {item.geography_lga || item.geography_state || item.geography_country}</Text>
+            </View>
+            <Text style={styles.costValue}>{money(item.amount, item.currency)} / {item.unit}</Text>
+          </View>)}
+        </View>}
+        <Text style={styles.label}>Filter market prices and cost benchmarks by state (optional)</Text>
         <TextInput value={marketState} onChangeText={setMarketState} style={styles.input} placeholder="e.g. Rivers" placeholderTextColor={palette.textDim} />
         <Text style={styles.section}>VERIFIED ECONOMIC EVIDENCE SOURCES</Text>
         <View style={styles.card}>
