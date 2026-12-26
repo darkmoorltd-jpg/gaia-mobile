@@ -64,6 +64,14 @@ export default function TabsLayout() {
           ),
         }}
       />
+      {/* WeedID is a hidden stack route launched from the home dashboard. */}
+      <Tabs.Screen
+        name="weedid"
+        options={{
+          href: null,
+          title: 'WEEDID',
+        }}
+      />
       <Tabs.Screen
         name="pests"
         options={{
