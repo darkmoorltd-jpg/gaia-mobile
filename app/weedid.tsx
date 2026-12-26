@@ -1,7 +1,16 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Image, ImageBackground, Pressable, ScrollView,
-  StyleSheet, Text, TextInput, View,
+  ActivityIndicator,
+  Animated,
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
@@ -9,21 +18,26 @@ import * as Location from 'expo-location';
 import * as FileSystem from 'expo-file-system/legacy';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
-const CROPS = [
-  { key: 'maize', label: 'Maize' }, { key: 'cassava', label: 'Cassava' },
-  { key: 'rice', label: 'Rice' }, { key: 'yam', label: 'Yam' },
-  { key: 'tomato', label: 'Tomato' }, { key: 'cowpea', label: 'Cowpea' },
-  { key: 'plantain', label: 'Plantain' }, { key: 'sorghum', label: 'Sorghum' },
-  { key: 'groundnut', label: 'Groundnut' }, { key: 'cocoa', label: 'Cocoa' },
-  { key: 'oil_palm', label: 'Oil palm' }, { key: 'pepper', label: 'Pepper' },
-  { key: 'okra', label: 'Okra' }, { key: 'soybean', label: 'Soybean' },
-  { key: 'other', label: 'Other / not listed' },
+const FALLBACK_CROPS = [
+  { key: 'maize', label: 'Maize' },
+  { key: 'cassava', label: 'Cassava' },
+  { key: 'rice', label: 'Rice' },
+  { key: 'yam', label: 'Yam' },
+  { key: 'tomato', label: 'Tomato' },
+  { key: 'cowpea', label: 'Cowpea' },
+  { key: 'plantain', label: 'Plantain' },
+  { key: 'sorghum', label: 'Sorghum' },
+  { key: 'groundnut', label: 'Groundnut' },
+  { key: 'cocoa', label: 'Cocoa' },
+  { key: 'oil_palm', label: 'Oil palm' },
+  { key: 'pepper', label: 'Pepper' },
+  { key: 'okra', label: 'Okra' },
+  { key: 'soybean', label: 'Soybean' },
 ];
 
 type WeedResult = {
@@ -44,56 +58,123 @@ type WeedResult = {
   raw?: any;
 };
 
+type LocationInfo = {
+  latitude: number;
+  longitude: number;
+  accuracy?: number | null;
+  country: string;
+  state: string;
+  lga: string;
+  community: string;
+  town: string;
+  countryCode: string;
+};
+
 function pretty(value: any): string {
   if (value == null) return '';
   if (typeof value === 'string') return value;
-  if (Array.isArray(value)) return value.map((v) => typeof v === 'string' ? v : JSON.stringify(v)).join('\n');
+  if (Array.isArray(value)) {
+    return value
+      .map((v) => (typeof v === 'string' ? v : JSON.stringify(v)))
+      .join('\n');
+  }
   if (typeof value === 'object') {
-    return Object.entries(value).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${typeof v === 'string' ? v : JSON.stringify(v)}`).join('\n');
+    return Object.entries(value)
+      .map(
+        ([k, v]) =>
+          `${k.replace(/_/g, ' ')}: ${typeof v === 'string' ? v : JSON.stringify(v)}`
+      )
+      .join('\n');
   }
   return String(value);
 }
 
+const C = {
+  bg: '#F3F7F4',
+  bgAccent: '#E7F1EA',
+  card: 'rgba(255,255,255,0.88)',
+  cardSolid: '#FFFFFF',
+  sageCard: '#ECF4EE',
+  border: '#D5E3D8',
+  borderStrong: '#B7CEBC',
+  emerald: '#0B7A4B',
+  emeraldDark: '#075835',
+  emeraldSoft: '#E2F3EA',
+  ink: '#102419',
+  inkMuted: '#4E6557',
+  inkDim: '#7C9385',
+  amberBg: '#FFF8E6',
+  amberBorder: '#F2C96B',
+  amberText: '#7D5400',
+  dangerBg: '#FFF0F2',
+  dangerBorder: '#F5B5BF',
+  dangerText: '#9E1F34',
+};
+
 export default function WeedIDScreen() {
   const router = useRouter();
-  const { palette } = useTheme();
-  const styles = useMemo(() => makeStyles(palette), [palette]);
   const { user, scansRemaining, refreshScans } = useAuth();
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
-  const [crop, setCrop] = useState('maize');
-  const [cropConfirmed, setCropConfirmed] = useState(false);
-  const [otherCrop, setOtherCrop] = useState('');
-  const [imageUri, setImageUri] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [result, setResult] = useState<WeedResult | null>(null);
-  const [showCamera, setShowCamera] = useState(false);
+
+  const [step, setStep] = useState<1 | 2>(1);
+  const [cameraMode, setCameraMode] = useState<'crop' | 'weed' | null>(null);
+
   const [cropImageUri, setCropImageUri] = useState<string | null>(null);
+  const [cropName, setCropName] = useState<string>('');
+  const [cropScientific, setCropScientific] = useState<string>('');
   const [cropVerificationId, setCropVerificationId] = useState<string | null>(null);
   const [cropVerifying, setCropVerifying] = useState(false);
   const [cropCandidates, setCropCandidates] = useState<any[]>([]);
-  const [locationInfo, setLocationInfo] = useState<any>(null);
-  const [locationBusy, setLocationBusy] = useState(false);
+  const [manualCropOpen, setManualCropOpen] = useState(false);
+  const [manualCropText, setManualCropText] = useState('');
 
-  const selectedCrop = CROPS.find((item) => item.key === crop)?.label || crop;
-  const cropName = crop === 'other' ? otherCrop.trim() : selectedCrop;
+  const [weedImageUri, setWeedImageUri] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<WeedResult | null>(null);
+
+  const [locationInfo, setLocationInfo] = useState<LocationInfo | null>(null);
+  const [locationBusy, setLocationBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [statusNote, setStatusNote] = useState('');
+
+  const pulse = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    detectFieldLocation();
+  }, []);
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1.05, duration: 1100, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 1, duration: 1100, useNativeDriver: true }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
 
   const detectFieldLocation = async () => {
     setLocationBusy(true);
-    setError('');
     try {
-      const permissionResult = await Location.requestForegroundPermissionsAsync();
-      if (!permissionResult.granted) throw new Error('Location permission is needed to detect your field location.');
-      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) {
+        setStatusNote('Location permission denied. Tap GPS bar to retry.');
+        return null;
+      }
+      const position = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
       const reverse = await Location.reverseGeocodeAsync({
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
       });
       const place = reverse?.[0] || {};
-      const detected = {
+      const detected: LocationInfo = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy,
         country: place.country || '',
         state: place.region || '',
         lga: place.district || place.subregion || '',
@@ -102,103 +183,236 @@ export default function WeedIDScreen() {
         countryCode: place.isoCountryCode || '',
       };
       setLocationInfo(detected);
-    } catch (e: any) {
-      setError(e?.message || 'Could not detect field location. You can retry.');
+      return detected;
+    } catch {
+      return null;
     } finally {
       setLocationBusy(false);
     }
   };
 
-  const chooseCropPhoto = async () => {
-    setError('');
-    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permissionResult.granted) {
-      setError('Allow photo-library access to verify the planted crop.');
+  const verifyCropFromImage = async (uri: string, declaredOverride?: string) => {
+    if (!user) {
+      setError('Sign in to verify your crop with Pl@ntNet.');
       return;
     }
-    const picked = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], quality: 0.85, allowsEditing: true, aspect: [4, 5],
-    });
-    if (!picked.canceled && picked.assets?.[0]?.uri) {
-      setCropImageUri(picked.assets[0].uri);
-      setCropConfirmed(false);
-      setCropVerificationId(null);
-    }
-  };
-
-  const verifySelectedCrop = async () => {
-    if (!user) { setError('Sign in to verify the planted crop.'); return; }
-    if (crop === 'other' && !otherCrop.trim()) { setError('Enter the crop name first.'); return; }
+    setCropImageUri(uri);
     setCropVerifying(true);
     setError('');
+    setStatusNote('Analyzing crop via Pl@ntNet...');
+
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       const token = session?.access_token;
       if (!token) throw new Error('Your session has expired. Sign in again.');
+
       const headers = { Authorization: 'Bearer ' + token };
-      const cropsResponse = await fetch(API_BASE + '/weed/crops', { headers });
-      if (!cropsResponse.ok) throw new Error('Could not load the crop verification catalogue.');
-      const cropPayload = await cropsResponse.json();
-      const declared = crop === 'other' ? otherCrop.trim() : selectedCrop;
-      const normalized = declared.toLowerCase();
-      const matches = (cropPayload.crops || []).filter((item: any) => {
-        const names = [item.scientific_name, ...(item.common_names || [])].filter(Boolean);
-        return names.some((name: string) => name.toLowerCase() === normalized ||
-          name.toLowerCase().includes(normalized) || normalized.includes(name.toLowerCase()));
-      });
+      const loc = locationInfo || (await detectFieldLocation());
+
+      let catalog: any[] = [];
+      try {
+        const cropsRes = await fetch(API_BASE + '/weed/crops', { headers });
+        if (cropsRes.ok) {
+          const cropPayload = await cropsRes.json();
+          catalog = cropPayload.crops || [];
+        }
+      } catch {
+      }
+
       const form = new FormData();
-      form.append('declared_crop', declared);
-      if (matches[0]?.id) form.append('crop_species_id', matches[0].id);
-      if (locationInfo?.latitude != null) form.append('latitude', String(locationInfo.latitude));
-      if (locationInfo?.longitude != null) form.append('longitude', String(locationInfo.longitude));
-      if (locationInfo) {
-        form.append('country', locationInfo.country || '');
-        form.append('state', locationInfo.state || '');
-        form.append('lga', locationInfo.lga || '');
-        form.append('community', locationInfo.community || '');
-        form.append('town', locationInfo.town || '');
-        form.append('country_code', locationInfo.countryCode || '');
+      if (declaredOverride) {
+        form.append('declared_crop', declaredOverride);
+        const normalized = declaredOverride.toLowerCase();
+        const match = catalog.find((item: any) => {
+          const names = [item.scientific_name, ...(item.common_names || [])].filter(Boolean);
+          return names.some(
+            (n: string) =>
+              n.toLowerCase() === normalized ||
+              n.toLowerCase().includes(normalized) ||
+              normalized.includes(n.toLowerCase())
+          );
+        });
+        if (match?.id) form.append('crop_species_id', match.id);
       }
-      if (cropImageUri) {
-        const file = await fetch(cropImageUri);
-        const blob = await file.blob();
-        form.append('image', blob, 'crop-verification.jpg');
+
+      if (loc) {
+        form.append('latitude', String(loc.latitude));
+        form.append('longitude', String(loc.longitude));
+        form.append('country', loc.country || '');
+        form.append('state', loc.state || '');
+        form.append('lga', loc.lga || '');
+        form.append('community', loc.community || '');
+        form.append('town', loc.town || '');
+        form.append('country_code', loc.countryCode || '');
       }
+
+      form.append('image', {
+        uri,
+        name: 'crop-verification.jpg',
+        type: 'image/jpeg',
+      } as any);
+
       const response = await fetch(API_BASE + '/weed/verify-crop', {
-        method: 'POST', headers, body: form,
+        method: 'POST',
+        headers,
+        body: form,
       });
+
       const payload = await response.json();
-      if (!response.ok || !payload.ok) throw new Error(payload.detail || payload.error || 'Crop verification failed.');
-      if (!payload.crop_verification_id || !payload.crop_species_id) {
-        throw new Error('The crop could not be matched to WeedID crop knowledge. Choose a supported crop or contact support.');
+      if (!response.ok || !payload.ok) {
+        throw new Error(
+          payload.detail || payload.error || 'Could not verify crop from this photo.'
+        );
       }
-      if (payload.verification_status === 'mismatch' || payload.verification_status === 'unconfirmed') {
-        throw new Error('The photograph and selected crop do not agree. Retake the crop photo or correct the crop selection.');
+
+      if (payload.verification_status === 'mismatch') {
+        setCropCandidates(payload.plantnet_candidates || []);
+        throw new Error(
+          'Photo did not match the selected crop. Retake the photo or pick from the detected matches.'
+        );
       }
-      setCropVerificationId(payload.crop_verification_id);
-      setCropConfirmed(true);
+
+      const detectedName =
+        payload.crop_common_name ||
+        payload.declared_crop ||
+        payload.plantnet_candidates?.[0]?.common_name ||
+        payload.plantnet_candidates?.[0]?.scientific_name ||
+        declaredOverride ||
+        'Verified Crop';
+
+      const detectedSci =
+        payload.crop_scientific_name ||
+        payload.plantnet_candidates?.[0]?.scientific_name ||
+        '';
+
+      setCropName(detectedName);
+      setCropScientific(detectedSci);
+      setCropVerificationId(payload.crop_verification_id || 'verified');
       setCropCandidates(payload.plantnet_candidates || []);
+      setStatusNote(`Matched ${detectedName} — routing to Weed Scan...`);
+
+      setTimeout(() => {
+        setStep(2);
+        setStatusNote('');
+      }, 450);
     } catch (e: any) {
-      setError(e?.message || 'Crop verification failed. Retry with a clearer crop photo or manual selection.');
+      setError(
+        e?.message ||
+          'Pl@ntNet crop detection failed. Try a clearer leaf photo or choose the crop manually.'
+      );
+      setStatusNote('');
     } finally {
       setCropVerifying(false);
     }
   };
 
-  const reset = () => {
-    setResult(null);
+  const diagnoseWeed = async (uriOverride?: string) => {
+    const targetUri = uriOverride || weedImageUri;
+    if (!user) {
+      setError('Sign in to use WeedID.');
+      return;
+    }
+    if (!cropVerificationId || !cropName) {
+      setStep(1);
+      setError('Verify your planted crop first.');
+      return;
+    }
+    if (!targetUri) {
+      setError('Take or upload a clear photo of the weed.');
+      return;
+    }
+    if (scansRemaining <= 0) {
+      setError('No AI scans remaining. Top up your balance to continue.');
+      return;
+    }
+
+    setWeedImageUri(targetUri);
+    setBusy(true);
     setError('');
-    setImageUri(null);
-    setShowCamera(false);
-    setCropVerificationId(null);
-    setCropConfirmed(false);
+    setResult(null);
+    setStatusNote('Identifying weed against crop context...');
+
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+
+      const response = await FileSystem.uploadAsync(
+        API_BASE + '/weed/diagnose',
+        targetUri,
+        {
+          httpMethod: 'POST',
+          uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+          fieldName: 'image',
+          mimeType: 'image/jpeg',
+          headers: { Authorization: 'Bearer ' + token },
+          parameters: {
+            crop_verification_id: cropVerificationId || '',
+            crop_key: cropName,
+            latitude: locationInfo?.latitude != null ? String(locationInfo.latitude) : '',
+            longitude: locationInfo?.longitude != null ? String(locationInfo.longitude) : '',
+          },
+        }
+      );
+
+      let payload: any = {};
+      try {
+        payload = JSON.parse(response.body || '{}');
+      } catch {}
+
+      if (response.status < 200 || response.status >= 300) {
+        throw new Error(
+          payload.error || payload.detail || `Weed diagnosis failed (HTTP ${response.status}).`
+        );
+      }
+
+      const normalized: WeedResult =
+        payload.result || payload.diagnosis || payload.data || payload;
+
+      if (
+        !normalized ||
+        (!normalized.top &&
+          !normalized.label &&
+          !normalized.weed_name &&
+          !normalized.common_name &&
+          !normalized.scientific_name &&
+          !normalized.predictions?.length)
+      ) {
+        throw new Error('The server returned no weed identification.');
+      }
+
+      setResult(normalized);
+      setStatusNote('');
+      await refreshScans().catch(() => {});
+    } catch (e: any) {
+      setError(e?.message || 'Weed identification failed. Check connection and retry.');
+      setStatusNote('');
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const chooseImage = async () => {
+  const openCameraFor = async (mode: 'crop' | 'weed') => {
     setError('');
-    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permissionResult.granted) {
-      setError('Allow photo-library access to select a weed image.');
+    if (!permission?.granted) {
+      const granted = await requestPermission();
+      if (!granted.granted) {
+        setError('Camera permission is required to scan.');
+        return;
+      }
+    }
+    setCameraMode(mode);
+  };
+
+  const pickImageFor = async (mode: 'crop' | 'weed') => {
+    setError('');
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      setError('Allow photo-library access to upload an image.');
       return;
     }
     const picked = await ImagePicker.launchImageLibraryAsync({
@@ -208,299 +422,636 @@ export default function WeedIDScreen() {
       aspect: [4, 5],
     });
     if (!picked.canceled && picked.assets?.[0]?.uri) {
-      setImageUri(picked.assets[0].uri);
-      setResult(null);
-    }
-  };
-
-  const openCamera = async () => {
-    if (!permission?.granted) {
-      const granted = await requestPermission();
-      if (!granted.granted) {
-        setError('Camera permission is required to photograph a weed.');
-        return;
+      const uri = picked.assets[0].uri;
+      if (mode === 'crop') {
+        await verifyCropFromImage(uri);
+      } else {
+        setWeedImageUri(uri);
+        await diagnoseWeed(uri);
       }
     }
-    setShowCamera(true);
-    setError('');
   };
 
-  const capture = async () => {
-    if (!cameraRef.current) return;
+  const capturePhoto = async () => {
+    if (!cameraRef.current || !cameraMode) return;
     try {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.85 });
+      const activeMode = cameraMode;
+      setCameraMode(null);
       if (photo?.uri) {
-        setImageUri(photo.uri);
-        setShowCamera(false);
-        setResult(null);
+        if (activeMode === 'crop') {
+          await verifyCropFromImage(photo.uri);
+        } else {
+          setWeedImageUri(photo.uri);
+          await diagnoseWeed(photo.uri);
+        }
       }
     } catch (e: any) {
-      setError(e?.message || 'Could not capture the photo. Try again.');
+      setError(e?.message || 'Could not capture photo.');
     }
   };
 
-  const diagnose = async () => {
-    if (!user) {
-      setError('Sign in to use WeedID.');
-      return;
-    }
-    if (!cropConfirmed || !cropName) {
-      setError('Confirm the crop being cultivated before identifying the weed.');
-      return;
-    }
-    if (!imageUri) {
-      setError('Take or select a clear photo of the weed first.');
-      return;
-    }
-    if (scansRemaining <= 0) {
-      setError('You have no AI scans remaining. Top up your scan balance to continue.');
-      return;
-    }
-
-    setBusy(true);
-    setError('');
+  const resetAll = () => {
+    setStep(1);
     setResult(null);
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const token = session?.access_token;
-      if (!token) throw new Error('Your session has expired. Sign in again.');
-
-      // The API receives the farmer-confirmed crop context and the weed photo.
-      // The server is responsible for identification and returning control guidance.
-      const response = await FileSystem.uploadAsync(API_BASE + '/weed/diagnose', imageUri, {
-        httpMethod: 'POST',
-        uploadType: FileSystem.FileSystemUploadType.MULTIPART,
-        fieldName: 'image',
-        mimeType: 'image/jpeg',
-        headers: { Authorization: 'Bearer ' + token },
-        parameters: { crop_verification_id: cropVerificationId || '', crop_key: cropName, latitude: locationInfo?.latitude != null ? String(locationInfo.latitude) : '', longitude: locationInfo?.longitude != null ? String(locationInfo.longitude) : '' },
-      });
-
-      let payload: any = {};
-      try { payload = JSON.parse(response.body || '{}'); } catch {}
-      if (response.status < 200 || response.status >= 300) {
-        throw new Error(payload.error || payload.detail || `Weed diagnosis failed (HTTP ${response.status}).`);
-      }
-      const normalized: WeedResult = payload.result || payload.diagnosis || payload.data || payload;
-      if (!normalized || (!normalized.top && !normalized.label && !normalized.weed_name &&
-          !normalized.common_name && !normalized.scientific_name && !normalized.predictions?.length)) {
-        throw new Error('The server returned no weed identification. Check the API response contract.');
-      }
-      setResult(normalized);
-      await refreshScans().catch(() => {});
-    } catch (e: any) {
-      setError(e?.message || 'Weed identification failed. Check your connection and retry.');
-    } finally {
-      setBusy(false);
-    }
+    setError('');
+    setStatusNote('');
+    setCropImageUri(null);
+    setCropName('');
+    setCropScientific('');
+    setCropVerificationId(null);
+    setCropCandidates([]);
+    setWeedImageUri(null);
+    setCameraMode(null);
+    setManualCropOpen(false);
   };
 
-  const identifiedName = result?.weed_name || result?.common_name || result?.top?.label || result?.label || result?.scientific_name || 'Unidentified weed';
-  const scientificName = result?.scientific_name && result.scientific_name !== identifiedName ? result.scientific_name : '';
+  const gpsSummary = useMemo(() => {
+    if (locationBusy) return 'Acquiring field GPS lock...';
+    if (!locationInfo) return 'Tap to enable field GPS';
+    const area = [locationInfo.community || locationInfo.town, locationInfo.lga, locationInfo.state]
+      .filter(Boolean)
+      .slice(0, 2)
+      .join(' • ');
+    return area || `${locationInfo.latitude.toFixed(4)}, ${locationInfo.longitude.toFixed(4)}`;
+  }, [locationInfo, locationBusy]);
+
+  const gpsCoords = locationInfo
+    ? `${locationInfo.latitude.toFixed(4)}° N, ${locationInfo.longitude.toFixed(4)}° E${
+        locationInfo.accuracy ? ` · ±${locationInfo.accuracy.toFixed(1)}m` : ''
+      }`
+    : 'Automatic reverse geocoding enabled';
+
+  const identifiedName =
+    result?.weed_name ||
+    result?.common_name ||
+    result?.top?.label ||
+    result?.label ||
+    result?.scientific_name ||
+    'Unidentified weed';
+  const scientificName =
+    result?.scientific_name && result.scientific_name !== identifiedName
+      ? result.scientific_name
+      : '';
   const confidence = result?.top?.confidence ?? result?.confidence;
   const advice = result?.control_advice ?? result?.recommendations;
 
-  if (showCamera) {
+  if (cameraMode) {
     return (
       <View style={styles.cameraRoot}>
+        <StatusBar barStyle="light-content" />
         <CameraView ref={cameraRef} style={StyleSheet.absoluteFill} facing="back" />
-        <View style={styles.cameraTop}>
-          <Pressable onPress={() => setShowCamera(false)} style={styles.cameraBack}><Text style={styles.cameraBackText}>×</Text></Pressable>
-          <Text style={styles.cameraTitle}>WEED CAPTURE</Text>
+        <View style={styles.cameraTopBar}>
+          <Pressable onPress={() => setCameraMode(null)} style={styles.cameraIconBtn}>
+            <Text style={styles.cameraIconText}>×</Text>
+          </Pressable>
+          <View style={styles.cameraBadge}>
+            <Text style={styles.cameraBadgeText}>
+              {cameraMode === 'crop' ? 'STEP 01 · PLANTNET CROP SCAN' : 'STEP 02 · WEED SCAN'}
+            </Text>
+          </View>
+          <View style={{ width: 42 }} />
         </View>
-        <View style={styles.cameraFrame}><Text style={styles.frameHint}>Keep the whole weed leaf in frame</Text></View>
-        <Pressable onPress={capture} style={styles.shutter}><View style={styles.shutterInner} /></Pressable>
-      </View>
-    );
-  }
 
-  if (result) {
-    return (
-      <View style={styles.root}>
-        <ImageBackground source={{ uri: imageUri || '' }} style={styles.resultBackdrop} imageStyle={{ opacity: 0.12 }}>
-          <LinearGradient colors={['rgba(4,12,8,0.94)', 'rgba(4,12,8,0.98)']} style={StyleSheet.absoluteFill} />
-          <ScrollView contentContainerStyle={styles.content}>
-            <Pressable onPress={reset}><Text style={styles.back}>← NEW IDENTIFICATION</Text></Pressable>
-            <Text style={styles.kicker}>GAIA WEED INTELLIGENCE</Text>
-            <Text style={styles.resultTitle}>{identifiedName}</Text>
-            {scientificName ? <Text style={styles.scientific}>{scientificName}</Text> : null}
-            {typeof confidence === 'number' ? <Text style={styles.confidence}>{confidence.toFixed(1)}% MODEL CONFIDENCE</Text> : null}
-            <View style={styles.contextCard}>
-              <Text style={styles.cardLabel}>CROP CONTEXT</Text>
-              <Text style={styles.cardValue}>{cropName}</Text>
-              <Text style={styles.muted}>Diagnosis contextualised to the crop you confirmed.</Text>
-            </View>
-            {imageUri ? <Image source={{ uri: imageUri }} style={styles.resultImage} /> : null}
-            {result.predictions?.length ? (
-              <View style={styles.card}>
-                <Text style={styles.cardLabel}>ALTERNATIVE MATCHES</Text>
-                {result.predictions.slice(0, 5).map((p, i) => (
-                  <View key={i} style={styles.predictionRow}>
-                    <Text style={styles.predictionName}>{p.label || 'Possible match'}</Text>
-                    <Text style={styles.predictionPct}>{typeof p.confidence === 'number' ? `${p.confidence.toFixed(1)}%` : '—'}</Text>
-                  </View>
-                ))}
-              </View>
-            ) : null}
-            {advice ? <View style={styles.card}><Text style={styles.cardLabel}>CONTROL & MANAGEMENT</Text><Text style={styles.body}>{pretty(advice)}</Text></View> : null}
-            {result.prevention ? <View style={styles.card}><Text style={styles.cardLabel}>PREVENTION</Text><Text style={styles.body}>{pretty(result.prevention)}</Text></View> : null}
-            {result.lifecycle ? <View style={styles.card}><Text style={styles.cardLabel}>LIFE CYCLE</Text><Text style={styles.body}>{pretty(result.lifecycle)}</Text></View> : null}
-            {result.competition ? <View style={styles.card}><Text style={styles.cardLabel}>CROP COMPETITION</Text><Text style={styles.body}>{pretty(result.competition)}</Text></View> : null}
-            {result.toxicity ? <View style={styles.warningCard}><Text style={styles.warningTitle}>SAFETY NOTE</Text><Text style={styles.body}>{result.toxicity}</Text></View> : null}
-            <Text style={styles.disclaimer}>AI identification is a decision-support result, not a laboratory confirmation. Confirm high-impact or herbicide-sensitive cases with a qualified agronomist and follow local product labels.</Text>
-            <Pressable onPress={reset} style={styles.primary}><Text style={styles.primaryText}>SCAN ANOTHER WEED</Text></Pressable>
-            <View style={{ height: 40 }} />
-          </ScrollView>
-        </ImageBackground>
+        <View style={styles.cameraReticle}>
+          <View style={[styles.corner, styles.cTL]} />
+          <View style={[styles.corner, styles.cTR]} />
+          <View style={[styles.corner, styles.cBL]} />
+          <View style={[styles.corner, styles.cBR]} />
+          <View style={styles.reticlePill}>
+            <Text style={styles.reticlePillText}>
+              {cameraMode === 'crop'
+                ? 'Frame a healthy leaf of your planted crop'
+                : 'Center one weed leaf clearly inside frame'}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.cameraBottomBar}>
+          <Pressable onPress={() => { const m = cameraMode; setCameraMode(null); pickImageFor(m); }} style={styles.cameraGalleryBtn}>
+            <Text style={styles.cameraGalleryText}>GALLERY</Text>
+          </Pressable>
+          <Pressable onPress={capturePhoto} style={styles.cameraShutterOuter}>
+            <View style={styles.cameraShutterInner} />
+          </Pressable>
+          <View style={{ width: 72 }} />
+        </View>
       </View>
     );
   }
 
   return (
     <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Pressable onPress={() => router.back()}><Text style={styles.back}>← BACK TO GAIA</Text></Pressable>
-        <LinearGradient colors={['#123c28', '#071b12']} style={styles.hero}>
-          <Text style={styles.kicker}>GAIA FIELD INTELLIGENCE · MODULE</Text>
-          <Text style={styles.heroTitle}>WeedID</Text>
-          <Text style={styles.heroSub}>Identify weeds, understand crop competition and choose a safer control strategy.</Text>
-          <View style={styles.heroPills}><Text style={styles.pill}>PHOTO DIAGNOSIS</Text><Text style={styles.pill}>CROP-AWARE</Text></View>
-        </LinearGradient>
+      <StatusBar barStyle="dark-content" />
+      <LinearGradient colors={['#EAF3EC', '#F4F8F5', '#E8F2EB']} style={StyleSheet.absoluteFill} />
 
-        <View style={styles.stepHeader}>
-          <Text style={styles.stepNumber}>01</Text>
-          <View style={{ flex: 1 }}><Text style={styles.sectionTitle}>Confirm your crop</Text><Text style={styles.muted}>Which crop is growing in the field where you found this weed?</Text></View>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Pressable onPress={() => router.back()} style={styles.headerBackBtn}>
+            <Text style={styles.headerBackText}>‹</Text>
+          </Pressable>
+          <View style={styles.brandWrap}>
+            <View style={styles.brandDot} />
+            <Text style={styles.brandTitle}>GAIA WeedID</Text>
+          </View>
+          <View style={styles.scanChip}>
+            <Text style={styles.scanChipText}>{scansRemaining ?? 0} SCANS</Text>
+          </View>
         </View>
-        <View style={styles.cropGrid}>
-          {CROPS.map((item) => (
-            <Pressable key={item.key} onPress={() => { setCrop(item.key); setCropConfirmed(false); setError(''); }} style={[styles.cropChip, crop === item.key && styles.cropChipActive]}>
-              <Text style={[styles.cropChipText, crop === item.key && styles.cropChipTextActive]}>{item.label}</Text>
-            </Pressable>
-          ))}
-        </View>
-        {crop === 'other' ? <TextInput value={otherCrop} onChangeText={(v) => { setOtherCrop(v); setCropConfirmed(false); }} placeholder="Enter crop name" placeholderTextColor="#718078" style={styles.input} /> : null}
-        <View style={styles.captureActions}>
-          <Pressable onPress={chooseCropPhoto} style={styles.secondary}><Text style={styles.secondaryText}>{cropImageUri ? 'CHANGE CROP PHOTO' : 'VERIFY WITH CROP PHOTO'}</Text></Pressable>
-          <Pressable onPress={verifySelectedCrop} disabled={cropVerifying} style={styles.primary}>
-            {cropVerifying ? <ActivityIndicator color="#04120b" /> : <Text style={styles.primaryText}>VERIFY SELECTED CROP</Text>}
+
+        <Pressable onPress={detectFieldLocation} style={styles.gpsStrip}>
+          <View style={styles.gpsIconWrap}>
+            {locationBusy ? (
+              <ActivityIndicator size="small" color={C.emerald} />
+            ) : (
+              <Text style={styles.gpsIcon}>⌖</Text>
+            )}
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.gpsPrimary} numberOfLines={1}>
+              {locationInfo ? `GPS: ${gpsSummary}` : gpsSummary}
+            </Text>
+            <Text style={styles.gpsSecondary} numberOfLines={1}>
+              {gpsCoords}
+            </Text>
+          </View>
+          <View style={[styles.gpsStatusPill, locationInfo && styles.gpsStatusPillActive]}>
+            <Text style={[styles.gpsStatusText, locationInfo && styles.gpsStatusTextActive]}>
+              {locationInfo ? 'LOCKED' : 'RETRY'}
+            </Text>
+          </View>
+        </Pressable>
+
+        <View style={styles.stepperCard}>
+          <Pressable
+            onPress={() => {
+              setResult(null);
+              setStep(1);
+            }}
+            style={styles.stepItem}
+          >
+            <View style={[styles.stepCircle, step >= 1 && styles.stepCircleActive]}>
+              <Text style={[styles.stepCircleText, step >= 1 && styles.stepCircleTextActive]}>
+                {cropVerificationId ? '✓' : '1'}
+              </Text>
+            </View>
+            <Text style={styles.stepTitle}>Crop Verification</Text>
+            <Text style={styles.stepSub} numberOfLines={1}>
+              {cropName || 'Pl@ntNet auto-ID'}
+            </Text>
+          </Pressable>
+
+          <View style={[styles.stepConnector, cropVerificationId && styles.stepConnectorActive]} />
+
+          <Pressable
+            onPress={() => {
+              if (cropVerificationId) setStep(2);
+            }}
+            style={styles.stepItem}
+          >
+            <View
+              style={[
+                styles.stepCircle,
+                step === 2 && styles.stepCircleActive,
+                !cropVerificationId && styles.stepCircleLocked,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.stepCircleText,
+                  step === 2 && styles.stepCircleTextActive,
+                ]}
+              >
+                2
+              </Text>
+            </View>
+            <Text style={styles.stepTitle}>Weed Analysis</Text>
+            <Text style={styles.stepSub} numberOfLines={1}>
+              {result ? identifiedName : 'ID & Severity'}
+            </Text>
           </Pressable>
         </View>
-        {cropImageUri ? <View style={styles.previewWrap}><Image source={{ uri: cropImageUri }} style={styles.preview} /><Pressable onPress={() => { setCropImageUri(null); setCropVerificationId(null); setCropConfirmed(false); }} style={styles.removePhoto}><Text style={styles.removePhotoText}>REMOVE CROP PHOTO</Text></Pressable></View> : null}
-        {cropConfirmed ? <Text style={styles.muted}>✓ Crop verification saved. {cropCandidates.length ? 'Image candidates checked.' : 'Manual crop selection saved.'}</Text> : null}
-        <View style={styles.stepHeader}>
-          <Text style={styles.stepNumber}>GPS</Text>
-          <View style={{ flex: 1 }}><Text style={styles.sectionTitle}>Field location</Text>
-            <Text style={styles.muted}>Detect country, state, LGA, community and town from GPS.</Text></View>
-        </View>
-        <Pressable onPress={detectFieldLocation} disabled={locationBusy} style={styles.confirmButton}>
-          {locationBusy ? <ActivityIndicator color="#00ff88" /> : <Text style={styles.confirmText}>{locationInfo ? '↻ REFRESH FIELD LOCATION' : '⌖ DETECT FIELD LOCATION'}</Text>}
-        </Pressable>
-        {locationInfo ? <View style={styles.card}>
-          <Text style={styles.cardLabel}>GPS LOCATION · {locationInfo.countryCode || '—'}</Text>
-          <Text style={styles.body}>Country: {locationInfo.country || 'Not resolved'}</Text>
-          <Text style={styles.body}>State: {locationInfo.state || 'Not resolved'}</Text>
-          <Text style={styles.body}>LGA: {locationInfo.lga || 'Not resolved'}</Text>
-          <Text style={styles.body}>Community: {locationInfo.community || 'Not resolved'}</Text>
-          <Text style={styles.body}>Town: {locationInfo.town || 'Not resolved'}</Text>
-          <Text style={styles.muted}>GPS: {locationInfo.latitude.toFixed(5)}, {locationInfo.longitude.toFixed(5)}</Text>
-        </View> : null}
 
-        <View style={styles.stepHeader}>
-          <Text style={styles.stepNumber}>02</Text>
-          <View style={{ flex: 1 }}><Text style={styles.sectionTitle}>Photograph the weed</Text><Text style={styles.muted}>Capture one weed clearly. Include leaves and, if possible, the stem and flowers.</Text></View>
-        </View>
-        {imageUri ? (
-          <View style={styles.previewWrap}>
-            <Image source={{ uri: imageUri }} style={styles.preview} />
-            <Pressable onPress={() => setImageUri(null)} style={styles.removePhoto}><Text style={styles.removePhotoText}>RETAKE / REMOVE</Text></Pressable>
+        {statusNote ? (
+          <View style={styles.statusBanner}>
+            <ActivityIndicator size="small" color={C.emerald} />
+            <Text style={styles.statusBannerText}>{statusNote}</Text>
           </View>
-        ) : (
-          <View style={styles.capturePanel}>
-            <Text style={styles.captureIcon}>⌁</Text>
-            <Text style={styles.captureTitle}>Get a clear field image</Text>
-            <Text style={styles.muted}>Avoid motion blur, harsh shadows and images containing several different weeds.</Text>
-            <View style={styles.captureActions}>
-              <Pressable onPress={openCamera} style={styles.primary}><Text style={styles.primaryText}>OPEN CAMERA</Text></Pressable>
-              <Pressable onPress={chooseImage} style={styles.secondary}><Text style={styles.secondaryText}>CHOOSE PHOTO</Text></Pressable>
+        ) : null}
+
+        {error ? (
+          <View style={styles.errorCard}>
+            <Text style={styles.errorText}>{error}</Text>
+          </View>
+        ) : null}
+
+        {result ? (
+          <>
+            <View style={styles.heroCard}>
+              {weedImageUri ? (
+                <View style={styles.heroImageWrap}>
+                  <Image source={{ uri: weedImageUri }} style={styles.heroImage} />
+                  <View style={styles.detectionOverlay}>
+                    <Text style={styles.detectionLabel}>WEED IDENTIFIED</Text>
+                    <Text style={styles.detectionName}>{identifiedName}</Text>
+                    <Text style={styles.detectionMeta}>
+                      {scientificName ? `${scientificName} · ` : ''}
+                      {typeof confidence === 'number' ? `${confidence.toFixed(1)}% Confidence` : ''}
+                    </Text>
+                  </View>
+                </View>
+              ) : null}
+              <View style={styles.partnerRow}>
+                <Text style={styles.partnerText}>Crop Context: {cropName}</Text>
+                <View style={styles.verifiedTag}>
+                  <Text style={styles.verifiedTagText}>Pl@ntNet Verified</Text>
+                </View>
+              </View>
             </View>
-          </View>
+
+            <View style={styles.metricGrid}>
+              <View style={styles.metricCard}>
+                <Text style={styles.metricLabel}>Confidence</Text>
+                <Text style={styles.metricValue}>
+                  {typeof confidence === 'number' ? `${confidence.toFixed(1)}%` : '—'}
+                </Text>
+                <Text style={styles.metricSub}>Model match score</Text>
+              </View>
+              <View style={styles.metricCard}>
+                <Text style={styles.metricLabel}>Crop Context</Text>
+                <Text style={styles.metricValue} numberOfLines={1}>
+                  {cropName}
+                </Text>
+                <Text style={styles.metricSub}>{cropScientific || 'Verified host'}</Text>
+              </View>
+            </View>
+
+            {advice ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>RECOMMENDED ACTION</Text>
+                <Text style={styles.infoBody}>{pretty(advice)}</Text>
+              </View>
+            ) : null}
+
+            {result.prevention ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>PREVENTION</Text>
+                <Text style={styles.infoBody}>{pretty(result.prevention)}</Text>
+              </View>
+            ) : null}
+
+            {result.competition ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>CROP COMPETITION</Text>
+                <Text style={styles.infoBody}>{pretty(result.competition)}</Text>
+              </View>
+            ) : null}
+
+            {result.lifecycle ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>LIFE CYCLE</Text>
+                <Text style={styles.infoBody}>{pretty(result.lifecycle)}</Text>
+              </View>
+            ) : null}
+
+            {result.predictions?.length ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>ALTERNATIVE MATCHES</Text>
+                {result.predictions.slice(0, 5).map((p, i) => (
+                  <View key={i} style={styles.predRow}>
+                    <Text style={styles.predName}>{p.label || 'Candidate'}</Text>
+                    <Text style={styles.predPct}>
+                      {typeof p.confidence === 'number' ? `${p.confidence.toFixed(1)}%` : '—'}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            ) : null}
+
+            {result.toxicity ? (
+              <View style={styles.warningCard}>
+                <Text style={styles.warningKicker}>SAFETY NOTE</Text>
+                <Text style={styles.warningBody}>{result.toxicity}</Text>
+              </View>
+            ) : null}
+
+            <Pressable onPress={resetAll} style={styles.primaryCta}>
+              <Text style={styles.primaryCtaText}>START NEW FIELD SCAN</Text>
+            </Pressable>
+          </>
+        ) : step === 1 ? (
+          <>
+            <View style={styles.heroCard}>
+              <View style={styles.viewfinderBox}>
+                {cropImageUri ? (
+                  <Image source={{ uri: cropImageUri }} style={styles.heroImage} />
+                ) : (
+                  <View style={styles.emptyViewfinder}>
+                    <View style={[styles.vCorner, styles.cTL]} />
+                    <View style={[styles.vCorner, styles.cTR]} />
+                    <View style={[styles.vCorner, styles.cBL]} />
+                    <View style={[styles.vCorner, styles.cBR]} />
+                    <Text style={styles.emptyIcon}>🌿</Text>
+                    <Text style={styles.emptyTitle}>Scan your planted crop</Text>
+                    <Text style={styles.emptySub}>
+                      Pl@ntNet will identify the crop automatically, lock your GPS field, and route you straight to Weed Scan.
+                    </Text>
+                  </View>
+                )}
+                {cropVerifying ? (
+                  <View style={styles.loadingOverlay}>
+                    <ActivityIndicator size="large" color="#FFFFFF" />
+                    <Text style={styles.loadingOverlayText}>Identifying crop via Pl@ntNet...</Text>
+                  </View>
+                ) : null}
+              </View>
+
+              <View style={styles.actionRow}>
+                <Pressable onPress={() => openCameraFor('crop')} style={styles.primaryCtaFlex}>
+                  <Text style={styles.primaryCtaText}>OPEN CAMERA</Text>
+                </Pressable>
+                <Pressable onPress={() => pickImageFor('crop')} style={styles.secondaryCtaFlex}>
+                  <Text style={styles.secondaryCtaText}>UPLOAD PHOTO</Text>
+                </Pressable>
+              </View>
+            </View>
+
+            <Pressable
+              onPress={() => setManualCropOpen((v) => !v)}
+              style={styles.fallbackToggle}
+            >
+              <Text style={styles.fallbackToggleText}>
+                {manualCropOpen ? 'Hide manual crop selection' : 'No crop photo? Select crop manually ›'}
+              </Text>
+            </Pressable>
+
+            {manualCropOpen ? (
+              <View style={styles.infoCard}>
+                <View style={styles.chipWrap}>
+                  {FALLBACK_CROPS.map((item) => (
+                    <Pressable
+                      key={item.key}
+                      onPress={() => {
+                        setCropName(item.label);
+                        setCropVerificationId('manual-' + item.key);
+                        setStep(2);
+                      }}
+                      style={styles.cropChip}
+                    >
+                      <Text style={styles.cropChipText}>{item.label}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <View style={styles.manualRow}>
+                  <TextInput
+                    value={manualCropText}
+                    onChangeText={setManualCropText}
+                    placeholder="Or type crop name..."
+                    placeholderTextColor={C.inkDim}
+                    style={styles.manualInput}
+                  />
+                  <Pressable
+                    onPress={() => {
+                      if (!manualCropText.trim()) return;
+                      setCropName(manualCropText.trim());
+                      setCropVerificationId('manual-custom');
+                      setStep(2);
+                    }}
+                    style={styles.manualGoBtn}
+                  >
+                    <Text style={styles.manualGoText}>GO</Text>
+                  </Pressable>
+                </View>
+              </View>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <View style={styles.heroCard}>
+              <View style={styles.confirmedCropBar}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.confirmedKicker}>VERIFIED HOST CROP</Text>
+                  <Text style={styles.confirmedName}>
+                    {cropName} {cropScientific ? `(${cropScientific})` : ''}
+                  </Text>
+                </View>
+                <Pressable onPress={() => setStep(1)} style={styles.changeCropBtn}>
+                  <Text style={styles.changeCropText}>CHANGE</Text>
+                </Pressable>
+              </View>
+
+              <View style={styles.viewfinderBox}>
+                {weedImageUri ? (
+                  <Image source={{ uri: weedImageUri }} style={styles.heroImage} />
+                ) : (
+                  <View style={styles.emptyViewfinder}>
+                    <View style={[styles.vCorner, styles.cTL]} />
+                    <View style={[styles.vCorner, styles.cTR]} />
+                    <View style={[styles.vCorner, styles.cBL]} />
+                    <View style={[styles.vCorner, styles.cBR]} />
+                    <Text style={styles.emptyIcon}>🔍</Text>
+                    <Text style={styles.emptyTitle}>Upload or scan the weed</Text>
+                    <Text style={styles.emptySub}>
+                      Capture one weed clearly against the soil or leaf background for accurate Pl@ntNet diagnosis.
+                    </Text>
+                  </View>
+                )}
+                {busy ? (
+                  <View style={styles.loadingOverlay}>
+                    <ActivityIndicator size="large" color="#FFFFFF" />
+                    <Text style={styles.loadingOverlayText}>Running WeedID diagnosis...</Text>
+                  </View>
+                ) : null}
+              </View>
+
+              <View style={styles.actionRow}>
+                <Pressable onPress={() => openCameraFor('weed')} style={styles.primaryCtaFlex}>
+                  <Text style={styles.primaryCtaText}>SCAN WEED</Text>
+                </Pressable>
+                <Pressable onPress={() => pickImageFor('weed')} style={styles.secondaryCtaFlex}>
+                  <Text style={styles.secondaryCtaText}>UPLOAD WEED</Text>
+                </Pressable>
+              </View>
+            </View>
+
+            <View style={styles.metricGrid}>
+              <View style={styles.metricCard}>
+                <Text style={styles.metricLabel}>Step Status</Text>
+                <Text style={styles.metricValue}>Ready</Text>
+                <Text style={styles.metricSub}>Crop context locked</Text>
+              </View>
+              <View style={styles.metricCard}>
+                <Text style={styles.metricLabel}>Location</Text>
+                <Text style={styles.metricValue} numberOfLines={1}>
+                  {locationInfo?.state || locationInfo?.town || 'GPS'}
+                </Text>
+                <Text style={styles.metricSub}>{locationInfo?.lga || 'Auto-tagged'}</Text>
+              </View>
+            </View>
+          </>
         )}
 
-        {error ? <View style={styles.errorCard}><Text style={styles.errorText}>{error}</Text></View> : null}
-        <Pressable disabled={busy || !cropConfirmed || !cropVerificationId || !imageUri} onPress={diagnose} style={[styles.analyzeButton, (busy || !cropConfirmed || !cropVerificationId || !imageUri) && styles.disabled]}>
-          {busy ? <ActivityIndicator color="#04120b" /> : <Text style={styles.analyzeText}>IDENTIFY WEED →</Text>}
-        </Pressable>
-        <Text style={styles.footerNote}>WeedID uses the confirmed crop as context for the server-side identification and recommendations. Do not apply herbicides based only on an AI result.</Text>
-        <View style={{ height: 44 }} />
+        <View style={{ height: 110 }} />
       </ScrollView>
+
+      <View style={styles.dockWrap}>
+        <Pressable
+          onPress={() => pickImageFor(step === 1 ? 'crop' : 'weed')}
+          style={styles.dockItem}
+        >
+          <Text style={styles.dockIcon}>🖼</Text>
+          <Text style={styles.dockLabel}>Gallery</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => setStep(1)}
+          style={styles.dockItem}
+        >
+          <Text style={styles.dockIcon}>🌿</Text>
+          <Text style={styles.dockLabel}>Crop</Text>
+        </Pressable>
+
+        <Animated.View style={{ transform: [{ scale: pulse }] }}>
+          <Pressable
+            onPress={() => openCameraFor(step === 1 ? 'crop' : 'weed')}
+            style={styles.dockShutter}
+          >
+            <Text style={styles.dockShutterIcon}>⌖</Text>
+          </Pressable>
+        </Animated.View>
+
+        <Pressable onPress={detectFieldLocation} style={styles.dockItem}>
+          <Text style={styles.dockIcon}>📍</Text>
+          <Text style={styles.dockLabel}>Field Map</Text>
+        </Pressable>
+
+        <Pressable onPress={resetAll} style={styles.dockItem}>
+          <Text style={styles.dockIcon}>↺</Text>
+          <Text style={styles.dockLabel}>Reset</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
-const makeStyles = (p: any) => StyleSheet.create({
-  root: { flex: 1, backgroundColor: p.obsidian },
-  content: { padding: 20, paddingTop: 58, paddingBottom: 36 },
-  back: { color: p.textMuted, fontSize: 11, fontWeight: '900', letterSpacing: 1.2, marginBottom: 18 },
-  hero: { padding: 22, borderRadius: 24, marginBottom: 26, borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)' },
-  kicker: { color: '#00ff88', fontSize: 9, fontWeight: '900', letterSpacing: 1.8 },
-  heroTitle: { color: '#fff', fontSize: 38, fontWeight: '900', letterSpacing: -1.5, marginTop: 8 },
-  heroSub: { color: 'rgba(255,255,255,0.78)', fontSize: 13, lineHeight: 20, marginTop: 6 },
-  heroPills: { flexDirection: 'row', gap: 8, marginTop: 16 },
-  pill: { color: '#00ff88', fontSize: 9, fontWeight: '900', borderWidth: 1, borderColor: 'rgba(0,255,136,0.4)', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 6, overflow: 'hidden' },
-  stepHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 14, marginTop: 6 },
-  stepNumber: { color: '#00ff88', fontSize: 13, fontWeight: '900', borderWidth: 1, borderColor: 'rgba(0,255,136,0.5)', borderRadius: 10, overflow: 'hidden', paddingHorizontal: 9, paddingVertical: 7 },
-  sectionTitle: { color: p.text, fontSize: 18, fontWeight: '900', marginBottom: 4 },
-  muted: { color: p.textMuted, fontSize: 11, lineHeight: 17 },
-  cropGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  cropChip: { paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border },
-  cropChipActive: { backgroundColor: 'rgba(0,255,136,0.12)', borderColor: '#00ff88' },
-  cropChipText: { color: p.textMuted, fontSize: 11, fontWeight: '700' },
-  cropChipTextActive: { color: '#00ff88' },
-  input: { color: p.text, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 12, padding: 13, marginBottom: 12 },
-  confirmButton: { padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.12)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.4)', alignItems: 'center', marginBottom: 28 },
-  confirmedButton: { backgroundColor: '#00ff88' },
-  confirmText: { color: '#00ff88', fontSize: 11, fontWeight: '900', letterSpacing: 1 },
-  capturePanel: { padding: 22, borderRadius: 18, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface, alignItems: 'center', marginBottom: 18 },
-  captureIcon: { color: '#00ff88', fontSize: 42, fontWeight: '300' },
-  captureTitle: { color: p.text, fontSize: 16, fontWeight: '900', marginBottom: 6 },
-  captureActions: { flexDirection: 'row', gap: 10, marginTop: 18, width: '100%' },
-  primary: { backgroundColor: '#00ff88', borderRadius: 12, paddingHorizontal: 15, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flex: 1 },
-  primaryText: { color: '#04120b', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  secondary: { borderWidth: 1, borderColor: '#00ff88', borderRadius: 12, paddingHorizontal: 15, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flex: 1 },
-  secondaryText: { color: '#00ff88', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  previewWrap: { borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: p.border, marginBottom: 18 },
-  preview: { width: '100%', height: 250, resizeMode: 'cover' },
-  removePhoto: { padding: 12, backgroundColor: '#18251e', alignItems: 'center' },
-  removePhotoText: { color: '#ff758b', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  analyzeButton: { padding: 18, borderRadius: 14, backgroundColor: '#00ff88', alignItems: 'center', marginTop: 4 },
-  analyzeText: { color: '#04120b', fontSize: 12, fontWeight: '900', letterSpacing: 1.2 },
-  disabled: { opacity: 0.35 },
-  errorCard: { padding: 12, borderRadius: 12, backgroundColor: 'rgba(255,59,92,0.12)', borderWidth: 1, borderColor: '#ff3b5c', marginBottom: 12 },
-  errorText: { color: '#ff8294', fontSize: 12, lineHeight: 18 },
-  footerNote: { color: p.textDim, fontSize: 10, lineHeight: 16, marginTop: 14 },
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.bg },
+  scrollContent: {
+    paddingHorizontal: 18,
+    paddingTop: Platform.OS === 'ios' ? 58 : 42,
+    paddingBottom: 24,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
+  headerBackBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+  headerBackText: { fontSize: 24, color: C.ink, lineHeight: 26, fontWeight: '600' },
+  brandWrap: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  brandDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.emerald },
+  brandTitle: { fontSize: 19, fontWeight: '800', color: C.ink, letterSpacing: -0.4 },
+  scanChip: { backgroundColor: C.emeraldSoft, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: C.borderStrong },
+  scanChipText: { fontSize: 10, fontWeight: '800', color: C.emeraldDark, letterSpacing: 0.6 },
+  gpsStrip: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 18, padding: 12, borderWidth: 1, borderColor: C.border, marginBottom: 14, gap: 10, shadowColor: '#0B3A23', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  gpsIconWrap: { width: 36, height: 36, borderRadius: 12, backgroundColor: C.emeraldSoft, alignItems: 'center', justifyContent: 'center' },
+  gpsIcon: { fontSize: 18, color: C.emerald, fontWeight: '700' },
+  gpsPrimary: { fontSize: 13, fontWeight: '700', color: C.ink },
+  gpsSecondary: { fontSize: 11, color: C.inkMuted, marginTop: 2 },
+  gpsStatusPill: { backgroundColor: C.sageCard, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 10 },
+  gpsStatusPillActive: { backgroundColor: C.emeraldSoft },
+  gpsStatusText: { fontSize: 9, fontWeight: '800', color: C.inkMuted, letterSpacing: 0.6 },
+  gpsStatusTextActive: { color: C.emeraldDark },
+  stepperCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 20, paddingVertical: 14, paddingHorizontal: 16, borderWidth: 1, borderColor: C.border, marginBottom: 14 },
+  stepItem: { flex: 1, alignItems: 'center' },
+  stepCircle: { width: 28, height: 28, borderRadius: 14, backgroundColor: C.sageCard, borderWidth: 1, borderColor: C.borderStrong, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
+  stepCircleActive: { backgroundColor: C.emerald, borderColor: C.emerald },
+  stepCircleLocked: { opacity: 0.55 },
+  stepCircleText: { fontSize: 12, fontWeight: '800', color: C.inkMuted },
+  stepCircleTextActive: { color: '#FFFFFF' },
+  stepTitle: { fontSize: 12, fontWeight: '700', color: C.ink },
+  stepSub: { fontSize: 10, color: C.inkMuted, marginTop: 2 },
+  stepConnector: { height: 2, width: 34, backgroundColor: C.border, marginBottom: 26, borderRadius: 2 },
+  stepConnectorActive: { backgroundColor: C.emerald },
+  statusBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.emeraldSoft, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: C.borderStrong, marginBottom: 12 },
+  statusBannerText: { fontSize: 12, fontWeight: '600', color: C.emeraldDark, flex: 1 },
+  errorCard: { backgroundColor: C.dangerBg, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: C.dangerBorder, marginBottom: 12 },
+  errorText: { fontSize: 12, color: C.dangerText, lineHeight: 17, fontWeight: '600' },
+  heroCard: { backgroundColor: C.cardSolid, borderRadius: 24, padding: 14, borderWidth: 1, borderColor: C.border, marginBottom: 14, shadowColor: '#0B3A23', shadowOpacity: 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  confirmedCropBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.sageCard, borderRadius: 14, padding: 12, marginBottom: 12, borderWidth: 1, borderColor: C.border },
+  confirmedKicker: { fontSize: 9, fontWeight: '800', color: C.emerald, letterSpacing: 0.8 },
+  confirmedName: { fontSize: 14, fontWeight: '800', color: C.ink, marginTop: 2 },
+  changeCropBtn: { backgroundColor: '#FFFFFF', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: C.borderStrong },
+  changeCropText: { fontSize: 10, fontWeight: '800', color: C.emeraldDark },
+  viewfinderBox: { height: 280, borderRadius: 18, overflow: 'hidden', backgroundColor: C.sageCard, borderWidth: 1, borderColor: C.border, marginBottom: 12 },
+  heroImageWrap: { height: 260, borderRadius: 18, overflow: 'hidden', marginBottom: 10 },
+  heroImage: { width: '100%', height: '100%', resizeMode: 'cover' },
+  emptyViewfinder: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
+  emptyIcon: { fontSize: 38, marginBottom: 10 },
+  emptyTitle: { fontSize: 16, fontWeight: '800', color: C.ink, marginBottom: 6, textAlign: 'center' },
+  emptySub: { fontSize: 12, color: C.inkMuted, textAlign: 'center', lineHeight: 18 },
+  loadingOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(11, 58, 35, 0.72)', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  loadingOverlayText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
+  detectionOverlay: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: 'rgba(16, 36, 25, 0.78)', borderRadius: 14, padding: 12 },
+  detectionLabel: { fontSize: 9, fontWeight: '800', color: '#7CFFBE', letterSpacing: 1 },
+  detectionName: { fontSize: 18, fontWeight: '800', color: '#FFFFFF', marginTop: 2 },
+  detectionMeta: { fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
+  partnerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 },
+  partnerText: { fontSize: 12, fontWeight: '700', color: C.inkMuted },
+  verifiedTag: { backgroundColor: C.emeraldSoft, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12 },
+  verifiedTagText: { fontSize: 10, fontWeight: '800', color: C.emeraldDark },
+  actionRow: { flexDirection: 'row', gap: 10 },
+  primaryCtaFlex: { flex: 1, backgroundColor: C.emerald, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
+  secondaryCtaFlex: { flex: 1, backgroundColor: C.sageCard, borderRadius: 14, paddingVertical: 15, alignItems: 'center', borderWidth: 1, borderColor: C.borderStrong },
+  primaryCta: { backgroundColor: C.emerald, borderRadius: 16, paddingVertical: 16, alignItems: 'center', marginTop: 4 },
+  primaryCtaText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800', letterSpacing: 0.8 },
+  secondaryCtaText: { color: C.emeraldDark, fontSize: 12, fontWeight: '800', letterSpacing: 0.8 },
+  metricGrid: { flexDirection: 'row', gap: 10, marginBottom: 12 },
+  metricCard: { flex: 1, backgroundColor: C.card, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: C.border },
+  metricLabel: { fontSize: 11, fontWeight: '700', color: C.inkMuted },
+  metricValue: { fontSize: 18, fontWeight: '800', color: C.ink, marginTop: 4 },
+  metricSub: { fontSize: 10, color: C.inkDim, marginTop: 2 },
+  infoCard: { backgroundColor: C.card, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: C.border, marginBottom: 12 },
+  cardKicker: { fontSize: 10, fontWeight: '800', color: C.emerald, letterSpacing: 0.9, marginBottom: 8 },
+  infoBody: { fontSize: 13, color: C.ink, lineHeight: 20 },
+  predRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.border },
+  predName: { fontSize: 13, color: C.ink, flex: 1, fontWeight: '600' },
+  predPct: { fontSize: 13, color: C.emeraldDark, fontWeight: '800' },
+  warningCard: { backgroundColor: C.amberBg, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: C.amberBorder, marginBottom: 12 },
+  warningKicker: { fontSize: 10, fontWeight: '800', color: C.amberText, letterSpacing: 0.8, marginBottom: 4 },
+  warningBody: { fontSize: 12, color: C.amberText, lineHeight: 18 },
+  fallbackToggle: { alignItems: 'center', paddingVertical: 10, marginBottom: 6 },
+  fallbackToggleText: { fontSize: 12, fontWeight: '700', color: C.emeraldDark },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+  cropChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, backgroundColor: C.sageCard, borderWidth: 1, borderColor: C.border },
+  cropChipText: { fontSize: 12, fontWeight: '700', color: C.ink },
+  manualRow: { flexDirection: 'row', gap: 8 },
+  manualInput: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: C.borderStrong, paddingHorizontal: 12, paddingVertical: 10, color: C.ink, fontSize: 13 },
+  manualGoBtn: { backgroundColor: C.emerald, borderRadius: 12, paddingHorizontal: 18, justifyContent: 'center' },
+  manualGoText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  dockWrap: { position: 'absolute', left: 14, right: 14, bottom: Platform.OS === 'ios' ? 24 : 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: 'rgba(255,255,255,0.94)', borderRadius: 28, paddingVertical: 10, paddingHorizontal: 8, borderWidth: 1, borderColor: C.border, shadowColor: '#0B3A23', shadowOpacity: 0.14, shadowRadius: 20, shadowOffset: { width: 0, height: 8 }, elevation: 10 },
+  dockItem: { alignItems: 'center', width: 58 },
+  dockIcon: { fontSize: 18, marginBottom: 2 },
+  dockLabel: { fontSize: 10, fontWeight: '700', color: C.inkMuted },
+  dockShutter: { width: 60, height: 60, borderRadius: 30, backgroundColor: C.emerald, alignItems: 'center', justifyContent: 'center', marginTop: -22, borderWidth: 4, borderColor: '#FFFFFF', shadowColor: C.emerald, shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
+  dockShutterIcon: { fontSize: 26, color: '#FFFFFF', fontWeight: '600' },
+  vCorner: { position: 'absolute', width: 22, height: 22, borderColor: C.emerald },
+  corner: { position: 'absolute', width: 28, height: 28, borderColor: '#7CFFBE' },
+  cTL: { top: 14, left: 14, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 8 },
+  cTR: { top: 14, right: 14, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 8 },
+  cBL: { bottom: 14, left: 14, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 8 },
+  cBR: { bottom: 14, right: 14, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 8 },
   cameraRoot: { flex: 1, backgroundColor: '#000' },
-  cameraTop: { position: 'absolute', top: 58, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cameraBack: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' },
-  cameraBackText: { color: '#fff', fontSize: 28, lineHeight: 30 },
-  cameraTitle: { color: '#fff', fontSize: 11, fontWeight: '900', letterSpacing: 1.5 },
-  cameraFrame: { position: 'absolute', top: '23%', left: '10%', right: '10%', height: '48%', borderWidth: 2, borderColor: '#00ff88', borderRadius: 22, alignItems: 'center', justifyContent: 'flex-end' },
-  frameHint: { color: '#00ff88', backgroundColor: 'rgba(0,0,0,0.65)', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, marginBottom: 12, fontSize: 10, fontWeight: '800' },
-  shutter: { position: 'absolute', bottom: 48, alignSelf: 'center', width: 78, height: 78, borderRadius: 39, borderWidth: 3, borderColor: '#00ff88', backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' },
-  shutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: '#00ff88' },
-  resultBackdrop: { flex: 1 },
-  resultTitle: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: 8 },
-  scientific: { color: '#a8b9ae', fontSize: 13, fontStyle: 'italic', marginTop: 3 },
-  confidence: { color: '#00ff88', fontSize: 10, fontWeight: '900', letterSpacing: 1.2, marginTop: 12, marginBottom: 16 },
-  contextCard: { padding: 15, borderRadius: 14, backgroundColor: 'rgba(0,255,136,0.1)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.35)', marginBottom: 14 },
-  card: { padding: 16, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', marginBottom: 12 },
-  cardLabel: { color: '#00ff88', fontSize: 10, fontWeight: '900', letterSpacing: 1.3, marginBottom: 8 },
-  cardValue: { color: '#fff', fontSize: 18, fontWeight: '900', marginBottom: 3 },
-  body: { color: '#e5eee8', fontSize: 12, lineHeight: 19 },
-  resultImage: { width: '100%', height: 210, borderRadius: 14, marginBottom: 14 },
-  predictionRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)' },
-  predictionName: { color: '#fff', fontSize: 12, flex: 1 },
-  predictionPct: { color: '#00ff88', fontSize: 12, fontWeight: '900' },
-  warningCard: { padding: 14, borderRadius: 12, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300', marginBottom: 12 },
-  warningTitle: { color: '#ffb300', fontSize: 10, fontWeight: '900', marginBottom: 6, letterSpacing: 1 },
-  disclaimer: { color: '#9eaaa2', fontSize: 10, lineHeight: 16, marginVertical: 10 },
+  cameraTopBar: { position: 'absolute', top: Platform.OS === 'ios' ? 56 : 38, left: 20, right: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  cameraIconBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
+  cameraIconText: { color: '#FFFFFF', fontSize: 28, lineHeight: 30 },
+  cameraBadge: { backgroundColor: 'rgba(11,122,75,0.88)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 },
+  cameraBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.9 },
+  cameraReticle: { position: 'absolute', top: '22%', left: '9%', right: '9%', height: '48%', alignItems: 'center', justifyContent: 'flex-end' },
+  reticlePill: { backgroundColor: 'rgba(0,0,0,0.65)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12, marginBottom: 14 },
+  reticlePillText: { color: '#FFFFFF', fontSize: 11, fontWeight: '700' },
+  cameraBottomBar: { position: 'absolute', bottom: 44, left: 24, right: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  cameraGalleryBtn: { backgroundColor: 'rgba(255,255,255,0.2)', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' },
+  cameraGalleryText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
+  cameraShutterOuter: { width: 78, height: 78, borderRadius: 39, borderWidth: 4, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(11,122,75,0.4)' },
+  cameraShutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: '#FFFFFF' },
 });
