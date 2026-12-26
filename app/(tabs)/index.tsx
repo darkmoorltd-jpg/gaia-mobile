@@ -47,6 +47,8 @@ export default function Home() {
       { key: 'pests',     title: 'Pests',     sub: 'Identify pests',        img: 'https://images.unsplash.com/photo-1590691566903-692bf5ca7493?w=800', route: '/(tabs)/pests', flag: 'pests' },
       { key: 'soil',      title: 'Soil',      sub: 'Type analysis',         img: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800', route: '/(tabs)/soil', flag: 'soil' },
       { key: 'livestock', title: 'Livestock', sub: 'Animal health',         img: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=800', route: '/(tabs)/livestock', flag: 'livestock' },
+      { key: 'animalid', title: 'AnimalID', sub: 'Veterinary intelligence', img: 'https://images.unsplash.com/photo-1516467508483-a7212f073f3d?w=800', route: '/animalid' },
+      { key: 'aquacultureid', title: 'AquacultureID', sub: 'Fish & water intelligence', img: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=800', route: '/aquacultureid' },
       { key: 'agro',      title: 'Agro Tools',sub: 'Calculators',           img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800', route: '/agro-tools' },
       { key: 'satellite', title: 'Satellite', sub: 'Farm monitoring',       img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800', route: '/satellite', flag: 'satellite' },
       { key: 'video-scan',title: 'Video Scan',sub: 'Walk & scan',           img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800', route: '/video-scan' },
@@ -437,7 +439,7 @@ export default function Home() {
             <Text style={styles.adminLabel}>
               BOA PORTAL - {(boaRole || '').replace('boa_', '').toUpperCase()}
             </Text>
-            <Text style={styles.adminArrow}>></Text>
+            <Text style={styles.adminArrow}>{'>'}</Text>
           </Pressable>
         );
 
