@@ -35,6 +35,18 @@ export default function EconomicsIDScreen() {
   const [marketPrices, setMarketPrices] = useState<any[]>([]);
   const [marketNotice, setMarketNotice] = useState('');
   const [history, setHistory] = useState<any[]>([]);
+  const [capex, setCapex] = useState('');
+  const [discountRate, setDiscountRate] = useState('0.12');
+  const [annualCashflows, setAnnualCashflows] = useState('');
+  const [investmentBusy, setInvestmentBusy] = useState(false);
+  const [investmentResult, setInvestmentResult] = useState<any>(null);
+  const [riskName, setRiskName] = useState('');
+  const [riskCategory, setRiskCategory] = useState<'production' | 'price' | 'market_access' | 'climate' | 'financial' | 'operational' | 'policy' | 'logistics' | 'biosecurity' | 'other'>('production');
+  const [riskLikelihood, setRiskLikelihood] = useState('3');
+  const [riskImpact, setRiskImpact] = useState('3');
+  const [riskMitigation, setRiskMitigation] = useState('');
+  const [riskBusy, setRiskBusy] = useState(false);
+  const [riskResult, setRiskResult] = useState<any>(null);
   const [scenarios, setScenarios] = useState<any[]>([]);
   const [scenarioBusy, setScenarioBusy] = useState(false);
 
@@ -183,6 +195,58 @@ export default function EconomicsIDScreen() {
     finally { setScenarioBusy(false); }
   }
 
+  async function analyseInvestment() {
+    const flows = annualCashflows.split(',').map(v => Number(v.trim()));
+    const capexValue = Number(capex);
+    const rate = Number(discountRate);
+    if (!capex.trim() || !Number.isFinite(capexValue) || capexValue <= 0 ||
+        !discountRate.trim() || !Number.isFinite(rate) || rate < 0 || rate > 1 ||
+        flows.length < 1 || flows.length > 30 || flows.some(v => !Number.isFinite(v))) {
+      Alert.alert('Check investment inputs', 'Enter positive initial capital, a discount rate from 0 to 1, and comma-separated annual net cash flows.');
+      return;
+    }
+    setInvestmentBusy(true); setInvestmentResult(null);
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/investment/analyse', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          project_name: commodity + ' investment appraisal', sector: enterpriseType,
+          currency: currency.toUpperCase(), projection_years: flows.length,
+          discount_rate: rate, initial_capex: capexValue,
+          annual_net_cashflows: flows, farm_plan_id: farmPlanId || undefined,
+          assumptions: { cashflows_are_annual_net_amounts: true, entered_by_user: true }
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Investment appraisal failed.');
+      setInvestmentResult(payload.metrics);
+    } catch (e: any) { Alert.alert('Investment intelligence', e?.message || 'Investment appraisal failed.'); }
+    finally { setInvestmentBusy(false); }
+  }
+
+  async function submitRisk() {
+    if (!riskName.trim()) { Alert.alert('Risk name required', 'Describe the risk before saving.'); return; }
+    setRiskBusy(true); setRiskResult(null);
+    try {
+      const token = await getToken();
+      const response = await fetch(API + '/economicsid/risks', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          risk_category: riskCategory, risk_name: riskName.trim(),
+          likelihood_score: Number(riskLikelihood), impact_score: Number(riskImpact),
+          currency: currency.toUpperCase(), mitigation_plan: riskMitigation || null,
+          farm_plan_id: farmPlanId || undefined,
+          evidence: { scoring_basis: 'user_assessed_1_to_5', not_a_probability_model: true }
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) throw new Error(payload.detail || 'Risk assessment could not be saved.');
+      setRiskResult(payload);
+    } catch (e: any) { Alert.alert('Risk intelligence', e?.message || 'Risk assessment failed.'); }
+    finally { setRiskBusy(false); }
+  }
+
   const metric = (label: string, value: string, emphasis = false) => (
     <View style={[styles.metric, emphasis && styles.metricEmphasis]} key={label}>
       <Text style={styles.metricLabel}>{label}</Text>
@@ -252,6 +316,53 @@ export default function EconomicsIDScreen() {
         {!!marketNotice && <Text style={styles.footnote}>{marketNotice}</Text>}
         <Text style={styles.label}>Filter market prices by state (optional)</Text>
         <TextInput value={marketState} onChangeText={setMarketState} style={styles.input} placeholder="e.g. Rivers" placeholderTextColor={palette.textDim} />
+        <Text style={styles.section}>INVESTMENT APPRAISAL</Text>
+        <View style={styles.card}>
+          <Text style={styles.label}>Initial capital expenditure ({currency})</Text>
+          <TextInput value={capex} onChangeText={setCapex} keyboardType="decimal-pad" style={styles.input} placeholder="Enter initial investment" placeholderTextColor={palette.textDim} />
+          <Text style={styles.label}>Annual discount rate (decimal, e.g. 0.12 = 12%)</Text>
+          <TextInput value={discountRate} onChangeText={setDiscountRate} keyboardType="decimal-pad" style={styles.input} />
+          <Text style={styles.label}>Annual net cash flows (comma-separated, one per year)</Text>
+          <TextInput value={annualCashflows} onChangeText={setAnnualCashflows} style={styles.input} placeholder="e.g. 500000, 650000, 700000" placeholderTextColor={palette.textDim} />
+          <Pressable onPress={analyseInvestment} disabled={investmentBusy} style={[styles.secondaryButton, { marginTop: 12 }, investmentBusy && { opacity: 0.6 }]}>
+            {investmentBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.secondaryButtonText}>CALCULATE NPV / IRR / PAYBACK</Text>}
+          </Pressable>
+          {investmentResult && <View style={{ marginTop: 12 }}>
+            {metric('Net present value', money(investmentResult.npv, currency), true)}
+            {metric('Internal rate of return', investmentResult.irr_percent == null ? 'No valid IRR found' : investmentResult.irr_percent.toFixed(2) + '%')}
+            {metric('Payback period', investmentResult.payback_period_months == null ? 'Not recovered' : investmentResult.payback_period_months.toFixed(1) + ' months')}
+            {metric('Total-horizon ROI', investmentResult.roi_percent.toFixed(2) + '%')}
+            <Text style={styles.footnote}>Cash flows are user-entered annual net amounts. NPV is discounted at the rate you supplied. Non-conventional cash flows may produce no unique IRR.</Text>
+          </View>}
+        </View>
+
+        <Text style={styles.section}>FARM RISK REGISTER</Text>
+        <View style={styles.card}>
+          <Text style={styles.label}>Risk category</Text>
+          <View style={styles.rowWrap}>
+            {(['production','price','market_access','climate','financial','operational','policy','logistics','biosecurity','other'] as const).map(kind =>
+              <Pressable key={kind} onPress={() => setRiskCategory(kind)} style={[styles.chip, riskCategory === kind && styles.chipActive]}>
+                <Text style={[styles.chipText, riskCategory === kind && styles.chipTextActive]}>{kind.replace('_',' ').toUpperCase()}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Text style={styles.label}>Describe the risk</Text>
+          <TextInput value={riskName} onChangeText={setRiskName} style={styles.input} placeholder="e.g. Dry spell during flowering" placeholderTextColor={palette.textDim} />
+          <Text style={styles.label}>Likelihood score (1-5)</Text>
+          <TextInput value={riskLikelihood} onChangeText={setRiskLikelihood} keyboardType="number-pad" style={styles.input} />
+          <Text style={styles.label}>Impact score (1-5)</Text>
+          <TextInput value={riskImpact} onChangeText={setRiskImpact} keyboardType="number-pad" style={styles.input} />
+          <Text style={styles.label}>Mitigation plan (optional)</Text>
+          <TextInput value={riskMitigation} onChangeText={setRiskMitigation} style={[styles.input, { minHeight: 76, textAlignVertical: 'top' }]} multiline placeholder="Describe actions to reduce exposure" placeholderTextColor={palette.textDim} />
+          <Pressable onPress={submitRisk} disabled={riskBusy} style={[styles.secondaryButton, { marginTop: 12 }, riskBusy && { opacity: 0.6 }]}>
+            {riskBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.secondaryButtonText}>SAVE RISK ASSESSMENT</Text>}
+          </Pressable>
+          {riskResult && <View style={[styles.notice, { marginTop: 12 }]}>
+            <Text style={styles.noticeTitle}>RISK SCORE: {riskResult.score}/25 · {String(riskResult.severity).toUpperCase()}</Text>
+            <Text style={styles.noticeText}>Qualitative likelihood × impact score. It is not a statistically estimated probability.</Text>
+          </View>}
+        </View>
+
         <Text style={styles.section}>PRODUCTION COSTS</Text>
         <View style={styles.card}>
           {[
