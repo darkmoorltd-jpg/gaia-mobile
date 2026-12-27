@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
+import * as Location from 'expo-location';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
@@ -48,6 +49,8 @@ export default function AgentRegister() {
   const [ward, setWard] = useState('');
   const [community, setCommunity] = useState('');
   const [address, setAddress] = useState('');
+  const [farmGps, setFarmGps] = useState<{ latitude: number; longitude: number; accuracy: number } | null>(null);
+  const [capturingFarmGps, setCapturingFarmGps] = useState(false);
 
   // Identity
   const [nin, setNin] = useState('');
@@ -75,13 +78,41 @@ export default function AgentRegister() {
     setFullName(''); setPhone(''); setEmail(''); setPassword('');
     setDob(''); setSex(''); setLga(''); setWard(''); setCommunity(''); setAddress('');
     setNin(''); setNinVerified(false); setBvn(''); setIdType('National ID'); setIdNumber('');
-    setPortraitPhoto(null); setIdPhoto(null); setSelfie(null);
+    setPortraitPhoto(null); setIdPhoto(null); setSelfie(null); setFarmGps(null);
     setAccounts([newBankAccount()]); setNdpaConsent(false);
   };
 
   const pickPhoto = async (setter: (v: string) => void) => {
     const r = await ImagePicker.launchCameraAsync({ quality: 0.7, allowsEditing: true });
     if (!r.canceled) setter(r.assets[0].uri);
+  };
+
+  const captureFarmGps = async () => {
+    setCapturingFarmGps(true);
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+      if (permission.status !== 'granted') {
+        throw new Error('Location permission is required. Enable location access to capture the farm site.');
+      }
+      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.BestForNavigation });
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      const accuracy = position.coords.accuracy ?? 9999;
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+          latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180 ||
+          (latitude === 0 && longitude === 0)) {
+        throw new Error('The device returned invalid GPS coordinates. Move outdoors and try again.');
+      }
+      if (accuracy > 50) {
+        throw new Error('GPS accuracy is too weak (±' + Math.round(accuracy) + 'm). Move to an open area and retry.');
+      }
+      setFarmGps({ latitude, longitude, accuracy });
+      Alert.alert('Farm location captured', 'Coordinates saved at ±' + Math.round(accuracy) + 'm. Capture this while physically at the farmer’s farm, not at your office.');
+    } catch (error: any) {
+      Alert.alert('Farm GPS unavailable', error?.message || 'Could not capture the farm location.');
+    } finally {
+      setCapturingFarmGps(false);
+    }
   };
 
   const scanIdentityDocument = async () => {
@@ -250,6 +281,7 @@ export default function AgentRegister() {
     if (!fullName.trim() || !phone.trim()) return Alert.alert('Missing', 'Name and phone required.');
     if (!password || password.length < 6) return Alert.alert('Password', 'Min 6 characters.');
     if (!stateName.trim() || !lga.trim()) return Alert.alert('Missing', 'State and LGA required.');
+    if (!farmGps) return Alert.alert('Farm GPS required', 'Capture the farm coordinates while physically at the farm. This is what places the registered farm on your field map.');
     if (!/^\\d{11}$/.test(nin)) return Alert.alert('NIN', 'Enter an 11-digit NIN.');
     if (!ninVerified) return Alert.alert('NIN verification required', 'Verify the farmer’s NIN before creating the farmer account.');
     if (idOcrResult?.status === 'mismatch') return Alert.alert('Identity mismatch', 'Resolve the document mismatch before submitting this farmer registration.');
@@ -308,7 +340,7 @@ export default function AgentRegister() {
           full_name: fullName.trim(), phone: phone.trim(),
           email: email.trim() || null, password: password.trim(),
           state: stateName.trim(), lga: lga.trim() || null,
-          crop: null, farm_size_acres: null, gps_lat: null, gps_lng: null,
+          crop: null, farm_size_acres: null, gps_lat: farmGps.latitude, gps_lng: farmGps.longitude,
         }),
       });
       const data = await r.json().catch(() => ({}));
@@ -436,6 +468,22 @@ export default function AgentRegister() {
         <Text style={styles.label}>RESIDENTIAL ADDRESS</Text>
         <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 60 }]}
           placeholderTextColor="#888" placeholder="Street, house number, landmark" />
+
+        {/* ── FARM LOCATION ── */}
+        <Text style={styles.sectionLabel}>FARM LOCATION · REQUIRED FOR FIELD MAP</Text>
+        <Text style={styles.hint}>Capture GPS while standing at the actual farm. Do not use your office or home location.</Text>
+        <Pressable onPress={captureFarmGps} disabled={capturingFarmGps}
+          style={{ padding: 14, borderRadius: 12, borderWidth: 1, borderColor: farmGps ? '#00ff88' : '#ffb300',
+            backgroundColor: farmGps ? 'rgba(0,255,136,0.1)' : 'rgba(255,179,0,0.08)', marginBottom: 12, alignItems: 'center' }}>
+          {capturingFarmGps ? <ActivityIndicator color="#00ff88" /> : (
+            <Text style={{ color: farmGps ? '#00ff88' : '#ffb300', fontWeight: '900', fontSize: 12 }}>
+              {farmGps ? '✓ FARM GPS CAPTURED · ±' + Math.round(farmGps.accuracy) + 'm' : '⌖ CAPTURE FARM GPS'}
+            </Text>
+          )}
+          {farmGps ? <Text style={{ color: palette.textMuted, fontSize: 10, marginTop: 5 }}>
+            {farmGps.latitude.toFixed(6)}, {farmGps.longitude.toFixed(6)}
+          </Text> : null}
+        </Pressable>
 
         {/* ── IDENTITY ── */}
         <Text style={styles.sectionLabel}>IDENTITY</Text>
