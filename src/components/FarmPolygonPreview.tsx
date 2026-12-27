@@ -63,7 +63,7 @@ export default function FarmPolygonPreview({
       key={boundaryKey}
       ref={interactive ? undefined : previewMapRef}
       onMapLoaded={interactive ? undefined : captureSnapshot}
-      style={StyleSheet.absoluteFillObject}
+      style={StyleSheet.absoluteFill}
       pointerEvents={interactive ? "auto" : "none"}
       initialRegion={geometry}
       mapType="standard"
@@ -89,7 +89,7 @@ export default function FarmPolygonPreview({
       <Pressable accessibilityRole="button" accessibilityLabel="Open farm boundary map"
         onPress={() => setExpanded(true)} style={[styles.wrap, { height }]}>
         {mapContent(false)}
-        {snapshotUri ? <Image source={{ uri: snapshotUri }} resizeMode="cover" pointerEvents="none" style={StyleSheet.absoluteFillObject} /> : null}
+        {snapshotUri ? <Image source={{ uri: snapshotUri }} resizeMode="cover" pointerEvents="none" style={StyleSheet.absoluteFill} /> : null}
         <View pointerEvents="none" style={styles.badge}>
           <Text style={styles.badgeTxt}>{label} · TAP TO EXPAND</Text>
         </View>
