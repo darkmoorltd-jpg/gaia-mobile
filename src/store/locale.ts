@@ -33,7 +33,7 @@ const KEY_L = 'gaia_language';
 const KEY_JSON = 'gaia_country_json';
 const KEY_RATE = 'gaia_rate';
 
-export const useLocale = create<LocaleState>((set) => ({
+export const useLocale = create<LocaleState>((set, get) => ({
   country: null,
   countries: ALL_COUNTRIES,
   language: null,
