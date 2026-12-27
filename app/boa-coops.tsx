@@ -54,7 +54,7 @@ export default function BoaCoops() {
         {rows.length === 0 && !busy ? (
           <View style={styles.empty}>
             <Text style={styles.kv}>No cooperatives registered yet.</Text>
-            <Text style={styles.kv} style={{ marginTop: 6, fontSize: 11 }}>
+            <Text style={[styles.kv, { marginTop: 6, fontSize: 11 }]}>
               Add rows to boa_cooperatives + boa_coop_members to see groups here.
             </Text>
           </View>
