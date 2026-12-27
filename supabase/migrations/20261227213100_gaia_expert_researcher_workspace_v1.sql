@@ -253,7 +253,7 @@ declare
   v_actor_type text;
 begin
   if v_uid is null then raise exception 'authentication required'; end if;
-  if p_decision not in ('approve','reject','request_evidence')
+  if p_decision is null or p_decision not in ('approve','reject','request_evidence')
      or length(trim(coalesce(p_reason,'')))<5
      or jsonb_typeof(coalesce(p_evidence,'{}'::jsonb))<>'object'
      or octet_length(coalesce(p_evidence,'{}'::jsonb)::text)>8192 then
