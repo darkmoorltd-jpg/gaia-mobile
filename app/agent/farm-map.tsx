@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, Polygon } from 'react-native-maps';
+import MapView, { Marker, Polygon, PROVIDER_DEFAULT } from 'react-native-maps';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
@@ -55,6 +55,7 @@ export default function AgentFarmMap() {
   const mapRef = useRef<MapView>(null);
   const [farms, setFarms] = useState<FarmPoint[]>([]);
   const [busy, setBusy] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [selected, setSelected] = useState<FarmPoint | null>(null);
 
@@ -62,6 +63,7 @@ export default function AgentFarmMap() {
     if (!user?.id) {
       setError('Sign in with an authorised agent account to view your farm register.');
       setBusy(false);
+      setRefreshing(false);
       return;
     }
     if (!quiet) setBusy(true);
@@ -75,6 +77,7 @@ export default function AgentFarmMap() {
         !!validCoordinate(row.latitude, row.longitude) || polygonRings(row.polygon_geojson).length > 0));
     }
     setBusy(false);
+    setRefreshing(false);
   }, [user?.id]);
 
   useEffect(() => { loadFarms(); }, [loadFarms]);
