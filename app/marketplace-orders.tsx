@@ -33,6 +33,7 @@ export default function Orders() {
   const [tracking, setTracking] = useState('');
   const [estimatedDelivery, setEstimatedDelivery] = useState('');
   const [shipBusy, setShipBusy] = useState(false);
+  const [delivering, setDelivering] = useState<string | null>(null);
 
   const [disputeModal, setDisputeModal] = useState<any>(null);
   const [disputeReason, setDisputeReason] = useState('');
@@ -182,20 +183,71 @@ export default function Orders() {
     }
   };
 
+  const completeDelivery = async (order: any, asset?: DocumentPicker.DocumentPickerAsset) => {
+    setDelivering(String(order.id));
+    try {
+      let proofPath: string | null = null;
+      if (asset) {
+        const response = await fetch(asset.uri);
+        const blob = await response.blob();
+        const mime = asset.mimeType || 'image/jpeg';
+        const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+        proofPath = `${user!.id}/${order.id}/${Date.now()}.${ext}`;
+        const { error: uploadError } = await supabase.storage
+          .from('marketplace-delivery-proof')
+          .upload(proofPath, blob, { contentType: mime, upsert: false });
+        if (uploadError) throw uploadError;
+      }
+      const { error } = await supabase.rpc('marketplace_order_delivered', {
+        p_order_id: String(order.id),
+        p_proof_url: proofPath,
+      });
+      if (error) throw error;
+      await load();
+      Alert.alert('Delivery recorded', proofPath ? 'Delivery photo proof is securely attached to this order.' : 'Pickup delivery was recorded.');
+    } catch (e: any) {
+      Alert.alert('Could not mark delivered', e.message || 'Please try again.');
+    } finally {
+      setDelivering(null);
+    }
+  };
+
   const markDelivered = (order: any) => {
-    Alert.alert('Mark as delivered?', 'Buyer will be notified to confirm.', [
+    const chooseProof = async () => {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['image/jpeg','image/png','image/webp'],
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled) return;
+      await completeDelivery(order, result.assets[0]);
+    };
+    const buttons: any[] = [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Confirm', onPress: async () => {
-        try {
-          const { error } = await supabase.rpc('marketplace_order_delivered', {
-            p_order_id: String(order.id), p_proof_url: null,
-          });
-          if (error) throw error;
-          await load();
-          Alert.alert('Delivered', 'Buyer notified.');
-        } catch (e: any) { Alert.alert('Failed', e.message); }
-      }},
-    ]);
+      { text: 'Upload delivery photo', onPress: chooseProof },
+    ];
+    if (order.delivery_method !== 'home') {
+      buttons.push({ text: 'Record pickup without photo', onPress: () => completeDelivery(order) });
+    }
+    Alert.alert(
+      'Confirm delivery',
+      order.delivery_method === 'home'
+        ? 'Upload a delivery photo to prove handover. Home delivery requires photo evidence.'
+        : 'Upload a handover photo, or record the pickup without one.',
+      buttons,
+    );
+  };
+
+  const viewDeliveryProof = async (order: any) => {
+    try {
+      const { data, error } = await supabase.storage
+        .from('marketplace-delivery-proof')
+        .createSignedUrl(order.delivery_proof_url, 600);
+      if (error) throw error;
+      if (!data?.signedUrl) throw new Error('Proof link unavailable');
+      await Linking.openURL(data.signedUrl);
+    } catch (e: any) {
+      Alert.alert('Unable to open proof', e.message || 'Please try again.');
+    }
   };
 
   const pickDisputeFile = async () => {
@@ -400,6 +452,11 @@ export default function Orders() {
                     <Pressable onPress={() => chatWithSeller(o.seller_id)} style={styles.chatBtn}>
                       <Text style={styles.chatBtnTxt}>CHAT SELLER</Text>
                     </Pressable>
+                    {o.delivery_proof_url ? (
+                      <Pressable onPress={() => viewDeliveryProof(o)} style={styles.chatBtn}>
+                        <Text style={styles.chatBtnTxt}>VIEW DELIVERY PROOF</Text>
+                      </Pressable>
+                    ) : null}
                     {canRelease ? (
                       <Pressable onPress={() => confirmDelivery(o)} disabled={releasing === String(o.id)} style={styles.confirmBtn}>
                         {releasing === String(o.id) ? <ActivityIndicator color={palette.obsidian} size="small" /> : <Text style={styles.confirmBtnTxt}>CONFIRM DELIVERY</Text>}
@@ -422,8 +479,8 @@ export default function Orders() {
                       </Pressable>
                     ) : null}
                     {canMarkDelivered ? (
-                      <Pressable onPress={() => markDelivered(o)} style={[styles.confirmBtn, { backgroundColor: '#3b82f6' }]}>
-                        <Text style={styles.confirmBtnTxt}>MARK DELIVERED</Text>
+                      <Pressable onPress={() => markDelivered(o)} disabled={delivering === String(o.id)} style={[styles.confirmBtn, { backgroundColor: '#3b82f6', opacity: delivering === String(o.id) ? 0.55 : 1 }]}>
+                        {delivering === String(o.id) ? <ActivityIndicator color="#fff" size="small" /> : <Text style={styles.confirmBtnTxt}>MARK DELIVERED</Text>}
                       </Pressable>
                     ) : null}
                   </>
