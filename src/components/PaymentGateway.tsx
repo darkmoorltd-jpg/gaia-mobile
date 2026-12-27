@@ -19,8 +19,8 @@ interface Props {
 export default function PaymentGateway({
   visible, amount, email, reference, metadata, onClose, onSuccess,
 }: Props) {
-  const provider = useLocale((s) => s.country.payment_provider);
-  const currency = useLocale((s) => s.country.currency);
+  const provider = useLocale((s) => s.country?.payment_provider || 'paystack');
+  const currency = useLocale((s) => s.country?.currency || 'NGN');
   const [publicKey, setPublicKey] = useState<string | null>(null);
   const [loadingKey, setLoadingKey] = useState(true);
 
