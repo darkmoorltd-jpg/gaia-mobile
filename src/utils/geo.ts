@@ -214,3 +214,155 @@ export function douglasPeucker(points: P[], toleranceMeters: number): P[] {
   simplify(points, 0, points.length - 1, keep);
   return points.filter((_, i) => keep[i]);
 }
+
+
+export interface BoundingBox {
+  minLat: number;
+  maxLat: number;
+  minLon: number;
+  maxLon: number;
+  centerLat: number;
+  centerLon: number;
+  latDelta: number;
+  lonDelta: number;
+}
+
+export function boundingBox(points: P[]): BoundingBox | null {
+  if (!points.length) return null;
+  const lats = points.map(point => point.latitude);
+  const lons = points.map(point => point.longitude);
+  const minLat = Math.min(...lats);
+  const maxLat = Math.max(...lats);
+  const minLon = Math.min(...lons);
+  const maxLon = Math.max(...lons);
+  return {
+    minLat, maxLat, minLon, maxLon,
+    centerLat: (minLat + maxLat) / 2,
+    centerLon: (minLon + maxLon) / 2,
+    latDelta: Math.max((maxLat - minLat) * 1.5, 0.002),
+    lonDelta: Math.max((maxLon - minLon) * 1.5, 0.002),
+  };
+}
+
+function initialBearingDegrees(from: P, to: P): number {
+  const lat1 = from.latitude * Math.PI / 180;
+  const lat2 = to.latitude * Math.PI / 180;
+  const deltaLon = (to.longitude - from.longitude) * Math.PI / 180;
+  const y = Math.sin(deltaLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) -
+    Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function bearingDMS(bearing: number): string {
+  const quadrant = bearing < 90 ? ['N', 'E'] : bearing < 180 ? ['S', 'E'] :
+    bearing < 270 ? ['S', 'W'] : ['N', 'W'];
+  const angle = bearing <= 90 ? bearing : bearing <= 180 ? 180 - bearing :
+    bearing <= 270 ? bearing - 180 : 360 - bearing;
+  const degrees = Math.floor(angle);
+  const minutesFloat = (angle - degrees) * 60;
+  const minutes = Math.floor(minutesFloat);
+  const seconds = Math.round((minutesFloat - minutes) * 60);
+  return `${quadrant[0]} ${degrees}°${String(minutes).padStart(2, '0')}'${String(seconds).padStart(2, '0')}” ${quadrant[1]}`;
+}
+
+function localXY(point: P, origin: P): { x: number; y: number } {
+  const scale = metersPerDegree(origin.latitude * Math.PI / 180);
+  return {
+    x: (point.longitude - origin.longitude) * scale.mLon,
+    y: (point.latitude - origin.latitude) * scale.mLat,
+  };
+}
+
+export interface SurveyEdge {
+  index: number;
+  fromLabel: string;
+  toLabel: string;
+  midpoint: P;
+  bearingDeg: number;
+  bearingDMS: string;
+  lengthM: number;
+  lengthFt: number;
+}
+
+export interface SurveyCorner {
+  label: string;
+  point: P;
+  interiorAngle: number;
+}
+
+export interface SurveyMetrics {
+  areaHa: number;
+  areaAc: number;
+  areaSqm: number;
+  areaSqft: number;
+  perimeterM: number;
+  perimeterFt: number;
+  edges: SurveyEdge[];
+  corners: SurveyCorner[];
+}
+
+export function computeSurvey(points: P[]): SurveyMetrics {
+  if (points.length < 3) {
+    return {
+      areaHa: 0, areaAc: 0, areaSqm: 0, areaSqft: 0,
+      perimeterM: 0, perimeterFt: 0, edges: [], corners: [],
+    };
+  }
+
+  const areaHa = polygonArea(points);
+  const edges: SurveyEdge[] = points.map((point, index) => {
+    const next = points[(index + 1) % points.length];
+    const bearingDeg = initialBearingDegrees(point, next);
+    return {
+      index: index + 1,
+      fromLabel: String.fromCharCode(65 + (index % 26)),
+      toLabel: String.fromCharCode(65 + ((index + 1) % 26)),
+      midpoint: {
+        latitude: (point.latitude + next.latitude) / 2,
+        longitude: (point.longitude + next.longitude) / 2,
+      },
+      bearingDeg,
+      bearingDMS: bearingDMS(bearingDeg),
+      lengthM: haversineDistance(point, next),
+      lengthFt: haversineDistance(point, next) * 3.280839895,
+    };
+  });
+
+  const signedArea = points.reduce((sum, point, index) => {
+    const next = points[(index + 1) % points.length];
+    return sum + point.longitude * next.latitude - next.longitude * point.latitude;
+  }, 0);
+  const orientation = signedArea >= 0 ? 1 : -1;
+
+  const corners: SurveyCorner[] = points.map((point, index) => {
+    const previous = points[(index - 1 + points.length) % points.length];
+    const next = points[(index + 1) % points.length];
+    const a = localXY(previous, point);
+    const b = localXY(next, point);
+    const incoming = { x: -a.x, y: -a.y };
+    const dot = incoming.x * b.x + incoming.y * b.y;
+    const cross = incoming.x * b.y - incoming.y * b.x;
+    const turn = Math.atan2(cross, dot) * 180 / Math.PI;
+    const interiorAngle = Math.max(0, Math.min(360, 180 - orientation * turn));
+    return { label: String.fromCharCode(65 + (index % 26)), point, interiorAngle };
+  });
+
+  const perimeterM = edges.reduce((sum, edge) => sum + edge.lengthM, 0);
+  const areaSqm = areaHa * 10000;
+  return {
+    areaHa,
+    areaAc: areaHa * 2.4710538147,
+    areaSqm,
+    areaSqft: areaSqm * 10.763910417,
+    perimeterM,
+    perimeterFt: perimeterM * 3.280839895,
+    edges,
+    corners,
+  };
+}
+
+export function readableRotation(bearingDegrees: number): number {
+  const normalized = ((bearingDegrees % 360) + 360) % 360;
+  return normalized > 90 && normalized < 270 ? normalized - 180 : normalized;
+}
