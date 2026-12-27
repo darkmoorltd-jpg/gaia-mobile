@@ -19,6 +19,7 @@ export default function AgentFarmers() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const userId = useAuth((s) => s.user?.id);
+  const accessToken = useAuth((s) => s.session?.access_token);
   const [rows, setRows] = useState<any[]>([]);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -37,7 +38,7 @@ export default function AgentFarmers() {
 
   useEffect(() => {
     if (!userId) return;
-    void supabase.realtime.setAuth();
+    if (accessToken) void supabase.realtime.setAuth(accessToken);
     let timer: ReturnType<typeof setTimeout> | null = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
@@ -54,7 +55,7 @@ export default function AgentFarmers() {
       supabase.removeChannel(db);
       supabase.removeChannel(verification);
     };
-  }, [userId, load]);
+  }, [userId, accessToken, load]);
 
   return (
     <View style={styles.container}>
