@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndic
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { supabase } from '../../src/api/supabase';
+import { useAuth } from '../../src/store/auth';
 
 const fmtDate = (s?: string) => s ? new Date(s).toLocaleDateString() : '-';
 const FILTERS = [
@@ -17,6 +18,7 @@ export default function AgentFarmers() {
   const router = useRouter();
   const { palette } = useTheme();
   const styles = createStyles(palette);
+  const userId = useAuth((s) => s.user?.id);
   const [rows, setRows] = useState<any[]>([]);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -32,6 +34,27 @@ export default function AgentFarmers() {
   }, [filter, search]);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    if (!userId) return;
+    void supabase.realtime.setAuth();
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 350);
+    };
+    const db = supabase.channel(`agent-farmers-${userId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, refresh)
+      .subscribe();
+    const verification = supabase.channel(`agent-dashboard:${userId}`, { config: { private: true } })
+      .on('broadcast', { event: 'verification_changed' }, refresh)
+      .subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(db);
+      supabase.removeChannel(verification);
+    };
+  }, [userId, load]);
 
   return (
     <View style={styles.container}>
