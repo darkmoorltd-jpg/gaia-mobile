@@ -629,7 +629,7 @@ export default function Profile() {
           const flag = countryFlag(codeForFlag);
           const provider = (info && info.payment_provider) ? info.payment_provider : "paystack";
           let pColor = "#666";
-          let pLabel = provider;
+          let pLabel: string = provider;
           if (provider === "paystack") { pColor = "#00C3F7"; pLabel = "Paystack"; }
           else if (provider === "flutterwave") { pColor = "#F5A623"; pLabel = "Flutterwave"; }
           else if (provider === "stripe") { pColor = "#635BFF"; pLabel = "Stripe"; }
