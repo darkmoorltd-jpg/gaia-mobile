@@ -407,7 +407,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                               <Text style={{ fontSize: 10, fontWeight: '900', color: '#ff3b5c', letterSpacing: 1, marginTop: 8, marginBottom: 4 }}>
                                 ✗ EVIDENCE AGAINST
                               </Text>
-                              {d.evidence_against.slice(0, 2).map((e, i) => (
+                              {d.evidence_against.slice(0, 2).map((e: string, i: number) => (
                                 <Text key={i} style={{ fontSize: 11, color: '#8899a6', lineHeight: 16, marginBottom: 2 }}>
                                   • {e}
                                 </Text>
