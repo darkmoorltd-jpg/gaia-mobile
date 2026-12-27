@@ -133,7 +133,17 @@ export default function AgentApply() {
     try {
       const msg = JSON.parse(event.nativeEvent.data);
       if (msg.status === 'success' && applicationId) {
-        await supabase.rpc('agent_mark_paid', { p_application_id: applicationId, p_reference: msg.reference });
+        if (!msg.reference || typeof msg.reference !== 'string') {
+          throw new Error('Payment provider returned an invalid reference.');
+        }
+        const { data, error } = await supabase.rpc('agent_mark_paid', {
+          p_application_id: applicationId,
+          p_reference: msg.reference,
+        });
+        if (error) throw new Error('Server payment confirmation failed: ' + error.message);
+        if (data?.ok === false || data?.success === false) {
+          throw new Error(data?.error || 'The server has not confirmed this payment. Your application remains pending.');
+        }
         await supabase.auth.signOut();
         setShowPay(false);
         setDone(true);
