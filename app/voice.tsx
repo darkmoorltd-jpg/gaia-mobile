@@ -21,6 +21,7 @@ import { LANGUAGES } from 'src/utils/voice';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
+import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
@@ -418,10 +419,29 @@ function Voice() {
     const q = input.trim();
     setInput(''); setBusy(true);
     try {
-      await appendMsg('user', q);
+      const userMessage = await appendMsg('user', q);
       const lang = detectLanguage(q);
       const reply = await askAI(q, lang);
-      await appendMsg('assistant', reply || 'Sorry, I could not reach the server.');
+      const answer = reply || 'Sorry, I could not reach the server.';
+      await appendMsg('assistant', answer);
+      if (reply) {
+        const classification = classifyAgriculturalConversation(q);
+        // This stores research content only when the user separately opted in.
+        // It is not used for social/private chat rooms.
+        await captureAgriculturalEvent({
+          ...classification,
+          source_table: 'agronomist_sessions',
+          source_record_id: sessionId + ':' + userMessage.msg_id,
+          requires_conversation_consent: true,
+          payload: {
+            language: lang,
+            channel: 'gaia_agronomist_text',
+            question: sanitizeAgriculturalResearchText(q),
+            answer: sanitizeAgriculturalResearchText(reply),
+            response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
+          },
+        });
+      }
     } catch (e: any) { Alert.alert('GAIA error', e?.message || 'Try again'); }
     finally { setBusy(false); }
   };
