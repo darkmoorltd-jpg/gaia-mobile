@@ -201,8 +201,7 @@ begin
     'delivery_fee_total',case when p_delivery_method='home' then v_delivery_fee*v_seller_count else 0 end,
     'order_ids',to_jsonb(v_order_ids),'balance_after',v_new_balance);
 end;
-$function$
-
+$function$;
 
 comment on column public.marketplace_orders.checkout_payload_hash is
   'SHA-256 hash of canonical checkout items and delivery fields; prevents idempotency-key reuse with a different request.';
