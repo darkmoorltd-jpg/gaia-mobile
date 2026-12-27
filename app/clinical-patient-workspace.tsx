@@ -60,6 +60,7 @@ export default function ClinicalPatientWorkspace() {
         <Text style={styles.scope}>{String(data.access_scope || '').replaceAll('_', ' ').toUpperCase()}</Text>
       </View>
 
+      <Pressable onPress={() => router.push({ pathname: '/clinical-care-plans' as any, params: { patientId } })} style={{backgroundColor:'#00e89a',padding:14,borderRadius:10,marginBottom:12,alignItems:'center'}}><Text style={{color:'#04120c',fontWeight:'900',fontSize:11}}>OPEN / MANAGE CARE PLANS →</Text></Pressable>
       <Text style={styles.section}>HEALTH PROFILE</Text>
       <View style={styles.card}>
         {profile ? <>
