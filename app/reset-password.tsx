@@ -24,7 +24,7 @@ export default function ResetPassword() {
   const [error, setError] = useState('');
   const [countdown, setCountdown] = useState(0);
 
-  const inputs = useRef<Array<TextInput | null>>([]);
+  const inputs = useRef<any[]>([]);
 
   useEffect(() => {
     if (countdown <= 0) return;
