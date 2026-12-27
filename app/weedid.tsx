@@ -16,6 +16,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import * as FileSystem from 'expo-file-system/legacy';
+import * as ImageManipulator from 'expo-image-manipulator';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../src/store/auth';
@@ -194,6 +195,15 @@ export default function WeedIDScreen() {
     }
   };
 
+  const normalizeUploadImage = async (uri: string) => {
+    const normalized = await ImageManipulator.manipulateAsync(
+      uri,
+      [],
+      { compress: 0.9, format: ImageManipulator.SaveFormat.JPEG }
+    );
+    return normalized.uri;
+  };
+
   const verifyCropFromImage = async (uri: string, declaredOverride?: string) => {
     if (!user) {
       setError('Sign in to verify your crop with Pl@ntNet.');
@@ -254,9 +264,10 @@ export default function WeedIDScreen() {
         parameters.country_code = loc.countryCode || '';
       }
 
+      const jpegUri = await normalizeUploadImage(uri);
       const upload = await FileSystem.uploadAsync(
         API_BASE + '/weed/verify-crop',
-        uri,
+        jpegUri,
         {
           httpMethod: 'POST',
           uploadType: FileSystem.FileSystemUploadType.MULTIPART,
@@ -362,9 +373,10 @@ export default function WeedIDScreen() {
       const token = session?.access_token;
       if (!token) throw new Error('Your session has expired. Sign in again.');
 
+      const jpegUri = await normalizeUploadImage(targetUri);
       const response = await FileSystem.uploadAsync(
         API_BASE + '/weed/diagnose',
-        targetUri,
+        jpegUri,
         {
           httpMethod: 'POST',
           uploadType: FileSystem.FileSystemUploadType.MULTIPART,
