@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {ActivityIndicator,Pressable,RefreshControl,ScrollView,StyleSheet,Text,View} from 'react-native';
-import MapView,{Marker,PROVIDER_GOOGLE,Region} from 'react-native-maps';
+import MapView,{Marker,Region} from 'react-native-maps';
 import {useFocusEffect,useRouter} from 'expo-router';
 import {supabase} from 'src/api/supabase';
 import {useAuth} from 'src/store/auth';
@@ -45,7 +45,7 @@ export default function AdminMarketplaceNationalMap(){
     <Coverage label="VERIFIED SELLER" value={coverage.verified_seller_markers??0} color="#60a5fa" styles={styles}/>
    </View>
    <View style={styles.mapWrap}>
-    <MapView style={StyleSheet.absoluteFillObject} initialRegion={NIGERIA} mapType="hybrid" provider={PROVIDER_GOOGLE} toolbarEnabled={false}>
+    <MapView style={StyleSheet.absoluteFillObject} initialRegion={NIGERIA} mapType="hybrid" toolbarEnabled={false}>
      {markers.map((m:any)=><Marker key={m.id} coordinate={{latitude:Number(m.latitude),longitude:Number(m.longitude)}} pinColor={m.kind==='seller'?'#3b82f6':'#16a34a'} title={m.kind==='seller'?'Verified marketplace seller':'Verified farm'} description={[m.commodity,m.lga,m.region].filter(Boolean).join(' · ')}/>)}
     </MapView>
     <View style={styles.mapLegend}><Text style={styles.legendText}>🟢 Verified farm</Text><Text style={styles.legendText}>🔵 Verified seller</Text><Text style={styles.markerCount}>{markers.length} mapped</Text></View>
