@@ -110,7 +110,7 @@ export function sanitizeAgriculturalResearchText(value: string): string {
 export function classifyAgriculturalConversation(question: string): {
   event_type: 'agronomy_chat_turn' | 'veterinary_chat_turn' | 'aquaculture_chat_turn';
   domain: 'agronomy' | 'veterinary' | 'aquaculture';
-} {
+} | null {
   const q = question.toLowerCase();
   if (/fish|pond|tilapia|catfish|aquaculture|hatchery|water quality/.test(q)) {
     return { event_type: 'aquaculture_chat_turn', domain: 'aquaculture' };
@@ -118,5 +118,8 @@ export function classifyAgriculturalConversation(question: string): {
   if (/cattle|cow|goat|sheep|poultry|chicken|livestock|animal|veterinary|vet /.test(q)) {
     return { event_type: 'veterinary_chat_turn', domain: 'veterinary' };
   }
-  return { event_type: 'agronomy_chat_turn', domain: 'agronomy' };
+  if (/farm|farmer|agricultur|crop|maize|corn|cassava|yam|rice|cocoa|tomato|pepper|plant|seed|soil|fertili[sz]er|pest|disease|fungus|fungal|harvest|yield|irrigat|weed|compost|biochar|greenhouse|agronom|weather|rainfall|drought|market price/.test(q)) {
+    return { event_type: 'agronomy_chat_turn', domain: 'agronomy' };
+  }
+  return null;
 }
