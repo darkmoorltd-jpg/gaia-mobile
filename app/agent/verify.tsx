@@ -69,6 +69,9 @@ type Farm = {
   polygon_perimeter_meters: number | null; polygon_vertices_count: number | null;
   centroid_lat: number | null; centroid_lon: number | null;
   is_primary: boolean;
+  boundary_status?: 'not_submitted' | 'pending' | 'approved' | 'rejected';
+  boundary_rejection_reason?: string | null;
+  gps_accuracy_m?: number | null;
 };
 
 export default function Verify() {
@@ -587,6 +590,16 @@ export default function Verify() {
               <View style={{ flex: 1 }}>
                 <Text style={styles.farmName}>{farm.name}</Text>
                 {farm.is_primary ? <Text style={styles.farmPrimaryBadge}>★ PRIMARY</Text> : null}
+                <Text style={{ fontSize: 9, fontWeight: '900', marginTop: 4, color:
+                  farm.boundary_status === 'approved' ? palette.neon :
+                  farm.boundary_status === 'pending' ? '#ffb300' :
+                  farm.boundary_status === 'rejected' ? '#ff3b5c' : palette.textMuted }}>
+                  {(farm.boundary_status || 'not_submitted').replace('_', ' ').toUpperCase()}
+                  {farm.gps_accuracy_m != null ? ' · GPS ±' + Number(farm.gps_accuracy_m).toFixed(1) + 'm' : ''}
+                </Text>
+                {farm.boundary_rejection_reason ? <Text style={{ fontSize: 10, color: '#ff3b5c', marginTop: 3 }}>
+                  {farm.boundary_rejection_reason}
+                </Text> : null}
               </View>
               <Pressable onPress={() => openRenameFarm(farm)}>
                 <Text style={styles.farmRename}>RENAME</Text>
