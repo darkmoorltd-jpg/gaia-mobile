@@ -60,7 +60,7 @@ export default function BoaFraud() {
         {rings.length === 0 && !busy ? (
           <View style={styles.empty}>
             <Text style={styles.kv}>No suspicious GPS clusters detected.</Text>
-            <Text style={styles.kv} style={{ marginTop: 6, fontSize: 11 }}>
+            <Text style={[styles.kv, { marginTop: 6, fontSize: 11 }]}>
               (Needs 2+ active borrowers with mapped farms within 500m.)
             </Text>
           </View>
