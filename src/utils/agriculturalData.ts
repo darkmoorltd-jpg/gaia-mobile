@@ -100,10 +100,10 @@ export async function captureAgriculturalEvent(input: AgriculturalEventInput): P
 /** Remove common direct identifiers before an explicitly consented research export. */
 export function sanitizeAgriculturalResearchText(value: string): string {
   return value
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, '[redacted-email]')
-    .replace(/(?:\\+?234|0)[ -]?(?:\\d[ -]?){9,11}/g, '[redacted-phone]')
-    .replace(/\\b\\d{10,14}\\b/g, '[redacted-number]')
-    .replace(/https?:\\/\\/\\S+/gi, '[redacted-link]')
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
+    .replace(/(?:\+?234|0)[ -]?(?:\d[ -]?){9,11}/g, '[redacted-phone]')
+    .replace(/\b\d{10,14}\b/g, '[redacted-number]')
+    .replace(/https?:\/\/\S+/gi, '[redacted-link]')
     .slice(0, 6000);
 }
 
