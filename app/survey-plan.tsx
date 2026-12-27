@@ -470,6 +470,10 @@ const createStyles = (p: any) => StyleSheet.create({
   sub: { fontSize: 12, color: p.textMuted, marginTop: 4, marginBottom: 16 },
 
   mapWrap: { height: SW * 0.85, borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: p.borderHi, position: 'relative' },
+  cornerStack: { alignItems: 'center', gap: 3 },
+  anglePill: { paddingHorizontal: 5, paddingVertical: 2, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.82)', borderWidth: 1, borderColor: p.neon },
+  angleTxt: { fontSize: 9, fontWeight: '900', color: p.neon },
+  toggleRow: { position: 'absolute', left: 10, right: 10, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' },
   cornerLabel: { width: 24, height: 24, borderRadius: 12, backgroundColor: p.neon, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
   cornerLabelTxt: { fontSize: 11, fontWeight: '900', color: '#000' },
   dimLabelWrap: { padding: 4 },
