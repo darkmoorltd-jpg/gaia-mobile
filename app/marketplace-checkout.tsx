@@ -136,12 +136,19 @@ export default function Checkout() {
         pin,
         idempotencyKey,
       );
-      await clearMarketplaceCheckoutKey(user!.id, idempotencyKey);
-      await completeMarketplaceOfflineIntentsForItems(orderItems);
-      setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending);
+      // The server has confirmed payment. Local cleanup must never turn a paid
+      // order into a misleading "payment failed" message.
       setPin('');
       setShowPay(false);
       setPaying(false);
+      try { await clearMarketplaceCheckoutKey(user!.id, idempotencyKey); }
+      catch (cleanupError: any) { console.warn('[marketplace] checkout key cleanup deferred:', cleanupError?.message || cleanupError); }
+      try {
+        await completeMarketplaceOfflineIntentsForItems(orderItems);
+        setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending);
+      } catch (cleanupError: any) {
+        console.warn('[marketplace] offline intent cleanup deferred:', cleanupError?.message || cleanupError);
+      }
       Alert.alert(
         'Payment successful',
         'Paid ' + naira(result.total) + ' from your wallet.\n\nFunds are held in escrow until you confirm delivery.',
