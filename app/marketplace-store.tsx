@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, Alert, RefreshControl } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
@@ -63,6 +63,27 @@ export default function SellerStore() {
   }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  // Seller Centre is a live projection of authoritative marketplace records.
+  // Database RLS limits each subscribed row to the authenticated seller.
+  useEffect(() => {
+    if (!user) return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 250);
+    };
+    const channel = supabase.channel(`seller-centre-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_orders', filter: `seller_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_listings', filter: `seller_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_reviews', filter: `seller_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_escrow', filter: `seller_id=eq.${user.id}` }, refresh)
+      .subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      void supabase.removeChannel(channel);
+    };
+  }, [user, load]);
 
   const onDelete = (id: number) => {
     Alert.alert('Delete listing?', 'This cannot be undone', [
