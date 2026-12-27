@@ -11,8 +11,10 @@ export default function FamilyDashboard() {
 
   const [tab, setTab] = useState<'code' | 'family'>('family');
   const [myCode, setMyCode] = useState<string | null>(null);
+  const [codeExpiresAt, setCodeExpiresAt] = useState<string | null>(null);
   const [linkCode, setLinkCode] = useState('');
   const [linkedPatients, setLinkedPatients] = useState<any[]>([]);
+  const [pendingRequests, setPendingRequests] = useState<any[]>([]);
   const [selectedPatient, setSelectedPatient] = useState<any | null>(null);
   const [patientData, setPatientData] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
@@ -22,21 +24,44 @@ export default function FamilyDashboard() {
     if (!user) return;
     setBusy(true);
 
-    const { data: myProfile } = await supabase.from('client_health_profiles').select('family_code').eq('user_id', user.id).maybeSingle();
-    if (myProfile?.family_code) setMyCode(myProfile.family_code);
+    const { data: myProfile } = await supabase.from('client_health_profiles')
+      .select('family_code,family_code_expires_at').eq('user_id', user.id).maybeSingle();
+    const codeIsLive = !!myProfile?.family_code && !!myProfile?.family_code_expires_at &&
+      new Date(myProfile.family_code_expires_at).getTime() > Date.now();
+    setMyCode(codeIsLive ? myProfile!.family_code : null);
+    setCodeExpiresAt(codeIsLive ? myProfile!.family_code_expires_at : null);
 
-    const { data: links } = await supabase.from('family_links').select('patient_id').eq('sponsor_id', user.id);
-    
-    if (links && links.length > 0) {
-      const patientIds = links.map((l: any) => l.patient_id);
-      const { data: profiles } = await supabase.from('client_health_profiles').select('user_id, condition').in('user_id', patientIds);
-      const { data: users } = await supabase.from('user_profiles').select('user_id, first_name, last_name').in('user_id', patientIds);
-      
+    const [{ data: links }, { data: incoming }] = await Promise.all([
+      supabase.from('family_links').select('patient_id,status').eq('sponsor_id', user.id).neq('status', 'revoked'),
+      supabase.from('family_links').select('sponsor_id').eq('patient_id', user.id).eq('status', 'pending')
+    ]);
+
+    const patientIds = (links || []).map((l: any) => l.patient_id);
+    if (patientIds.length > 0) {
+      const [{ data: profiles }, { data: users }] = await Promise.all([
+        supabase.from('client_health_profiles').select('user_id, condition').in('user_id', patientIds),
+        supabase.from('user_profiles').select('user_id, first_name, last_name').in('user_id', patientIds)
+      ]);
       const merged = (profiles || []).map(p => {
         const u = (users || []).find(x => x.user_id === p.user_id);
-        return { ...p, name: [u?.first_name, u?.last_name].filter(Boolean).join(' ') || 'Loved One' };
+        const link = (links || []).find((x: any) => x.patient_id === p.user_id);
+        return { ...p, status: link?.status || 'pending', name: [u?.first_name, u?.last_name].filter(Boolean).join(' ') || 'Loved One' };
       });
       setLinkedPatients(merged);
+    } else {
+      setLinkedPatients([]);
+    }
+
+    const sponsorIds = (incoming || []).map((l: any) => l.sponsor_id);
+    if (sponsorIds.length > 0) {
+      const { data: sponsors } = await supabase.from('user_profiles')
+        .select('user_id, first_name, last_name').in('user_id', sponsorIds);
+      setPendingRequests(sponsorIds.map((id: string) => {
+        const sponsor = (sponsors || []).find((x: any) => x.user_id === id);
+        return { sponsor_id: id, name: [sponsor?.first_name, sponsor?.last_name].filter(Boolean).join(' ') || 'Family member' };
+      }));
+    } else {
+      setPendingRequests([]);
     }
 
     setBusy(false);
@@ -48,20 +73,42 @@ export default function FamilyDashboard() {
   const generateCode = async () => {
     setBusy(true);
     const { data, error } = await supabase.rpc('generate_family_code');
-    if (!error && data) setMyCode(data);
+    if (error) {
+      Alert.alert('Could not generate code', error.message);
+      setBusy(false);
+      return;
+    }
+    const { data: profile } = await supabase.from('client_health_profiles')
+      .select('family_code,family_code_expires_at').eq('user_id', user.id).maybeSingle();
+    setMyCode(profile?.family_code || data || null);
+    setCodeExpiresAt(profile?.family_code_expires_at || null);
     setBusy(false);
   };
 
   const linkPatient = async () => {
     if (!linkCode.trim()) return;
     setBusy(true);
-    const { error } = await supabase.rpc('link_family_member', { p_code: linkCode.trim().toUpperCase() });
+    const { data, error } = await supabase.rpc('link_family_member', { p_code: linkCode.trim() });
     setBusy(false);
     if (error) Alert.alert('Link Failed', error.message);
-    else { Alert.alert('Success', 'Patient linked.'); setLinkCode(''); load(); }
+    else if (!data?.success) Alert.alert('Link Failed', data?.message || 'Invalid or expired code.');
+    else { Alert.alert('Request sent', 'The patient must approve this family access request.'); setLinkCode(''); load(); }
+  };
+
+  const approveRequest = async (sponsorId: string) => {
+    setBusy(true);
+    const { error } = await supabase.rpc('approve_family_link', { p_sponsor_id: sponsorId });
+    setBusy(false);
+    if (error) Alert.alert('Approval failed', error.message);
+    else {
+      Alert.alert('Family access approved', 'This person can now view the health information you authorized.');
+      load();
+    }
   };
 
   const viewPatient = async (patient: any) => {
+    if (patient.status !== 'active') return;
+
     setSelectedPatient(patient);
     setBusy(true);
     const { data, error } = await supabase.rpc('get_family_data', { p_patient_id: patient.user_id });
@@ -99,17 +146,35 @@ export default function FamilyDashboard() {
               </Pressable>
             </View>
 
-            <Text style={styles.sectionLabel}>MY PATIENTS</Text>
+            {pendingRequests.length > 0 ? (
+              <>
+                <Text style={styles.sectionLabel}>ACCESS REQUESTS — YOUR APPROVAL REQUIRED</Text>
+                {pendingRequests.map((request: any) => (
+                  <View key={request.sponsor_id} style={styles.patientCard}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.patientName}>{request.name}</Text>
+                      <Text style={styles.patientCondition}>Requests access to your health information</Text>
+                    </View>
+                    <Pressable onPress={() => approveRequest(request.sponsor_id)} disabled={busy} style={styles.approveBtn}>
+                      <Text style={styles.approveText}>APPROVE</Text>
+                    </Pressable>
+                  </View>
+                ))}
+              </>
+            ) : null}
+
+            <Text style={styles.sectionLabel}>MY FAMILY</Text>
             {linkedPatients.length === 0 ? (
               <Text style={styles.sub}>No family members linked yet.</Text>
             ) : (
               linkedPatients.map(p => (
-                <Pressable key={p.user_id} onPress={() => viewPatient(p)} style={styles.patientCard}>
+                <Pressable key={p.user_id} disabled={p.status !== 'active'} onPress={() => viewPatient(p)}
+                  style={[styles.patientCard, p.status !== 'active' && { opacity: 0.65 }]}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.patientName}>{p.name}</Text>
-                    <Text style={styles.patientCondition}>{p.condition}</Text>
+                    <Text style={styles.patientCondition}>{p.status === 'active' ? p.condition : 'Awaiting patient approval'}</Text>
                   </View>
-                  <Text style={styles.chevron}>›</Text>
+                  <Text style={styles.chevron}>{p.status === 'active' ? '›' : 'PENDING'}</Text>
                 </Pressable>
               ))
             )}
@@ -121,7 +186,10 @@ export default function FamilyDashboard() {
             <Text style={styles.sectionLabel}>SHARE THIS CODE</Text>
             <Text style={styles.sub}>Give this code to your sponsor so they can monitor your health.</Text>
             {myCode ? (
-              <View style={styles.codeBox}><Text style={styles.codeText}>{myCode}</Text></View>
+              <View style={styles.codeBox}>
+                <Text style={styles.codeText}>{myCode}</Text>
+                <Text style={styles.codeExpiry}>Expires {new Date(codeExpiresAt!).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
+              </View>
             ) : (
               <Pressable onPress={generateCode} disabled={busy} style={styles.cta}>
                 {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.ctaTxt}>GENERATE MY CODE</Text>}
@@ -193,6 +261,9 @@ const createStyles = () => StyleSheet.create({
   chevron: { fontSize: 24, color: '#cbd5e1' },
   codeBox: { backgroundColor: '#f0fdf4', padding: 24, borderRadius: 16, borderWidth: 2, borderColor: '#16a34a', alignItems: 'center', marginTop: 12 },
   codeText: { fontSize: 48, fontWeight: '900', color: '#16a34a', letterSpacing: 8 },
+  codeExpiry: { fontSize: 11, color: '#64748b', fontWeight: '700', marginTop: 8 },
+  approveBtn: { backgroundColor: '#16a34a', paddingHorizontal: 12, paddingVertical: 10, borderRadius: 8 },
+  approveText: { color: '#fff', fontSize: 10, fontWeight: '900' },
   vitalCard: { backgroundColor: '#ffffff', padding: 16, borderRadius: 12, borderWidth: 1, borderColor: '#e2e8f0', marginBottom: 10 },
   vitalCardAlert: { borderColor: '#fca5a5', backgroundColor: '#fef2f2' },
   vitalDate: { fontSize: 10, color: '#64748b' },
