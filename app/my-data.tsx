@@ -24,7 +24,8 @@ export default function MyData() {
     setBusy(true);
     try {
       const { data: d } = await supabase.rpc('farmer_my_data');
-      setData(d);
+      const { data: consentStatus } = await supabase.rpc('farmer_my_consent_status');
+      setData({ ...(d || {}), consent: consentStatus || {} });
     } catch {}
     setBusy(false);
   }, [user]);
@@ -41,8 +42,8 @@ export default function MyData() {
 
   const withdrawConsent = () => {
     Alert.alert(
-      'Withdraw privacy consent?',
-      'This records your withdrawal for processing that relies on consent. Some records may still be retained or processed where another lawful basis applies. Features that require consent may stop working.',
+      'Withdraw optional sensitive-data consent?',
+      'This withdraws your explicit consent for optional disability and/or vulnerability data. It does not withdraw the Privacy Notice acknowledgement or stop processing that relies on another lawful basis. The affected optional fields may be removed or no longer used.',
       [
         { text: 'Keep consent', style: 'cancel' },
         { text: 'Withdraw consent', style: 'destructive', onPress: async () => {
@@ -118,8 +119,9 @@ export default function MyData() {
 
         <Text style={styles.sectionLabel}>DATA CONSENT</Text>
         <View style={styles.card}>
-          <KV k="NDPA Consent" v={consent.given ? '✅ Given' : 'Not given'} styles={styles} />
-          <KV k="Consent Date" v={consent.at ? new Date(consent.at).toLocaleDateString() : '—'} styles={styles} />
+          <KV k="Privacy Notice Acknowledgement" v={consent.notice_acknowledged ? '✅ Acknowledged' : 'Not acknowledged'} styles={styles} />
+          <KV k="Acknowledged At" v={consent.notice_acknowledged_at ? new Date(consent.notice_acknowledged_at).toLocaleDateString() : '—'} styles={styles} />
+          <KV k="Optional sensitive-data consent" v={consent.sensitive_consent_active ? 'Active' : 'Not active'} styles={styles} />
         </View>
 
         <Text style={styles.sectionLabel}>CHANGE HISTORY ({audit.length})</Text>
@@ -160,9 +162,11 @@ export default function MyData() {
         <Pressable onPress={() => router.push('/grievance' as any)} style={styles.actionBtn}>
           <Text style={styles.actionTxt}>📮 FILE A GRIEVANCE</Text>
         </Pressable>
-        <Pressable onPress={withdrawConsent} disabled={withdrawing} style={[styles.actionBtn, { borderColor: palette.danger }]}>
-          <Text style={[styles.actionTxt, { color: palette.danger }]}>{withdrawing ? 'WITHDRAWING…' : 'WITHDRAW CONSENT'}</Text>
-        </Pressable>
+        {consent.sensitive_consent_active ? (
+          <Pressable onPress={withdrawConsent} disabled={withdrawing} style={[styles.actionBtn, { borderColor: palette.danger }]}>
+            <Text style={[styles.actionTxt, { color: palette.danger }]}>{withdrawing ? 'WITHDRAWING…' : 'WITHDRAW OPTIONAL SENSITIVE-DATA CONSENT'}</Text>
+          </Pressable>
+        ) : null}
 
         <View style={{ height: 60 }} />
 
