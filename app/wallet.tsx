@@ -29,6 +29,7 @@ export default function Wallet() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const user = useAuth((s: any) => s.user);
+  const accessToken = useAuth((s: any) => s.session?.access_token);
   const scansRemaining = useAuth((s: any) => s.scansRemaining);
   const refreshScans = useAuth((s: any) => s.refreshScans);
 
@@ -76,6 +77,24 @@ export default function Wallet() {
   }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  useEffect(() => {
+    if (!user?.id) return;
+    if (accessToken) void supabase.realtime.setAuth(accessToken);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refreshWallet = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 350);
+    };
+    const channel = supabase.channel(`wallet-live-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refreshWallet)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'wallet_transactions', filter: `user_id=eq.${user.id}` }, refreshWallet)
+      .subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(channel);
+    };
+  }, [user?.id, accessToken, load]);
 
   const copyAcct = async () => {
     if (!wallet.account_number) return;
