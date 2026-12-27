@@ -89,6 +89,7 @@ export default function ClinicalCommandCentre() {
         <Text style={styles.eyebrow}>DARKMOORAI • DR. VINC</Text>
         <Text style={styles.title}>Clinical Command Centre</Text>
         <Text style={styles.subtitle}>Authenticated clinical alert queue. Access is enforced by the API.</Text>
+        <Pressable onPress={() => router.push({ pathname: '/clinical-adherence' as any, params: { view: 'follow-up' } })} style={{ marginTop: 12, padding: 12, borderWidth: 1, borderColor: '#00f5a0', borderRadius: 10 }}><Text style={{ color: '#00f5a0', fontWeight: '900', fontSize: 10 }}>OPEN ADHERENCE FOLLOW-UP QUEUE →</Text></Pressable>
       </View>
       <View style={styles.filters}>
         {(['open', 'acknowledged', 'all'] as Filter[]).map(item => (
