@@ -16,6 +16,16 @@ import { useLocation } from 'src/store/location';
 import { palette } from 'src/theme';
 
 import NotificationSetup from 'src/components/NotificationSetup';
+async function syncAllOfflineQueues() {
+  const results = await Promise.allSettled([syncQueue(), syncPendingFarms()]);
+  results.forEach((result, index) => {
+    if (result.status === 'rejected') {
+      const queueName = index === 0 ? 'field operations' : 'farm registrations';
+      console.warn(`[offline] ${queueName} sync deferred:`, result.reason?.message || result.reason);
+    }
+  });
+}
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
@@ -67,8 +77,8 @@ function RootNavigator() {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         useSettings.getState().load().catch(() => {});
-        syncQueue().catch((error) => {
-          console.warn('[offline] foreground sync deferred:', error?.message || error);
+        syncAllOfflineQueues().catch((error) => {
+          console.warn('[offline] foreground sync scheduler failed:', error?.message || error);
         });
       }
     });
@@ -79,8 +89,8 @@ function RootNavigator() {
   // enforces account isolation, FIFO dependencies and retry backoff.
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
-      if (state.isConnected) syncQueue().catch((error) => {
-        console.warn('[offline] reconnect sync deferred:', error?.message || error);
+      if (state.isConnected) syncAllOfflineQueues().catch((error) => {
+        console.warn('[offline] reconnect sync scheduler failed:', error?.message || error);
       });
     });
     return () => unsubscribe();
@@ -89,7 +99,7 @@ function RootNavigator() {
   useEffect(() => {
     const id = setInterval(() => {
       useSettings.getState().load().catch(() => {});
-        syncQueue().catch(() => {});
+        syncAllOfflineQueues().catch(() => {});
     }, 60_000);
     return () => clearInterval(id);
   }, []);
