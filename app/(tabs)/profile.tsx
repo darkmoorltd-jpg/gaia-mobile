@@ -738,7 +738,7 @@ export default function Profile() {
                 city={f.city || ''}
                 showCity={true}
                 showWard={false}
-                onChange={(u) => {
+                onChange={(u: any) => {
                   if (u.primary !== undefined) set('state', u.primary);
                   if (u.secondary !== undefined) set('lga', u.secondary);
                   if (u.city !== undefined) set('city', u.city);
