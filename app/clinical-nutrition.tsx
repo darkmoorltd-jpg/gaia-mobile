@@ -226,6 +226,7 @@ export default function ClinicalNutrition() {
         <Text style={styles.title}>Access Restricted</Text>
         <Text style={[styles.sub, { textAlign: 'center', marginBottom: 20 }]}>You need an active care plan to access Dr. Vinc's Clinic.</Text>
         <Pressable onPress={() => router.push('/care-subscribe' as any)} style={styles.cta}><Text style={styles.ctaTxt}>VIEW CARE PLANS</Text></Pressable>
+        <Pressable onPress={() => router.push('/clinical-alert-centre' as any)} style={[styles.cta,{marginTop:10,backgroundColor:'#10221b'}]}><Text style={[styles.ctaTxt,{color:'#00f5a0'}]}>VIEW MY HEALTH ALERTS</Text></Pressable>
       </View>
     );
   }
@@ -236,6 +237,7 @@ export default function ClinicalNutrition() {
         <Text style={styles.title}>Setup Required</Text>
         <Text style={styles.sub}>Let Dr. Vinc know your condition.</Text>
         <Pressable onPress={() => router.push('/clinical-onboarding' as any)} style={styles.cta}><Text style={styles.ctaTxt}>START ONBOARDING</Text></Pressable>
+        <Pressable onPress={() => router.push('/clinical-alert-centre' as any)} style={[styles.cta,{marginTop:10,backgroundColor:'#10221b'}]}><Text style={[styles.ctaTxt,{color:'#00f5a0'}]}>VIEW MY HEALTH ALERTS</Text></Pressable>
       </View>
     );
   }
@@ -246,6 +248,7 @@ export default function ClinicalNutrition() {
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Dr. Vinc's Clinic</Text>
         <Text style={styles.sub}>Managing: <Text style={{color: '#16a34a', fontWeight: '800'}}>{health.condition}</Text></Text>
+        <Pressable onPress={() => router.push('/clinical-alert-centre' as any)} style={{alignSelf:'flex-start',marginTop:8,paddingVertical:7,paddingHorizontal:11,borderRadius:9,backgroundColor:'#10221b',borderWidth:1,borderColor:'#1e4938'}}><Text style={{color:'#00a86b',fontSize:10,fontWeight:'900'}}>MY HEALTH ALERTS</Text></Pressable>
         
         <View style={styles.tabBar}>
           <Pressable onPress={() => setTab('clinic')} style={[styles.tabBtn, tab === 'clinic' && styles.tabBtnOn]}>
