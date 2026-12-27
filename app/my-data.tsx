@@ -117,7 +117,7 @@ export default function MyData() {
           <KV k="Cooperative" v={registry.is_coop_member ? 'Yes' : 'No'} styles={styles} />
         </View>
 
-        <Text style={styles.sectionLabel}>DATA CONSENT</Text>
+        <Text style={styles.sectionLabel}>PRIVACY & CONSENT STATUS</Text>
         <View style={styles.card}>
           <KV k="Privacy Notice Acknowledgement" v={consent.notice_acknowledged ? '✅ Acknowledged' : 'Not acknowledged'} styles={styles} />
           <KV k="Acknowledged At" v={consent.notice_acknowledged_at ? new Date(consent.notice_acknowledged_at).toLocaleDateString() : '—'} styles={styles} />
@@ -165,7 +165,7 @@ export default function MyData() {
         </Pressable>
         {consent.sensitive_consent_active ? (
           <Pressable onPress={withdrawConsent} disabled={withdrawing} style={[styles.actionBtn, { borderColor: palette.danger }]}>
-            <Text style={[styles.actionTxt, { color: palette.danger }]}>{withdrawing ? 'WITHDRAWING…' : 'WITHDRAW OPTIONAL SENSITIVE-DATA CONSENT'}</Text>
+            <Text style={[styles.actionTxt, { color: palette.danger }]}>{withdrawing ? 'WITHDRAWING…' : 'WITHDRAW OPTIONAL SENSITIVE-PRIVACY & CONSENT STATUS'}</Text>
           </Pressable>
         ) : null}
 
