@@ -124,6 +124,7 @@ export default function AdminDashboard() {
           {[
             { label: 'Warehouses', route: '/admin-warehouses', icon: '🏢' },
             { label: 'Disputes', route: '/admin-disputes', icon: '⚖️' },
+            { label: 'Marketplace', route: '/admin-marketplace-command-centre', icon: '🛒' },
             { label: 'Drivers', route: '/admin-drivers', icon: '🚛' },
             { label: 'Sellers', route: '/admin-seller-verify', icon: '🏪' },
             { label: 'Farms', route: '/admin-farms', icon: '🌾' },
