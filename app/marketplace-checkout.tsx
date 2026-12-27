@@ -59,7 +59,8 @@ export default function Checkout() {
   }, [user]));
 
   const subtotal = items.reduce((a, it) => a + Number((it.listing && it.listing.price) || 0) * it.quantity, 0);
-  const delivery = method === 'home' && subtotal > 0 ? delivFee : 0;
+  const sellerCount = new Set(items.map((it: any) => it.listing?.seller_id).filter(Boolean)).size;
+  const delivery = method === 'home' && subtotal > 0 ? delivFee * Math.max(1, sellerCount) : 0;
   const total = subtotal + delivery;
   const shortfall = Math.max(0, total - balance);
 
