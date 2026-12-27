@@ -557,7 +557,7 @@ export default function Verification() {
             </View>
 
             <Text style={styles.section}>GPS & FARM PHOTO</Text>
-            <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.gpsBtn, gpsLat && styles.gpsBtnOn]}>
+            <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.gpsBtn, gpsLat ? styles.gpsBtnOn : undefined]}>
               {gpsBusy ? <ActivityIndicator color={palette.neon} /> : (
                 <Text style={styles.gpsTxt}>{gpsLat ? `📍 ${gpsLat.toFixed(5)}, ${gpsLng?.toFixed(5)}` : '📍 CAPTURE FARM GPS *'}</Text>
               )}
