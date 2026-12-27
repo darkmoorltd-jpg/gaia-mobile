@@ -40,6 +40,8 @@ export default function ClinicalNutrition() {
   const [chatBusy, setChatBusy] = useState(false);
   const [patientContext, setPatientContext] = useState<any>(null);
   const [contextLoading, setContextLoading] = useState(false);
+  const [trendData, setTrendData] = useState<any>(null);
+  const [trendsLoading, setTrendsLoading] = useState(false);
 
   const load = async () => {
     if (!user) return;
@@ -76,7 +78,22 @@ export default function ClinicalNutrition() {
     }
   };
 
-  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); }, [user]));
+  const loadPatientTrends = async () => {
+    if (!user) return;
+    setTrendsLoading(true);
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) return;
+      const res = await fetch(API_BASE + '/clinical/trends', { method: 'GET', headers: { Authorization: 'Bearer ' + token } });
+      if (!res.ok) throw new Error('Trends unavailable');
+      setTrendData(await res.json());
+    } catch {
+      console.warn('Dr. Vinc measurement trends could not be loaded');
+    } finally { setTrendsLoading(false); }
+  };
+
+  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); loadPatientTrends(); }, [user]));
 
   const loadChatHistory = async () => {
     if (!user) return;
@@ -246,7 +263,21 @@ export default function ClinicalNutrition() {
             <Text style={{ fontSize: 10, color: '#b91c1c', textAlign: 'center', fontWeight: '600' }}>⚕️ Dr. Vinc is an AI. Consult your physician for medical decisions.</Text>
           </View>
 
-          <View style={styles.card}>
+                    <View style={styles.card}>
+            <Text style={styles.sectionLabel}>LONGITUDINAL MEASUREMENT TRENDS</Text>
+            <Text style={{ fontSize: 11, color: '#64748b', marginBottom: 10 }}>Descriptive summaries of recent recorded measurements, not diagnoses or risk scores.</Text>
+            {trendsLoading ? <ActivityIndicator color="#16a34a" /> : null}
+            {trendData?.metrics && Object.keys(trendData.metrics).length ? Object.entries(trendData.metrics).map(([key, metric]: [string, any]) => (
+              <View key={key} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#e2e8f0' }}>
+                <Text style={{ fontSize: 11, fontWeight: '900', color: '#0f172a' }}>{({ systolic_bp: 'SYSTOLIC BP', diastolic_bp: 'DIASTOLIC BP', blood_sugar_mgdl: 'BLOOD GLUCOSE', weight_kg: 'WEIGHT', water_intake_liters: 'WATER INTAKE' } as any)[key] || key.toUpperCase()}</Text>
+                <Text style={{ fontSize: 13, color: '#334155', marginTop: 3 }}>Latest: {metric.latest} {metric.unit}{metric.change !== null ? ` · Change from previous: ${metric.change > 0 ? '+' : ''}${metric.change} ${metric.unit}` : ' · Need another reading to compare'}</Text>
+                <Text style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>{metric.readings} recorded reading{metric.readings === 1 ? '' : 's'} · Range {metric.minimum}–{metric.maximum} {metric.unit}</Text>
+              </View>
+            )) : (!trendsLoading ? <Text style={{ fontSize: 12, color: '#64748b' }}>More measurements are needed before trends can be summarized.</Text> : null)}
+            <Text style={{ fontSize: 10, color: '#64748b', marginTop: 10 }}>{trendData?.disclaimer || 'Discuss persistent changes with a qualified clinician.'}</Text>
+          </View>
+
+<View style={styles.card}>
             <Text style={styles.sectionLabel}>PATIENT CONTEXT & HEALTH TIMELINE</Text>
             <Text style={{ fontSize: 11, color: '#64748b', marginBottom: 10 }}>
               Evidence is labelled by origin. Patient-entered measurements and AI meal estimates are not verified diagnoses.
