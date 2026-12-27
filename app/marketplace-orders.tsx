@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, Image,
   ActivityIndicator, Alert, Modal, TextInput, KeyboardAvoidingView, Platform, Linking,
@@ -68,6 +68,26 @@ export default function Orders() {
   }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  // Buyer and seller views listen to the same canonical order rows.
+  // Changes are re-fetched through RLS rather than trusting event payloads.
+  useEffect(() => {
+    if (!user) return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 200);
+    };
+    const channel = supabase.channel(`marketplace-orders-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_orders', filter: `buyer_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_orders', filter: `seller_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_disputes' }, refresh)
+      .subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      void supabase.removeChannel(channel);
+    };
+  }, [user, load]);
 
   const disputeForOrder = (orderId: any) => disputes.find(d => d.order_id === orderId);
 
