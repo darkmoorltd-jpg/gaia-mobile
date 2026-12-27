@@ -70,27 +70,43 @@ export default function AgentHome() {
   useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
-    if (!userId) return;
-    if (accessToken) void supabase.realtime.setAuth(accessToken);
-    const dbChannel = supabase
-      .channel(`agent-home-db-${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${userId}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${userId}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${userId}` }, scheduleReload)
-      .subscribe((status) => { setLive(status === 'SUBSCRIBED'); });
+    if (!userId || !accessToken) return;
+    let active = true;
+    let dbChannel: any = null;
+    let verificationChannel: any = null;
 
-    const verificationChannel = supabase
-      .channel(`agent-dashboard:${userId}`, { config: { private: true } })
-      .on('broadcast', { event: 'verification_changed' }, scheduleReload)
-      .subscribe((status) => { setBroadcastLive(status === 'SUBSCRIBED'); });
+    const connect = async () => {
+      await supabase.realtime.setAuth(accessToken);
+      if (!active) return;
+
+      dbChannel = supabase
+        .channel(`agent-home-db-${userId}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, scheduleReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${userId}` }, scheduleReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, scheduleReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${userId}` }, scheduleReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${userId}` }, scheduleReload)
+        .subscribe((status) => { if (active) setLive(status === 'SUBSCRIBED'); });
+
+      verificationChannel = supabase
+        .channel(`agent-dashboard:${userId}`, { config: { private: true } })
+        .on('broadcast', { event: 'verification_changed' }, scheduleReload)
+        .subscribe((status) => { if (active) setBroadcastLive(status === 'SUBSCRIBED'); });
+    };
+
+    void connect().catch(() => {
+      if (active) {
+        setLive(false);
+        setBroadcastLive(false);
+      }
+    });
 
     return () => {
+      active = false;
       setLive(false);
       setBroadcastLive(false);
-      supabase.removeChannel(dbChannel);
-      supabase.removeChannel(verificationChannel);
+      if (dbChannel) supabase.removeChannel(dbChannel);
+      if (verificationChannel) supabase.removeChannel(verificationChannel);
       if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
     };
   }, [userId, accessToken, scheduleReload]);
