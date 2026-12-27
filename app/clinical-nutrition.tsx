@@ -123,7 +123,8 @@ export default function ClinicalNutrition() {
         })
       });
       if (!res.ok) throw new Error('Failed to log vitals');
-      Alert.alert('Vitals Logged', 'Dr. Vinc is analyzing your data...');
+      Alert.alert('Vitals Logged', 'Your measurement has been saved.');
+      loadPatientContext();
       setSugar(''); setSys(''); setDia('');
     } catch (e: any) {
       Alert.alert('Failed', e.message || 'Check internet');
@@ -164,6 +165,7 @@ export default function ClinicalNutrition() {
         throw new Error('The scan was not saved. Please try again.');
       }
       setMealAnalysis(data.analysis);
+      loadPatientContext();
       if (typeof data.remaining_scans === 'number') setScanCredits(data.remaining_scans);
       speak('I have analyzed your meal. Please read the report.');
     } catch (e: any) {
