@@ -39,7 +39,7 @@ const SORT_OPTIONS = [
 
 const CONF_CYCLE = [0, 60, 80, 95];
 
-const TYPE_EMOJI = {
+const TYPE_EMOJI: Record<string, string> = {
   crop: '🌿', pest: '🐛', soil: '🏞️', livestock: '🐄',
 };
 
