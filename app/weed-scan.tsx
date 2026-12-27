@@ -170,7 +170,7 @@ export default function WeedScan() {
       }
 
       const form = new FormData();
-      form.append('image', formDataFile({ uri: imageUri, name: 'weed.jpg', type: 'image/jpeg' }) as any);
+      form.append('image', { uri: imageUri, name: 'weed.jpg', type: 'image/jpeg' } as any);
       form.append('crop_key', cropKey);
       form.append('region_code', stateCode);
       if (growthStage) form.append('growth_stage', growthStage);
