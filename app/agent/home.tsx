@@ -285,7 +285,7 @@ export default function AgentHome() {
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
-          <Pressable onPress={() => router.push('/agent/farm-mapping' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
+          <Pressable onPress={() => router.push('/agent/farm-map' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
             <Text style={{ fontSize: 12, fontWeight: '900', color: '#00ff88', letterSpacing: 1 }}>🗺 FIELD MAP</Text>
           </Pressable>
         </View>
