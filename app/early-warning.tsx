@@ -76,7 +76,7 @@ export default function EarlyWarning() {
       const prof = await supabase.from('user_profiles')
         .select('primary_crops,state,farm_state')
         .eq('user_id', user.id).maybeSingle();
-      const p = prof.data || {};
+      const p: any = prof.data || {};
       const cropsRaw = p.primary_crops || '';
       const crops = String(cropsRaw).split(/[,;/]/).map(s => s.trim().toLowerCase()).filter(Boolean);
       setMyCrops(crops);
