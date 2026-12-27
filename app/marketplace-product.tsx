@@ -39,14 +39,22 @@ export default function ProductDetail() {
 
   const onAdd = async () => {
     if (!user || !listing) return;
-    await addToCart(user.id, listing.id, qty);
-    Alert.alert('Added to cart', listing.title + ' x' + qty);
+    try {
+      await addToCart(user.id, listing.id, qty);
+      Alert.alert('Added to cart', listing.title + ' x' + qty);
+    } catch (e: any) {
+      Alert.alert('Could not add product', e?.message || 'Please try again.');
+    }
   };
 
   const onBuyNow = async () => {
     if (!user || !listing) return;
-    await addToCart(user.id, listing.id, qty);
-    router.push('/marketplace-cart' as any);
+    try {
+      await addToCart(user.id, listing.id, qty);
+      router.push('/marketplace-cart' as any);
+    } catch (e: any) {
+      Alert.alert('Could not continue', e?.message || 'Please try again.');
+    }
   };
 
   const onChat = () => {
