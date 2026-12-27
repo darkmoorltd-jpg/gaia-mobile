@@ -175,7 +175,7 @@ export default function AgentHome() {
           <View style={styles.kpi}>
             <Text style={styles.kpiVal}>{num(stats?.registered_total)}</Text>
             <Text style={styles.kpiLbl}>REGISTERED</Text>
-            <Text style={styles.kpiSub}>{num(stats?.registered_30d) + ' this month'}</Text>
+            <Text style={styles.kpiSub}>{num(stats?.registered_30d) + ' last 30 days'}</Text>
           </View>
           <View style={styles.kpi}>
             <Text style={[styles.kpiVal, { color: '#ffb300' }]}>{num(stats?.verified_pending)}</Text>
