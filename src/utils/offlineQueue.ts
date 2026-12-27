@@ -1,7 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import NetInfo from '@react-native-community/netinfo';
 import { supabase } from '../api/supabase';
 
-const QUEUE_KEY = 'gaia_offline_queue';
+const QUEUE_KEY_PREFIX = 'gaia_offline_queue_v2:';
+const LEGACY_QUEUE_KEY = 'gaia_offline_queue';
+const MAX_QUEUE_ITEMS = 1000;
+const RETRY_DELAY_MS = 30_000;
 
 export interface QueueItem {
   id: string;
@@ -9,76 +13,154 @@ export interface QueueItem {
   action: 'insert' | 'update' | 'rpc';
   payload: any;
   match?: { column: string; value: any };
+  createdAt: number;
+  attempts: number;
+  lastAttemptAt?: number;
+  lastError?: string;
 }
 
-export async function enqueue(table: string, action: 'insert' | 'update', payload: any, match?: any) {
-  try {
-    const raw = await AsyncStorage.getItem(QUEUE_KEY);
-    const queue: QueueItem[] = raw ? JSON.parse(raw) : [];
-    queue.push({
-      id: Math.random().toString(36).substring(2),
-      table, action, payload, match
-    });
-    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
-    console.log('[offline] queued', table);
-  } catch (e) {
-    console.warn('[offline] enqueue failed', e);
-  }
+let storageTail: Promise<unknown> = Promise.resolve();
+let activeSync: Promise<void> | null = null;
+
+function withStorageLock<T>(work: () => Promise<T>): Promise<T> {
+  const next = storageTail.then(work, work);
+  storageTail = next.then(() => undefined, () => undefined);
+  return next;
 }
 
+async function currentUserId(): Promise<string> {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  const userId = data.session?.user?.id;
+  if (!userId) throw new Error('Sign in before queuing field work.');
+  return userId;
+}
+
+function queueKey(userId: string) {
+  return QUEUE_KEY_PREFIX + userId;
+}
+
+function makeId() {
+  return 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+}
+
+async function readQueue(userId: string): Promise<QueueItem[]> {
+  const raw = await AsyncStorage.getItem(queueKey(userId));
+  if (!raw) return [];
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed)) throw new Error('Offline queue is corrupted; local data was preserved.');
+  return parsed.filter((item: any) =>
+    item && typeof item.id === 'string' &&
+    ['insert', 'update', 'rpc'].includes(item.action) &&
+    typeof item.table === 'string'
+  ) as QueueItem[];
+}
+
+async function writeQueue(userId: string, queue: QueueItem[]) {
+  await AsyncStorage.setItem(queueKey(userId), JSON.stringify(queue));
+}
+
+/** Queue writes are account-scoped and serialized to prevent concurrent AsyncStorage lost updates. */
+export async function enqueue(table: string, action: 'insert' | 'update', payload: any, match?: { column: string; value: any }) {
+  return withStorageLock(async () => {
+    const userId = await currentUserId();
+    const queue = await readQueue(userId);
+    if (queue.length >= MAX_QUEUE_ITEMS) throw new Error('Offline queue is full. Connect to the internet and sync before adding more work.');
+    const item: QueueItem = { id: makeId(), table, action, payload, match, createdAt: Date.now(), attempts: 0 };
+    queue.push(item);
+    await writeQueue(userId, queue);
+    return item;
+  });
+}
+
+/** RPCs are deliberately never coalesced: evidence events and geometry saves are ordered, auditable operations. */
 export async function enqueueRpc(functionName: string, args: Record<string, any>) {
-  try {
-    const raw = await AsyncStorage.getItem(QUEUE_KEY);
-    const queue: QueueItem[] = raw ? JSON.parse(raw) : [];
-    const identity = args.p_farm_id || args.p_farmer_id || null;
-    const retained = queue.filter(item => !(
-      item.action === 'rpc' && item.table === functionName && identity !== null &&
-      (item.payload?.p_farm_id || item.payload?.p_farmer_id || null) === identity
-    ));
-    retained.push({
-      id: Math.random().toString(36).substring(2),
-      table: functionName,
-      action: 'rpc',
-      payload: args,
-    });
-    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(retained));
-  } catch (e) {
-    console.warn('[offline] RPC enqueue failed', e);
-    throw e;
-  }
+  return withStorageLock(async () => {
+    const userId = await currentUserId();
+    const queue = await readQueue(userId);
+    if (queue.length >= MAX_QUEUE_ITEMS) throw new Error('Offline queue is full. Connect to the internet and sync before adding more work.');
+    const item: QueueItem = {
+      id: makeId(), table: functionName, action: 'rpc', payload: args,
+      createdAt: Date.now(), attempts: 0,
+    };
+    queue.push(item);
+    await writeQueue(userId, queue);
+    return item;
+  });
 }
 
-export async function syncQueue() {
-  try {
-    const raw = await AsyncStorage.getItem(QUEUE_KEY);
-    if (!raw) return;
-    let queue: QueueItem[] = JSON.parse(raw);
-    if (queue.length === 0) return;
+async function runItem(item: QueueItem) {
+  if (item.action === 'rpc') {
+    const { data, error } = await (supabase as any).rpc(item.table, item.payload);
+    if (error) throw error;
+    if (data && typeof data === 'object' && data.ok === false) {
+      throw new Error(data.message || data.error || 'Server rejected queued operation.');
+    }
+    return;
+  }
+  if (item.action === 'insert') {
+    const { error } = await supabase.from(item.table as any).insert(item.payload);
+    if (error) throw error;
+    return;
+  }
+  if (item.action === 'update' && item.match) {
+    const { error } = await supabase.from(item.table as any)
+      .update(item.payload).eq(item.match.column as any, item.match.value);
+    if (error) throw error;
+    return;
+  }
+  throw new Error('Unsupported or malformed offline queue operation.');
+}
+
+/**
+ * Processes one user's queue in strict FIFO order. A failed item and all dependants
+ * remain queued; no later evidence operation can overtake its polygon save.
+ */
+export function syncQueue(): Promise<void> {
+  if (activeSync) return activeSync;
+  activeSync = withStorageLock(async () => {
+    const userId = await currentUserId();
+    const network = await NetInfo.fetch();
+    if (!network.isConnected) return;
+
+    const queue = await readQueue(userId);
+    if (!queue.length) return;
 
     const remaining: QueueItem[] = [];
     for (let index = 0; index < queue.length; index++) {
       const item = queue[index];
+      const now = Date.now();
+      if (item.lastAttemptAt && now - item.lastAttemptAt < RETRY_DELAY_MS) {
+        remaining.push(...queue.slice(index));
+        break;
+      }
       try {
-        if (item.action === 'rpc') {
-          const { error } = await (supabase as any).rpc(item.table, item.payload);
-          if (error) throw error;
-        } else if (item.action === 'insert') {
-          const { error } = await supabase.from(item.table).insert(item.payload);
-          if (error) throw error;
-        } else if (item.action === 'update' && item.match) {
-          const { error } = await supabase.from(item.table).update(item.payload).eq(item.match.column, item.match.value);
-          if (error) throw error;
-        }
-      } catch (e) {
-        // Preserve strict ordering: a dependent evidence RPC must never overtake
-        // its farm-polygon save when connectivity is intermittent.
+        await runItem(item);
+      } catch (error: any) {
+        item.attempts = (item.attempts || 0) + 1;
+        item.lastAttemptAt = now;
+        item.lastError = String(error?.message || error || 'Unknown sync error').slice(0, 500);
         remaining.push(item, ...queue.slice(index + 1));
         break;
       }
     }
-    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
-    console.log('[offline] synced. remaining:', remaining.length);
-  } catch (e) {
-    console.warn('[offline] sync failed', e);
-  }
+    await writeQueue(userId, remaining);
+
+    // The unscoped v1 queue cannot be safely attributed to a user. Leave it untouched
+    // rather than replaying another account's writes after a device/account switch.
+    const legacy = await AsyncStorage.getItem(LEGACY_QUEUE_KEY);
+    if (legacy && __DEV__) console.warn('[offline] legacy unscoped queue retained for manual recovery');
+    console.log('[offline] account queue synced; remaining:', remaining.length);
+  }).finally(() => { activeSync = null; });
+  return activeSync;
+}
+
+export async function getOfflineQueueStatus() {
+  const userId = await currentUserId();
+  const queue = await readQueue(userId);
+  return {
+    pending: queue.length,
+    oldestCreatedAt: queue.length ? Math.min(...queue.map(item => item.createdAt || Date.now())) : null,
+    lastError: queue.find(item => item.lastError)?.lastError || null,
+  };
 }
