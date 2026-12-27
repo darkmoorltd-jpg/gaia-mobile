@@ -206,13 +206,13 @@ export default function WeedIDScreen() {
 
   const verifyCropFromImage = async (uri: string, declaredOverride?: string) => {
     if (!user) {
-      setError('Sign in to verify your crop with Pl@ntNet.');
+      setError('Sign in to verify your crop with DarkmoorAI.');
       return;
     }
     setCropImageUri(uri);
     setCropVerifying(true);
     setError('');
-    setStatusNote('Analyzing crop via Pl@ntNet...');
+    setStatusNote('DarkmoorAI is verifying your crop...');
 
     try {
       const {
@@ -307,8 +307,8 @@ export default function WeedIDScreen() {
         setCropCandidates(payload.plantnet_candidates || []);
         throw new Error(
           candidateName
-            ? `Pl@ntNet detected ${candidateName}, but it is not yet matched to GAIA's crop catalogue. Select the crop manually or retake the photo.`
-            : 'Pl@ntNet could not confidently match this photo to a crop in GAIA. Select the crop manually or retake the photo.'
+            ? `DarkmoorAI detected ${candidateName}, but it is not yet matched to GAIA's crop catalogue. Select the crop manually or retake the photo.`
+            : 'DarkmoorAI could not confidently match this photo to a crop in GAIA. Select the crop manually or retake the photo.'
         );
       }
 
@@ -332,7 +332,7 @@ export default function WeedIDScreen() {
     } catch (e: any) {
       setError(
         e?.message ||
-          'Pl@ntNet crop detection failed. Try a clearer leaf photo or choose the crop manually.'
+          'DarkmoorAI crop verification failed. Try a clearer leaf photo or choose the crop manually.'
       );
       setStatusNote('');
     } finally {
@@ -435,7 +435,7 @@ export default function WeedIDScreen() {
       if (!topLabel && !normalized.predictions?.length) {
         throw new Error(
           raw.identification_status === 'insufficient_data'
-            ? 'Pl@ntNet returned no plant candidate for this image. Retake a clear close-up of the weed.'
+            ? 'DarkmoorAI could not identify a plant in this image. Retake a clear close-up of the weed.'
             : 'GAIA could not identify a plant in this image. Retake the photo in good light.'
         );
       }
@@ -563,7 +563,7 @@ export default function WeedIDScreen() {
           </Pressable>
           <View style={styles.cameraBadge}>
             <Text style={styles.cameraBadgeText}>
-              {cameraMode === 'crop' ? 'STEP 01 · PLANTNET CROP SCAN' : 'STEP 02 · WEED SCAN'}
+              {cameraMode === 'crop' ? 'STEP 01 · DARKMOORAI CROP SCAN' : 'STEP 02 · WEED SCAN'}
             </Text>
           </View>
           <View style={{ width: 42 }} />
@@ -656,7 +656,7 @@ export default function WeedIDScreen() {
             </View>
             <Text style={styles.stepTitle}>Crop Verification</Text>
             <Text style={styles.stepSub} numberOfLines={1}>
-              {cropName || 'Pl@ntNet auto-ID'}
+              {cropName || 'DarkmoorAI auto-ID'}
             </Text>
           </Pressable>
 
@@ -712,7 +712,7 @@ export default function WeedIDScreen() {
                   <Image source={{ uri: weedImageUri }} style={styles.heroImage} />
                   <View style={styles.detectionOverlay}>
                     <Text style={styles.detectionLabel}>
-                      {result.top_species_id ? 'GAIA WEED MATCH' : 'PLANTNET BOTANICAL CANDIDATE'}
+                      {result.top_species_id ? 'GAIA WEED MATCH' : 'BOTANICAL CANDIDATE · REVIEW REQUIRED'}
                     </Text>
                     <Text style={styles.detectionName}>{identifiedName}</Text>
                     <Text style={styles.detectionMeta}>
@@ -826,14 +826,14 @@ export default function WeedIDScreen() {
                     <Text style={styles.emptyIcon}>🌿</Text>
                     <Text style={styles.emptyTitle}>Scan your planted crop</Text>
                     <Text style={styles.emptySub}>
-                      Pl@ntNet will identify the crop automatically, lock your GPS field, and route you straight to Weed Scan.
+                      DarkmoorAI will identify your crop, lock your GPS field, and route you straight to Weed Scan.
                     </Text>
                   </View>
                 )}
                 {cropVerifying ? (
                   <View style={styles.loadingOverlay}>
                     <ActivityIndicator size="large" color="#FFFFFF" />
-                    <Text style={styles.loadingOverlayText}>Identifying crop via Pl@ntNet...</Text>
+                    <Text style={styles.loadingOverlayText}>DarkmoorAI is identifying your crop...</Text>
                   </View>
                 ) : null}
               </View>
@@ -924,7 +924,7 @@ export default function WeedIDScreen() {
                     <Text style={styles.emptyIcon}>🔍</Text>
                     <Text style={styles.emptyTitle}>Upload or scan the weed</Text>
                     <Text style={styles.emptySub}>
-                      Capture one weed clearly against the soil or leaf background for accurate Pl@ntNet diagnosis.
+                      Capture one weed clearly against the soil or leaf background for accurate DarkmoorAI identification.
                     </Text>
                   </View>
                 )}
