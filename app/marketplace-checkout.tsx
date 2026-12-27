@@ -115,8 +115,10 @@ export default function Checkout() {
 
   const startPayment = async () => {
     if (!user || paying) return;
-    if (!name.trim() || !phone.trim() || !address.trim()) {
-      Alert.alert('Missing info', 'Name, phone, and address are required');
+    if (!name.trim() || !phone.trim() || (method === 'home' && !address.trim())) {
+      Alert.alert('Missing info', method === 'home'
+        ? 'Name, phone, and delivery address are required.'
+        : 'Name and phone are required for pickup.');
       return;
     }
     let orderItems: { listing_id: number; quantity: number }[];
