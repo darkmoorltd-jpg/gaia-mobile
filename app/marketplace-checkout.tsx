@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
   ActivityIndicator, Alert, Modal, KeyboardAvoidingView, Platform,
@@ -31,6 +31,7 @@ export default function Checkout() {
   const [showPay, setShowPay] = useState(false);
   const [pin, setPin] = useState('');
   const [paying, setPaying] = useState(false);
+  const checkoutIdempotencyKey = useRef('');
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -106,7 +107,11 @@ export default function Checkout() {
         phone.trim(),
         address.trim(),
         method,
+        pin,
+        checkoutIdempotencyKey.current || (checkoutIdempotencyKey.current = 'MKT_' + user!.id.replace(/-/g, '') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10)),
       );
+      checkoutIdempotencyKey.current = '';
+      setPin('');
       setShowPay(false);
       setPaying(false);
       Alert.alert(
@@ -116,7 +121,8 @@ export default function Checkout() {
       );
     } catch (e: any) {
       setPaying(false);
-      Alert.alert('Payment failed', e.message || 'Try again');
+      const messages: Record<string, string> = { INVALID_PIN: 'Incorrect wallet PIN. Check it and try again.', PIN_LOCKED: 'Your wallet PIN is temporarily locked after repeated failed attempts.', PIN_NOT_SET: 'Set your wallet PIN before paying.', INSUFFICIENT_BALANCE: 'Your wallet balance is no longer sufficient for this order.', WALLET_NOT_FOUND: 'Your wallet could not be found.' };
+      Alert.alert('Payment failed', messages[e.code] || e.message || 'Try again');
     }
   };
 
