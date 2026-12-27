@@ -42,6 +42,8 @@ export default function ClinicalNutrition() {
   const [contextLoading, setContextLoading] = useState(false);
   const [trendData, setTrendData] = useState<any>(null);
   const [trendsLoading, setTrendsLoading] = useState(false);
+  const [clinicalStaff, setClinicalStaff] = useState(false);
+  const [clinicalAdmin, setClinicalAdmin] = useState(false);
 
   const load = async () => {
     if (!user) return;
@@ -93,7 +95,28 @@ export default function ClinicalNutrition() {
     } finally { setTrendsLoading(false); }
   };
 
-  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); loadPatientTrends(); }, [user]));
+  const loadStaffTools = async () => {
+    if (!user) return;
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) return;
+      const headers = { Authorization: 'Bearer ' + token };
+      const queue = await fetch(API_BASE + '/clinical/staff/alerts?status=open', { headers });
+      setClinicalStaff(queue.ok);
+      if (queue.ok) {
+        const access = await fetch(API_BASE + '/clinical/staff/access', { headers });
+        setClinicalAdmin(access.ok);
+      } else {
+        setClinicalAdmin(false);
+      }
+    } catch {
+      setClinicalStaff(false);
+      setClinicalAdmin(false);
+    }
+  };
+
+  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); loadPatientTrends(); loadStaffTools(); }, [user]));
 
   const loadChatHistory = async () => {
     if (!user) return;
@@ -227,6 +250,8 @@ export default function ClinicalNutrition() {
         <Text style={[styles.sub, { textAlign: 'center', marginBottom: 20 }]}>You need an active care plan to access Dr. Vinc's Clinic.</Text>
         <Pressable onPress={() => router.push('/care-subscribe' as any)} style={styles.cta}><Text style={styles.ctaTxt}>VIEW CARE PLANS</Text></Pressable>
         <Pressable onPress={() => router.push('/clinical-alert-centre' as any)} style={[styles.cta,{marginTop:10,backgroundColor:'#10221b'}]}><Text style={[styles.ctaTxt,{color:'#00f5a0'}]}>VIEW MY HEALTH ALERTS</Text></Pressable>
+        {clinicalStaff ? <Pressable onPress={() => router.push('/clinical-command-centre' as any)} style={[styles.cta,{marginTop:10,backgroundColor:'#10221b'}]}><Text style={[styles.ctaTxt,{color:'#00f5a0'}]}>OPEN CLINICAL COMMAND CENTRE</Text></Pressable> : null}
+        {clinicalAdmin ? <Pressable onPress={() => router.push('/clinical-staff-management' as any)} style={[styles.cta,{marginTop:10,backgroundColor:'#10221b'}]}><Text style={[styles.ctaTxt,{color:'#00f5a0'}]}>MANAGE CLINICAL STAFF</Text></Pressable> : null}
       </View>
     );
   }
@@ -249,6 +274,8 @@ export default function ClinicalNutrition() {
         <Text style={styles.title}>Dr. Vinc's Clinic</Text>
         <Text style={styles.sub}>Managing: <Text style={{color: '#16a34a', fontWeight: '800'}}>{health.condition}</Text></Text>
         <Pressable onPress={() => router.push('/clinical-alert-centre' as any)} style={{alignSelf:'flex-start',marginTop:8,paddingVertical:7,paddingHorizontal:11,borderRadius:9,backgroundColor:'#10221b',borderWidth:1,borderColor:'#1e4938'}}><Text style={{color:'#00a86b',fontSize:10,fontWeight:'900'}}>MY HEALTH ALERTS</Text></Pressable>
+        {clinicalStaff ? <Pressable onPress={() => router.push('/clinical-command-centre' as any)} style={{alignSelf:'flex-start',marginTop:7,paddingVertical:7,paddingHorizontal:11,borderRadius:9,backgroundColor:'#10221b'}}><Text style={{color:'#00a86b',fontSize:10,fontWeight:'900'}}>CLINICAL COMMAND CENTRE</Text></Pressable> : null}
+        {clinicalAdmin ? <Pressable onPress={() => router.push('/clinical-staff-management' as any)} style={{alignSelf:'flex-start',marginTop:7,paddingVertical:7,paddingHorizontal:11,borderRadius:9,backgroundColor:'#10221b'}}><Text style={{color:'#00a86b',fontSize:10,fontWeight:'900'}}>STAFF ACCESS MANAGEMENT</Text></Pressable> : null}
         
         <View style={styles.tabBar}>
           <Pressable onPress={() => setTab('clinic')} style={[styles.tabBtn, tab === 'clinic' && styles.tabBtnOn]}>
