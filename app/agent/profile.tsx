@@ -42,6 +42,26 @@ export default function AgentProfile() {
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
+  useEffect(() => {
+    if (!user?.id) return;
+    void supabase.realtime.setAuth();
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const refresh = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void load(); }, 300);
+    };
+    const channel = supabase.channel(`agent-profile-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${user.id}` }, refresh)
+      .subscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(channel);
+    };
+  }, [user?.id, load]);
+
   const doSignOut = () => {
     Alert.alert('Sign out?', 'You will need to log in again.', [
       { text: 'Cancel', style: 'cancel' },
