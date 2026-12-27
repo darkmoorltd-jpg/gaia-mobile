@@ -34,7 +34,7 @@ export default function AdminDrVinc() {
       
       const merged = (subs || []).map((s: any) => {
         const p = (profiles || []).find((x: any) => x.user_id === s.user_id) || {};
-        const profileInfo = (profiles_full || []).find((x: any) => x.user_id === s.user_id) || {};
+        const profileInfo: any = (profiles_full || []).find((x: any) => x.user_id === s.user_id) || {};
         const name = [profileInfo.first_name, profileInfo.last_name].filter(Boolean).join(' ') || profileInfo.email || s.user_id.slice(0, 8);
         return { ...s, ...p, name };
       });
