@@ -6,6 +6,7 @@ import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
 import * as Updates from 'expo-updates';
+import { getOfflineQueueStatus, syncQueue } from '../../src/utils/offlineQueue';
 
 const num = (n: any, dp: number = 0) => Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: dp });
 const money = (n: any) => 'N' + num(n, 0);
@@ -33,6 +34,8 @@ export default function AgentHome() {
   const [live, setLive] = useState(false);
   const [walletPulse, setWalletPulse] = useState(false);
   const [tick, setTick] = useState(0);  // force re-render for "x ago" labels
+  const [offlineQueue, setOfflineQueue] = useState<{ pending: number; oldestCreatedAt: number | null; lastError: string | null }>({ pending: 0, oldestCreatedAt: null, lastError: null });
+  const [offlineSyncing, setOfflineSyncing] = useState(false);
 
   const prevWalletRef = useRef<number | null>(null);
   const reloadTimerRef = useRef<any>(null);
@@ -59,6 +62,24 @@ export default function AgentHome() {
       setRef(false);
     }
   }, []);
+
+  const loadOfflineQueue = useCallback(async () => {
+    try { setOfflineQueue(await getOfflineQueueStatus()); }
+    catch { setOfflineQueue({ pending: 0, oldestCreatedAt: null, lastError: null }); }
+  }, []);
+
+  const retryOfflineQueue = useCallback(async () => {
+    setOfflineSyncing(true);
+    try { await syncQueue(); }
+    finally { await loadOfflineQueue(); setOfflineSyncing(false); }
+  }, [loadOfflineQueue]);
+
+  useEffect(() => { loadOfflineQueue(); }, [loadOfflineQueue]);
+  useFocusEffect(useCallback(() => {
+    loadOfflineQueue();
+    const interval = setInterval(loadOfflineQueue, 30000);
+    return () => clearInterval(interval);
+  }, [loadOfflineQueue]));
 
   // ─── Debounced reloader (coalesces bursts) ──────────────
   const scheduleReload = useCallback(() => {
@@ -191,6 +212,31 @@ export default function AgentHome() {
         </Pressable>
 
         <GoalTracker verified={Number(stats?.verified || 0)} />
+
+        {offlineQueue.pending > 0 || offlineQueue.lastError ? (
+          <View style={{ marginTop: 14, padding: 14, borderRadius: 14, borderWidth: 1,
+            borderColor: offlineQueue.lastError ? '#ff526b' : '#ffb300',
+            backgroundColor: offlineQueue.lastError ? 'rgba(255,82,107,0.08)' : 'rgba(255,179,0,0.08)' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: offlineQueue.lastError ? '#ff526b' : '#ffb300', fontSize: 11, fontWeight: '900', letterSpacing: 1 }}>
+                  {offlineQueue.lastError ? 'OFFLINE SYNC NEEDS ATTENTION' : 'FIELD WORK WAITING TO SYNC'}
+                </Text>
+                <Text style={{ color: palette.text, fontSize: 12, marginTop: 5 }}>
+                  {offlineQueue.pending} queued operation{offlineQueue.pending === 1 ? '' : 's'} · not yet confirmed by server
+                </Text>
+              </View>
+              <Pressable onPress={retryOfflineQueue} disabled={offlineSyncing}
+                style={{ paddingHorizontal: 12, paddingVertical: 9, borderRadius: 9, backgroundColor: '#ffb300', opacity: offlineSyncing ? 0.6 : 1 }}>
+                {offlineSyncing ? <ActivityIndicator size="small" color="#111" /> :
+                  <Text style={{ color: '#111', fontWeight: '900', fontSize: 10 }}>SYNC NOW</Text>}
+              </Pressable>
+            </View>
+            {offlineQueue.lastError ? <Text style={{ color: '#ff8a9b', fontSize: 10, marginTop: 8 }} numberOfLines={3}>
+              Last sync error: {offlineQueue.lastError}
+            </Text> : null}
+          </View>
+        ) : null}
 
         <View style={styles.kpiRow}>
           <View style={styles.kpi}>
