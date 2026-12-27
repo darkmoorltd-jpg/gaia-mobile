@@ -39,23 +39,31 @@ export default function AgentFarmers() {
   useEffect(() => { loadRef.current = load; }, [load]);
 
   useEffect(() => {
-    if (!userId) return;
-    if (accessToken) void supabase.realtime.setAuth(accessToken);
+    if (!userId || !accessToken) return;
+    let active = true;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let db: any = null;
+    let verification: any = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => { void loadRef.current(); }, 350);
     };
-    const db = supabase.channel(`agent-farmers-${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, refresh)
-      .subscribe();
-    const verification = supabase.channel(`agent-dashboard:${userId}`, { config: { private: true } })
-      .on('broadcast', { event: 'verification_changed' }, refresh)
-      .subscribe();
+    const connect = async () => {
+      await supabase.realtime.setAuth(accessToken);
+      if (!active) return;
+      db = supabase.channel(`agent-farmers-${userId}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, refresh)
+        .subscribe();
+      verification = supabase.channel(`agent-dashboard:${userId}`, { config: { private: true } })
+        .on('broadcast', { event: 'verification_changed' }, refresh)
+        .subscribe();
+    };
+    void connect().catch(() => { /* keep pull-to-refresh available if Realtime is offline */ });
     return () => {
+      active = false;
       if (timer) clearTimeout(timer);
-      supabase.removeChannel(db);
-      supabase.removeChannel(verification);
+      if (db) supabase.removeChannel(db);
+      if (verification) supabase.removeChannel(verification);
     };
   }, [userId, accessToken]);
 
