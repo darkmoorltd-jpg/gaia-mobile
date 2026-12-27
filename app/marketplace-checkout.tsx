@@ -7,7 +7,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
-import { fetchCart, placeMarketplaceOrder, naira } from 'src/utils/marketplace';
+import { fetchCart, placeMarketplaceOrder, naira, getMarketplaceCheckoutKey, clearMarketplaceCheckoutKey } from 'src/utils/marketplace';
 import { walletMe, hasWalletPin } from 'src/utils/wallet';
 
 export default function Checkout() {
@@ -31,7 +31,6 @@ export default function Checkout() {
   const [showPay, setShowPay] = useState(false);
   const [pin, setPin] = useState('');
   const [paying, setPaying] = useState(false);
-  const checkoutIdempotencyKey = useRef('');
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -102,16 +101,24 @@ export default function Checkout() {
       const orderItems = items
         .filter(it => it.listing && it.listing.id)
         .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
+      const checkoutPayload = {
+        items: orderItems,
+        deliveryName: name.trim(),
+        deliveryPhone: phone.trim(),
+        deliveryAddress: address.trim(),
+        deliveryMethod: method,
+      };
+      const idempotencyKey = await getMarketplaceCheckoutKey(user!.id, checkoutPayload);
       const result = await placeMarketplaceOrder(
         orderItems,
-        name.trim(),
-        phone.trim(),
-        address.trim(),
+        checkoutPayload.deliveryName,
+        checkoutPayload.deliveryPhone,
+        checkoutPayload.deliveryAddress,
         method,
         pin,
-        checkoutIdempotencyKey.current || (checkoutIdempotencyKey.current = 'MKT_' + user!.id.replace(/-/g, '') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10)),
+        idempotencyKey,
       );
-      checkoutIdempotencyKey.current = '';
+      await clearMarketplaceCheckoutKey(user!.id, idempotencyKey);
       setPin('');
       setShowPay(false);
       setPaying(false);
