@@ -57,7 +57,7 @@ export default function Help() {
         .select('id,subject,message,status,attachment_url,created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
-      const list = rows || [];
+      const list: Ticket[] = (rows || []).map((row: any) => ({ ...row, replies: [] }));
       for (const t of list) {
         const { data: replies } = await supabase
           .from('support_replies')
