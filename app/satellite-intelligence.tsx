@@ -290,7 +290,7 @@ export default function SatelliteIntelligence() {
           {farm.is_plot && farm.soil_ph != null ? (
             <>
               <Text style={styles.sectionLbl}>SOIL PROFILE (ISRIC SoilGrids · 250m)</Text>
-              <View style={{ backgroundColor: p.surface, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: p.border, marginBottom: 12 }}>
+              <View style={{ backgroundColor: palette.surface, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: palette.border, marginBottom: 12 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <View style={{ flex: 1, alignItems: 'center' }}>
                     <Text style={{ fontSize: 22, fontWeight: '900', color: farm.soil_ph >= 6 ? '#00ff88' : farm.soil_ph >= 5.5 ? '#ffb300' : '#ff3b5c' }}>
