@@ -16,6 +16,7 @@ export default function SellerStore() {
   const [store, setStore] = useState<any>(null);
   const [chart, setChart] = useState<any[]>([]);
   const [rating, setRating] = useState({ avg: 0, count: 0 });
+  const [intelligence, setIntelligence] = useState<any>(null);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
   const [error, setError] = useState('');
@@ -36,9 +37,14 @@ export default function SellerStore() {
 
       if (storeData && storeData.store_name) {
         try {
-          const [ls, sm] = await Promise.all([ fetchSellerListings(user.id), getSellerSummary() ]);
+          const [ls, sm, intel] = await Promise.all([
+            fetchSellerListings(user.id),
+            getSellerSummary(),
+            supabase.rpc('marketplace_seller_intelligence'),
+          ]);
           setListings(ls || []);
           setSummary(sm);
+          if (!intel.error) setIntelligence(intel.data);
         } catch (e) { console.warn('[store] data error:', e); }
 
         try {
@@ -242,6 +248,45 @@ export default function SellerStore() {
             </View>
           )}
         </View>
+
+        {/* Seller performance and operational alerts */}
+        <Text style={styles.section}>SELLER INTELLIGENCE</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {[
+            ['COMPLETED', intelligence?.completed_orders ?? 0],
+            ['ON-TIME RATE', intelligence ? String(intelligence.on_time_delivery_rate) + '%' : '—'],
+            ['VERIFIED REVIEWS', intelligence?.verified_review_count ?? 0],
+            ['RELEASED REVENUE', naira(intelligence?.released_revenue ?? 0)],
+          ].map(([label, value]) => (
+            <View key={String(label)} style={{ width: '48%', minHeight: 72, backgroundColor: '#111c1a', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#263b34' }}>
+              <Text style={{ color: '#8b9b94', fontSize: 9, fontWeight: '800' }}>{label}</Text>
+              <Text style={{ color: palette.neon, fontSize: 18, fontWeight: '900', marginTop: 7 }}>{String(value)}</Text>
+            </View>
+          ))}
+        </View>
+        {(intelligence?.overdue_shipments?.length || 0) > 0 ? (
+          <View style={{ marginTop: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: '#ff6b6b', backgroundColor: 'rgba(255,70,70,0.08)' }}>
+            <Text style={{ color: '#ff7777', fontWeight: '900', fontSize: 12 }}>⚠ {intelligence.overdue_shipments.length} OVERDUE SHIPMENT(S)</Text>
+            {intelligence.overdue_shipments.slice(0, 4).map((o: any) => (
+              <Text key={String(o.order_id)} style={{ color: palette.text, fontSize: 11, marginTop: 6 }}>
+                #{o.order_ref} · {o.listing_title} · ETA {new Date(o.estimated_delivery).toLocaleDateString()}
+              </Text>
+            ))}
+            <Pressable onPress={() => router.push('/marketplace-orders' as any)} style={{ marginTop: 10 }}>
+              <Text style={{ color: '#ff9999', fontSize: 10, fontWeight: '900' }}>OPEN ORDERS →</Text>
+            </Pressable>
+          </View>
+        ) : null}
+        {(intelligence?.stock_alerts?.length || 0) > 0 ? (
+          <View style={{ marginTop: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: '#d6a84b', backgroundColor: 'rgba(214,168,75,0.07)' }}>
+            <Text style={{ color: '#e9bd62', fontWeight: '900', fontSize: 12 }}>📦 INVENTORY ALERTS</Text>
+            {intelligence.stock_alerts.slice(0, 6).map((item: any) => (
+              <Text key={String(item.listing_id)} style={{ color: palette.text, fontSize: 11, marginTop: 6 }}>
+                {item.severity === 'out_of_stock' ? 'OUT OF STOCK' : 'LOW STOCK'} · {item.title} · {item.quantity} left
+              </Text>
+            ))}
+          </View>
+        ) : null}
 
         {/* Actions */}
         <View style={styles.actionRow}>
