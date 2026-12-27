@@ -2,6 +2,8 @@ import React, { useRef, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+const SafeWebView: any = WebView;
+
 interface Point { latitude: number; longitude: number; }
 interface Props {
   points: Point[];
@@ -91,7 +93,7 @@ export default function FreeMap({ points, currentLocation, height = 400, closed 
 
   return (
     <View style={{ height, width: '100%', borderRadius: 16, overflow: 'hidden' }}>
-      <WebView
+      <SafeWebView
         ref={webViewRef}
         source={{ html }}
         style={styles.webview}
