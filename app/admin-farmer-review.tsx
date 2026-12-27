@@ -13,7 +13,7 @@ const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
 async function refreshVerificationImageUrl(url: string | null | undefined): Promise<string | null> {
   if (!url) return null;
-  const match = url.match(/\\/object\\/sign\\/verifications\\/(.+?)(?:\\?|$)/);
+  const match = url.match(/\/object\/sign\/verifications\/(.+?)(?:\?|$)/);
   if (!match) return url;
   try {
     const path = decodeURIComponent(match[1]);
