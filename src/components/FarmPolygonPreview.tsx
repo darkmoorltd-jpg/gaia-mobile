@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, StyleSheet, Pressable, Modal } from 'react-native';
 import MapView, { Polygon, Marker } from 'react-native-maps';
 import { useTheme } from '../theme';
 import { parseBoundary } from '../utils/geo';
@@ -18,119 +18,111 @@ export default function FarmPolygonPreview({
 }: Props) {
   const { palette } = useTheme();
   const styles = useMemo(() => createStyles(palette), [palette]);
-
+  const [expanded, setExpanded] = useState(false);
   const points = useMemo(() => {
     try { return parseBoundary(geojson); } catch { return []; }
   }, [geojson]);
-
-  const centroid = useMemo(() => {
-    if (points.length === 0) return null;
-    const lat = points.reduce((s, p) => s + p.latitude, 0) / points.length;
-    const lon = points.reduce((s, p) => s + p.longitude, 0) / points.length;
-    return { latitude: lat, longitude: lon };
+  const geometry = useMemo(() => {
+    if (points.length < 3) return null;
+    const lats = points.map(p => p.latitude);
+    const lons = points.map(p => p.longitude);
+    return {
+      latitude: lats.reduce((a, b) => a + b, 0) / points.length,
+      longitude: lons.reduce((a, b) => a + b, 0) / points.length,
+      latitudeDelta: Math.max((Math.max(...lats) - Math.min(...lats)) * 2.4, 0.002),
+      longitudeDelta: Math.max((Math.max(...lons) - Math.min(...lons)) * 2.4, 0.002),
+    };
   }, [points]);
+  if (!geometry) return null;
 
-  if (!centroid || points.length < 3) return null;
-
-  // Fit-to-polygon latitudeDelta — 3× bbox diagonal with a floor
-  let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
-  for (const p of points) {
-    if (p.latitude < minLat) minLat = p.latitude;
-    if (p.latitude > maxLat) maxLat = p.latitude;
-    if (p.longitude < minLon) minLon = p.longitude;
-    if (p.longitude > maxLon) maxLon = p.longitude;
-  }
-  const dLat = Math.max((maxLat - minLat) * 2.4, 0.002);
-  const dLon = Math.max((maxLon - minLon) * 2.4, 0.002);
+  const mapContent = (interactive: boolean) => (
+    <MapView
+      style={StyleSheet.absoluteFillObject}
+      pointerEvents={interactive ? "auto" : "none"}
+      initialRegion={geometry}
+      mapType="standard"
+      scrollEnabled={interactive}
+      zoomEnabled={interactive}
+      rotateEnabled={interactive}
+      pitchEnabled={interactive}
+      toolbarEnabled={false}
+      showsCompass={interactive}
+      showsUserLocation={false}
+    >
+      <Polygon coordinates={points} strokeColor="#00ff88" fillColor="rgba(0,255,136,0.22)" strokeWidth={3} />
+      {points.map((p, i) => (
+        <Marker key={i} coordinate={p} anchor={{ x: 0.5, y: 0.5 }}>
+          <View style={styles.dot}><Text style={styles.dotTxt}>{i + 1}</Text></View>
+        </Marker>
+      ))}
+    </MapView>
+  );
 
   return (
-    <View style={[styles.wrap, { height }]}>
-      <MapView
-        style={StyleSheet.absoluteFillObject}
-        initialRegion={{
-          latitude: centroid.latitude,
-          longitude: centroid.longitude,
-          latitudeDelta: dLat,
-          longitudeDelta: dLon,
-        }}
-        mapType="satellite"
-        scrollEnabled={false}
-        zoomEnabled={false}
-        rotateEnabled={false}
-        pitchEnabled={false}
-        toolbarEnabled={false}
-        showsCompass={false}
-        showsUserLocation={false}
-        liteMode={false}
-      >
-        <Polygon
-          coordinates={points}
-          strokeColor="#00ff88"
-          fillColor="rgba(0,255,136,0.22)"
-          strokeWidth={2}
-        />
-        {points.map((p, i) => (
-          <Marker key={i} coordinate={p} anchor={{ x: 0.5, y: 0.5 }}>
-            <View style={styles.dot}>
-              <Text style={styles.dotTxt}>{i + 1}</Text>
-            </View>
-          </Marker>
-        ))}
-      </MapView>
-
-      <View style={styles.badge}>
-        <Text style={styles.badgeTxt}>{label}</Text>
-      </View>
-
-      <View style={styles.overlay}>
-        {areaHectares != null && (
-          <View style={styles.stat}>
+    <>
+      <Pressable accessibilityRole="button" accessibilityLabel="Open farm boundary map"
+        onPress={() => setExpanded(true)} style={[styles.wrap, { height }]}>
+        {mapContent(false)}
+        <View pointerEvents="none" style={styles.badge}>
+          <Text style={styles.badgeTxt}>{label} · TAP TO EXPAND</Text>
+        </View>
+        <View pointerEvents="none" style={styles.overlay}>
+          {areaHectares != null ? <View style={styles.stat}>
             <Text style={styles.statVal}>{Number(areaHectares).toFixed(2)}</Text>
             <Text style={styles.statLbl}>HECTARES</Text>
-          </View>
-        )}
-        {perimeterMeters != null && (
-          <View style={styles.stat}>
+          </View> : null}
+          {perimeterMeters != null ? <View style={styles.stat}>
             <Text style={styles.statVal}>{Math.round(Number(perimeterMeters))}</Text>
             <Text style={styles.statLbl}>PERIMETER (m)</Text>
+          </View> : null}
+          <View style={styles.stat}>
+            <Text style={styles.statVal}>{verticesCount ?? points.length}</Text>
+            <Text style={styles.statLbl}>VERTICES</Text>
           </View>
-        )}
-        <View style={styles.stat}>
-          <Text style={styles.statVal}>{verticesCount ?? points.length}</Text>
-          <Text style={styles.statLbl}>VERTICES</Text>
         </View>
-      </View>
-    </View>
+      </Pressable>
+      <Modal visible={expanded} animationType="slide" onRequestClose={() => setExpanded(false)}>
+        <View style={styles.fullscreen}>
+          <View style={styles.fullHeader}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.fullTitle}>{label}</Text>
+              <Text style={styles.fullSub}>
+                {areaHectares != null ? Number(areaHectares).toFixed(2) + ' ha · ' : ''}
+                {verticesCount ?? points.length} boundary points
+              </Text>
+            </View>
+            <Pressable accessibilityRole="button" onPress={() => setExpanded(false)} style={styles.closeBtn}>
+              <Text style={styles.closeTxt}>CLOSE</Text>
+            </Pressable>
+          </View>
+          <View style={styles.fullMap}>{mapContent(true)}</View>
+          <View style={styles.fullFooter}>
+            <Text style={styles.footerTxt}>STANDARD MAP · SAVED FARM BOUNDARY</Text>
+            {perimeterMeters != null ? <Text style={styles.footerTxt}>{Math.round(Number(perimeterMeters))} m perimeter</Text> : null}
+          </View>
+        </View>
+      </Modal>
+    </>
   );
 }
 
 const createStyles = (p: any) => StyleSheet.create({
-  wrap: {
-    borderRadius: 14, overflow: 'hidden',
-    borderWidth: 1.5, borderColor: p.neon,
-    backgroundColor: '#0a0a0a',
-  },
-  dot: {
-    width: 20, height: 20, borderRadius: 10,
-    backgroundColor: '#00ff88', borderWidth: 2, borderColor: '#000',
-    alignItems: 'center', justifyContent: 'center',
-  },
+  wrap: { borderRadius: 14, overflow: 'hidden', borderWidth: 1.5, borderColor: p.neon, backgroundColor: '#0a0a0a' },
+  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#00ff88', borderWidth: 2, borderColor: '#000', alignItems: 'center', justifyContent: 'center' },
   dotTxt: { fontSize: 10, fontWeight: '900', color: '#000' },
-  badge: {
-    position: 'absolute', top: 10, left: 10,
-    backgroundColor: 'rgba(0,0,0,0.85)',
-    paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6,
-    borderWidth: 1, borderColor: 'rgba(0,255,136,0.5)',
-  },
-  badgeTxt: { fontSize: 9, fontWeight: '900', color: '#00ff88', letterSpacing: 1.2 },
-  overlay: {
-    position: 'absolute', bottom: 0, left: 0, right: 0,
-    flexDirection: 'row',
-    backgroundColor: 'rgba(0,0,0,0.85)',
-    paddingVertical: 10, paddingHorizontal: 12,
-    borderTopWidth: 1, borderTopColor: 'rgba(0,255,136,0.3)',
-  },
+  badge: { position: 'absolute', top: 10, left: 10, backgroundColor: 'rgba(0,0,0,0.88)', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 6, borderWidth: 1, borderColor: 'rgba(0,255,136,0.6)' },
+  badgeTxt: { fontSize: 9, fontWeight: '900', color: '#00ff88', letterSpacing: 1 },
+  overlay: { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.88)', paddingVertical: 10, paddingHorizontal: 12, borderTopWidth: 1, borderTopColor: 'rgba(0,255,136,0.3)' },
   stat: { flex: 1, alignItems: 'center' },
   statVal: { fontSize: 18, fontWeight: '900', color: '#00ff88', letterSpacing: -0.5 },
   statLbl: { fontSize: 8, fontWeight: '800', color: '#ccc', marginTop: 2, letterSpacing: 1 },
+  fullscreen: { flex: 1, backgroundColor: '#050807' },
+  fullHeader: { paddingTop: 58, paddingHorizontal: 20, paddingBottom: 14, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(0,255,136,0.25)' },
+  fullTitle: { color: '#00ff88', fontSize: 16, fontWeight: '900', letterSpacing: 1 },
+  fullSub: { color: '#aab4ae', fontSize: 11, marginTop: 5 },
+  closeBtn: { paddingHorizontal: 15, paddingVertical: 10, borderWidth: 1, borderColor: '#00ff88', borderRadius: 8 },
+  closeTxt: { color: '#00ff88', fontSize: 11, fontWeight: '900' },
+  fullMap: { flex: 1, overflow: 'hidden' },
+  fullFooter: { padding: 14, flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#07100b' },
+  footerTxt: { color: '#00ff88', fontSize: 9, fontWeight: '800', letterSpacing: 0.8 },
 });
