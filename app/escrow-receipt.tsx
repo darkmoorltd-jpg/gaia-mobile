@@ -107,4 +107,5 @@ const createStyles = (p: any) => StyleSheet.create({
   terms: { fontSize: 11, color: p.textMuted, lineHeight: 16, fontStyle: 'italic' },
   cta: { marginTop: 20, padding: 18, borderRadius: 14, backgroundColor: p.neon, alignItems: 'center' },
   ctaText: { fontSize: 13, fontWeight: '900', color: p.obsidian, letterSpacing: 1 },
+  emptyTitle: { fontSize: 20, fontWeight: '900', color: p.text, textAlign: 'center' },
 });
