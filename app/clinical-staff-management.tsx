@@ -11,7 +11,7 @@ export default function ClinicalStaffManagement() {
  const [staff,setStaff]=useState<any[]>([]); const [assignments,setAssignments]=useState<any[]>([]);
  const [busy,setBusy]=useState(true); const [working,setWorking]=useState(false);
  const [newClinician,setNewClinician]=useState(''); const [clinicianId,setClinicianId]=useState('');
- const [patientId,setPatientId]=useState('');
+ const [patientId,setPatientId]=useState(''); const [auditByStaff,setAuditByStaff]=useState<Record<string,any[]>>({}); const [expandedAudit,setExpandedAudit]=useState<string|null>(null);
 
  const call=async(path:string,init:RequestInit={})=>{
   const {data}=await supabase.auth.getSession(); const token=data.session?.access_token;
@@ -44,6 +44,12 @@ export default function ClinicalStaffManagement() {
   setWorking(true);try{await call('/clinical/staff/assignments',{method:'POST',body:JSON.stringify({clinician_user_id:clinicianId.trim(),patient_user_id:patientId.trim(),is_active:true})});setPatientId('');await load();Alert.alert('Assignment saved','The clinician can now access this patient’s clinical alert queue.');}
   catch(e:any){Alert.alert('Assignment failed',e.message);}finally{setWorking(false);}
  };
+ const toggleAudit=async(id:string)=>{
+  if(expandedAudit===id){setExpandedAudit(null);return;} setExpandedAudit(id);
+  if(auditByStaff[id])return;
+  try{const data=await call('/clinical/staff/access/'+encodeURIComponent(id)+'/audit');setAuditByStaff(current=>({...current,[id]:data.audit||[]}));}
+  catch(e:any){Alert.alert('Audit unavailable',e.message);}
+ };
  const unassign=async(a:any)=>{
   setWorking(true);try{await call('/clinical/staff/assignments',{method:'POST',body:JSON.stringify({clinician_user_id:a.clinician_user_id,patient_user_id:a.patient_user_id,is_active:false})});await load();}
   catch(e:any){Alert.alert('Could not remove assignment',e.message);}finally{setWorking(false);}
@@ -54,7 +60,7 @@ export default function ClinicalStaffManagement() {
    <View style={styles.panel}><Text style={styles.section}>PROVISION A CLINICIAN</Text><Text style={styles.help}>Enter the UUID of an existing GAIA account. This grants clinician access only; it does not create a clinical-admin account.</Text><TextInput value={newClinician} onChangeText={setNewClinician} placeholder="Clinician account UUID" placeholderTextColor="#718078" autoCapitalize="none" style={styles.input}/><Pressable disabled={working} onPress={grant} style={styles.primary}>{working?<ActivityIndicator color="#06100c"/>:<Text style={styles.primaryText}>GRANT CLINICIAN ACCESS</Text>}</Pressable></View>
    <View style={styles.panel}><Text style={styles.section}>ASSIGN A PATIENT</Text><Text style={styles.help}>Use the clinician UUID and patient UUID. Assignment grants the clinician access to that patient’s alert queue and permitted clinical workflows.</Text><TextInput value={clinicianId} onChangeText={setClinicianId} placeholder="Clinician UUID" placeholderTextColor="#718078" autoCapitalize="none" style={styles.input}/><TextInput value={patientId} onChangeText={setPatientId} placeholder="Patient UUID" placeholderTextColor="#718078" autoCapitalize="none" style={styles.input}/><Pressable disabled={working} onPress={assign} style={styles.primary}><Text style={styles.primaryText}>SAVE PATIENT ASSIGNMENT</Text></Pressable></View>
    <Text style={styles.section}>CLINICAL STAFF ({staff.length})</Text>
-   {staff.map(row=><View key={row.user_id} style={styles.card}><Text style={styles.name}>{[row.profile?.first_name,row.profile?.last_name].filter(Boolean).join(' ')||'Unlabelled account'}</Text><Text style={styles.meta}>{row.profile?.email||row.user_id}</Text><Text style={styles.meta}>{row.staff_role.toUpperCase()} • {row.is_active?'ACTIVE':'INACTIVE'}</Text>{row.staff_role==='clinician'?<Pressable disabled={working} onPress={()=>toggle(row)} style={styles.secondary}><Text style={styles.secondaryText}>{row.is_active?'DEACTIVATE':'REACTIVATE'}</Text></Pressable>:<Text style={styles.help}>Clinical administrator role is managed out-of-band.</Text>}</View>)}
+   {staff.map(row=><View key={row.user_id} style={styles.card}><Text style={styles.name}>{[row.profile?.first_name,row.profile?.last_name].filter(Boolean).join(' ')||'Unlabelled account'}</Text><Text style={styles.meta}>{row.profile?.email||row.user_id}</Text><Text style={styles.meta}>{row.staff_role.toUpperCase()} • {row.is_active?'ACTIVE':'INACTIVE'}</Text>{row.staff_role==='clinician'?<Pressable disabled={working} onPress={()=>toggle(row)} style={styles.secondary}><Text style={styles.secondaryText}>{row.is_active?'DEACTIVATE':'REACTIVATE'}</Text></Pressable>:<Text style={styles.help}>Clinical administrator role is managed out-of-band.</Text>}<Pressable onPress={()=>toggleAudit(row.user_id)} style={styles.secondary}><Text style={styles.secondaryText}>{expandedAudit===row.user_id?'HIDE ACCESS AUDIT':'VIEW ACCESS AUDIT'}</Text></Pressable>{expandedAudit===row.user_id?(auditByStaff[row.user_id]||[]).map(ev=><Text key={ev.id} style={styles.meta}>{String(ev.action).toUpperCase()} • {new Date(ev.created_at).toLocaleString()} • Actor {ev.actor_user_id}</Text>):null}</View>)}
    <Text style={styles.section}>PATIENT ASSIGNMENTS ({assignments.filter(a=>a.is_active).length} ACTIVE)</Text>
    {assignments.filter(a=>a.is_active).map(a=><View key={a.clinician_user_id+':'+a.patient_user_id} style={styles.card}><Text style={styles.meta}>Clinician: {a.clinician_user_id}</Text><Text style={styles.meta}>Patient: {a.patient_user_id}</Text><Pressable disabled={working} onPress={()=>unassign(a)} style={styles.secondary}><Text style={styles.secondaryText}>REMOVE ASSIGNMENT</Text></Pressable></View>)}
    {!busy&&!staff.length?<Text style={styles.help}>No staff records returned. Confirm your account has been provisioned as clinical_admin.</Text>:null}
