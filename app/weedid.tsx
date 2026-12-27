@@ -174,7 +174,7 @@ export default function WeedIDScreen() {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
       });
-      const place = reverse?.[0] || {};
+      const place: any = reverse?.[0] || {};
       const detected: LocationInfo = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
