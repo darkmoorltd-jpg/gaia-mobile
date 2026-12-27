@@ -145,7 +145,7 @@ export default function FarmBatches() {
   };
 
   // Polygon area helpers
-  const polygonArea = polygon.length >= 3 ? enclosedArea(polygon) : 0;
+  const polygonArea = polygon.length >= 3 ? enclosedArea(polygon.map(point => ({ latitude: point.lat, longitude: point.lon, accuracy: point.accuracy }))) : 0;
   const polygonAreaHa = polygonArea / 10000;
 
   const uploadPhoto = async (uri: string): Promise<string | null> => {
