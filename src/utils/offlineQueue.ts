@@ -56,7 +56,8 @@ export async function syncQueue() {
     if (queue.length === 0) return;
 
     const remaining: QueueItem[] = [];
-    for (const item of queue) {
+    for (let index = 0; index < queue.length; index++) {
+      const item = queue[index];
       try {
         if (item.action === 'rpc') {
           const { error } = await (supabase as any).rpc(item.table, item.payload);
@@ -69,8 +70,10 @@ export async function syncQueue() {
           if (error) throw error;
         }
       } catch (e) {
-        // Still offline or failed, keep in queue
-        remaining.push(item);
+        // Preserve strict ordering: a dependent evidence RPC must never overtake
+        // its farm-polygon save when connectivity is intermittent.
+        remaining.push(item, ...queue.slice(index + 1));
+        break;
       }
     }
     await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
