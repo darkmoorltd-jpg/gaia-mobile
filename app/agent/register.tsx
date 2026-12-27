@@ -92,10 +92,13 @@ export default function AgentRegister() {
         contentType: blob.type || 'image/jpeg',
         upsert: false,
       });
-      if (error) return null;
-      const { data } = await supabase.storage.from('farmer-assets').createSignedUrl(path, 60 * 60 * 24 * 365);
-      return data?.signedUrl || null;
-    } catch { return null; }
+      if (error) throw new Error(`Failed to upload ${folder} image: ${error.message}`);
+      const { data, error: signedUrlError } = await supabase.storage.from('farmer-assets').createSignedUrl(path, 60 * 60 * 24 * 30);
+      if (signedUrlError || !data?.signedUrl) throw new Error(`Failed to create access URL for ${folder} image`);
+      return data.signedUrl;
+    } catch (error: any) {
+      throw new Error(error?.message || `Failed to upload ${folder} image`);
+    }
   };
 
   const verifyNIN = async () => {
@@ -176,7 +179,9 @@ export default function AgentRegister() {
     if (!fullName.trim() || !phone.trim()) return Alert.alert('Missing', 'Name and phone required.');
     if (!password || password.length < 6) return Alert.alert('Password', 'Min 6 characters.');
     if (!stateName.trim() || !lga.trim()) return Alert.alert('Missing', 'State and LGA required.');
-    if (!nin || nin.length !== 11) return Alert.alert('NIN', '11-digit NIN required.');
+    if (!/^\\d{11}$/.test(nin)) return Alert.alert('NIN', 'Enter an 11-digit NIN.');
+    if (!ninVerified) return Alert.alert('NIN verification required', 'Verify the farmer’s NIN before creating the farmer account.');
+    if (bvn && !/^\\d{11}$/.test(bvn)) return Alert.alert('BVN', 'BVN must contain exactly 11 digits.');
     if (!portraitPhoto) return Alert.alert('Required', 'Farmer portrait required.');
     if (!idPhoto) return Alert.alert('Required', 'Government ID photo required.');
     if (!selfie) return Alert.alert('Required', 'Selfie with ID required.');
@@ -201,8 +206,11 @@ export default function AgentRegister() {
       let existing: any = null;
       try {
         const { data, error } = await supabase.rpc('agent_lookup_farmer_by_phone', { p_phone: phone.trim() });
-        if (!error) existing = data;
-      } catch (e) { console.warn('pre-check failed', e); }
+        if (error) throw new Error(`Could not check for an existing farmer: ${error.message}`);
+        existing = data;
+      } catch (e: any) {
+        throw new Error(e?.message || 'Could not check for an existing farmer. Please retry.');
+      }
 
       if (existing && existing.found) {
         setBusy(false);
@@ -231,15 +239,17 @@ export default function AgentRegister() {
           crop: null, farm_size_acres: null, gps_lat: null, gps_lng: null,
         }),
       });
-      const data = await r.json();
+      const data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.detail || data.error || 'HTTP ' + r.status);
+      if (!data?.farmer_id || typeof data.farmer_id !== 'string') {
+        throw new Error('Farmer account creation returned no valid farmer ID. Contact support before retrying.');
+      }
 
       // 2. Upload photos
       let portraitUrl: string | null = null;
       let idUrl: string | null = null;
       let selfieUrl: string | null = null;
-      if (data.farmer_id) {
-        await new Promise(res => setTimeout(res, 400));
+      {
         [portraitUrl, idUrl, selfieUrl] = await Promise.all([
           uploadPhoto(portraitPhoto, data.farmer_id, 'portrait'),
           uploadPhoto(idPhoto, data.farmer_id, 'id'),
@@ -283,10 +293,10 @@ export default function AgentRegister() {
           is_verified: true,
         })),
       });
-      if (bankErr) console.warn('bank save failed', bankErr);
+      if (bankErr) throw new Error(`Farmer profile saved, but bank accounts were not saved: ${bankErr.message}. Do not create another farmer account; retry support recovery.`);
 
       // 5. Update farmer_verifications with the uploaded docs
-      await supabase.from('farmer_verifications').upsert({
+      const { error: verificationErr } = await supabase.from('farmer_verifications').upsert({
         user_id: data.farmer_id,
         full_name: fullName.trim(),
         phone: phone.trim(),
@@ -299,7 +309,8 @@ export default function AgentRegister() {
         selfie_url: selfieUrl,
         submitted_by_agent: user?.id,
         status: 'pending',
-      } as any, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
+      } as any, { onConflict: 'user_id' });
+      if (verificationErr) throw new Error(`Farmer profile saved, but the verification record was not saved: ${verificationErr.message}. Do not create another farmer account; contact support for recovery.`);
 
       navigateToVerify(data.farmer_id);
     } catch (e: any) {
