@@ -84,3 +84,13 @@ export function getVoicePalette(mode: ThemeMode): VoicePalette {
     warningText: '#ffb300',
   };
 }
+
+
+export function stateColor(state: VoiceState, palette: VoicePalette): string {
+  switch (state) {
+    case 'listening': return palette.listeningColor;
+    case 'thinking': return palette.thinkingColor;
+    case 'speaking': return palette.speakingColor;
+    default: return palette.accent;
+  }
+}
