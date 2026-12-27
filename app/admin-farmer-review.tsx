@@ -11,6 +11,15 @@ import FarmPolygonPreview from '../src/components/FarmPolygonPreview';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
+// Never render complete NIN/BVN values in privileged review screens.
+function maskIdentityNumber(value: unknown): string {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (!digits) return '—';
+  if (digits.length <= 4) return '•'.repeat(digits.length);
+  return '•'.repeat(digits.length - 4) + digits.slice(-4);
+}
+
+
 async function refreshVerificationImageUrl(url: string | null | undefined): Promise<string | null> {
   if (!url) return null;
   const match = url.match(/\/object\/sign\/(verifications|farmer-assets)\/(.+?)(?:\?|$)/);
@@ -246,14 +255,14 @@ export default function AdminFarmerReview() {
           <Row label="Date of birth" value={idn.date_of_birth || '—'} />
           <Row label="Age" value={idn.age ? `${idn.age} years` : '—'} />
           <Row label="Sex" value={idn.sex || '—'} />
-          <Row label="NIN" value={idn.nin || '—'} mono />
+          <Row label="NIN" value={maskIdentityNumber(idn.nin)} mono />
           <Row label="NIN verified" value={detail.identity_audit?.nin_verified ? 'VERIFIED' : 'NOT VERIFIED'} />
-          <Row label="BVN" value={idn.bvn || '—'} mono />
+          <Row label="BVN" value={maskIdentityNumber(idn.bvn)} mono />
           <Row label="BVN verified" value={detail.identity_audit?.bvn_verified ? 'VERIFIED' : 'NOT VERIFIED'} />
           <Row label="BVN verified at" value={detail.identity_audit?.bvn_verified_at ? new Date(detail.identity_audit.bvn_verified_at).toLocaleString() : '—'} />
           <Row label="BVN provider" value={detail.identity_audit?.bvn_provider || '—'} />
           {verif.id_type ? <Row label="ID type" value={verif.id_type} /> : null}
-          {verif.id_number ? <Row label="ID #" value={verif.id_number} mono /> : null}
+          {verif.id_number ? <Row label="ID #" value={/nin|bvn/i.test(String(verif.id_type || "")) ? maskIdentityNumber(verif.id_number) : verif.id_number} mono /> : null}
         </View>
 
         {/* LOCATION */}
