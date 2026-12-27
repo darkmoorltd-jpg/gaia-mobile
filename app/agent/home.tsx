@@ -168,7 +168,7 @@ export default function AgentHome() {
         </LinearGradient>
 
         <Pressable
-          onPress={() => router.push('/wallet' as any)}
+          onPress={() => router.push('/agent/wallet' as any)}
           style={{
             flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16,
             backgroundColor: walletPulse ? 'rgba(0,255,136,0.25)' : 'rgba(0,255,136,0.08)',
@@ -205,7 +205,7 @@ export default function AgentHome() {
           </View>
         </View>
 
-        <Pressable onPress={() => router.push('/register' as any)} style={styles.bigAction}>
+        <Pressable onPress={() => router.push('/agent/register' as any)} style={styles.bigAction}>
           <LinearGradient
             colors={['#7c4dff', '#b388ff']}
             start={{ x: 0, y: 0 }}
@@ -221,7 +221,7 @@ export default function AgentHome() {
           </LinearGradient>
         </Pressable>
 
-        <Pressable onPress={() => router.push('/verify' as any)} style={styles.bigAction}>
+        <Pressable onPress={() => router.push('/agent/verify' as any)} style={styles.bigAction}>
           <LinearGradient
             colors={['#00c853', '#69f0ae']}
             start={{ x: 0, y: 0 }}
@@ -239,7 +239,7 @@ export default function AgentHome() {
 
         <View style={styles.sectionHead}>
           <Text style={styles.sectionLabel}>RECENT ACTIVITY</Text>
-          <Pressable onPress={() => router.push('/farmers' as any)}>
+          <Pressable onPress={() => router.push('/agent/farmers' as any)}>
             <Text style={styles.viewAll}>VIEW ALL</Text>
           </Pressable>
         </View>
@@ -285,10 +285,7 @@ export default function AgentHome() {
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
-          <Pressable onPress={() => router.push('/agent-leaderboard' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
-            <Text style={{ fontSize: 12, fontWeight: '900', color: '#00ff88', letterSpacing: 1 }}>🏆 LEADERBOARD</Text>
-          </Pressable>
-          <Pressable onPress={() => router.push('/agent-field-map' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
+          <Pressable onPress={() => router.push('/agent/farm-mapping' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
             <Text style={{ fontSize: 12, fontWeight: '900', color: '#00ff88', letterSpacing: 1 }}>🗺 FIELD MAP</Text>
           </Pressable>
         </View>
