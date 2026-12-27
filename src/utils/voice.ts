@@ -190,7 +190,7 @@ export async function askGaia(message: string, language: string, history: ChatTu
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
     body: JSON.stringify({
-      language: resolveLanguage(message), message, language, history: history.slice(-8) }),
+      language: resolveLanguage(message), message, history: history.slice(-8) }),
   });
   if (!res.ok) throw new Error('Chat failed: ' + res.status);
   const d = await res.json();
