@@ -127,7 +127,11 @@ export default function ClinicalCarePlans() {
         </> : null}
         {staffMode && plan.status === 'draft' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'submit')} style={styles.cta}><Text style={styles.ctaText}>SUBMIT FOR PATIENT ACCEPTANCE</Text></Pressable> : null}
         {staffMode && plan.status === 'accepted' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'activate')} style={styles.cta}><Text style={styles.ctaText}>CLINICIAN ACTIVATE</Text></Pressable> : null}
-        {staffMode && plan.status === 'active' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'complete')} style={styles.secondary}><Text style={styles.secondaryText}>MARK COMPLETED</Text></Pressable> : null}
+        {staffMode && plan.status === 'active' ? <>
+          <Pressable onPress={() => router.push({ pathname: '/clinical-adherence' as any, params: { patientId, planId: plan.id } })} style={styles.cta}><Text style={styles.ctaText}>SCHEDULE ADHERENCE TASKS</Text></Pressable>
+          <Pressable disabled={saving} onPress={() => staffAction(plan.id,'complete')} style={styles.secondary}><Text style={styles.secondaryText}>MARK COMPLETED</Text></Pressable>
+        </> : null}
+        {!staffMode && plan.status === 'active' ? <Pressable onPress={() => router.push('/clinical-adherence' as any)} style={styles.cta}><Text style={styles.ctaText}>VIEW TODAY’S CARE TASKS</Text></Pressable> : null}
       </View>)}
     </ScrollView>
   </View>;
