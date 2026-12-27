@@ -22,7 +22,7 @@ export default function EscrowChat() {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(true);
   const [sending, setSending] = useState(false);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   const load = useCallback(async () => {
     if (!numId) return;
