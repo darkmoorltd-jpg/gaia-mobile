@@ -66,7 +66,19 @@ export default function Cart() {
 
         {items.map((it) => {
           const l = it.listing;
-          if (!l) return null;
+          if (!l) {
+            return (
+              <View key={it.id} style={[styles.card, { alignItems: 'center' }]}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.name}>Product unavailable</Text>
+                  <Text style={styles.sub}>This listing was removed, sold out, or is no longer approved. Remove it before checkout.</Text>
+                </View>
+                <Pressable onPress={() => setQty(it.id, 0)} style={[styles.qtyBtn, { width: 'auto', paddingHorizontal: 12 }]}>
+                  <Text style={[styles.qtyTxt, { fontSize: 11 }]}>REMOVE</Text>
+                </Pressable>
+              </View>
+            );
+          }
           const img = (l.images && l.images[0]) || 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400';
           return (
             <View key={it.id} style={styles.card}>
