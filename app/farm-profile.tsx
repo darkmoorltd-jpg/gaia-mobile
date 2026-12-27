@@ -203,7 +203,7 @@ export default function FarmProfile() {
         <Text style={styles.label}>FARM SIZE (ACRES)</Text>
         <TextInput value={farmSize} onChangeText={setFarmSize} keyboardType="numeric" style={styles.input} placeholderTextColor="#888" />
 
-        <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.gpsBtn, gpsLat && styles.gpsBtnOn]}>
+        <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.gpsBtn, gpsLat ? styles.gpsBtnOn : undefined]}>
           {gpsBusy ? <ActivityIndicator color="#00ff88" /> : <Text style={{ color: gpsLat ? '#000' : '#00ff88', fontWeight: '900' }}>{gpsLat ? '✅ GPS CAPTURED: ' + gpsLat.toFixed(4) + ', ' + gpsLng?.toFixed(4) : '📍 PIN FARM LOCATION'}</Text>}
         </Pressable>
 
