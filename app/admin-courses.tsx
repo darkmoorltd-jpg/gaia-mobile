@@ -435,7 +435,7 @@ function CourseEditorModal({ data, onClose, onSaved }: any) {
         <LessonEditorModal
           data={editingLesson}
           onClose={() => setEditingLesson(null)}
-          onSaved={async (saved) => {
+          onSaved={async (_saved: any) => {
             // Refresh lessons list
             const r = await supabase.rpc('admin_univ_course_full', { p_course_id: id });
             setLessons(r.data?.lessons || []);
