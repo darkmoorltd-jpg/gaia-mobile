@@ -30,8 +30,8 @@ export default function InputsBrowse() {
       const cached = await getCachedCatalog();
       // Filter cached results by category/search
       let filtered = cached;
-      if (category) filtered = filtered.filter(p => p.category === category);
-      if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+      if (category) filtered = filtered.filter((p: any) => p.category === category);
+      if (search) filtered = filtered.filter((p: any) => p.name.toLowerCase().includes(search.toLowerCase()));
       setProducts(filtered);
       setBusy(false); setRef(false);
       return;
