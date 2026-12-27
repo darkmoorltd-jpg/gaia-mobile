@@ -63,6 +63,13 @@ function RootNavigator() {
   }, []);
 
   useEffect(() => {
+    if (!user?.id) return;
+    syncAllOfflineQueues().catch((error) => {
+      console.warn('[offline] post-auth sync scheduler failed:', error?.message || error);
+    });
+  }, [user?.id]);
+
+  useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         useSettings.getState().load().catch(() => {});
