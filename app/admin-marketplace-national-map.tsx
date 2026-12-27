@@ -24,6 +24,7 @@ export default function AdminMarketplaceNationalMap(){
   if(user?.email?.toLowerCase()!==ADMIN)return;
   const channel=supabase.channel('national-marketplace-geospatial')
    .on('postgres_changes',{event:'*',schema:'public',table:'farmer_registry'},load)
+   .on('postgres_changes',{event:'*',schema:'public',table:'farmer_farms'},load)
    .on('postgres_changes',{event:'*',schema:'public',table:'seller_verifications'},load)
    .on('postgres_changes',{event:'*',schema:'public',table:'marketplace_orders'},load)
    .on('postgres_changes',{event:'*',schema:'public',table:'marketplace_listings'},load)
