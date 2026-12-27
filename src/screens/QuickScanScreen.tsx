@@ -60,8 +60,28 @@ export default function QuickScanScreen() {
   const [detectedName, setDetectedName] = useState<string>('');
   const [detectedScore, setDetectedScore] = useState<number>(0);
   const [busy, setBusy] = useState(false);
+  const [cropOptions, setCropOptions] = useState<Array<{crop_key:string;common_name:string;scientific_name:string}>>([]);
 
   const cameraRef = useRef<CameraView>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session?.access_token) return;
+        const response = await fetch(API_BASE + '/identity/crops', {
+          headers: { Authorization: 'Bearer ' + session.access_token },
+        });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (active && Array.isArray(payload.items)) setCropOptions(payload.items);
+      } catch (e) {
+        console.warn('[CropID] canonical crop catalogue unavailable; using offline fallback', e);
+      }
+    })();
+    return () => { active = false; };
+  }, []);
 
   const requestCamera = async (): Promise<boolean> => {
     if (permission?.granted) return true;
@@ -444,15 +464,15 @@ export default function QuickScanScreen() {
   // ═══════════════════════════════════════════════════════════════
   // MANUAL PICK — user selects crop from 30-item list
   // ═══════════════════════════════════════════════════════════════
-  const MANUAL_CROPS = [
+  const FALLBACK_CROPS = [
     'maize', 'rice', 'wheat', 'sorghum', 'pearl_millet', 'barley',
     'cassava', 'potato', 'yam', 'sweet_potato',
     'soybean', 'cowpea', 'groundnut', 'common_bean', 'chickpea',
-    'oil_palm', 'rapeseed', 'sunflower',
-    'cocoa', 'coffee_arabica', 'sugarcane', 'cotton',
-    'tomato', 'chili_pepper', 'onion', 'cabbage', 'okra',
-    'banana_plantain', 'mango', 'citrus_sweet',
-  ];
+    'oil_palm', 'rapeseed', 'sunflower', 'cocoa', 'coffee_arabica',
+    'sugarcane', 'cotton', 'tomato', 'chili_pepper', 'onion',
+    'cabbage', 'okra', 'banana_plantain', 'mango', 'citrus_sweet',
+  ].map(crop_key => ({ crop_key, common_name: crop_key.replace(/_/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()), scientific_name: '' }));
+  const MANUAL_CROPS = cropOptions.length ? cropOptions : FALLBACK_CROPS;
 
   return (
     <View style={styles.container}>
@@ -471,14 +491,15 @@ export default function QuickScanScreen() {
         renderItem={({ item }) => (
           <Pressable
             onPress={() => {
-              if (imageUri) proceedToDiagnose(item);
+              if (imageUri) proceedToDiagnose(item.crop_key);
               else router.replace(`/(tabs)/crops` as any);
             }}
             style={styles.manualRow}
           >
-            <Text style={styles.manualName}>
-              {item.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
-            </Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.manualName}>{item.common_name}</Text>
+              {!!item.scientific_name && <Text style={styles.cropMeta}>{item.scientific_name}</Text>}
+            </View>
             <Text style={styles.manualChev}>›</Text>
           </Pressable>
         )}
