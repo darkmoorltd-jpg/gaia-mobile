@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, Modal } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, StyleSheet, Pressable, Modal, Image } from 'react-native';
 import MapView, { Polygon, Marker } from 'react-native-maps';
 import { useTheme } from '../theme';
 import { parseBoundary } from '../utils/geo';
@@ -19,6 +19,28 @@ export default function FarmPolygonPreview({
   const { palette } = useTheme();
   const styles = useMemo(() => createStyles(palette), [palette]);
   const [expanded, setExpanded] = useState(false);
+  const [snapshotUri, setSnapshotUri] = useState<string | null>(null);
+  const previewMapRef = useRef<any>(null);
+
+  useEffect(() => {
+    setSnapshotUri(null);
+  }, [geojson]);
+
+  const captureSnapshot = useCallback(async () => {
+    if (!previewMapRef.current || snapshotUri) return;
+    try {
+      const uri = await previewMapRef.current.takeSnapshot({
+        width: 1200,
+        height: 720,
+        format: 'png',
+        quality: 0.92,
+        result: 'file',
+      });
+      if (uri) setSnapshotUri(uri);
+    } catch {
+      // Keep the live standard map visible if the native snapshot API is unavailable.
+    }
+  }, [snapshotUri]);
   const points = useMemo(() => {
     try { return parseBoundary(geojson); } catch { return []; }
   }, [geojson]);
@@ -37,6 +59,8 @@ export default function FarmPolygonPreview({
 
   const mapContent = (interactive: boolean) => (
     <MapView
+      ref={interactive ? undefined : previewMapRef}
+      onMapLoaded={interactive ? undefined : captureSnapshot}
       style={StyleSheet.absoluteFillObject}
       pointerEvents={interactive ? "auto" : "none"}
       initialRegion={geometry}
@@ -63,6 +87,7 @@ export default function FarmPolygonPreview({
       <Pressable accessibilityRole="button" accessibilityLabel="Open farm boundary map"
         onPress={() => setExpanded(true)} style={[styles.wrap, { height }]}>
         {mapContent(false)}
+        {snapshotUri ? <Image source={{ uri: snapshotUri }} resizeMode="cover" pointerEvents="none" style={StyleSheet.absoluteFillObject} /> : null}
         <View pointerEvents="none" style={styles.badge}>
           <Text style={styles.badgeTxt}>{label} · TAP TO EXPAND</Text>
         </View>
