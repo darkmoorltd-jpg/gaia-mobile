@@ -271,7 +271,7 @@ export default function Meet() {
       <JoinModal
         visible={showJoin}
         onClose={() => setShowJoin(false)}
-        onJoin={(room) => { setShowJoin(false); router.push(('/meet-room?room=' + room) as any); }}
+        onJoin={(room: string) => { setShowJoin(false); router.push(('/meet-room?room=' + room) as any); }}
       />
     </View>
   );
