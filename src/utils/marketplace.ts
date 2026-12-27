@@ -401,7 +401,7 @@ export async function placeMarketplaceOrder(
   pin: string,
   idempotencyKey: string,
 ): Promise<{ reference: string; total: number; order_ids: number[]; already_processed?: boolean }> {
-  const { data, error } = await supabase.rpc('marketplace_checkout_v2', {
+  const args = {
     p_items: items,
     p_delivery_name: deliveryName,
     p_delivery_phone: deliveryPhone,
@@ -409,8 +409,22 @@ export async function placeMarketplaceOrder(
     p_delivery_method: deliveryMethod,
     p_pin: pin,
     p_idempotency_key: idempotencyKey,
-  });
-  if (error) throw new Error(error.message);
+  };
+  let { data, error } = await supabase.rpc('marketplace_checkout_v2', args);
+  // The database serializes concurrent requests for the same buyer/key. A
+  // racing duplicate can receive 23505 while the winning transaction commits.
+  // Retry the exact same RPC once so the committed result can be returned.
+  if (error?.code === '23505') {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    const retry = await supabase.rpc('marketplace_checkout_v2', args);
+    data = retry.data;
+    error = retry.error;
+  }
+  if (error) {
+    const failure: any = new Error(error.message);
+    failure.code = error.code;
+    throw failure;
+  }
   if (!data?.ok) {
     const failure: any = new Error(data?.message || 'Marketplace checkout failed.');
     failure.code = data?.code || 'CHECKOUT_FAILED';
