@@ -215,7 +215,7 @@ export default function FarmMapping() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const user = useAuth((s: any) => s.user);
-  const webViewRef = useRef<WebView>(null);
+  const webViewRef = useRef<any>(null);
   const hasCenteredRef = useRef(false);
   const [mapReady, setMapReady] = useState(false);
 
