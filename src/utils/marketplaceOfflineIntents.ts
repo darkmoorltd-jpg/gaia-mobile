@@ -40,7 +40,9 @@ function normalizeItems(items: { listing_id: number; quantity: number }[]) {
         !Number.isSafeInteger(quantity) || quantity <= 0 || quantity > 100000) {
       throw new Error('The offline cart contains an invalid listing or quantity.');
     }
-    totals.set(listingId, (totals.get(listingId) || 0) + quantity);
+    const nextQuantity = (totals.get(listingId) || 0) + quantity;
+    if (!Number.isSafeInteger(nextQuantity)) throw new Error('The offline cart quantity is too large.');
+    totals.set(listingId, nextQuantity);
   }
   return [...totals.entries()]
     .map(([listing_id, quantity]) => ({ listing_id, quantity }))
@@ -90,8 +92,10 @@ export async function enqueueMarketplaceOfflineIntent(
 }
 
 export async function getMarketplaceOfflineIntents(): Promise<MarketplaceOfflineIntent[]> {
-  const userId = await signedInUserId();
-  return read(userId);
+  return withLock(async () => {
+    const userId = await signedInUserId();
+    return read(userId);
+  });
 }
 
 export async function getMarketplaceOfflineIntentStatus(): Promise<{ pending: number; oldestCreatedAt: number | null }> {
