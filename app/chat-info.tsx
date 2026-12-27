@@ -185,7 +185,7 @@ const createStyles = (p: any) => StyleSheet.create({
   name: { fontSize: 22, fontWeight: '900', color: '#fff', letterSpacing: -0.5 },
   email: { fontSize: 13, color: '#8696a0', marginTop: 4 },
   meta: { fontSize: 12, color: '#8696a0', marginTop: 2 },
-  actionRow: { flexDirection: 'row', gap: 8, marginBottom: 20, justifyContent: 'center' },
+  action: { flexDirection: 'row', gap: 8, marginBottom: 20, justifyContent: 'center' },
   actionBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 10, backgroundColor: '#202c33', borderWidth: 1, borderColor: '#2a3942' },
   actionTxt: { fontSize: 13, fontWeight: '800', color: '#00ff88' },
   linkRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, backgroundColor: '#202c33', borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: '#2a3942' },
