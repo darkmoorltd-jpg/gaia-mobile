@@ -39,6 +39,8 @@ interface Msg {
   forwarded?: boolean;
   edited_at?: string | null;
   deleted_for_everyone?: boolean;
+  duration_ms?: number | null;
+  senderName?: string | null;
 }
 
 function timeOf(iso: string) {
@@ -346,7 +348,7 @@ export default function ChatRoom() {
       if (replyTo) row.reply_to_id = String(replyTo.id);
       await supabase.from('chat_messages').insert(row);
       setReplyTo(null);
-    } catch (e) { Alert.alert('Upload failed', e && e.message ? e.message : 'Try again'); }
+    } catch (e: any) { Alert.alert('Upload failed', e?.message || 'Try again'); }
     finally { setUploading(false); }
   };
 
@@ -1045,4 +1047,24 @@ const createStyles = (p: any) => StyleSheet.create({
   reactBtnTxt: { fontSize: 24 },
   menuItem: { paddingVertical: 14, paddingHorizontal: 16, borderRadius: 8 },
   menuItemTxt: { fontSize: 15, fontWeight: '700', color: '#fff' },
+  senderName: { fontSize: 10, fontWeight: '900', color: '#53bdeb', marginBottom: 3 },
+  voiceRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minWidth: 220, paddingVertical: 4 },
+  playBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: '#00a884' },
+  playIcon: { color: '#fff', fontSize: 15, fontWeight: '900' },
+  waveWrap: { flex: 1, height: 28, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 2 },
+  waveBar: { flex: 1, minHeight: 4, borderRadius: 3, backgroundColor: '#53bdeb' },
+  voiceDuration: { fontSize: 10, color: '#c9d1d6', minWidth: 32, textAlign: 'right' },
+  starIcon: { fontSize: 11, color: '#ffcf33' },
+  callBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#00a884', alignItems: 'center', justifyContent: 'center' },
+  callBtnIcon: { fontSize: 17, color: '#fff', fontWeight: '900' },
+  micBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#00a884', alignItems: 'center', justifyContent: 'center' },
+  micBtnIcon: { color: '#fff', fontSize: 10, fontWeight: '900' },
+  recordingBar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, backgroundColor: '#202c33' },
+  recordingDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: '#ff3b5c' },
+  recordingText: { fontSize: 12, color: '#fff', fontWeight: '800' },
+  recordingTimer: { fontSize: 12, color: '#ff8a80', fontVariant: ['tabular-nums'] },
+  recCancel: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: '#37474f' },
+  recCancelTxt: { color: '#fff', fontSize: 11, fontWeight: '800' },
+  recSend: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 8, backgroundColor: '#00a884' },
+  recSendTxt: { color: '#fff', fontSize: 11, fontWeight: '900' },
 });
