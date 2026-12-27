@@ -546,7 +546,7 @@ function Voice() {
       if (!text) { failures++; continue; }
       failures = 0;
 
-      await appendMsg('user', '(voice) ' + text);
+      const voiceUserMessage = await appendMsg('user', '(voice) ' + text);
       setVoiceMsgCount(c => c + 1);
 
       if (isStopPhrase(text)) {
@@ -561,6 +561,22 @@ function Voice() {
       const reply = await askAI(text, lang);
       const finalReply = reply || 'Sorry, I did not catch that. Please say it again.';
       await appendMsg('assistant', finalReply);
+      if (reply) {
+        const classification = classifyAgriculturalConversation(text);
+        await captureAgriculturalEvent({
+          ...classification,
+          source_table: 'agronomist_sessions',
+          source_record_id: sessionId + ':' + voiceUserMessage.msg_id,
+          requires_conversation_consent: true,
+          payload: {
+            language: lang,
+            channel: 'gaia_agronomist_voice_transcription',
+            question: sanitizeAgriculturalResearchText(text),
+            answer: sanitizeAgriculturalResearchText(reply),
+            response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
+          },
+        });
+      }
       setVoiceMsgCount(c => c + 1);
 
       setVoiceState('speaking');
