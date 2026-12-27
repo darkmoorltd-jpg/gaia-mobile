@@ -15,7 +15,7 @@ export default function Onboarding() {
   const styles = createStyles(palette);
   const router = useRouter();
   const [page, setPage] = useState(0);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   const SLIDES = [
     {
