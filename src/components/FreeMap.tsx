@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function FreeMap({ points, currentLocation, height = 400, closed = false }: Props) {
-  const webViewRef = useRef<WebView>(null);
+  const webViewRef = useRef<any>(null);
   const mapInitialized = useRef(false);
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export default function FreeMap({ points, currentLocation, height = 400, closed 
         source={{ html }}
         style={styles.webview}
         scrollEnabled={false}
-        onMessage={(event) => {
+        onMessage={(event: any) => {
           try {
             const data = JSON.parse(event.nativeEvent.data);
             if (data.type === 'ready') {
