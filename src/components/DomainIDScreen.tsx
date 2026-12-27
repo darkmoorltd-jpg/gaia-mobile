@@ -155,7 +155,7 @@ export default function DomainIDScreen({ domain }: Props) {
       return;
     }
     setBusy(true);
-    setVisionMessage('Checking image quality, then identifying the subject with DeepSeek…');
+    setVisionMessage('Checking image quality, then identifying the subject with DarkmoorAI…');
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.user?.id) throw new Error('Sign in again before uploading an image.');
@@ -354,7 +354,7 @@ export default function DomainIDScreen({ domain }: Props) {
           </Text>
         </Pressable>
         <View style={[styles.ribbonTag, { backgroundColor: C.cyanSoft }]}>
-          <Text style={styles.ribbonText}>[DEEPSEEK CORE]</Text>
+          <Text style={styles.ribbonText}>[DARKMOORAI CORE]</Text>
         </View>
       </View>
 
@@ -391,7 +391,7 @@ export default function DomainIDScreen({ domain }: Props) {
             </Pressable>
             {photo ? <Pressable disabled={busy} onPress={identifyPhoto}
               style={[styles.miniBtn, { backgroundColor: C.cyanSoft }]}>
-              <Text style={styles.miniBtnText}>DEEPSEEK ID</Text>
+              <Text style={styles.miniBtnText}>DARKMOORAI ID</Text>
             </Pressable> : null}
           </View>
         </View>
@@ -440,7 +440,7 @@ export default function DomainIDScreen({ domain }: Props) {
             <Pressable onPress={() => setPage('identify')} style={styles.moduleTile}>
               <Text style={styles.moduleEmoji}>📷</Text>
               <Text style={styles.moduleName}>Visual ID</Text>
-              <Text style={styles.moduleHint}>DeepSeek visual triage</Text>
+              <Text style={styles.moduleHint}>DarkmoorAI visual intelligence</Text>
             </Pressable>
             <Pressable onPress={() => setPage('diagnose')} style={styles.moduleTile}>
               <Text style={styles.moduleEmoji}>🧬</Text>
@@ -468,7 +468,7 @@ export default function DomainIDScreen({ domain }: Props) {
         </>}
 
         {page === 'identify' && <View style={styles.panel}>
-          <Text style={styles.panelTitle}>STEP 01 · DEEPSEEK VISUAL IDENTIFICATION</Text>
+          <Text style={styles.panelTitle}>STEP 01 · DARKMOORAI VISUAL IDENTIFICATION</Text>
           {visionMessage ? <View style={[styles.noteBox, { backgroundColor: C.cyanSoft, marginBottom: 12 }]}>
             <Text style={styles.noteText}>{visionMessage}</Text>
           </View> : null}
