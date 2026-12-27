@@ -9,23 +9,12 @@ import * as Updates from 'expo-updates';
 import { supabase } from 'src/api/supabase';
 import { useAuth } from 'src/store/auth';
 import { useSettings } from 'src/store/settings';
-import { syncQueue } from 'src/utils/offlineQueue';
-import { syncPendingFarms } from 'src/utils/farmSync';
+import { syncAllOfflineQueues } from 'src/utils/offlineSync';
 import NetInfo from '@react-native-community/netinfo';
 import { useLocation } from 'src/store/location';
 import { palette } from 'src/theme';
 
 import NotificationSetup from 'src/components/NotificationSetup';
-async function syncAllOfflineQueues() {
-  const results = await Promise.allSettled([syncQueue(), syncPendingFarms()]);
-  results.forEach((result, index) => {
-    if (result.status === 'rejected') {
-      const queueName = index === 0 ? 'field operations' : 'farm registrations';
-      console.warn(`[offline] ${queueName} sync deferred:`, result.reason?.message || result.reason);
-    }
-  });
-}
-
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
