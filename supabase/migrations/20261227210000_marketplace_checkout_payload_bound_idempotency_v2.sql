@@ -36,12 +36,23 @@ declare
 begin
   if v_buyer is null then raise exception 'Authentication required' using errcode='42501'; end if;
   if p_idempotency_key is null or p_idempotency_key !~ '^[A-Za-z0-9_-]{16,100}$' then raise exception 'A valid checkout idempotency key is required'; end if;
-  if jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)=0 or jsonb_array_length(p_items)>50 then raise exception 'Cart must contain between 1 and 50 items'; end if;
-  if p_delivery_method not in ('home','pickup') then raise exception 'Invalid delivery method'; end if;
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'Cart must be a JSON array' using errcode='22023';
+  end if;
+  if jsonb_array_length(p_items)=0 or jsonb_array_length(p_items)>50 then
+    raise exception 'Cart must contain between 1 and 50 items' using errcode='22023';
+  end if;
+  if p_delivery_method is null or p_delivery_method not in ('home','pickup') then
+    raise exception 'Invalid delivery method' using errcode='22023';
+  end if;
   if length(trim(coalesce(p_delivery_name,'')))<2 or length(trim(coalesce(p_delivery_phone,'')))<7
      or (p_delivery_method='home' and length(trim(coalesce(p_delivery_address,'')))<5) then
     raise exception 'Valid delivery name, phone and address are required';
   end if;
+
+  -- Serialize all attempts for this buyer/key before the idempotency lookup.
+  -- The trigger takes the same transaction-scoped advisory lock as a final guard.
+  perform pg_advisory_xact_lock(hashtextextended(v_buyer::text || ':' || p_idempotency_key, 0));
 
   -- Server-side canonical request hash. The client cannot choose or override this value.
   v_payload_hash:=encode(digest(convert_to(
