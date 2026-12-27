@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl, Alert } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from '../src/theme';
@@ -32,6 +32,13 @@ export default function AdminFarmBoundaryReview() {
   }, [isAdmin, tab]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+  useEffect(() => {
+    if (!isAdmin) return;
+    const channel = supabase.channel('ministry-farm-boundary-review')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_farms' }, load)
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [isAdmin, load]);
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try { await load(); } finally { setRefreshing(false); }
