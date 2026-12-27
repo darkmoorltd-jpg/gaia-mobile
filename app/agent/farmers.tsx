@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -35,6 +35,8 @@ export default function AgentFarmers() {
   }, [filter, search]);
 
   useEffect(() => { load(); }, [load]);
+  const loadRef = useRef(load);
+  useEffect(() => { loadRef.current = load; }, [load]);
 
   useEffect(() => {
     if (!userId) return;
@@ -42,7 +44,7 @@ export default function AgentFarmers() {
     let timer: ReturnType<typeof setTimeout> | null = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => { void load(); }, 350);
+      timer = setTimeout(() => { void loadRef.current(); }, 350);
     };
     const db = supabase.channel(`agent-farmers-${userId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, refresh)
@@ -55,7 +57,7 @@ export default function AgentFarmers() {
       supabase.removeChannel(db);
       supabase.removeChannel(verification);
     };
-  }, [userId, accessToken, load]);
+  }, [userId, accessToken]);
 
   return (
     <View style={styles.container}>
