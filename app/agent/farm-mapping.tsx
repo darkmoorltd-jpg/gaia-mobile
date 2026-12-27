@@ -459,6 +459,7 @@ export default function FarmMapping() {
         throw e;
       }
       let verificationMessage = 'Boundary geometry saved. Ministry verification is still required.';
+      let evidenceQueued = false;
       if (params.farmId && liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
         const evidenceArgs = {
           p_farm_id: params.farmId,
@@ -480,9 +481,14 @@ export default function FarmMapping() {
           const message = String(evidenceFailure?.message || evidenceFailure || 'Unknown error');
           const isNetwork = /network|fetch|failed|timeout|offline|connection/i.test(message);
           if (isNetwork) {
-            await enqueueRpc('agent_submit_farm_boundary_evidence', evidenceArgs);
-            verificationMessage = 'Boundary saved. GPS evidence is safely queued and will sync when connectivity returns. Ministry review is still required.';
-            setSyncStatus('pending');
+            try {
+              await enqueueRpc('agent_submit_farm_boundary_evidence', evidenceArgs);
+              evidenceQueued = true;
+              verificationMessage = 'Boundary saved. GPS evidence is safely queued and will sync when connectivity returns. Ministry review is still required.';
+            } catch (queueFailure: any) {
+              verificationMessage = 'Boundary saved, but GPS evidence could not be queued on this device: ' +
+                String(queueFailure?.message || queueFailure) + '. Keep this screen open and retry evidence submission when possible.';
+            }
           } else {
             verificationMessage = 'Boundary saved, but GPS evidence was rejected: ' + message + '. Correct the issue and capture fresh GPS.';
           }
@@ -492,7 +498,7 @@ export default function FarmMapping() {
       }
       await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
       setSavedSignature(JSON.stringify(points));
-      setVerifyOpen(false); setSyncStatus('live');
+      setVerifyOpen(false); setSyncStatus(evidenceQueued ? 'pending' : 'live');
       Alert.alert('Saved', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices\n\n${verificationMessage}`,
         [{ text: 'OK', onPress: () => router.back() }]);
     } catch (e: any) {
