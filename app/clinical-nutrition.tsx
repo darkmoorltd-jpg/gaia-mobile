@@ -37,7 +37,9 @@ export default function ClinicalNutrition() {
   // Chat
   const [messages, setMessages] = useState<{role: string, content: string}[]>([]);
   const [input, setInput] = useState('');
-  const [chatBusy, setChatBusy] = useState(false);\n  const [patientContext, setPatientContext] = useState<any>(null);\n  const [contextLoading, setContextLoading] = useState(false);
+  const [chatBusy, setChatBusy] = useState(false);
+  const [patientContext, setPatientContext] = useState<any>(null);
+  const [contextLoading, setContextLoading] = useState(false);
 
   const load = async () => {
     if (!user) return;
@@ -254,7 +256,7 @@ export default function ClinicalNutrition() {
                   {event.type === 'vital_measurement' ? 'VITAL MEASUREMENT' : 'MEAL SCAN'}
                 </Text>
                 <Text style={{ fontSize: 10, color: '#64748b', marginTop: 3 }}>
-                  {event.occurred_at ? new Date(event.occurred_at).toLocaleString() : 'Date unavailable'} · {event.evidence_status?.replaceAll('_', ' ')}
+                  {event.occurred_at ? new Date(event.occurred_at).toLocaleString() : 'Date unavailable'} · {event.evidence_status?.replace(/_/g, ' ')}
                 </Text>
                 {event.type === 'vital_measurement' ? (
                   <Text style={{ fontSize: 12, color: '#334155', marginTop: 5 }}>
