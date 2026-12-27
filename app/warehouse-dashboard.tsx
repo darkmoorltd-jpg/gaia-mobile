@@ -201,7 +201,7 @@ export default function WarehouseDashboard() {
             <View key={u.id} style={styles.unitCard}>
               <View style={styles.unitHeader}>
                 <Text style={styles.unitName}>{u.unit_name}</Text>
-                <View style={[styles.badge, { borderColor: isListed ? palette.neon : p.textDim }]}>
+                <View style={[styles.badge, { borderColor: isListed ? palette.neon : palette.textDim }]}>
                   <Text style={[styles.badgeText, { color: isListed ? palette.neon : p.textDim }]}>
                     {isListed ? 'LIVE' : 'HIDDEN'}
                   </Text>
