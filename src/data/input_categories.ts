@@ -27,3 +27,13 @@ export function getRequiredLicenses(categories: string[]) {
     nasc: categories.includes('seeds'),
   };
 }
+
+
+export function categoryEmoji(categoryKey: string): string {
+  return INPUT_CATEGORIES.find(category => category.key === categoryKey)?.emoji || '📦';
+}
+
+export function categoryLabel(categoryKey: string): string {
+  return INPUT_CATEGORIES.find(category => category.key === categoryKey)?.label
+    || categoryKey.replace(/_/g, ' ').replace(/\\b\\w/g, letter => letter.toUpperCase());
+}
