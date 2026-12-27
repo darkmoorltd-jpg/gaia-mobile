@@ -18,15 +18,29 @@ export default function Cart() {
   const [deliveryFee, setDeliveryFee] = useState(2500);
 
   const load = useCallback(async () => {
-    if (!user) return;
+    if (!user) {
+      setItems([]);
+      setBusy(false);
+      return;
+    }
     setBusy(true);
-    const [rows, config] = await Promise.all([
-      fetchCart(user.id),
-      supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).maybeSingle(),
-    ]);
-    setItems(rows);
-    if (config.data?.delivery_fee != null) setDeliveryFee(Number(config.data.delivery_fee));
-    setBusy(false);
+    try {
+      const [rows, config] = await Promise.all([
+        fetchCart(user.id),
+        supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).maybeSingle(),
+      ]);
+      setItems(rows);
+      if (config.error) {
+        console.warn('[marketplace-cart] delivery config unavailable:', config.error.message);
+      } else if (config.data?.delivery_fee != null) {
+        setDeliveryFee(Number(config.data.delivery_fee));
+      }
+    } catch (error: any) {
+      console.warn('[marketplace-cart] cart load failed:', error?.message || error);
+      Alert.alert('Cart unavailable', 'We could not load your latest cart. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
   }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
