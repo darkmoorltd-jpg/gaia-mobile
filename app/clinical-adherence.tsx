@@ -14,6 +14,7 @@ export default function ClinicalAdherence() {
   const router = useRouter();
   const params = useLocalSearchParams<{ patientId?: string; planId?: string }>();
   const staffMode = Boolean(params.patientId && params.planId);
+  const followUpMode = String((params as any).view || '') === 'follow-up';
   const [tasks,setTasks] = useState<any[]>([]);
   const [busy,setBusy] = useState(false);
   const [saving,setSaving] = useState(false);
@@ -37,7 +38,10 @@ export default function ClinicalAdherence() {
   const load = useCallback(async () => {
     setBusy(true);
     try {
-      if (staffMode) {
+      if (followUpMode) {
+        const result = await request('/clinical/staff/adherence/follow-up');
+        setTasks(result.follow_up || []);
+      } else if (staffMode) {
         const result = await request('/clinical/staff/patients/'+encodeURIComponent(String(params.patientId))+'/care-plans');
         const plan = (result.care_plans || []).find((p:any)=>p.id===String(params.planId));
         setTasks(plan ? (plan.interventions || []).map((v:any,i:number)=>({...v,index:i})) : []);
@@ -47,7 +51,7 @@ export default function ClinicalAdherence() {
       }
     } catch(e:any) { Alert.alert('Adherence unavailable',e.message || 'Could not load tasks.'); }
     finally { setBusy(false); }
-  },[staffMode,params.patientId,params.planId]);
+  },[staffMode,followUpMode,params.patientId,params.planId]);
   useFocusEffect(useCallback(()=>{load();},[load]));
 
   const createTask = async (item:any) => {
@@ -78,11 +82,21 @@ export default function ClinicalAdherence() {
     <View style={styles.header}>
       <Pressable onPress={()=>router.back()}><Text style={styles.back}>‹ Back</Text></Pressable>
       <Text style={styles.eyebrow}>DARKMOORAI • DR. VINC</Text>
-      <Text style={styles.title}>{staffMode?'Schedule Adherence Tasks':'Today’s Care Tasks'}</Text>
-      <Text style={styles.sub}>{staffMode?'Create a measurable patient check-in from an active care-plan intervention.':'Record what happened today. A missing check-in is not proof that you did not follow the plan.'}</Text>
+      <Text style={styles.title}>{followUpMode?'Adherence Follow-up Queue':staffMode?'Schedule Adherence Tasks':'Today’s Care Tasks'}</Text>
+      <Text style={styles.sub}>{followUpMode?'Review scheduled occurrences and patient-reported check-ins. Unrecorded occurrences are not proof of non-adherence.':staffMode?'Create a measurable patient check-in from an active care-plan intervention.':'Record what happened today. A missing check-in is not proof that you did not follow the plan.'}</Text>
     </View>
     <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor="#00e89a" />}>
-      {staffMode ? <>
+      {followUpMode ? <>
+        <Text style={styles.section}>LAST 7 DAYS · FOLLOW-UP SIGNALS</Text>
+        {!tasks.length&&!busy?<View style={styles.card}><Text style={styles.muted}>No adherence tasks are assigned in this queue.</Text></View>:null}
+        {tasks.map((task:any)=><View key={task.task_id} style={styles.card}>
+          <Text style={styles.planTitle}>{task.title}</Text>
+          <Text style={styles.body}>{task.instruction}</Text>
+          <Text style={styles.muted}>Patient: {task.patient_user_id}</Text>
+          <View style={styles.row}><Text style={styles.status}>DUE {task.due_occurrences_7d}</Text><Text style={styles.status}>DONE {task.completed_7d}</Text><Text style={styles.status}>SKIPPED {task.skipped_7d}</Text><Text style={[styles.status,{color:task.unrecorded_due_7d?'#f4bd50':'#00d68f'}]}>NO ENTRY {task.unrecorded_due_7d}</Text></View>
+          <Text style={styles.disclaimer}>{task.data_quality_note}</Text>
+        </View>)}
+      </> : staffMode ? <>
         <View style={styles.card}>
           <Text style={styles.section}>CARE PLAN INTERVENTIONS</Text>
           {tasks.map((t:any)=><Text key={t.index} style={styles.body}>{t.index}. [{t.type}] {t.instruction}</Text>)}
