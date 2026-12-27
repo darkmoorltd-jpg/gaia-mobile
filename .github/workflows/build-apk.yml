@@ -57,6 +57,31 @@ jobs:
             exit 1
           fi
 
+      - name: Diagnose Expo Android autolinking JSON
+        run: |
+          set +e
+          ./node_modules/.bin/expo-modules-autolinking resolve --platform android --json > /tmp/expo-autolinking.stdout 2> /tmp/expo-autolinking.stderr
+          STATUS=$?
+          echo "autolinking_exit_code=$STATUS"
+          echo "--- stdout first 1200 bytes ---"
+          head -c 1200 /tmp/expo-autolinking.stdout || true
+          echo
+          echo "--- stderr first 2400 bytes ---"
+          head -c 2400 /tmp/expo-autolinking.stderr || true
+          echo
+          python3 - <<'PY'
+          import json, pathlib
+          raw = pathlib.Path("/tmp/expo-autolinking.stdout").read_text()
+          try:
+              parsed = json.loads(raw)
+              print("autolinking_json_valid=true")
+              print("resolved_modules=", len(parsed.get("modules", [])))
+          except Exception as exc:
+              print("autolinking_json_valid=false")
+              print("parse_error=", repr(exc))
+          PY
+          exit "$STATUS"
+
       - name: Pin Gradle 9.4.1
         run: |
           cd android
