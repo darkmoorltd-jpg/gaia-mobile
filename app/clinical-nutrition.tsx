@@ -14,7 +14,7 @@ export default function ClinicalNutrition() {
   const router = useRouter();
   const user = useAuth((s: any) => s.user);
   const styles = createStyles();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   const [tab, setTab] = useState<'clinic' | 'chat'>('clinic');
   const [loading, setLoading] = useState(true);
