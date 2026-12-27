@@ -184,7 +184,7 @@ export default function AdminFarmerReview() {
           {consent?.latest ? (
             <>
               <Row label="Privacy notice version" value={`v${consent.latest.privacy_notice_version}`} />
-              <Row label="Terms version" value={consent.latest.consent_version} />
+              <Row label="Terms version" value={consent.latest.terms_version} />
               <Row label="Method" value={consent.latest.method} />
               <Row label="BVN provider disclosure" value={consent.latest.bvn_provider_disclosure_acknowledged ? 'ACKNOWLEDGED' : 'NOT RECORDED'} />
               <Row label="Timestamp" value={new Date(consent.latest.timestamp).toLocaleString()} />
