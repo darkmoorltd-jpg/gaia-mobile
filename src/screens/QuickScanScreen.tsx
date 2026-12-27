@@ -486,7 +486,7 @@ export default function QuickScanScreen() {
 
       <FlatList
         data={MANUAL_CROPS}
-        keyExtractor={(item) => item}
+        keyExtractor={(item) => item.crop_key}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
           <Pressable
