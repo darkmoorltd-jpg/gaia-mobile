@@ -129,6 +129,9 @@ function RootNavigator() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="weedid" options={{ headerShown: false }} />
       <Stack.Screen name="voice" />
+      <Stack.Screen name="clinical-alert-centre" />
+      <Stack.Screen name="clinical-command-centre" />
+      <Stack.Screen name="clinical-staff-management" />
       <Stack.Screen name="rag" />
       <Stack.Screen name="marketplace-sell" options={{ presentation: 'modal' }} />
       <Stack.Screen name="auth-callback" options={{ headerShown: false }} />
