@@ -292,7 +292,7 @@ function Voice() {
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const activeRef = useRef(false);
   const msgRef = useRef<ChatMsg[]>([]);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   useEffect(() => { msgRef.current = messages; }, [messages]);
 
