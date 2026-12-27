@@ -9,7 +9,7 @@ interface Item { label: string; route: string }
 interface Section { title: string; icon: string; items: Item[]; color?: string }
 
 const SECTIONS: Section[] = [
-    { title: 'Input Providers', items: [
+    { title: 'Input Providers', icon: 'IP', items: [
         { label: 'Input Marketplace Overview', route: '/admin-inputs' },
         { label: 'Provider Applications', route: '/admin-input-providers' },
         { label: 'Provider Payouts',      route: '/admin-provider-payouts' },
