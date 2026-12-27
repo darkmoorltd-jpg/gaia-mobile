@@ -114,6 +114,7 @@ export default function FarmMapping() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView | null>(null);
+  const boundaryCheckSeq = useRef(0);
 
   const [coords, setCoords] = useState<LatLng[]>([]);
   const [busy, setBusy] = useState(true);
@@ -121,6 +122,8 @@ export default function FarmMapping() {
   const [pinning, setPinning] = useState(false);
   const [showSurvey, setShowSurvey] = useState(false);
   const [farmerName, setFarmerName] = useState('');
+  const [boundaryCheck, setBoundaryCheck] = useState<any>(null);
+  const [checkingBoundary, setCheckingBoundary] = useState(false);
   const [region, setRegion] = useState({
     latitude: 9.0765, longitude: 8.6753,
     latitudeDelta: 2, longitudeDelta: 2,
@@ -151,6 +154,34 @@ export default function FarmMapping() {
       }
     })();
   }, [params.farmerId]);
+
+  // Server-side spatial preflight while the agent draws. A failed check is fail-closed.
+  useEffect(() => {
+    const seq = ++boundaryCheckSeq.current;
+    if (!params.farmerId || coords.length < 3) {
+      setBoundaryCheck(null);
+      setCheckingBoundary(false);
+      return;
+    }
+    setCheckingBoundary(true);
+    const timer = setTimeout(async () => {
+      try {
+        const { data, error } = await supabase.rpc('gaia_check_farm_boundary_conflicts', {
+          p_farmer_id: params.farmerId,
+          p_geojson: coordsToGeojson(coords),
+        });
+        if (seq !== boundaryCheckSeq.current) return;
+        if (error) throw error;
+        setBoundaryCheck(data);
+      } catch (error: any) {
+        if (seq !== boundaryCheckSeq.current) return;
+        setBoundaryCheck({ ok: false, unavailable: true, message: error?.message || 'Boundary validation unavailable' });
+      } finally {
+        if (seq === boundaryCheckSeq.current) setCheckingBoundary(false);
+      }
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [coords, params.farmerId]);
 
   const addVertex = (e: any) => {
     const { latitude, longitude } = e.nativeEvent.coordinate;
@@ -186,6 +217,18 @@ export default function FarmMapping() {
     setSaving(true);
     try {
       const geojson = coordsToGeojson(coords);
+      // Recheck immediately before write; the database trigger is the final authority.
+      const { data: conflictResult, error: conflictError } = await supabase.rpc('gaia_check_farm_boundary_conflicts', {
+        p_farmer_id: params.farmerId,
+        p_geojson: geojson,
+      });
+      if (conflictError) throw new Error('Could not validate this boundary. Check your connection and try again.');
+      if (!conflictResult?.ok) {
+        const count = Number(conflictResult?.conflict_count || 0);
+        throw new Error(conflictResult?.unavailable
+          ? 'Boundary validation is unavailable. This farm cannot be saved until validation succeeds.'
+          : `Boundary conflict detected: this polygon overlaps ${count || 'an'} existing registered farm. Adjust the boundary before saving.`);
+      }
       const area = polygonAreaHectares(coords);
       const c = centroidOf(coords);
       const { error } = await supabase.rpc('agent_update_farm_details', {
@@ -240,7 +283,7 @@ export default function FarmMapping() {
         >
           {coords.map((c, i) => <Marker key={i} coordinate={c} pinColor="#00ff88" />)}
           {coords.length >= 3 && (
-            <Polygon coordinates={coords} fillColor="rgba(179,136,255,0.25)" strokeColor="#b388ff" strokeWidth={3} />
+            <Polygon coordinates={coords} fillColor={boundaryCheck?.ok === false ? 'rgba(255,59,92,0.25)' : 'rgba(179,136,255,0.25)'} strokeColor={boundaryCheck?.ok === false ? '#ff3b5c' : '#b388ff'} strokeWidth={3} />
           )}
         </MapView>
 
@@ -249,6 +292,22 @@ export default function FarmMapping() {
         </Pressable>
       </View>
 
+      {coords.length >= 3 && (
+        <View style={{ paddingHorizontal: 16, paddingVertical: 9, backgroundColor: boundaryCheck?.ok === true ? 'rgba(0,255,136,0.10)' : 'rgba(255,59,92,0.12)', borderTopWidth: 1, borderTopColor: boundaryCheck?.ok === true ? '#00ff88' : '#ff3b5c' }}>
+          <Text style={{ color: checkingBoundary ? '#ffb300' : boundaryCheck?.ok === true ? '#00ff88' : '#ff6b81', fontSize: 11, fontWeight: '800' }}>
+            {checkingBoundary ? 'CHECKING FARM BOUNDARIES…' : boundaryCheck?.ok === true
+              ? '✓ NO REGISTERED FARM OVERLAP DETECTED'
+              : boundaryCheck?.unavailable
+                ? '⚠ BOUNDARY CHECK UNAVAILABLE — SAVING BLOCKED'
+                : `⚠ BOUNDARY CONFLICT — OVERLAPS ${boundaryCheck?.conflict_count || 'AN'} REGISTERED FARM(S). EDIT THE POLYGON.`}
+          </Text>
+          {Array.isArray(boundaryCheck?.conflicts) && boundaryCheck.conflicts.length > 0 && (
+            <Text style={{ color: '#ffb3bf', fontSize: 10, marginTop: 3 }}>
+              {boundaryCheck.conflicts.slice(0, 3).map((x: any) => `Ref ${x.reference} · ${x.overlap_m2} m²`).join('  |  ')}
+            </Text>
+          )}
+        </View>
+      )}
       <View style={styles.footer}>
         <Pressable onPress={undo} disabled={coords.length === 0} style={[styles.footerBtn, coords.length === 0 && { opacity: 0.4 }]}>
           <Text style={styles.footerTxt}>UNDO</Text>
@@ -256,7 +315,7 @@ export default function FarmMapping() {
         <Pressable onPress={clearAll} disabled={coords.length === 0} style={[styles.footerBtn, { borderColor: '#ff3b5c' }, coords.length === 0 && { opacity: 0.4 }]}>
           <Text style={[styles.footerTxt, { color: '#ff3b5c' }]}>CLEAR</Text>
         </Pressable>
-        <Pressable onPress={save} disabled={saving || coords.length < 3} style={[styles.saveBtn, (saving || coords.length < 3) && { opacity: 0.4 }]}>
+        <Pressable onPress={save} disabled={saving || checkingBoundary || coords.length < 3 || boundaryCheck?.ok !== true} style={[styles.saveBtn, (saving || checkingBoundary || coords.length < 3 || boundaryCheck?.ok !== true) && { opacity: 0.4 }]}>
           {saving ? <ActivityIndicator color="#000" /> : <Text style={styles.saveTxt}>SAVE POLYGON</Text>}
         </Pressable>
       </View>
