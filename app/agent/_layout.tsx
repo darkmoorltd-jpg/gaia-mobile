@@ -100,6 +100,9 @@ export default function AgentLayout() {
           ),
         }}
       />
+      <Tabs.Screen name="farm-mapping" options={{ href: null }} />
+      <Tabs.Screen name="farmer-detail" options={{ href: null }} />
+      <Tabs.Screen name="admin-farmer-review" options={{ href: null }} />
     </Tabs>
   );
 }

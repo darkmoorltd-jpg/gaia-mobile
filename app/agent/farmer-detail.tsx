@@ -139,6 +139,19 @@ export default function AgentFarmerDetail() {
           <KV k="Land tenure" v={f.land_tenure} />
         </Section>
 
+        {f.farm_polygon_geojson ? (
+          <Section title="FARM POLYGON">
+            <KV k="Area" v={f.polygon_area_hectares ? `${f.polygon_area_hectares} ha` : '—'} />
+            <KV k="Centroid" v={f.polygon_centroid_lat ? `${Number(f.polygon_centroid_lat).toFixed(5)}, ${Number(f.polygon_centroid_lon).toFixed(5)}` : '—'} mono />
+            <Pressable
+              onPress={() => router.push(`/farm-mapping?farmerId=${f.user_id}` as any)}
+              style={styles.actionBtn}
+            >
+              <Text style={styles.actionTxt}>VIEW / EDIT POLYGON</Text>
+            </Pressable>
+          </Section>
+        ) : null}
+
         <Section title="BANK">
           <KV k="Bank" v={f.bank_name} />
           <KV k="Account name" v={f.bank_account_name} />

@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
-import { supabase } from '../../src/api/supabase';
+import { supabase } from '../../src/lib/supabase';
 import * as Updates from 'expo-updates';
 
 const num = (n: any, dp: number = 0) => Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: dp });
@@ -12,7 +12,8 @@ const money = (n: any) => 'N' + num(n, 0);
 const daysAgo = (iso: string | null) => {
   if (!iso) return '';
   const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 3600) return 'just now';
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + 'm ago';
   if (s < 86400) return Math.floor(s / 3600) + 'h ago';
   if (s < 604800) return Math.floor(s / 86400) + 'd ago';
   return new Date(iso).toLocaleDateString();
@@ -22,29 +23,27 @@ export default function AgentHome() {
   const router = useRouter();
   const { palette } = useTheme();
   const styles = createStyles(palette);
-  const signOut = useAuth((s) => s.signOut);
-  const userId = useAuth((s) => s.user?.id);
-  const accessToken = useAuth((s) => s.session?.access_token);
+  const user = useAuth((s: any) => s.user);
+  const signOut = useAuth((s: any) => s.signOut);
 
   const [stats, setStats] = useState<any>(null);
-  const [live, setLive] = useState(false);
-  const [broadcastLive, setBroadcastLive] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [walletPulse, setWalletPulse] = useState(false);
-  const prevWalletRef = useRef<number | null>(null);
-  const reloadTimerRef = useRef<any>(null);
   const [recent, setRecent] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
+  const [live, setLive] = useState(false);
+  const [walletPulse, setWalletPulse] = useState(false);
+  const [tick, setTick] = useState(0);  // force re-render for "x ago" labels
 
+  const prevWalletRef = useRef<number | null>(null);
+  const reloadTimerRef = useRef<any>(null);
+
+  // ─── Loader ──────────────────────────────────────────────
   const load = useCallback(async () => {
     try {
       const [s, r] = await Promise.all([
         supabase.rpc('agent_dashboard'),
         supabase.rpc('agent_my_farmers', { p_filter: 'all', p_search: null, p_limit: 6 }),
       ]);
-      if (s.error) setLoadError(s.error.message || 'Dashboard data could not be loaded.');
-      else setLoadError(null);
       if (!s.error && s.data) {
         const newBal = Number(s.data.wallet_balance || 0);
         if (prevWalletRef.current !== null && prevWalletRef.current !== newBal) {
@@ -55,64 +54,64 @@ export default function AgentHome() {
         setStats(s.data);
       }
       if (!r.error) setRecent(r.data || []);
-      else setLoadError((current) => current || r.error.message || 'Recent activity could not be loaded.');
     } finally {
       setBusy(false);
       setRef(false);
     }
   }, []);
 
+  // ─── Debounced reloader (coalesces bursts) ──────────────
   const scheduleReload = useCallback(() => {
     if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
     reloadTimerRef.current = setTimeout(() => { load(); }, 400);
   }, [load]);
 
+  // ─── Initial load ──────────────────────────────────────
   useEffect(() => { load(); }, [load]);
 
+  // ─── Refetch when tab gains focus ──────────────────────
+  useFocusEffect(useCallback(() => {
+    load();
+    // Nudge time labels every 30s while focused
+    const interval = setInterval(() => setTick(t => t + 1), 30000);
+    return () => clearInterval(interval);
+  }, [load]));
+
+  // ─── Realtime subscription ─────────────────────────────
   useEffect(() => {
-    if (!userId || !accessToken) return;
-    let active = true;
-    let dbChannel: any = null;
-    let verificationChannel: any = null;
+    if (!user?.id) return;
 
-    const connect = async () => {
-      await supabase.realtime.setAuth(accessToken);
-      if (!active) return;
+    const channel = supabase
+      .channel(`agent-home-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'farmer_verifications', filter: `submitted_by_agent=eq.${user.id}` },
+        () => scheduleReload(),
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${user.id}` },
+        () => scheduleReload(),
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` },
+        () => scheduleReload(),
+      )
+      .subscribe((status) => {
+        setLive(status === 'SUBSCRIBED');
+      });
 
-      dbChannel = supabase
-        .channel(`agent-home-db-${userId}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, scheduleReload)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${userId}` }, scheduleReload)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, scheduleReload)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${userId}` }, scheduleReload)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${userId}` }, scheduleReload)
-        .subscribe((status) => { if (active) setLive(status === 'SUBSCRIBED'); });
+    return () => { supabase.removeChannel(channel); };
+  }, [user?.id, scheduleReload]);
 
-      verificationChannel = supabase
-        .channel(`agent-dashboard:${userId}`, { config: { private: true } })
-        .on('broadcast', { event: 'verification_changed' }, scheduleReload)
-        .subscribe((status) => { if (active) setBroadcastLive(status === 'SUBSCRIBED'); });
-    };
+  const logout = async () => {
+    await signOut();
+    // _layout.tsx auth guard detects SIGNED_OUT and shows login
+  };
 
-    void connect().catch(() => {
-      if (active) {
-        setLive(false);
-        setBroadcastLive(false);
-      }
-    });
-
-    return () => {
-      active = false;
-      setLive(false);
-      setBroadcastLive(false);
-      if (dbChannel) supabase.removeChannel(dbChannel);
-      if (verificationChannel) supabase.removeChannel(verificationChannel);
-      if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
-    };
-  }, [userId, accessToken, scheduleReload]);
-
-  const connected = live && broadcastLive;
-  const logout = async () => { await signOut(); router.replace('/(auth)/login'); };
+  // unused var so linter is happy on `tick`
+  void tick;
 
   return (
     <View style={styles.container}>
@@ -123,11 +122,13 @@ export default function AgentHome() {
         <View style={styles.head}>
           <View style={{ flex: 1 }}>
             <View style={styles.badgeRow}>
-              <View style={[styles.badgeDot, { backgroundColor: connected ? palette.neon : '#ffb300' }]} />
+              <View style={[styles.badgeDot, { backgroundColor: live ? palette.neon : '#ffb300' }]} />
               <Text style={styles.badge}>GAIA AGENT</Text>
-              <Text style={{ fontSize: 8, fontWeight: '900', color: connected ? palette.neon : '#ffb300', marginLeft: 6, letterSpacing: 1 }}>
-                {connected ? '• LIVE' : '• RECONNECTING…'}
-              </Text>
+              {live ? (
+                <Text style={{ fontSize: 8, fontWeight: '900', color: palette.neon, marginLeft: 6, letterSpacing: 1 }}>• LIVE</Text>
+              ) : (
+                <Text style={{ fontSize: 8, fontWeight: '900', color: '#ffb300', marginLeft: 6, letterSpacing: 1 }}>• CONNECTING…</Text>
+              )}
             </View>
             <Text style={styles.name} numberOfLines={1}>{stats?.agent_name || 'Agent'}</Text>
             <Text style={styles.meta}>
@@ -138,8 +139,6 @@ export default function AgentHome() {
             <Text style={styles.logoutText}>EXIT</Text>
           </Pressable>
         </View>
-
-        {loadError ? <Text style={{ color: '#ffb300', fontSize: 11, marginBottom: 12 }}>{loadError} · Pull to retry.</Text> : null}
 
         <LinearGradient
           colors={['#00cc6a', '#009e52', '#00582e']}
@@ -168,8 +167,14 @@ export default function AgentHome() {
           <Text style={styles.earningsFoot}>N500 paid per farmer you verify and get approved</Text>
         </LinearGradient>
 
-
-        <Pressable onPress={() => router.push('/agent/wallet' as any)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16, backgroundColor: walletPulse ? 'rgba(0,255,136,0.25)' : 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.3)', marginBottom: 12 }}>
+        <Pressable
+          onPress={() => router.push('/wallet' as any)}
+          style={{
+            flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16,
+            backgroundColor: walletPulse ? 'rgba(0,255,136,0.25)' : 'rgba(0,255,136,0.08)',
+            borderWidth: 1, borderColor: 'rgba(0,255,136,0.3)', marginBottom: 12,
+          }}
+        >
           <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#00ff88', alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ fontSize: 20, fontWeight: '900', color: '#060B18' }}>₦</Text>
           </View>
@@ -191,7 +196,7 @@ export default function AgentHome() {
           <View style={styles.kpi}>
             <Text style={styles.kpiVal}>{num(stats?.registered_total)}</Text>
             <Text style={styles.kpiLbl}>REGISTERED</Text>
-            <Text style={styles.kpiSub}>{num(stats?.registered_30d) + ' last 30 days'}</Text>
+            <Text style={styles.kpiSub}>{num(stats?.registered_30d) + ' this month'}</Text>
           </View>
           <View style={styles.kpi}>
             <Text style={[styles.kpiVal, { color: '#ffb300' }]}>{num(stats?.verified_pending)}</Text>
@@ -200,7 +205,7 @@ export default function AgentHome() {
           </View>
         </View>
 
-        <Pressable onPress={() => router.push('/agent/register' as any)} style={styles.bigAction}>
+        <Pressable onPress={() => router.push('/register' as any)} style={styles.bigAction}>
           <LinearGradient
             colors={['#7c4dff', '#b388ff']}
             start={{ x: 0, y: 0 }}
@@ -216,7 +221,7 @@ export default function AgentHome() {
           </LinearGradient>
         </Pressable>
 
-        <Pressable onPress={() => router.push('/agent/verify' as any)} style={styles.bigAction}>
+        <Pressable onPress={() => router.push('/verify' as any)} style={styles.bigAction}>
           <LinearGradient
             colors={['#00c853', '#69f0ae']}
             start={{ x: 0, y: 0 }}
@@ -234,7 +239,7 @@ export default function AgentHome() {
 
         <View style={styles.sectionHead}>
           <Text style={styles.sectionLabel}>RECENT ACTIVITY</Text>
-          <Pressable onPress={() => router.push('/agent/farmers' as any)}>
+          <Pressable onPress={() => router.push('/farmers' as any)}>
             <Text style={styles.viewAll}>VIEW ALL</Text>
           </Pressable>
         </View>
@@ -279,7 +284,7 @@ export default function AgentHome() {
           </Text>
         </View>
 
-                <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
           <Pressable onPress={() => router.push('/agent-leaderboard' as any)} style={{ flex: 1, padding: 14, borderRadius: 12, backgroundColor: 'rgba(0,255,136,0.08)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.25)', alignItems: 'center' }}>
             <Text style={{ fontSize: 12, fontWeight: '900', color: '#00ff88', letterSpacing: 1 }}>🏆 LEADERBOARD</Text>
           </Pressable>
@@ -288,12 +293,11 @@ export default function AgentHome() {
           </Pressable>
         </View>
 
-<View style={{ height: 60 }} />
+        <View style={{ height: 60 }} />
       </ScrollView>
     </View>
   );
 }
-
 
 function GoalTracker({ verified }: { verified: number }) {
   const tiers = [

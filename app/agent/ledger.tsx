@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Refre
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { supabase } from '../../src/api/supabase';
-import { useAuth } from '../../src/store/auth';
 
 const money = (n: any) => 'N' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 0 });
 const fmtDate = (s?: string) => s ? new Date(s).toLocaleDateString() : '-';
@@ -12,8 +11,6 @@ export default function AgentLedger() {
   const router = useRouter();
   const { palette } = useTheme();
   const styles = createStyles(palette);
-  const userId = useAuth((s) => s.user?.id);
-  const accessToken = useAuth((s) => s.session?.access_token);
   const [rows, setRows] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
@@ -27,30 +24,6 @@ export default function AgentLedger() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
-
-  useEffect(() => {
-    if (!userId || !accessToken) return;
-    let active = true;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    let channel: any = null;
-    const refresh = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => { void load(); }, 300);
-    };
-    const connect = async () => {
-      await supabase.realtime.setAuth(accessToken);
-      if (!active) return;
-      channel = supabase.channel(`agent-ledger-${userId}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, refresh)
-        .subscribe();
-    };
-    void connect().catch(() => { /* manual refresh remains available */ });
-    return () => {
-      active = false;
-      if (timer) clearTimeout(timer);
-      if (channel) supabase.removeChannel(channel);
-    };
-  }, [userId, accessToken, load]);
 
   const pending = rows.filter((x) => x.status === 'pending').reduce((s, x) => s + Number(x.amount_naira || 0), 0);
   const paid = rows.filter((x) => x.status === 'paid').reduce((s, x) => s + Number(x.amount_naira || 0), 0);

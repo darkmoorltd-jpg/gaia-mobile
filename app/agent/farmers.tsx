@@ -1,9 +1,8 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { supabase } from '../../src/api/supabase';
-import { useAuth } from '../../src/store/auth';
 
 const fmtDate = (s?: string) => s ? new Date(s).toLocaleDateString() : '-';
 const FILTERS = [
@@ -18,8 +17,6 @@ export default function AgentFarmers() {
   const router = useRouter();
   const { palette } = useTheme();
   const styles = createStyles(palette);
-  const userId = useAuth((s) => s.user?.id);
-  const accessToken = useAuth((s) => s.session?.access_token);
   const [rows, setRows] = useState<any[]>([]);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -35,37 +32,6 @@ export default function AgentFarmers() {
   }, [filter, search]);
 
   useEffect(() => { load(); }, [load]);
-  const loadRef = useRef(load);
-  useEffect(() => { loadRef.current = load; }, [load]);
-
-  useEffect(() => {
-    if (!userId || !accessToken) return;
-    let active = true;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    let db: any = null;
-    let verification: any = null;
-    const refresh = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => { void loadRef.current(); }, 350);
-    };
-    const connect = async () => {
-      await supabase.realtime.setAuth(accessToken);
-      if (!active) return;
-      db = supabase.channel(`agent-farmers-${userId}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, refresh)
-        .subscribe();
-      verification = supabase.channel(`agent-dashboard:${userId}`, { config: { private: true } })
-        .on('broadcast', { event: 'verification_changed' }, refresh)
-        .subscribe();
-    };
-    void connect().catch(() => { /* keep pull-to-refresh available if Realtime is offline */ });
-    return () => {
-      active = false;
-      if (timer) clearTimeout(timer);
-      if (db) supabase.removeChannel(db);
-      if (verification) supabase.removeChannel(verification);
-    };
-  }, [userId, accessToken]);
 
   return (
     <View style={styles.container}>

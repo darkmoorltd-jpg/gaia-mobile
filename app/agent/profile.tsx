@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
   RefreshControl, Alert, TextInput, Modal, KeyboardAvoidingView, Platform,
@@ -17,7 +17,6 @@ export default function AgentProfile() {
   const styles = createStyles(palette);
   const signOut = useAuth((s: any) => s.signOut);
   const user = useAuth((s: any) => s.user);
-  const accessToken = useAuth((s: any) => s.session?.access_token);
 
   const [stats, setStats] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
@@ -42,33 +41,6 @@ export default function AgentProfile() {
   }, [user?.id]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
-
-  useEffect(() => {
-    if (!user?.id || !accessToken) return;
-    let active = true;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    let channel: any = null;
-    const refresh = () => {
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => { void load(); }, 300);
-    };
-    const connect = async () => {
-      await supabase.realtime.setAuth(accessToken);
-      if (!active) return;
-      channel = supabase.channel(`agent-profile-${user.id}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${user.id}` }, refresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${user.id}` }, refresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${user.id}` }, refresh)
-        .subscribe();
-    };
-    void connect().catch(() => { /* profile remains available via focus refresh */ });
-    return () => {
-      active = false;
-      if (timer) clearTimeout(timer);
-      if (channel) supabase.removeChannel(channel);
-    };
-  }, [user?.id, accessToken, load]);
 
   const doSignOut = () => {
     Alert.alert('Sign out?', 'You will need to log in again.', [
