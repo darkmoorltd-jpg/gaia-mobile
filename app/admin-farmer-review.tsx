@@ -211,8 +211,8 @@ export default function AdminFarmerReview() {
             {consent.history.map((h: any) => (
               <View key={h.id} style={styles.block}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Text style={{ fontSize: 13, fontWeight: '900', color: h.status === 'granted' ? '#00ff88' : '#ff3b5c' }}>
-                    {String(h.status).toUpperCase()}
+                  <Text style={{ fontSize: 13, fontWeight: '900', color: ['granted','acknowledged'].includes(h.status) ? '#00ff88' : '#ff3b5c' }}>
+                    {String(h.status).toUpperCase()} · {String(h.record_type || 'legacy').replace(/_/g, ' ').toUpperCase()}
                   </Text>
                   <Text style={{ fontSize: 10, color: '#888', fontFamily: 'monospace' }}>
                     {new Date(h.timestamp).toLocaleString()}
