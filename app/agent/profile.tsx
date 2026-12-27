@@ -44,22 +44,29 @@ export default function AgentProfile() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   useEffect(() => {
-    if (!user?.id) return;
-    if (accessToken) void supabase.realtime.setAuth(accessToken);
+    if (!user?.id || !accessToken) return;
+    let active = true;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let channel: any = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => { void load(); }, 300);
     };
-    const channel = supabase.channel(`agent-profile-${user.id}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${user.id}` }, refresh)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${user.id}` }, refresh)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refresh)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${user.id}` }, refresh)
-      .subscribe();
+    const connect = async () => {
+      await supabase.realtime.setAuth(accessToken);
+      if (!active) return;
+      channel = supabase.channel(`agent-profile-${user.id}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${user.id}` }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${user.id}` }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${user.id}` }, refresh)
+        .subscribe();
+    };
+    void connect().catch(() => { /* profile remains available via focus refresh */ });
     return () => {
+      active = false;
       if (timer) clearTimeout(timer);
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
     };
   }, [user?.id, accessToken, load]);
 
