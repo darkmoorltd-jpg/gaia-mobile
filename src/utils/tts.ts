@@ -9,13 +9,16 @@ const LANG_MAP = {
   french: 'fr-FR',
 };
 
-let currentUtterance = null;
+type LanguageKey = keyof typeof LANG_MAP;
+type SpeechOptions = { pitch?: number; rate?: number };
+
+let currentUtterance: string | null = null;
 
 export function isSpeaking() {
   return currentUtterance !== null;
 }
 
-export async function speak(text, language = 'english', options = {}) {
+export async function speak(text: string, language: LanguageKey = 'english', options: SpeechOptions = {}): Promise<void> {
   // Stop any ongoing speech
   await stopSpeaking();
 
@@ -23,7 +26,7 @@ export async function speak(text, language = 'english', options = {}) {
 
   const lang = LANG_MAP[language] || 'en-GB';
 
-  return new Promise((resolve) => {
+  return new Promise<void>((resolve) => {
     currentUtterance = text;
 
     Speech.speak(text, {
@@ -38,7 +41,7 @@ export async function speak(text, language = 'english', options = {}) {
         currentUtterance = null;
         resolve();
       },
-      onError: (err) => {
+      onError: (err: Error) => {
         console.warn('TTS error:', err);
         currentUtterance = null;
         resolve();
@@ -67,6 +70,6 @@ export async function getAvailableVoices() {
   }
 }
 
-export function supportsLanguage(language) {
+export function supportsLanguage(language: string): language is LanguageKey {
   return language in LANG_MAP;
 }
