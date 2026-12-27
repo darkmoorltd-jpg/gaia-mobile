@@ -1,4 +1,72 @@
 import { supabase } from '../api/supabase';
+import * as SecureStore from 'expo-secure-store';
+
+
+const CHECKOUT_KEY_PREFIX = 'gaia_marketplace_checkout_v1:';
+
+function checkoutFingerprint(value: unknown): string {
+  const input = JSON.stringify(value);
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < input.length; i++) {
+    const code = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ code, 0x01000193);
+    h2 = Math.imul(h2 ^ (code + i), 0x85ebca6b);
+  }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
+ * Persist one idempotency key per account + exact checkout payload.
+ * SecureStore lets an interrupted checkout be retried after an app restart without
+ * persisting the buyer's PIN or delivery details in plain AsyncStorage.
+ */
+export async function getMarketplaceCheckoutKey(
+  userId: string,
+  payload: {
+    items: { listing_id: number; quantity: number }[];
+    deliveryName: string;
+    deliveryPhone: string;
+    deliveryAddress: string;
+    deliveryMethod: 'home' | 'pickup';
+  },
+): Promise<string> {
+  if (!userId) throw new Error('Sign in before checkout.');
+  const normalized = {
+    items: [...payload.items].sort((a, b) => a.listing_id - b.listing_id),
+    deliveryName: payload.deliveryName.trim(),
+    deliveryPhone: payload.deliveryPhone.trim(),
+    deliveryAddress: payload.deliveryAddress.trim(),
+    deliveryMethod: payload.deliveryMethod,
+  };
+  const fingerprint = checkoutFingerprint(normalized);
+  const storageKey = CHECKOUT_KEY_PREFIX + userId;
+  const raw = await SecureStore.getItemAsync(storageKey);
+  if (raw) {
+    try {
+      const saved = JSON.parse(raw);
+      if (saved?.fingerprint === fingerprint && typeof saved?.key === 'string') return saved.key;
+    } catch {
+      // Replace malformed local metadata with a fresh key; the server remains authoritative.
+    }
+  }
+  const key = 'MKT_' + userId.replace(/-/g, '') + '_' +
+    Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+  await SecureStore.setItemAsync(storageKey, JSON.stringify({ fingerprint, key }));
+  return key;
+}
+
+export async function clearMarketplaceCheckoutKey(userId: string, key: string): Promise<void> {
+  const storageKey = CHECKOUT_KEY_PREFIX + userId;
+  const raw = await SecureStore.getItemAsync(storageKey);
+  if (!raw) return;
+  try {
+    const saved = JSON.parse(raw);
+    if (saved?.key === key) await SecureStore.deleteItemAsync(storageKey);
+  } catch {
+    await SecureStore.deleteItemAsync(storageKey);
+  }
+}
 
 export interface Listing {
   id: number;
