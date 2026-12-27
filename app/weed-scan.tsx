@@ -590,10 +590,10 @@ export default function WeedScan() {
             </>
           )}
 
-          {/* Pl@ntNet raw candidates */}
+          {/* Additional botanical candidates */}
           {Array.isArray(result.plantnet_candidates) && result.plantnet_candidates.length > 0 && (
             <>
-              <Text style={styles.sectionLabel}>PL@NTNET CANDIDATES</Text>
+              <Text style={styles.sectionLabel}>OTHER BOTANICAL MATCHES</Text>
               <View style={styles.card}>
                 {result.plantnet_candidates.map((c: string, i: number) => (
                   <Text key={i} style={styles.pnLine}>· {c}</Text>
@@ -604,7 +604,7 @@ export default function WeedScan() {
 
           {/* Meta */}
           <Text style={styles.meta}>
-            {result.rag_species_count} species considered · {result.processing_ms || 0}ms · {result.model_used || 'plantnet+deepseek'}
+            {result.rag_species_count} species considered · {result.processing_ms || 0}ms · DARKMOORAI INTELLIGENCE
           </Text>
 
           <Pressable onPress={resetToCrop} style={[styles.cta, { marginTop: 16 }]}>
