@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
   ActivityIndicator, Alert, Modal, KeyboardAvoidingView, Platform,
@@ -58,6 +58,7 @@ export default function Checkout() {
   const [showPay, setShowPay] = useState(false);
   const [pin, setPin] = useState('');
   const [paying, setPaying] = useState(false);
+  const paymentInFlight = useRef(false);
 
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -68,6 +69,10 @@ export default function Checkout() {
         return;
       }
       setBusy(true);
+      setBalance(0);
+      setPinSet(false);
+      setOfflineIntentCount(0);
+      setItems([]);
       try {
         const rows = await fetchCart(user.id);
         if (!active) return;
@@ -158,12 +163,13 @@ export default function Checkout() {
   };
 
   const confirmPay = async () => {
-    if (paying) return;
+    if (paymentInFlight.current) return;
     if (!user) { Alert.alert('Sign in required', 'Sign in again before paying.'); return; }
     if (!/^[0-9]{4}$/.test(pin)) {
       Alert.alert('Invalid PIN', 'Enter your 4-digit PIN');
       return;
     }
+    paymentInFlight.current = true;
     setPaying(true);
     try {
       const orderItems = normalizeCheckoutItems(items);
@@ -203,7 +209,6 @@ export default function Checkout() {
         [{ text: 'View orders', onPress: () => router.replace('/marketplace-orders' as any) }],
       );
     } catch (e: any) {
-      setPaying(false);
       const network = await NetInfo.fetch().catch(() => ({ isConnected: null } as any));
       if (network.isConnected === false) {
         try {
@@ -219,6 +224,9 @@ export default function Checkout() {
       }
       const messages: Record<string, string> = { INVALID_PIN: 'Incorrect wallet PIN. Check it and try again.', PIN_LOCKED: 'Your wallet PIN is temporarily locked after repeated failed attempts.', PIN_NOT_SET: 'Set your wallet PIN before paying.', INSUFFICIENT_BALANCE: 'Your wallet balance is no longer sufficient for this order.', WALLET_NOT_FOUND: 'Your wallet could not be found.' };
       Alert.alert('Payment failed', messages[e.code] || e.message || 'Try again');
+    } finally {
+      paymentInFlight.current = false;
+      setPaying(false);
     }
   };
 
