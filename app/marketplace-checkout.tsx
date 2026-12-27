@@ -60,29 +60,46 @@ export default function Checkout() {
   const [paying, setPaying] = useState(false);
 
   useFocusEffect(useCallback(() => {
-    (async () => {
-      if (!user) return;
+    let active = true;
+    const loadCheckout = async () => {
+      if (!user) {
+        setBusy(false);
+        setItems([]);
+        return;
+      }
       setBusy(true);
-      const rows = await fetchCart(user.id);
-      setItems(rows);
-      const w = await walletMe();
-      if (w) setBalance(Number(w.wallet.balance || 0));
-      setPinSet(await hasWalletPin());
-      try { setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending); } catch {}
       try {
-        const { data: cfg } = await supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).single();
-        if (cfg) setDelivFee(cfg.delivery_fee);
-        const { data: prof } = await supabase.from('user_profiles')
-          .select('first_name,last_name,phone,state').eq('user_id', user.id).maybeSingle();
-        if (prof) {
-          const n = ((prof.first_name || '') + ' ' + (prof.last_name || '')).trim();
-          if (n) setName(n);
-          if (prof.phone) setPhone(prof.phone);
-          if (prof.state) setAddress(prof.state);
+        const rows = await fetchCart(user.id);
+        if (!active) return;
+        setItems(rows);
+        const w = await walletMe();
+        if (!active) return;
+        if (w) setBalance(Number(w.wallet.balance || 0));
+        setPinSet(await hasWalletPin());
+        try { setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending); } catch {}
+        try {
+          const { data: cfg } = await supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).single();
+          if (active && cfg) setDelivFee(Number(cfg.delivery_fee) || 0);
+          const { data: prof } = await supabase.from('user_profiles')
+            .select('first_name,last_name,phone,state').eq('user_id', user.id).maybeSingle();
+          if (active && prof) {
+            const n = ((prof.first_name || '') + ' ' + (prof.last_name || '')).trim();
+            if (n) setName(n);
+            if (prof.phone) setPhone(prof.phone);
+            if (prof.state) setAddress(prof.state);
+          }
+        } catch (profileError: any) {
+          console.warn('[marketplace] checkout profile/config load deferred:', profileError?.message || profileError);
         }
-      } catch {}
-      setBusy(false);
-    })();
+      } catch (loadError: any) {
+        console.warn('[marketplace] checkout load failed:', loadError?.message || loadError);
+        if (active) Alert.alert('Checkout unavailable', 'We could not load your cart and wallet. Check your connection and try again.');
+      } finally {
+        if (active) setBusy(false);
+      }
+    };
+    void loadCheckout();
+    return () => { active = false; };
   }, [user]));
 
   const subtotal = items.reduce((a, it) => a + Number((it.listing && it.listing.price) || 0) * it.quantity, 0);
@@ -104,7 +121,7 @@ export default function Checkout() {
       Alert.alert('Review your cart', error?.message || 'Your cart contains an unavailable product.');
       return;
     }
-    let network;
+    let network: Awaited<ReturnType<typeof NetInfo.fetch>>;
     try {
       network = await NetInfo.fetch();
     } catch {
@@ -142,6 +159,7 @@ export default function Checkout() {
 
   const confirmPay = async () => {
     if (paying) return;
+    if (!user) { Alert.alert('Sign in required', 'Sign in again before paying.'); return; }
     if (!/^[0-9]{4}$/.test(pin)) {
       Alert.alert('Invalid PIN', 'Enter your 4-digit PIN');
       return;
