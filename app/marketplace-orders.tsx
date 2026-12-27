@@ -25,6 +25,7 @@ export default function Orders() {
   const [disputes, setDisputes] = useState<any[]>([]);
   const [orderEvents, setOrderEvents] = useState<any[]>([]);
   const [accepting, setAccepting] = useState<string | null>(null);
+  const [rejecting, setRejecting] = useState<string | null>(null);
   const [busy, setBusy] = useState(true);
   const [releasing, setReleasing] = useState<string | null>(null);
 
@@ -117,6 +118,33 @@ export default function Orders() {
         }
       }},
     ]);
+  };
+
+  const rejectOrder = (order: any) => {
+    Alert.alert(
+      'Reject and refund this order?',
+      'This is final. GAIA will atomically refund the buyer’s full escrow amount to their wallet, reverse the held escrow, and record the action. Rejection is only available before shipment.',
+      [
+        { text: 'Keep order', style: 'cancel' },
+        { text: 'Reject + refund', style: 'destructive', onPress: async () => {
+          setRejecting(String(order.id));
+          try {
+            const { data, error } = await supabase.rpc('marketplace_seller_reject_order', {
+              p_order_id: String(order.id),
+              p_reason: 'Seller unable to fulfil order',
+            });
+            if (error) throw error;
+            if (!data?.ok) throw new Error('Refund was not confirmed by the server');
+            await load();
+            Alert.alert('Order rejected and refunded', 'Buyer wallet credited: ' + naira(data.refund_amount || order.total));
+          } catch (e: any) {
+            Alert.alert('Could not reject order', e.message || 'Please try again.');
+          } finally {
+            setRejecting(null);
+          }
+        }},
+      ],
+    );
   };
 
   const disputeForOrder = (orderId: any) => disputes.find(d => d.order_id === orderId);
@@ -371,6 +399,7 @@ export default function Orders() {
           const inEscrow = ['paid', 'accepted', 'shipped', 'delivered'].includes(o.status);
           const canRelease = isBuyer && o.status === 'delivered' && !dispute;
           const canAccept = !isBuyer && o.status === 'paid' && !dispute;
+          const canReject = !isBuyer && ['paid','accepted'].includes(o.status) && !dispute;
           const canShip = !isBuyer && o.status === 'accepted' && !dispute;
           const canMarkDelivered = !isBuyer && o.status === 'shipped' && !dispute;
           const canDispute = isBuyer && ['paid','shipped','delivered'].includes(o.status) && !dispute;
@@ -471,6 +500,11 @@ export default function Orders() {
                     {canAccept ? (
                       <Pressable onPress={() => acceptOrder(o)} disabled={accepting === String(o.id)} style={styles.confirmBtn}>
                         {accepting === String(o.id) ? <ActivityIndicator color={palette.obsidian} size="small" /> : <Text style={styles.confirmBtnTxt}>ACCEPT ORDER</Text>}
+                      </Pressable>
+                    ) : null}
+                    {canReject ? (
+                      <Pressable onPress={() => rejectOrder(o)} disabled={rejecting === String(o.id)} style={[styles.warnBtn, { borderColor: '#ff3b5c', opacity: rejecting === String(o.id) ? 0.55 : 1 }]}>
+                        {rejecting === String(o.id) ? <ActivityIndicator color="#ff3b5c" size="small" /> : <Text style={[styles.warnBtnTxt, { color: '#ff3b5c' }]}>REJECT + REFUND</Text>}
                       </Pressable>
                     ) : null}
                     {canShip ? (
