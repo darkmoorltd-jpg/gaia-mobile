@@ -117,7 +117,7 @@ export default function SellForm() {
         return;
       }
       
-      const { id, error } = await createListing(user.id, {
+      const { id: createdListingId, error } = await createListing(user.id, {
         title: title.trim(),
         description: description.trim(),
         category,
@@ -129,7 +129,7 @@ export default function SellForm() {
         delivery_method: 'both',
         delivery_fee: 2500,
       });
-      if (error || !id) {
+      if (error || !createdListingId) {
         Alert.alert('Failed', error || 'Could not publish');
       } else {
         Alert.alert('Submitted', 'Your listing is pending admin approval.');
