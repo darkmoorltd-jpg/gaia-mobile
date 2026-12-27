@@ -204,7 +204,7 @@ const COUNTRY_CODES = [
 export default function Signup() {
   useEffect(() => { useLocale.getState().load().catch(() => {}); }, []);
   const currentCountry = useLocale((s) => s.country);
-  const currentLang = useLocale((s) => s.language);
+  const currentLang = useLocale((s) => s.language || 'en');
   const router = useRouter();
   const { palette } = useTheme();
   const styles = createStyles(palette);
