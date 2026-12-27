@@ -113,7 +113,6 @@ export default function VeterinaryReviewCentre() {
       {items.map(item => {
         const r = item.record || {};
         const title = r.canonical_name || r.title || r.sign_name || r.test_name || r.breed_name || r.disease_key || LABELS[item.entity_table];
-        const excluded = ['raw_source_record', 'metadata'].filter(k => r[k] == null);
         return <View key={item.entity_id} style={styles.card}>
           <View style={styles.cardTop}><Text style={styles.kind}>{LABELS[item.entity_table] || item.entity_table}</Text><Text style={styles.pending}>PENDING</Text></View>
           <Text style={styles.cardTitle}>{title}</Text>
