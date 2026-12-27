@@ -1,0 +1,395 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView,
+  StyleSheet, Text, TextInput, View,
+} from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+
+const ROLES = [
+  'agronomist','plant_pathologist','soil_scientist','veterinarian',
+  'aquaculture_specialist','climate_scientist','agricultural_economist','field_reviewer',
+];
+const DOMAINS = [
+  'crop','pest','soil','livestock','aquaculture','agronomy','veterinary',
+  'climate','economics','farm_operations',
+];
+const POSITIONS = ['support_approval','support_rejection','insufficient_evidence','alternative_finding'];
+const RESOLUTIONS = ['uphold_approval','uphold_rejection','request_more_evidence','inconclusive'];
+
+type Snapshot = {
+  membership: any | null;
+  is_verified: boolean;
+  cases: any[];
+};
+
+export default function ResearchCommandCentre() {
+  const router = useRouter();
+  const { palette: p } = useTheme();
+  const styles = useMemo(() => makeStyles(p), [p]);
+  const user = useAuth((s: any) => s.user);
+
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [tasks, setTasks] = useState<any[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState('');
+
+  const [displayName, setDisplayName] = useState(user?.user_metadata?.full_name || '');
+  const [professionalRole, setProfessionalRole] = useState('agronomist');
+  const [domains, setDomains] = useState<string[]>(['crop']);
+  const [credentialType, setCredentialType] = useState('professional_registration');
+  const [credentialReference, setCredentialReference] = useState('');
+  const [credentialIssuer, setCredentialIssuer] = useState('');
+  const [submittingMembership, setSubmittingMembership] = useState(false);
+
+  const [taskReason, setTaskReason] = useState<Record<string, string>>({});
+  const [opinionCase, setOpinionCase] = useState<any>(null);
+  const [position, setPosition] = useState('alternative_finding');
+  const [finding, setFinding] = useState('');
+  const [rationale, setRationale] = useState('');
+  const [evidenceNote, setEvidenceNote] = useState('');
+  const [submittingOpinion, setSubmittingOpinion] = useState(false);
+
+  const [resolutionCase, setResolutionCase] = useState<any>(null);
+  const [resolution, setResolution] = useState('inconclusive');
+  const [resolutionRationale, setResolutionRationale] = useState('');
+  const [resolutionEvidence, setResolutionEvidence] = useState('');
+
+  const load = useCallback(async () => {
+    if (!user?.id) { setBusy(false); return; }
+    setError('');
+    const { data, error: snapError } = await supabase.rpc('gaia_researcher_command_centre_snapshot');
+    if (snapError) {
+      setError(snapError.message);
+      setSnapshot(null);
+      setTasks([]);
+      setBusy(false);
+      setRefreshing(false);
+      return;
+    }
+    const next = data as Snapshot;
+    setSnapshot(next);
+    if (next?.is_verified) {
+      const { data: queue, error: queueError } = await supabase.rpc('gaia_researcher_my_review_queue', {
+        p_status: null, p_limit: 40,
+      });
+      if (queueError) setError(queueError.message);
+      setTasks(queue || []);
+    } else {
+      setTasks([]);
+    }
+    setBusy(false);
+    setRefreshing(false);
+  }, [user?.id]);
+
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  const refresh = async () => {
+    setRefreshing(true);
+    await load();
+  };
+
+  const toggleDomain = (domain: string) => {
+    setDomains(current => current.includes(domain)
+      ? current.filter(x => x !== domain)
+      : [...current, domain]);
+  };
+
+  const submitMembership = async () => {
+    if (!displayName.trim() || !credentialReference.trim() || !credentialIssuer.trim() || domains.length === 0) {
+      Alert.alert('Complete your application', 'Enter your name, credential reference, issuer and at least one research domain.');
+      return;
+    }
+    setSubmittingMembership(true);
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_submit_membership', {
+      p_display_name: displayName.trim(),
+      p_professional_role: professionalRole,
+      p_domains: domains,
+      p_credential_type: credentialType.trim(),
+      p_credential_reference: credentialReference.trim(),
+      p_credential_issuer: credentialIssuer.trim(),
+      p_credential_evidence: {},
+    });
+    setSubmittingMembership(false);
+    if (rpcError) { Alert.alert('Application failed', rpcError.message); return; }
+    Alert.alert('Application submitted', 'Your researcher credentials are pending independent administrator verification.');
+    await load();
+  };
+
+  const claimTask = async (task: any) => {
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_claim_review_task', { p_task_id: task.task_id });
+    if (rpcError) { Alert.alert('Unable to claim task', rpcError.message); return; }
+    Alert.alert('Task claimed', 'This review is now assigned to your researcher account.');
+    await load();
+  };
+
+  const decideTask = async (task: any, decision: string) => {
+    const reason = (taskReason[task.task_id] || '').trim();
+    if (reason.length < 10) {
+      Alert.alert('Rationale required', 'Provide at least 10 characters explaining the scientific basis for this decision.');
+      return;
+    }
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_decide_review_task', {
+      p_task_id: task.task_id, p_decision: decision, p_reason: reason, p_evidence: {},
+    });
+    if (rpcError) { Alert.alert('Review not saved', rpcError.message); return; }
+    Alert.alert('Review recorded', 'Your decision and rationale have been recorded in the review audit trail.');
+    await load();
+  };
+
+  const openCase = async (task: any) => {
+    const reason = (taskReason[task.task_id] || '').trim();
+    if (reason.length < 10) {
+      Alert.alert('Dispute rationale required', 'Explain why this completed review requires independent adjudication (at least 10 characters).');
+      return;
+    }
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_open_adjudication', {
+      p_review_task_id: task.task_id, p_reason: reason, p_minimum_opinions: 2,
+    });
+    if (rpcError) { Alert.alert('Could not open case', rpcError.message); return; }
+    Alert.alert('Adjudication opened', 'The case is now available to independent verified experts in its domain.');
+    await load();
+  };
+
+  const submitOpinion = async () => {
+    if (!opinionCase || finding.trim().length < 20 || rationale.trim().length < 20) {
+      Alert.alert('Incomplete opinion', 'Provide a finding and rationale of at least 20 characters each.');
+      return;
+    }
+    setSubmittingOpinion(true);
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_submit_adjudication_opinion', {
+      p_case_id: opinionCase.id,
+      p_position: position,
+      p_finding: finding.trim(),
+      p_rationale: rationale.trim(),
+      p_evidence: evidenceNote.trim() ? { note: evidenceNote.trim() } : {},
+      p_source_ids: [],
+      p_conflict_declared: false,
+      p_conflict_details: null,
+    });
+    setSubmittingOpinion(false);
+    if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
+    setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote('');
+    Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const resolveCase = async () => {
+    if (!resolutionCase || resolutionRationale.trim().length < 20) {
+      Alert.alert('Rationale required', 'Provide at least 20 characters explaining the adjudication.');
+      return;
+    }
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_resolve_adjudication', {
+      p_case_id: resolutionCase.id,
+      p_resolution: resolution,
+      p_rationale: resolutionRationale.trim(),
+      p_evidence: resolutionEvidence.trim() ? { note: resolutionEvidence.trim() } : {},
+    });
+    if (rpcError) { Alert.alert('Resolution not saved', rpcError.message); return; }
+    setResolutionCase(null); setResolutionRationale(''); setResolutionEvidence('');
+    Alert.alert('Adjudication recorded', resolution === 'request_more_evidence'
+      ? 'The case has been returned for additional evidence.'
+      : 'The adjudication decision has been recorded.');
+    await load();
+  };
+
+  const member = snapshot?.membership;
+  const verified = snapshot?.is_verified === true;
+  const isResearchAdmin = member?.professional_role === 'research_admin';
+  const cases = snapshot?.cases || [];
+
+  if (busy) return <View style={styles.center}><ActivityIndicator color={p.neon} size="large" /><Text style={styles.muted}>Loading research workspace…</Text></View>;
+
+  return (
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={p.neon} />}>
+        <Pressable onPress={() => router.back()}><Text style={styles.back}>‹  BACK</Text></Pressable>
+        <Text style={styles.kicker}>DARKMOORAI · SCIENTIFIC GOVERNANCE</Text>
+        <Text style={styles.title}>Research Command Centre</Text>
+        <Text style={styles.subtitle}>Expert review, independent evidence and scientific adjudication.</Text>
+
+        {error ? <View style={styles.errorBox}><Text style={styles.errorText}>{error}</Text></View> : null}
+
+        {!member ? (
+          <View style={styles.panel}>
+            <Text style={styles.panelTitle}>Researcher registration</Text>
+            <Text style={styles.muted}>Submit your professional credentials. Your account remains restricted until a verified research administrator approves it.</Text>
+            <Field label="Professional name" value={displayName} onChangeText={setDisplayName} styles={styles} />
+            <Text style={styles.label}>Professional role</Text>
+            <View style={styles.chips}>{ROLES.map(x => <Chip key={x} label={pretty(x)} active={professionalRole===x} onPress={() => setProfessionalRole(x)} styles={styles} />)}</View>
+            <Text style={styles.label}>Research domains</Text>
+            <View style={styles.chips}>{DOMAINS.map(x => <Chip key={x} label={pretty(x)} active={domains.includes(x)} onPress={() => toggleDomain(x)} styles={styles} />)}</View>
+            <Field label="Credential type" value={credentialType} onChangeText={setCredentialType} styles={styles} />
+            <Field label="Credential / registration reference" value={credentialReference} onChangeText={setCredentialReference} styles={styles} />
+            <Field label="Issuing institution" value={credentialIssuer} onChangeText={setCredentialIssuer} styles={styles} />
+            <Action label={submittingMembership ? 'SUBMITTING…' : 'SUBMIT CREDENTIALS'} onPress={submitMembership} disabled={submittingMembership} styles={styles} />
+          </View>
+        ) : !verified ? (
+          <View style={styles.panel}>
+            <Text style={styles.panelTitle}>Credential verification pending</Text>
+            <Text style={styles.status}>{String(member.credential_status || 'pending').toUpperCase()}</Text>
+            <Text style={styles.body}>Your researcher profile has been submitted. Research review and adjudication functions remain locked until an authorized administrator verifies your credentials.</Text>
+            <Text style={styles.muted}>Role: {pretty(member.professional_role)} · Domains: {(member.domains || []).map(pretty).join(', ')}</Text>
+          </View>
+        ) : (
+          <>
+            <View style={styles.statsRow}>
+              <Stat label="REVIEW TASKS" value={tasks.length} styles={styles} />
+              <Stat label="OPEN CASES" value={cases.filter((c:any)=>!['resolved','closed'].includes(c.status)).length} styles={styles} />
+              <Stat label="MY ROLE" value={isResearchAdmin ? 'ADMIN' : 'EXPERT'} styles={styles} />
+            </View>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Verified researcher</Text>
+              <Text style={styles.body}>{member.display_name}</Text>
+              <Text style={styles.muted}>{pretty(member.professional_role)} · {(member.domains || []).map(pretty).join(', ')}</Text>
+              <Text style={styles.verified}>✓ CREDENTIALS VERIFIED</Text>
+            </View>
+
+            <Text style={styles.sectionTitle}>Expert review queue</Text>
+            {tasks.length === 0 ? <Text style={styles.empty}>No review tasks are currently available in your verified domains.</Text> : tasks.map((task:any) => (
+              <View key={task.task_id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{pretty(task.task_family || task.event_type || 'Research review')}</Text><Badge label={task.review_status} styles={styles} /></View>
+                <Text style={styles.muted}>{pretty(task.domain)} · Quality score {task.quality_score ?? '—'} · Captured {task.captured_at ? new Date(task.captured_at).toLocaleDateString() : '—'}</Text>
+                {Array.isArray(task.quality_reasons) && task.quality_reasons.length ? <Text style={styles.small}>Quality flags: {task.quality_reasons.join(', ')}</Text> : null}
+                {['pending'].includes(task.review_status) ? (
+                  <Action label="CLAIM REVIEW TASK" onPress={() => claimTask(task)} styles={styles} />
+                ) : ['assigned','in_review'].includes(task.review_status) ? (
+                  <>
+                    <Field label="Scientific rationale" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
+                    <View style={styles.buttonRow}>
+                      <Action label="APPROVE" onPress={() => decideTask(task,'approve')} styles={styles} compact />
+                      <Action label="REJECT" onPress={() => decideTask(task,'reject')} styles={styles} compact danger />
+                      <Action label="NEED EVIDENCE" onPress={() => decideTask(task,'request_evidence')} styles={styles} compact />
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.small}>{task.resolution_reason || 'Review completed. Escalate only when there is a substantive scientific dispute.'}</Text>
+                    <Field label="Reason for independent adjudication" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
+                    <Action label="OPEN ADJUDICATION" onPress={() => openCase(task)} styles={styles} />
+                  </>
+                )}
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Scientific adjudication cases</Text>
+            {cases.length === 0 ? <Text style={styles.empty}>No adjudication cases in your domain yet.</Text> : cases.map((c:any) => (
+              <View key={c.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{pretty(c.task_family)}</Text><Badge label={c.status} styles={styles} /></View>
+                <Text style={styles.muted}>{pretty(c.domain)} · {c.opinions?.length || 0}/{c.minimum_independent_opinions} independent opinions</Text>
+                <Text style={styles.body}>{c.opening_reason}</Text>
+                {(c.opinions || []).map((o:any) => (
+                  <View key={o.id} style={styles.opinion}>
+                    <Text style={styles.opinionTitle}>{pretty(o.position)} · {o.reviewer_name}</Text>
+                    <Text style={styles.body}>{o.finding}</Text>
+                    <Text style={styles.muted}>{o.rationale}</Text>
+                    {o.source_ids?.length ? <Text style={styles.small}>Verified source references: {o.source_ids.length}</Text> : null}
+                  </View>
+                ))}
+                {c.resolution ? <View style={styles.resolution}><Text style={styles.verified}>FINAL: {pretty(c.resolution)}</Text><Text style={styles.body}>{c.resolution_rationale}</Text></View> : null}
+                {c.status === 'open' || c.status === 'evidence_requested' ? (
+                  <Action label="SUBMIT INDEPENDENT OPINION" onPress={() => { setOpinionCase(c); setPosition('alternative_finding'); }} styles={styles} />
+                ) : null}
+                {isResearchAdmin && c.status === 'ready_for_adjudication' ? (
+                  <Action label="ADJUDICATE CASE" onPress={() => { setResolutionCase(c); setResolution('inconclusive'); }} styles={styles} />
+                ) : null}
+              </View>
+            ))}
+          </>
+        )}
+
+        {opinionCase ? (
+          <View style={styles.panel}>
+            <Text style={styles.panelTitle}>Independent scientific opinion</Text>
+            <Text style={styles.muted}>Case {opinionCase.id.slice(0,8)} · Your identity and prior review participation are checked by the database.</Text>
+            <Text style={styles.label}>Position</Text>
+            <View style={styles.chips}>{POSITIONS.map(x=><Chip key={x} label={pretty(x)} active={position===x} onPress={()=>setPosition(x)} styles={styles}/>)}</View>
+            <Field label="Finding" value={finding} onChangeText={setFinding} multiline styles={styles} />
+            <Field label="Scientific rationale" value={rationale} onChangeText={setRationale} multiline styles={styles} />
+            <Field label="Evidence note (optional)" value={evidenceNote} onChangeText={setEvidenceNote} multiline styles={styles} />
+            <Action label={submittingOpinion ? 'SUBMITTING…' : 'SUBMIT OPINION'} onPress={submitOpinion} disabled={submittingOpinion} styles={styles} />
+            <Action label="CANCEL" onPress={()=>setOpinionCase(null)} styles={styles} secondary />
+          </View>
+        ) : null}
+
+        {resolutionCase ? (
+          <View style={styles.panel}>
+            <Text style={styles.panelTitle}>Adjudicator decision</Text>
+            <Text style={styles.muted}>Only an independent verified research administrator can finalize this case.</Text>
+            <Text style={styles.label}>Decision</Text>
+            <View style={styles.chips}>{RESOLUTIONS.map(x=><Chip key={x} label={pretty(x)} active={resolution===x} onPress={()=>setResolution(x)} styles={styles}/>)}</View>
+            <Field label="Decision rationale" value={resolutionRationale} onChangeText={setResolutionRationale} multiline styles={styles} />
+            <Field label="Evidence note (optional)" value={resolutionEvidence} onChangeText={setResolutionEvidence} multiline styles={styles} />
+            <Action label="RECORD ADJUDICATION" onPress={resolveCase} styles={styles} />
+            <Action label="CANCEL" onPress={()=>setResolutionCase(null)} styles={styles} secondary />
+          </View>
+        ) : null}
+        <Text style={styles.footer}>Scientific decisions are auditable. Opinion thresholds are procedural safeguards, not substitutes for evidence quality or expert judgment.</Text>
+      </ScrollView>
+    </View>
+  );
+}
+
+function pretty(value: string) { return String(value || '').replace(/_/g,' ').replace(/\b\w/g, m=>m.toUpperCase()); }
+function Field({label,value,onChangeText,multiline,styles}:any) {
+  return <View style={{marginTop:12}}><Text style={styles.label}>{label}</Text><TextInput value={value} onChangeText={onChangeText} multiline={multiline} placeholder={label} placeholderTextColor="#7a8884" style={[styles.input,multiline&&{minHeight:86,textAlignVertical:'top'}]} /></View>;
+}
+function Chip({label,active,onPress,styles}:any) {
+  return <Pressable onPress={onPress} style={[styles.chip,active&&styles.chipActive]}><Text style={[styles.chipText,active&&styles.chipTextActive]}>{label}</Text></Pressable>;
+}
+function Action({label,onPress,disabled,styles,secondary,danger,compact}:any) {
+  return <Pressable disabled={disabled} onPress={onPress} style={[styles.action,secondary&&styles.secondary,danger&&styles.danger,compact&&styles.compact,disabled&&{opacity:0.5}]}><Text style={[styles.actionText,secondary&&styles.secondaryText]}>{label}</Text></Pressable>;
+}
+function Badge({label,styles}:any) { return <View style={styles.badge}><Text style={styles.badgeText}>{pretty(label)}</Text></View>; }
+function Stat({label,value,styles}:any) { return <View style={styles.stat}><Text style={styles.statValue}>{value}</Text><Text style={styles.statLabel}>{label}</Text></View>; }
+
+const makeStyles=(p:any)=>StyleSheet.create({
+ container:{flex:1,backgroundColor:p.obsidian},
+ content:{padding:18,paddingTop:58,paddingBottom:80},
+ center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:p.obsidian,gap:12},
+ back:{color:p.neon,fontWeight:'900',fontSize:12,letterSpacing:1,marginBottom:20},
+ kicker:{fontSize:9,color:p.neon,fontWeight:'900',letterSpacing:2},
+ title:{fontSize:29,fontWeight:'900',color:p.text,marginTop:7},
+ subtitle:{fontSize:13,color:p.textMuted,marginTop:5,marginBottom:20,lineHeight:19},
+ panel:{backgroundColor:p.surface,borderWidth:1,borderColor:p.borderHi,borderRadius:18,padding:16,marginTop:14},
+ panelTitle:{fontSize:17,fontWeight:'900',color:p.text,marginBottom:8},
+ sectionTitle:{fontSize:13,fontWeight:'900',color:p.neon,letterSpacing:1.2,marginTop:26,marginBottom:10},
+ card:{backgroundColor:p.surface,borderWidth:1,borderColor:p.border,borderRadius:15,padding:14,marginBottom:10},
+ rowBetween:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},
+ cardTitle:{fontSize:14,fontWeight:'900',color:p.text,flex:1},
+ label:{fontSize:10,fontWeight:'900',color:p.textMuted,letterSpacing:1,marginTop:8,marginBottom:5},
+ input:{borderWidth:1,borderColor:p.border,borderRadius:10,padding:11,color:p.text,backgroundColor:p.surfaceHi,fontSize:13},
+ chips:{flexDirection:'row',flexWrap:'wrap',gap:7,marginTop:6},
+ chip:{borderWidth:1,borderColor:p.border,borderRadius:999,paddingHorizontal:10,paddingVertical:7,backgroundColor:p.surface},
+ chipActive:{borderColor:p.neon,backgroundColor:p.neonSoft},
+ chipText:{fontSize:10,color:p.textMuted,fontWeight:'700'},
+ chipTextActive:{color:p.neon},
+ action:{backgroundColor:p.neon,borderRadius:10,paddingVertical:12,paddingHorizontal:13,alignItems:'center',marginTop:12},
+ actionText:{fontSize:10,fontWeight:'900',letterSpacing:0.8,color:p.obsidian},
+ secondary:{backgroundColor:'transparent',borderWidth:1,borderColor:p.border},
+ secondaryText:{color:p.text},
+ danger:{backgroundColor:p.danger},
+ compact:{flex:1,paddingHorizontal:7},
+ buttonRow:{flexDirection:'row',gap:7},
+ muted:{fontSize:11,color:p.textMuted,lineHeight:17,marginTop:5},
+ body:{fontSize:12,color:p.text,lineHeight:18,marginTop:7},
+ small:{fontSize:10,color:p.textMuted,lineHeight:15,marginTop:6},
+ status:{color:p.warning,fontSize:13,fontWeight:'900',marginTop:8},
+ verified:{color:p.neon,fontSize:10,fontWeight:'900',letterSpacing:0.7,marginTop:10},
+ statsRow:{flexDirection:'row',gap:8,marginTop:14},
+ stat:{flex:1,backgroundColor:p.surface,borderWidth:1,borderColor:p.border,borderRadius:12,padding:11},
+ statValue:{fontSize:18,fontWeight:'900',color:p.neon},
+ statLabel:{fontSize:8,color:p.textMuted,fontWeight:'900',letterSpacing:0.7,marginTop:5},
+ badge:{backgroundColor:p.neonSoft,borderWidth:1,borderColor:p.borderHi,borderRadius:999,paddingHorizontal:8,paddingVertical:5},
+ badgeText:{fontSize:8,color:p.neon,fontWeight:'900'},
+ empty:{fontSize:12,color:p.textMuted,lineHeight:18,padding:14,backgroundColor:p.surface,borderRadius:10},
+ opinion:{borderLeftWidth:2,borderLeftColor:p.neon,paddingLeft:10,marginTop:12},
+ opinionTitle:{fontSize:10,fontWeight:'900',color:p.neon},
+ resolution:{marginTop:12,padding:10,backgroundColor:p.neonSoft,borderRadius:10},
+ errorBox:{padding:12,backgroundColor:'rgba(255,59,92,0.1)',borderWidth:1,borderColor:p.danger,borderRadius:10},
+ errorText:{fontSize:11,color:p.danger},
+ footer:{fontSize:10,color:p.textDim,lineHeight:16,marginTop:28,textAlign:'center'},
+});
