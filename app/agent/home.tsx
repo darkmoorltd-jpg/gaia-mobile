@@ -95,6 +95,11 @@ export default function AgentHome() {
       )
       .on(
         'postgres_changes',
+        { event: '*', schema: 'public', table: 'farmer_farms' },
+        () => scheduleReload(),
+      )
+      .on(
+        'postgres_changes',
         { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` },
         () => scheduleReload(),
       )
