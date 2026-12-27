@@ -55,8 +55,9 @@ create or replace function gaia_intelligence.create_research_review_task()
 returns trigger language plpgsql security definer
 set search_path = pg_catalog, public, gaia_intelligence
 as $$
-declare v_event public.gaia_agricultural_data_events%rowtype;
-declare v_family text;
+declare
+  v_event public.gaia_agricultural_data_events%rowtype;
+  v_family text;
 begin
   if new.queue_status = 'ready_for_expert_review'
      and old.queue_status is distinct from new.queue_status then
@@ -245,8 +246,11 @@ create or replace function public.gaia_researcher_decide_review_task(
 returns boolean language plpgsql security definer
 set search_path = pg_catalog, public, gaia_intelligence, auth
 as $$
-declare v_uid uuid := auth.uid(); v_task gaia_intelligence.dataset_review_tasks%rowtype;
-declare v_role text; v_actor_type text; v_queue_id uuid; v_event_id uuid; v_count integer;
+declare
+  v_uid uuid := auth.uid();
+  v_task gaia_intelligence.dataset_review_tasks%rowtype;
+  v_role text;
+  v_actor_type text;
 begin
   if v_uid is null then raise exception 'authentication required'; end if;
   if p_decision not in ('approve','reject','request_evidence')
