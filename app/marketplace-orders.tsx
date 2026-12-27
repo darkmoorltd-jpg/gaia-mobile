@@ -316,7 +316,7 @@ export default function Orders() {
           const sColor = statusColor(o.status, palette);
           const isBuyer = tab === 'buyer';
           const dispute = disputeForOrder(o.id);
-          const inEscrow = ['paid', 'shipped', 'delivered'].includes(o.status);
+          const inEscrow = ['paid', 'accepted', 'shipped', 'delivered'].includes(o.status);
           const canRelease = isBuyer && o.status === 'delivered' && !dispute;
           const canAccept = !isBuyer && o.status === 'paid' && !dispute;
           const canShip = !isBuyer && ['paid','accepted'].includes(o.status) && !dispute;
