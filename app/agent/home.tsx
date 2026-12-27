@@ -23,9 +23,12 @@ export default function AgentHome() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const signOut = useAuth((s) => s.signOut);
+  const userId = useAuth((s) => s.user?.id);
 
   const [stats, setStats] = useState<any>(null);
   const [live, setLive] = useState(false);
+  const [broadcastLive, setBroadcastLive] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [walletPulse, setWalletPulse] = useState(false);
   const prevWalletRef = useRef<number | null>(null);
   const reloadTimerRef = useRef<any>(null);
@@ -39,6 +42,8 @@ export default function AgentHome() {
         supabase.rpc('agent_dashboard'),
         supabase.rpc('agent_my_farmers', { p_filter: 'all', p_search: null, p_limit: 6 }),
       ]);
+      if (s.error) setLoadError(s.error.message || 'Dashboard data could not be loaded.');
+      else setLoadError(null);
       if (!s.error && s.data) {
         const newBal = Number(s.data.wallet_balance || 0);
         if (prevWalletRef.current !== null && prevWalletRef.current !== newBal) {
@@ -49,6 +54,7 @@ export default function AgentHome() {
         setStats(s.data);
       }
       if (!r.error) setRecent(r.data || []);
+      else setLoadError((current) => current || r.error.message || 'Recent activity could not be loaded.');
     } finally {
       setBusy(false);
       setRef(false);
@@ -63,17 +69,32 @@ export default function AgentHome() {
   useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
-    const uid = useAuth.getState?.()?.user?.id;
-    if (!uid) return;
-    const channel = supabase
-      .channel(`agent-home-${uid}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_verifications', filter: `submitted_by_agent=eq.${uid}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${uid}` }, scheduleReload)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${uid}` }, scheduleReload)
+    if (!userId) return;
+    void supabase.realtime.setAuth();
+    const dbChannel = supabase
+      .channel(`agent-home-db-${userId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${userId}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `user_id=eq.${userId}` }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'user_profiles', filter: `user_id=eq.${userId}` }, scheduleReload)
       .subscribe((status) => { setLive(status === 'SUBSCRIBED'); });
-    return () => { supabase.removeChannel(channel); };
-  }, [scheduleReload]);
 
+    const verificationChannel = supabase
+      .channel(`agent-dashboard:${userId}`, { config: { private: true } })
+      .on('broadcast', { event: 'verification_changed' }, scheduleReload)
+      .subscribe((status) => { setBroadcastLive(status === 'SUBSCRIBED'); });
+
+    return () => {
+      setLive(false);
+      setBroadcastLive(false);
+      supabase.removeChannel(dbChannel);
+      supabase.removeChannel(verificationChannel);
+      if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
+    };
+  }, [userId, scheduleReload]);
+
+  const connected = live && broadcastLive;
   const logout = async () => { await signOut(); router.replace('/(auth)/login'); };
 
   return (
@@ -85,10 +106,10 @@ export default function AgentHome() {
         <View style={styles.head}>
           <View style={{ flex: 1 }}>
             <View style={styles.badgeRow}>
-              <View style={[styles.badgeDot, { backgroundColor: live ? palette.neon : '#ffb300' }]} />
+              <View style={[styles.badgeDot, { backgroundColor: connected ? palette.neon : '#ffb300' }]} />
               <Text style={styles.badge}>GAIA AGENT</Text>
-              <Text style={{ fontSize: 8, fontWeight: '900', color: live ? palette.neon : '#ffb300', marginLeft: 6, letterSpacing: 1 }}>
-                {live ? '• LIVE' : '• CONNECTING…'}
+              <Text style={{ fontSize: 8, fontWeight: '900', color: connected ? palette.neon : '#ffb300', marginLeft: 6, letterSpacing: 1 }}>
+                {connected ? '• LIVE' : '• RECONNECTING…'}
               </Text>
             </View>
             <Text style={styles.name} numberOfLines={1}>{stats?.agent_name || 'Agent'}</Text>
