@@ -126,6 +126,7 @@ export default function AdminDashboard() {
             { label: 'Disputes', route: '/admin-disputes', icon: '⚖️' },
             { label: 'Marketplace', route: '/admin-marketplace-command-centre', icon: '🛒' },
             { label: 'National Map', route: '/admin-marketplace-national-map', icon: '🗺️' },
+            { label: 'Farm Review', route: '/admin-farm-boundary-review', icon: '📐' },
             { label: 'Drivers', route: '/admin-drivers', icon: '🚛' },
             { label: 'Sellers', route: '/admin-seller-verify', icon: '🏪' },
             { label: 'Farms', route: '/admin-farms', icon: '🌾' },
