@@ -1,9 +1,10 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, Share } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, Share, Modal } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
+import { PRIVACY_NOTICE_TEXT, TERMS_TEXT, PRIVACY_NOTICE_VERSION, TERMS_VERSION } from 'src/legal/farmer-legal';
 
 export default function MyData() {
   const router = useRouter();
@@ -14,6 +15,9 @@ export default function MyData() {
   const [data, setData] = useState<any>(null);
   const [busy, setBusy] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [withdrawing, setWithdrawing] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<'privacy' | 'terms'>('privacy');
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -33,6 +37,28 @@ export default function MyData() {
       const json = JSON.stringify(data, null, 2);
       await Share.share({ message: json, title: 'My GAIA Data' });
     } catch {}
+  };
+
+  const withdrawConsent = () => {
+    Alert.alert(
+      'Withdraw privacy consent?',
+      'This records your withdrawal for processing that relies on consent. Some records may still be retained or processed where another lawful basis applies. Features that require consent may stop working.',
+      [
+        { text: 'Keep consent', style: 'cancel' },
+        { text: 'Withdraw consent', style: 'destructive', onPress: async () => {
+          setWithdrawing(true);
+          const { error } = await supabase.rpc('farmer_withdraw_data_consent', {
+            p_reason: 'Farmer initiated withdrawal from My Data',
+          });
+          setWithdrawing(false);
+          if (error) Alert.alert('Unable to withdraw', error.message);
+          else {
+            Alert.alert('Withdrawal recorded', 'Your consent withdrawal has been recorded. Contact darkmoorltd@gmail.com for questions or to exercise other data rights.');
+            load();
+          }
+        }},
+      ],
+    );
   };
 
   const requestDeletion = () => {
@@ -115,6 +141,16 @@ export default function MyData() {
         </View>
 
         <Text style={styles.sectionLabel}>YOUR RIGHTS</Text>
+        <View style={styles.card}>
+          <KV k="Privacy notice" v={PRIVACY_NOTICE_VERSION} styles={styles} />
+          <KV k="Terms of use" v={TERMS_VERSION} styles={styles} />
+          <Pressable onPress={() => { setLegalTab('privacy'); setLegalOpen(true); }} style={styles.actionBtn}>
+            <Text style={styles.actionTxt}>READ PRIVACY NOTICE</Text>
+          </Pressable>
+          <Pressable onPress={() => { setLegalTab('terms'); setLegalOpen(true); }} style={styles.actionBtn}>
+            <Text style={styles.actionTxt}>READ TERMS OF USE</Text>
+          </Pressable>
+        </View>
         <Pressable onPress={exportData} style={styles.actionBtn}>
           <Text style={styles.actionTxt}>📥 EXPORT MY DATA</Text>
         </Pressable>
@@ -124,8 +160,25 @@ export default function MyData() {
         <Pressable onPress={() => router.push('/grievance' as any)} style={styles.actionBtn}>
           <Text style={styles.actionTxt}>📮 FILE A GRIEVANCE</Text>
         </Pressable>
+        <Pressable onPress={withdrawConsent} disabled={withdrawing} style={[styles.actionBtn, { borderColor: palette.danger }]}>
+          <Text style={[styles.actionTxt, { color: palette.danger }]}>{withdrawing ? 'WITHDRAWING…' : 'WITHDRAW CONSENT'}</Text>
+        </Pressable>
 
         <View style={{ height: 60 }} />
+
+        <Modal visible={legalOpen} animationType="slide" onRequestClose={() => setLegalOpen(false)}>
+          <View style={{ flex: 1, backgroundColor: palette.obsidian, paddingTop: 52 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 18, borderBottomWidth: 1, borderBottomColor: palette.border }}>
+              <Text style={{ color: palette.neon, fontWeight: '900' }}>{legalTab === 'privacy' ? 'PRIVACY NOTICE' : 'TERMS OF USE'}</Text>
+              <Pressable onPress={() => setLegalOpen(false)}><Text style={{ color: palette.neon, fontWeight: '900' }}>CLOSE ✕</Text></Pressable>
+            </View>
+            <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 50 }}>
+              <Text selectable style={{ color: palette.text, fontSize: 13, lineHeight: 21 }}>
+                {legalTab === 'privacy' ? PRIVACY_NOTICE_TEXT : TERMS_TEXT}
+              </Text>
+            </ScrollView>
+          </View>
+        </Modal>
       </ScrollView>
     </View>
   );
