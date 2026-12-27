@@ -221,46 +221,60 @@ export default function WeedIDScreen() {
       } catch {
       }
 
-      const form = new FormData();
+      let cropSpeciesId = '';
       if (declaredOverride) {
-        form.append('declared_crop', declaredOverride);
-        const normalized = declaredOverride.toLowerCase();
+        const normalized = declaredOverride.trim().toLowerCase();
         const match = catalog.find((item: any) => {
-          const names = [item.scientific_name, ...(item.common_names || [])].filter(Boolean);
-          return names.some(
-            (n: string) =>
-              n.toLowerCase() === normalized ||
-              n.toLowerCase().includes(normalized) ||
-              normalized.includes(n.toLowerCase())
+          const names = [item.scientific_name, ...(item.common_names || [])]
+            .filter(Boolean)
+            .map((name: string) => String(name).toLowerCase());
+          return names.some((name: string) =>
+            name === normalized || name.includes(normalized) || normalized.includes(name)
           );
         });
-        if (match?.id) form.append('crop_species_id', match.id);
+        cropSpeciesId = match?.id || '';
       }
 
+      // React Native FormData/File polyfills vary by Expo runtime. Use Expo's
+      // native multipart uploader so the image is sent as a real file part.
+      const parameters: Record<string, string> = {};
+      if (declaredOverride) parameters.declared_crop = declaredOverride.trim();
+      if (cropSpeciesId) parameters.crop_species_id = cropSpeciesId;
       if (loc) {
-        form.append('latitude', String(loc.latitude));
-        form.append('longitude', String(loc.longitude));
-        form.append('country', loc.country || '');
-        form.append('state', loc.state || '');
-        form.append('lga', loc.lga || '');
-        form.append('community', loc.community || '');
-        form.append('town', loc.town || '');
-        form.append('country_code', loc.countryCode || '');
+        parameters.latitude = String(loc.latitude);
+        parameters.longitude = String(loc.longitude);
+        parameters.country = loc.country || '';
+        parameters.state = loc.state || '';
+        parameters.lga = loc.lga || '';
+        parameters.community = loc.community || '';
+        parameters.town = loc.town || '';
+        parameters.country_code = loc.countryCode || '';
       }
 
-      form.append('image', formDataFile({ uri: imageUri, name: 'crop-verification.jpg', type: 'image/jpeg' }) as any);
-
-      const response = await fetch(API_BASE + '/weed/verify-crop', {
-        method: 'POST',
-        headers,
-        body: form,
-      });
-
-      const payload = await response.json();
-      if (!response.ok || !payload.ok) {
-        throw new Error(
-          payload.detail || payload.error || 'Could not verify crop from this photo.'
-        );
+      const upload = await FileSystem.uploadAsync(
+        API_BASE + '/weed/verify-crop',
+        uri,
+        {
+          httpMethod: 'POST',
+          uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+          fieldName: 'image',
+          mimeType: 'image/jpeg',
+          headers,
+          parameters,
+        }
+      );
+      let payload: any = {};
+      try {
+        payload = JSON.parse(upload.body || '{}');
+      } catch {
+        throw new Error('Crop verification returned an unreadable server response.');
+      }
+      if (upload.status < 200 || upload.status >= 300 || !payload.ok) {
+        const detail = payload.detail;
+        const message = typeof detail === 'string'
+          ? detail
+          : detail?.coaching?.join?.(' ') || detail?.reason || detail?.error;
+        throw new Error(message || payload.error || `Crop verification failed (HTTP ${upload.status}).`);
       }
 
       if (payload.verification_status === 'mismatch') {
@@ -270,22 +284,30 @@ export default function WeedIDScreen() {
         );
       }
 
-      const detectedName =
-        payload.crop_common_name ||
-        payload.declared_crop ||
-        payload.plantnet_candidates?.[0]?.common_name ||
-        payload.plantnet_candidates?.[0]?.scientific_name ||
-        declaredOverride ||
-        'Verified Crop';
+      if (!['verified', 'manual'].includes(payload.verification_status) ||
+          !payload.crop_verification_id) {
+        const candidate = payload.plantnet_candidates?.[0];
+        const candidateName = typeof candidate === 'string'
+          ? candidate
+          : candidate?.scientific_name || candidate?.common_name;
+        setCropCandidates(payload.plantnet_candidates || []);
+        throw new Error(
+          candidateName
+            ? `Pl@ntNet detected ${candidateName}, but it is not yet matched to GAIA's crop catalogue. Select the crop manually or retake the photo.`
+            : 'Pl@ntNet could not confidently match this photo to a crop in GAIA. Select the crop manually or retake the photo.'
+        );
+      }
 
-      const detectedSci =
-        payload.crop_scientific_name ||
-        payload.plantnet_candidates?.[0]?.scientific_name ||
-        '';
+      const topSpecies = payload.top_species || {};
+      const detectedSci = topSpecies.scientific_name ||
+        payload.crop_scientific_name || '';
+      const detectedName = topSpecies.common_names?.[0] ||
+        payload.crop_common_name || declaredOverride ||
+        detectedSci || 'Verified Crop';
 
       setCropName(detectedName);
       setCropScientific(detectedSci);
-      setCropVerificationId(payload.crop_verification_id || 'verified');
+      setCropVerificationId(payload.crop_verification_id);
       setCropCandidates(payload.plantnet_candidates || []);
       setStatusNote(`Matched ${detectedName} — routing to Weed Scan...`);
 
@@ -366,19 +388,35 @@ export default function WeedIDScreen() {
         );
       }
 
-      const normalized: WeedResult =
-        payload.result || payload.diagnosis || payload.data || payload;
+      const raw = payload.result || payload.diagnosis || payload.data || payload;
+      const plantnetTop = raw.plantnet_top || raw.plantnet_candidates?.[0] || {};
+      const topLabel = raw.weed_name || raw.common_name ||
+        raw.top_species_label || plantnetTop.common_name ||
+        plantnetTop.scientific_name ||
+        (typeof plantnetTop === 'string' ? plantnetTop : '');
+      const normalized: WeedResult = {
+        ...raw,
+        weed_name: raw.weed_name || raw.common_name || raw.top_species_label || topLabel,
+        common_name: raw.common_name || raw.weed?.common_name || plantnetTop.common_name,
+        scientific_name: raw.scientific_name || raw.weed?.scientific_name ||
+          raw.top_species_label || plantnetTop.scientific_name,
+        top: raw.top || (topLabel ? {
+          label: topLabel,
+          confidence: raw.confidence ?? plantnetTop.confidence ?? plantnetTop.score,
+        } : undefined),
+        predictions: raw.predictions || (topLabel ? [{
+          label: topLabel,
+          confidence: raw.confidence ?? plantnetTop.confidence ?? plantnetTop.score,
+        }] : []),
+        recommendations: raw.recommendations || raw.management,
+      };
 
-      if (
-        !normalized ||
-        (!normalized.top &&
-          !normalized.label &&
-          !normalized.weed_name &&
-          !normalized.common_name &&
-          !normalized.scientific_name &&
-          !normalized.predictions?.length)
-      ) {
-        throw new Error('The server returned no weed identification.');
+      if (!topLabel && !normalized.predictions?.length) {
+        throw new Error(
+          raw.identification_status === 'insufficient_data'
+            ? 'Pl@ntNet returned no plant candidate for this image. Retake a clear close-up of the weed.'
+            : 'GAIA could not identify a plant in this image. Retake the photo in good light.'
+        );
       }
 
       setResult(normalized);
@@ -491,6 +529,7 @@ export default function WeedIDScreen() {
       : '';
   const confidence = result?.top?.confidence ?? result?.confidence;
   const advice = result?.control_advice ?? result?.recommendations;
+  const identificationStatus = (result as any)?.identification_status || 'unassessed';
 
   if (cameraMode) {
     return (
