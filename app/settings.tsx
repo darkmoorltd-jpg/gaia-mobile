@@ -134,6 +134,12 @@ export default function Settings() {
           <Text style={styles.rowValue}>›</Text>
         </Pressable>
 
+        <Text style={styles.section}>AGRICULTURAL DATA</Text>
+        <Pressable onPress={() => router.push('/agricultural-data-settings' as any)} style={styles.row}>
+          <Text style={styles.rowLabel}>Research & data contributions</Text>
+          <Text style={styles.rowValue}>Manage ›</Text>
+        </Pressable>
+
         <Text style={styles.section}>{t('settings.sections.support').toUpperCase()}</Text>
         <Pressable onPress={() => router.push('/help')} style={styles.row}>
           <Text style={styles.rowLabel}>{t('profile.items.helpSupport')}</Text>
