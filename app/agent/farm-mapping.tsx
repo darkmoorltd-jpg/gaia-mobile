@@ -20,6 +20,11 @@ import {
 } from '../../src/utils/geo';
 import { enqueueRpc } from '../../src/utils/offlineQueue';
 
+const createEventUuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+  const r = Math.floor(Math.random() * 16);
+  return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+});
+
 const DRAFT_KEY = (f: string) => `farm_boundary_draft_${f}`;
 type MapType = 'satellite' | 'hybrid' | 'terrain' | 'standard';
 type SyncStatus = 'live' | 'pending' | 'syncing' | 'failed';
@@ -399,6 +404,8 @@ export default function FarmMapping() {
             p_is_primary: false,
           });
           if (error) throw error;
+          // Boundary geometry is not verification. Submit a separate GPS evidence event;
+          // Ministry approval is required before this farm can appear as verified on the national map.
         } else {
           const { error } = await supabase.rpc('update_farm_polygon', {
             p_farmer_id: params.farmerId, p_polygon: geojson, p_area: area,
@@ -422,6 +429,16 @@ export default function FarmMapping() {
               p_centroid_lon: centroid.longitude,
               p_is_primary: false,
             });
+            if (liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
+              await enqueueRpc('agent_submit_farm_boundary_evidence', {
+                p_farm_id: params.farmId,
+                p_gps_lat: liveLocation.latitude,
+                p_gps_lon: liveLocation.longitude,
+                p_gps_accuracy_m: liveLocation.accuracy,
+                p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
+                p_client_event_id: createEventUuid(),
+              });
+            }
           } else {
             await enqueueRpc('update_farm_polygon', {
               p_farmer_id: params.farmerId,
@@ -441,10 +458,25 @@ export default function FarmMapping() {
         }
         throw e;
       }
+      let verificationMessage = 'Boundary geometry saved. Ministry verification is still required.';
+      if (params.farmId && liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
+        const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', {
+          p_farm_id: params.farmId,
+          p_gps_lat: liveLocation.latitude,
+          p_gps_lon: liveLocation.longitude,
+          p_gps_accuracy_m: liveLocation.accuracy,
+          p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
+          p_client_event_id: createEventUuid(),
+        });
+        if (evidenceError) throw evidenceError;
+        if (evidence?.ok) verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
+      } else if (params.farmId) {
+        verificationMessage = 'Boundary saved, but GPS accuracy is not sufficient. Capture GPS at 20m accuracy or better and resubmit.';
+      }
       await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
       setSavedSignature(JSON.stringify(points));
       setVerifyOpen(false); setSyncStatus('live');
-      Alert.alert('Saved ✅', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices`,
+      Alert.alert('Saved', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices\n\n${verificationMessage}`,
         [{ text: 'OK', onPress: () => router.back() }]);
     } catch (e: any) {
       setSyncStatus('failed'); Alert.alert('Save failed', e.message);
