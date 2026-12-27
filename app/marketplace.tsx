@@ -32,7 +32,7 @@ export default function MarketplaceHome() {
       const [rows, storesResult] = await Promise.all([
         fetchListings(cat),
         supabase.from('marketplace_stores')
-          .select('id,store_name,images,status')
+          .select('id,seller_id,store_name,images,status')
           .eq('status', 'active')
           .limit(10),
       ]);
