@@ -53,7 +53,7 @@ const TYPE_META: Record<string, { icon: string; color: string }> = {
   water:      { icon: 'W', color: '#2196f3' },
   weed:       { icon: 'w', color: '#4caf50' },
   harvest:    { icon: 'H', color: '#ffb300' },
-  postharvest:{ icon: 'S', color: '#79function Calendar(', color: '#689f38' },
+  postharvest:{ icon: 'S', color: '#689f38' },
 };
 
 function Calendar() {
