@@ -367,7 +367,7 @@ export default function AgentRegister() {
         p_full_name: fullName.trim(), p_phone: phone.trim(),
         p_state: stateName.trim(), p_lga: lga.trim() || null, p_ward: ward.trim() || null,
         p_farmer_category: null, p_farmer_subcategory: null,
-        p_farm_size_acres: null, p_gps_lat: null, p_gps_lng: null,
+        p_farm_size_acres: null, p_gps_lat: farmGps.latitude, p_gps_lng: farmGps.longitude,
         p_data: {
           community: community.trim() || null,
           address: address.trim() || null,
