@@ -275,7 +275,6 @@ export async function fetchCart(buyerId: string): Promise<any[]> {
   });
   return data.map((cartRow: any) => {
     const listing = map[String(cartRow.listing_id)] || null;
-    const quantity = Number(cartRow.quantity);
     return {
       ...cartRow,
       listing: listing && Number(listing.quantity) > 0 ? listing : null,
