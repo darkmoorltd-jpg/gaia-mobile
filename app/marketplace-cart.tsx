@@ -32,6 +32,11 @@ export default function Cart() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   const setQty = async (cartId: number, q: number) => {
+    const item = items.find((row: any) => row.id === cartId);
+    if (q > 0 && item?.listing && q > Number(item.listing.quantity)) {
+      Alert.alert('Insufficient stock', 'Only ' + Number(item.listing.quantity) + ' unit(s) are currently available.');
+      return;
+    }
     try {
       await updateCartQty(cartId, q);
       await load();
