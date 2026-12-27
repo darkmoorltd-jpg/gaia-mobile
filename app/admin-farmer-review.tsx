@@ -11,6 +11,19 @@ import FarmPolygonPreview from '../src/components/FarmPolygonPreview';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
+async function refreshVerificationImageUrl(url: string | null | undefined): Promise<string | null> {
+  if (!url) return null;
+  const match = url.match(/\\/object\\/sign\\/verifications\\/(.+?)(?:\\?|$)/);
+  if (!match) return url;
+  try {
+    const path = decodeURIComponent(match[1]);
+    const { data, error } = await supabase.storage.from('verifications').createSignedUrl(path, 60 * 60);
+    return error ? url : (data?.signedUrl || url);
+  } catch {
+    return url;
+  }
+}
+
 export default function AdminFarmerReview() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,7 +49,12 @@ export default function AdminFarmerReview() {
         console.error('detail load failed:', error);
         setDetail(null);
       } else {
-        setDetail(data);
+        const photoKeys = ['portrait_url', 'id_document_url', 'asset_photo_url', 'selfie_url', 'id_image_url'];
+        const refreshedPhotos = { ...(data?.photos || {}) };
+        await Promise.all(photoKeys.map(async key => {
+          refreshedPhotos[key] = await refreshVerificationImageUrl(refreshedPhotos[key]);
+        }));
+        setDetail({ ...data, photos: refreshedPhotos });
       }
     } finally { setBusy(false); }
   }, [isAdmin, id]);
