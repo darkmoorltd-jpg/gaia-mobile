@@ -177,7 +177,7 @@ export default function AdminFarmerReview() {
         </View>
 
         {/* CONSENT AUDIT */}
-        <Text style={styles.sectionLbl}>NDPA CONSENT</Text>
+        <Text style={styles.sectionLbl}>PRIVACY NOTICE & CONSENT RECORDS</Text>
         <View style={styles.block}>
           <Row label="Status" value={consent?.valid ? '✅ ACKNOWLEDGED · CURRENT VERSIONS' : '⚠️ ACKNOWLEDGEMENT MISSING OR OUTDATED'} />
           <Row label="Current notice" value={`v${consent?.current_privacy_version || '—'}`} />
