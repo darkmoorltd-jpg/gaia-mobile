@@ -53,6 +53,7 @@ function getSections(t: any): Section[] {
     { label: 'My Input Orders',       route: '/input-orders' },
   ]},
   { title: t('profile.sections.scansAi'), icon: 'AI', items: [
+    { label: 'Scientific Research Command Centre', route: '/research-command-centre' },
     { label: 'WeedID', route: '/weedid' },
     { label: 'AnimalID', route: '/animalid' },
     { label: 'Veterinary Review Centre', route: '/veterinary-review' },
