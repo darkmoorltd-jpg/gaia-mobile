@@ -56,8 +56,6 @@ export default function ClinicalNutrition() {
     setLoading(false);
   };
 
-  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); }, [user]));
-
   const loadPatientContext = async () => {
     if (!user) return;
     setContextLoading(true);
@@ -77,6 +75,8 @@ export default function ClinicalNutrition() {
       setContextLoading(false);
     }
   };
+
+  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); }, [user]));
 
   const loadChatHistory = async () => {
     if (!user) return;
