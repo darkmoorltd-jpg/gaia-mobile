@@ -13,6 +13,7 @@ export default function AgentLedger() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const userId = useAuth((s) => s.user?.id);
+  const accessToken = useAuth((s) => s.session?.access_token);
   const [rows, setRows] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
@@ -29,7 +30,7 @@ export default function AgentLedger() {
 
   useEffect(() => {
     if (!userId) return;
-    void supabase.realtime.setAuth();
+    if (accessToken) void supabase.realtime.setAuth(accessToken);
     let timer: ReturnType<typeof setTimeout> | null = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
@@ -42,7 +43,7 @@ export default function AgentLedger() {
       if (timer) clearTimeout(timer);
       supabase.removeChannel(channel);
     };
-  }, [userId, load]);
+  }, [userId, accessToken, load]);
 
   const pending = rows.filter((x) => x.status === 'pending').reduce((s, x) => s + Number(x.amount_naira || 0), 0);
   const paid = rows.filter((x) => x.status === 'paid').reduce((s, x) => s + Number(x.amount_naira || 0), 0);
