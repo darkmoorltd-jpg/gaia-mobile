@@ -20,6 +20,10 @@ export interface ScanPayload {
   follow_up_of?: string | null;
   treatment_applied?: any;
   recommendation?: string | null;
+  view_tag?: string | null;
+  growth_stage?: string | null;
+  region_code?: string | null;
+  idempotency_key?: string | null;
 }
 
 async function uploadImage(uri: string, userId: string): Promise<string | null> {
@@ -73,10 +77,10 @@ export async function logScan(payload: ScanPayload): Promise<string | null> {
         on_device: payload.on_device ?? false,
         inference_ms: payload.inference_ms ?? null,
         follow_up_of: payload.follow_up_of ?? null,
-      view_tag: (input as any).view_tag,
-      growth_stage: (input as any).growth_stage,
-      idempotency_key: (input as any).idempotency_key,
-      region_code: (input as any).region_code,
+      view_tag: payload.view_tag ?? null,
+      growth_stage: payload.growth_stage ?? null,
+      idempotency_key: payload.idempotency_key ?? null,
+      region_code: payload.region_code ?? null,
         treatment_applied: payload.treatment_applied ?? null,
         recommendation: payload.recommendation ?? null,
         outcome: payload.follow_up_of ? 'pending' : null,
