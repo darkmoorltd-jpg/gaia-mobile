@@ -95,18 +95,22 @@ export async function logScan(payload: ScanPayload): Promise<string | null> {
     }
     const scanId = data?.id || null;
     if (scanId) {
-      const eventType = payload.type === 'crops' ? 'crop_scan'
-        : payload.type === 'pests' ? 'pest_scan'
-        : payload.type === 'soil' ? 'soil_scan'
-        : payload.type === 'livestock' ? 'livestock_scan'
-        : null;
-      if (eventType) {
+      const scanKind = String(payload.type).toLowerCase();
+      const eventConfig = ['crop', 'crops', 'plant', 'plants'].includes(scanKind)
+        ? { event_type: 'crop_scan' as const, domain: 'crop' as const }
+        : ['pest', 'pests', 'insect', 'insects'].includes(scanKind)
+          ? { event_type: 'pest_scan' as const, domain: 'pest' as const }
+          : ['soil', 'soil_test', 'soil_analysis'].includes(scanKind)
+            ? { event_type: 'soil_scan' as const, domain: 'soil' as const }
+            : ['livestock', 'animal', 'animals', 'veterinary', 'vet'].includes(scanKind)
+              ? { event_type: 'livestock_scan' as const, domain: 'livestock' as const }
+              : ['aquaculture', 'fish', 'fisheries'].includes(scanKind)
+                ? { event_type: 'aquaculture_scan' as const, domain: 'aquaculture' as const }
+                : null;
+      if (eventConfig) {
         // Research capture is independently consent-gated; failure never blocks scan history.
         void captureAgriculturalEvent({
-          event_type: eventType,
-          domain: payload.type === 'crops' ? 'crop'
-            : payload.type === 'pests' ? 'pest'
-            : payload.type === 'soil' ? 'soil' : 'livestock',
+          ...eventConfig,
           source_table: 'scan_history',
           source_record_id: scanId,
           requires_image_consent: true,
