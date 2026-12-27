@@ -1058,7 +1058,7 @@ const styles = StyleSheet.create({
   emptyIcon: { fontSize: 38, marginBottom: 10 },
   emptyTitle: { fontSize: 16, fontWeight: '800', color: C.ink, marginBottom: 6, textAlign: 'center' },
   emptySub: { fontSize: 12, color: C.inkMuted, textAlign: 'center', lineHeight: 18 },
-  loadingOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(11, 58, 35, 0.72)', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  loadingOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(11, 58, 35, 0.72)', alignItems: 'center', justifyContent: 'center', gap: 10 },
   loadingOverlayText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
   detectionOverlay: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: 'rgba(16, 36, 25, 0.78)', borderRadius: 14, padding: 12 },
   detectionLabel: { fontSize: 9, fontWeight: '800', color: '#7CFFBE', letterSpacing: 1 },
