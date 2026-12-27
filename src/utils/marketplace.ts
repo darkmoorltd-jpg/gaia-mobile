@@ -63,6 +63,8 @@ export async function fetchListingById(id: number | string): Promise<Listing | n
       .from('marketplace_listings')
       .select('*')
       .eq('id', id)
+      .eq('approval_status', 'approved')
+      .eq('sold', false)
       .maybeSingle();
     return (data as Listing) || null;
   } catch { return null; }
@@ -119,7 +121,8 @@ export async function createListing(
 }
 
 export async function deleteListing(id: number) {
-  await supabase.from('marketplace_listings').delete().eq('id', id);
+  const { error } = await supabase.from('marketplace_listings').delete().eq('id', id);
+  if (error) throw new Error(error.message);
 }
 
 export async function fetchSellerListings(sellerId: string): Promise<Listing[]> {
@@ -134,24 +137,28 @@ export async function fetchSellerListings(sellerId: string): Promise<Listing[]> 
 }
 
 export async function addToCart(buyerId: string, listingId: number, quantity: number = 1) {
+  if (!Number.isInteger(quantity) || quantity < 1) throw new Error('Quantity must be at least one.');
+  const { data: listing, error: listingError } = await supabase.from('marketplace_listings').select('id,quantity,approval_status,sold').eq('id', listingId).maybeSingle();
+  if (listingError) throw new Error(listingError.message);
+  if (!listing || listing.approval_status !== 'approved' || listing.sold || listing.quantity < quantity) throw new Error('This listing is unavailable or has insufficient stock.');
   try {
-    const { data: existing } = await supabase
+    const { data: existing, error: existingError } = await supabase
       .from('marketplace_carts')
       .select('*')
       .eq('buyer_id', buyerId)
       .eq('listing_id', listingId)
       .maybeSingle();
+    if (existingError) throw new Error(existingError.message);
     if (existing) {
-      await supabase
-        .from('marketplace_carts')
-        .update({ quantity: existing.quantity + quantity })
-        .eq('id', existing.id);
+      const nextQty = Number(existing.quantity) + quantity;
+      if (nextQty > Number(listing.quantity)) throw new Error('Requested quantity exceeds available stock.');
+      const { error } = await supabase.from('marketplace_carts').update({ quantity: nextQty }).eq('id', existing.id).eq('buyer_id', buyerId);
+      if (error) throw new Error(error.message);
     } else {
-      await supabase
-        .from('marketplace_carts')
-        .insert({ buyer_id: buyerId, listing_id: listingId, quantity });
+      const { error } = await supabase.from('marketplace_carts').insert({ buyer_id: buyerId, listing_id: listingId, quantity });
+      if (error) throw new Error(error.message);
     }
-  } catch {}
+  } catch (error) { throw error; }
 }
 
 export async function fetchCart(buyerId: string): Promise<any[]> {
@@ -165,7 +172,7 @@ export async function fetchCart(buyerId: string): Promise<any[]> {
     const { data: listings } = await supabase
       .from('marketplace_listings')
       .select('*')
-      .in('id', ids);
+      .in('id', ids).eq('approval_status', 'approved').eq('sold', false);
     const map: any = {};
     (listings || []).forEach((l: any) => { map[l.id] = l; });
     return data.map((c: any) => ({ ...c, listing: map[c.listing_id] || null }));
@@ -173,19 +180,21 @@ export async function fetchCart(buyerId: string): Promise<any[]> {
 }
 
 export async function updateCartQty(cartId: number, quantity: number) {
+  if (!Number.isInteger(quantity)) throw new Error('Quantity must be a whole number.');
   try {
     if (quantity <= 0) {
-      await supabase.from('marketplace_carts').delete().eq('id', cartId);
+      const { error } = await supabase.from('marketplace_carts').delete().eq('id', cartId);
+      if (error) throw new Error(error.message);
     } else {
-      await supabase.from('marketplace_carts').update({ quantity }).eq('id', cartId);
+      const { error } = await supabase.from('marketplace_carts').update({ quantity }).eq('id', cartId);
+      if (error) throw new Error(error.message);
     }
-  } catch {}
+  } catch (error) { throw error; }
 }
 
 export async function clearCart(buyerId: string) {
-  try {
-    await supabase.from('marketplace_carts').delete().eq('buyer_id', buyerId);
-  } catch {}
+  const { error } = await supabase.from('marketplace_carts').delete().eq('buyer_id', buyerId);
+  if (error) throw new Error(error.message);
 }
 
 export function makeOrderRef(): string {
@@ -306,12 +315,12 @@ export async function payOrderFromWallet(orderRef: string, pin: string) {
 }
 
 export async function releaseEscrow(orderId: string | number) {
-  const { data, error } = await supabase.rpc('release_marketplace_escrow', {
-    p_order_id: String(orderId),
+  const { data, error } = await supabase.rpc('marketplace_release_escrow_v2', {
+    p_order_id: Number(orderId),
   });
   if (error) throw new Error(error.message);
-  if (!data?.ok) throw new Error(data?.reason || 'Release failed');
-  return data as { seller_credited: number; commission: number };
+  if (!data?.ok) throw new Error(data?.reason || 'Escrow release failed');
+  return data as { seller_credited: number; platform_fee: number; already_released?: boolean };
 }
 
 export async function placeMarketplaceOrder(
@@ -320,19 +329,26 @@ export async function placeMarketplaceOrder(
   deliveryPhone: string,
   deliveryAddress: string,
   deliveryMethod: 'home' | 'pickup',
-): Promise<{ reference: string; total: number; order_ids: string[] }> {
-  const { data, error } = await supabase.rpc('place_marketplace_order', {
+  pin: string,
+  idempotencyKey: string,
+): Promise<{ reference: string; total: number; order_ids: number[]; already_processed?: boolean }> {
+  const { data, error } = await supabase.rpc('marketplace_checkout_v2', {
     p_items: items,
     p_delivery_name: deliveryName,
     p_delivery_phone: deliveryPhone,
     p_delivery_address: deliveryAddress,
     p_delivery_method: deliveryMethod,
+    p_pin: pin,
+    p_idempotency_key: idempotencyKey,
   });
   if (error) throw new Error(error.message);
-  if (!data?.ok) throw new Error('Order failed');
+  if (!data?.ok) {
+    const failure: any = new Error(data?.message || 'Marketplace checkout failed.');
+    failure.code = data?.code || 'CHECKOUT_FAILED';
+    throw failure;
+  }
   return data;
 }
-
 // Convenience wrapper used by confirmation flows.
 export async function confirmDelivery(orderId: string | number) {
   return releaseEscrow(orderId);
