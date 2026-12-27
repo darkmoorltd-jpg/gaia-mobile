@@ -61,7 +61,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: "literature_worker_not_configured", required_secrets: ["GAIA_LITERATURE_EXTRACTOR_URL","GAIA_LITERATURE_EXTRACTOR_KEY"] }, 503);
   }
   const bearer = req.headers.get("authorization") ?? "";
-  const token = bearer.replace(/^Bearer\\s+/i, "");
+  const token = bearer.replace(/^Bearer\s+/i, "");
   if (!token || token === bearer) return json({ error: "unauthorized" }, 401);
   const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: authData, error: authError } = await supabase.auth.getUser(token);
