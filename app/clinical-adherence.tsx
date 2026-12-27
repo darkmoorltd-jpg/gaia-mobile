@@ -58,6 +58,7 @@ export default function ClinicalAdherence() {
     const n=Number(index);
     if (!Number.isInteger(n) || n<0 || n>=tasks.length) { Alert.alert('Invalid intervention','Choose a valid intervention index.'); return; }
     if (cadence==='weekly' && (weekday<0 || weekday>6)) return;
+    if (cadence!=='once' && !endsOn.trim()) { Alert.alert('End date required','Recurring daily and weekly tasks must have a defined end date.'); return; }
     setSaving(true);
     try {
       await request('/clinical/staff/care-plans/'+encodeURIComponent(String(params.planId))+'/adherence-tasks','POST',{
@@ -106,7 +107,7 @@ export default function ClinicalAdherence() {
           <View style={styles.row}>{(['daily','weekly','once'] as const).map(v=><Pressable key={v} onPress={()=>setCadence(v)} style={[styles.pill,cadence===v&&styles.pillOn]}><Text style={[styles.pillText,cadence===v&&styles.pillTextOn]}>{v.toUpperCase()}</Text></Pressable>)}</View>
           {cadence==='weekly'?<View style={styles.row}>{WEEKDAYS.map((v,i)=><Pressable key={v} onPress={()=>setWeekday(i)} style={[styles.pill,weekday===i&&styles.pillOn]}><Text style={[styles.pillText,weekday===i&&styles.pillTextOn]}>{v.slice(0,3)}</Text></Pressable>)}</View>:null}
           <TextInput value={startsOn} onChangeText={setStartsOn} placeholder="Start date YYYY-MM-DD" placeholderTextColor="#788a82" style={styles.input}/>
-          <TextInput value={endsOn} onChangeText={setEndsOn} placeholder="End date YYYY-MM-DD (optional)" placeholderTextColor="#788a82" style={styles.input}/>
+          <TextInput value={endsOn} onChangeText={setEndsOn} placeholder={cadence==='once'?"End date YYYY-MM-DD (optional)":"End date YYYY-MM-DD (required)"} placeholderTextColor="#788a82" style={styles.input}/>
           <Pressable disabled={saving} onPress={()=>createTask(tasks[Number(index)])} style={styles.cta}>{saving?<ActivityIndicator color="#04120c"/>:<Text style={styles.ctaText}>SCHEDULE PATIENT TASK</Text>}</Pressable>
           <Text style={styles.disclaimer}>Only schedule tasks that accurately reflect the clinician-approved intervention. Frequency is a scheduling instruction, not a clinical recommendation.</Text>
         </View>
