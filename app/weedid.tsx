@@ -369,10 +369,12 @@ export default function WeedIDScreen() {
           mimeType: 'image/jpeg',
           headers: { Authorization: 'Bearer ' + token },
           parameters: {
-            crop_verification_id: cropVerificationId || '',
-            crop_key: cropName,
-            latitude: locationInfo?.latitude != null ? String(locationInfo.latitude) : '',
-            longitude: locationInfo?.longitude != null ? String(locationInfo.longitude) : '',
+            crop_verification_id: cropVerificationId,
+            crop_key: cropScientific || cropName,
+            ...(locationInfo ? {
+              latitude: String(locationInfo.latitude),
+              longitude: String(locationInfo.longitude),
+            } : {}),
           },
         }
       );
@@ -402,11 +404,15 @@ export default function WeedIDScreen() {
           raw.top_species_label || plantnetTop.scientific_name,
         top: raw.top || (topLabel ? {
           label: topLabel,
-          confidence: raw.confidence ?? plantnetTop.confidence ?? plantnetTop.score,
+          confidence: raw.confidence ?? (typeof plantnetTop.confidence === 'number'
+            ? plantnetTop.confidence * 100
+            : typeof plantnetTop.score === 'number' ? plantnetTop.score * 100 : undefined),
         } : undefined),
         predictions: raw.predictions || (topLabel ? [{
           label: topLabel,
-          confidence: raw.confidence ?? plantnetTop.confidence ?? plantnetTop.score,
+          confidence: raw.confidence ?? (typeof plantnetTop.confidence === 'number'
+            ? plantnetTop.confidence * 100
+            : typeof plantnetTop.score === 'number' ? plantnetTop.score * 100 : undefined),
         }] : []),
         recommendations: raw.recommendations || raw.management,
       };
