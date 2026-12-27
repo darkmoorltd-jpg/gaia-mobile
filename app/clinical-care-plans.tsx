@@ -62,14 +62,12 @@ export default function ClinicalCarePlans() {
       });
       setTitle(''); setContext(''); setGoal(''); setInstruction(''); setReviewDate('');
       await load();
-      Alert.alert('Draft created', 'The plan is a draft. Review it, then submit it for patient acceptance.');
-      if (result.care_plan?.id) await request('/clinical/staff/care-plans/' + result.care_plan.id + '/submit', 'POST');
-      await load();
+      Alert.alert('Draft created', 'Review the draft below. Submit it only after confirming the contents with the patient.');
     } catch (e: any) { Alert.alert('Could not create care plan', e.message || 'Try again.'); }
     finally { setSaving(false); }
   };
 
-  const staffAction = async (id: string, action: 'activate' | 'complete') => {
+  const staffAction = async (id: string, action: 'submit' | 'activate' | 'complete') => {
     setSaving(true);
     try { await request('/clinical/staff/care-plans/' + id + '/' + action, 'POST'); await load(); }
     catch (e: any) { Alert.alert('Action unavailable', e.message || 'Try again.'); }
@@ -104,7 +102,7 @@ export default function ClinicalCarePlans() {
         <TextInput value={goal} onChangeText={setGoal} placeholder="Patient goal" placeholderTextColor="#788a82" multiline style={styles.input} />
         <TextInput value={instruction} onChangeText={setInstruction} placeholder="Nutrition intervention / instruction" placeholderTextColor="#788a82" multiline style={[styles.input,styles.multiline]} />
         <TextInput value={reviewDate} onChangeText={setReviewDate} placeholder="Review date YYYY-MM-DD (optional)" placeholderTextColor="#788a82" style={styles.input} />
-        <Pressable disabled={saving} onPress={createPlan} style={styles.cta}>{saving ? <ActivityIndicator color="#04120c" /> : <Text style={styles.ctaText}>CREATE & SUBMIT FOR PATIENT REVIEW</Text>}</Pressable>
+        <Pressable disabled={saving} onPress={createPlan} style={styles.cta}>{saving ? <ActivityIndicator color="#04120c" /> : <Text style={styles.ctaText}>CREATE DRAFT</Text>}</Pressable>
         <Text style={styles.disclaimer}>Only qualified, authorized clinicians should create or approve clinical plans. AI-generated suggestions are not clinician-approved care.</Text>
       </View> : null}
 
@@ -127,6 +125,7 @@ export default function ClinicalCarePlans() {
             <Pressable disabled={saving} onPress={() => patientAction(plan.id,'request_changes')} style={styles.secondary}><Text style={styles.secondaryText}>REQUEST CHANGES</Text></Pressable>
           </View>
         </> : null}
+        {staffMode && plan.status === 'draft' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'submit')} style={styles.cta}><Text style={styles.ctaText}>SUBMIT FOR PATIENT ACCEPTANCE</Text></Pressable> : null}
         {staffMode && plan.status === 'accepted' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'activate')} style={styles.cta}><Text style={styles.ctaText}>CLINICIAN ACTIVATE</Text></Pressable> : null}
         {staffMode && plan.status === 'active' ? <Pressable disabled={saving} onPress={() => staffAction(plan.id,'complete')} style={styles.secondary}><Text style={styles.secondaryText}>MARK COMPLETED</Text></Pressable> : null}
       </View>)}
