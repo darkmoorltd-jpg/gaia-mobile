@@ -32,22 +32,44 @@ export async function getMarketplaceCheckoutKey(
   },
 ): Promise<string> {
   if (!userId) throw new Error('Sign in before checkout.');
+  if (!['home', 'pickup'].includes(payload.deliveryMethod)) throw new Error('Invalid delivery method.');
+  const totals = new Map<number, number>();
+  if (!Array.isArray(payload.items) || payload.items.length < 1 || payload.items.length > 50) {
+    throw new Error('Checkout must contain between 1 and 50 products.');
+  }
+  for (const item of payload.items) {
+    const listingId = Number(item?.listing_id);
+    const quantity = Number(item?.quantity);
+    if (!Number.isSafeInteger(listingId) || listingId <= 0 ||
+        !Number.isSafeInteger(quantity) || quantity <= 0 || quantity > 100000) {
+      throw new Error('Checkout contains an invalid product or quantity.');
+    }
+    const next = (totals.get(listingId) || 0) + quantity;
+    if (!Number.isSafeInteger(next)) throw new Error('Checkout quantity is too large.');
+    totals.set(listingId, next);
+  }
   const normalized = {
-    items: [...payload.items].sort((a, b) => a.listing_id - b.listing_id),
+    items: [...totals.entries()].map(([listing_id, quantity]) => ({ listing_id, quantity }))
+      .sort((a, b) => a.listing_id - b.listing_id),
     deliveryName: payload.deliveryName.trim(),
     deliveryPhone: payload.deliveryPhone.trim(),
     deliveryAddress: payload.deliveryAddress.trim(),
     deliveryMethod: payload.deliveryMethod,
   };
+  if (normalized.deliveryName.length < 2 || normalized.deliveryPhone.length < 7 ||
+      (normalized.deliveryMethod === 'home' && normalized.deliveryAddress.length < 5)) {
+    throw new Error('Enter valid delivery details before checkout.');
+  }
   const fingerprint = checkoutFingerprint(normalized);
   const storageKey = CHECKOUT_KEY_PREFIX + userId;
   const raw = await SecureStore.getItemAsync(storageKey);
   if (raw) {
     try {
       const saved = JSON.parse(raw);
-      if (saved?.fingerprint === fingerprint && typeof saved?.key === 'string') return saved.key;
+      if (saved?.fingerprint === fingerprint && typeof saved?.key === 'string' &&
+          /^[A-Za-z0-9_-]{16,100}$/.test(saved.key)) return saved.key;
     } catch {
-      // Replace malformed local metadata with a fresh key; the server remains authoritative.
+      // Replace malformed local metadata; the server remains authoritative.
     }
   }
   const key = 'MKT_' + userId.replace(/-/g, '') + '_' +
