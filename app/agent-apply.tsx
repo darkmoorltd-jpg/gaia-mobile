@@ -93,8 +93,12 @@ export default function AgentApply() {
     try {
       // 1. Create the auth account so they can log in as a normal user
       const signUp = await supabase.auth.signUp({ email: email.trim().toLowerCase(), password });
-      if (signUp.error && !signUp.error.message.toLowerCase().includes('already')) {
-        Alert.alert('Signup failed', signUp.error.message); setBusy(false); return;
+      if (signUp.error) {
+        throw new Error(
+          signUp.error.message.toLowerCase().includes('already')
+            ? 'An account may already exist for this email. Sign in to that account or use account recovery; do not continue with a new agent application.'
+            : signUp.error.message
+        );
       }
 
       // 2. Upload docs
