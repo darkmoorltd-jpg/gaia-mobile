@@ -63,8 +63,8 @@ export async function setAgriculturalDataConsent(input: {
 }
 
 /**
- * Writes only minimized, structured observations. Never pass raw chat transcripts,
- * names, phone numbers, identity documents, exact GPS, or image URLs in payload.
+ * Writes consent-gated observations. Callers must minimize payloads and must never
+ * include identity documents, exact GPS, account identifiers, or image URLs.
  */
 export async function captureAgriculturalEvent(input: AgriculturalEventInput): Promise<boolean> {
   try {
