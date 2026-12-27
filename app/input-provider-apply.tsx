@@ -382,7 +382,7 @@ export default function InputProviderApply() {
 
   // ── THE FORM ──
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'iOS' ? 'padding' : undefined} style={styles.container}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>{isResubmitting ? 'Resubmit Documents' : 'Sell Farm Inputs'}</Text>
