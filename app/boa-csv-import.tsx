@@ -115,7 +115,7 @@ export default function BoaCsvImport() {
         <View style={styles.infoBox}>
           <Text style={styles.infoTitle}>REQUIRED COLUMNS</Text>
           <Text style={styles.infoText}>{HEADERS.join(', ')}</Text>
-          <Text style={styles.infoText} style={{ marginTop: 8 }}>
+          <Text style={[styles.infoText, { marginTop: 8 }]}>
             Only <Text style={{ fontWeight: '900', color: palette.neon }}>email</Text> is required. Others default to safe values.
             Borrowers must already have GAIA accounts.
           </Text>
