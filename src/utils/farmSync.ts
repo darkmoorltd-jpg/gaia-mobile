@@ -119,7 +119,7 @@ export function syncPendingFarms(): Promise<number> {
         break;
       }
     }
-    if (await requireUserId() === userId) await writeQueue(userId, remaining);
+    // This key is permanently scoped to the original user, so it is safe to persist\n    // even if the active session changed while the network request was in flight.\n    await writeQueue(userId, remaining);
     const legacy = await AsyncStorage.getItem(LEGACY_QUEUE_KEY);
     if (legacy && __DEV__) console.warn('[farm-sync] legacy unscoped queue retained for controlled recovery');
     console.log('[farm-sync] account queue synced; remaining:', remaining.length);
