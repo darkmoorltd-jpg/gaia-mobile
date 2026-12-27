@@ -6,6 +6,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme, spacing, radius } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { fetchCart, updateCartQty, naira } from 'src/utils/marketplace';
+import { supabase } from 'src/api/supabase';
 
 export default function Cart() {
   const router = useRouter();
@@ -14,12 +15,17 @@ export default function Cart() {
   const styles = createStyles(palette);
   const [items, setItems] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
+  const [deliveryFee, setDeliveryFee] = useState(2500);
 
   const load = useCallback(async () => {
     if (!user) return;
     setBusy(true);
-    const rows = await fetchCart(user.id);
+    const [rows, config] = await Promise.all([
+      fetchCart(user.id),
+      supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).maybeSingle(),
+    ]);
     setItems(rows);
+    if (config.data?.delivery_fee != null) setDeliveryFee(Number(config.data.delivery_fee));
     setBusy(false);
   }, [user]);
 
@@ -35,7 +41,8 @@ export default function Cart() {
   };
 
   const subtotal = items.reduce((a, it) => a + Number((it.listing && it.listing.price) || 0) * it.quantity, 0);
-  const delivery = subtotal > 0 ? 2500 : 0;
+  const sellerCount = new Set(items.map((it: any) => it.listing?.seller_id).filter(Boolean)).size;
+  const delivery = subtotal > 0 ? deliveryFee * Math.max(1, sellerCount) : 0;
   const total = subtotal + delivery;
 
   return (
