@@ -56,6 +56,8 @@ export default function AgentRegister() {
   const [bvn, setBvn] = useState('');
   const [idType, setIdType] = useState('National ID');
   const [idNumber, setIdNumber] = useState('');
+  const [idOcrBusy, setIdOcrBusy] = useState(false);
+  const [idOcrResult, setIdOcrResult] = useState<any>(null);
 
   // Photos
   const [portraitPhoto, setPortraitPhoto] = useState<string | null>(null);
@@ -80,6 +82,75 @@ export default function AgentRegister() {
   const pickPhoto = async (setter: (v: string) => void) => {
     const r = await ImagePicker.launchCameraAsync({ quality: 0.7, allowsEditing: true });
     if (!r.canceled) setter(r.assets[0].uri);
+  };
+
+  const scanIdentityDocument = async () => {
+    if (!idPhoto) return Alert.alert('Document required', 'Capture the government identity document first.');
+    if (!fullName.trim() || !dob.trim()) {
+      return Alert.alert('Missing details', 'Enter the farmer’s full name and date of birth before running the document comparison.');
+    }
+
+    const documentTypeMap: Record<string, string> = {
+      'National ID': 'nin_slip',
+      'NIN Slip': 'nin_slip',
+      'BVN Document': 'bvn_document',
+      'License': 'drivers_licence',
+      'Passport': 'international_passport',
+      'Voter Card': 'voters_card',
+    };
+    const documentType = documentTypeMap[idType];
+    if (!documentType) return Alert.alert('Unsupported document', 'Select a supported identity document type.');
+
+    const expectedNumber = documentType === 'nin_slip' ? nin
+      : documentType === 'bvn_document' ? bvn
+      : idNumber;
+    if (['nin_slip', 'bvn_document'].includes(documentType) &&
+        (!expectedNumber || !/^\d{11}$/.test(expectedNumber))) {
+      return Alert.alert('Identity number required', 'Enter the matching 11-digit identity number before scanning.');
+    }
+
+    setIdOcrBusy(true);
+    setIdOcrResult(null);
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+
+      const extension = (idPhoto.split('.').pop() || 'jpg').split('?')[0].toLowerCase();
+      const mime = extension === 'png' ? 'image/png' : extension === 'webp' ? 'image/webp' : 'image/jpeg';
+      const form = new FormData();
+      form.append('document_type', documentType);
+      form.append('expected_number', expectedNumber || '');
+      form.append('expected_full_name', fullName.trim());
+      form.append('expected_date_of_birth', dob.trim());
+      form.append('image', {
+        uri: idPhoto,
+        name: 'identity-document.' + (mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg'),
+        type: mime,
+      } as any);
+
+      const response = await fetch(API_BASE + '/identity-document/ocr', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token },
+        body: form,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.detail || 'Identity document scan failed.');
+      if (result?.ok !== true || !result?.status) throw new Error('The identity service returned an invalid response.');
+
+      setIdOcrResult(result);
+      if (result.status === 'matched') {
+        Alert.alert('Document comparison passed', 'The visible document details match the information entered. Official identity verification is still required.');
+      } else if (result.status === 'mismatch') {
+        Alert.alert('Identity mismatch', 'The document details do not match the entered information. Correct the details or send the case for manual review.');
+      } else {
+        Alert.alert('Manual review required', 'The document could not be confidently matched. Retake a clearer image or request an authorised manual review.');
+      }
+    } catch (error: any) {
+      Alert.alert('Document scan failed', error?.message || 'Please try again.');
+    } finally {
+      setIdOcrBusy(false);
+    }
   };
 
   const uploadPhoto = async (uri: string, farmerId: string, folder: string): Promise<string | null> => {
@@ -181,6 +252,7 @@ export default function AgentRegister() {
     if (!stateName.trim() || !lga.trim()) return Alert.alert('Missing', 'State and LGA required.');
     if (!/^\\d{11}$/.test(nin)) return Alert.alert('NIN', 'Enter an 11-digit NIN.');
     if (!ninVerified) return Alert.alert('NIN verification required', 'Verify the farmer’s NIN before creating the farmer account.');
+    if (idOcrResult?.status === 'mismatch') return Alert.alert('Identity mismatch', 'Resolve the document mismatch before submitting this farmer registration.');
     if (bvn && !/^\\d{11}$/.test(bvn)) return Alert.alert('BVN', 'BVN must contain exactly 11 digits.');
     if (!portraitPhoto) return Alert.alert('Required', 'Farmer portrait required.');
     if (!idPhoto) return Alert.alert('Required', 'Government ID photo required.');
@@ -384,8 +456,8 @@ export default function AgentRegister() {
 
         <Text style={styles.label}>ID TYPE</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12, marginBottom: 8 }}>
-          {['National ID','License','Passport','Voter Card','NIN Slip'].map(t => (
-            <Pressable key={t} onPress={() => setIdType(t)}
+          {['National ID','NIN Slip','BVN Document','License','Passport','Voter Card'].map(t => (
+            <Pressable key={t} onPress={() => { setIdType(t); setIdOcrResult(null); }}
               style={[styles.chip, idType === t && styles.chipOn]}>
               <Text style={[styles.chipTxt, idType === t && styles.chipTxtOn]}>{t}</Text>
             </Pressable>
@@ -409,6 +481,23 @@ export default function AgentRegister() {
           {idPhoto ? <Image source={{ uri: idPhoto }} style={{ width: '100%', height: 140, borderRadius: 10 }} />
             : <Text style={styles.photoTxt}>📸 TAKE ID DOCUMENT</Text>}
         </Pressable>
+
+        <Pressable onPress={scanIdentityDocument} disabled={!idPhoto || idOcrBusy}
+          style={[styles.photoBtn, { minHeight: 48, marginTop: 8, borderColor: '#00ff88', opacity: !idPhoto || idOcrBusy ? 0.55 : 1 }]}>
+          {idOcrBusy ? <ActivityIndicator color="#00ff88" /> :
+            <Text style={styles.photoTxt}>✦ SCAN & COMPARE ID WITH GAIA</Text>}
+        </Pressable>
+        {idOcrResult ? (
+          <View style={{ padding: 12, marginTop: 8, marginBottom: 12, borderRadius: 10, backgroundColor: '#151515', borderWidth: 1, borderColor: idOcrResult.status === 'matched' ? '#00ff88' : idOcrResult.status === 'mismatch' ? '#ff5555' : '#d6a84b' }}>
+            <Text style={{ color: idOcrResult.status === 'matched' ? '#00ff88' : idOcrResult.status === 'mismatch' ? '#ff7777' : '#e6c16a', fontWeight: '900' }}>
+              {idOcrResult.status === 'matched' ? 'DOCUMENT MATCHED' : idOcrResult.status === 'mismatch' ? 'IDENTITY MISMATCH' : 'MANUAL REVIEW REQUIRED'}
+            </Text>
+            <Text style={{ color: '#ddd', marginTop: 6 }}>Name: {idOcrResult.extracted?.full_name || 'Not readable'}</Text>
+            <Text style={{ color: '#ddd' }}>Date of birth: {idOcrResult.extracted?.date_of_birth || 'Not readable'}</Text>
+            <Text style={{ color: '#ddd' }}>Document number: {idOcrResult.extracted?.identity_number_masked || 'Not readable'}</Text>
+            <Text style={{ color: '#999', marginTop: 6, fontSize: 11 }}>{idOcrResult.message}</Text>
+          </View>
+        ) : null}
 
         <Text style={styles.label}>SELFIE WITH ID *</Text>
         <Pressable onPress={() => pickPhoto(setSelfie)}
