@@ -232,7 +232,14 @@ export default function ResearchCommandCentre() {
       Alert.alert('Extraction request failed', requestError.message);
       return;
     }
-    Alert.alert('Literature extraction queued', 'The secure worker will process this verified publication when the extraction provider is configured and available.');
+    const { data: workerData, error: workerError } = await supabase.functions.invoke('gaia-literature-worker', { body: {} });
+    if (workerError) {
+      Alert.alert('Extraction queued — worker not ready', 'The job is safely queued, but the extraction worker could not run. Check the configured extraction service and worker logs. ' + workerError.message);
+    } else if (workerData?.processed) {
+      Alert.alert('Literature processing started', 'The worker processed the document and saved ' + (workerData.claims_saved ?? 0) + ' machine-extracted claims. Every claim still requires researcher review.');
+    } else {
+      Alert.alert('Literature extraction queued', 'The job is queued. No worker job was claimed in this run.');
+    }
     await load();
   };
 
