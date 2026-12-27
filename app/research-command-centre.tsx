@@ -67,6 +67,7 @@ export default function ResearchCommandCentre() {
   const [claimConfidence, setClaimConfidence] = useState('');
   const [submittingClaim, setSubmittingClaim] = useState(false);
   const [claimReviewReasons, setClaimReviewReasons] = useState<Record<string,string>>({});
+  const [literatureJobs, setLiteratureJobs] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -107,21 +108,25 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
+        supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
       if (claimsError) setError(claimsError.message);
+      if (jobsError) setError(jobsError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
+      setLiteratureJobs(jobs || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
       setResearchClaims([]);
+      setLiteratureJobs([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -218,6 +223,16 @@ export default function ResearchCommandCentre() {
     if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
     setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote(''); setSelectedSourceIds([]);
     Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const requestLiteratureExtraction = async (sourceId:string) => {
+    const { data, error: requestError } = await supabase.rpc('gaia_researcher_request_literature_extraction', { p_source_id: sourceId });
+    if (requestError) {
+      Alert.alert('Extraction request failed', requestError.message);
+      return;
+    }
+    Alert.alert('Literature extraction queued', 'The secure worker will process this verified publication when the extraction provider is configured and available.');
     await load();
   };
 
@@ -497,6 +512,7 @@ export default function ResearchCommandCentre() {
                 {item.canonical_url ? <Text style={styles.small}>{item.canonical_url}</Text> : null}
                 {item.description ? <Text style={styles.body}>{item.description}</Text> : null}
                 <Action label="OPEN DOCUMENT (5-MINUTE LINK)" onPress={()=>openEvidenceFile(item)} styles={styles} secondary/>
+                {item.verification_status==='verified' && item.asset_status==='available' ? <Action label="QUEUE AI LITERATURE EXTRACTION" onPress={()=>requestLiteratureExtraction(item.source_id)} styles={styles} secondary/> : null}
                 {isResearchAdmin && item.verification_status==='pending' ? (
                   <>
                     <Field label="Verification rationale" value={evidenceReviewReasons[item.source_id] || ''} onChangeText={(v:string)=>setEvidenceReviewReasons(old=>({...old,[item.source_id]:v}))} multiline styles={styles}/>
@@ -506,6 +522,16 @@ export default function ResearchCommandCentre() {
                     </View>
                   </>
                 ) : null}
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Automated Literature Processing Queue</Text>
+            {literatureJobs.length===0 ? <Text style={styles.empty}>No literature extraction jobs requested yet.</Text> : literatureJobs.map((job:any)=>(
+              <View key={job.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{job.source_title}</Text><Badge label={job.status} styles={styles}/></View>
+                <Text style={styles.muted}>Attempts: {job.attempts} · Extracted claims: {job.extracted_claim_count}</Text>
+                {job.error_code ? <Text style={styles.small}>Last error: {job.error_code}</Text> : null}
+                <Text style={styles.small}>Submitted: {new Date(job.created_at).toLocaleString()}</Text>
               </View>
             ))}
 
