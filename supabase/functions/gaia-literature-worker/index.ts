@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://darkmoor.ai",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-gaia-literature-worker-secret",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const ALLOWED_DOMAINS = new Set(["crop","pest","soil","livestock","aquaculture","agronomy","veterinary","climate","economics","farm_operations"]);
@@ -11,12 +11,6 @@ const ALLOWED_TYPES = new Set(["observation","association","causal_finding","rec
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-}
-function constantTimeEqual(a: string, b: string): boolean {
-  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
-  let diff = x.length ^ y.length;
-  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
-  return diff === 0;
 }
 function cleanText(v: unknown, max: number): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -59,17 +53,24 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  const workerSecret = Deno.env.get("GAIA_LITERATURE_WORKER_SECRET");
   const extractorUrl = Deno.env.get("GAIA_LITERATURE_EXTRACTOR_URL");
   const extractorKey = Deno.env.get("GAIA_LITERATURE_EXTRACTOR_KEY");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!workerSecret || !extractorUrl || !extractorKey || !supabaseUrl || !serviceKey) {
-    return json({ error: "literature_worker_not_configured", required_secrets: ["GAIA_LITERATURE_WORKER_SECRET","GAIA_LITERATURE_EXTRACTOR_URL","GAIA_LITERATURE_EXTRACTOR_KEY"] }, 503);
+  if (!extractorUrl || !extractorKey || !supabaseUrl || !serviceKey) {
+    return json({ error: "literature_worker_not_configured", required_secrets: ["GAIA_LITERATURE_EXTRACTOR_URL","GAIA_LITERATURE_EXTRACTOR_KEY"] }, 503);
   }
-  if (!constantTimeEqual(req.headers.get("x-gaia-literature-worker-secret") ?? "", workerSecret)) return json({ error: "unauthorized" }, 401);
-
+  const bearer = req.headers.get("authorization") ?? "";
+  const token = bearer.replace(/^Bearer\\s+/i, "");
+  if (!token || token === bearer) return json({ error: "unauthorized" }, 401);
   const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: authData, error: authError } = await supabase.auth.getUser(token);
+  if (authError || !authData.user) return json({ error: "unauthorized" }, 401);
+  const { data: membership, error: membershipError } = await supabase
+    .schema("gaia_intelligence").from("researcher_memberships")
+    .select("id").eq("auth_user_id", authData.user.id)
+    .eq("active", true).eq("credential_status", "verified").maybeSingle();
+  if (membershipError || !membership) return json({ error: "verified_researcher_required" }, 403);
   const workerId = `literature-${crypto.randomUUID()}`;
   const claimed = await supabase.rpc("gaia_worker_claim_literature_job", { p_worker_id: workerId });
   if (claimed.error) {
