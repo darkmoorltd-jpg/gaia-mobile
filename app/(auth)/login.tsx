@@ -296,7 +296,7 @@ export default function Login() {
 
   return (
     <View style={styles.root}>
-      <LinearGradient colors={['#ECFDF5', '#D1FAE5', '#ECFDF5']} style={StyleSheet.absoluteFillObject} />
+      <LinearGradient colors={['#ECFDF5', '#D1FAE5', '#ECFDF5']} style={StyleSheet.absoluteFill} />
       <Animated.View style={[styles.glowHalo, { opacity: glowOpacity, transform: [{ scale: glowScale }] }]} />
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
