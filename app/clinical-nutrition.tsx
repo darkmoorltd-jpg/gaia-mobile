@@ -37,7 +37,7 @@ export default function ClinicalNutrition() {
   // Chat
   const [messages, setMessages] = useState<{role: string, content: string}[]>([]);
   const [input, setInput] = useState('');
-  const [chatBusy, setChatBusy] = useState(false);
+  const [chatBusy, setChatBusy] = useState(false);\n  const [patientContext, setPatientContext] = useState<any>(null);\n  const [contextLoading, setContextLoading] = useState(false);
 
   const load = async () => {
     if (!user) return;
@@ -54,7 +54,27 @@ export default function ClinicalNutrition() {
     setLoading(false);
   };
 
-  useFocusEffect(React.useCallback(() => { load(); }, [user]));
+  useFocusEffect(React.useCallback(() => { load(); loadPatientContext(); }, [user]));
+
+  const loadPatientContext = async () => {
+    if (!user) return;
+    setContextLoading(true);
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) return;
+      const res = await fetch(API_BASE + '/clinical/context', {
+        method: 'GET',
+        headers: { Authorization: 'Bearer ' + token },
+      });
+      if (!res.ok) throw new Error('Context unavailable');
+      setPatientContext(await res.json());
+    } catch {
+      console.warn('Dr. Vinc patient context could not be loaded');
+    } finally {
+      setContextLoading(false);
+    }
+  };
 
   const loadChatHistory = async () => {
     if (!user) return;
@@ -220,6 +240,33 @@ export default function ClinicalNutrition() {
         <ScrollView contentContainerStyle={styles.scroll}>
           <View style={{ padding: 10, backgroundColor: '#fef2f2', borderRadius: 8, marginBottom: 16, borderWidth: 1, borderColor: '#fecaca' }}>
             <Text style={{ fontSize: 10, color: '#b91c1c', textAlign: 'center', fontWeight: '600' }}>⚕️ Dr. Vinc is an AI. Consult your physician for medical decisions.</Text>
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.sectionLabel}>PATIENT CONTEXT & HEALTH TIMELINE</Text>
+            <Text style={{ fontSize: 11, color: '#64748b', marginBottom: 10 }}>
+              Evidence is labelled by origin. Patient-entered measurements and AI meal estimates are not verified diagnoses.
+            </Text>
+            {contextLoading ? <ActivityIndicator color="#16a34a" /> : null}
+            {patientContext?.timeline?.length ? patientContext.timeline.slice(0, 6).map((event: any) => (
+              <View key={event.event_id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#e2e8f0' }}>
+                <Text style={{ fontSize: 12, fontWeight: '900', color: '#0f172a' }}>
+                  {event.type === 'vital_measurement' ? 'VITAL MEASUREMENT' : 'MEAL SCAN'}
+                </Text>
+                <Text style={{ fontSize: 10, color: '#64748b', marginTop: 3 }}>
+                  {event.occurred_at ? new Date(event.occurred_at).toLocaleString() : 'Date unavailable'} · {event.evidence_status?.replaceAll('_', ' ')}
+                </Text>
+                {event.type === 'vital_measurement' ? (
+                  <Text style={{ fontSize: 12, color: '#334155', marginTop: 5 }}>
+                    {event.data?.systolic_bp != null || event.data?.diastolic_bp != null ? `BP ${event.data?.systolic_bp ?? '?'}/${event.data?.diastolic_bp ?? '?'} mmHg · ` : ''}
+                    {event.data?.blood_sugar_mgdl != null ? `Glucose ${event.data.blood_sugar_mgdl} mg/dL · ` : ''}
+                    {event.data?.weight_kg != null ? `Weight ${event.data.weight_kg} kg` : ''}
+                  </Text>
+                ) : (
+                  <Text numberOfLines={3} style={{ fontSize: 11, color: '#334155', marginTop: 5 }}>{event.data?.analysis || 'Meal analysis saved'}</Text>
+                )}
+              </View>
+            )) : (!contextLoading ? <Text style={{ fontSize: 12, color: '#64748b' }}>No health timeline records yet. Log a vital or scan a meal to begin.</Text> : null)}
           </View>
 
           <View style={styles.card}>
