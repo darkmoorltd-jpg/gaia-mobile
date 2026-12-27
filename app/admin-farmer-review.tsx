@@ -186,11 +186,11 @@ export default function AdminFarmerReview() {
               <Row label="Consented version" value={`v${consent.latest.privacy_notice_version}`} />
               <Row label="Consent form" value={consent.latest.consent_version} />
               <Row label="Method" value={consent.latest.method} />
-              <Row label="BVN provider disclosure" value={consent.latest.bvn_provider_disclosure_accepted ? 'ACCEPTED' : 'NOT RECORDED'} />
+              <Row label="BVN provider disclosure" value={consent.latest.bvn_provider_disclosure_acknowledged ? 'ACKNOWLEDGED' : 'NOT RECORDED'} />
               <Row label="Timestamp" value={new Date(consent.latest.timestamp).toLocaleString()} />
               {consent.latest_sensitive ? (
                 <>
-                  <Row label="Sensitive data consent" value={consent.latest_sensitive.sensitive_data_explicit ? 'EXPLICITLY ACCEPTED' : 'NOT RECORDED'} />
+                  <Row label="Sensitive data consent" value={consent.latest_sensitive.status === 'withdrawn' ? 'WITHDRAWN' : consent.latest_sensitive.sensitive_data_explicit ? 'EXPLICITLY ACCEPTED' : 'NOT RECORDED'} />
                   <Row label="Sensitive categories" value={(consent.latest_sensitive.sensitive_data_categories || []).join(', ') || '—'} />
                   <Row label="Sensitive consent time" value={new Date(consent.latest_sensitive.captured_at).toLocaleString()} />
                 </>
