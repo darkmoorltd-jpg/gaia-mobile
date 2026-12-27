@@ -23,12 +23,15 @@ export default function Orders() {
   const [buyerOrders, setBuyerOrders] = useState<any[]>([]);
   const [sellerOrders, setSellerOrders] = useState<any[]>([]);
   const [disputes, setDisputes] = useState<any[]>([]);
+  const [orderEvents, setOrderEvents] = useState<any[]>([]);
+  const [accepting, setAccepting] = useState<string | null>(null);
   const [busy, setBusy] = useState(true);
   const [releasing, setReleasing] = useState<string | null>(null);
 
   const [shipModal, setShipModal] = useState<any>(null);
   const [carrier, setCarrier] = useState('');
   const [tracking, setTracking] = useState('');
+  const [estimatedDelivery, setEstimatedDelivery] = useState('');
   const [shipBusy, setShipBusy] = useState(false);
 
   const [disputeModal, setDisputeModal] = useState<any>(null);
@@ -57,12 +60,17 @@ export default function Orders() {
 
     const orderIds = [...b.map((o: any) => o.id), ...s.map((o: any) => o.id)];
     if (orderIds.length > 0) {
-      const { data: dsp } = await supabase.from('marketplace_disputes')
-        .select('*').in('order_id', orderIds)
-        .in('status', ['open','seller_responded','auto_escalated']);
-      setDisputes(dsp || []);
+      const [disputeResult, eventResult] = await Promise.all([
+        supabase.from('marketplace_disputes').select('*').in('order_id', orderIds)
+          .in('status', ['open','seller_responded','auto_escalated']),
+        supabase.from('marketplace_order_events').select('*').in('order_id', orderIds)
+          .order('created_at', { ascending: true }),
+      ]);
+      setDisputes(disputeResult.data || []);
+      setOrderEvents(eventResult.data || []);
     } else {
       setDisputes([]);
+      setOrderEvents([]);
     }
     setBusy(false);
   }, [user]);
@@ -82,12 +90,33 @@ export default function Orders() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_orders', filter: `buyer_id=eq.${user.id}` }, refresh)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_orders', filter: `seller_id=eq.${user.id}` }, refresh)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_disputes' }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'marketplace_order_events' }, refresh)
       .subscribe();
     return () => {
       if (timer) clearTimeout(timer);
       void supabase.removeChannel(channel);
     };
   }, [user, load]);
+
+  const acceptOrder = (order: any) => {
+    Alert.alert('Accept this order?', 'This confirms that you can fulfil the order. You can then add shipment details.', [
+      { text: 'Not now', style: 'cancel' },
+      { text: 'Accept order', onPress: async () => {
+        setAccepting(String(order.id));
+        try {
+          const { data, error } = await supabase.rpc('marketplace_accept_order', { p_order_id: String(order.id) });
+          if (error) throw error;
+          if (!data?.ok) throw new Error('Order acceptance was not confirmed');
+          await load();
+          Alert.alert('Order accepted', 'The buyer has been updated. Add shipment details when the order is ready.');
+        } catch (e: any) {
+          Alert.alert('Could not accept order', e.message || 'Please try again.');
+        } finally {
+          setAccepting(null);
+        }
+      }},
+    ]);
+  };
 
   const disputeForOrder = (orderId: any) => disputes.find(d => d.order_id === orderId);
 
@@ -125,16 +154,25 @@ export default function Orders() {
 
   const submitShip = async () => {
     if (!shipModal) return;
+    let eta: string | null = null;
+    if (estimatedDelivery.trim()) {
+      const parsed = new Date(estimatedDelivery.trim() + 'T23:59:59');
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(estimatedDelivery.trim()) || Number.isNaN(parsed.getTime()) || parsed.getTime() <= Date.now()) {
+        Alert.alert('Invalid delivery date', 'Enter a future date in YYYY-MM-DD format.');
+        return;
+      }
+      eta = parsed.toISOString();
+    }
     setShipBusy(true);
     try {
       const { error } = await supabase.rpc('marketplace_ship_order', {
         p_order_id: String(shipModal.id),
         p_carrier: carrier.trim() || null,
         p_tracking_number: tracking.trim() || null,
-        p_estimated_delivery: null,
+        p_estimated_delivery: eta,
       });
       if (error) throw error;
-      setShipModal(null); setCarrier(''); setTracking('');
+      setShipModal(null); setCarrier(''); setTracking(''); setEstimatedDelivery('');
       await load();
       Alert.alert('Shipped', 'Buyer notified.');
     } catch (e: any) {
@@ -280,7 +318,8 @@ export default function Orders() {
           const dispute = disputeForOrder(o.id);
           const inEscrow = ['paid', 'shipped', 'delivered'].includes(o.status);
           const canRelease = isBuyer && o.status === 'delivered' && !dispute;
-          const canShip = !isBuyer && o.status === 'paid' && !dispute;
+          const canAccept = !isBuyer && o.status === 'paid' && !dispute;
+          const canShip = !isBuyer && ['paid','accepted'].includes(o.status) && !dispute;
           const canMarkDelivered = !isBuyer && o.status === 'shipped' && !dispute;
           const canDispute = isBuyer && ['paid','shipped','delivered'].includes(o.status) && !dispute;
           const canRespond = !isBuyer && dispute && dispute.status === 'open';
@@ -324,6 +363,23 @@ export default function Orders() {
                   <Text style={styles.trackMeta}>{o.carrier || '—'}{o.estimated_delivery ? ' · ETA ' + new Date(o.estimated_delivery).toLocaleDateString() : ''}</Text>
                 </View>
               ) : null}
+              {tab === 'buyer' && o.status === 'shipped' && o.estimated_delivery && new Date(o.estimated_delivery).getTime() < Date.now() ? (
+                <View style={styles.lateBanner}><Text style={styles.lateTxt}>DELIVERY OVERDUE · Contact the seller or raise a dispute if needed.</Text></View>
+              ) : null}
+              {orderEvents.some((event) => String(event.order_id) === String(o.id)) ? (
+                <View style={styles.timeline}>
+                  <Text style={styles.timelineTitle}>ORDER TIMELINE</Text>
+                  {orderEvents.filter((event) => String(event.order_id) === String(o.id)).map((event) => (
+                    <View key={event.id} style={styles.timelineRow}>
+                      <View style={styles.timelineDot} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.timelineMessage}>{event.message}</Text>
+                        <Text style={styles.timelineDate}>{new Date(event.created_at).toLocaleString()}</Text>
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
 
               {inEscrow && !dispute ? (
                 <View style={styles.escrowBox}>
@@ -355,8 +411,13 @@ export default function Orders() {
                     <Pressable onPress={() => chatWithBuyer(o)} style={styles.chatBtn}>
                       <Text style={styles.chatBtnTxt}>CHAT BUYER</Text>
                     </Pressable>
+                    {canAccept ? (
+                      <Pressable onPress={() => acceptOrder(o)} disabled={accepting === String(o.id)} style={styles.confirmBtn}>
+                        {accepting === String(o.id) ? <ActivityIndicator color={palette.obsidian} size="small" /> : <Text style={styles.confirmBtnTxt}>ACCEPT ORDER</Text>}
+                      </Pressable>
+                    ) : null}
                     {canShip ? (
-                      <Pressable onPress={() => { setShipModal(o); setCarrier(''); setTracking(''); }} style={styles.confirmBtn}>
+                      <Pressable onPress={() => { setShipModal(o); setCarrier(''); setTracking(''); setEstimatedDelivery(''); }} style={styles.confirmBtn}>
                         <Text style={styles.confirmBtnTxt}>MARK SHIPPED</Text>
                       </Pressable>
                     ) : null}
@@ -405,6 +466,8 @@ export default function Orders() {
             <TextInput value={carrier} onChangeText={setCarrier} placeholder="GIG, Kwik, Sendbox, Personal..." placeholderTextColor="rgba(255,255,255,0.3)" style={styles.input} />
             <Text style={styles.label}>TRACKING NUMBER</Text>
             <TextInput value={tracking} onChangeText={setTracking} placeholder="e.g. KWK-2026-12345" placeholderTextColor="rgba(255,255,255,0.3)" style={styles.input} autoCapitalize="characters" />
+            <Text style={styles.label}>ESTIMATED DELIVERY (OPTIONAL)</Text>
+            <TextInput value={estimatedDelivery} onChangeText={setEstimatedDelivery} placeholder="YYYY-MM-DD" placeholderTextColor="rgba(255,255,255,0.3)" style={styles.input} keyboardType="numbers-and-punctuation" />
             <Pressable onPress={submitShip} disabled={shipBusy} style={[styles.cta, shipBusy && { opacity: 0.5 }]}>
               {shipBusy ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>CONFIRM SHIPPED</Text>}
             </Pressable>
@@ -523,6 +586,14 @@ const createStyles = (p: any) => StyleSheet.create({
   trackLbl: { fontSize: 9, fontWeight: '900', letterSpacing: 1.5, color: '#4fc3f7' },
   trackVal: { fontSize: 15, fontWeight: '900', color: p.text, marginTop: 4, fontFamily: 'monospace' },
   trackMeta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
+  lateBanner: { marginTop: 10, padding: 10, borderRadius: 8, backgroundColor: 'rgba(255,59,92,0.12)', borderWidth: 1, borderColor: '#ff3b5c' },
+  lateTxt: { fontSize: 10, fontWeight: '900', color: '#ff3b5c', lineHeight: 15 },
+  timeline: { marginTop: 12, padding: 12, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.025)', borderWidth: 1, borderColor: p.border },
+  timelineTitle: { fontSize: 9, fontWeight: '900', letterSpacing: 1.4, color: p.textMuted, marginBottom: 8 },
+  timelineRow: { flexDirection: 'row', gap: 9, paddingVertical: 6 },
+  timelineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: p.neon, marginTop: 4 },
+  timelineMessage: { fontSize: 11, fontWeight: '700', color: p.text },
+  timelineDate: { fontSize: 9, color: p.textMuted, marginTop: 2 },
   escrowBox: { marginTop: 12, padding: 12, borderRadius: 10, backgroundColor: p.neonSoft, borderWidth: 1, borderColor: p.border },
   escrowTxt: { fontSize: 11, color: p.neon, lineHeight: 16 },
   meta: { fontSize: 11, color: p.textMuted, marginTop: 8 },
