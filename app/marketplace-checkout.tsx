@@ -4,11 +4,13 @@ import {
   ActivityIndicator, Alert, Modal, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
+import NetInfo from '@react-native-community/netinfo';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { fetchCart, placeMarketplaceOrder, naira, getMarketplaceCheckoutKey, clearMarketplaceCheckoutKey } from 'src/utils/marketplace';
 import { walletMe, hasWalletPin } from 'src/utils/wallet';
+import { enqueueMarketplaceOfflineIntent, getMarketplaceOfflineIntentStatus, completeMarketplaceOfflineIntentsForItems } from 'src/utils/marketplaceOfflineIntents';
 
 export default function Checkout() {
   const router = useRouter();
@@ -22,6 +24,7 @@ export default function Checkout() {
   const [placing, setPlacing] = useState(false);
   const [balance, setBalance] = useState(0);
   const [pinSet, setPinSet] = useState(false);
+  const [offlineIntentCount, setOfflineIntentCount] = useState(0);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -41,6 +44,7 @@ export default function Checkout() {
       const w = await walletMe();
       if (w) setBalance(Number(w.wallet.balance || 0));
       setPinSet(await hasWalletPin());
+      try { setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending); } catch {}
       try {
         const { data: cfg } = await supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).single();
         if (cfg) setDelivFee(cfg.delivery_fee);
@@ -63,7 +67,7 @@ export default function Checkout() {
   const total = subtotal + delivery;
   const shortfall = Math.max(0, total - balance);
 
-  const startPayment = () => {
+  const startPayment = async () => {
     if (!user) return;
     if (!name.trim() || !phone.trim() || !address.trim()) {
       Alert.alert('Missing info', 'Name, phone, and address are required');
@@ -71,6 +75,20 @@ export default function Checkout() {
     }
     if (items.length === 0) {
       Alert.alert('Cart empty');
+      return;
+    }
+    const network = await NetInfo.fetch();
+    if (!network.isConnected) {
+      try {
+        const orderItems = items.filter(it => it.listing && it.listing.id)
+          .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
+        await enqueueMarketplaceOfflineIntent(orderItems);
+        const status = await getMarketplaceOfflineIntentStatus();
+        setOfflineIntentCount(status.pending);
+        Alert.alert('Saved for later — not ordered', 'Your item list was saved on this device. No order was created, no payment was made, and no stock was reserved. Reconnect, review the live cart and enter your wallet PIN to place the order.');
+      } catch (error: any) {
+        Alert.alert('Could not save offline intent', error?.message || 'Please try again.');
+      }
       return;
     }
     if (!pinSet) {
@@ -119,6 +137,8 @@ export default function Checkout() {
         idempotencyKey,
       );
       await clearMarketplaceCheckoutKey(user!.id, idempotencyKey);
+      await completeMarketplaceOfflineIntentsForItems(orderItems);
+      setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending);
       setPin('');
       setShowPay(false);
       setPaying(false);
@@ -129,6 +149,20 @@ export default function Checkout() {
       );
     } catch (e: any) {
       setPaying(false);
+      const network = await NetInfo.fetch().catch(() => ({ isConnected: true } as any));
+      if (!network.isConnected) {
+        try {
+          const orderItems = items.filter(it => it.listing && it.listing.id)
+            .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
+          await enqueueMarketplaceOfflineIntent(orderItems);
+          setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending);
+          Alert.alert('Connection lost — payment not confirmed', 'Your order intent was saved locally. Do not assume payment succeeded. Reconnect, review your cart and retry with your wallet PIN. The server idempotency key is retained to protect against a response lost after a successful charge.');
+          return;
+        } catch (queueError: any) {
+          Alert.alert('Connection lost', 'Payment outcome is not confirmed. Keep this checkout open and check your orders/wallet before attempting another payment. ' + (queueError?.message || ''));
+          return;
+        }
+      }
       const messages: Record<string, string> = { INVALID_PIN: 'Incorrect wallet PIN. Check it and try again.', PIN_LOCKED: 'Your wallet PIN is temporarily locked after repeated failed attempts.', PIN_NOT_SET: 'Set your wallet PIN before paying.', INSUFFICIENT_BALANCE: 'Your wallet balance is no longer sufficient for this order.', WALLET_NOT_FOUND: 'Your wallet could not be found.' };
       Alert.alert('Payment failed', messages[e.code] || e.message || 'Try again');
     }
@@ -143,6 +177,12 @@ export default function Checkout() {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Checkout</Text>
+        {offlineIntentCount > 0 ? (
+          <View style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.warning, backgroundColor: 'rgba(255,179,0,0.08)', marginBottom: 12 }}>
+            <Text style={{ color: palette.warning, fontSize: 12, fontWeight: '800' }}> {offlineIntentCount} offline order intent(s) awaiting your action</Text>
+            <Text style={{ color: palette.textMuted, fontSize: 11, marginTop: 4 }}>These are not orders or payments. Stock is not reserved. Recheck the live cart before paying.</Text>
+          </View>
+        ) : null}
 
         <Text style={styles.section}>DELIVERY ADDRESS</Text>
         <TextInput value={name} onChangeText={setName} placeholder="Full name" placeholderTextColor={palette.textDim} style={styles.input} />
