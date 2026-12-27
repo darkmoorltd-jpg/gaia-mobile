@@ -280,6 +280,7 @@ export function statusColor(status: string, palette: any) {
   switch (status) {
     case 'pending': return palette.warning;
     case 'paid': return palette.neon;
+    case 'accepted': return '#a78bfa';
     case 'shipped': return '#66d9ff';
     case 'delivered': return palette.neon;
     case 'confirmed': return palette.neon;
