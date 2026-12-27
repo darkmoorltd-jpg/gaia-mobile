@@ -111,6 +111,7 @@ export default function ClinicalCommandCentre() {
               <Text style={styles.cardTitle}>{alert.title || 'Clinical alert'}</Text>
               <Text style={styles.description}>{alert.description || 'No further description provided.'}</Text>
               <Text style={styles.meta}>Patient ID: {alert.patient_id}</Text>
+              <Pressable onPress={() => router.push({ pathname: '/clinical-patient-workspace' as any, params: { patientId: alert.patient_id } })} style={styles.auditToggle}><Text style={styles.auditToggleText}>OPEN PATIENT WORKSPACE →</Text></Pressable>
               <Text style={styles.meta}>Created: {alert.created_at ? new Date(alert.created_at).toLocaleString() : 'Unknown'}</Text>
               {alert.status !== 'resolved' && (
                 <View style={styles.actions}>
