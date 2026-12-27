@@ -248,7 +248,13 @@ export default function Login() {
 
   const offerBiometricSetup = async () => {
     if (!bioAvailable || !user) return;
-    const enabled = await enableBiometric(user.email || '');
+    const { data: { session } } = await supabase.auth.getSession();
+    const refreshToken = session?.refresh_token;
+    if (!refreshToken) {
+      Alert.alert('Setup unavailable', 'Your session could not be secured for biometric login. Sign in again and retry.');
+      return;
+    }
+    const enabled = await enableBiometric(user.email || '', refreshToken);
     if (enabled) {
       setBioEnabled(true);
       Alert.alert('Success', (bioType || 'Biometric') + ' login enabled.');
