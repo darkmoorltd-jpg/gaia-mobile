@@ -79,7 +79,7 @@ export default function Coop() {
         {pools.length === 0 && !busy ? (
           <View style={styles.empty}>
             <Text style={styles.kv}>No open pools in your state yet.</Text>
-            <Text style={styles.kv} style={{ marginTop: 6, fontSize: 11 }}>
+            <Text style={[styles.kv, { marginTop: 6, fontSize: 11 }]}>
               Log activities in Season first, or ask an admin to open a pool.
             </Text>
           </View>
