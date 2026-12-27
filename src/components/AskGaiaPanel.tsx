@@ -65,7 +65,7 @@ export default function AskGaiaPanel({ disease, cropLabel, contextType, confiden
   const [activeConv, setActiveConv] = useState(false);
   const activeRef = useRef(false);
   const turnsRef = useRef<Turn[]>([]);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
 
