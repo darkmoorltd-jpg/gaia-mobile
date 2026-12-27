@@ -28,7 +28,20 @@ export default function OrganicOrders() {
     setBusy(false);
   }, [user]);
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
+  useFocusEffect(useCallback(() => {
+    if (!user?.id) return;
+    load();
+    const ordersChannel = supabase.channel('organic-orders-' + user.id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'organic_orders', filter: 'buyer_id=eq.' + user.id }, () => load())
+      .subscribe();
+    const disputesChannel = supabase.channel('organic-disputes-' + user.id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'organic_order_disputes', filter: 'buyer_id=eq.' + user.id }, () => load())
+      .subscribe();
+    return () => {
+      supabase.removeChannel(ordersChannel);
+      supabase.removeChannel(disputesChannel);
+    };
+  }, [load, user?.id]));
 
   const confirmDelivery = (order: any) => {
     Alert.alert('Confirm delivery?', `Release ₦${Number(order.seller_payout).toLocaleString()} to seller? This cannot be undone.`, [
