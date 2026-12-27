@@ -48,9 +48,8 @@ export default function OrganicOrders() {
     if (!disputeModal || !disputeReason.trim()) { Alert.alert('Reason required'); return; }
     setDisputeBusy(true);
     try {
-      const { data, error } = await supabase.rpc('file_marketplace_dispute', {
+      const { data, error } = await supabase.rpc('file_organic_order_dispute', {
         p_order_id: String(disputeModal.id),
-        p_kind: 'organic',
         p_reason: disputeReason.trim(),
         p_description: disputeDesc.trim() || '',
         p_claimed_amount: Number(disputeModal.seller_payout) || null,
