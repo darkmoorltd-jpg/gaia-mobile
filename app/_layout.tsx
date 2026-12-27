@@ -65,8 +65,12 @@ function RootNavigator() {
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') useSettings.getState().load().catch(() => {});
-        syncQueue().catch(() => {});
+      if (state === 'active') {
+        useSettings.getState().load().catch(() => {});
+        syncQueue().catch((error) => {
+          console.warn('[offline] foreground sync deferred:', error?.message || error);
+        });
+      }
     });
     return () => sub.remove();
   }, []);
