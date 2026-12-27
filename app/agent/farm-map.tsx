@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, Polygon, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, Polygon } from 'react-native-maps';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
@@ -55,7 +55,6 @@ export default function AgentFarmMap() {
   const mapRef = useRef<MapView>(null);
   const [farms, setFarms] = useState<FarmPoint[]>([]);
   const [busy, setBusy] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [selected, setSelected] = useState<FarmPoint | null>(null);
 
@@ -76,7 +75,6 @@ export default function AgentFarmMap() {
         !!validCoordinate(row.latitude, row.longitude) || polygonRings(row.polygon_geojson).length > 0));
     }
     setBusy(false);
-    setRefreshing(false);
   }, [user?.id]);
 
   useEffect(() => { loadFarms(); }, [loadFarms]);
@@ -101,11 +99,18 @@ export default function AgentFarmMap() {
     };
   }, [loadFarms, user?.id]);
 
-  const located = useMemo(() => farms.map(farm => ({
-    farm,
-    point: validCoordinate(farm.latitude, farm.longitude),
-    rings: polygonRings(farm.polygon_geojson),
-  })), [farms]);
+  const located = useMemo(() => farms.map(farm => {
+    const rings = polygonRings(farm.polygon_geojson);
+    const savedPoint = validCoordinate(farm.latitude, farm.longitude);
+    const outerRing = rings[0] || [];
+    const polygonCenter = outerRing.length
+      ? {
+          latitude: outerRing.reduce((sum, point) => sum + point.latitude, 0) / outerRing.length,
+          longitude: outerRing.reduce((sum, point) => sum + point.longitude, 0) / outerRing.length,
+        }
+      : null;
+    return { farm, point: savedPoint || polygonCenter, rings };
+  }), [farms]);
 
   const coordinates = useMemo(() => located.flatMap(item =>
     item.rings.flat().length ? item.rings.flat() : item.point ? [item.point] : []), [located]);
