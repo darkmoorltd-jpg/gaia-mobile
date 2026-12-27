@@ -56,6 +56,32 @@ export default function ClinicalNutrition() {
 
   useFocusEffect(React.useCallback(() => { load(); }, [user]));
 
+  const loadChatHistory = async () => {
+    if (!user) return;
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) return;
+      const res = await fetch(API_BASE + '/clinical/chat/history', {
+        method: 'GET',
+        headers: { Authorization: 'Bearer ' + token },
+      });
+      if (!res.ok) throw new Error('History unavailable');
+      const data = await res.json();
+      if (Array.isArray(data.messages)) {
+        setMessages(data.messages
+          .filter((m: any) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+          .map((m: any) => ({ role: m.role, content: m.content })));
+      }
+    } catch {
+      console.warn('Dr. Vinc chat history could not be restored');
+    }
+  };
+
+  useEffect(() => {
+    if (user && tab === 'chat') loadChatHistory();
+  }, [user, tab]);
+
   const speak = (text: string) => {
     Speech.speak(text, { language: 'en-NG', rate: 0.9 });
   };
@@ -137,11 +163,11 @@ export default function ClinicalNutrition() {
       const res = await fetch(API_BASE + '/clinical/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ message: q, history: messages.slice(-5), language: 'en' })
+        body: JSON.stringify({ message: q, language: 'en-NG' })
       });
       if (!res.ok) throw new Error('Chat failed');
       const data = await res.json();
-      
+      if (data?.saved !== true || typeof data.reply !== 'string') throw new Error('Conversation was not saved securely.');
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
       speak(data.reply);
     } catch (e: any) {
