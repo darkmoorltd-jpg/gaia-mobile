@@ -363,6 +363,7 @@ export default function Verify() {
     setBusy(true);
     try {
       const assetUrl = await uploadPhoto(assetPhoto!, 'asset');
+      if (!assetUrl) throw new Error('Farm asset photo upload failed. Verification was not submitted.');
 
       const enterprisePayload = enterprises.map(e => ({
         category: e.category, subcategory: e.subcategory,
@@ -425,11 +426,15 @@ export default function Verify() {
         throw new Error(data?.error || 'Submission failed');
       }
 
-      try {
-        await supabase.rpc('submit_farmer_enterprises', {
-          p_farmer_id: selected.user_id, p_enterprises: enterprisePayload,
-        });
-      } catch (e) { console.warn('enterprises save failed', e); }
+      const { error: enterpriseError } = await supabase.rpc('submit_farmer_enterprises', {
+        p_farmer_id: selected.user_id, p_enterprises: enterprisePayload,
+      });
+      if (enterpriseError) {
+        Alert.alert(
+          'Verification submitted with an incomplete enterprise record',
+          'The main verification was accepted, but enterprise details could not be saved. Do not pay or submit again. Contact support to reconcile this farmer record.'
+        );
+      }
 
       Alert.alert('Submitted ✅',
         `${farms.length} farm${farms.length > 1 ? 's' : ''}, ${enterprises.length} enterprise${enterprises.length > 1 ? 's' : ''} saved. Admin will review in 1-3 days.`,
@@ -473,10 +478,25 @@ export default function Verify() {
     try {
       const msg = JSON.parse(raw);
       if (msg.status !== 'success') { setPayRef(null); return; }
-      for (let i = 0; i < 15; i++) {
+      let paymentConfirmed = false;
+      for (let i = 0; i < 30; i++) {
         await new Promise(r => setTimeout(r, 1000));
-        const { data: pp } = await supabase.from('pending_payments').select('status').eq('reference', msg.reference).maybeSingle();
-        if (pp?.status === 'completed') break;
+        const { data: pp, error } = await supabase
+          .from('pending_payments')
+          .select('status')
+          .eq('reference', msg.reference)
+          .maybeSingle();
+        if (error) throw new Error('Could not confirm payment status. Your verification has not been submitted.');
+        if (pp?.status === 'completed') {
+          paymentConfirmed = true;
+          break;
+        }
+        if (pp?.status === 'failed' || pp?.status === 'cancelled') {
+          throw new Error('Payment was not completed. Your verification has not been submitted.');
+        }
+      }
+      if (!paymentConfirmed) {
+        throw new Error('Payment is still awaiting server confirmation. Your verification has not been submitted. Check your wallet/payment history before trying again.');
       }
       await submitWithMethod('card', msg.reference);
     } catch (e: any) { Alert.alert('Card verify failed', e.message); setPayRef(null); }
