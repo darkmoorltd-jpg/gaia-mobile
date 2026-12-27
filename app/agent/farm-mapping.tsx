@@ -460,18 +460,32 @@ export default function FarmMapping() {
       }
       let verificationMessage = 'Boundary geometry saved. Ministry verification is still required.';
       if (params.farmId && liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
-        const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', {
+        const evidenceArgs = {
           p_farm_id: params.farmId,
           p_gps_lat: liveLocation.latitude,
           p_gps_lon: liveLocation.longitude,
           p_gps_accuracy_m: liveLocation.accuracy,
           p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
           p_client_event_id: createEventUuid(),
-        });
-        if (evidenceError) {
-          verificationMessage = 'Boundary saved, but evidence was not submitted: ' + evidenceError.message + '. Capture fresh GPS at the farm and retry.';
-        } else if (evidence?.ok) {
-          verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
+        };
+        try {
+          const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', evidenceArgs);
+          if (evidenceError) throw evidenceError;
+          if (evidence?.ok) {
+            verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
+          } else {
+            verificationMessage = 'Boundary saved, but the server did not confirm evidence submission. Retry evidence capture.';
+          }
+        } catch (evidenceFailure: any) {
+          const message = String(evidenceFailure?.message || evidenceFailure || 'Unknown error');
+          const isNetwork = /network|fetch|failed|timeout|offline|connection/i.test(message);
+          if (isNetwork) {
+            await enqueueRpc('agent_submit_farm_boundary_evidence', evidenceArgs);
+            verificationMessage = 'Boundary saved. GPS evidence is safely queued and will sync when connectivity returns. Ministry review is still required.';
+            setSyncStatus('pending');
+          } else {
+            verificationMessage = 'Boundary saved, but GPS evidence was rejected: ' + message + '. Correct the issue and capture fresh GPS.';
+          }
         }
       } else if (params.farmId) {
         verificationMessage = 'Boundary saved, but GPS accuracy is not sufficient. Capture GPS at 20m accuracy or better and resubmit.';
