@@ -71,6 +71,17 @@ function RootNavigator() {
     return () => sub.remove();
   }, []);
 
+  // Resume queued writes immediately when connectivity returns; the queue itself
+  // enforces account isolation, FIFO dependencies and retry backoff.
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener((state) => {
+      if (state.isConnected) syncQueue().catch((error) => {
+        console.warn('[offline] reconnect sync deferred:', error?.message || error);
+      });
+    });
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     const id = setInterval(() => {
       useSettings.getState().load().catch(() => {});
