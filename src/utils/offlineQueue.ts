@@ -90,8 +90,9 @@ export async function enqueueRpc(functionName: string, args: Record<string, any>
 }
 
 async function runItem(item: QueueItem) {
+  const db: any = supabase;
   if (item.action === 'rpc') {
-    const { data, error } = await (supabase as any).rpc(item.table, item.payload);
+    const { data, error } = await db.rpc(item.table, item.payload);
     if (error) throw error;
     if (data && typeof data === 'object' && data.ok === false) {
       throw new Error(data.message || data.error || 'Server rejected queued operation.');
@@ -99,12 +100,12 @@ async function runItem(item: QueueItem) {
     return;
   }
   if (item.action === 'insert') {
-    const { error } = await supabase.from(item.table as any).insert(item.payload);
+    const { error } = await db.from(item.table).insert(item.payload);
     if (error) throw error;
     return;
   }
   if (item.action === 'update' && item.match) {
-    const { error } = await supabase.from(item.table as any)
+    const { error } = await db.from(item.table)
       .update(item.payload).eq(item.match.column as any, item.match.value);
     if (error) throw error;
     return;
