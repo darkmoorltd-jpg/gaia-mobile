@@ -327,7 +327,7 @@ export default function InputProviderDashboard() {
         <View style={{ height: 35 }} />
       </ScrollView>
 
-      <Modal visible={showAdd} animationType="slide" onRequestClose={() => !adding && setShowAdd(false)}>
+      <Modal visible={showAdd} animationType="slide" onRequestClose={() => { if (!adding) setShowAdd(false); }}>
         <View style={styles.modalRoot}>
           <View style={styles.modalHeader}><View><Text style={styles.kicker}>CATALOGUE MANAGEMENT</Text><Text style={styles.modalTitle}>New product</Text></View><Pressable onPress={() => !adding && setShowAdd(false)}><Text style={styles.close}>×</Text></Pressable></View>
           <ScrollView contentContainerStyle={styles.formContent} keyboardShouldPersistTaps="handled">
