@@ -133,7 +133,7 @@ export function GoogleMap({
         {points.map((point, index) => (
           <ViewAnnotation
             key={`gaia-farm-pin-${index}`}
-            coordinate={[point.longitude, point.latitude]}
+            lngLat={[point.longitude, point.latitude]}
             anchor={{ x: 0.5, y: 0.5 }}
           >
             <View style={index === 0 ? styles.startPin : styles.cornerPin} />
@@ -141,7 +141,7 @@ export function GoogleMap({
         ))}
         {userLocation ? (
           <ViewAnnotation
-            coordinate={[userLocation.longitude, userLocation.latitude]}
+            lngLat={[userLocation.longitude, userLocation.latitude]}
             anchor={{ x: 0.5, y: 0.5 }}
           >
             <View style={styles.userPin} />
