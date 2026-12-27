@@ -426,21 +426,22 @@ function Voice() {
       await appendMsg('assistant', answer);
       if (reply) {
         const classification = classifyAgriculturalConversation(q);
-        // This stores research content only when the user separately opted in.
-        // It is not used for social/private chat rooms.
-        await captureAgriculturalEvent({
-          ...classification,
-          source_table: 'agronomist_sessions',
-          source_record_id: sessionId + ':' + userMessage.msg_id,
-          requires_conversation_consent: true,
-          payload: {
-            language: lang,
-            channel: 'gaia_agronomist_text',
-            question: sanitizeAgriculturalResearchText(q),
-            answer: sanitizeAgriculturalResearchText(reply),
-            response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
-          },
-        });
+        // This stores agricultural research content only after separate user opt-in.
+        if (classification) {
+          await captureAgriculturalEvent({
+            ...classification,
+            source_table: 'agronomist_sessions',
+            source_record_id: sessionId + ':' + userMessage.msg_id,
+            requires_conversation_consent: true,
+            payload: {
+              language: lang,
+              channel: 'gaia_agronomist_text',
+              question: sanitizeAgriculturalResearchText(q),
+              answer: sanitizeAgriculturalResearchText(reply),
+              response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
+            },
+          });
+        }
       }
     } catch (e: any) { Alert.alert('GAIA error', e?.message || 'Try again'); }
     finally { setBusy(false); }
@@ -563,19 +564,21 @@ function Voice() {
       await appendMsg('assistant', finalReply);
       if (reply) {
         const classification = classifyAgriculturalConversation(text);
-        await captureAgriculturalEvent({
-          ...classification,
-          source_table: 'agronomist_sessions',
-          source_record_id: sessionId + ':' + voiceUserMessage.msg_id,
-          requires_conversation_consent: true,
-          payload: {
-            language: lang,
-            channel: 'gaia_agronomist_voice_transcription',
-            question: sanitizeAgriculturalResearchText(text),
-            answer: sanitizeAgriculturalResearchText(reply),
-            response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
-          },
-        });
+        if (classification) {
+          await captureAgriculturalEvent({
+            ...classification,
+            source_table: 'agronomist_sessions',
+            source_record_id: sessionId + ':' + voiceUserMessage.msg_id,
+            requires_conversation_consent: true,
+            payload: {
+              language: lang,
+              channel: 'gaia_agronomist_voice_transcription',
+              question: sanitizeAgriculturalResearchText(text),
+              answer: sanitizeAgriculturalResearchText(reply),
+              response_source: knowledgeEnabled ? 'knowledge_or_model' : 'model',
+            },
+          });
+        }
       }
       setVoiceMsgCount(c => c + 1);
 
