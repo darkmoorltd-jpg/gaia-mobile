@@ -252,21 +252,35 @@ export async function addToCart(buyerId: string, listingId: number, quantity: nu
 }
 
 export async function fetchCart(buyerId: string): Promise<any[]> {
-  try {
-    const { data } = await supabase
-      .from('marketplace_carts')
-      .select('*')
-      .eq('buyer_id', buyerId);
-    if (!data || data.length === 0) return [];
-    const ids = data.map((c: any) => c.listing_id);
-    const { data: listings } = await supabase
-      .from('marketplace_listings')
-      .select('*')
-      .in('id', ids).eq('approval_status', 'approved').eq('sold', false);
-    const map: any = {};
-    (listings || []).forEach((l: any) => { map[l.id] = l; });
-    return data.map((c: any) => ({ ...c, listing: map[c.listing_id] || null }));
-  } catch { return []; }
+  if (!buyerId) throw new Error('Sign in to view your cart.');
+  const { data, error } = await supabase
+    .from('marketplace_carts')
+    .select('*')
+    .eq('buyer_id', buyerId);
+  if (error) throw new Error(error.message);
+  if (!data || data.length === 0) return [];
+  const ids = [...new Set(data.map((c: any) => Number(c.listing_id))
+    .filter((id: number) => Number.isSafeInteger(id) && id > 0))];
+  if (ids.length === 0) {
+    return data.map((c: any) => ({ ...c, listing: null }));
+  }
+  const { data: listings, error: listingError } = await supabase
+    .from('marketplace_listings')
+    .select('*')
+    .in('id', ids).eq('approval_status', 'approved').eq('sold', false);
+  if (listingError) throw new Error(listingError.message);
+  const map: Record<string, any> = {};
+  (listings || []).forEach((listing: any) => {
+    map[String(listing.id)] = listing;
+  });
+  return data.map((cartRow: any) => {
+    const listing = map[String(cartRow.listing_id)] || null;
+    const quantity = Number(cartRow.quantity);
+    return {
+      ...cartRow,
+      listing: listing && Number(listing.quantity) > 0 ? listing : null,
+    };
+  });
 }
 
 export async function updateCartQty(cartId: number, quantity: number) {
