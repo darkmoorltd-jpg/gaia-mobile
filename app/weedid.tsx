@@ -56,6 +56,9 @@ type WeedResult = {
   competition?: string;
   lifecycle?: string;
   raw?: any;
+  identification_status?: string;
+  identification_note?: string;
+  top_species_id?: string | null;
 };
 
 type LocationInfo = {
@@ -696,7 +699,9 @@ export default function WeedIDScreen() {
                 <View style={styles.heroImageWrap}>
                   <Image source={{ uri: weedImageUri }} style={styles.heroImage} />
                   <View style={styles.detectionOverlay}>
-                    <Text style={styles.detectionLabel}>WEED IDENTIFIED</Text>
+                    <Text style={styles.detectionLabel}>
+                      {result.top_species_id ? 'GAIA WEED MATCH' : 'PLANTNET BOTANICAL CANDIDATE'}
+                    </Text>
                     <Text style={styles.detectionName}>{identifiedName}</Text>
                     <Text style={styles.detectionMeta}>
                       {scientificName ? `${scientificName} · ` : ''}
@@ -708,7 +713,9 @@ export default function WeedIDScreen() {
               <View style={styles.partnerRow}>
                 <Text style={styles.partnerText}>Crop Context: {cropName}</Text>
                 <View style={styles.verifiedTag}>
-                  <Text style={styles.verifiedTagText}>Pl@ntNet Verified</Text>
+                  <Text style={styles.verifiedTagText}>
+                    {result.top_species_id ? 'GAIA KNOWLEDGE MATCH' : 'REVIEW REQUIRED'}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -719,7 +726,9 @@ export default function WeedIDScreen() {
                 <Text style={styles.metricValue}>
                   {typeof confidence === 'number' ? `${confidence.toFixed(1)}%` : '—'}
                 </Text>
-                <Text style={styles.metricSub}>Model match score</Text>
+                <Text style={styles.metricSub}>
+                  {identificationStatus.replace(/_/g, ' ')}
+                </Text>
               </View>
               <View style={styles.metricCard}>
                 <Text style={styles.metricLabel}>Crop Context</Text>
@@ -729,6 +738,13 @@ export default function WeedIDScreen() {
                 <Text style={styles.metricSub}>{cropScientific || 'Verified host'}</Text>
               </View>
             </View>
+
+            {result.identification_note ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>IDENTIFICATION LIMITATION</Text>
+                <Text style={styles.infoBody}>{result.identification_note}</Text>
+              </View>
+            ) : null}
 
             {advice ? (
               <View style={styles.infoCard}>
