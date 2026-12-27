@@ -13,11 +13,12 @@ const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
 async function refreshVerificationImageUrl(url: string | null | undefined): Promise<string | null> {
   if (!url) return null;
-  const match = url.match(/\/object\/sign\/verifications\/(.+?)(?:\?|$)/);
+  const match = url.match(/\/object\/sign\/(verifications|farmer-assets)\/(.+?)(?:\?|$)/);
   if (!match) return url;
   try {
-    const path = decodeURIComponent(match[1]);
-    const { data, error } = await supabase.storage.from('verifications').createSignedUrl(path, 60 * 60);
+    const bucket = match[1];
+    const path = decodeURIComponent(match[2]);
+    const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 60 * 60);
     return error ? url : (data?.signedUrl || url);
   } catch {
     return url;
@@ -54,7 +55,9 @@ export default function AdminFarmerReview() {
         await Promise.all(photoKeys.map(async key => {
           refreshedPhotos[key] = await refreshVerificationImageUrl(refreshedPhotos[key]);
         }));
-        setDetail({ ...data, photos: refreshedPhotos });
+        const { data: consentAudit, error: consentError } = await supabase.rpc('admin_farmer_consent_audit', { p_farmer_id: id });
+        if (consentError) console.warn('consent audit load failed:', consentError.message);
+        setDetail({ ...data, photos: refreshedPhotos, consent: consentAudit || { valid: false, history: [] } });
       }
     } finally { setBusy(false); }
   }, [isAdmin, id]);
