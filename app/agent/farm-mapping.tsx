@@ -468,8 +468,11 @@ export default function FarmMapping() {
           p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
           p_client_event_id: createEventUuid(),
         });
-        if (evidenceError) throw evidenceError;
-        if (evidence?.ok) verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
+        if (evidenceError) {
+          verificationMessage = 'Boundary saved, but evidence was not submitted: ' + evidenceError.message + '. Capture fresh GPS at the farm and retry.';
+        } else if (evidence?.ok) {
+          verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
+        }
       } else if (params.farmId) {
         verificationMessage = 'Boundary saved, but GPS accuracy is not sufficient. Capture GPS at 20m accuracy or better and resubmit.';
       }
