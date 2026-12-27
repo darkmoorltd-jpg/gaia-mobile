@@ -26,7 +26,7 @@ export default function RagChat() {
   const [uploading, setUploading] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [showDocs, setShowDocs] = useState(true);
-  const scrollRef = useRef<ScrollView | null>(null);
+  const scrollRef = useRef<any>(null);
 
   const refreshDocs = async () => {
     const d = await listDocuments();
