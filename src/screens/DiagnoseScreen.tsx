@@ -192,7 +192,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       // Try on-device first — any failure is silent, we fall back to server
       
       if (!res || !res.recommendations) {
-        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.key, viewTag, growthStage, regionCode });
+        res = await diagnose(imageUri, selected.key, token, { cropHint: selected.key, viewTag, growthStage, regionCode: regionCode ?? undefined });
       }
 
       // L6: clamp confidence — single upper-leaf view capped at 70%
@@ -328,7 +328,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                   <Text style={styles.sectionLabel}>L5 DEEPSEEK DIFFERENTIAL</Text>
                   {result.l5_analysis.safety_flags && result.l5_analysis.safety_flags.length > 0 ? (
                     <View style={{ marginBottom: 12 }}>
-                      {result.l5_analysis.safety_flags.map((flag, idx) => (
+                      {result.l5_analysis.safety_flags.map((flag: any, idx: number) => (
                         <View
                           key={idx}
                           style={{
@@ -358,11 +358,11 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                   ) : null}
 
                   {result.l5_analysis.differential
-                    .filter((d) => d.evidence_for && d.evidence_for.length > 0)
+                    .filter((d: any) => d.evidence_for && d.evidence_for.length > 0)
                     .slice(0, 4)
-                    .map((d, idx) => {
+                    .map((d: any, idx: number) => {
                       const match = result.l5_analysis!.differential.find(
-                        (x) => x.card_id === result.l5_analysis!.best_candidate_id
+                        (x: any) => x.card_id === result.l5_analysis!.best_candidate_id
                       );
                       const isBest = d.card_id === result.l5_analysis!.best_candidate_id;
                       return (
@@ -394,7 +394,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                               <Text style={{ fontSize: 10, fontWeight: '900', color: '#00ff88', letterSpacing: 1, marginBottom: 4 }}>
                                 ✓ EVIDENCE FOR
                               </Text>
-                              {d.evidence_for.slice(0, 3).map((e, i) => (
+                              {d.evidence_for.slice(0, 3).map((e: string, i: number) => (
                                 <Text key={i} style={{ fontSize: 11, color: '#e5e7eb', lineHeight: 16, marginBottom: 2 }}>
                                   • {e}
                                 </Text>
@@ -709,8 +709,8 @@ const createStyles = (p: any) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
   },
   predRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  predLabel: { color: '#e5e7eb', fontSize: 14, color: '#fff', fontWeight: '600', flex: 1 },
-  predPct: { color: '#ffffff', fontSize: 14, color: p.neon, fontWeight: '900' },
+  predLabel: { fontSize: 14, color: '#fff', fontWeight: '600', flex: 1 },
+  predPct: { fontSize: 14, color: p.neon, fontWeight: '900' },
   barBg: { height: 6, backgroundColor: 'rgba(0,255,136,0.15)', borderRadius: 3, overflow: 'hidden' },
   barFill: { height: '100%', backgroundColor: p.neon, borderRadius: 3 },
   actionsCard: {
@@ -718,6 +718,8 @@ const createStyles = (p: any) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
   },
   actionTitle: { fontSize: 14, color: p.neon, fontWeight: '800' },
+  adviceCard: { padding: 16, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: 1, borderColor: p.border, marginBottom: 12 },
+  adviceLoading: { color: p.textMuted, fontSize: 12, marginTop: 8, textAlign: 'center' },
   actionBody: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 6, lineHeight: 19 },
   divider: { height: 1, backgroundColor: p.border, marginVertical: 12 },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' },
