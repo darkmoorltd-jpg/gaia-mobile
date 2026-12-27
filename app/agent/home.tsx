@@ -24,6 +24,7 @@ export default function AgentHome() {
   const styles = createStyles(palette);
   const signOut = useAuth((s) => s.signOut);
   const userId = useAuth((s) => s.user?.id);
+  const accessToken = useAuth((s) => s.session?.access_token);
 
   const [stats, setStats] = useState<any>(null);
   const [live, setLive] = useState(false);
@@ -70,7 +71,7 @@ export default function AgentHome() {
 
   useEffect(() => {
     if (!userId) return;
-    void supabase.realtime.setAuth();
+    if (accessToken) void supabase.realtime.setAuth(accessToken);
     const dbChannel = supabase
       .channel(`agent-home-db-${userId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_registry', filter: `registered_by_agent=eq.${userId}` }, scheduleReload)
@@ -92,7 +93,7 @@ export default function AgentHome() {
       supabase.removeChannel(verificationChannel);
       if (reloadTimerRef.current) clearTimeout(reloadTimerRef.current);
     };
-  }, [userId, scheduleReload]);
+  }, [userId, accessToken, scheduleReload]);
 
   const connected = live && broadcastLive;
   const logout = async () => { await signOut(); router.replace('/(auth)/login'); };
@@ -121,6 +122,8 @@ export default function AgentHome() {
             <Text style={styles.logoutText}>EXIT</Text>
           </Pressable>
         </View>
+
+        {loadError ? <Text style={{ color: '#ffb300', fontSize: 11, marginBottom: 12 }}>{loadError} · Pull to retry.</Text> : null}
 
         <LinearGradient
           colors={['#00cc6a', '#009e52', '#00582e']}
