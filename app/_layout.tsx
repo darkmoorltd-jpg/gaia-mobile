@@ -141,6 +141,7 @@ function RootNavigator() {
       <Stack.Screen name="admin-agents" options={{ headerShown: false }} />
       <Stack.Screen name="admin-marketplace-command-centre" options={{ headerShown: false }} />
       <Stack.Screen name="admin-marketplace-national-map" options={{ headerShown: false }} />
+      <Stack.Screen name="admin-farm-boundary-review" options={{ headerShown: false }} />
       <Stack.Screen name="admin-advanced-search" options={{ headerShown: false }} />
       <Stack.Screen name="agent-apply" options={{ headerShown: false }} />
       <Stack.Screen name="agent" options={{ headerShown: false }} />
