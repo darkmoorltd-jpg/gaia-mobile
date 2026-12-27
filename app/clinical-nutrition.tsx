@@ -83,22 +83,12 @@ export default function ClinicalNutrition() {
   };
 
   const scanMeal = async () => {
-    try {
-      const { data, error } = await supabase.rpc('consume_scan_credit');
-      if (error) throw error;
-      setScanCredits(data.remaining_scans);
-    } catch (e: any) {
-      Alert.alert('No Scans Left', 'Upgrade your plan to keep scanning.', [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Upgrade', onPress: () => router.push('/care-subscribe' as any) }
-      ]);
-      return;
-    }
-
+    // Do not consume credits until the authenticated API has completed analysis and
+    // atomically saved the scan. Camera cancellation and failed uploads cost zero credits.
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
     if (status !== 'granted') { Alert.alert('Camera permission required'); return; }
-    const res = await ImagePicker.launchCameraAsync({ quality: 0.7, allowsEditing: true });
-    if (res.canceled) return;
+    const res = await ImagePicker.launchCameraAsync({ quality: 0.85, allowsEditing: true });
+    if (res.canceled || !res.assets?.[0]?.uri) return;
 
     const uri = res.assets[0].uri;
     setMealImage(uri); setMealAnalysis(null); setScanningMeal(true);
@@ -106,19 +96,30 @@ export default function ClinicalNutrition() {
     try {
       const session = await supabase.auth.getSession();
       const token = session.data.session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+
       const upload = await FileSystem.uploadAsync(API_BASE + '/clinical/analyze-meal', uri, {
-        httpMethod: 'POST', uploadType: FileSystem.FileSystemUploadType.MULTIPART,
-        fieldName: 'file', mimeType: 'image/jpeg',
+        httpMethod: 'POST',
+        uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+        fieldName: 'file',
+        mimeType: 'image/jpeg',
         headers: { Authorization: 'Bearer ' + token },
-        parameters: { condition: health.condition },
+        parameters: { condition: health?.condition || 'Not specified' },
       });
-      if (upload.status !== 200) throw new Error(`HTTP ${upload.status}`);
+      if (upload.status !== 200) {
+        let detail = 'Meal analysis failed. No scan credit was charged.';
+        try { detail = JSON.parse(upload.body)?.error || JSON.parse(upload.body)?.detail || detail; } catch {}
+        throw new Error(detail);
+      }
       const data = JSON.parse(upload.body);
+      if (!data?.saved || typeof data.analysis !== 'string') {
+        throw new Error('The scan was not saved. Please try again.');
+      }
       setMealAnalysis(data.analysis);
-      await supabase.from('meal_scans').insert({ user_id: user.id, condition: health.condition, analysis: data.analysis });
-      speak("I have analyzed your meal. Please read the report.");
+      if (typeof data.remaining_scans === 'number') setScanCredits(data.remaining_scans);
+      speak('I have analyzed your meal. Please read the report.');
     } catch (e: any) {
-      Alert.alert('Scan Failed', e.message || 'Check internet');
+      Alert.alert('Scan Failed', e.message || 'Check your internet connection.');
     } finally { setScanningMeal(false); }
   };
 
