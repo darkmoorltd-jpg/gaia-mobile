@@ -1,5 +1,6 @@
 import * as FileSystem from 'expo-file-system/legacy';
 import { supabase } from '../api/supabase';
+import { captureAgriculturalEvent } from './agriculturalData';
 
 export type ScanType = 'crops' | 'pests' | 'soil' | 'livestock' | 'video';
 export type ScanOutcome = 'improved' | 'worsened' | 'resolved' | 'pending';
@@ -92,7 +93,40 @@ export async function logScan(payload: ScanPayload): Promise<string | null> {
       console.warn('[scanLog] insert failed', error.message);
       return null;
     }
-    return data?.id || null;
+    const scanId = data?.id || null;
+    if (scanId) {
+      const eventType = payload.type === 'crops' ? 'crop_scan'
+        : payload.type === 'pests' ? 'pest_scan'
+        : payload.type === 'soil' ? 'soil_scan'
+        : payload.type === 'livestock' ? 'livestock_scan'
+        : null;
+      if (eventType) {
+        // Research capture is independently consent-gated; failure never blocks scan history.
+        void captureAgriculturalEvent({
+          event_type: eventType,
+          domain: payload.type === 'crops' ? 'crop'
+            : payload.type === 'pests' ? 'pest'
+            : payload.type === 'soil' ? 'soil' : 'livestock',
+          source_table: 'scan_history',
+          source_record_id: scanId,
+          requires_image_consent: true,
+          payload: {
+            predicted_label: payload.top_label,
+            confidence: payload.confidence,
+            predictions: (payload.all_predictions || []).slice(0, 5),
+            model_key: payload.model_key,
+            on_device: payload.on_device ?? false,
+            inference_ms: payload.inference_ms ?? null,
+            view_tag: payload.view_tag ?? null,
+            growth_stage: payload.growth_stage ?? null,
+            region_code: payload.region_code ?? null,
+            recommendation_present: Boolean(payload.recommendation),
+            treatment_reported: Boolean(payload.treatment_applied),
+          },
+        });
+      }
+    }
+    return scanId;
   } catch (e) {
     console.warn('[scanLog] exception', e);
     return null;
