@@ -56,9 +56,11 @@ export default function FarmPolygonPreview({
     };
   }, [points]);
   if (!geometry) return null;
+  const boundaryKey = points.map(p => p.latitude.toFixed(7) + ',' + p.longitude.toFixed(7)).join('|');
 
   const mapContent = (interactive: boolean) => (
     <MapView
+      key={boundaryKey}
       ref={interactive ? undefined : previewMapRef}
       onMapLoaded={interactive ? undefined : captureSnapshot}
       style={StyleSheet.absoluteFillObject}
