@@ -57,6 +57,19 @@ jobs:
             exit 1
           fi
 
+      - name: Log Expo inline-module Gradle input
+        run: |
+          FILE="node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/GenerateInlineModulesTask.kt"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("node_modules/expo-modules-autolinking/android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/GenerateInlineModulesTask.kt")
+          text = p.read_text()
+          needle = "  fun generateInlineModules() {"
+          replacement = needle + '\\n    logger.lifecycle("EXPO_INLINE_WATCHED_DIRS=<<<${watchedDirectoriesSerialized.get()}>>>")'
+          if needle in text and "EXPO_INLINE_WATCHED_DIRS" not in text:
+              p.write_text(text.replace(needle, replacement, 1))
+          PY
+
       - name: Diagnose Expo Android autolinking JSON
         run: |
           set +e
