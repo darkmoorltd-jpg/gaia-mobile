@@ -279,8 +279,14 @@ export default function ResearchCommandCentre() {
                 <View style={styles.rowBetween}><Text style={styles.cardTitle}>{pretty(task.task_family || task.event_type || 'Completed review')}</Text><Badge label={task.review_status} styles={styles} /></View>
                 <Text style={styles.muted}>{pretty(task.domain)} · Quality score {task.quality_score ?? '—'} · Resolved {task.resolved_at ? new Date(task.resolved_at).toLocaleDateString() : '—'}</Text>
                 <Text style={styles.small}>{task.resolution_reason || 'No rationale supplied.'}</Text>
-                <Field label="Reason for independent adjudication" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
-                <Action label="OPEN ADJUDICATION" onPress={() => openCase(task)} styles={styles} />
+                {cases.some((c:any) => c.review_task_id === task.task_id) ? (
+                  <Text style={styles.verified}>ADJUDICATION CASE ALREADY OPENED</Text>
+                ) : (
+                  <>
+                    <Field label="Reason for independent adjudication" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
+                    <Action label="OPEN ADJUDICATION" onPress={() => openCase(task)} styles={styles} />
+                  </>
+                )}
               </View>
             ))}
 
