@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView,
+  ActivityIndicator, Alert, Linking, Pressable, RefreshControl, ScrollView,
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
+import * as DocumentPicker from 'expo-document-picker';
 import { supabase } from 'src/api/supabase';
 
 const ROLES = [
@@ -18,6 +19,8 @@ const DOMAINS = [
 ];
 const POSITIONS = ['support_approval','support_rejection','insufficient_evidence','alternative_finding'];
 const RESOLUTIONS = ['uphold_approval','uphold_rejection','request_more_evidence','inconclusive'];
+const SOURCE_KINDS = ['peer_reviewed_paper','government_standard','intergovernmental_guidance','textbook','field_protocol','laboratory_report','dataset','other'];
+const EVIDENCE_BUCKET = 'gaia-research-evidence';
 
 type Snapshot = {
   membership: any | null;
@@ -34,6 +37,18 @@ export default function ResearchCommandCentre() {
 
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [tasks, setTasks] = useState<any[]>([]);
+  const [evidenceSources, setEvidenceSources] = useState<any[]>([]);
+  const [evidenceTitle, setEvidenceTitle] = useState('');
+  const [evidencePublisher, setEvidencePublisher] = useState('');
+  const [evidenceKind, setEvidenceKind] = useState('peer_reviewed_paper');
+  const [evidenceUrl, setEvidenceUrl] = useState('');
+  const [evidenceDoi, setEvidenceDoi] = useState('');
+  const [evidenceDate, setEvidenceDate] = useState('');
+  const [evidenceLicense, setEvidenceLicense] = useState('');
+  const [evidenceDescription, setEvidenceDescription] = useState('');
+  const [uploadingEvidence, setUploadingEvidence] = useState(false);
+  const [evidenceReviewReasons, setEvidenceReviewReasons] = useState<Record<string,string>>({});
+  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -74,13 +89,17 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const { data: queue, error: queueError } = await supabase.rpc('gaia_researcher_my_review_queue', {
-        p_status: 'all', p_limit: 40,
-      });
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }] = await Promise.all([
+        supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
+        supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
+      ]);
       if (queueError) setError(queueError.message);
+      if (evidenceError) setError(evidenceError.message);
       setTasks(queue || []);
+      setEvidenceSources(evidence || []);
     } else {
       setTasks([]);
+      setEvidenceSources([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -169,14 +188,102 @@ export default function ResearchCommandCentre() {
       p_finding: finding.trim(),
       p_rationale: rationale.trim(),
       p_evidence: evidenceNote.trim() ? { note: evidenceNote.trim() } : {},
-      p_source_ids: [],
+      p_source_ids: selectedSourceIds,
       p_conflict_declared: false,
       p_conflict_details: null,
     });
     setSubmittingOpinion(false);
     if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
-    setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote('');
+    setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote(''); setSelectedSourceIds([]);
     Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const uploadEvidence = async () => {
+    if (!user?.id || !evidenceTitle.trim()) {
+      Alert.alert('Source details required', 'Enter the publication or document title before uploading.');
+      return;
+    }
+    if (evidenceUrl.trim() && !/^https?:\/\//i.test(evidenceUrl.trim())) {
+      Alert.alert('Invalid source URL', 'Use a complete HTTP or HTTPS URL.');
+      return;
+    }
+    if (evidenceDate.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(evidenceDate.trim())) {
+      Alert.alert('Invalid publication date', 'Use YYYY-MM-DD.');
+      return;
+    }
+    const picked = await DocumentPicker.getDocumentAsync({
+      type: ['application/pdf','image/jpeg','image/png','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+      copyToCacheDirectory: true,
+      multiple: false,
+    });
+    if (picked.canceled || !picked.assets?.length) return;
+    const asset = picked.assets[0];
+    const mime = asset.mimeType || 'application/pdf';
+    const size = asset.size || 0;
+    if (!size || size > 25 * 1024 * 1024) {
+      Alert.alert('File size not accepted', 'The file must be between 1 byte and 25 MB.');
+      return;
+    }
+    setUploadingEvidence(true);
+    try {
+      const safeName = asset.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100) || 'evidence';
+      const objectPath = `${user.id}/${Date.now()}-${safeName}`;
+      const response = await fetch(asset.uri);
+      if (!response.ok) throw new Error('Could not read the selected document.');
+      const blob = await response.blob();
+      const { error: storageError } = await supabase.storage.from(EVIDENCE_BUCKET).upload(objectPath, blob, { contentType: mime, upsert: false });
+      if (storageError) throw storageError;
+      const { error: registerError } = await supabase.rpc('gaia_researcher_register_evidence', {
+        p_title: evidenceTitle.trim(), p_publisher: evidencePublisher.trim() || null,
+        p_source_kind: evidenceKind, p_canonical_url: evidenceUrl.trim() || null,
+        p_doi: evidenceDoi.trim() || null, p_publication_date: evidenceDate.trim() || null,
+        p_license_id: evidenceLicense.trim() || null, p_object_path: objectPath,
+        p_original_file_name: asset.name, p_mime_type: mime, p_byte_size: size,
+        p_description: evidenceDescription.trim() || null,
+      });
+      if (registerError) {
+        await supabase.storage.from(EVIDENCE_BUCKET).remove([objectPath]);
+        throw registerError;
+      }
+      setEvidenceTitle(''); setEvidencePublisher(''); setEvidenceUrl(''); setEvidenceDoi('');
+      setEvidenceDate(''); setEvidenceLicense(''); setEvidenceDescription('');
+      Alert.alert('Evidence submitted', 'The document is stored privately. Its source record remains pending scientific verification.');
+      await load();
+    } catch (e:any) {
+      Alert.alert('Evidence upload failed', e?.message || 'Unable to upload evidence.');
+    } finally {
+      setUploadingEvidence(false);
+    }
+  };
+
+  const openEvidenceFile = async (item:any) => {
+    const { data, error: signedError } = await supabase.storage.from(EVIDENCE_BUCKET).createSignedUrl(item.object_path, 300);
+    if (signedError || !data?.signedUrl) {
+      Alert.alert('Evidence unavailable', signedError?.message || 'Could not create a temporary access link.');
+      return;
+    }
+    await Linking.openURL(data.signedUrl);
+  };
+
+  const reviewEvidenceSource = async (item:any, approve:boolean) => {
+    const reason = (evidenceReviewReasons[item.source_id] || '').trim();
+    if (reason.length < 10) {
+      Alert.alert('Review rationale required', 'Provide at least 10 characters explaining the source verification decision.');
+      return;
+    }
+    const { data, error: reviewError } = await supabase.rpc('gaia_research_admin_review_evidence', {
+      p_source_id: item.source_id, p_approve: approve, p_reason: reason,
+    });
+    if (reviewError) {
+      Alert.alert('Source review failed', reviewError.message);
+      return;
+    }
+    if (data !== true) {
+      Alert.alert('Source review unconfirmed', 'The server did not confirm the verification decision.');
+      return;
+    }
+    Alert.alert('Evidence source updated', approve ? 'The source is now marked verified.' : 'The source was rejected.');
     await load();
   };
 
@@ -290,6 +397,42 @@ export default function ResearchCommandCentre() {
               </View>
             ))}
 
+            <Text style={styles.sectionTitle}>Scientific Evidence Vault</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Register research evidence</Text>
+              <Text style={styles.muted}>Upload source documents privately. New sources remain pending until a verified research administrator checks their identity, publication details and relevance.</Text>
+              <Field label="Document / publication title" value={evidenceTitle} onChangeText={setEvidenceTitle} styles={styles} />
+              <Field label="Publisher / institution" value={evidencePublisher} onChangeText={setEvidencePublisher} styles={styles} />
+              <Text style={styles.label}>Source classification</Text>
+              <View style={styles.chips}>{SOURCE_KINDS.map(x=><Chip key={x} label={pretty(x)} active={evidenceKind===x} onPress={()=>setEvidenceKind(x)} styles={styles}/>)}</View>
+              <Field label="Canonical URL (optional)" value={evidenceUrl} onChangeText={setEvidenceUrl} styles={styles} />
+              <Field label="DOI (optional)" value={evidenceDoi} onChangeText={setEvidenceDoi} styles={styles} />
+              <Field label="Publication date YYYY-MM-DD (optional)" value={evidenceDate} onChangeText={setEvidenceDate} styles={styles} />
+              <Field label="License identifier (optional)" value={evidenceLicense} onChangeText={setEvidenceLicense} styles={styles} />
+              <Field label="Relevance / evidence description" value={evidenceDescription} onChangeText={setEvidenceDescription} multiline styles={styles} />
+              <Action label={uploadingEvidence ? 'UPLOADING…' : 'SELECT DOCUMENT & UPLOAD'} onPress={uploadEvidence} disabled={uploadingEvidence} styles={styles}/>
+              <Text style={styles.small}>Accepted: PDF, JPG, PNG, TXT and DOCX · Maximum 25 MB · Private bucket.</Text>
+            </View>
+            {evidenceSources.length===0 ? <Text style={styles.empty}>No evidence documents have been registered yet.</Text> : evidenceSources.map((item:any)=>(
+              <View key={item.source_id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{item.title}</Text><Badge label={item.verification_status} styles={styles}/></View>
+                <Text style={styles.muted}>{pretty(item.source_kind)} · {item.publisher || 'Publisher not supplied'} · {(item.byte_size/1024/1024).toFixed(2)} MB</Text>
+                {item.doi ? <Text style={styles.small}>DOI: {item.doi}</Text> : null}
+                {item.canonical_url ? <Text style={styles.small}>{item.canonical_url}</Text> : null}
+                {item.description ? <Text style={styles.body}>{item.description}</Text> : null}
+                <Action label="OPEN DOCUMENT (5-MINUTE LINK)" onPress={()=>openEvidenceFile(item)} styles={styles} secondary/>
+                {isResearchAdmin && item.verification_status==='pending' ? (
+                  <>
+                    <Field label="Verification rationale" value={evidenceReviewReasons[item.source_id] || ''} onChangeText={(v:string)=>setEvidenceReviewReasons(old=>({...old,[item.source_id]:v}))} multiline styles={styles}/>
+                    <View style={styles.buttonRow}>
+                      <Action label="VERIFY SOURCE" onPress={()=>reviewEvidenceSource(item,true)} styles={styles} compact/>
+                      <Action label="REJECT SOURCE" onPress={()=>reviewEvidenceSource(item,false)} styles={styles} compact danger/>
+                    </View>
+                  </>
+                ) : null}
+              </View>
+            ))}
+
             <Text style={styles.sectionTitle}>Scientific adjudication cases</Text>
             {cases.length === 0 ? <Text style={styles.empty}>No adjudication cases in your domain yet.</Text> : cases.map((c:any) => (
               <View key={c.id} style={styles.card}>
@@ -325,6 +468,9 @@ export default function ResearchCommandCentre() {
             <Field label="Finding" value={finding} onChangeText={setFinding} multiline styles={styles} />
             <Field label="Scientific rationale" value={rationale} onChangeText={setRationale} multiline styles={styles} />
             <Field label="Evidence note (optional)" value={evidenceNote} onChangeText={setEvidenceNote} multiline styles={styles} />
+            <Text style={styles.label}>Verified sources to cite</Text>
+            <View style={styles.chips}>{evidenceSources.filter((x:any)=>x.verification_status==='verified' && x.asset_status==='available').map((x:any)=><Chip key={x.source_id} label={x.title.slice(0,28)} active={selectedSourceIds.includes(x.source_id)} onPress={()=>setSelectedSourceIds(old=>old.includes(x.source_id)?old.filter(id=>id!==x.source_id):[...old,x.source_id])} styles={styles}/>)}</View>
+            <Text style={styles.small}>Only verified sources are selectable. Unverified documents cannot be cited as verified evidence.</Text>
             <Action label={submittingOpinion ? 'SUBMITTING…' : 'SUBMIT OPINION'} onPress={submitOpinion} disabled={submittingOpinion} styles={styles} />
             <Action label="CANCEL" onPress={()=>setOpinionCase(null)} styles={styles} secondary />
           </View>
