@@ -154,7 +154,7 @@ export default function OrganicMarket() {
         <View style={{ height: 80 }} />
       </ScrollView>
 
-      <Modal visible={!!giftItem} animationType="slide" transparent onRequestClose={() => !gifting && setGiftItem(null)}>
+      <Modal visible={!!giftItem} animationType="slide" transparent onRequestClose={() => { if (!gifting) setGiftItem(null); }}>
         <View style={styles.modalBg}>
           <View style={styles.modalSheet}>
             <Text style={styles.modalTitle}>Send as Gift</Text>
