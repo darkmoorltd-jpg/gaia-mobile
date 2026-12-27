@@ -23,6 +23,7 @@ type Snapshot = {
   membership: any | null;
   is_verified: boolean;
   cases: any[];
+  completed_tasks: any[];
 };
 
 export default function ResearchCommandCentre() {
@@ -74,7 +75,7 @@ export default function ResearchCommandCentre() {
     setSnapshot(next);
     if (next?.is_verified) {
       const { data: queue, error: queueError } = await supabase.rpc('gaia_researcher_my_review_queue', {
-        p_status: null, p_limit: 40,
+        p_status: 'all', p_limit: 40,
       });
       if (queueError) setError(queueError.message);
       setTasks(queue || []);
@@ -122,6 +123,7 @@ export default function ResearchCommandCentre() {
   const claimTask = async (task: any) => {
     const { error: rpcError } = await supabase.rpc('gaia_researcher_claim_review_task', { p_task_id: task.task_id });
     if (rpcError) { Alert.alert('Unable to claim task', rpcError.message); return; }
+    if (data !== true) { Alert.alert('Task unavailable', 'Another researcher may have claimed this task. Refresh the queue.'); await load(); return; }
     Alert.alert('Task claimed', 'This review is now assigned to your researcher account.');
     await load();
   };
@@ -136,6 +138,7 @@ export default function ResearchCommandCentre() {
       p_task_id: task.task_id, p_decision: decision, p_reason: reason, p_evidence: {},
     });
     if (rpcError) { Alert.alert('Review not saved', rpcError.message); return; }
+    if (data !== true) { Alert.alert('Review not saved', 'The server did not confirm the review decision. Refresh and check task status.'); return; }
     Alert.alert('Review recorded', 'Your decision and rationale have been recorded in the review audit trail.');
     await load();
   };
@@ -200,6 +203,7 @@ export default function ResearchCommandCentre() {
   const verified = snapshot?.is_verified === true;
   const isResearchAdmin = member?.professional_role === 'research_admin';
   const cases = snapshot?.cases || [];
+  const completedTasks = snapshot?.completed_tasks || [];
 
   if (busy) return <View style={styles.center}><ActivityIndicator color={p.neon} size="large" /><Text style={styles.muted}>Loading research workspace…</Text></View>;
 
@@ -265,13 +269,18 @@ export default function ResearchCommandCentre() {
                       <Action label="NEED EVIDENCE" onPress={() => decideTask(task,'request_evidence')} styles={styles} compact />
                     </View>
                   </>
-                ) : (
-                  <>
-                    <Text style={styles.small}>{task.resolution_reason || 'Review completed. Escalate only when there is a substantive scientific dispute.'}</Text>
-                    <Field label="Reason for independent adjudication" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
-                    <Action label="OPEN ADJUDICATION" onPress={() => openCase(task)} styles={styles} />
-                  </>
-                )}
+                ) : null}
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>My completed expert reviews</Text>
+            {completedTasks.length === 0 ? <Text style={styles.empty}>Completed reviews you personally decided will appear here for escalation when justified.</Text> : completedTasks.map((task:any) => (
+              <View key={task.task_id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{pretty(task.task_family || task.event_type || 'Completed review')}</Text><Badge label={task.review_status} styles={styles} /></View>
+                <Text style={styles.muted}>{pretty(task.domain)} · Quality score {task.quality_score ?? '—'} · Resolved {task.resolved_at ? new Date(task.resolved_at).toLocaleDateString() : '—'}</Text>
+                <Text style={styles.small}>{task.resolution_reason || 'No rationale supplied.'}</Text>
+                <Field label="Reason for independent adjudication" value={taskReason[task.task_id] || ''} onChangeText={(v:string)=>setTaskReason(s=>({...s,[task.task_id]:v}))} multiline styles={styles} />
+                <Action label="OPEN ADJUDICATION" onPress={() => openCase(task)} styles={styles} />
               </View>
             ))}
 
@@ -290,7 +299,7 @@ export default function ResearchCommandCentre() {
                   </View>
                 ))}
                 {c.resolution ? <View style={styles.resolution}><Text style={styles.verified}>FINAL: {pretty(c.resolution)}</Text><Text style={styles.body}>{c.resolution_rationale}</Text></View> : null}
-                {c.status === 'open' || c.status === 'evidence_requested' ? (
+                {(c.status === 'open' || c.status === 'evidence_requested') && c.opened_by !== user?.id ? (
                   <Action label="SUBMIT INDEPENDENT OPINION" onPress={() => { setOpinionCase(c); setPosition('alternative_finding'); }} styles={styles} />
                 ) : null}
                 {isResearchAdmin && c.status === 'ready_for_adjudication' ? (
