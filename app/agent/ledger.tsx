@@ -29,19 +29,26 @@ export default function AgentLedger() {
   useEffect(() => { load(); }, [load]);
 
   useEffect(() => {
-    if (!userId) return;
-    if (accessToken) void supabase.realtime.setAuth(accessToken);
+    if (!userId || !accessToken) return;
+    let active = true;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let channel: any = null;
     const refresh = () => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => { void load(); }, 300);
     };
-    const channel = supabase.channel(`agent-ledger-${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, refresh)
-      .subscribe();
+    const connect = async () => {
+      await supabase.realtime.setAuth(accessToken);
+      if (!active) return;
+      channel = supabase.channel(`agent-ledger-${userId}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'agent_commissions', filter: `agent_id=eq.${userId}` }, refresh)
+        .subscribe();
+    };
+    void connect().catch(() => { /* manual refresh remains available */ });
     return () => {
+      active = false;
       if (timer) clearTimeout(timer);
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
     };
   }, [userId, accessToken, load]);
 
