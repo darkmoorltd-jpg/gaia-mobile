@@ -79,20 +79,27 @@ export default function Wallet() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   useEffect(() => {
-    if (!user?.id) return;
-    if (accessToken) void supabase.realtime.setAuth(accessToken);
+    if (!user?.id || !accessToken) return;
+    let active = true;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let channel: any = null;
     const refreshWallet = () => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => { void load(); }, 350);
     };
-    const channel = supabase.channel(`wallet-live-${user.id}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refreshWallet)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'wallet_transactions', filter: `user_id=eq.${user.id}` }, refreshWallet)
-      .subscribe();
+    const connect = async () => {
+      await supabase.realtime.setAuth(accessToken);
+      if (!active) return;
+      channel = supabase.channel(`wallet-live-${user.id}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` }, refreshWallet)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'wallet_transactions', filter: `user_id=eq.${user.id}` }, refreshWallet)
+        .subscribe();
+    };
+    void connect().catch(() => { /* wallet stays usable with manual refresh */ });
     return () => {
+      active = false;
       if (timer) clearTimeout(timer);
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
     };
   }, [user?.id, accessToken, load]);
 
