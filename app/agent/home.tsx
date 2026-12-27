@@ -4,7 +4,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
-import { supabase } from '../../src/lib/supabase';
+import { supabase } from '../../src/api/supabase';
 import * as Updates from 'expo-updates';
 
 const num = (n: any, dp: number = 0) => Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: dp });
@@ -98,7 +98,7 @@ export default function AgentHome() {
         { event: '*', schema: 'public', table: 'farmer_wallets', filter: `user_id=eq.${user.id}` },
         () => scheduleReload(),
       )
-      .subscribe((status) => {
+      .subscribe((status: string) => {
         setLive(status === 'SUBSCRIBED');
       });
 

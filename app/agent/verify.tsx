@@ -895,7 +895,7 @@ export default function Verify() {
 
         {/* ── GPS + PHOTO ── */}
         <Text style={styles.section}>GPS & PRIMARY PHOTO</Text>
-        <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.actionBtn, gpsLat && styles.actionBtnOn]}>
+        <Pressable onPress={captureGps} disabled={gpsBusy} style={[styles.actionBtn, gpsLat !== null && styles.actionBtnOn]}>
           {gpsBusy ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.actionBtnTxt}>{gpsLat ? '📍 ' + gpsLat.toFixed(5) + ', ' + gpsLng?.toFixed(5) : '📍 CAPTURE FARM GPS *'}</Text>}
         </Pressable>
 

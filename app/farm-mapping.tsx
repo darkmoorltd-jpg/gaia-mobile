@@ -14,7 +14,7 @@ import {
   P, polygonArea, polygonPerimeter, polygonCentroid,
   validatePolygon, toGeoJSON, parseBoundary, haversineDistance,
 } from '../src/utils/geo';
-import { enqueueScan as enqueue } from '../src/utils/offlineQueue';
+import { enqueueRpc } from '../src/utils/offlineQueue';
 
 const DRAFT_KEY = (f: string) => `farm_boundary_draft_${f}`;
 type MapType = 'satellite' | 'hybrid' | 'terrain' | 'standard';
@@ -550,14 +550,19 @@ export default function FarmMapping() {
       } catch (e: any) {
         const isNetwork = /network|fetch|Failed|timeout/i.test(e.message || '');
         if (isNetwork) {
-          await enqueue({
-            type: 'farm_polygon_update',
-            payload: {
-              farmer_id: params.farmerId, polygon: geojson, area_hectares: area,
-              centroid_lat: centroid.latitude, centroid_lon: centroid.longitude,
-              perimeter_meters: perimeter, vertices_count: points.length,
-            },
-          } as any);
+          await enqueueRpc('save_farm_plot', {
+            p_plot_id: plotId,
+            p_farm_id: null,
+            p_farmer_id: params.farmerId,
+            p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
+            p_crop: null,
+            p_polygon: geojson,
+            p_area: area,
+            p_centroid_lat: centroid.latitude,
+            p_centroid_lon: centroid.longitude,
+            p_perimeter: perimeter,
+            p_vertices: points.length,
+          });
           await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
           setVerifyOpen(false); setSyncStatus('pending');
           Alert.alert('Saved offline', 'Will sync when online.');
@@ -622,7 +627,7 @@ export default function FarmMapping() {
         <WebView
           ref={webViewRef}
           source={{ html: LEAFLET_HTML }}
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
           onMessage={onWebViewMessage}
           javaScriptEnabled
           domStorageEnabled
