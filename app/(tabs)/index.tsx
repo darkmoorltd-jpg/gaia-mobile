@@ -153,7 +153,7 @@ export default function Home() {
   const load = useCallback(async () => {
     if (!user) return;
     try {
-      const [walletRes, badgeRes, flagsRes, prefsRes] = await Promise.allSettled([
+      const [walletRes, badgeRes, prefsRes] = await Promise.allSettled([
         walletMe(),
         supabase.rpc('badge_current'),
         supabase.from('user_dashboard_prefs').select('hidden,ordering').eq('user_id', user.id).maybeSingle(),
