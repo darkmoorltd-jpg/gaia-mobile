@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator,
+  View, Text, StyleSheet, ScrollView, Pressable, Image, ActivityIndicator, Alert,
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme, spacing, radius } from 'src/theme';
@@ -26,8 +26,12 @@ export default function Cart() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   const setQty = async (cartId: number, q: number) => {
-    await updateCartQty(cartId, q);
-    load();
+    try {
+      await updateCartQty(cartId, q);
+      await load();
+    } catch (e: any) {
+      Alert.alert('Cart update failed', e?.message || 'Please try again.');
+    }
   };
 
   const subtotal = items.reduce((a, it) => a + Number((it.listing && it.listing.price) || 0) * it.quantity, 0);
