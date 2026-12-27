@@ -6,9 +6,11 @@ import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useTheme } from 'src/theme';
 import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
 
 export default function AdminExportScreen() {
   const router = useRouter();
+  const user = useAuth((state) => state.user);
   const { palette } = useTheme();
   const styles = createStyles(palette);
 
