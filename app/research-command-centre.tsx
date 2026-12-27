@@ -21,6 +21,7 @@ const POSITIONS = ['support_approval','support_rejection','insufficient_evidence
 const RESOLUTIONS = ['uphold_approval','uphold_rejection','request_more_evidence','inconclusive'];
 const SOURCE_KINDS = ['peer_reviewed_paper','government_standard','intergovernmental_guidance','textbook','field_protocol','laboratory_report','dataset','other'];
 const EVIDENCE_BUCKET = 'gaia-research-evidence';
+const CLAIM_TYPES = ['observation','association','causal_finding','recommendation','threshold','prevalence_estimate','diagnostic_criterion','treatment_outcome','methodological_note','limitation'];
 
 type Snapshot = {
   membership: any | null;
@@ -49,6 +50,23 @@ export default function ResearchCommandCentre() {
   const [uploadingEvidence, setUploadingEvidence] = useState(false);
   const [evidenceReviewReasons, setEvidenceReviewReasons] = useState<Record<string,string>>({});
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([]);
+  const [researchClaims, setResearchClaims] = useState<any[]>([]);
+  const [claimSourceId, setClaimSourceId] = useState('');
+  const [claimText, setClaimText] = useState('');
+  const [claimExcerpt, setClaimExcerpt] = useState('');
+  const [claimPageStart, setClaimPageStart] = useState('1');
+  const [claimPageEnd, setClaimPageEnd] = useState('1');
+  const [claimSection, setClaimSection] = useState('');
+  const [claimDomain, setClaimDomain] = useState('crop');
+  const [claimType, setClaimType] = useState('observation');
+  const [claimEntities, setClaimEntities] = useState('');
+  const [claimStudyDesign, setClaimStudyDesign] = useState('');
+  const [claimSampleSize, setClaimSampleSize] = useState('');
+  const [claimMethods, setClaimMethods] = useState('');
+  const [claimLimitations, setClaimLimitations] = useState('');
+  const [claimConfidence, setClaimConfidence] = useState('');
+  const [submittingClaim, setSubmittingClaim] = useState(false);
+  const [claimReviewReasons, setClaimReviewReasons] = useState<Record<string,string>>({});
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -89,17 +107,21 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
+        supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
+      if (claimsError) setError(claimsError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
+      setResearchClaims(claims || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
+      setResearchClaims([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -196,6 +218,60 @@ export default function ResearchCommandCentre() {
     if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
     setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote(''); setSelectedSourceIds([]);
     Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const submitResearchClaim = async () => {
+    const pageStart = Number(claimPageStart);
+    const pageEnd = Number(claimPageEnd);
+    if (!claimSourceId || claimText.trim().length < 20 || claimExcerpt.trim().length < 10 ||
+        !Number.isInteger(pageStart) || !Number.isInteger(pageEnd) || pageStart < 1 || pageEnd < pageStart) {
+      Alert.alert('Incomplete claim evidence', 'Choose a verified source, enter a claim and supporting passage, and provide valid page numbers.');
+      return;
+    }
+    let entities:any[] = [];
+    try {
+      entities = claimEntities.trim() ? JSON.parse(claimEntities) : [];
+      if (!Array.isArray(entities)) throw new Error('Entities must be a JSON array.');
+    } catch (e:any) {
+      Alert.alert('Invalid entities', e?.message || 'Enter entities as a JSON array, for example ["maize","fall armyworm"].');
+      return;
+    }
+    const confidence = claimConfidence.trim() ? Number(claimConfidence) : null;
+    if (confidence !== null && (!Number.isFinite(confidence) || confidence < 0 || confidence > 1)) {
+      Alert.alert('Invalid confidence', 'Confidence must be between 0 and 1.');
+      return;
+    }
+    setSubmittingClaim(true);
+    const { error: claimError } = await supabase.rpc('gaia_researcher_submit_claim', {
+      p_source_id: claimSourceId, p_claim_text: claimText.trim(), p_supporting_excerpt: claimExcerpt.trim(),
+      p_page_start: pageStart, p_page_end: pageEnd, p_section_heading: claimSection.trim() || null,
+      p_domain: claimDomain, p_claim_type: claimType, p_entities: entities,
+      p_study_design: claimStudyDesign.trim() || null, p_sample_size: claimSampleSize.trim() || null,
+      p_methods_summary: claimMethods.trim() || null, p_limitations: claimLimitations.trim() || null,
+      p_extraction_method: 'human_assisted', p_confidence: confidence,
+    });
+    setSubmittingClaim(false);
+    if (claimError) { Alert.alert('Claim submission failed', claimError.message); return; }
+    setClaimText(''); setClaimExcerpt(''); setClaimPageStart('1'); setClaimPageEnd('1');
+    setClaimSection(''); setClaimEntities(''); setClaimStudyDesign(''); setClaimSampleSize('');
+    setClaimMethods(''); setClaimLimitations(''); setClaimConfidence('');
+    Alert.alert('Claim submitted', 'The claim is stored with its source passage and page provenance. It is pending administrator review.');
+    await load();
+  };
+
+  const reviewResearchClaim = async (claim:any,status:string) => {
+    const rationaleText = (claimReviewReasons[claim.id] || '').trim();
+    if (rationaleText.length < 10) {
+      Alert.alert('Review rationale required', 'Provide at least 10 characters explaining the claim decision.');
+      return;
+    }
+    const { data, error: reviewError } = await supabase.rpc('gaia_research_admin_review_claim', {
+      p_claim_id: claim.id, p_status: status, p_rationale: rationaleText,
+    });
+    if (reviewError) { Alert.alert('Claim review failed', reviewError.message); return; }
+    if (data !== true) { Alert.alert('Review unconfirmed', 'The server did not confirm this decision.'); return; }
+    Alert.alert('Claim review recorded', pretty(status));
     await load();
   };
 
@@ -427,6 +503,55 @@ export default function ResearchCommandCentre() {
                     <View style={styles.buttonRow}>
                       <Action label="VERIFY SOURCE" onPress={()=>reviewEvidenceSource(item,true)} styles={styles} compact/>
                       <Action label="REJECT SOURCE" onPress={()=>reviewEvidenceSource(item,false)} styles={styles} compact danger/>
+                    </View>
+                  </>
+                ) : null}
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Scientific Claim Extraction & Evidence Mapping</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Capture a source-backed scientific claim</Text>
+              <Text style={styles.muted}>This version uses researcher-assisted extraction. Record the claim in your own words, preserve the supporting passage exactly, and identify its page range. Claims cannot be submitted from unverified sources.</Text>
+              <Text style={styles.label}>Verified source</Text>
+              <View style={styles.chips}>{evidenceSources.filter((x:any)=>x.verification_status==='verified' && x.asset_status==='available').map((x:any)=><Chip key={x.source_id} label={x.title.slice(0,34)} active={claimSourceId===x.source_id} onPress={()=>setClaimSourceId(x.source_id)} styles={styles}/>)}</View>
+              <Field label="Scientific claim (paraphrase)" value={claimText} onChangeText={setClaimText} multiline styles={styles}/>
+              <Field label="Exact supporting passage from source" value={claimExcerpt} onChangeText={setClaimExcerpt} multiline styles={styles}/>
+              <View style={styles.buttonRow}>
+                <View style={{flex:1}}><Field label="Page from" value={claimPageStart} onChangeText={setClaimPageStart} styles={styles}/></View>
+                <View style={{flex:1}}><Field label="Page to" value={claimPageEnd} onChangeText={setClaimPageEnd} styles={styles}/></View>
+              </View>
+              <Field label="Section / table / figure heading" value={claimSection} onChangeText={setClaimSection} styles={styles}/>
+              <Text style={styles.label}>Research domain</Text>
+              <View style={styles.chips}>{DOMAINS.map(x=><Chip key={x} label={pretty(x)} active={claimDomain===x} onPress={()=>setClaimDomain(x)} styles={styles}/>)}</View>
+              <Text style={styles.label}>Claim type</Text>
+              <View style={styles.chips}>{CLAIM_TYPES.map(x=><Chip key={x} label={pretty(x)} active={claimType===x} onPress={()=>setClaimType(x)} styles={styles}/>)}</View>
+              <Field label='Entities JSON array e.g. ["maize","Fusarium"]' value={claimEntities} onChangeText={setClaimEntities} styles={styles}/>
+              <Field label="Study design" value={claimStudyDesign} onChangeText={setClaimStudyDesign} styles={styles}/>
+              <Field label="Sample size / study population" value={claimSampleSize} onChangeText={setClaimSampleSize} styles={styles}/>
+              <Field label="Methods summary" value={claimMethods} onChangeText={setClaimMethods} multiline styles={styles}/>
+              <Field label="Study limitations / caveats" value={claimLimitations} onChangeText={setClaimLimitations} multiline styles={styles}/>
+              <Field label="Extractor confidence 0–1 (optional)" value={claimConfidence} onChangeText={setClaimConfidence} styles={styles}/>
+              <Action label={submittingClaim ? 'SUBMITTING CLAIM…' : 'SUBMIT SOURCE-BACKED CLAIM'} onPress={submitResearchClaim} disabled={submittingClaim} styles={styles}/>
+            </View>
+            {researchClaims.length===0 ? <Text style={styles.empty}>No scientific claims have been captured yet.</Text> : researchClaims.map((claim:any)=>(
+              <View key={claim.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{claim.claim_text}</Text><Badge label={claim.review_status} styles={styles}/></View>
+                <Text style={styles.muted}>{claim.source_title} · {pretty(claim.domain)} · {pretty(claim.claim_type)} · pp. {claim.page_start}-{claim.page_end}</Text>
+                <Text style={styles.body}>“{claim.supporting_excerpt}”</Text>
+                {claim.section_heading ? <Text style={styles.small}>Section: {claim.section_heading}</Text> : null}
+                {claim.study_design ? <Text style={styles.small}>Study design: {claim.study_design}</Text> : null}
+                {claim.sample_size ? <Text style={styles.small}>Sample: {claim.sample_size}</Text> : null}
+                {claim.methods_summary ? <Text style={styles.small}>Methods: {claim.methods_summary}</Text> : null}
+                {claim.limitations ? <Text style={styles.small}>Limitations: {claim.limitations}</Text> : null}
+                {claim.review_rationale ? <Text style={styles.small}>Review: {claim.review_rationale}</Text> : null}
+                {isResearchAdmin && claim.review_status==='pending_review' ? (
+                  <>
+                    <Field label="Claim review rationale" value={claimReviewReasons[claim.id] || ''} onChangeText={(v:string)=>setClaimReviewReasons(old=>({...old,[claim.id]:v}))} multiline styles={styles}/>
+                    <View style={styles.buttonRow}>
+                      <Action label="VERIFY CLAIM" onPress={()=>reviewResearchClaim(claim,'verified')} styles={styles} compact/>
+                      <Action label="NEEDS CONTEXT" onPress={()=>reviewResearchClaim(claim,'needs_context')} styles={styles} compact secondary/>
+                      <Action label="REJECT" onPress={()=>reviewResearchClaim(claim,'rejected')} styles={styles} compact danger/>
                     </View>
                   </>
                 ) : null}
