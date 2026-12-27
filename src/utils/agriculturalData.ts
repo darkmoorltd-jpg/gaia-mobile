@@ -96,3 +96,27 @@ export async function captureAgriculturalEvent(input: AgriculturalEventInput): P
     return false;
   }
 }
+
+/** Remove common direct identifiers before an explicitly consented research export. */
+export function sanitizeAgriculturalResearchText(value: string): string {
+  return value
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, '[redacted-email]')
+    .replace(/(?:\\+?234|0)[ -]?(?:\\d[ -]?){9,11}/g, '[redacted-phone]')
+    .replace(/\\b\\d{10,14}\\b/g, '[redacted-number]')
+    .replace(/https?:\\/\\/\\S+/gi, '[redacted-link]')
+    .slice(0, 6000);
+}
+
+export function classifyAgriculturalConversation(question: string): {
+  event_type: 'agronomy_chat_turn' | 'veterinary_chat_turn' | 'aquaculture_chat_turn';
+  domain: 'agronomy' | 'veterinary' | 'aquaculture';
+} {
+  const q = question.toLowerCase();
+  if (/fish|pond|tilapia|catfish|aquaculture|hatchery|water quality/.test(q)) {
+    return { event_type: 'aquaculture_chat_turn', domain: 'aquaculture' };
+  }
+  if (/cattle|cow|goat|sheep|poultry|chicken|livestock|animal|veterinary|vet /.test(q)) {
+    return { event_type: 'veterinary_chat_turn', domain: 'veterinary' };
+  }
+  return { event_type: 'agronomy_chat_turn', domain: 'agronomy' };
+}
