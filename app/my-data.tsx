@@ -122,6 +122,7 @@ export default function MyData() {
           <KV k="Privacy Notice Acknowledgement" v={consent.notice_acknowledged ? '✅ Acknowledged' : 'Not acknowledged'} styles={styles} />
           <KV k="Acknowledged At" v={consent.notice_acknowledged_at ? new Date(consent.notice_acknowledged_at).toLocaleDateString() : '—'} styles={styles} />
           <KV k="Optional sensitive-data consent" v={consent.sensitive_consent_active ? 'Active' : 'Not active'} styles={styles} />
+          <KV k="Sensitive-data categories" v={(consent.sensitive_data_categories || []).join(', ') || '—'} styles={styles} />
         </View>
 
         <Text style={styles.sectionLabel}>CHANGE HISTORY ({audit.length})</Text>
