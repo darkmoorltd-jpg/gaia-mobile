@@ -6,6 +6,7 @@ import { useTheme } from '../src/theme';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 type QueueItem = { entity_table: string; entity_id: string; record: Record<string, any> };
+type Candidate = Record<string, any> & { candidate_id: string };
 const LABELS: Record<string, string> = {
   disease: 'Disease record', host: 'Host relationship', sign: 'Clinical sign',
   diagnostic_test: 'Diagnostic test', management_guidance: 'Management guidance',
@@ -20,6 +21,8 @@ export default function VeterinaryReviewCentre() {
   const palette = useTheme((s: any) => s.palette);
   const styles = useMemo(() => makeStyles(palette), [palette]);
   const [items, setItems] = useState<QueueItem[]>([]);
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [candidateRationales, setCandidateRationales] = useState<Record<string, string>>({});
   const [reviewer, setReviewer] = useState<{name: string; role: string} | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -90,6 +93,36 @@ export default function VeterinaryReviewCentre() {
     );
   };
 
+  const decideCandidate = async (item: Candidate, decision: 'accepted' | 'rejected' | 'duplicate' | 'needs_clarification') => {
+    const rationale = (candidateRationales[item.candidate_id] || '').trim();
+    if (rationale.length < 20) {
+      Alert.alert('Rationale required', 'Enter at least 20 characters explaining the source and scientific basis.');
+      return;
+    }
+    const label = decision.replace(/_/g, ' ').toUpperCase();
+    Alert.alert(`${label} candidate?`, 'This adjudicates the extracted candidate only. It will NOT promote the claim into canonical veterinary knowledge.',
+      [{ text: 'Cancel', style: 'cancel' }, { text: label, onPress: async () => {
+        setBusyId(item.candidate_id);
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (!session?.access_token) throw new Error('Your session has expired. Sign in again.');
+          const response = await fetch(`${API_BASE}/animalid/veterinary/evidence-candidates/${item.candidate_id}/review`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ decision, rationale }),
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(payload.detail || `Candidate review failed (${response.status}).`);
+          setCandidates(prev => prev.filter(x => x.candidate_id !== item.candidate_id));
+          setCandidateRationales(prev => { const next = { ...prev }; delete next[item.candidate_id]; return next; });
+          Alert.alert('Candidate adjudicated', 'Decision and rationale recorded. No canonical knowledge was changed.');
+        } catch (e: any) {
+          Alert.alert('Could not record decision', e?.message || 'Please try again.');
+        } finally { setBusyId(''); }
+      }}],
+    );
+  };
+
   return <View style={styles.screen}>
     <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={palette.neon} />}>
       <View style={styles.header}>
@@ -105,7 +138,7 @@ export default function VeterinaryReviewCentre() {
       </View>}
 
       {error ? <View style={styles.notice}><Text style={styles.noticeTitle}>Access / connection status</Text><Text style={styles.noticeText}>{error}</Text><Pressable style={styles.retry} onPress={load}><Text style={styles.retryText}>RETRY</Text></Pressable></View> : null}
-      <View style={styles.stats}><Text style={styles.statNumber}>{items.length}</Text><View><Text style={styles.statTitle}>Pending review</Text><Text style={styles.muted}>Records currently returned by the secure queue</Text></View></View>
+      <View style={styles.stats}><Text style={styles.statNumber}>{items.length + candidates.length}</Text><View><Text style={styles.statTitle}>Pending review</Text><Text style={styles.muted}>{items.length} canonical records · {candidates.length} extracted candidates</Text></View></View>
 
       {loading ? <ActivityIndicator color={palette.neon} size="large" style={{ marginTop: 36 }} /> : null}
       {!loading && !error && items.length === 0 ? <View style={styles.empty}><Text style={styles.emptyTitle}>Queue is clear</Text><Text style={styles.muted}>There are no pending records available to this reviewer.</Text></View> : null}
@@ -136,6 +169,33 @@ export default function VeterinaryReviewCentre() {
           </View>
         </View>;
       })}
+      <View style={{ marginTop: 22, marginBottom: 12 }}>
+        <Text style={styles.title}>Extracted Evidence Candidates</Text>
+        <Text style={styles.subtitle}>Verbatim source passages awaiting expert adjudication. Accepting a candidate does not publish it as verified knowledge.</Text>
+      </View>
+      {candidates.map(item => (
+        <View key={item.candidate_id} style={styles.card}>
+          <View style={styles.cardTop}><Text style={styles.kind}>{String(item.candidate_type || 'candidate').replace(/_/g, ' ').toUpperCase()}</Text><Text style={styles.pending}>PENDING</Text></View>
+          <Text style={styles.cardTitle}>{item.disease?.canonical_name || 'Disease evidence'}</Text>
+          <Text style={styles.fieldLabel}>EXTRACTED CLAIM</Text>
+          <Text selectable style={styles.fieldValue}>{item.claim_text}</Text>
+          <Text style={[styles.fieldLabel,{marginTop:12}]}>SOURCE / LOCATOR</Text>
+          <Text selectable style={styles.fieldValue}>{item.source?.source_name || 'Source record'} · {item.source_locator || 'Section not recorded'}</Text>
+          <Text selectable style={styles.source}>{item.source?.source_url || 'Source URL unavailable'}</Text>
+          <Text style={styles.fieldLabel}>EXTRACTION METHOD: {item.extraction_method} · VERSION: {item.extractor_version}</Text>
+          <Text style={styles.fieldLabel}>HEURISTIC SCORE: {item.extraction_confidence ?? 'Not supplied'} (NOT PROBABILITY)</Text>
+          <Text style={styles.rationaleLabel}>REVIEW RATIONALE (MINIMUM 20 CHARACTERS)</Text>
+          <TextInput value={candidateRationales[item.candidate_id] || ''} onChangeText={value => setCandidateRationales(prev => ({...prev,[item.candidate_id]:value}))} placeholder="Assess exact wording, source context, scope and limitations…" placeholderTextColor={palette.textDim} multiline textAlignVertical="top" style={styles.input}/>
+          <View style={styles.actions}>
+            <Pressable disabled={!!busyId} onPress={() => decideCandidate(item,'rejected')} style={[styles.button,styles.reject]}><Text style={styles.rejectText}>REJECT</Text></Pressable>
+            <Pressable disabled={!!busyId} onPress={() => decideCandidate(item,'needs_clarification')} style={[styles.button,styles.reject]}><Text style={styles.rejectText}>CLARIFY</Text></Pressable>
+          </View>
+          <View style={styles.actions}>
+            <Pressable disabled={!!busyId} onPress={() => decideCandidate(item,'duplicate')} style={[styles.button,styles.reject]}><Text style={styles.rejectText}>DUPLICATE</Text></Pressable>
+            <Pressable disabled={!!busyId} onPress={() => decideCandidate(item,'accepted')} style={[styles.button,styles.approve]}><Text style={styles.approveText}>ACCEPT CANDIDATE</Text></Pressable>
+          </View>
+        </View>
+      ))}
       <Text style={styles.footer}>Approval is a scientific governance action, not an automated diagnosis. Review the primary source, exact claim, species applicability, jurisdiction and evidence limitations before deciding. All decisions are attributable and audited.</Text>
     </ScrollView>
   </View>;
