@@ -11,6 +11,7 @@ import { useAuth } from '../store/auth';
 import { supabase } from '../api/supabase';
 import { MarkdownOutput } from './MarkdownOutput';
 import { resolveLanguage } from '../utils/language';
+import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from '../utils/agriculturalData';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const LISTEN_WINDOW_MS = 6500;
@@ -113,6 +114,28 @@ export default function AskGaiaPanel({ disease, cropLabel, contextType, confiden
       answerText = data.answer || data.reply || '(no response)';
       setTurns((prev) => [...prev, { role: 'assistant', content: answerText, at: now() }]);
       setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 150);
+
+      const classification = classifyAgriculturalConversation(
+        [contextType, cropLabel, disease, q].filter(Boolean).join(' '),
+      );
+      if (classification && answerText !== '(no response)') {
+        await captureAgriculturalEvent({
+          ...classification,
+          source_table: 'gaia_diagnostic_conversation',
+          source_record_id: 'askgaia:' + Date.now().toString(36),
+          requires_conversation_consent: true,
+          payload: {
+            language: resolveLanguage(q),
+            channel: opts?.speak ? 'gaia_diagnostic_voice' : 'gaia_diagnostic_text',
+            context_type: sanitizeAgriculturalResearchText(contextType),
+            subject_label: sanitizeAgriculturalResearchText(cropLabel || ''),
+            detected_condition: sanitizeAgriculturalResearchText(disease),
+            confidence: typeof confidence === 'number' ? confidence : null,
+            question: sanitizeAgriculturalResearchText(q),
+            answer: sanitizeAgriculturalResearchText(answerText),
+          },
+        });
+      }
 
       if (opts?.speak) {
         setVoiceState('speaking');
