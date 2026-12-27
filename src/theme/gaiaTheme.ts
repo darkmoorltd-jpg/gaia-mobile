@@ -22,6 +22,11 @@ export interface GaiaPalette {
   danger: string;
   callBgStart: string;
   callBgEnd: string;
+  obsidian: string;
+  abyss: string;
+  neon: string;
+  neonSoft: string;
+  warning: string;
 }
 
 export const GAIA_PALETTES: Record<GaiaThemeMode, GaiaPalette> = {
