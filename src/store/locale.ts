@@ -17,12 +17,13 @@ export interface CountryInfo {
 
 interface LocaleState {
   country: CountryInfo | null;
+  detectedCode: string | null;
   countries: CountryInfo[];
   language: string | null;
   rate: number;
   loaded: boolean;
   load: () => Promise<void>;
-  setCountry: (c: CountryInfo) => Promise<void>;
+  setCountry: (c: CountryInfo | string) => Promise<void>;
   setLanguage: (code: string) => Promise<void>;
   clear: () => Promise<void>;
 }
@@ -35,6 +36,7 @@ const KEY_RATE = 'gaia_rate';
 
 export const useLocale = create<LocaleState>((set, get) => ({
   country: null,
+  detectedCode: null,
   countries: ALL_COUNTRIES,
   language: null,
   rate: 1,
