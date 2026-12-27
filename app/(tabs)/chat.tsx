@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { spacing, radius } from 'src/theme';
-import { GaiaThemeMode, GAIA_PALETTES } from 'src/theme/gaiaTheme';
+import { GaiaThemeMode, GaiaPalette, GAIA_PALETTES } from 'src/theme/gaiaTheme';
 import { useGaiaMode, useGaiaPalette, useGaiaToggle, useGaiaThemeStore } from 'src/store/gaiaTheme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
