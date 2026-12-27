@@ -49,6 +49,7 @@ interface Props {
   cropLabel: string;
   contextType: string;
   confidence?: number;
+  scanId?: string | null;
 }
 
 type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking';
