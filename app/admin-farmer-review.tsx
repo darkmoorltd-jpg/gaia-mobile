@@ -179,7 +179,7 @@ export default function AdminFarmerReview() {
         {/* CONSENT AUDIT */}
         <Text style={styles.sectionLbl}>NDPA CONSENT</Text>
         <View style={styles.block}>
-          <Row label="Status" value={consent?.valid ? '✅ Valid (current version)' : '⚠️ Invalid or outdated'} />
+          <Row label="Status" value={consent?.status === 'withdrawn' ? '⛔ WITHDRAWN' : consent?.valid ? '✅ Valid (current version)' : '⚠️ Invalid or outdated'} />
           <Row label="Current notice" value={`v${consent?.current_privacy_version || '—'}`} />
           {consent?.latest ? (
             <>
