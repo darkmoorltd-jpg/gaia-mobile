@@ -1,6 +1,44 @@
 alter table public.marketplace_orders
   add column if not exists checkout_payload_hash text;
 
+
+-- Backfill hashes for previously completed checkouts so a retry after deployment
+-- returns the original result instead of being rejected as an unknown legacy hash.
+with checkout_groups as (
+  select buyer_id,
+         split_part(idempotency_key, ':', 1) as checkout_key,
+         min(buyer_name) as delivery_name,
+         min(buyer_phone) as delivery_phone,
+         min(coalesce(delivery_address, '')) as delivery_address,
+         min(delivery_method) as delivery_method,
+         jsonb_agg(
+           jsonb_build_object('listing_id', listing_id, 'quantity', quantity)
+           order by listing_id
+         ) as items
+    from public.marketplace_orders
+   where idempotency_key is not null
+   group by buyer_id, split_part(idempotency_key, ':', 1)
+),
+hashed_groups as (
+  select buyer_id, checkout_key,
+         encode(digest(convert_to(
+           jsonb_build_object(
+             'items', items,
+             'delivery_name', trim(coalesce(delivery_name, '')),
+             'delivery_phone', trim(coalesce(delivery_phone, '')),
+             'delivery_address', trim(coalesce(delivery_address, '')),
+             'delivery_method', delivery_method
+           )::text, 'UTF8'
+         ), 'sha256'), 'hex') as payload_hash
+    from checkout_groups
+)
+update public.marketplace_orders o
+   set checkout_payload_hash = h.payload_hash
+  from hashed_groups h
+ where o.buyer_id = h.buyer_id
+   and split_part(o.idempotency_key, ':', 1) = h.checkout_key
+   and o.checkout_payload_hash is null;
+
 CREATE OR REPLACE FUNCTION public.marketplace_checkout_v2(p_items jsonb, p_delivery_name text, p_delivery_phone text, p_delivery_address text, p_delivery_method text, p_pin text, p_idempotency_key text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -47,7 +85,21 @@ begin
   end if;
   if length(trim(coalesce(p_delivery_name,'')))<2 or length(trim(coalesce(p_delivery_phone,'')))<7
      or (p_delivery_method='home' and length(trim(coalesce(p_delivery_address,'')))<5) then
-    raise exception 'Valid delivery name, phone and address are required';
+    raise exception 'Valid delivery name, phone and address are required' using errcode='22023';
+  end if;
+  if exists (
+    select 1 from jsonb_to_recordset(p_items) as x(listing_id bigint, quantity integer)
+     where x.listing_id is null or x.listing_id<=0 or x.quantity is null or x.quantity<=0
+  ) then
+    raise exception 'Every cart line requires a positive listing ID and quantity' using errcode='22023';
+  end if;
+  if exists (
+    select x.listing_id
+      from jsonb_to_recordset(p_items) as x(listing_id bigint, quantity integer)
+     group by x.listing_id
+    having sum(x.quantity::bigint)>2147483647
+  ) then
+    raise exception 'Combined product quantity is too large' using errcode='22023';
   end if;
 
   -- Serialize all attempts for this buyer/key before the idempotency lookup.
@@ -58,7 +110,7 @@ begin
   v_payload_hash:=encode(digest(convert_to(
     jsonb_build_object(
       'items',(select coalesce(jsonb_agg(jsonb_build_object('listing_id',q.listing_id,'quantity',q.quantity) order by q.listing_id),'[]'::jsonb)
-                from (select listing_id,sum(quantity)::integer quantity
+                from (select listing_id,sum(quantity::bigint) quantity
                         from jsonb_to_recordset(p_items) as x(listing_id bigint,quantity integer)
                        group by listing_id) q),
       'delivery_name',trim(p_delivery_name),
