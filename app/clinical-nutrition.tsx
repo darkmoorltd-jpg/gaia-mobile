@@ -201,7 +201,7 @@ export default function ClinicalNutrition() {
               <Text style={styles.sectionLabel}>📷 PRECISION MEAL SCANNER</Text>
               <Text style={{ fontSize: 11, color: '#16a34a', fontWeight: '700' }}>{scanCredits > 9000 ? 'Unlimited' : `${scanCredits} scans left`}</Text>
             </View>
-            <Text style={{ fontSize: 12, color: '#64748b', marginBottom: 12 }}>Dr. Vinc calculates the exact weight of each item (rice, oil, beans) in grams and estimates macros precisely.</Text>
+            <Text style={{ fontSize: 12, color: '#64748b', marginBottom: 12 }}>Dr. Vinc identifies visible foods and estimates portions, calories and macros with uncertainty ranges. A photo cannot establish exact food weight.</Text>
             {mealImage ? <Image source={{ uri: mealImage }} style={{ width: '100%', height: 180, borderRadius: 12, marginBottom: 12 }} /> : null}
             {scanningMeal ? <ActivityIndicator color="#16a34a" style={{ marginVertical: 10 }} /> : null}
             {mealAnalysis ? (
