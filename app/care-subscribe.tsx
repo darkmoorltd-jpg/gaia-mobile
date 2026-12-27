@@ -37,7 +37,7 @@ export default function CareSubscribe() {
     const monthly = Number(plan.price_ngn);
     if (!isYearly) return monthly;
     // Yearly: Pay for 10 months, get 12 (Save 17%)
-    return monthly * 10; 
+    return Number(plan.yearly_price_ngn) > 0 ? Number(plan.yearly_price_ngn) : monthly * 10;
   };
 
   const initiatePayment = (plan: any) => {
@@ -49,7 +49,7 @@ export default function CareSubscribe() {
       [
         { text: 'Cancel', style: 'cancel' },
         { text: `GAIA Wallet (₦${gaiaBalance.toLocaleString()})`, onPress: () => payWithWallet(plan, price) },
-        { text: 'Debit Card (Paystack)', onPress: () => payWithCard(plan, price) },
+        { text: 'Card payment temporarily unavailable', onPress: () => Alert.alert('Secure verification pending', 'Card activation is disabled until server-side Paystack verification is connected. Use GAIA Wallet for now.') },
       ]
     );
   };
@@ -61,18 +61,11 @@ export default function CareSubscribe() {
     }
     setBusy(true);
     try {
-      const { data, error } = await supabase.rpc('purchase_care_plan_with_wallet', { p_plan_id: plan.id });
+      const { data, error } = await supabase.rpc('purchase_care_plan_with_wallet', { p_plan_id: plan.id, p_is_yearly: isYearly });
       if (error) throw error;
       
-      // In a real app, you'd update the yearly status here in DB. For now, we simulate it.
-      await supabase.from('meal_plans').upsert({
-        user_id: user.id, plan_name: `${plan.name} Starter Plan`, daily_calories: 1800,
-        foods: ['Brown Rice', 'Beans', 'Vegetables', 'Grilled Fish'],
-        ai_instructions: `Welcome to ${plan.name}. I am Dr. Vinc.`, is_active: true
-      });
-
       setGaiaBalance(data.new_balance);
-      Alert.alert('Subscribed!', `You are now on ${plan.name}.`);
+      Alert.alert('Subscribed!', `You are now on ${plan.name} (${isYearly ? 'yearly' : 'monthly'}).`);
       router.replace('/clinical-nutrition');
     } catch (e: any) {
       Alert.alert('Payment Failed', e.message);
@@ -85,29 +78,20 @@ export default function CareSubscribe() {
   };
 
   const onPayMessage = async (event: any) => {
+    // A WebView callback is untrusted client input. It must never activate entitlements.
+    // Card payment remains disabled until a server-side Paystack verification endpoint is wired.
     try {
       const msg = JSON.parse(event.nativeEvent.data);
       if (msg.status === 'success') {
-        setBusy(true);
-        const nextDate = new Date(); 
-        nextDate.setDate(nextDate.getDate() + (isYearly ? 365 : 30));
-        
-        await supabase.from('care_subscriptions').upsert({
-          user_id: user.id, plan: selectedPlan.id, price_ngn: selectedPlan.price_to_pay,
-          next_billing_date: nextDate.toISOString().split('T')[0], status: 'active', payment_reference: msg.reference
-        }, { onConflict: 'user_id' });
-
-        await supabase.from('meal_plans').upsert({
-          user_id: user.id, plan_name: `${selectedPlan.name} Starter Plan`, daily_calories: 1800,
-          foods: ['Brown Rice', 'Beans', 'Vegetables', 'Grilled Fish'],
-          ai_instructions: `Welcome to ${selectedPlan.name}.`, is_active: true
-        });
-
-        setBusy(false); setSelectedPlan(null);
-        Alert.alert('Subscribed!', `You are now on ${selectedPlan.name}.`);
-        router.replace('/clinical-nutrition');
-      } else { setSelectedPlan(null); }
-    } catch (e) {}
+        Alert.alert('Verification required', 'The payment reference must be verified by the secure payment server before your care plan can activate.');
+      }
+    } catch {
+      Alert.alert('Payment error', 'Could not read payment response.');
+    } finally {
+      setBusy(false);
+      setSelectedPlan(null);
+      setPayRef(null);
+    }
   };
 
   const payHtml = payRef && selectedPlan && user?.email ? `
