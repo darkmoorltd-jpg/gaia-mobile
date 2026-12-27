@@ -319,7 +319,7 @@ export default function Orders() {
           const inEscrow = ['paid', 'accepted', 'shipped', 'delivered'].includes(o.status);
           const canRelease = isBuyer && o.status === 'delivered' && !dispute;
           const canAccept = !isBuyer && o.status === 'paid' && !dispute;
-          const canShip = !isBuyer && ['paid','accepted'].includes(o.status) && !dispute;
+          const canShip = !isBuyer && o.status === 'accepted' && !dispute;
           const canMarkDelivered = !isBuyer && o.status === 'shipped' && !dispute;
           const canDispute = isBuyer && ['paid','shipped','delivered'].includes(o.status) && !dispute;
           const canRespond = !isBuyer && dispute && dispute.status === 'open';
