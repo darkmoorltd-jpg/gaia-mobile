@@ -92,7 +92,7 @@ export default function InputsBrowse() {
           <View style={styles.empty}><Text style={styles.emptyText}>No products match your filters.</Text></View>
         ) : null}
 
-        {products.map((p) => (
+        {products.map((p: any) => (
           <Pressable key={p.id} onPress={() => router.push(('/input-product?id=' + p.id) as any)} style={styles.card}>
             <View style={styles.thumb}><Text style={{ fontSize: 36 }}>{categoryEmoji(p.category)}</Text></View>
             <View style={{ flex: 1 }}>
