@@ -85,6 +85,7 @@ $$;
 revoke all on function public.agent_dashboard() from public, anon;
 grant execute on function public.agent_dashboard() to authenticated;
 
+drop policy if exists "agents receive own dashboard broadcasts" on realtime.messages;
 create policy "agents receive own dashboard broadcasts"
 on realtime.messages
 for select
@@ -110,7 +111,7 @@ begin
     limit 1
   ));
 
-  if v_agent is not null and (tg_op = 'INSERT' or old.status is distinct from new.status) then
+  if v_agent is not null and (tg_op = 'INSERT' or (tg_op = 'UPDATE' and old.status is distinct from new.status)) then
     perform realtime.send(
       jsonb_build_object(
         'farmer_id', new.user_id,
