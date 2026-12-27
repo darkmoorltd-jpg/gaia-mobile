@@ -12,6 +12,31 @@ import { fetchCart, placeMarketplaceOrder, naira, getMarketplaceCheckoutKey, cle
 import { walletMe, hasWalletPin } from 'src/utils/wallet';
 import { enqueueMarketplaceOfflineIntent, getMarketplaceOfflineIntentStatus, completeMarketplaceOfflineIntentsForItems } from 'src/utils/marketplaceOfflineIntents';
 
+
+function normalizeCheckoutItems(rows: any[]): { listing_id: number; quantity: number }[] {
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 50) {
+    throw new Error('Your cart must contain between 1 and 50 valid products.');
+  }
+  const totals = new Map<number, number>();
+  for (const row of rows) {
+    const listing = row?.listing;
+    const listingId = Number(listing?.id);
+    const quantity = Number(row?.quantity);
+    if (!listing || !Number.isSafeInteger(listingId) || listingId <= 0) {
+      throw new Error('A product in your cart is no longer available. Remove unavailable products and refresh your cart.');
+    }
+    if (!Number.isSafeInteger(quantity) || quantity <= 0 || quantity > 100000) {
+      throw new Error('A product in your cart has an invalid quantity. Update your cart and try again.');
+    }
+    const next = (totals.get(listingId) || 0) + quantity;
+    if (!Number.isSafeInteger(next)) throw new Error('The requested quantity is too large.');
+    totals.set(listingId, next);
+  }
+  return [...totals.entries()]
+    .map(([listing_id, quantity]) => ({ listing_id, quantity }))
+    .sort((a, b) => a.listing_id - b.listing_id);
+}
+
 export default function Checkout() {
   const router = useRouter();
   const { palette } = useTheme();
@@ -21,7 +46,6 @@ export default function Checkout() {
   const [items, setItems] = useState<any[]>([]);
   const [delivFee, setDelivFee] = useState(2500);
   const [busy, setBusy] = useState(true);
-  const [placing, setPlacing] = useState(false);
   const [balance, setBalance] = useState(0);
   const [pinSet, setPinSet] = useState(false);
   const [offlineIntentCount, setOfflineIntentCount] = useState(0);
@@ -68,20 +92,27 @@ export default function Checkout() {
   const shortfall = Math.max(0, total - balance);
 
   const startPayment = async () => {
-    if (!user) return;
+    if (!user || paying) return;
     if (!name.trim() || !phone.trim() || !address.trim()) {
       Alert.alert('Missing info', 'Name, phone, and address are required');
       return;
     }
-    if (items.length === 0) {
-      Alert.alert('Cart empty');
+    let orderItems: { listing_id: number; quantity: number }[];
+    try {
+      orderItems = normalizeCheckoutItems(items);
+    } catch (error: any) {
+      Alert.alert('Review your cart', error?.message || 'Your cart contains an unavailable product.');
       return;
     }
-    const network = await NetInfo.fetch();
-    if (!network.isConnected) {
+    let network;
+    try {
+      network = await NetInfo.fetch();
+    } catch {
+      Alert.alert('Connection status unavailable', 'Check your internet connection before continuing. No order or payment was submitted.');
+      return;
+    }
+    if (network.isConnected === false) {
       try {
-        const orderItems = items.filter(it => it.listing && it.listing.id)
-          .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
         await enqueueMarketplaceOfflineIntent(orderItems);
         const status = await getMarketplaceOfflineIntentStatus();
         setOfflineIntentCount(status.pending);
@@ -110,15 +141,14 @@ export default function Checkout() {
   };
 
   const confirmPay = async () => {
+    if (paying) return;
     if (!/^[0-9]{4}$/.test(pin)) {
       Alert.alert('Invalid PIN', 'Enter your 4-digit PIN');
       return;
     }
     setPaying(true);
     try {
-      const orderItems = items
-        .filter(it => it.listing && it.listing.id)
-        .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
+      const orderItems = normalizeCheckoutItems(items);
       const checkoutPayload = {
         items: orderItems,
         deliveryName: name.trim(),
@@ -156,11 +186,10 @@ export default function Checkout() {
       );
     } catch (e: any) {
       setPaying(false);
-      const network = await NetInfo.fetch().catch(() => ({ isConnected: true } as any));
-      if (!network.isConnected) {
+      const network = await NetInfo.fetch().catch(() => ({ isConnected: null } as any));
+      if (network.isConnected === false) {
         try {
-          const orderItems = items.filter(it => it.listing && it.listing.id)
-            .map(it => ({ listing_id: Number(it.listing.id), quantity: Number(it.quantity) }));
+          const orderItems = normalizeCheckoutItems(items);
           await enqueueMarketplaceOfflineIntent(orderItems);
           setOfflineIntentCount((await getMarketplaceOfflineIntentStatus()).pending);
           Alert.alert('Connection lost — payment not confirmed', 'Your order intent was saved locally. Do not assume payment succeeded. Reconnect, review your cart and retry with your wallet PIN. The server idempotency key is retained to protect against a response lost after a successful charge.');
@@ -239,8 +268,8 @@ export default function Checkout() {
           <Text style={styles.escrowTxt}>Funds held in escrow. Released to seller only after you confirm delivery.</Text>
         </View>
 
-        <Pressable onPress={startPayment} disabled={placing} style={[styles.cta, placing && { opacity: 0.5 }]}>
-          {placing ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaTxt}>PAY {naira(total)}</Text>}
+        <Pressable onPress={startPayment} disabled={paying || busy} style={[styles.cta, (paying || busy) && { opacity: 0.5 }]}>
+          {paying ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaTxt}>PAY {naira(total)}</Text>}
         </Pressable>
 
         <View style={{ height: 80 }} />
