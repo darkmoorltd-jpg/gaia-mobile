@@ -7,10 +7,11 @@ import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
+import MapView, { Marker } from 'react-native-maps';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 
-const MANDATORY = ['docs_match_cac', 'bank_matches_cac', 'has_real_photo'] as const;
+const MANDATORY = ['docs_match_cac', 'bank_matches_cac', 'has_real_photo', 'site_photos_15', 'site_video', 'site_gps_confirmed'] as const;
 const OPTIONAL = ['spoke_to_contact', 'called_ref_1', 'called_ref_2'] as const;
 const ALL_ITEMS = [...MANDATORY, ...OPTIONAL];
 
@@ -39,6 +40,9 @@ const ITEM_LABELS: Record<string, string> = {
   docs_match_cac: 'Documents match CAC name',
   bank_matches_cac: 'Bank account name matches CAC',
   has_real_photo: 'At least 1 document is a photo (not scan)',
+  site_photos_15: 'At least 15 current warehouse photos reviewed',
+  site_video: 'Warehouse walkthrough video reviewed',
+  site_gps_confirmed: 'GPS pin and physical company address verified',
   spoke_to_contact: 'Spoke to contact by phone',
   called_ref_1: 'Called reference 1',
   called_ref_2: 'Called reference 2',
@@ -71,6 +75,8 @@ export default function AdminWarehouseDetail() {
   const [company, setCompany] = useState<any>(null);
   const [activities, setActivities] = useState<any[]>([]);
   const [signedDocs, setSignedDocs] = useState<{ slot: string; url: string; ext: string }[]>([]);
+  const [sitePhotoUrls, setSitePhotoUrls] = useState<string[]>([]);
+  const [siteVideoUrl, setSiteVideoUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -108,8 +114,14 @@ export default function AdminWarehouseDetail() {
           }),
         );
         setSignedDocs(signed.filter(s => s.url));
+        const facility = Array.isArray(co?.facility_photos) ? co.facility_photos : [];
+        const photoUrls = await Promise.all(facility.map(async (p: any) => { const { data } = await supabase.storage.from('warehouse-docs').createSignedUrl(p.path, 3600); return data?.signedUrl || ''; }));
+        setSitePhotoUrls(photoUrls.filter(Boolean));
+        if (co?.site_video_path) { const { data } = await supabase.storage.from('warehouse-docs').createSignedUrl(co.site_video_path, 3600); setSiteVideoUrl(data?.signedUrl || null); } else setSiteVideoUrl(null);
       } else {
         setSignedDocs([]);
+        setSitePhotoUrls([]);
+        setSiteVideoUrl(null);
       }
     } finally {
       setBusy(false);
@@ -177,8 +189,8 @@ export default function AdminWarehouseDetail() {
       Alert.alert('Reason required', 'Enter at least a few characters.');
       return;
     }
-    if (decision === 'approved' && !mandatoryDone) {
-      Alert.alert('Cannot approve', 'Complete the 3 mandatory checklist items first.');
+    if (decision === 'approved' && (!mandatoryDone || sitePhotoUrls.length < 15 || !siteVideoUrl || company.head_office_lat == null || company.head_office_lon == null || company.site_location_accuracy_m == null || Number(company.site_location_accuracy_m) > 50)) {
+      Alert.alert('Cannot approve', 'Complete all six mandatory checks, review at least 15 site photos and the walkthrough video, and confirm GPS accuracy of 50m or better.');
       return;
     }
     setDeciding(true);
@@ -327,6 +339,23 @@ export default function AdminWarehouseDetail() {
           )}
         </View>
 
+        {company.head_office_lat != null && company.head_office_lon != null ? (
+          <View style={{ height: 210, borderRadius: 12, overflow: 'hidden', marginBottom: 16 }}>
+            <MapView style={{ flex: 1 }} initialRegion={{ latitude: Number(company.head_office_lat), longitude: Number(company.head_office_lon), latitudeDelta: 0.006, longitudeDelta: 0.006 }}>
+              <Marker coordinate={{ latitude: Number(company.head_office_lat), longitude: Number(company.head_office_lon) }} title={company.company_name} description="Owner-captured registration pin" />
+            </MapView>
+          </View>
+        ) : null}
+        <Text style={styles.sectionLabel}>PHYSICAL FACILITY EVIDENCE ({sitePhotoUrls.length}/15)</Text>
+        <View style={styles.docsGrid}>
+          {sitePhotoUrls.map((url, index) => <Pressable key={url} onPress={() => Linking.openURL(url)} style={styles.docTile}><Image source={{ uri: url }} style={styles.docThumb} /><Text style={styles.docLabel}>SITE PHOTO {index + 1}</Text></Pressable>)}
+        </View>
+        <View style={styles.block}>
+          <Row ok={sitePhotoUrls.length >= 15} text={sitePhotoUrls.length + ' warehouse photos available; minimum 15'} />
+          <Row ok={!!siteVideoUrl} text={siteVideoUrl ? 'Warehouse walkthrough video uploaded' : 'Warehouse walkthrough video missing'} />
+          {siteVideoUrl ? <Pressable onPress={() => Linking.openURL(siteVideoUrl!)}><Text style={{ color: palette.neon, fontWeight: '800', paddingVertical: 10 }}>OPEN WAREHOUSE WALKTHROUGH VIDEO</Text></Pressable> : null}
+        </View>
+
         {/* DOCUMENTS */}
         <Text style={styles.sectionLabel}>DOCUMENTS ({signedDocs.length})</Text>
         <View style={styles.docsGrid}>
@@ -399,7 +428,7 @@ export default function AdminWarehouseDetail() {
         {/* CHECKLIST */}
         <Text style={styles.sectionLabel}>VERIFICATION CHECKLIST ({doneCount}/6)</Text>
         <View style={styles.block}>
-          <Text style={styles.checkGroup}>MANDATORY (blocks approval)</Text>
+          <Text style={styles.checkGroup}>MANDATORY — PHYSICAL DUE DILIGENCE (blocks approval)</Text>
           {MANDATORY.map(k => (
             <Pressable key={k} onPress={() => toggleCheck(k)} style={styles.checkRow}>
               <View style={[styles.checkbox, isDone(k) && styles.checkboxOn]}>
