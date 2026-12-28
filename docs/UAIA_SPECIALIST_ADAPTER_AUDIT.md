@@ -23,9 +23,8 @@
 - `src/services/agriculturalIntelligence/specialistAdapters.ts`
   - CropID adapter uses `/identify-crop`.
   - WeedID adapter uses `/weed/diagnose` and requires crop context.
-  - PestID adapter reuses the existing `diagnose()` client and configured `pests_102class` model.
-  - SoilID adapter reuses `diagnose()` and configured `soil_11class` model.
-  - All results are normalized to the shared observation contract, tied to an evidence ID, and preserve endpoint/model metadata.
+  - PestID and SoilID are not registered because `/diagnose` does not expose dedicated pest/soil model contracts.
+  - Registered results are normalized to the shared observation contract, tied to an evidence ID, and preserve endpoint/model metadata.
 - `src/services/agriculturalIntelligence/specialistRouter.ts`
   - Dispatches explicitly requested domains to verified adapters.
   - Returns separate completed, failed and unsupported outcomes.
