@@ -66,6 +66,41 @@ export default function ResearchEvaluationCentre() {
     await load();
   };
 
+  const runEvaluation = async () => {
+    if (!selected || selected.status !== 'active') return Alert.alert('Benchmark inactive','A research administrator must activate this benchmark after at least 10 independent case approvals.');
+    setBusy(true);
+    try {
+      const {data:cases,error:caseError}=await supabase.rpc('gaia_researcher_list_retrieval_benchmark_cases',{p_set_id:selected.id});
+      if(caseError) throw caseError;
+      if(!Array.isArray(cases)||cases.length<10) throw new Error('At least 10 independently approved cases are required.');
+      if(cases.length>50) throw new Error('This mobile runner is capped at 50 cases per run. Split the benchmark into smaller approved sets.');
+      const results=[];
+      for(const item of cases){
+        const {data:searchData,error:searchError}=await supabase.functions.invoke('gaia-brain-semantic-engine',{body:{
+          action:'search',query:item.query,domain:item.domain,context_terms:item.context_terms||[],limit:20
+        }});
+        if(searchError) throw new Error('Retrieval failed for case '+item.case_id+': '+searchError.message);
+        if(!searchData?.ok||!Array.isArray(searchData.results)) throw new Error('Invalid retrieval response for case '+item.case_id);
+        results.push({
+          case_id:item.case_id,
+          retrieved_chunk_ids:searchData.results.map((x:any)=>x.chunk_id),
+          cited_source_ids:[...new Set(searchData.results.map((x:any)=>x.source_id).filter(Boolean))]
+        });
+      }
+      const {data:runId,error:runError}=await supabase.rpc('gaia_researcher_submit_retrieval_evaluation',{
+        p_set_id:selected.id,p_engine_version:'gaia-brain-hybrid-v6',
+        p_embedding_model:'Supabase/gte-small@supabase-edge-v1',
+        p_retrieval_config:{retrieval:'hybrid_rrf',limit:20,benchmark_cases:cases.length,language:'en'},
+        p_results:results
+      });
+      if(runError) throw runError;
+      await load();
+      Alert.alert('Evaluation complete','Run '+runId+' completed across '+results.length+' approved benchmark cases.');
+    } catch(e:any) {
+      Alert.alert('Evaluation failed',e?.message||'Could not complete retrieval evaluation.');
+    } finally { setBusy(false); }
+  };
+
   if(loading) return <View style={styles.center}><ActivityIndicator color={palette.neon}/><Text style={styles.muted}>Loading evaluation workspace…</Text></View>;
   const sets=snapshot?.benchmark_sets||[], runs=snapshot?.recent_runs||[];
   const selected=sets.find((x:any)=>x.id===selectedSet);
@@ -84,6 +119,7 @@ export default function ResearchEvaluationCentre() {
     <View style={styles.card}>
       <Text style={styles.heading}>Gold-standard cases</Text>
       {sets.length===0?<Text style={styles.muted}>No benchmark sets yet. Create one above. Gold cases require verified, released scientific chunks.</Text>:sets.map((s:any)=><Pressable key={s.id} onPress={()=>{setSelectedSet(s.id);setDomain(s.domain);}} style={[styles.setRow,selectedSet===s.id&&styles.selected]}><View style={{flex:1}}><Text style={styles.setName}>{s.name}</Text><Text style={styles.muted}>{s.domain} · {s.approved_cases} approved · {s.status}</Text></View><Text style={styles.muted}>{selectedSet===s.id?'SELECTED':'OPEN'}</Text></Pressable>)}
+      {selected?.status==='active'&&<Pressable disabled={busy} onPress={runEvaluation} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Run live retrieval evaluation ({selected.approved_cases} approved cases)</Text>}</Pressable>}
       {selected&&<><Text style={styles.label}>Add case to {selected.name}</Text>
         <TextInput value={query} onChangeText={setQuery} placeholder="Scientific question / query" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
         <TextInput value={contextTerms} onChangeText={setContextTerms} placeholder="Context terms (comma separated)" placeholderTextColor={palette.textMuted} style={styles.input}/>
