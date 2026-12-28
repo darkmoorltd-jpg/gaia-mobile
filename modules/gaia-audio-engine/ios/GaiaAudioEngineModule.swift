@@ -58,6 +58,13 @@ public class GaiaAudioEngineModule: Module {
           "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
         ])
       }
+      // Attach the render node before the shared engine starts. This avoids
+      // mutating the running AVAudioEngine graph when playback begins mid-capture.
+      if !self.engine.attachedNodes.contains(self.player) {
+        let renderFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 1, interleaved: false)!
+        self.engine.attach(self.player)
+        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: renderFormat)
+      }
       if !self.engine.isRunning {
         self.engine.prepare()
         try self.engine.start()
