@@ -311,6 +311,10 @@ export default function FarmBatches() {
           <Text style={styles.ctaTxt}>WAREHOUSE ASSIGNMENT CONSOLE</Text>
         </Pressable>
 
+        <Pressable onPress={() => router.push('/farmer-batch-access' as any)} style={[styles.cta, { backgroundColor: '#183b2d', marginTop: 10 }]}>
+          <Text style={styles.ctaTxt}>PROCESSOR & RETAILER ACCESS GOVERNANCE</Text>
+        </Pressable>
+
         <Pressable onPress={() => setShowCreate(true)} style={styles.cta}>
           <Text style={styles.ctaTxt}>+ CREATE NEW BATCH</Text>
         </Pressable>
