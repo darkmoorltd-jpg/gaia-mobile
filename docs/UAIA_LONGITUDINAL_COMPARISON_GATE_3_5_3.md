@@ -32,7 +32,7 @@ Video Agronomist now asks the farmer to record the dominant crop growth stage:
 - Fruiting / grain fill
 - Maturity
 
-The value is stored in `gaia_field_cases.crop_context` as farmer-reported context and passed to specialist requests. It is not represented as AI-verified phenology. Unknown-stage cases remain available for operational diagnosis but are excluded from stage-controlled crop/weed/pest comparisons.
+The value is stored in `gaia_field_cases.crop_context` as farmer-reported context and passed to specialist requests. Frame-level GPS capture now requests high accuracy and rejects fixes older than 15 seconds before station matching. It is not represented as AI-verified phenology. Unknown-stage cases remain available for operational diagnosis but are excluded from stage-controlled crop/weed/pest comparisons.
 
 ## Data access and provenance
 
