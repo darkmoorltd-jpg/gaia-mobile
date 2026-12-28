@@ -4,6 +4,11 @@ import test from 'node:test';
 
 const source = await readFile(new URL('../supabase/functions/gaia-privacy-export/index.ts', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../src/privacy/gaia-subject-export.v1.json', import.meta.url), 'utf8'));
+const bundledManifest = JSON.parse(await readFile(new URL('../supabase/functions/_shared/gaia-subject-export.v1.json', import.meta.url), 'utf8'));
+
+test('Edge Function bundles the exact canonical export manifest', () => {
+  assert.deepEqual(bundledManifest, manifest);
+});
 
 test('worker validates bearer tokens with Supabase Auth getUser', () => {
   assert.match(source, /authorization\.match\(\/\^Bearer/);
@@ -28,6 +33,7 @@ test('export encryption is AES-256-GCM with random 96-bit IV', () => {
   assert.match(source, /crypto\.getRandomValues\(new Uint8Array\(12\)\)/);
   assert.match(source, /AES-GCM/);
   assert.match(source, /bytes\.length !== 32/);
+  assert.match(source, /MAX_EXPORT_BYTES/);
 });
 
 test('storage object path is derived only from authenticated owner and request id', () => {
@@ -39,6 +45,7 @@ test('storage object path is derived only from authenticated owner and request i
 
 test('download is owner-authenticated, non-cacheable and never returns a signed URL', () => {
   assert.match(source, /privacyRequest\.status !== "completed"/);
+  assert.match(source, /Number\.isFinite\(expiresAtMs\)/);
   assert.match(source, /Cache-Control": "no-store, private"/);
   assert.match(source, /Content-Disposition/);
   assert.doesNotMatch(source, /createSignedUrl/);
