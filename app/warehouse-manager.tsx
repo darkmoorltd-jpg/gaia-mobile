@@ -23,6 +23,8 @@ export default function WarehouseManager() {
   // Modal
   const [selectedJob, setSelectedJob] = useState<any | null>(null);
   const [finalWeight, setFinalWeight] = useState('');
+  const [varianceReason, setVarianceReason] = useState('');
+  const [varianceEvidence, setVarianceEvidence] = useState<string | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
   const [receiptIdempotencyKey, setReceiptIdempotencyKey] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -52,10 +54,23 @@ export default function WarehouseManager() {
     if (!r.canceled) setSignature(r.assets[0].uri);
   };
 
+  const pickVarianceEvidence = async () => {
+    const r = await ImagePicker.launchCameraAsync({ quality: 0.7 });
+    if (!r.canceled) setVarianceEvidence(r.assets[0].uri);
+  };
+
   const confirmReceipt = async () => {
     const verifiedWeight = Number(finalWeight);
     if (!selectedJob || !signature || !finalWeight.trim() || !Number.isFinite(verifiedWeight) || verifiedWeight <= 0) {
       return Alert.alert('Invalid receipt', 'Enter a valid verified weight greater than zero and capture the receiver signature.');
+    }
+    const driverWeight = Number(selectedJob.quantity_kg) - Number(selectedJob.loss_kg || 0);
+    const hasVariance = verifiedWeight !== driverWeight;
+    if (hasVariance && (varianceReason.trim().length < 10 || !varianceEvidence)) {
+      return Alert.alert('Variance evidence required', 'A weight difference requires a reason of at least 10 characters and a supporting photo.');
+    }
+    if (!hasVariance && (varianceReason.trim() || varianceEvidence)) {
+      return Alert.alert('Remove variance evidence', 'Variance reason and evidence are only accepted when warehouse and driver weights differ.');
     }
 
     setBusy(true);
@@ -76,6 +91,20 @@ export default function WarehouseManager() {
         .getPublicUrl(storagePath);
       if (!publicFile?.publicUrl) throw new Error('Could not resolve the uploaded signature evidence.');
 
+      let varianceEvidenceUrl: string | null = null;
+      if (hasVariance && varianceEvidence) {
+        const varianceBase64 = await FileSystem.readAsStringAsync(varianceEvidence, { encoding: 'base64' as any });
+        const varianceBinary = atob(varianceBase64);
+        const varianceBytes = new Uint8Array(varianceBinary.length);
+        for (let i = 0; i < varianceBinary.length; i++) varianceBytes[i] = varianceBinary.charCodeAt(i);
+        const variancePath = `variance-${selectedJob.id}-${Date.now()}.jpg`;
+        const { error: varianceUploadError } = await supabase.storage.from('receiver-signatures')
+          .upload(variancePath, varianceBytes, { contentType: 'image/jpeg', upsert: false });
+        if (varianceUploadError) throw varianceUploadError;
+        varianceEvidenceUrl = supabase.storage.from('receiver-signatures').getPublicUrl(variancePath).data.publicUrl;
+        if (!varianceEvidenceUrl) throw new Error('Could not resolve the variance evidence photo.');
+      }
+
       // The database function owns the receipt state transition and payout queue.
       // Do not update batch_movements directly from the client.
       const { error: receiptError } = await supabase.rpc('gaia_receive_warehouse_movement', {
@@ -83,6 +112,8 @@ export default function WarehouseManager() {
         p_verified_weight_kg: verifiedWeight,
         p_signature_evidence_url: publicFile.publicUrl,
         p_idempotency_key: receiptIdempotencyKey,
+        p_variance_reason: hasVariance ? varianceReason.trim() : null,
+        p_variance_evidence_url: varianceEvidenceUrl,
       });
       if (receiptError) throw receiptError;
 
@@ -90,6 +121,8 @@ export default function WarehouseManager() {
       setShowModal(false);
       setSelectedJob(null);
       setSignature(null);
+      setVarianceReason('');
+      setVarianceEvidence(null);
       setReceiptIdempotencyKey(null);
       setFinalWeight('');
       await load();
@@ -141,6 +174,17 @@ export default function WarehouseManager() {
 
             <Text style={styles.label}>VERIFIED WEIGHT (KG)</Text>
             <TextInput style={styles.input} keyboardType="numeric" value={finalWeight} onChangeText={setFinalWeight} placeholderTextColor="#666" />
+
+            {Number(finalWeight) !== (Number(selectedJob?.quantity_kg || 0) - Number(selectedJob?.loss_kg || 0)) ? (
+              <>
+                <Text style={styles.label}>WEIGHT DISCREPANCY REASON * (MINIMUM 10 CHARACTERS)</Text>
+                <TextInput style={styles.input} value={varianceReason} onChangeText={setVarianceReason} multiline placeholder="Explain the measured difference" placeholderTextColor="#666" />
+                <Text style={styles.label}>DISCREPANCY SUPPORTING PHOTO *</Text>
+                <Pressable onPress={pickVarianceEvidence} style={styles.photoBtn}>
+                  {varianceEvidence ? <Image source={{ uri: varianceEvidence }} style={{ width: '100%', height: 100, borderRadius: 8 }} /> : <Text style={{ color: '#ffb300', fontWeight: '800' }}>📸 CAPTURE WEIGHT / SCALE EVIDENCE</Text>}
+                </Pressable>
+              </>
+            ) : null}
 
             <Text style={styles.label}>RECEIVER SIGNATURE PHOTO *</Text>
             <Pressable onPress={pickSignature} style={styles.photoBtn}>
