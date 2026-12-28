@@ -327,7 +327,7 @@ export default function SellerVerify() {
 function DocRow({ label, uri, onPick, highlight }: { label: string; uri: string | null; onPick: () => void; highlight?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: palette.surface, borderRadius: 12, borderWidth: 2, borderColor: highlight ? '#ffb300' : palette.border, marginBottom: 8, backgroundColor: highlight ? 'rgba(255,179,0,0.08)' : palette.surface }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, borderWidth: 2, borderColor: highlight ? '#ffb300' : palette.border, marginBottom: 8, backgroundColor: highlight ? 'rgba(255,179,0,0.08)' : palette.surface }}>
       {uri ? <Image source={{ uri }} style={{ width: 48, height: 48, borderRadius: 8 }} /> : null}
       <Text style={{ flex: 1, fontSize: 13, color: palette.text }}>{label}</Text>
       <Pressable onPress={onPick} style={{ paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, borderColor: palette.neon, borderRadius: 8 }}>
@@ -350,7 +350,6 @@ const createStyles = (p: any) => StyleSheet.create({
   sectionLabel: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 24, marginBottom: 8 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 14, marginBottom: 6, letterSpacing: 1 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15 },
-  inputCorrection: { borderColor: '#ffb300', borderWidth: 2, backgroundColor: 'rgba(255,179,0,0.08)' },
   inputCorrection: { borderColor: '#ffb300', borderWidth: 2, backgroundColor: 'rgba(255,179,0,0.08)' },
   chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
   chipOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.12)' },
