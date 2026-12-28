@@ -1,8 +1,12 @@
 import { requireNativeModule, EventEmitter } from 'expo-modules-core';
 
-type NativeGaiaAudioEngine = {
+export type GaiaAecMode = 'auto' | 'platform' | 'native' | 'off';
+
+export type NativeGaiaAudioEngine = {
   getCapabilities(): Promise<Record<string, unknown>>;
   getAudioProcessingStatus(): Promise<Record<string, unknown>>;
+  setAecMode(mode: GaiaAecMode): Promise<Record<string, unknown>>;
+  runAecBenchmark(durationMs: number): Promise<Record<string, unknown>>;
   startCapture(sampleRate: number): Promise<Record<string, unknown>>;
   stopCapture(): Promise<{ stopped: boolean }>;
   startPlayback(sampleRate: number): Promise<Record<string, unknown>>;
@@ -39,6 +43,8 @@ const emitter = new EventEmitter(Native as any);
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
   getAudioProcessingStatus: () => Native.getAudioProcessingStatus(),
+  setAecMode: (mode: GaiaAecMode) => Native.setAecMode(mode),
+  runAecBenchmark: (durationMs = 3000) => Native.runAecBenchmark(durationMs),
   startCapture: (sampleRate = 16000) => Native.startCapture(sampleRate),
   stopCapture: () => Native.stopCapture(),
   startPlayback: (sampleRate = 24000) => Native.startPlayback(sampleRate),
