@@ -206,19 +206,13 @@ export default function DriverApp() {
         Alert.alert('Location required', 'Driver app needs location to dispatch jobs.');
         return;
       }
+      const { data: shiftResult, error: shiftError } = await supabase.rpc('driver_start_shift');
+      if (shiftError) throw shiftError;
       const started = await startBackgroundTracking();
       if (!started) {
+        if (shiftResult?.created) await supabase.rpc('driver_end_shift');
         Alert.alert('Background location', 'Set location to "Always" in system settings.');
         return;
-      }
-      const { data: existing } = await supabase.from('driver_shifts')
-        .select('driver_id')
-        .eq('driver_id', user.id)
-        .is('ended_at', null)
-        .maybeSingle();
-      if (!existing) {
-        const { error } = await supabase.from('driver_shifts').insert({ driver_id: user.id });
-        if (error) throw error;
       }
       setIsOnline(true);
     } catch (e: any) {
@@ -236,12 +230,12 @@ export default function DriverApp() {
     }
     setBusy(true);
     try {
+      const { error } = await supabase.rpc('driver_end_shift');
+      if (error) throw error;
       await stopBackgroundTracking();
-      await supabase.from('driver_shifts')
-        .update({ ended_at: new Date().toISOString() })
-        .eq('driver_id', user.id)
-        .is('ended_at', null);
       setIsOnline(false);
+    } catch (e: any) {
+      Alert.alert('Could not go offline', e?.message || 'The server rejected shift closure.');
     } finally {
       setBusy(false);
     }
@@ -813,11 +807,10 @@ function DriverAgreementGate({ onAccepted }: { onAccepted: () => void }) {
     if (!sig.trim()) return Alert.alert('Signature required');
     setBusy(true);
     try {
-      const { error } = await supabase.from('driver_profiles').update({
-        agreement_signed_at: new Date().toISOString(),
-        agreement_version: DRIVER_AGREEMENT.version,
-        agreement_signature: sig.trim(),
-      }).eq('user_id', user.id);
+      const { error } = await supabase.rpc('driver_sign_agreement', {
+        p_version: DRIVER_AGREEMENT.version,
+        p_signature: sig.trim(),
+      });
       if (error) throw error;
       onAccepted();
     } catch (e: any) {
