@@ -5,7 +5,6 @@
  * inspections; it does not infer prevalence, severity, resolution, yield,
  * or a synthetic farm-health score.
  */
-import { supabase } from '../../api/supabase';
 
 export type TwinCaseStatus = 'capturing' | 'completed' | 'failed' | 'abandoned';
 export type TwinObservationStatus = 'identified' | 'candidate' | 'not_detected' | 'insufficient_evidence' | 'needs_field_verification' | 'failed';
@@ -105,10 +104,10 @@ export function buildFarmTwinTimeline(
   };
 }
 
-async function fetchAllCases(farmId: string): Promise<TwinFieldCase[]> {
+async function fetchAllCases(farmId: string, client: any): Promise<TwinFieldCase[]> {
   const pageSize = 500; const all: TwinFieldCase[] = [];
   for (let from=0;;from+=pageSize) {
-    const {data,error} = await supabase.from('gaia_field_cases')
+    const {data,error} = await client.from('gaia_field_cases')
       .select('id,farm_id,session_id,status,crop_context,created_at,completed_at')
       .eq('farm_id',farmId).order('created_at',{ascending:true}).range(from,from+pageSize-1);
     if (error) throw error;
@@ -117,11 +116,11 @@ async function fetchAllCases(farmId: string): Promise<TwinFieldCase[]> {
   }
   return all;
 }
-async function fetchObservations(caseIds: string[]): Promise<TwinSpecialistObservation[]> {
+async function fetchObservations(caseIds: string[], client: any): Promise<TwinSpecialistObservation[]> {
   const all: TwinSpecialistObservation[] = [];
   for (let offset=0;offset<caseIds.length;offset+=100) {
     const ids=caseIds.slice(offset,offset+100);
-    const {data,error}=await supabase.from('gaia_specialist_observations')
+    const {data,error}=await client.from('gaia_specialist_observations')
       .select('id,case_id,domain,specialist_id,status,predictions,evidence_ids,observed_at,confirmation,limitations')
       .in('case_id',ids).order('observed_at',{ascending:true});
     if (error) throw error;
@@ -132,10 +131,11 @@ async function fetchObservations(caseIds: string[]): Promise<TwinSpecialistObser
 /** RLS remains the authorization boundary; callers cannot request another user's rows. */
 export async function getFarmTwinTimeline(farmId: string): Promise<FarmTwinTimeline> {
   if (!farmId?.trim()) throw new Error('A registered farm ID is required.');
+  const { supabase } = await import('../../api/supabase');
   const {data,error}=await supabase.auth.getSession();
   if (error) throw error;
   if (!data.session?.user?.id) throw new Error('Sign in to view this farm timeline.');
-  const cases=await fetchAllCases(farmId);
-  const observations=cases.length ? await fetchObservations(cases.map((item)=>item.id)) : [];
+  const cases=await fetchAllCases(farmId, supabase);
+  const observations=cases.length ? await fetchObservations(cases.map((item)=>item.id), supabase) : [];
   return buildFarmTwinTimeline(farmId,cases,observations);
 }
