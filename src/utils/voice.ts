@@ -1,4 +1,5 @@
-import { fromByteArray } from 'base64-js';
+import { fromByteArray, toByteArray } from 'base64-js';
+import { GaiaAudioEngine } from '../../modules/gaia-audio-engine';
 import { AudioModule, setAudioModeAsync, RecordingPresets } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -44,6 +45,7 @@ export const LANGUAGES: LangOption[] = [
 let cachedVoices: Speech.Voice[] | null = null;
 let activeServerPlayer: any = null;
 let activeServerFinish: (() => void) | null = null;
+let nativePlaybackActive = false;
 
 export async function getVoicesOnce(): Promise<Speech.Voice[]> {
   if (cachedVoices) return cachedVoices;
@@ -77,7 +79,7 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
     const token = s.data.session?.access_token;
     const controller = new AbortController();
     requestTimeout = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(API_BASE + '/tts', {
+    const res = await fetch(API_BASE + '/tts?format=pcm', {
       method: 'POST',
       signal: controller.signal,
       headers: {
@@ -89,7 +91,7 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
     if (requestTimeout) clearTimeout(requestTimeout);
     if (!res.ok) return false;
     const buf = await res.arrayBuffer();
-    if (!buf || buf.byteLength < 500) return false;
+    if (!buf || buf.byteLength < 500 || buf.byteLength % 2 !== 0) return false;
     const bytes = new Uint8Array(buf);
     let b64 = '';
     try {
@@ -98,29 +100,30 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
       return false;
     }
     if (!b64) return false;
-    const path = FileSystem.cacheDirectory + 'tts_' + Date.now() + '.mp3';
-    await FileSystem.writeAsStringAsync(path, b64, { encoding: FileSystem.EncodingType.Base64 });
-    const { createAudioPlayer } = await import('expo-audio');
-    const player = createAudioPlayer({ uri: path });
-    activeServerPlayer = player;
+    await GaiaAudioEngine.startPlayback(24000);
+    nativePlaybackActive = true;
+    activeServerFinish = () => {
+      nativePlaybackActive = false;
+      void GaiaAudioEngine.stopPlayback().catch(() => {});
+    };
+    // Bound each native write to 4 KiB; never enqueue the full utterance as one call.
+    const frameBytes = 4096;
+    for (let offset = 0; offset < bytes.length; offset += frameBytes) {
+      if (!nativePlaybackActive) return true;
+      let end = Math.min(bytes.length, offset + frameBytes);
+      if ((end - offset) % 2) end -= 1;
+      if (end <= offset) continue;
+      const frame = bytes.subarray(offset, end);
+      await GaiaAudioEngine.writePlaybackFrame(fromByteArray(frame));
+    }
     await new Promise<void>((resolve) => {
-      let done = false;
       const finish = () => {
-        if (done) return;
-        done = true;
         if (activeServerFinish === finish) activeServerFinish = null;
-        try { if (activeServerPlayer === player) activeServerPlayer = null; player.remove(); } catch {}
-        try { FileSystem.deleteAsync(path, { idempotent: true }); } catch {}
+        nativePlaybackActive = false;
         resolve();
       };
       activeServerFinish = finish;
-      try {
-        const sub = (player as any).addListener('playbackStatusUpdate', (st: any) => {
-          if (st && st.didJustFinish) { sub.remove(); finish(); }
-        });
-        player.play();
-        setTimeout(finish, 90000);
-      } catch { finish(); }
+      setTimeout(finish, Math.ceil((bytes.length / 2 / 24000) * 1000) + 1500);
     });
     return true;
   } catch (e) {
@@ -167,6 +170,8 @@ export function stopSpeaking() {
   try { Speech.stop(); } catch {}
   try { activeServerFinish?.(); } catch {}
   try { activeServerPlayer?.stop(); activeServerPlayer?.remove(); } catch {}
+  try { void GaiaAudioEngine.stopPlayback(); } catch {}
+  nativePlaybackActive = false;
   activeServerFinish = null;
   activeServerPlayer = null;
 }
