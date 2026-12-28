@@ -104,7 +104,7 @@ function RootNavigator() {
     if (!ready || loading) return;
     const seg0 = String(segments[0] || '');
     const inAuth = seg0 === '(auth)';
-    const PUBLIC_ROUTES = ['agent-apply', 'auth-callback', 'reset-password', 'index'];
+    const PUBLIC_ROUTES = ['agent-apply', 'auth-callback', 'reset-password', 'index', 'trace-batch'];
     const isPublic = PUBLIC_ROUTES.includes(seg0) || seg0 === '';
 
     if (!user && !inAuth && !isPublic) {
