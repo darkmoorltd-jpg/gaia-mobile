@@ -90,7 +90,7 @@ BEGIN
   -- Ministry recall must be admin-gated and propagate to all eligible units.
   SELECT pg_get_functiondef('gaia_private.gaia_admin_recall_batch(uuid,text,text,text)'::regprocedure)
     INTO v_definition;
-  IF position('public.is_admin()' IN v_definition)=0
+  IF position('public.has_warehouse_role(ARRAY[''super_admin'',''admin'',''compliance_officer''])' IN v_definition)=0
      OR position('status=''recalled''' IN v_definition)=0 THEN
     RAISE EXCEPTION 'Admin recall authorization/propagation missing';
   END IF;
