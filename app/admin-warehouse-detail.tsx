@@ -185,14 +185,16 @@ export default function AdminWarehouseDetail() {
   const isDone = (k: string) => checklist[k]?.done === true;
   const mandatoryDone = MANDATORY.every(isDone);
   const latestPayment = payments[0] || null;
-  const paymentChecks = latestPayment ? {
-    transaction: latestPayment.status === 'completed' && !!latestPayment.paystack_transaction_id,
-    reference: typeof latestPayment.reference === 'string' && latestPayment.reference.length >= 8,
-    company: latestPayment.company_id === company?.id,
-    amount: Number(latestPayment.amount_kobo) === 2000000,
-    currency: latestPayment.currency === 'NGN',
+  const verifiedPaymentRow = payments.find(p => p.status === 'completed' && !!p.paystack_transaction_id && Number(p.amount_kobo) === 2000000 && p.currency === 'NGN' && p.company_id === company?.id) || null;
+  const paymentForDisplay = verifiedPaymentRow || latestPayment;
+  const paymentChecks = paymentForDisplay ? {
+    transaction: paymentForDisplay.status === 'completed' && !!paymentForDisplay.paystack_transaction_id,
+    reference: typeof paymentForDisplay.reference === 'string' && paymentForDisplay.reference.length >= 8,
+    company: paymentForDisplay.company_id === company?.id,
+    amount: Number(paymentForDisplay.amount_kobo) === 2000000,
+    currency: paymentForDisplay.currency === 'NGN',
   } : { transaction: false, reference: false, company: false, amount: false, currency: false };
-  const paymentVerified = Object.values(paymentChecks).every(Boolean) && latestPayment?.status === 'completed';
+  const paymentVerified = Object.values(paymentChecks).every(Boolean) && paymentForDisplay?.status === 'completed';
   const doneCount = ALL_ITEMS.filter(isDone).length;
 
   const toggleCheck = async (key: string) => {
@@ -362,15 +364,15 @@ export default function AdminWarehouseDetail() {
             ['Amount equals 2,000,000 kobo',paymentChecks.amount],
             ['Currency is NGN',paymentChecks.currency],
           ] as [string,boolean][]).map(([label,ok])=><Row key={label} ok={ok} text={label}/>)}
-          {latestPayment ? <>
-            <KV k="Reference" v={latestPayment.reference || '—'} mono/>
+          {paymentForDisplay ? <>
+            <KV k="Reference" v={paymentForDisplay.reference || '—'} mono/>
             <KV k="Provider" v="Paystack"/>
-            <KV k="Transaction ID" v={latestPayment.paystack_transaction_id || '—'} mono/>
-            <KV k="Amount" v={'₦'+(Number(latestPayment.amount_kobo||0)/100).toLocaleString()}/>
-            <KV k="Currency" v={latestPayment.currency || '—'}/>
-            <KV k="Status" v={String(latestPayment.status).toUpperCase()}/>
-            <KV k="Initiated" v={new Date(latestPayment.created_at).toLocaleString()}/>
-            <KV k="Confirmed" v={latestPayment.paid_at ? new Date(latestPayment.paid_at).toLocaleString() : '—'}/>
+            <KV k="Transaction ID" v={paymentForDisplay.paystack_transaction_id || '—'} mono/>
+            <KV k="Amount" v={'₦'+(Number(paymentForDisplay.amount_kobo||0)/100).toLocaleString()}/>
+            <KV k="Currency" v={paymentForDisplay.currency || '—'}/>
+            <KV k="Status" v={String(paymentForDisplay.status).toUpperCase()}/>
+            <KV k="Initiated" v={new Date(paymentForDisplay.created_at).toLocaleString()}/>
+            <KV k="Confirmed" v={paymentForDisplay.paid_at ? new Date(paymentForDisplay.paid_at).toLocaleString() : '—'}/>
           </> : <Text style={styles.emptyText}>No payment attempts recorded.</Text>}
         </View>
         <Text style={styles.sectionLabel}>PAYMENT HISTORY ({payments.length})</Text>
