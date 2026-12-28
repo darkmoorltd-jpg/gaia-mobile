@@ -22,7 +22,7 @@ This is throughput telemetry, not an accuracy benchmark. It does not measure fal
 - A failed inference rejects that frame, records `unavailableReason`, releases the failed ONNX session, and leaves the serial promise chain usable.
 - Call `initializeBundled()` again to attempt recovery from the pinned bundled artifact. Recovery is not considered successful until initialization and a smoke inference both succeed.
 - PCM delivery to STT remains independent of neural VAD queue drops or runtime failure.
-- Neural VAD remains telemetry-only until Android/iOS smoke inference, representative audio accuracy evaluation, and measured device latency are complete.
+- Neural VAD probability is one weighted input to the existing barge-in confidence fusion; it cannot independently authorize an interruption. Treat this as experimental until Android/iOS smoke inference, representative audio accuracy evaluation, and measured device latency are complete.
 
 ## Validation status
 
