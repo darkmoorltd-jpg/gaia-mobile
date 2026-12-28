@@ -67,7 +67,7 @@ export default function AdminWarehouses() {
       approved: cnt('approved'),
       rejected: cnt('rejected'),
       paymentPending: paymentRows.filter(p => p.status === 'pending').length,
-      paymentExceptions: paymentRows.filter(p => p.status === 'failed' || (p.status === 'completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN'))).length,
+      paymentExceptions: paymentRows.filter(p => p.status === 'failed' || (p.status === 'pending' && Date.now()-new Date(p.created_at).getTime()>30*60*1000) || (p.status === 'completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN'))).length,
       paymentCompleted: paymentRows.filter(p => p.status === 'completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN').length,
       revenue: paymentRows.filter(p => p.status === 'completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN').reduce((sum,p)=>sum+Number(p.amount_kobo)/100,0),
     };
@@ -75,7 +75,7 @@ export default function AdminWarehouses() {
 
   const filtered = useMemo(() => {
     let r = rows;
-    if (tab === 'payment_reconciliation') r = r.filter(x => paymentRows.some(p => p.company_id===x.id && (p.status==='failed' || (p.status==='completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN')))));
+    if (tab === 'payment_reconciliation') r = r.filter(x => paymentRows.some(p => p.company_id===x.id && (p.status==='failed' || (p.status==='pending' && Date.now()-new Date(p.created_at).getTime()>30*60*1000) || (p.status==='completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN')))));
     else if (tab === 'awaiting_payment') r = r.filter(x => !paymentRows.some(p => p.company_id===x.id && p.status==='completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN'));
     else if (tab !== 'all') r = r.filter(x => x.verification_status === tab);
     if (search.trim()) {
@@ -113,6 +113,10 @@ export default function AdminWarehouses() {
         <Text style={styles.sub}>Warehouse compliance · payment control · inspection · risk</Text>
       </View>
 
+      <View style={{flexDirection:'row',paddingHorizontal:20,gap:8,marginTop:8}}>
+        <Pressable onPress={()=>router.push('/admin-warehouse-payments' as any)} style={[styles.tabBtn,{flex:1,borderColor:palette.neon}]}><Text style={[styles.tabTxt,{color:palette.neon}]}>PAYMENT CONTROL</Text></Pressable>
+        <Pressable onPress={()=>router.push('/warehouse-inspection-queue' as any)} style={[styles.tabBtn,{flex:1,borderColor:'#3b82f6'}]}><Text style={[styles.tabTxt,{color:'#3b82f6'}]}>INSPECTOR INBOX</Text></Pressable>
+      </View>
       <View style={styles.statsRow}>
         <View style={styles.stat}><Text style={[styles.statVal, { color: '#ffb300' }]}>{stats.pending}</Text><Text style={styles.statLbl}>PENDING</Text></View>
         <View style={styles.stat}><Text style={[styles.statVal, { color: '#3b82f6' }]}>{stats.needs_info}</Text><Text style={styles.statLbl}>INFO</Text></View>
