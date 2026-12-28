@@ -66,7 +66,7 @@ export default function ResearchEvaluationCentre() {
     await load();
   };
 
-  if(loading) return <View style={styles.center}><ActivityIndicator color={palette.primary}/><Text style={styles.muted}>Loading evaluation workspace…</Text></View>;
+  if(loading) return <View style={styles.center}><ActivityIndicator color={palette.neon}/><Text style={styles.muted}>Loading evaluation workspace…</Text></View>;
   const sets=snapshot?.benchmark_sets||[], runs=snapshot?.recent_runs||[];
   const selected=sets.find((x:any)=>x.id===selectedSet);
   return <ScrollView style={styles.page} contentContainerStyle={styles.content}>
@@ -103,16 +103,16 @@ export default function ResearchEvaluationCentre() {
 }
 const pct=(n:any)=>n==null?'—':`${(Number(n)*100).toFixed(1)}%`;
 function makeStyles(p:any){return StyleSheet.create({
- page:{flex:1,backgroundColor:p.background},content:{padding:18,paddingBottom:48,gap:14},
- center:{flex:1,alignItems:'center',justifyContent:'center',gap:10,backgroundColor:p.background},
- eyebrow:{color:p.primary,fontWeight:'800',letterSpacing:1.5,fontSize:11},title:{color:p.text,fontSize:26,fontWeight:'900'},copy:{color:p.textSecondary,lineHeight:21},
- card:{backgroundColor:p.card,borderColor:p.border,borderWidth:1,borderRadius:18,padding:16,gap:12},
+ page:{flex:1,backgroundColor:p.obsidian},content:{padding:18,paddingBottom:48,gap:14},
+ center:{flex:1,alignItems:'center',justifyContent:'center',gap:10,backgroundColor:p.obsidian},
+ eyebrow:{color:p.neon,fontWeight:'800',letterSpacing:1.5,fontSize:11},title:{color:p.text,fontSize:26,fontWeight:'900'},copy:{color:p.textMuted,lineHeight:21},
+ card:{backgroundColor:p.surface,borderColor:p.border,borderWidth:1,borderRadius:18,padding:16,gap:12},
  heading:{color:p.text,fontSize:17,fontWeight:'800'},label:{color:p.text,fontWeight:'700',marginTop:4},
- input:{borderWidth:1,borderColor:p.border,borderRadius:12,padding:12,color:p.text,backgroundColor:p.background,minHeight:46},
+ input:{borderWidth:1,borderColor:p.border,borderRadius:12,padding:12,color:p.text,backgroundColor:p.obsidian,minHeight:46},
  multiline:{minHeight:76,textAlignVertical:'top'},chips:{flexDirection:'row',flexWrap:'wrap',gap:7},
- chip:{paddingHorizontal:10,paddingVertical:7,borderRadius:20,borderWidth:1,borderColor:p.border},chipActive:{backgroundColor:p.primary,borderColor:p.primary},
- chipText:{color:p.text,fontSize:12},button:{backgroundColor:p.primary,padding:14,borderRadius:12,alignItems:'center',minHeight:46,justifyContent:'center'},
- buttonText:{color:'#07110b',fontWeight:'900'},disabled:{opacity:.45},muted:{color:p.textSecondary,fontSize:12,lineHeight:18},
- setRow:{flexDirection:'row',alignItems:'center',padding:10,borderWidth:1,borderColor:p.border,borderRadius:12,gap:8},selected:{borderColor:p.primary},
- setName:{color:p.text,fontWeight:'700'},run:{paddingVertical:10,borderBottomWidth:1,borderBottomColor:p.border},foot:{color:p.textSecondary,fontSize:11,lineHeight:17}
+ chip:{paddingHorizontal:10,paddingVertical:7,borderRadius:20,borderWidth:1,borderColor:p.border},chipActive:{backgroundColor:p.neon,borderColor:p.neon},
+ chipText:{color:p.text,fontSize:12},button:{backgroundColor:p.neon,padding:14,borderRadius:12,alignItems:'center',minHeight:46,justifyContent:'center'},
+ buttonText:{color:'#07110b',fontWeight:'900'},disabled:{opacity:.45},muted:{color:p.textMuted,fontSize:12,lineHeight:18},
+ setRow:{flexDirection:'row',alignItems:'center',padding:10,borderWidth:1,borderColor:p.border,borderRadius:12,gap:8},selected:{borderColor:p.neon},
+ setName:{color:p.text,fontWeight:'700'},run:{paddingVertical:10,borderBottomWidth:1,borderBottomColor:p.border},foot:{color:p.textMuted,fontSize:11,lineHeight:17}
 });}
