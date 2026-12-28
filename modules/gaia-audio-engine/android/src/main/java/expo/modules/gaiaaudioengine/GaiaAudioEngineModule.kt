@@ -2,6 +2,8 @@ package expo.modules.gaiaaudioengine
 
 import android.media.AudioFormat
 import android.media.AudioRecord
+import android.media.AudioTrack
+import android.media.AudioAttributes
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.NoiseSuppressor
@@ -15,8 +17,10 @@ import kotlin.concurrent.thread
 
 class GaiaAudioEngineModule : Module() {
   private val running = AtomicBoolean(false)
+  private val playbackRunning = AtomicBoolean(false)
   private var recorder: AudioRecord? = null
   private var worker: Thread? = null
+  private var playback: AudioTrack? = null
   private var aec: AcousticEchoCanceler? = null
   private var ns: NoiseSuppressor? = null
   private var agc: AutomaticGainControl? = null
@@ -27,8 +31,7 @@ class GaiaAudioEngineModule : Module() {
 
     AsyncFunction("getCapabilities") {
       mapOf(
-        "platform" to "android",
-        "nativeCapture" to true,
+        "platform" to "android", "nativeCapture" to true, "nativePcmPlayback" to true,
         "voiceCommunicationSource" to true,
         "aecApiAvailable" to AcousticEchoCanceler.isAvailable(),
         "noiseSuppressorAvailable" to NoiseSuppressor.isAvailable(),
@@ -42,8 +45,7 @@ class GaiaAudioEngineModule : Module() {
       val min = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
       require(min > 0) { "AudioRecord configuration unsupported" }
       val bufferSize = maxOf(min * 2, sampleRate / 5 * 2)
-      val source = if (Build.VERSION.SDK_INT >= 11) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.MIC
-      val audioRecord = AudioRecord(source, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
+      val audioRecord = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
       check(audioRecord.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
       recorder = audioRecord
       aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
@@ -55,30 +57,55 @@ class GaiaAudioEngineModule : Module() {
         val bytes = ByteArray(2048)
         while (running.get()) {
           val count = try { audioRecord.read(bytes, 0, bytes.size) } catch (_: Exception) { -1 }
-          if (count > 0 && running.get()) {
-            val frame = Base64.encodeToString(bytes.copyOf(count), Base64.NO_WRAP)
-            sendEvent("onAudioFrame", mapOf("data" to frame, "sampleRate" to sampleRate, "encoding" to "pcm_s16le"))
-          } else if (count < 0) {
-            sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count))
-            break
-          }
+          if (count > 0 && running.get()) sendEvent("onAudioFrame", mapOf("data" to Base64.encodeToString(bytes.copyOf(count), Base64.NO_WRAP), "sampleRate" to sampleRate, "encoding" to "pcm_s16le"))
+          else if (count < 0) { sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count)); break }
         }
       }
-      mapOf(
-        "started" to true,
-        "sampleRate" to sampleRate,
-        "aecEnabled" to (aec?.enabled == true),
-        "noiseSuppressorEnabled" to (ns?.enabled == true),
-        "agcEnabled" to (agc?.enabled == true)
-      )
+      mapOf("started" to true, "sampleRate" to sampleRate, "aecEnabled" to (aec?.enabled == true), "noiseSuppressorEnabled" to (ns?.enabled == true), "agcEnabled" to (agc?.enabled == true))
+    }
+
+    AsyncFunction("startPlayback") { sampleRate: Int ->
+      require(sampleRate in 8000..48000) { "Unsupported playback sample rate" }
+      if (playbackRunning.get()) return@AsyncFunction mapOf("started" to true, "alreadyRunning" to true)
+      val min = AudioTrack.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+      require(min > 0) { "AudioTrack configuration unsupported" }
+      val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+      val format = AudioFormat.Builder().setSampleRate(sampleRate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build()
+      val track = AudioTrack.Builder().setAudioAttributes(attributes).setAudioFormat(format).setTransferMode(AudioTrack.MODE_STREAM).setBufferSizeInBytes(maxOf(min * 2, sampleRate / 5 * 2)).build()
+      check(track.state == AudioTrack.STATE_INITIALIZED) { "AudioTrack initialization failed" }
+      playback = track
+      track.play()
+      playbackRunning.set(true)
+      mapOf("started" to true, "sampleRate" to sampleRate, "usage" to "voice_communication")
+    }
+
+    AsyncFunction("writePlaybackFrame") { data: String ->
+      val track = playback
+      check(playbackRunning.get() && track != null) { "Native playback is not running" }
+      val bytes = Base64.decode(data, Base64.DEFAULT)
+      require(bytes.isNotEmpty() && bytes.size % 2 == 0) { "Expected non-empty PCM16LE frame" }
+      var offset = 0
+      while (offset < bytes.size) {
+        val written = track.write(bytes, offset, bytes.size - offset, AudioTrack.WRITE_BLOCKING)
+        check(written > 0) { "AudioTrack write failed: $written" }
+        offset += written
+      }
+      mapOf("writtenBytes" to bytes.size)
+    }
+
+    AsyncFunction("stopPlayback") {
+      playbackRunning.set(false)
+      try { playback?.pause(); playback?.flush(); playback?.stop() } catch (_: Exception) {}
+      playback?.release()
+      playback = null
+      mapOf("stopped" to true)
     }
 
     AsyncFunction("stopCapture") {
       running.set(false)
       try { recorder?.stop() } catch (_: Exception) {}
       try { worker?.join(500) } catch (_: Exception) {}
-      recorder?.release()
-      recorder = null
+      recorder?.release(); recorder = null
       aec?.release(); aec = null
       ns?.release(); ns = null
       agc?.release(); agc = null
@@ -87,10 +114,10 @@ class GaiaAudioEngineModule : Module() {
     }
 
     OnDestroy {
-      running.set(false)
-      try { recorder?.stop() } catch (_: Exception) {}
-      try { recorder?.release() } catch (_: Exception) {}
-      recorder = null
+      running.set(false); playbackRunning.set(false)
+      try { recorder?.stop(); recorder?.release() } catch (_: Exception) {}
+      try { playback?.stop(); playback?.release() } catch (_: Exception) {}
+      recorder = null; playback = null
       aec?.release(); ns?.release(); agc?.release()
       aec = null; ns = null; agc = null
     }
