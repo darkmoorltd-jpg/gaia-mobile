@@ -297,7 +297,10 @@ function Voice() {
   });
   const activeRef = useRef(false);
   const duplexControllerRef = useRef(new DuplexConversationController());
-  const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);\n  const liveFusionRef = useRef<LiveAcousticTranscriptFusion | null>(null);\n  const liveFinalTextRef = useRef('');\n  const liveFinishRef = useRef<((text: string) => void) | null>(null);
+  const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
+  const liveFusionRef = useRef<LiveAcousticTranscriptFusion | null>(null);
+  const liveFinalTextRef = useRef('');
+  const liveFinishRef = useRef<((text: string) => void) | null>(null);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const pendingBargeInRef = useRef<{text:string; lang:string}|null>(null);
@@ -307,9 +310,18 @@ function Voice() {
     const session = liveSessionRef.current;
     if (!session || !buffer.data.byteLength) return;
     const pcm = normalizePcm16(buffer.data, buffer.sampleRate, 16000);
-    if (pcm.byteLength) session.sendPcm(pcm);
+    if (!pcm.byteLength) return;
+    session.sendPcm(pcm);
+    const fusion = liveFusionRef.current;
+    if (fusion) {
+      fusion.updatePcm16(pcm);
+      if (fusion.shouldFinalize()) {
+        const text = liveFinalTextRef.current.trim();
+        if (text) liveFinishRef.current?.(text);
+      }
+    }
   }}), []));
-
+  
   useEffect(() => { msgRef.current = messages; }, [messages]);
 
   // Persist voiceLang
@@ -554,13 +566,20 @@ function Voice() {
     let resolveTurn!: (value: {text:string; lang:string}|null) => void;
     let rejectTurn!: (error: Error) => void;
     const result = new Promise<{text:string; lang:string}|null>((resolve,reject) => { resolveTurn=resolve; rejectTurn=reject; });
+    const acousticFusion = new LiveAcousticTranscriptFusion();
+    liveFusionRef.current = acousticFusion;
+    liveFinalTextRef.current = '';
     const finish = (value: {text:string; lang:string}|null) => {
       if (settled) return;
       settled = true;
+      liveFusionRef.current = null;
+      liveFinalTextRef.current = '';
+      liveFinishRef.current = null;
       if (timer) clearTimeout(timer);
       if (liveTurnCancelRef.current === cancelTurn) liveTurnCancelRef.current = null;
       resolveTurn(value);
     };
+    liveFinishRef.current = (text) => finish({ text, lang: detectNativeLanguage(text, selected) });
     const cancelTurn = () => finish(null);
     liveTurnCancelRef.current = cancelTurn;
     const session = await connectLiveTranscription(selected, (event) => {
@@ -571,10 +590,12 @@ function Voice() {
         } else {
           interimText = event.text.trim();
         }
-        setLiveTranscript((finalText + ' ' + interimText).trim());
+        liveFinalTextRef.current = (finalText || interimText).trim();
+        setLiveTranscript(liveFinalTextRef.current);
         if (event.speech_final) {
-          const text = (finalText || interimText).trim();
-          if (text) finish({ text, lang: detectNativeLanguage(text, selected) });
+          acousticFusion.markTranscriptFinal();
+          const text = liveFinalTextRef.current;
+          if (text && acousticFusion.shouldFinalize()) finish({ text, lang: detectNativeLanguage(text, selected) });
         }
       } else if (event.type === 'error' || event.type === 'unsupported_language') {
         rejectTurn(new Error(event.type === 'error' ? event.code : 'unsupported_language'));
@@ -584,10 +605,10 @@ function Voice() {
       if (!settled) finish(null);
     });
     liveSessionRef.current = session;
-    // Cancellation may occur while the authenticated websocket is connecting.
-    // Do not start microphone capture after the caller has already abandoned this turn.
     if (settled) {
       session.close();
+      liveFusionRef.current = null;
+      liveFinishRef.current = null;
       if (liveSessionRef.current === session) liveSessionRef.current = null;
       try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
       return null;
@@ -604,7 +625,14 @@ function Voice() {
             if (pcm.byteLength) {
               const raw = pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength);
               const normalized = normalizePcm16(raw, Number(frame.sampleRate) || 16000, 16000);
-              if (normalized.byteLength) current.sendPcm(normalized);
+              if (normalized.byteLength) {
+                current.sendPcm(normalized);
+                acousticFusion.updatePcm16(normalized);
+                if (acousticFusion.shouldFinalize()) {
+                  const text = liveFinalTextRef.current.trim();
+                  if (text) finish({ text, lang: detectNativeLanguage(text, selected) });
+                }
+              }
             }
           } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
         });
@@ -623,7 +651,9 @@ function Voice() {
       return await result;
     } finally {
       if (timer) clearTimeout(timer);
-      if (liveTurnCancelRef.current) liveTurnCancelRef.current = null;
+      if (liveTurnCancelRef.current === cancelTurn) liveTurnCancelRef.current = null;
+      liveFusionRef.current = null;
+      liveFinishRef.current = null;
       try { nativeFrameSub?.remove(); } catch {}
       if (nativeCaptureStarted) { try { await GaiaAudioEngine.stopCapture(); } catch {} }
       else { try { liveAudioStream.stream.stop(); } catch {} }
