@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl, Alert } from 'react-native';
+import MapView, { Polygon, PROVIDER_DEFAULT } from 'react-native-maps';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
@@ -11,7 +12,11 @@ export default function AdminFarmBoundaryReview() {
   const router = useRouter();
   const { palette } = useTheme();
   const role = useAuth((s: any) => s.role);
+  const user = useAuth((s: any) => s.user);
+  const authLoading = useAuth((s: any) => s.loading);
+  const refreshRole = useAuth((s: any) => s.refreshRole);
   const isAdmin = role === 'admin';
+  useEffect(() => { if (user && role == null) refreshRole(); }, [user?.id, role, refreshRole]);
   const styles = useMemo(() => createStyles(palette), [palette]);
   const [tab, setTab] = useState<Tab>('pending');
   const [rows, setRows] = useState<any[]>([]);
@@ -72,6 +77,7 @@ export default function AdminFarmBoundaryReview() {
       ]);
   };
 
+  if (authLoading || (user && role == null)) return <View style={styles.blocked}><ActivityIndicator color={palette.neon} /><Text style={styles.meta}>Loading account permissions…</Text></View>;
   if (!isAdmin) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Access denied</Text></View>;
 
   return (
@@ -110,6 +116,16 @@ export default function AdminFarmBoundaryReview() {
                 <Metric label="VERTICES" value={String(r.vertices_count ?? '—')} styles={styles} />
               </View>
               <Text style={styles.meta}>GPS: {r.gps_lat == null ? '—' : Number(r.gps_lat).toFixed(6) + ', ' + Number(r.gps_lon).toFixed(6)}</Text>
+              <Text style={styles.meta}>Evidence quality: {r.gps_accuracy_m == null ? 'Missing accuracy' : Number(r.gps_accuracy_m) <= 20 ? 'Within 20m acceptance threshold' : 'FAIL — exceeds 20m threshold'}</Text>
+              {(() => {
+                const ring = r.polygon_geojson?.coordinates?.[0];
+                const coordinates = Array.isArray(ring) ? ring.map((p: any) => ({ latitude: Number(p[1]), longitude: Number(p[0]) })).filter((p: any) => Number.isFinite(p.latitude) && Number.isFinite(p.longitude)) : [];
+                if (coordinates.length < 3) return <Text style={styles.error}>Polygon evidence unavailable or invalid.</Text>;
+                const center = coordinates.reduce((v: any, p: any) => ({ latitude: v.latitude + p.latitude / coordinates.length, longitude: v.longitude + p.longitude / coordinates.length }), { latitude: 0, longitude: 0 });
+                return <MapView provider={PROVIDER_DEFAULT} style={styles.evidenceMap} initialRegion={{ ...center, latitudeDelta: 0.01, longitudeDelta: 0.01 }} scrollEnabled={false} zoomEnabled={false}>
+                  <Polygon coordinates={coordinates} strokeColor={palette.neon} fillColor="rgba(0,255,136,0.18)" strokeWidth={2} />
+                </MapView>;
+              })()}
               <Text style={styles.meta}>Captured: {r.gps_captured_at ? new Date(r.gps_captured_at).toLocaleString() : '—'}</Text>
               <Text style={styles.meta}>Submitted: {r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '—'}{ageHours != null && r.status === 'pending' ? ' · ' + ageHours + 'h waiting' : ''}</Text>
               {r.boundary_rejection_reason ? <Text style={styles.rejectReason}>Previous rejection: {r.boundary_rejection_reason}</Text> : null}
@@ -161,6 +177,7 @@ const createStyles = (p: any) => StyleSheet.create({
   farmName:{fontSize:15,fontWeight:'900',color:p.text,flex:1},
   badge:{fontSize:8,fontWeight:'900',borderWidth:1,borderRadius:5,paddingHorizontal:7,paddingVertical:4},
   meta:{fontSize:10,color:p.textMuted,marginTop:6},
+  evidenceMap:{height:180,borderRadius:10,marginTop:10,overflow:'hidden'},
   metrics:{flexDirection:'row',gap:8,marginTop:12,marginBottom:4},
   metric:{flex:1,backgroundColor:p.obsidian,borderRadius:8,padding:9},
   metricValue:{fontSize:13,fontWeight:'900',color:p.text},
