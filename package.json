@@ -13,7 +13,8 @@
     "test:privacy-manifest": "node --test tests/privacyExportManifest.test.mjs",
     "test:vad-pcm": "node --experimental-transform-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts tests/echoCalibrationCli.test.mts tests/acousticEchoControl.test.mts tests/aecPcmTrialRecorder.test.mts",
     "calibrate:echo": "node scripts/calibrate-echo-probability.mjs",
-    "evaluate:echo": "node scripts/evaluate-echo-calibration.mjs"
+    "evaluate:echo": "node scripts/evaluate-echo-calibration.mjs",
+    "test:privacy-worker": "node --test tests/privacyExportWorker.test.mjs"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
