@@ -177,6 +177,8 @@ function RootNavigator() {
       <Stack.Screen name="driver-register" options={{ headerShown: false }} />
       <Stack.Screen name="driver-earnings" options={{ headerShown: false }} />
       <Stack.Screen name="admin-drivers" options={{ headerShown: false }} />
+      <Stack.Screen name="admin-driver-withdrawals" options={{ headerShown: false }} />
+      <Stack.Screen name="driver-withdraw" options={{ headerShown: false }} />
       <Stack.Screen name="warehouse-network" options={{ headerShown: false }} />
       <Stack.Screen name="warehouse-register" options={{ headerShown: false }} />
       <Stack.Screen name="warehouse-dashboard" options={{ headerShown: false }} />
