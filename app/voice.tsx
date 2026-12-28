@@ -17,7 +17,8 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { MarkdownOutput } from 'src/components/MarkdownOutput';
-import { LANGUAGES } from 'src/utils/voice';
+import { LANGUAGES, speakSmart } from 'src/utils/voice';
+import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
@@ -35,16 +36,10 @@ interface SessionRow { session_id: string; preview: string; count: number; updat
 
 function newSessionId() { const s='abcdefghijklmnopqrstuvwxyz0123456789'; let o=''; for(let i=0;i<16;i++) o+=s[Math.floor(Math.random()*s.length)]; return 'sess-'+o; }
 function newMsgId() { return 'm-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
-function detectLanguage(text: string): string {
-  const t=' '+text.toLowerCase()+' ';
-  if(/\b(barka|sannu|yaya|ina|nawa|zan|yau|gobe|kadai|dama|toh|nagode|madalla)\b/.test(t)) return 'ha-NG';
-  if(/\b(bawo|ore|jowo|pele|abi|eki|eshey|jare|kilode)\b/.test(t)) return 'yo-NG';
-  if(/\b(kedu|nnoo|ndewo|gini|bia|nwanne|maka|daalu)\b/.test(t)) return 'ig-NG';
-  if(/\b(wetin|dey|sabi|chop|waka|shey)\b/.test(t)) return 'en-NG';
-  if(/\b(bonjour|merci|oui|salut|comment)\b/.test(t)) return 'fr-FR';
-  if(/\b(habari|asante|karibu|kwaheri|jambo|ndiyo)\b/.test(t)) return 'sw-KE';
-  return 'en-NG';
+function detectLanguage(text: string, fallback: string = voiceLanguageFallback): string {
+  return detectNativeLanguage(text, fallback);
 }
+const voiceLanguageFallback = 'en';
 const STOP_WORDS=['stop','goodbye','bye','exit','end','quit','thank you','thanks','that is all','that is enough','i am done','im done','done','ok thanks','okay thanks','sai anjima','sai an jima','nagode','na gode','o da bo','o daabo','ese','o se','ka o di','daalu','nnoo','au revoir','merci','arrete','kwaheri','asante'];
 function isStopPhrase(text: string): boolean {
   const w=text.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -276,7 +271,7 @@ function Voice() {
   const [showComplete, setShowComplete] = useState(false);
   const [showLanguages, setShowLanguages] = useState(false);
 
-  const [voiceLang, setVoiceLang] = useState<string>('en-NG');
+  const [voiceLang, setVoiceLang] = useState<string>('auto');
   const [voiceState, setVoiceState] = useState<VoiceState>('idle');
   const [activeConv, setActiveConv] = useState(false);
   const [voiceStart, setVoiceStart] = useState<number>(0);
@@ -446,7 +441,7 @@ function Voice() {
     setInput(''); setBusy(true);
     try {
       const userMessage = await appendMsg('user', q);
-      const lang = detectLanguage(q);
+      const lang = detectLanguage(q, voiceLang === 'auto' ? 'en' : voiceLang);
       const reply = await askAI(q, lang, 'text', userMessage.msg_id);
       const answer = reply || 'Sorry, I could not reach the server.';
       await appendMsg('assistant', answer);
@@ -541,45 +536,25 @@ function Voice() {
         httpMethod:'POST', uploadType: FileSystem.FileSystemUploadType.MULTIPART,
         fieldName:'audio', mimeType:'audio/m4a',
         headers: { Authorization: 'Bearer ' + t },
+        parameters: { language: voiceLang === 'auto' ? 'auto' : voiceLang },
       });
       if (res.status<200 || res.status>=300) return { text:'', lang:'en-NG' };
       const d = JSON.parse(res.body || '{}');
       const text = (d.text || '').trim();
-      return { text, lang: detectLanguage(text) };
+      const recognized = normalizeDetectedLanguage(d.language || d.language_code || d.lang);
+      const lang = voiceLang !== 'auto' ? voiceLang : (recognized || detectLanguage(text, 'en'));
+      return { text, lang };
     } catch { return { text:'', lang:'en-NG' }; }
   };
 
-  // Resolve only when speech has actually finished (or stopped/failed).
-  // This prevents the microphone loop from reopening while GAIA is still speaking.
+  // Prefer GAIA's configured native neural voice; the shared utility falls
+  // back to the device voice if the server TTS provider is unavailable.
   const speak = async (text: string, lang: string): Promise<void> => {
     if (muted || !text.trim()) return;
     try {
-      try { await Speech.stop(); } catch {}
-      const rate = voiceSpeed==='slow' ? 0.35 : voiceSpeed==='fast' ? 0.6 : 0.5;
-      await new Promise<void>((resolve) => {
-        let settled = false;
-        const finish = () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timeout);
-          resolve();
-        };
-        const timeout = setTimeout(finish, 60000);
-        Speech.speak(text, {
-          language: lang || voiceLang,
-          rate,
-          pitch: 1.0,
-          onDone: finish,
-          onStopped: finish,
-          onError: (error) => {
-            console.warn('[voice] speech synthesis failed', error);
-            finish();
-          },
-        });
-      });
+      await speakSmart(text, normalizeDetectedLanguage(lang) || 'en');
     } catch (error) {
       console.warn('[voice] speech playback failed', error);
-      try { await Speech.stop(); } catch {}
     }
   };
 
@@ -1013,15 +988,23 @@ function Voice() {
                 <Pressable onPress={()=>setShowLanguages(false)}><Ionicons name="search" size={20} color={theme.muted} /></Pressable>
               </View>
               <ScrollView style={{maxHeight: 380}}>
+                <Pressable onPress={()=>setVoiceLang('auto')} style={[styles.langRow,{borderBottomColor:theme.border}]}>
+                  <Text style={styles.langFlag}>🌐</Text>
+                  <View style={{flex:1}}>
+                    <Text style={[styles.langRowTxt,{color:theme.ink}]}>Automatic detection</Text>
+                    <Text style={[styles.langRowSub,{color:theme.muted}]}>GAIA identifies the language you speak</Text>
+                  </View>
+                  {voiceLang === 'auto' ? <View style={[styles.langCheck,{backgroundColor:theme.accent}]}><Ionicons name="checkmark" size={14} color="#000" /></View> : null}
+                </Pressable>
                 {LANGUAGES.map((L: any) => {
                   const sel = voiceLang === L.code;
-                  const flags: Record<string,string> = { 'en-NG':'🇳🇬','ha-NG':'🇳🇬','yo-NG':'🇳🇬','ig-NG':'🇳🇬','fr-FR':'🇫🇷','sw-KE':'🇰🇪','ar-SA':'🇸🇦','zh-CN':'🇨🇳','hi-IN':'🇮🇳' };
+                  const flags: Record<string,string> = { en:'🇳🇬',ha:'🇳🇬',yo:'🇳🇬',ig:'🇳🇬',pcm:'🇳🇬',fr:'🇫🇷',sw:'🇰🇪' };
                   return (
                     <Pressable key={L.code} onPress={()=>setVoiceLang(L.code)} style={[styles.langRow,{borderBottomColor:theme.border}]}>
                       <Text style={styles.langFlag}>{flags[L.code] || '🌍'}</Text>
                       <View style={{flex:1}}>
                         <Text style={[styles.langRowTxt,{color:theme.ink}]}>{L.label}</Text>
-                        <Text style={[styles.langRowSub,{color:theme.muted}]}>{(L as any).description || (L as any).native || ''}</Text>
+                        <Text style={[styles.langRowSub,{color:theme.muted}]}>{(L as any).description || (L as any).native || nativeLanguageLabel(L.code)}</Text>
                       </View>
                       {sel ? <View style={[styles.langCheck,{backgroundColor:theme.accent}]}><Ionicons name="checkmark" size={14} color="#000" /></View> : null}
                     </Pressable>
