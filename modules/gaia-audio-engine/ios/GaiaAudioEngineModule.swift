@@ -20,12 +20,25 @@ public class GaiaAudioEngineModule: Module {
 
   public func definition() -> ModuleDefinition {
     Name("GaiaAudioEngine")
-    Events("onAudioFrame", "onAudioStatus")
+    Events("onAudioFrame", "onRenderReferenceFrame", "onAudioStatus")
 
     AsyncFunction("getCapabilities") { () -> [String: Any] in
       ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true,
        "voiceProcessingApi": true, "voiceProcessingRequiresCompatibleRoute": true,
        "aecMode": "ios_voice_processing"]
+    }
+
+    AsyncFunction("getAudioProcessingStatus") { () -> [String: Any] in
+      let input = self.engine.inputNode
+      return [
+        "platform": "ios",
+        "captureActive": self.isCaptureRunning,
+        "playbackActive": self.isPlaybackRunning,
+        "voiceProcessingEnabled": input.isVoiceProcessingEnabled,
+        "audioSessionCategory": AVAudioSession.sharedInstance().category.rawValue,
+        "audioSessionMode": AVAudioSession.sharedInstance().mode.rawValue,
+        "inputSampleRate": input.outputFormat(forBus: 0).sampleRate
+      ]
     }
 
     AsyncFunction("getClockSnapshot") { () -> [String: Any] in
@@ -106,9 +119,12 @@ public class GaiaAudioEngineModule: Module {
       // Attach the render node before the shared engine starts. This avoids
       // mutating the running AVAudioEngine graph when playback begins mid-capture.
       if !self.engine.attachedNodes.contains(self.player) {
-        let renderFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 1, interleaved: false)!
         self.engine.attach(self.player)
-        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: renderFormat)
+        // Leave the player-to-mixer connection format unspecified. The mixer
+        // performs format conversion from the scheduled TTS PCM rate (normally
+        // 24 kHz) to the active hardware route; hard-coding 16 kHz here causes
+        // a capture/playback format mismatch during duplex sessions.
+        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: nil)
       }
       if !self.engine.isRunning {
         self.engine.prepare()
@@ -125,7 +141,7 @@ public class GaiaAudioEngineModule: Module {
       let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(sampleRate), channels: 1, interleaved: false)!
       if !self.engine.attachedNodes.contains(self.player) {
         self.engine.attach(self.player)
-        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: format)
+        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: nil)
       }
       self.playbackFormat = format
       self.timelineLock.lock()
@@ -160,6 +176,11 @@ public class GaiaAudioEngineModule: Module {
       self.playbackSampleCursor += Int64(count)
       self.timelineLock.unlock()
       self.player.scheduleBuffer(buffer)
+      self.sendEvent("onRenderReferenceFrame", [
+        "data": base64, "sampleRate": Int(format.sampleRate), "encoding": "pcm_s16le",
+        "sequence": sampleStart, "sampleStart": sampleStart, "frameCount": count,
+        "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
+      ])
       return ["writtenFrames": count, "playbackSampleStart": sampleStart,
         "playbackSampleEnd": sampleStart + Int64(count),
         "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)]

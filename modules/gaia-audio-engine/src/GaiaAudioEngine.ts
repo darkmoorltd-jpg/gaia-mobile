@@ -2,11 +2,15 @@ import { requireNativeModule, EventEmitter } from 'expo-modules-core';
 
 type NativeGaiaAudioEngine = {
   getCapabilities(): Promise<Record<string, unknown>>;
+  getAudioProcessingStatus(): Promise<Record<string, unknown>>;
   startCapture(sampleRate: number): Promise<Record<string, unknown>>;
   stopCapture(): Promise<{ stopped: boolean }>;
   startPlayback(sampleRate: number): Promise<Record<string, unknown>>;
   writePlaybackFrame(data: string): Promise<Record<string, unknown>>;
   getClockSnapshot(): Promise<Record<string, unknown>>;
+  getReferenceAlignmentStatus(): Promise<Record<string, unknown>>;
+  resampleReferencePcm(data: string): Promise<Record<string, unknown>>;
+  estimateReferenceDelay(referenceData: string, capturedData: string, sampleRate: number): Promise<Record<string, unknown>>;
   stopPlayback(): Promise<{ stopped: boolean }>;
 };
 
@@ -21,6 +25,12 @@ export type GaiaAudioFrame = {
   captureSampleTime?: number;
   captureHostTimeTicks?: number;
   captureHostTimeSeconds?: number;
+  captureHardwareTimestampValid?: boolean;
+  captureHardwareFramePosition?: number;
+  captureHardwareTimeNs?: number;
+  renderHardwareTimestampValid?: boolean;
+  renderHardwareFramePosition?: number;
+  renderHardwareTimeNs?: number;
 };
 
 const Native = requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
@@ -28,14 +38,21 @@ const emitter = new EventEmitter(Native as any);
 
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
+  getAudioProcessingStatus: () => Native.getAudioProcessingStatus(),
   startCapture: (sampleRate = 16000) => Native.startCapture(sampleRate),
   stopCapture: () => Native.stopCapture(),
   startPlayback: (sampleRate = 24000) => Native.startPlayback(sampleRate),
   writePlaybackFrame: (pcm16Base64: string) => Native.writePlaybackFrame(pcm16Base64),
   getClockSnapshot: () => Native.getClockSnapshot(),
+  getReferenceAlignmentStatus: () => Native.getReferenceAlignmentStatus(),
+  resampleReferencePcm: (pcm16Base64: string) => Native.resampleReferencePcm(pcm16Base64),
+  estimateReferenceDelay: (referencePcm16Base64: string, capturedPcm16Base64: string, sampleRate: number) =>
+    Native.estimateReferenceDelay(referencePcm16Base64, capturedPcm16Base64, sampleRate),
   stopPlayback: () => Native.stopPlayback(),
   addAudioFrameListener: (listener: (frame: GaiaAudioFrame) => void) =>
     emitter.addListener('onAudioFrame', listener),
+  addRenderReferenceListener: (listener: (frame: GaiaAudioFrame) => void) =>
+    emitter.addListener('onRenderReferenceFrame', listener),
   addStatusListener: (listener: (status: Record<string, unknown>) => void) =>
     emitter.addListener('onAudioStatus', listener),
 };
