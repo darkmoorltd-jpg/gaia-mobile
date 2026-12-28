@@ -84,8 +84,52 @@ export type GaiaAudioFrame = {
   renderHardwareTimeNs?: number;
 };
 
-const Native = requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
-const emitter: any = new EventEmitter(Native as any);
+/**
+ * Resolve the native bridge defensively. A development client or store build
+ * can be running an older binary that does not yet contain this custom module.
+ * Importing this file must not crash the entire Voice route in that situation.
+ * Calls to native functionality fail with an actionable error; UI rendering
+ * and non-native chat remain available.
+ */
+let nativeModuleUnavailableReason: string | null = null;
+const Native: NativeGaiaAudioEngine = (() => {
+  try {
+    return requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
+  } catch (error) {
+    nativeModuleUnavailableReason = error instanceof Error
+      ? error.message
+      : 'GaiaAudioEngine native module is not linked in this app binary';
+    console.warn(
+      '[GAIA audio] Native audio module unavailable. Rebuild the development client or app binary to enable live microphone/audio features.',
+      nativeModuleUnavailableReason,
+    );
+    return new Proxy({}, {
+      get: (_target, property) => {
+        if (property === 'then') return undefined;
+        return (..._args: unknown[]) => Promise.reject(new Error(
+          'GAIA live audio is unavailable in this installed app build. Rebuild the iOS/Android app with the GAIA audio native module, then reopen GAIA Voice.',
+        ));
+      },
+    }) as NativeGaiaAudioEngine;
+  }
+})();
+
+let emitter: any;
+try {
+  emitter = nativeModuleUnavailableReason
+    ? { addListener: () => ({ remove: () => undefined }) }
+    : new EventEmitter(Native as any);
+} catch (error) {
+  nativeModuleUnavailableReason = error instanceof Error ? error.message : 'Native audio event bridge unavailable';
+  emitter = { addListener: () => ({ remove: () => undefined }) };
+}
+
+export function getGaiaAudioEngineAvailability() {
+  return {
+    available: nativeModuleUnavailableReason === null,
+    reason: nativeModuleUnavailableReason,
+  };
+}
 
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
