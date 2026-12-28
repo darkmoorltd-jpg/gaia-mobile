@@ -7,7 +7,7 @@ const forbidden = new Set(manifest.global_exclusions.map((x) => x.toLowerCase())
 
 test('manifest is versioned and fail-closed', () => {
   assert.equal(manifest.manifest_id, 'gaia-subject-export');
-  assert.match(manifest.version, /^\\d+\\.\\d+\\.\\d+$/);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.equal(manifest.execution_enabled, false);
   assert.equal(manifest.storage.enabled, false);
   assert.equal(manifest.deletion.enabled, false);
