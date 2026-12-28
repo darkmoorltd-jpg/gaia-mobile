@@ -2,7 +2,7 @@ import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {View,Text,StyleSheet,ScrollView,Pressable,TextInput,Alert,ActivityIndicator} from 'react-native';
 import {useTheme} from 'src/theme';import {supabase} from 'src/api/supabase';
 type Batch={batch_id:string;batch_code:string;crop_name:string;quantity_kg:number;partner_id?:string;partner_name?:string;partner_type?:string;access_role?:string;revoked_at?:string|null;purpose?:string};
-type Partner={partner_id:string;legal_name:string;state?:string};
+type Partner={partner_id:string;legal_name:string;partner_type?:string;state?:string;lga?:string};
 export default function FarmerBatchAccess(){
  const {palette}=useTheme();const styles=useMemo(()=>makeStyles(palette),[palette]);
  const [rows,setRows]=useState<Batch[]>([]);const [processors,setProcessors]=useState<Partner[]>([]);const [transporters,setTransporters]=useState<Partner[]>([]);const [retailers,setRetailers]=useState<Partner[]>([]);
