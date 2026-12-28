@@ -109,6 +109,37 @@ function sha256HexFromBase64(base64: string): string {
   return state.map(value => value.toString(16).padStart(8, '0')).join('');
 }
 
+
+/** Converts little-endian PCM16 audio into contiguous 512-sample neural-VAD frames. */
+export class StreamingVadPcmFramer {
+  private pending = new Float32Array(0);
+
+  pushPcm16(pcm: ArrayBuffer): Float32Array[] {
+    if (!pcm.byteLength || pcm.byteLength % 2 !== 0) return [];
+    const view = new DataView(pcm);
+    const incoming = new Float32Array(pcm.byteLength / 2);
+    for (let i = 0; i < incoming.length; i++) {
+      incoming[i] = view.getInt16(i * 2, true) / 32768;
+    }
+    const combined = new Float32Array(this.pending.length + incoming.length);
+    combined.set(this.pending, 0);
+    combined.set(incoming, this.pending.length);
+
+    const frames: Float32Array[] = [];
+    let offset = 0;
+    while (offset + MODEL.frameSamples <= combined.length) {
+      frames.push(combined.slice(offset, offset + MODEL.frameSamples));
+      offset += MODEL.frameSamples;
+    }
+    this.pending = combined.slice(offset);
+    return frames;
+  }
+
+  reset(): void {
+    this.pending = new Float32Array(0);
+  }
+}
+
 export class StreamingOnnxVad {
   private session: ort.InferenceSession | null = null;
   private recurrentState = new Float32Array(2 * 1 * 128);
