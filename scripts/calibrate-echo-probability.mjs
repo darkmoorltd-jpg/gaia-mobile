@@ -13,7 +13,7 @@ for(let i=0;i<lines.length;i++){
   try{row=JSON.parse(lines[i]);}catch{throw new Error(`Invalid JSON on line ${i+1}`);}
   if(row.type!=='metadata')continue;
   if(row.echoLabel!==0&&row.echoLabel!==1)throw new Error(`Metadata line ${i+1} needs independently assigned echoLabel 0 or 1`);
-  if(!Number.isFinite(row.rawEchoAlignmentScore))throw new Error(`Metadata line ${i+1} has no rawEchoAlignmentScore`);
+  if(!Number.isFinite(row.rawEchoAlignmentScore)||row.rawEchoAlignmentScore<0||row.rawEchoAlignmentScore>1)throw new Error(`Metadata line ${i+1} needs rawEchoAlignmentScore within 0..1`);
   records.push({score:row.rawEchoAlignmentScore,label:row.echoLabel});
 }
 const positive=records.filter(r=>r.label===1).length;
