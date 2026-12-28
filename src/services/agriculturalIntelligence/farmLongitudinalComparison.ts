@@ -20,6 +20,7 @@ export interface LongitudinalObservation {
   domain: string;
   specialist_id: string;
   specialist_version: string | null;
+  model_provenance?: { status?: string; fingerprint?: string | null } | null;
   status: string;
   predictions: Array<{
     taxonId?: string | null;
@@ -124,7 +125,12 @@ export function buildComparableStationTrends(
     const cropStage = observation.domain === 'soil' ? 'not_applicable' : parseStage(fieldCase.crop_context);
     if (!cropStage) { excluded.missing_growth_stage++; continue; }
     const modelVersion = observation.specialist_version?.trim();
-    if (!modelVersion) { excluded.missing_model_version++; continue; }
+    const provenance = observation.model_provenance;
+    if (!modelVersion || !/^sha256:[0-9a-f]{64}$/.test(modelVersion)
+      || provenance?.status !== 'verified' || provenance.fingerprint !== modelVersion) {
+      excluded.missing_model_version++;
+      continue;
+    }
     if (!['identified', 'candidate', 'needs_field_verification'].includes(observation.status)) {
       excluded.unsupported_observation_status++;
       continue;
@@ -202,7 +208,7 @@ async function fetchObservations(caseIds: string[]): Promise<LongitudinalObserva
     const batch = caseIds.slice(offset, offset + 100);
     for (let from = 0;; from += 500) {
       const { data, error } = await supabase.from('gaia_specialist_observations')
-        .select('id,case_id,domain,specialist_id,specialist_version,status,predictions,evidence_ids,observed_at')
+        .select('id,case_id,domain,specialist_id,specialist_version,model_provenance,status,predictions,evidence_ids,observed_at')
         .in('case_id', batch).order('observed_at', { ascending: true }).range(from, from + 499);
       if (error) throw error;
       const page = (data ?? []) as LongitudinalObservation[];
