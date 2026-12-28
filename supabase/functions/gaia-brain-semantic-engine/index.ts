@@ -55,7 +55,6 @@ Deno.serve(async (req: Request) => {
 
   if (action === "embed") {
     const batchSize = Math.max(1, Math.min(Number(body.batch_size) || 20, 25));
-    const offset = Math.max(0, Math.min(Number(body.offset) || 0, 1000000));
     const { data: chunks, error: loadError } = await supabase.schema("gaia_intelligence")
       .rpc("gaia_brain_embedding_batch", { p_offset: 0, p_limit: batchSize });
     if (loadError) {
@@ -88,7 +87,7 @@ Deno.serve(async (req: Request) => {
         console.error("knowledge_chunk_embedding_failed", chunk.id, error instanceof Error ? error.message : "unknown");
       }
     }
-    return json({ ok: true, action, model: MODEL_ID, dimensions: 384, scanned: chunks.length, embedded, failed, offset, next_offset: 0, has_more: chunks.length === batchSize });
+    return json({ ok: true, action, model: MODEL_ID, dimensions: 384, scanned: chunks.length, embedded, failed, next_offset: 0, has_more: chunks.length === batchSize });
   }
 
   const query = typeof body.query === "string" ? body.query.trim() : "";
