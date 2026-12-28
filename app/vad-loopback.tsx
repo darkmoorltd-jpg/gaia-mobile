@@ -69,6 +69,7 @@ export default function VadLoopbackScreen() {
         if(event.sampleRate!==captureRate)throw new Error('Microphone sample rate changed during the loopback run');
         timeline.push({sequence:event.sequence,sampleStart:event.sampleStart,frameCount:event.frameCount,monotonicNs:event.monotonicNs});
         const input=pcm16LeToFloat32(toByteArray(event.data));
+        if(input.length!==event.frameCount)throw new Error('Native PCM frame count does not match event metadata');
         const normalized=resampler.process(input);
         for(let i=0;i<normalized.length;i++)pcmBuffer.push(normalized[i]);
         while(pcmBuffer.length>=512){
@@ -91,6 +92,8 @@ export default function VadLoopbackScreen() {
       await GaiaAudioEngine.startPlayback(16000);
       for(let offset=0;offset+1024<=fixture.pcm.length;offset+=1024){
         await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
+        // AVAudioPlayerNode scheduling is asynchronous; pace iOS writes to fixture time.
+        if(Platform.OS==='ios')await wait(32);
       }
       await wait(500);
       await GaiaAudioEngine.stopPlayback();
