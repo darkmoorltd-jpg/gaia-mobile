@@ -94,6 +94,7 @@ export default function SellerVerify() {
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       setLat(pos.coords.latitude);
       setLon(pos.coords.longitude);
+      setGpsRecaptured(true);
       Alert.alert('Location pinned', `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`);
     } catch (e: any) {
       Alert.alert('GPS failed', e.message);
