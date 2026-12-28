@@ -498,10 +498,10 @@ export default function DriverApp() {
               {activeJob.status === 'assigned' && (
                 <>
                   <Text style={styles.jobLine}>
-                    🏬 Warehouse: {activeJob.warehouse_company_id ? activeJob.warehouse_companies?.company_name || 'Awaiting farmer assignment'}
+                    🏬 Warehouse: {activeJob.warehouse_companies?.company_name || 'Awaiting farmer assignment'}
                   </Text>
                   <Text style={styles.jobLine}>
-                    📦 Unit: {activeJob.warehouse_unit_id ? activeJob.warehouse_units?.unit_name || 'Not assigned'}
+                    📦 Unit: {activeJob.warehouse_units?.unit_name || 'Not assigned'}
                   </Text>
                   <Pressable
                     onPress={startTrip}
