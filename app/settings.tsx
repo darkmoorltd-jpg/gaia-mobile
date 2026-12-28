@@ -135,8 +135,8 @@ export default function Settings() {
         </Pressable>
 
         <Text style={styles.section}>AGRICULTURAL DATA</Text>
-        <Pressable onPress={() => router.push('/agricultural-data-settings' as any)} style={styles.row}>
-          <Text style={styles.rowLabel}>Research & data contributions</Text>
+        <Pressable onPress={() => router.push('/privacy-center' as any)} style={styles.row}>
+          <Text style={styles.rowLabel}>Privacy centre & data rights</Text>
           <Text style={styles.rowValue}>Manage ›</Text>
         </Pressable>
 
