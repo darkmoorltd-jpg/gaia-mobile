@@ -14,7 +14,8 @@ const CARD_W = (width - 32 - GAP) / 2;
 const FALLBACK = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900';
 
 export default function MarketplaceHome() {
-  const { palette } = useTheme();
+  const palette = useTheme((s) => s.palette);
+  const mode = useTheme((s) => s.mode);
   const router = useRouter();
   const styles = useMemo(() => createStyles(palette), [palette]);
 
@@ -66,11 +67,11 @@ export default function MarketplaceHome() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scroll}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor="#00B967" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={palette.neon} />}
       >
         <View style={styles.top}>
           <View>
@@ -90,7 +91,7 @@ export default function MarketplaceHome() {
             value={search}
             onChangeText={setSearch}
             placeholder="Search produce, seeds, livestock..."
-            placeholderTextColor="#8A9B92"
+            placeholderTextColor={palette.textDim}
             style={styles.searchInput}
             returnKeyType="search"
           />
@@ -185,21 +186,21 @@ export default function MarketplaceHome() {
 }
 
 const createStyles = (p: any) => StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F8F6' },
+  container: { flex: 1, backgroundColor: p.abyss },
   scroll: { paddingTop: 58, paddingBottom: 40 },
   top: { paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  eyebrow: { color: '#059669', fontSize: 9, fontWeight: '900', letterSpacing: 2 },
-  brand: { color: '#0A1F14', fontSize: 29, fontWeight: '900', letterSpacing: -1.2, marginTop: 3 },
-  brandAccent: { color: '#00B967' },
-  subBrand: { color: '#5B7068', fontSize: 11, marginTop: 1 },
+  eyebrow: { color: p.neon, fontSize: 9, fontWeight: '900', letterSpacing: 2 },
+  brand: { color: p.text, fontSize: 29, fontWeight: '900', letterSpacing: -1.2, marginTop: 3 },
+  brandAccent: { color: p.neon },
+  subBrand: { color: p.textMuted, fontSize: 11, marginTop: 1 },
   topActions: { flexDirection: 'row', gap: 8 },
-  roundBtn: { width: 42, height: 42, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3EBE6', alignItems: 'center', justifyContent: 'center' },
-  actionIcon: { color: '#0A1F14', fontSize: 18, fontWeight: '900' },
-  searchRow: { marginHorizontal: 18, marginTop: 20, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3EBE6', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
-  searchGlyph: { color: '#00B967', fontSize: 25, marginRight: 8 },
-  searchInput: { flex: 1, color: '#0A1F14', paddingVertical: 14, fontSize: 13 },
-  clear: { color: '#8A9B92', fontSize: 22, paddingLeft: 8 },
-  hero: { height: 270, marginHorizontal: 16, marginTop: 20, borderRadius: 23, overflow: 'hidden', borderWidth: 1, borderColor: '#E3EBE6' },
+  roundBtn: { width: 42, height: 42, borderRadius: 15, backgroundColor: p.obsidian, borderWidth: 1, borderColor: p.border, alignItems: 'center', justifyContent: 'center' },
+  actionIcon: { color: p.text, fontSize: 18, fontWeight: '900' },
+  searchRow: { marginHorizontal: 18, marginTop: 20, borderRadius: 15, backgroundColor: p.obsidian, borderWidth: 1, borderColor: p.border, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
+  searchGlyph: { color: p.neon, fontSize: 25, marginRight: 8 },
+  searchInput: { flex: 1, color: p.text, paddingVertical: 14, fontSize: 13 },
+  clear: { color: p.textDim, fontSize: 22, paddingLeft: 8 },
+  hero: { height: 270, marginHorizontal: 16, marginTop: 20, borderRadius: 23, overflow: 'hidden', borderWidth: 1, borderColor: p.border },
   heroImage: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,10,5,0.64)' },
   heroContent: { padding: 20, flex: 1, justifyContent: 'center', alignItems: 'flex-start' },
@@ -211,46 +212,46 @@ const createStyles = (p: any) => StyleSheet.create({
   heroButton: { backgroundColor: '#3DEB83', borderRadius: 11, paddingHorizontal: 15, paddingVertical: 11, marginTop: 15 },
   heroButtonText: { color: '#052010', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   sectionHead: { paddingHorizontal: 18, marginTop: 26, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
-  kicker: { color: '#059669', fontSize: 8, fontWeight: '900', letterSpacing: 2 },
-  sectionTitle: { color: '#0A1F14', fontSize: 20, fontWeight: '900', marginTop: 3, letterSpacing: -.4 },
-  seeAll: { color: '#5B7068', fontSize: 8, fontWeight: '900', letterSpacing: 1 },
+  kicker: { color: p.neon, fontSize: 8, fontWeight: '900', letterSpacing: 2 },
+  sectionTitle: { color: p.text, fontSize: 20, fontWeight: '900', marginTop: 3, letterSpacing: -.4 },
+  seeAll: { color: p.textMuted, fontSize: 8, fontWeight: '900', letterSpacing: 1 },
   storeRail: { paddingHorizontal: 16, gap: 11 },
-  storeCard: { width: 154, height: 105, borderRadius: 15, overflow: 'hidden', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3EBE6' },
+  storeCard: { width: 154, height: 105, borderRadius: 15, overflow: 'hidden', backgroundColor: p.obsidian, borderWidth: 1, borderColor: p.border },
   storeImage: { width: '100%', height: '100%' },
   storeOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.42)' },
   storeInfo: { position: 'absolute', left: 10, right: 8, bottom: 10 },
   storeName: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
   verified: { color: '#60F09A', fontSize: 8, fontWeight: '900', marginTop: 4, letterSpacing: .7 },
-  muted: { color: '#5B7068', fontSize: 11, paddingHorizontal: 4 },
+  muted: { color: p.textMuted, fontSize: 11, paddingHorizontal: 4 },
   categoryRail: { paddingHorizontal: 16, gap: 8 },
-  category: { minWidth: 94, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 13, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3EBE6' },
-  categoryActive: { backgroundColor: '#DCFCE7', borderColor: '#16A34A' },
-  categoryIndex: { color: '#8A9B92', fontSize: 9, fontWeight: '900' },
-  categoryIndexActive: { color: '#16A34A' },
-  categoryText: { color: '#0A1F14', fontSize: 11, fontWeight: '800', marginTop: 7 },
-  categoryTextActive: { color: '#166534' },
+  category: { minWidth: 94, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 13, backgroundColor: p.obsidian, borderWidth: 1, borderColor: p.border },
+  categoryActive: { backgroundColor: p.neonSoft, borderColor: p.neon },
+  categoryIndex: { color: p.textDim, fontSize: 9, fontWeight: '900' },
+  categoryIndexActive: { color: p.neon },
+  categoryText: { color: p.text, fontSize: 11, fontWeight: '800', marginTop: 7 },
+  categoryTextActive: { color: p.neonDim },
   sortRow: { flexDirection: 'row', gap: 5 },
-  sortBtn: { borderWidth: 1, borderColor: '#E3EBE6', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 6, backgroundColor: '#FFFFFF' },
-  sortBtnActive: { backgroundColor: '#00B967', borderColor: '#00B967' },
-  sortText: { color: '#5B7068', fontSize: 8, fontWeight: '900' },
-  sortTextActive: { color: '#FFFFFF' },
+  sortBtn: { borderWidth: 1, borderColor: p.border, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 6, backgroundColor: p.obsidian },
+  sortBtnActive: { backgroundColor: p.neon, borderColor: p.neon },
+  sortText: { color: p.textMuted, fontSize: 8, fontWeight: '900' },
+  sortTextActive: { color: p.text },
   grid: { paddingHorizontal: 16, flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
-  productCard: { width: CARD_W, backgroundColor: '#FFFFFF', borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: '#E3EBE6' },
-  productImage: { width: '100%', height: 122, backgroundColor: '#F0F5F2' },
+  productCard: { width: CARD_W, backgroundColor: p.obsidian, borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: p.border },
+  productImage: { width: '100%', height: 122, backgroundColor: p.surfaceHi },
   imageTag: { position: 'absolute', left: 8, top: 8, backgroundColor: 'rgba(4,25,13,.82)', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4 },
   imageTagText: { color: '#78F3A8', fontSize: 7, fontWeight: '900', letterSpacing: .7 },
   productBody: { padding: 10 },
-  productTitle: { color: '#0A1F14', fontSize: 12, fontWeight: '800', minHeight: 32 },
-  price: { color: '#008546', fontSize: 15, fontWeight: '900', marginTop: 7 },
-  unit: { color: '#5B7068', fontSize: 9, fontWeight: '600' },
+  productTitle: { color: p.text, fontSize: 12, fontWeight: '800', minHeight: 32 },
+  price: { color: p.neon, fontSize: 15, fontWeight: '900', marginTop: 7 },
+  unit: { color: p.textMuted, fontSize: 9, fontWeight: '600' },
   productMeta: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 9, alignItems: 'center' },
-  rating: { color: '#D97706', fontSize: 9, fontWeight: '800' },
-  location: { color: '#5B7068', fontSize: 9, maxWidth: '62%' },
+  rating: { color: p.warning, fontSize: 9, fontWeight: '800' },
+  location: { color: p.textMuted, fontSize: 9, maxWidth: '62%' },
   empty: { alignItems: 'center', paddingVertical: 35 },
-  emptyIcon: { color: '#00B967', fontSize: 36 },
-  emptyTitle: { color: '#0A1F14', fontSize: 16, fontWeight: '900', marginTop: 8 },
-  sellBanner: { marginHorizontal: 16, marginTop: 24, padding: 17, borderRadius: 16, backgroundColor: '#DCFCE7', borderWidth: 1, borderColor: '#16A34A', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sellKicker: { color: '#166534', fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
-  sellTitle: { color: '#0A1F14', fontSize: 14, fontWeight: '900', marginTop: 5 },
-  sellArrow: { color: '#008546', fontSize: 28, fontWeight: '900' },
+  emptyIcon: { color: p.neon, fontSize: 36 },
+  emptyTitle: { color: p.text, fontSize: 16, fontWeight: '900', marginTop: 8 },
+  sellBanner: { marginHorizontal: 16, marginTop: 24, padding: 17, borderRadius: 16, backgroundColor: p.neonSoft, borderWidth: 1, borderColor: p.neon, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sellKicker: { color: p.neonDim, fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
+  sellTitle: { color: p.text, fontSize: 14, fontWeight: '900', marginTop: 5 },
+  sellArrow: { color: p.neon, fontSize: 28, fontWeight: '900' },
 });

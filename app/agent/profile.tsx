@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
   RefreshControl, Alert, TextInput, Modal, KeyboardAvoidingView, Platform,
@@ -13,8 +13,8 @@ const money = (n: any) => 'N' + Number(n || 0).toLocaleString('en-NG', { maximum
 
 export default function AgentProfile() {
   const router = useRouter();
-  const { palette } = useTheme();
-  const styles = createStyles(palette);
+  const palette = useTheme((s) => s.palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const signOut = useAuth((s: any) => s.signOut);
   const user = useAuth((s: any) => s.user);
 
@@ -217,7 +217,7 @@ const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
   scroll: { padding: 20, paddingTop: 60, paddingBottom: 40 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 20 },
-  avatar: { width: 72, height: 72, borderRadius: 36, borderWidth: 2, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,255,136,0.08)' },
+  avatar: { width: 72, height: 72, borderRadius: 36, borderWidth: 2, alignItems: 'center', justifyContent: 'center', backgroundColor: p.neonSoft },
   avatarTxt: { fontSize: 28, fontWeight: '900' },
   name: { fontSize: 22, fontWeight: '900', color: p.text, letterSpacing: -0.5 },
   sub: { fontSize: 12, color: p.textMuted, marginTop: 2 },
@@ -232,7 +232,7 @@ const createStyles = (p: any) => StyleSheet.create({
   earnColLbl: { fontSize: 9, fontWeight: '800', letterSpacing: 1, color: 'rgba(0,0,0,0.55)', marginTop: 3 },
   earnDiv: { width: 1, backgroundColor: 'rgba(0,0,0,0.15)' },
   section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: p.neon, marginTop: 22, marginBottom: 8 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.border },
   rowL: { fontSize: 12, color: p.textMuted, flex: 1 },
   rowV: { fontSize: 13, color: p.text, flex: 1.5, textAlign: 'right', fontWeight: '600' },
   hint: { fontSize: 11, color: p.textMuted, fontStyle: 'italic', marginTop: 6, lineHeight: 16 },

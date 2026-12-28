@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -6,8 +6,8 @@ import { supabase } from '../../src/api/supabase';
 
 export default function MinistryFarmers() {
   const router = useRouter();
-  const { palette } = useTheme();
-  const styles = createStyles(palette);
+  const palette = useTheme((s) => s.palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [rows, setRows] = useState<any[]>([]);
   const [total, setTotal] = useState(0);
@@ -94,14 +94,14 @@ const createStyles = (p: any) => StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingTop: 8 },
   empty: { fontSize: 13, color: p.textMuted, textAlign: 'center', marginTop: 40, fontStyle: 'italic' },
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, marginBottom: 8 },
-  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,255,136,0.15)', alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: p.neonSoft, alignItems: 'center', justifyContent: 'center' },
   avatarTxt: { fontSize: 18, fontWeight: '900', color: p.neon },
   name: { fontSize: 14, fontWeight: '900', color: p.text },
   meta: { fontSize: 11, color: p.textMuted, marginTop: 2 },
   badges: { flexDirection: 'row', gap: 6, marginTop: 6, flexWrap: 'wrap' },
   badgeOk: { fontSize: 9, color: p.neon, fontWeight: '900' },
-  badgeBlue: { fontSize: 9, color: '#3b82f6', fontWeight: '900' },
-  badgeNdv: { fontSize: 9, color: '#ffb300', fontWeight: '900' },
+  badgeBlue: { fontSize: 9, color: p.info || p.neonDim, fontWeight: '900' },
+  badgeNdv: { fontSize: 9, color: p.warning, fontWeight: '900' },
   chev: { fontSize: 24, color: p.textDim },
   loadMore: { fontSize: 11, color: p.textMuted, textAlign: 'center', paddingVertical: 20 },
 });
