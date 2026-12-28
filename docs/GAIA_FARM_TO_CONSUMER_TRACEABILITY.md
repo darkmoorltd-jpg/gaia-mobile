@@ -94,3 +94,15 @@ Production migration: `20261228141648_gaia_verified_distribution_transporter_cus
 - Distribution tables have RLS enabled and no direct API table grants. Shipment audit is immutable; authenticated RPCs are the only operational entry points.
 
 Verification: production catalog/security contract passed; all four distribution RPCs reject unauthenticated calls; legacy direct receipt rejects. No production shipment, partner or serialized-unit rows were created. Positive authenticated custody acceptance and physical delivery remain unverified because no eligible real partner accounts/product units are registered. Mobile distribution workflow is not yet wired to these RPCs and is the next engineering gate.
+
+
+## v1.5.1 — Farmer-Authorized Transporter Custody Access (2026-12-28)
+
+Production migration: `20261228141922_gaia_farmer_authorized_transporter_custody_access_v1_5_1`.
+
+- Added an authenticated directory RPC for verified transporter partners.
+- Extended the farmer batch grant RPC so `custodian` access can be granted to a verified processor or transporter; `operator` remains processor-only.
+- Farmer batch access listings now include partner type so the farmer can distinguish a transporter from a processor.
+- Updated `app/farmer-batch-access.tsx` to expose verified transporters in the custodian picker and show partner category in the access ledger.
+
+Verification: production migration applied; no-fixture SQL contract test passed. No real transporter accounts or farmer batch grants exist in production, so the actual partner authorization workflow remains unproven until real accounts are onboarded.
