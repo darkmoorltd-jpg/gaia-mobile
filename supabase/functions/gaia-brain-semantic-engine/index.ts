@@ -122,8 +122,8 @@ Deno.serve(async (req: Request) => {
     }
     const calibratedResults = (data ?? []).map((row: any) => {
       const score = Number(row.semantic_similarity);
-      if (!calibrationProfile || !Number.isFinite(score) || score < 0 || score > 1 || !Array.isArray(calibrationProfile.calibration_bins) || !calibrationProfile.calibration_bins.length) return row;
-      const binIndex = Math.min(9, Math.max(0, Math.floor(score * 10)));
+      if (!calibrationProfile || !Number.isFinite(score) || score < -1 || score > 1 || !Array.isArray(calibrationProfile.calibration_bins) || !calibrationProfile.calibration_bins.length) return row;
+      const binIndex = Math.min(19, Math.max(0, Math.floor((score + 1) * 10)));
       let bin = calibrationProfile.calibration_bins.find((x: any) => Number(x.bin_index) === binIndex);
       if (!bin) bin = calibrationProfile.calibration_bins.reduce((best: any, current: any) =>
         Math.abs(Number(current.mean_score) - score) < Math.abs(Number(best.mean_score) - score) ? current : best);
