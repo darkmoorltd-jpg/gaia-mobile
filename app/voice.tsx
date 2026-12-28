@@ -758,6 +758,7 @@ function Voice() {
       if (!activeRef.current || !autoContinue) break;
     }
     activeRef.current = false;
+    duplexControllerRef.current.endSession();
     setActiveConv(false);
     setVoiceState('idle');
     if (completedTurns > 0) setShowComplete(true);
