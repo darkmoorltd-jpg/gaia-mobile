@@ -47,13 +47,13 @@ test('separates growth stages and model versions instead of mixing trends',()=>{
 test('excludes missing stage, missing model version, unmatched GPS and incomplete cases',()=>{
  const rows=[
   observation('o1','c1','pests_102class'),
-  observation('o2','c2',''),
+  observation('o2','c3',''),
   observation('o3','c4','pests_102class'),
   observation('o4','c1','pests_102class','not_detected'),
  ];
  const ev=[
   evidence('e-o1','c1','r1c1'),
-  evidence('e-o2','c2','r1c1'),
+  evidence('e-o2','c3','r1c1'),
   evidence('e-o3','c4','r1c1'),
   evidence('e-o4','c1','r1c1'),
  ];
