@@ -22,6 +22,7 @@ export interface FieldSpecialistRequest {
   evidence: EvidenceReference;
   farmId: string;
   sessionId: string;
+  caseId: string;
   cropKey?: string | null;
   growthStage?: string | null;
   regionCode?: string | null;
@@ -126,6 +127,8 @@ function observation(
     limitations?: string[];
     providerMetadata?: SpecialistObservation['providerMetadata'];
     cropName?: string | null;
+    inferenceReceipt?: string | null;
+    inferenceResult?: Record<string, unknown> | null;
   } = {},
 ): SpecialistObservation {
   return {
@@ -135,6 +138,8 @@ function observation(
     specialistVersion: options.modelProvenance?.status === 'verified'
       ? options.modelProvenance.fingerprint : null,
     modelProvenance: options.modelProvenance ?? null,
+    inferenceReceipt: options.inferenceReceipt ?? null,
+    inferenceResult: options.inferenceResult ?? null,
     status,
     predictions,
     evidenceIds: [request.evidence.id],
@@ -209,7 +214,7 @@ export const cropIdAdapter: FieldSpecialistAdapter = {
     const body = await uploadMultipart(
       '/identify-crop',
       request,
-      { organ: 'auto' },
+      { organ: 'auto', case_id: request.caseId, evidence_id: request.evidence.id },
       'CropID',
     );
     const suggestions = Array.isArray(body.suggestions) ? body.suggestions : [];
@@ -232,6 +237,8 @@ export const cropIdAdapter: FieldSpecialistAdapter = {
       predictions,
       {
         modelProvenance: readModelProvenance(body.model_provenance),
+        inferenceReceipt: typeof body.inference_receipt === 'string' ? body.inference_receipt : null,
+        inferenceResult: Object.fromEntries(Object.entries(body).filter(([key]) => key !== 'inference_receipt')),
         limitations: identified ? [] : [
           'The botanical candidate is not yet a high-confidence canonical crop match.',
           'Confirm the crop identity in the field before using it as farm inventory.',
@@ -265,6 +272,8 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
     const parameters: Record<string, string> = {
       crop_key: request.cropKey,
       idempotency_key: `video_${request.sessionId}_${request.evidence.id}`,
+      case_id: request.caseId,
+      evidence_id: request.evidence.id,
     };
     if (request.regionCode) parameters.region_code = request.regionCode;
     if (request.growthStage) parameters.growth_stage = request.growthStage;
@@ -296,6 +305,8 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
         : predictions.length ? 'candidate' : 'insufficient_evidence';
     return observation(request, 'weed', 'WeedID', status, predictions, {
       modelProvenance: readModelProvenance(body.model_provenance),
+      inferenceReceipt: typeof body.inference_receipt === 'string' ? body.inference_receipt : null,
+      inferenceResult: Object.fromEntries(Object.entries(body).filter(([key]) => key !== 'inference_receipt')),
       limitations: identified ? [] : [
         body.identification_note || 'Weed species could not be confirmed from this frame.',
         'A single frame does not quantify weed coverage or farm-wide infestation.',
