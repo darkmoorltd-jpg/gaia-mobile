@@ -307,7 +307,7 @@ BEGIN
      OR v_m.arrival_evidence_url IS NULL THEN
     RAISE EXCEPTION 'verified arrival is required before receipt';
   END IF;
-  IF v_m.assigned_receiver_id <> (SELECT auth.uid()) THEN
+  IF v_m.assigned_receiver_id IS DISTINCT FROM (SELECT auth.uid()) THEN
     RAISE EXCEPTION 'receipt user is not the receiver assigned to this cargo'
       USING ERRCODE = '42501';
   END IF;
