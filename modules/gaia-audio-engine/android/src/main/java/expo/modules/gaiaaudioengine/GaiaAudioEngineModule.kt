@@ -144,6 +144,7 @@ class GaiaAudioEngineModule : Module() {
       check(audioRecord.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
       recorder = audioRecord
       captureSampleRate = sampleRate
+      captureClockProbe.reset()
       aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       ns = if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
@@ -194,6 +195,7 @@ class GaiaAudioEngineModule : Module() {
       check(track.state == AudioTrack.STATE_INITIALIZED) { "AudioTrack initialization failed" }
       playback = track
       playbackSampleRate = sampleRate
+      renderClockProbe.reset()
       playbackSamples.set(0)
       track.play()
       playbackRunning.set(true)
@@ -237,6 +239,7 @@ class GaiaAudioEngineModule : Module() {
       playback?.release()
       playback = null
       playbackSampleRate = 0
+      renderClockProbe.reset()
       mapOf("stopped" to true)
     }
 
@@ -246,6 +249,7 @@ class GaiaAudioEngineModule : Module() {
       try { worker?.join(500) } catch (_: Exception) {}
       recorder?.release(); recorder = null
       captureSampleRate = 0
+      captureClockProbe.reset()
       aec?.release(); aec = null
       ns?.release(); ns = null
       agc?.release(); agc = null
