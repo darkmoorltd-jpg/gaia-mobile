@@ -119,11 +119,13 @@ export default function ResearchEvaluationCentre() {
         }});
         if(searchError) throw new Error('Retrieval failed for case '+item.case_id+': '+searchError.message);
         if(!searchData?.ok||!Array.isArray(searchData.results)) throw new Error('Invalid retrieval response for case '+item.case_id);
+        const semanticScores=searchData.results.map((x:any)=>Number(x.semantic_similarity));
+        if(semanticScores.some((score:number)=>!Number.isFinite(score)||score < -1||score > 1)) throw new Error('Invalid cosine similarity score for benchmark case '+item.case_id);
         results.push({
           case_id:item.case_id,
           retrieved_chunk_ids:searchData.results.map((x:any)=>x.chunk_id),
           cited_source_ids:[...new Set(searchData.results.map((x:any)=>x.source_id).filter(Boolean))],
-          semantic_scores:searchData.results.map((x:any)=>Number(x.semantic_similarity))
+          semantic_scores:semanticScores
         });
       }
       const {data:runId,error:runError}=await supabase.rpc('gaia_researcher_submit_retrieval_evaluation',{
@@ -205,7 +207,7 @@ export default function ResearchEvaluationCentre() {
     </View>
     <View style={styles.card}>
       <Text style={styles.heading}>Calibration profiles</Text>
-      <Text style={styles.muted}>Semantic similarity is mapped to observed relevance using training cases; Brier score and ECE are measured on held-out cases. Profiles require independent approval before use.</Text>
+      <Text style={styles.muted}>Cosine similarity (-1 to 1) is mapped to observed relevance using training cases; Brier score and ECE are measured on a held-out case split. Profiles require independent approval before use.</Text>
       {(snapshot?.calibration_profiles||[]).length===0?<Text style={styles.muted}>No calibration candidates yet. Build one from at least 40 approved benchmark cases.</Text>:(snapshot.calibration_profiles||[]).map((p:any)=><View key={p.id} style={styles.run}>
         <Text style={styles.setName}>{p.domain} · {p.status.toUpperCase()}</Text>
         <Text style={styles.muted}>Brier {pct(p.brier_score)} · ECE {pct(p.ece)} · Train {p.training_observations} · Holdout {p.holdout_observations}</Text>
