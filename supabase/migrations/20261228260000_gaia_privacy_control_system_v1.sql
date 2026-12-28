@@ -11,8 +11,10 @@ create table if not exists public.gaia_privacy_consent_history (
 );
 create index if not exists gaia_privacy_consent_history_user_time_idx on public.gaia_privacy_consent_history(user_id, recorded_at desc);
 alter table public.gaia_privacy_consent_history enable row level security;
+drop policy if exists gaia_privacy_consent_history_read_own on public.gaia_privacy_consent_history;
 create policy gaia_privacy_consent_history_read_own on public.gaia_privacy_consent_history for select to authenticated using ((select auth.uid()) = user_id);
-create policy gaia_privacy_consent_history_read_admin on public.gaia_privacy_consent_history for select to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com');
+drop policy if exists gaia_privacy_consent_history_read_admin on public.gaia_privacy_consent_history;
+create policy gaia_privacy_consent_history_read_admin on public.gaia_privacy_consent_history for select to authenticated using ((public.is_admin() or public.is_gaia_admin()));
 revoke all on public.gaia_privacy_consent_history from anon, authenticated;
 grant select on public.gaia_privacy_consent_history to authenticated;
 
@@ -50,10 +52,14 @@ create table if not exists public.gaia_privacy_requests (
 );
 create index if not exists gaia_privacy_requests_user_time_idx on public.gaia_privacy_requests(user_id,requested_at desc);
 alter table public.gaia_privacy_requests enable row level security;
+drop policy if exists gaia_privacy_requests_read_own on public.gaia_privacy_requests;
 create policy gaia_privacy_requests_read_own on public.gaia_privacy_requests for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists gaia_privacy_requests_insert_own on public.gaia_privacy_requests;
 create policy gaia_privacy_requests_insert_own on public.gaia_privacy_requests for insert to authenticated with check ((select auth.uid()) = user_id and status = 'pending' and resolved_at is null and resolved_by is null and resolution_note is null);
-create policy gaia_privacy_requests_admin_read on public.gaia_privacy_requests for select to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com');
-create policy gaia_privacy_requests_admin_update on public.gaia_privacy_requests for update to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com') with check ((select auth.email()) = 'darkmoorltd@gmail.com');
+drop policy if exists gaia_privacy_requests_admin_read on public.gaia_privacy_requests;
+create policy gaia_privacy_requests_admin_read on public.gaia_privacy_requests for select to authenticated using ((public.is_admin() or public.is_gaia_admin()));
+drop policy if exists gaia_privacy_requests_admin_update on public.gaia_privacy_requests;
+create policy gaia_privacy_requests_admin_update on public.gaia_privacy_requests for update to authenticated using ((public.is_admin() or public.is_gaia_admin())) with check ((public.is_admin() or public.is_gaia_admin()));
 revoke all on public.gaia_privacy_requests from anon, authenticated;
 grant select, insert, update on public.gaia_privacy_requests to authenticated;
 
@@ -70,8 +76,10 @@ create table if not exists public.gaia_privacy_request_events (
 );
 create index if not exists gaia_privacy_request_events_user_time_idx on public.gaia_privacy_request_events(user_id,created_at desc);
 alter table public.gaia_privacy_request_events enable row level security;
+drop policy if exists gaia_privacy_request_events_read_own on public.gaia_privacy_request_events;
 create policy gaia_privacy_request_events_read_own on public.gaia_privacy_request_events for select to authenticated using ((select auth.uid()) = user_id);
-create policy gaia_privacy_request_events_read_admin on public.gaia_privacy_request_events for select to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com');
+drop policy if exists gaia_privacy_request_events_read_admin on public.gaia_privacy_request_events;
+create policy gaia_privacy_request_events_read_admin on public.gaia_privacy_request_events for select to authenticated using ((public.is_admin() or public.is_gaia_admin()));
 revoke all on public.gaia_privacy_request_events from anon, authenticated;
 grant select on public.gaia_privacy_request_events to authenticated;
 
@@ -94,9 +102,13 @@ create trigger gaia_privacy_request_event_trigger after insert or update on publ
 -- Prevent request owners from rewriting processing state in the legacy DSAR table.
 drop policy if exists dsar_own on public.data_deletion_requests;
 drop policy if exists dsar_admin on public.data_deletion_requests;
+drop policy if exists dsar_own_select on public.data_deletion_requests;
 create policy dsar_own_select on public.data_deletion_requests for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists dsar_own_insert on public.data_deletion_requests;
 create policy dsar_own_insert on public.data_deletion_requests for insert to authenticated with check ((select auth.uid()) = user_id and status = 'pending' and processed_at is null and processed_by is null);
-create policy dsar_admin_select on public.data_deletion_requests for select to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com');
-create policy dsar_admin_update on public.data_deletion_requests for update to authenticated using ((select auth.email()) = 'darkmoorltd@gmail.com') with check ((select auth.email()) = 'darkmoorltd@gmail.com');
+drop policy if exists dsar_admin_select on public.data_deletion_requests;
+create policy dsar_admin_select on public.data_deletion_requests for select to authenticated using ((public.is_admin() or public.is_gaia_admin()));
+drop policy if exists dsar_admin_update on public.data_deletion_requests;
+create policy dsar_admin_update on public.data_deletion_requests for update to authenticated using ((public.is_admin() or public.is_gaia_admin())) with check ((public.is_admin() or public.is_gaia_admin()));
 revoke all on public.data_deletion_requests from anon, authenticated;
 grant select, insert, update on public.data_deletion_requests to authenticated;
