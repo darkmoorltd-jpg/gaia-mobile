@@ -1380,10 +1380,10 @@ function Voice() {
                 <Pressable onPress={()=>setShowVoiceControls(false)}><Ionicons name="close" size={22} color={theme.ink} /></Pressable>
               </View>
               <Text style={[styles.controlsLabel,{color:theme.accent,marginBottom:8}]}>ACOUSTIC ECHO CANCELLATION</Text>
-              <Text style={[styles.controlsSub,{color:theme.muted,marginBottom:10}]}>Select one processing path. Do not stack platform and native AEC.</Text>
+              <Text style={[styles.controlsSub,{color:theme.muted,marginBottom:10}]}>Select one processing path. Do not stack platform and native AEC. On iOS, stop the active voice session before changing processing mode.</Text>
               <View style={{flexDirection:'row',flexWrap:'wrap',gap:8,marginBottom:12}}>
                 {(['auto','platform','native','off'] as GaiaAecMode[]).filter(mode=>Platform.OS!=='ios'||mode!=='native').map(mode=>(
-                  <Pressable key={mode} disabled={aecBusy} onPress={()=>void applyAecMode(mode)}
+                  <Pressable key={mode} disabled={aecBusy || (Platform.OS==='ios' && activeConv)} onPress={()=>void applyAecMode(mode)}
                     style={{paddingVertical:9,paddingHorizontal:13,borderRadius:18,borderWidth:1,borderColor:aecMode===mode?theme.accent:theme.border,backgroundColor:aecMode===mode?theme.accentSoftBg:theme.surface,opacity:aecBusy?0.55:1}}>
                     <Text style={{color:aecMode===mode?theme.accent:theme.ink,fontWeight:'800',fontSize:12}}>{mode.toUpperCase()}</Text>
                   </Pressable>
