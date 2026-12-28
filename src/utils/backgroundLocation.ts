@@ -22,11 +22,7 @@ if (!TaskManager.isTaskDefined(TASK)) {
       recorded_at: new Date(l.timestamp).toISOString(),
     }));
     await supabase.from('driver_locations').insert(rows);
-    await supabase.from('driver_shifts')
-      .update({ started_at: new Date().toISOString() })
-      .eq('driver_id', userId)
-      .is('ended_at', null);
-  });
+});
 }
 
 export async function startBackgroundTracking(): Promise<boolean> {
