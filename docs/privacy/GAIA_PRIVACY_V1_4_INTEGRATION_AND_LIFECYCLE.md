@@ -21,19 +21,40 @@ Function: `gaia-privacy-export-cleanup`
 
 Configure a recurring invocation through Supabase Cron + pg_net, storing the function URL and cleanup token in Supabase Vault. Use a 15-minute schedule initially, monitor failures, and do not put the token in migration SQL, source control, app config, or logs. Supabase's current scheduling guidance recommends Vault for credentials.
 
-## Key management — required before any export is enabled
+## Versioned encryption key ring — implemented in source, not configured
 
-The existing v1.3 worker uses one AES-256-GCM key. A single mutable key is not a rotation strategy: changing it makes existing encrypted artifacts undecryptable.
+The export worker now reads one server-only secret:
 
-Before staging integration:
-1. Replace the single-key setting with a versioned key ring: one active key ID plus retained decryption keys keyed by immutable key ID.
-2. Persist the key ID in each encrypted envelope and artifact metadata. Encryption must use only the active key; decryption must resolve only a known key ID.
-3. Reject unknown IDs, malformed key rings, non-32-byte keys, duplicate IDs, invalid IV lengths, and authentication-tag failures.
-4. Keep prior keys available until every artifact encrypted under them has expired and cleanup has been verified. Then retire the old key in a separately reviewed operation.
-5. Back up key material in an approved secrets manager with restricted access and documented recovery/rotation ownership. Never commit key material.
-6. Rotate by adding a new key, switching the active ID, and retaining the old key for the maximum artifact TTL plus operational safety margin. Do not overwrite the old key in place.
+`GAIA_PRIVACY_EXPORT_ENCRYPTION_KEYRING_JSON`
 
-No key has been generated, installed, or rotated by this gate. Do not enable the manifest while the current single-key implementation remains in place.
+Expected shape (illustrative only; never use example or committed key material):
+
+```json
+{
+  "active_key_id": "gaia-export-2026-12-a",
+  "keys": {
+    "gaia-export-2026-12-a": "<base64 of 32 random bytes>",
+    "gaia-export-2026-11-a": "<retained prior key, base64 of 32 random bytes>"
+  }
+}
+```
+
+- Encryption always uses `active_key_id`.
+- Each AES-256-GCM envelope is version 2 and contains `key_id`, a fresh 12-byte IV, and authenticated ciphertext.
+- The request's artifact metadata stores the same key ID. Download rejects a mismatch between envelope and request metadata.
+- Decryption resolves the immutable key ID from the retained key ring. Unknown IDs fail closed.
+- The loader validates JSON shape, key ID syntax, 1–8 retained keys, strict base64 encoding and exactly 32 decoded bytes per key.
+- IV length and minimum GCM tag/ciphertext length are checked before decryption. GCM authentication failure rejects tampered ciphertext.
+- Version 1 artifacts from the old single-key worker are not silently interpreted by the v2 worker. Since staging has no deployed artifacts, no migration is needed there. Any future existing v1 artifacts would require an explicit controlled re-encryption or expiry plan before upgrading a live deployment.
+
+Rotation procedure:
+1. Generate a new independent 32-byte key in an approved secrets manager.
+2. Add it under a new immutable key ID while retaining every key needed by unexpired artifacts.
+3. Change `active_key_id` to the new ID and deploy/update the function secret atomically.
+4. Verify a newly created artifact uses the new ID and older artifacts still decrypt using retained IDs.
+5. Keep prior keys until their artifacts expire and cleanup is verified; then remove retired keys in a separately reviewed secret update.
+
+No key material has been generated, installed, backed up, or rotated by this code change. Never put the JSON secret in source control, SQL, Expo config, logs, or client devices. Configure it only in the staging Edge Function secret store after staging schema and bucket readiness.
 
 ## Staging integration test matrix — not yet executed
 
