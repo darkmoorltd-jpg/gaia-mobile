@@ -15,7 +15,9 @@ begin
  end if;
  select pg_get_functiondef('gaia_private.gaia_list_farmer_batch_access()'::regprocedure) into d;
  if position('partner_type' in d)=0 then raise exception 'Farmer access directory omits partner type'; end if;
- if (select count(*) from public.gaia_supply_chain_partners where partner_type='transporter' and verification_status='verified' and verified_at is not null)<0 then
-  raise exception 'Impossible partner count';
+ if not exists(select 1 from pg_constraint where conrelid='public.gaia_supply_chain_partners'::regclass
+  and conname='gaia_supply_chain_partners_partner_type_check'
+  and position('transporter' in pg_get_constraintdef(oid))>0) then
+  raise exception 'Transporter partner type is not admitted by the partner schema';
  end if;
 end $$;
