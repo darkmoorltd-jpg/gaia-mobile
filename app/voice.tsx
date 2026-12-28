@@ -295,6 +295,7 @@ function Voice() {
   });
   const activeRef = useRef(false);
   const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
+  const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
@@ -518,6 +519,8 @@ function Voice() {
     setVoiceState('idle');
     try { stopSpeaking(); } catch {}
     try { liveAudioStream.stream.stop(); } catch {}
+    liveTurnCancelRef.current?.();
+    liveTurnCancelRef.current = null;
     liveSessionRef.current?.close();
     liveSessionRef.current = null;
     setLiveTranscript('');
@@ -544,8 +547,11 @@ function Voice() {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
+      if (liveTurnCancelRef.current === cancelTurn) liveTurnCancelRef.current = null;
       resolveTurn(value);
     };
+    const cancelTurn = () => finish(null);
+    liveTurnCancelRef.current = cancelTurn;
     const session = await connectLiveTranscription(selected, (event) => {
       if (event.type === 'transcript') {
         if (event.is_final && event.text.trim()) {
@@ -577,6 +583,7 @@ function Voice() {
       return await result;
     } finally {
       if (timer) clearTimeout(timer);
+      if (liveTurnCancelRef.current) liveTurnCancelRef.current = null;
       try { liveAudioStream.stream.stop(); } catch {}
       session.close();
       if (liveSessionRef.current === session) liveSessionRef.current = null;
