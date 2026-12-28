@@ -67,6 +67,8 @@ jobs:
         run: python tests/test_vad_accuracy_eval.py
       - name: Voice route regression tests
         run: npm run test:voice-route
+      - name: Video capture controller tests
+        run: npm run test:video-capture
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
