@@ -191,6 +191,9 @@ export default function FarmMapping() {
       } else if (farm.boundary_status === 'rejected') {
         label = 'Evidence rejected';
         detail = farm.boundary_rejection_reason || latest?.notes || 'Ministry rejected the submitted boundary. Review the reason before resubmission.';
+      } else if (farm.boundary_status === 'invalidated') {
+        label = 'Boundary invalidated · fresh evidence required';
+        detail = latest?.notes || 'Ministry revoked the previous approval. Update the geometry if required, capture fresh GPS evidence and submit for review.';
       } else if (farm.boundary_status === 'pending' && latest) {
         label = 'Server accepted · Ministry review pending';
         detail = latest.event_type + ' evidence recorded ' + new Date(latest.created_at).toLocaleString() + (latest.client_event_id ? ' · Event ' + latest.client_event_id.slice(0, 8) : '') + '.';
@@ -288,10 +291,6 @@ export default function FarmMapping() {
             const parsed = parseBoundary(data.polygon_geojson);
             if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
           }
-          /* if (data?.polygon_geojson) {
-            const parsed = parseBoundary(data.polygon_geojson);
-            if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
-          } */
         } else {
           const { data } = await supabase.rpc('get_farm_polygon', { p_farmer_id: params.farmerId });
           if (data?.geojson) {
