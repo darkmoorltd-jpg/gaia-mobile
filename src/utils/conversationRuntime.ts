@@ -23,7 +23,7 @@ function normalizeCommandText(value: string): string {
 }
 
 function matchesCommand(text: string, phrase: string): boolean {
-  return text === phrase || text.endsWith(' ' + phrase) || text.startsWith(phrase + ' ');
+  return text === phrase;
 }
 
 /** Conservative command parsing: only explicit short commands trigger control actions. */
