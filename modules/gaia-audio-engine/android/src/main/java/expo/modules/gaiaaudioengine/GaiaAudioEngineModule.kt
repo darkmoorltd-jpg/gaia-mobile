@@ -3,6 +3,7 @@ package expo.modules.gaiaaudioengine
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.AudioTrack
+import android.media.AudioTimestamp
 import android.media.AudioAttributes
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
@@ -22,6 +23,8 @@ class GaiaAudioEngineModule : Module() {
   private val captureSequence = AtomicLong(0)
   private val captureSamples = AtomicLong(0)
   private val playbackSamples = AtomicLong(0)
+  @Volatile private var captureSampleRate = 0
+  @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
   private var worker: Thread? = null
   private var playback: AudioTrack? = null
@@ -39,7 +42,31 @@ class GaiaAudioEngineModule : Module() {
         "voiceCommunicationSource" to true,
         "aecApiAvailable" to AcousticEchoCanceler.isAvailable(),
         "noiseSuppressorAvailable" to NoiseSuppressor.isAvailable(),
-        "automaticGainControlAvailable" to AutomaticGainControl.isAvailable()
+        "automaticGainControlAvailable" to AutomaticGainControl.isAvailable(),
+        "clockTimestampApiAvailable" to true,
+        "aecMode" to "android_platform_effect_when_available"
+      )
+    }
+
+    AsyncFunction("getClockSnapshot") {
+      val capture = recorder
+      val render = playback
+      val captureTs = AudioTimestamp()
+      val renderTs = AudioTimestamp()
+      val captureValid = capture != null && capture.getTimestamp(captureTs, AudioTimestamp.TIMEBASE_MONOTONIC) == AudioRecord.SUCCESS
+      val renderValid = render != null && render.getTimestamp(renderTs) == AudioTrack.SUCCESS
+      mapOf(
+        "platform" to "android",
+        "captureValid" to captureValid,
+        "captureFramePosition" to if (captureValid) captureTs.framePosition else -1L,
+        "captureTimeNs" to if (captureValid) captureTs.nanoTime else -1L,
+        "captureSampleRate" to captureSampleRate,
+        "renderValid" to renderValid,
+        "renderFramePosition" to if (renderValid) renderTs.framePosition else -1L,
+        "renderTimeNs" to if (renderValid) renderTs.nanoTime else -1L,
+        "renderSampleRate" to playbackSampleRate,
+        "captureTimestampSource" to "AudioRecord.getTimestamp_MONOTONIC",
+        "renderTimestampSource" to "AudioTrack.getTimestamp"
       )
     }
 
@@ -52,6 +79,7 @@ class GaiaAudioEngineModule : Module() {
       val audioRecord = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
       check(audioRecord.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
       recorder = audioRecord
+      captureSampleRate = sampleRate
       aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       ns = if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
@@ -91,6 +119,7 @@ class GaiaAudioEngineModule : Module() {
       val track = AudioTrack.Builder().setAudioAttributes(attributes).setAudioFormat(format).setTransferMode(AudioTrack.MODE_STREAM).setBufferSizeInBytes(maxOf(min * 2, sampleRate / 5 * 2)).build()
       check(track.state == AudioTrack.STATE_INITIALIZED) { "AudioTrack initialization failed" }
       playback = track
+      playbackSampleRate = sampleRate
       playbackSamples.set(0)
       track.play()
       playbackRunning.set(true)
@@ -119,6 +148,7 @@ class GaiaAudioEngineModule : Module() {
       try { playback?.pause(); playback?.flush(); playback?.stop() } catch (_: Exception) {}
       playback?.release()
       playback = null
+      playbackSampleRate = 0
       mapOf("stopped" to true)
     }
 
@@ -127,6 +157,7 @@ class GaiaAudioEngineModule : Module() {
       try { recorder?.stop() } catch (_: Exception) {}
       try { worker?.join(500) } catch (_: Exception) {}
       recorder?.release(); recorder = null
+      captureSampleRate = 0
       aec?.release(); aec = null
       ns?.release(); ns = null
       agc?.release(); agc = null
@@ -139,6 +170,7 @@ class GaiaAudioEngineModule : Module() {
       try { recorder?.stop(); recorder?.release() } catch (_: Exception) {}
       try { playback?.stop(); playback?.release() } catch (_: Exception) {}
       recorder = null; playback = null
+      captureSampleRate = 0; playbackSampleRate = 0
       aec?.release(); ns?.release(); agc?.release()
       aec = null; ns = null; agc = null
     }
