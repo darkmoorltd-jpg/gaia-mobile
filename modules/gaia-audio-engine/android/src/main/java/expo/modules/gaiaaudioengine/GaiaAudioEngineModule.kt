@@ -17,12 +17,46 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
 
+private class HardwareClockRateProbe {
+  private var previousFrame = -1L
+  private var previousTimeNs = -1L
+  private var smoothedPpm: Double? = null
+
+  @Synchronized
+  fun update(frame: Long, timeNs: Long, nominalRate: Int): Double? {
+    if (frame < 0L || timeNs <= 0L || nominalRate <= 0) return smoothedPpm
+    if (previousFrame >= 0L && previousTimeNs > 0L) {
+      val deltaFrames = frame - previousFrame
+      val deltaNs = timeNs - previousTimeNs
+      if (deltaFrames > 0L && deltaNs > 0L) {
+        val measuredRate = deltaFrames.toDouble() * 1_000_000_000.0 / deltaNs.toDouble()
+        val ppm = ((measuredRate / nominalRate.toDouble()) - 1.0) * 1_000_000.0
+        if (ppm.isFinite() && kotlin.math.abs(ppm) <= 5_000.0) {
+          smoothedPpm = smoothedPpm?.let { it * 0.8 + ppm * 0.2 } ?: ppm
+        }
+      }
+    }
+    previousFrame = frame
+    previousTimeNs = timeNs
+    return smoothedPpm
+  }
+
+  @Synchronized
+  fun reset() {
+    previousFrame = -1L
+    previousTimeNs = -1L
+    smoothedPpm = null
+  }
+}
+
 class GaiaAudioEngineModule : Module() {
   private val running = AtomicBoolean(false)
   private val playbackRunning = AtomicBoolean(false)
   private val captureSequence = AtomicLong(0)
   private val captureSamples = AtomicLong(0)
   private val playbackSamples = AtomicLong(0)
+  private val captureClockProbe = HardwareClockRateProbe()
+  private val renderClockProbe = HardwareClockRateProbe()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
@@ -74,8 +108,19 @@ class GaiaAudioEngineModule : Module() {
       val renderTs = AudioTimestamp()
       val captureValid = capture != null && capture.getTimestamp(captureTs, AudioTimestamp.TIMEBASE_MONOTONIC) == AudioRecord.SUCCESS
       val renderValid = render != null && render.getTimestamp(renderTs)
+      val captureRatePpm = if (captureValid) captureClockProbe.update(
+        captureTs.framePosition, captureTs.nanoTime, captureSampleRate
+      ) else null
+      val renderRatePpm = if (renderValid) renderClockProbe.update(
+        renderTs.framePosition, renderTs.nanoTime, playbackSampleRate
+      ) else null
+      val relativeDriftPpm = if (captureRatePpm != null && renderRatePpm != null) renderRatePpm - captureRatePpm else null
       mapOf(
         "platform" to "android",
+        "captureClockRatePpm" to captureRatePpm,
+        "renderClockRatePpm" to renderRatePpm,
+        "relativeClockDriftPpm" to relativeDriftPpm,
+        "clockRateEstimateValid" to (captureRatePpm != null && renderRatePpm != null),
         "captureValid" to captureValid,
         "captureFramePosition" to if (captureValid) captureTs.framePosition else -1L,
         "captureTimeNs" to if (captureValid) captureTs.nanoTime else -1L,
