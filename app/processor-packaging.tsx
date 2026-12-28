@@ -105,6 +105,7 @@ export default function ProcessorPackaging() {
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Product Serialization</Text>
         <Text style={styles.subtitle}>Create a consumer unit from a verified farm-origin batch. Each unit consumes a recorded net weight.</Text>
+        <Pressable onPress={() => router.push('/product-lifecycle' as any)} style={{ backgroundColor: palette.surface, borderColor: palette.neon, borderWidth: 1, borderRadius: 10, padding: 12, marginBottom: 12 }}><Text style={{ color: palette.neon, fontWeight: '900', fontSize: 11 }}>OPEN PRODUCT LIFECYCLE OPERATIONS →</Text></Pressable>
 
         <Text style={styles.section}>ELIGIBLE SOURCE BATCHES</Text>
         {loading ? <ActivityIndicator color={palette.neon} /> : batches.length === 0 ? (
