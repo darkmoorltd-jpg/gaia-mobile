@@ -12,16 +12,26 @@ if (!TaskManager.isTaskDefined(TASK)) {
     const userId = session?.session?.user?.id;
     if (!userId) return;
 
-    const rows = data.locations.map((l: any) => ({
-      driver_id: userId,
-      lat: l.coords.latitude,
-      lon: l.coords.longitude,
-      accuracy_m: l.coords.accuracy,
-      speed_kmh: l.coords.speed != null ? l.coords.speed * 3.6 : null,
-      heading_deg: l.coords.heading,
-      recorded_at: new Date(l.timestamp).toISOString(),
-    }));
-    await supabase.from('driver_locations').insert(rows);
+    for (const l of data.locations) {
+      const recordedAt = new Date(l.timestamp).toISOString();
+      const lat = Number(l.coords.latitude);
+      const lon = Number(l.coords.longitude);
+      const accuracy = l.coords.accuracy == null ? null : Number(l.coords.accuracy);
+      const eventId = `${userId}:${Math.round(l.timestamp)}:${lat.toFixed(6)}:${lon.toFixed(6)}`;
+      const { error: locationError } = await supabase.rpc('gaia_record_driver_location', {
+        p_lat: lat,
+        p_lon: lon,
+        p_accuracy_m: accuracy,
+        p_speed_kmh: l.coords.speed != null ? Number(l.coords.speed) * 3.6 : null,
+        p_heading_deg: l.coords.heading != null ? Number(l.coords.heading) : null,
+        p_recorded_at: recordedAt,
+        p_client_event_id: eventId,
+      });
+      if (locationError) {
+        // Never fall back to direct table writes; the server RPC is the authorization boundary.
+        console.warn('[GAIA Driver] Location point rejected:', locationError.message);
+      }
+    }
 });
 }
 
