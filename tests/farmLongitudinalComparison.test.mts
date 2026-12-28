@@ -51,6 +51,7 @@ test('excludes missing stage, missing model version, unmatched GPS and incomplet
   observation('o5','c2','pests_102class'),
   observation('o3','c4','pests_102class'),
   observation('o4','c1','pests_102class','not_detected'),
+  observation('o6','c1','pests_102class'),
  ];
  const ev=[
   evidence('e-o1','c1','r1c1'),
@@ -58,6 +59,7 @@ test('excludes missing stage, missing model version, unmatched GPS and incomplet
   evidence('e-o5','c2','r1c1'),
   evidence('e-o3','c4','r1c1'),
   evidence('e-o4','c1','r1c1'),
+  {id:'e-o6',case_id:'c1',captured_at:'2026-01-01T00:00:30Z',quality:{repeatableSampling:{status:'off_station',stationId:null,protocolVersion:'uaia-grid-3x3-v1',boundarySignature:'boundary-a',planSignature:'plan-boundary-a'}}},
  ];
  const result=buildComparableStationTrends([
   cases[0],{...cases[1],crop_context:{}},cases[2],cases[3],
@@ -66,6 +68,7 @@ test('excludes missing stage, missing model version, unmatched GPS and incomplet
  assert.equal(result.excluded.missing_model_version,1);
  assert.equal(result.excluded.incomplete_inspections,1);
  assert.equal(result.excluded.unsupported_observation_status,1);
+ assert.equal(result.excluded.unmatched_station_evidence,1);
 });
 
 test('does not compare observations from changed boundary signatures',()=>{
