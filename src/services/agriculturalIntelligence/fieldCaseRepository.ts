@@ -233,7 +233,7 @@ export async function recordSpecialistObservation(
   const response = await fetch('https://gaia-api-xuly.onrender.com/uaia/observations/ingest', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ receipt: observation.inferenceReceipt, result: observation.inferenceResult }),
+    body: JSON.stringify({ receipt: observation.inferenceReceipt, result_canonical: observation.inferenceResult }),
   });
   let payload: any = {};
   try { payload = await response.json(); } catch {}
