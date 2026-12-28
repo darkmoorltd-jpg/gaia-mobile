@@ -65,3 +65,25 @@ BEGIN
    RAISE EXCEPTION 'Lifecycle status constraint missing';
  END IF;
 END $$;
+
+-- Exercise the authenticated role itself: privilege checks happen even when the
+-- target set is empty, so this proves clients cannot issue identity UPDATE/DELETE.
+BEGIN;
+SET LOCAL ROLE authenticated;
+DO $authenticated_attempts$
+BEGIN
+  BEGIN
+    UPDATE public.gaia_consumer_product_units SET product_name='tampered' WHERE false;
+    RAISE EXCEPTION 'FAIL: authenticated identity UPDATE was accepted';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+  BEGIN
+    DELETE FROM public.gaia_consumer_product_units WHERE false;
+    RAISE EXCEPTION 'FAIL: authenticated product deletion was accepted';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+END
+$authenticated_attempts$;
+ROLLBACK;
