@@ -48,6 +48,25 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
+    AsyncFunction("getAudioProcessingStatus") {
+      fun effectStatus(effect: android.media.audiofx.AudioEffect?): Map<String, Any?> = mapOf(
+        "available" to (effect != null),
+        "enabled" to (effect?.enabled == true),
+        "hasControl" to (effect?.hasControl() == true)
+      )
+      mapOf(
+        "platform" to "android",
+        "captureActive" to running.get(),
+        "audioSessionId" to (recorder?.audioSessionId ?: -1),
+        "aec" to effectStatus(aec),
+        "noiseSuppressor" to effectStatus(ns),
+        "automaticGainControl" to effectStatus(agc),
+        "aecApiAvailable" to AcousticEchoCanceler.isAvailable(),
+        "noiseSuppressorApiAvailable" to NoiseSuppressor.isAvailable(),
+        "agcApiAvailable" to AutomaticGainControl.isAvailable()
+      )
+    }
+
     AsyncFunction("getClockSnapshot") {
       val capture = recorder
       val render = playback
