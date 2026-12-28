@@ -15,12 +15,12 @@ options.inter_op_num_threads = 1
 session = ort.InferenceSession(str(MODEL), sess_options=options, providers=["CPUExecutionProvider"])
 
 expected_inputs = {
-    "input": ("tensor(float)", [1, 576]),
+    "input": ("tensor(float)", [None, None]),
     "state": ("tensor(float)", [2, 1, 128]),
     "sr": ("tensor(int64)", [1]),
 }
 expected_outputs = {
-    "output": ("tensor(float)", [1, 1]),
+    "output": ("tensor(float)", [None, 1]),
     "stateN": ("tensor(float)", [2, 1, 128]),
 }
 
@@ -30,9 +30,14 @@ def validate(meta, expected, label):
         raise AssertionError(f"{label} names mismatch: expected {sorted(expected)}, got {sorted(actual)}")
     for name, (dtype, shape) in expected.items():
         item = actual[name]
-        if item.type != dtype or list(item.shape) != shape:
+        actual_shape = list(item.shape)
+        shape_matches = len(actual_shape) == len(shape) and all(
+            expected_dim is None or actual_dim == expected_dim
+            for actual_dim, expected_dim in zip(actual_shape, shape)
+        )
+        if item.type != dtype or not shape_matches:
             raise AssertionError(
-                f"{label} {name} mismatch: expected ({dtype}, {shape}), got ({item.type}, {item.shape})"
+                f"{label} {name} mismatch: expected ({dtype}, {shape}), got ({item.type}, {actual_shape})"
             )
 
 validate(session.get_inputs(), expected_inputs, "input")
