@@ -33,6 +33,7 @@ export default function WarehouseManager() {
     const { data } = await supabase.from('batch_movements')
       .select('*, batches(batch_code, crop_name), driver_profiles(license_number, user_profiles(first_name, last_name))')
       .eq('status', 'delivered')
+      .eq('assigned_receiver_id', user.id)
       .eq('payout_status', 'pending');
     if (data) setIncoming(data);
     setBusy(false);
@@ -112,6 +113,8 @@ export default function WarehouseManager() {
               <Text style={styles.status}>ARRIVED</Text>
             </View>
             <Text style={styles.meta}>Crop: {job.batches?.crop_name}</Text>
+            <Text style={styles.meta}>Warehouse assignment: {job.warehouse_company_id ? 'Verified destination linked' : 'MISSING — contact dispatch'}</Text>
+            <Text style={styles.meta}>Warehouse unit: {job.warehouse_unit_id || 'Not linked'}</Text>
             <Text style={styles.meta}>Expected: {job.batches?.quantity_kg}kg</Text>
             <Text style={styles.meta}>Driver entered: {job.quantity_kg}kg</Text>
             <Text style={styles.meta}>Driver: {job.driver_profiles?.user_profiles?.first_name} ({job.driver_profiles?.license_number})</Text>
