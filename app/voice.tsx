@@ -429,6 +429,10 @@ function Voice() {
       setLastCitations([]);
       return '⚠️ GAIA has withheld this response pending independent expert review. This question may involve high-risk agricultural, veterinary, chemical, or food-safety advice. Do not act on an unreviewed recommendation. Please contact a qualified extension officer or veterinary professional.';
     }
+    if (gate.gate_action === 'hold_for_evidence_review') {
+      setLastCitations([]);
+      return 'GAIA has withheld this actionable guidance because no eligible scientific knowledge release was found for this domain. Please consult a qualified agricultural or veterinary professional while the evidence base is reviewed.';
+    }
     setLastCitations(citations);
     const sourceNote = citations.length
       ? '\\n\\n_Sources retrieved: ' + citations.map((item: any) => `[${item.id}] ${item.document_title || 'Knowledge source'}${item.page ? ' p.' + item.page : ''}`).join(' · ') + '_'
