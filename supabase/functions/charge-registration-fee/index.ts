@@ -105,17 +105,14 @@ serve(async (req) => {
       reference,
     });
   } catch (error) {
-    // If provider initialization throws before returning a response, retain a failed
-    // attempt for audit and allow the owner to create a fresh reference on retry.
-    if (reference && admin) {
-      await admin.from("warehouse_registration_payments")
-        .update({ status: "failed", updated_at: new Date().toISOString() })
-        .eq("reference", reference)
-        .eq("status", "pending");
-    }
+    // A network exception after sending the request is ambiguous: Paystack may have
+    // created the transaction even though this function never received the response.
+    // Keep the local attempt pending so a valid signed webhook can still reconcile it.
     return json({
       ok: false,
       error: error instanceof Error ? error.message : "payment initialization failed",
+      reference: reference ?? null,
+      reconciliation_pending: Boolean(reference),
     }, 400);
   }
 });
