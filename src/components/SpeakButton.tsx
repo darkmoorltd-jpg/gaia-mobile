@@ -5,7 +5,7 @@ import { palette, typography, spacing, radius } from '../theme';
 
 interface Props {
   text: string;
-  language?: string;
+  language?: Parameters<typeof speak>[1];
   label?: string;
 }
 
