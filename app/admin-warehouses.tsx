@@ -172,7 +172,7 @@ export default function AdminWarehouses() {
           const latestPayment = companyPayments[0];
           const verifiedPayment = companyPayments.some(p=>p.status==='completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN');
           const checklist = row.checklist || {};
-          const doneCount = ['docs_match_cac','bank_matches_cac','has_real_photo','spoke_to_contact','called_ref_1','called_ref_2']
+          const doneCount = ['docs_match_cac','bank_matches_cac','has_real_photo','site_photos_15','site_video','site_gps_confirmed','spoke_to_contact','called_ref_1','called_ref_2']
             .filter(k => checklist[k]?.done === true).length;
           const flags = Array.isArray(row.auto_flags) ? row.auto_flags : [];
           const statusColor =
