@@ -1,6 +1,7 @@
 import * as ort from 'onnxruntime-react-native';
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
+import { Platform } from 'react-native';
 import vadModelAsset from '../../assets/models/silero_vad.onnx';
 
 export interface StreamingVadManifest {
@@ -191,11 +192,26 @@ export class StreamingOnnxVad {
     const asset = Asset.fromModule(vadModelAsset);
     await asset.downloadAsync();
     if (!asset.localUri) throw new Error('Bundled Silero VAD asset has no local file URI');
-    const base64 = await FileSystem.readAsStringAsync(asset.localUri, {
+    if (!FileSystem.cacheDirectory) throw new Error('Device cache directory is unavailable');
+
+    // Copy the bundled asset to a writable, stable local path. Some standalone
+    // iOS builds have failed to open ONNX files directly from the app bundle.
+    const destinationUri = `${FileSystem.cacheDirectory}gaia-silero-vad-v6.2.2.onnx`;
+    const existing = await FileSystem.getInfoAsync(destinationUri);
+    if (!existing.exists || existing.size !== 2327524) {
+      if (existing.exists) await FileSystem.deleteAsync(destinationUri, { idempotent: true });
+      await FileSystem.copyAsync({ from: asset.localUri, to: destinationUri });
+    }
+
+    // Hash the exact writable file passed to ONNX Runtime, not merely the source asset.
+    const base64 = await FileSystem.readAsStringAsync(destinationUri, {
       encoding: FileSystem.EncodingType.Base64,
     });
     const actualSha256 = sha256HexFromBase64(base64);
-    await this.initialize(asset.localUri, actualSha256);
+    const modelPath = Platform.OS === 'ios'
+      ? destinationUri.replace(/^file:\/\//, '')
+      : destinationUri;
+    await this.initialize(modelPath, actualSha256);
   }
 
   /**
