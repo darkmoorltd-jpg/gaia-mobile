@@ -64,6 +64,8 @@ class GaiaAudioEngineModule : Module() {
   @Volatile private var renderSourceToHardwareOffset = 0L
   @Volatile private var estimatedAcousticDelaySamples = 0
   private val delayEstimatorCadence = AtomicLong(0)
+  @Volatile private var estimatedAcousticDelaySamples = 0
+  private val delayEstimatorCadence = AtomicLong(0)
   private val duplexMetrics = DuplexSignalMetrics()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
@@ -148,7 +150,15 @@ class GaiaAudioEngineModule : Module() {
     }
 
     AsyncFunction("getReferenceAlignmentStatus") {
+      val ring = nativeReferenceRing.snapshot()
       mapOf(
+        "ringCapacityFrames" to 96_000,
+        "ringWriteSequence" to ring.writeSequence,
+        "ringRetainedFrames" to ring.retainedFrames,
+        "ringOverruns" to ring.overruns,
+        "ringUnderruns" to ring.underruns,
+        "estimatedAcousticDelaySamples" to estimatedAcousticDelaySamples,
+        "estimatedAcousticDelayMs" to if (playbackSampleRate > 0) estimatedAcousticDelaySamples * 1000.0 / playbackSampleRate else 0.0,
         "controllerLocked" to referenceDriftController.isLocked(),
         "appliedDriftPpm" to referenceDriftController.currentPpm(),
         "resampler" to "linear_pcm16_mono_worker_thread",
@@ -210,6 +220,7 @@ class GaiaAudioEngineModule : Module() {
       recorder = audioRecord
       captureSampleRate = sampleRate
       captureClockProbe.reset()
+      nativeReferenceRing.reset(); captureRenderMapper.reset(); renderSourceToHardwareOffset = 0L; estimatedAcousticDelaySamples = 0
       aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       ns = if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
@@ -232,7 +243,47 @@ class GaiaAudioEngineModule : Module() {
             val captureTimestampValid = audioRecord.getTimestamp(
               captureTimestamp, AudioTimestamp.TIMEBASE_MONOTONIC
             ) == AudioRecord.SUCCESS
+            val capturedPcm = ShortArray(frameCount) { i ->
+              (((bytes[i * 2 + 1].toInt() shl 8) or (bytes[i * 2].toInt() and 0xff))).toShort()
+            }
+            var alignedReference: ShortArray? = null
+            var referenceStart = -1L
+            var referenceValid = false
+            var appliedReferencePpm = 0.0
+            if (captureTimestampValid && playbackRunning.get() && playbackSampleRate == sampleRate) {
+              val mapping = captureRenderMapper.mapCaptureTime(captureTimestamp.nanoTime, estimatedAcousticDelaySamples)
+              if (mapping.valid) {
+                referenceStart = mapping.renderFrame + renderSourceToHardwareOffset - frameCount
+                if (referenceStart >= 0) {
+                  val rawReference = ShortArray(frameCount)
+                  referenceValid = nativeReferenceRing.copyAt(referenceStart, rawReference)
+                  if (referenceValid) {
+                    appliedReferencePpm = referenceDriftController.currentPpm()
+                    alignedReference = FixedWindowPcm16Resampler.process(rawReference, frameCount, appliedReferencePpm)
+                    if (delayEstimatorCadence.incrementAndGet() % 20L == 0L && frameCount >= 128) {
+                      val estimate = AcousticDelayEstimator.estimate(alignedReference, capturedPcm, sampleRate, maxDelayMs = 40, minPeak = 0.30)
+                      if (estimate.valid) {
+                        val target = estimate.delaySamples.coerceIn(0, sampleRate * 40 / 1000)
+                        estimatedAcousticDelaySamples += (target - estimatedAcousticDelaySamples).coerceIn(-32, 32)
+                      }
+                    }
+                  } else { duplexMetrics.recordDrop(frameCount) }
+                }
+              }
+            }
+            val alignedReferenceBase64 = alignedReference?.let { samples ->
+              val referenceBytes = ByteArray(samples.size * 2)
+              for (i in samples.indices) {
+                referenceBytes[i * 2] = (samples[i].toInt() and 0xff).toByte()
+                referenceBytes[i * 2 + 1] = ((samples[i].toInt() shr 8) and 0xff).toByte()
+              }
+              Base64.encodeToString(referenceBytes, Base64.NO_WRAP)
+            }
             sendEvent("onAudioFrame", mapOf(
+              "nativeReferenceAvailable" to referenceValid,
+              "nativeReferenceStart" to referenceStart,
+              "nativeReferenceData" to alignedReferenceBase64,
+              "nativeReferenceAppliedPpm" to appliedReferencePpm,
               "data" to Base64.encodeToString(bytes.copyOf(evenCount), Base64.NO_WRAP),
               "sampleRate" to sampleRate, "encoding" to "pcm_s16le",
               "sequence" to sequence, "sampleStart" to sampleStart,
@@ -279,11 +330,19 @@ class GaiaAudioEngineModule : Module() {
         offset += written
       }
       val sampleStart = playbackSamples.getAndAdd((bytes.size / 2).toLong())
+      val referenceSamples = ShortArray(bytes.size / 2) { i ->
+        (((bytes[i * 2 + 1].toInt() shl 8) or (bytes[i * 2].toInt() and 0xff))).toShort()
+      }
+      nativeReferenceRing.offer(referenceSamples)
       // This reports the AudioTrack hardware playback head clock alongside
       // the submitted source-frame range. The clocks must be correlated before
       // a reference buffer is treated as sample-aligned with microphone PCM.
       val renderTimestamp = AudioTimestamp()
       val renderTimestampValid = track.getTimestamp(renderTimestamp)
+      if (renderTimestampValid) {
+        captureRenderMapper.observeRender(renderTimestamp.framePosition, renderTimestamp.nanoTime, playbackSampleRate)
+        renderSourceToHardwareOffset = sampleStart - renderTimestamp.framePosition
+      }
       sendEvent("onRenderReferenceFrame", mapOf(
         "data" to Base64.encodeToString(bytes, Base64.NO_WRAP),
         "sampleRate" to playbackSampleRate, "encoding" to "pcm_s16le",
@@ -304,7 +363,7 @@ class GaiaAudioEngineModule : Module() {
       playback?.release()
       playback = null
       playbackSampleRate = 0
-      renderClockProbe.reset()
+      renderClockProbe.reset(); nativeReferenceRing.reset(); captureRenderMapper.reset(); estimatedAcousticDelaySamples = 0
       mapOf("stopped" to true)
     }
 
