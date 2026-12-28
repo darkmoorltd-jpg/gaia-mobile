@@ -496,7 +496,8 @@ export default function AdminWarehouseDetail() {
         {/* INDEPENDENT INSPECTIONS */}
         <Text style={styles.sectionLabel}>INDEPENDENT WAREHOUSE INSPECTION ({inspections.length})</Text>
         <View style={styles.block}>
-          <Row ok={!company.physical_inspection_required || inspections.some(x=>x.status==='verified')} text={company.physical_inspection_required?'Physical inspection is mandatory':'Physical inspection is configurable'}/>
+          <Row ok={!company.physical_inspection_required || inspections.some(x=>x.status==='verified')} text={company.physical_inspection_required?'Physical inspection is mandatory':'Physical inspection is optional for this application'}/>
+          <Pressable onPress={async()=>{try{const next=!company.physical_inspection_required;const {error}=await supabase.rpc('warehouse_set_inspection_requirement',{p_company_id:company.id,p_required:next});if(error)throw error;await load();}catch(e:any){Alert.alert('Inspection requirement update failed',e.message);}}} style={styles.saveNotesBtn}><Text style={styles.saveNotesTxt}>{company.physical_inspection_required?'MAKE INSPECTION OPTIONAL':'REQUIRE PHYSICAL INSPECTION'}</Text></Pressable>
           {assignmentUI}
           {inspections.length===0?<Text style={styles.emptyText}>No independent inspection submitted.</Text>:inspections.map(ins=><View key={ins.id} style={{paddingVertical:10,borderBottomWidth:1,borderColor:palette.border}}>
             <Text style={styles.actAction}>{String(ins.status).toUpperCase()} · {String(ins.recommendation).toUpperCase()}</Text>
