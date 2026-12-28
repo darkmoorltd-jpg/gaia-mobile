@@ -202,14 +202,14 @@ export default function FarmMapping() {
         if (cancelled) return;
         setLiveLocation({
           latitude: first.coords.latitude, longitude: first.coords.longitude,
-          accuracy: first.coords.accuracy ?? 0, timestamp: Date.now(),
+          accuracy: first.coords.accuracy ?? 0, timestamp: first.timestamp,
         });
         const sub = await Location.watchPositionAsync(
           { accuracy: Location.Accuracy.High, timeInterval: 2000, distanceInterval: 1 },
           (loc) => {
             if (cancelled) return;
             const acc = loc.coords.accuracy ?? 0;
-            setLiveLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude, accuracy: acc, timestamp: Date.now() });
+            setLiveLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude, accuracy: acc, timestamp: loc.timestamp });
             if (acc > 0 && Number.isFinite(acc)) setAccuracyHistory(prev => [...prev, acc].slice(-30));
           },
         );
