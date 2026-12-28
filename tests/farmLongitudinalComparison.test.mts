@@ -48,17 +48,19 @@ test('excludes missing stage, missing model version, unmatched GPS and incomplet
  const rows=[
   observation('o1','c1','pests_102class'),
   observation('o2','c3',''),
+  observation('o5','c2','pests_102class'),
   observation('o3','c4','pests_102class'),
   observation('o4','c1','pests_102class','not_detected'),
  ];
  const ev=[
   evidence('e-o1','c1','r1c1'),
   evidence('e-o2','c3','r1c1'),
+  evidence('e-o5','c2','r1c1'),
   evidence('e-o3','c4','r1c1'),
   evidence('e-o4','c1','r1c1'),
  ];
  const result=buildComparableStationTrends([
-  cases[0],{...cases[1],crop_context:{}},cases[3],
+  cases[0],{...cases[1],crop_context:{}},cases[2],cases[3],
  ],rows,ev);
  assert.equal(result.excluded.missing_growth_stage,1);
  assert.equal(result.excluded.missing_model_version,1);
