@@ -44,7 +44,10 @@ export default function DistributionShipments(){
   finally{setBusy(false);}
  };
 
- const evidence=async(id:string,action:string):Promise<{path:string;idem:string}|null>=>{
+ const evidence=async(id:string,action:string):Promise<{path:string;idem:string;storageKey:string}|null>=>{
+  const storageKey='gaia_distribution_intent_v1:'+id+':'+action;
+  const cached=await AsyncStorage.getItem(storageKey);
+  if(cached){try{const parsed=JSON.parse(cached);if(parsed?.path&&parsed?.idem)return {...parsed,storageKey};}catch{}}
   try{
    const permission=await ImagePicker.requestCameraPermissionsAsync();if(!permission.granted)throw new Error('Camera permission is required.');
    const shot=await ImagePicker.launchCameraAsync({mediaTypes:['images'],quality:0.78});
@@ -56,15 +59,17 @@ export default function DistributionShipments(){
    const bytes=await fetch(asset.uri).then(r=>r.arrayBuffer());
    const {error}=await supabase.storage.from('gaia-product-lifecycle-evidence').upload(path,bytes,{contentType:mime,upsert:false});
    if(error)throw error;
-   return {path,idem:newKey()};
+   const intent={path,idem:newKey(),storageKey};await AsyncStorage.setItem(storageKey,JSON.stringify(intent));return intent;
   }catch(e:any){Alert.alert('Evidence capture failed',e?.message||'No operation was submitted.');return null;}
  };
 
  const create=async()=>{
   if(!batchId||!transporterId||!retailerId||selected.length===0)return Alert.alert('Manifest incomplete','Select a batch, at least one unit, a verified transporter and an authorized retailer.');
   setBusy(true);
-  try{const {data,error}=await supabase.rpc('gaia_create_product_distribution_shipment',{p_batch_id:batchId,p_transporter_partner_id:transporterId,p_retailer_partner_id:retailerId,p_product_unit_ids:selected,p_idempotency_key:newKey()});
-   if(error)throw error;if(!data?.ok)throw new Error('Server did not confirm manifest creation');
+  const createKey='gaia_distribution_create_v1:'+batchId+':'+transporterId+':'+retailerId+':'+[...selected].sort().join(',');
+  try{let idem=await AsyncStorage.getItem(createKey);if(!idem){idem=newKey();await AsyncStorage.setItem(createKey,idem);}
+   const {data,error}=await supabase.rpc('gaia_create_product_distribution_shipment',{p_batch_id:batchId,p_transporter_partner_id:transporterId,p_retailer_partner_id:retailerId,p_product_unit_ids:selected,p_idempotency_key:idem});
+   if(error)throw error;if(!data?.ok)throw new Error('Server did not confirm manifest creation');await AsyncStorage.removeItem(createKey);
    Alert.alert('Manifest created',data.shipment_code+' · '+selected.length+' serialized units');await load();await loadCandidates(batchId);
   }catch(e:any){Alert.alert('Manifest rejected',e?.message||'No shipment was created.');}finally{setBusy(false);}
  };
@@ -75,7 +80,7 @@ export default function DistributionShipments(){
   try{const ev=await evidence(sh.shipment_id,action);if(!ev)return;
    const rpc=action==='accept'?'gaia_transporter_accept_distribution_shipment':action==='dispatch'?'gaia_processor_dispatch_distribution_shipment':action==='receive'?'gaia_retailer_receive_distribution_shipment':'gaia_cancel_product_distribution_shipment';
    const args=action==='cancel'?{p_shipment_id:sh.shipment_id,p_reason:cancelReason.trim(),p_evidence_reference:ev.path,p_idempotency_key:ev.idem}:{p_shipment_id:sh.shipment_id,p_evidence_reference:ev.path,p_idempotency_key:ev.idem};
-   const {data,error}=await supabase.rpc(rpc,args);if(error)throw error;if(!data?.ok)throw new Error('Server did not confirm this custody action');
+   const {data,error}=await supabase.rpc(rpc,args);if(error)throw error;if(!data?.ok)throw new Error('Server did not confirm this custody action');await AsyncStorage.removeItem(ev.storageKey);
    setCancelReason('');Alert.alert('Custody state updated',sh.shipment_code+' · '+data.status);await load();
   }catch(e:any){Alert.alert('Custody action rejected',e?.message||'No status change was confirmed.');}finally{setBusy(false);}
  };
