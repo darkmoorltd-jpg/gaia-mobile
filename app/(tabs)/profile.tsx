@@ -764,7 +764,7 @@ export default function Profile() {
             showCity={false}
             showWard={false}
             debug={false}
-            onChange={(u) => {
+            onChange={(u: { primary?: string; secondary?: string }) => {
               if (u.primary !== undefined) set('farm_state', u.primary);
               if (u.secondary !== undefined) set('farm_lga', u.secondary);
             }}
