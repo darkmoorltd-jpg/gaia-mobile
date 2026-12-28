@@ -114,9 +114,6 @@ export function GoogleMap({
       <MapLibreMap
         style={styles.map}
         mapStyle={mapStyle as any}
-        compassEnabled
-        rotateEnabled={false}
-        pitchEnabled={false}
       >
         <Camera ref={cameraRef} initialViewState={{ center: initialCenter, zoom: 17 }} />
         {lineFeature ? (
