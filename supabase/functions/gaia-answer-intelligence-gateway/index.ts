@@ -126,13 +126,13 @@ Deno.serve(async (req: Request) => {
   // Research intake is strictly opt-in. The gateway reads the authoritative consent row;
   // a client-supplied boolean is never accepted as proof of consent.
   const { data: consent, error: consentError } = await admin.from("gaia_data_consent")
-    .select("research_training,voice_research,consent_version")
+    .select("research_training,voice_research,consent_version,consented_at,withdrawn_at")
     .eq("user_id", authData.user.id).maybeSingle();
   if (consentError) {
     console.error("answer_intake_consent_lookup_failed", consentError.message);
     return json({ error: "answer_governance_unavailable", fail_closed: true }, 503);
   }
-  const researchConsent = consent?.research_training === true && consent?.voice_research === true;
+  const researchConsent = consent?.research_training === true && consent?.voice_research === true && !!consent?.consented_at && consent?.withdrawn_at == null;
   let event: any = null;
   if (researchConsent) {
     const { data, error: insertError } = await admin.schema("gaia_intelligence")
