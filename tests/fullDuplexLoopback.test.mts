@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation, StreamingLinearResampler, estimateEchoAlignment, fitEchoProbabilityCalibration, calibratedEchoProbability, echoAlignmentScore } from '../src/utils/fullDuplexLoopback.ts';
+import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation, StreamingLinearResampler, estimateEchoAlignment, estimateAdaptiveEchoDelay, fitEchoProbabilityCalibration, calibratedEchoProbability, echoAlignmentScore } from '../src/utils/fullDuplexLoopback.ts';
 
 test('accepts contiguous monotonic capture events', () => {
   const result = validateLoopbackTimeline([
@@ -79,4 +79,16 @@ test('fits logistic echo calibration and returns bounded probabilities', () => {
   assert.ok(high>=0&&high<=1);
   assert.ok(high>low);
   assert.equal(model.sampleCount,40);
+});
+
+
+test('adaptive delay tracker reports stable acoustic delay across windows', () => {
+  const reference=Float32Array.from({length:18000},(_,i)=>Math.sin(i*0.071)+0.35*Math.sin(i*0.193));
+  const delay=291;
+  const microphone=new Float32Array(reference.length+delay+100);
+  for(let i=0;i<reference.length;i++)microphone[i+delay]=reference[i]*0.5;
+  const track=estimateAdaptiveEchoDelay(reference,microphone,16000,700,2048,4096);
+  assert.ok(Math.abs(track.delaySamples-delay)<=2);
+  assert.ok(track.totalWindows>=3);
+  assert.ok(track.jitterP95Samples<=2);
 });
