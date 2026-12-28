@@ -588,7 +588,7 @@ export default function FarmMapping() {
         try {
           const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', evidenceArgs);
           if (evidenceError) throw evidenceError;
-          if (evidence?.ok) {
+          if (evidence?.ok === true && typeof evidence?.event_id === 'string') {
             evidenceConfirmed = true;
             await clearEvidenceIntent(params.farmId);
             verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
