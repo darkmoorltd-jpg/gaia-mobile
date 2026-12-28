@@ -173,6 +173,66 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
+    AsyncFunction("runAecBenchmark") { durationMs: Int ->
+      require(durationMs in 500..10000) { "Benchmark duration must be between 500 and 10000 ms" }
+      val sampleRate = 16000
+      val totalSamples = (sampleRate.toLong() * durationMs / 1000L).toInt()
+      val benchmarkAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
+      var rng = 0x13579BDF
+      fun nextNoise(): Double {
+        rng = rng * 1664525 + 1013904223
+        return (((rng ushr 8) and 0xFFFF) - 32768).toDouble() * 0.12
+      }
+      val reference = ShortArray(totalSamples) {
+        rng = rng * 1664525 + 1013904223
+        ((((rng ushr 8) and 0xFFFF) - 32768) * 0.45).toInt().toShort()
+      }
+      val microphone = ShortArray(totalSamples) { i ->
+        fun tap(delay: Int): Double = if (i >= delay) reference[i - delay].toDouble() else 0.0
+        val echo = 0.62 * tap(96) + 0.21 * tap(137) - 0.11 * tap(211)
+        (echo + nextNoise()).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+      }
+      val residual = ShortArray(totalSamples)
+      var inputEnergy = 0.0
+      var outputEnergy = 0.0
+      val startedNs = System.nanoTime()
+      var offset = 0
+      while (offset < totalSamples) {
+        val count = minOf(1024, totalSamples - offset)
+        val refBlock = reference.copyOfRange(offset, offset + count)
+        val micBlock = microphone.copyOfRange(offset, offset + count)
+        val outBlock = ShortArray(count)
+        benchmarkAec.processInto(refBlock, micBlock, outBlock, count)
+        for (i in 0 until count) {
+          val input = micBlock[i].toDouble()
+          val output = outBlock[i].toDouble()
+          inputEnergy += input * input
+          outputEnergy += output * output
+          residual[offset + i] = outBlock[i]
+        }
+        offset += count
+      }
+      val elapsedNs = System.nanoTime() - startedNs
+      val inputRms = kotlin.math.sqrt(inputEnergy / totalSamples)
+      val residualRms = kotlin.math.sqrt(outputEnergy / totalSamples)
+      val erleDb = if (outputEnergy > 1.0 && inputEnergy > 1.0) 10.0 * kotlin.math.log10(inputEnergy / outputEnergy) else null
+      mapOf(
+        "benchmark" to "deterministic_synthetic_echo_path",
+        "sampleRate" to sampleRate,
+        "durationMs" to durationMs,
+        "samplesProcessed" to totalSamples,
+        "echoPath" to listOf(mapOf("delaySamples" to 96, "gain" to 0.62), mapOf("delaySamples" to 137, "gain" to 0.21), mapOf("delaySamples" to 211, "gain" to -0.11)),
+        "filterTaps" to 4096,
+        "inputRms" to inputRms,
+        "residualRms" to residualRms,
+        "measuredErleDb" to erleDb,
+        "processingTimeMs" to elapsedNs / 1_000_000.0,
+        "processingRealtimeRatio" to (elapsedNs.toDouble() / (durationMs * 1_000_000.0)),
+        "engineMetrics" to benchmarkAec.metrics().let { mapOf("adapting" to it.adapting, "coherence" to it.coherence, "divergenceDetected" to it.divergenceDetected) },
+        "deviceAcousticValidation" to false
+      )
+    }
+
     AsyncFunction("getClockSnapshot") {
       val capture = recorder
       val render = playback
@@ -375,6 +435,7 @@ class GaiaAudioEngineModule : Module() {
                 }
               }
             }
+            if (!referenceValid || nativeAecMode.get() == "off" || (nativeAecMode.get() == "platform" && aec?.enabled != true)) nativeAecLastMetrics = null
             val alignedReferenceBase64 = alignedReference?.let { samples ->
               val referenceBytes = ByteArray(samples.size * 2)
               for (i in samples.indices) {
@@ -392,7 +453,7 @@ class GaiaAudioEngineModule : Module() {
               "rawCapturePreserved" to false,
               "nativeAecApplied" to (nativeAecMetrics != null),
               "aecRuntimeMode" to nativeAecMode.get(),
-              "aecEffectivePath" to if (nativeAecMetrics != null) "native_partitioned" else if (aec?.enabled == true) "android_platform" else "none",
+              "aecEffectivePath" to if (nativeAecMetrics != null) "native_partitioned" else effectiveAecPath(),
               "nativeAecActive" to (nativeAecMetrics?.active == true),
               "nativeAecAdapting" to (nativeAecMetrics?.adapting == true),
               "nativeAecErleDb" to nativeAecMetrics?.erleDb,
