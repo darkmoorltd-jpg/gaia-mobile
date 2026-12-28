@@ -132,9 +132,9 @@ export default function SellerVerify() {
       if (lat == null || lon == null) return 'Pin farm location (GPS)';
     }
     if (step === 5) {
-      if (!selfie) return 'Selfie with ID required';
-      if (!idDoc) return 'ID document required';
-      if (!cacCert) return 'CAC certificate required';
+      if ((!isCorrection && !selfie) || (isCorrection && correctionFields.selfie_with_id && !selfie)) return 'Upload the requested selfie with ID';
+      if ((!isCorrection && !idDoc) || (isCorrection && correctionFields.id_document && !idDoc)) return 'Upload the requested government ID';
+      if ((!isCorrection && !cacCert) || (isCorrection && correctionFields.cac_certificate && !cacCert)) return 'Upload the requested CAC certificate';
     }
     return null;
   };
@@ -155,9 +155,9 @@ export default function SellerVerify() {
     if (err) { Alert.alert('Missing', err); return; }
     setBusy(true);
     try {
-      const selfiePath = await upload(selfie!, 'selfie');
-      const idPath = await upload(idDoc!, 'id');
-      const cacPath = await upload(cacCert!, 'cac');
+      const selfiePath = selfie ? await upload(selfie, 'selfie') : existingDocs.selfie_with_id;
+      const idPath = idDoc ? await upload(idDoc, 'id') : existingDocs.id_document;
+      const cacPath = cacCert ? await upload(cacCert, 'cac') : existingDocs.cac_certificate;
 
       const { data, error } = await supabase.rpc('submit_seller_verification', {
         p_legal_name: legalName.trim(),
@@ -183,12 +183,13 @@ export default function SellerVerify() {
         { doc_type: 'cac_certificate', file_path: cacPath },
       ];
       for (const d of docs) {
-        await supabase.from('seller_documents').insert({
-          user_id: user!.id,
-          verification_id: verificationId,
-          doc_type: d.doc_type,
-          file_path: d.file_path,
-        });
+        if (!d.file_path) continue;
+        const { data: prior, error: lookupError } = await supabase.from('seller_documents').select('id').eq('verification_id', verificationId).eq('doc_type', d.doc_type).maybeSingle();
+        if (lookupError) throw lookupError;
+        const write = prior?.id
+          ? await supabase.from('seller_documents').update({ file_path: d.file_path }).eq('id', prior.id)
+          : await supabase.from('seller_documents').insert({ user_id: user!.id, verification_id: verificationId, doc_type: d.doc_type, file_path: d.file_path });
+        if (write.error) throw write.error;
       }
 
       Alert.alert('Submitted', 'Admin will review within 1-2 business days.', [
@@ -205,7 +206,8 @@ export default function SellerVerify() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Pressable onPress={back}><Text style={styles.back}>BACK</Text></Pressable>
-        <Text style={styles.title}>{isCorrection ? 'Fix verification details' : 'Become a Seller'}</Text>\n        {isCorrection ? <View style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#ffb300', backgroundColor: 'rgba(255,179,0,0.10)', marginTop: 12 }}><Text style={{ color: '#ffb300', fontWeight: '900', marginBottom: 6 }}>ADMIN REQUESTED CORRECTIONS</Text>{Object.entries(correctionFields).map(([k,reason]) => <Text key={k} style={{ color: palette.text, fontSize: 12, marginTop: 3 }}>• {k.replace(/_/g,' ')}: {reason}</Text>)}</View> : null}
+        <Text style={styles.title}>{isCorrection ? 'Fix verification details' : 'Become a Seller'}</Text>
+        {isCorrection ? <View style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#ffb300', backgroundColor: 'rgba(255,179,0,0.10)', marginTop: 12 }}><Text style={{ color: '#ffb300', fontWeight: '900', marginBottom: 6 }}>ADMIN REQUESTED CORRECTIONS</Text>{Object.entries(correctionFields).map(([k,reason]) => <Text key={k} style={{ color: palette.text, fontSize: 12, marginTop: 3 }}>• {k.replace(/_/g,' ')}: {reason}</Text>)}</View> : null}
         <View style={styles.progress}>
           {[1,2,3,4,5].map(s => <View key={s} style={[styles.dot, step >= s && styles.dotActive]} />)}
         </View>
@@ -219,9 +221,9 @@ export default function SellerVerify() {
             <Text style={styles.label}>LEGAL NAME *</Text>
             <TextInput value={legalName} onChangeText={setLegalName} style={[styles.input, correctionFields.legal_name && styles.inputCorrection]} placeholder="Must match ID" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>DATE OF BIRTH (YYYY-MM-DD) *</Text>
-            <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-01" style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={dob} onChangeText={setDob} style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholder="1990-01-01" style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>NIN (11 digits) *</Text>
-            <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={[styles.input, correctionFields.nin && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={nin} onChangeText={setNin} style={[styles.input, correctionFields.nin && styles.inputCorrection]} keyboardType="number-pad" maxLength={11} style={[styles.input, correctionFields.nin && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
           </>
         )}
 
@@ -240,7 +242,7 @@ export default function SellerVerify() {
             <Text style={styles.label}>BANK NAME *</Text>
             <TextInput value={bankName} onChangeText={setBankName} style={[styles.input, correctionFields.bank_name && styles.inputCorrection]} placeholder="Access Bank" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NUMBER *</Text>
-            <TextInput value={acctNum} onChangeText={setAcctNum} keyboardType="number-pad" maxLength={10} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={acctNum} onChangeText={setAcctNum} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} keyboardType="number-pad" maxLength={10} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NAME *</Text>
             <TextInput value={acctName} onChangeText={setAcctName} style={[styles.input, correctionFields.bank_account_name && styles.inputCorrection]} placeholder="Must match CAC name" placeholderTextColor={palette.textDim} />
             <Text style={styles.hint}>Account name must match your CAC registration. Mismatches will be rejected.</Text>
@@ -326,6 +328,7 @@ const createStyles = (p: any) => StyleSheet.create({
   sectionLabel: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 24, marginBottom: 8 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 14, marginBottom: 6, letterSpacing: 1 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15 },
+  inputCorrection: { borderColor: '#ffb300', borderWidth: 2, backgroundColor: 'rgba(255,179,0,0.08)' },
   inputCorrection: { borderColor: '#ffb300', borderWidth: 2, backgroundColor: 'rgba(255,179,0,0.08)' },
   chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
   chipOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.12)' },
