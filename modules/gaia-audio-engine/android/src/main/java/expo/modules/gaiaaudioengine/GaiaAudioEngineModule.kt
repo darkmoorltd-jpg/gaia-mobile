@@ -58,7 +58,11 @@ class GaiaAudioEngineModule : Module() {
   private val captureClockProbe = HardwareClockRateProbe()
   private val renderClockProbe = HardwareClockRateProbe()
   private val referenceDriftController = ReferenceDriftController()
-  private val referenceResampler = AdaptivePcm16Resampler()\n  private val nativeReferenceRing = Pcm16SpscRing(96_000)\n  private val captureRenderMapper = CaptureRenderPositionMapper()\n  @Volatile private var renderSourceToHardwareOffset = 0L\n  private val duplexMetrics = DuplexSignalMetrics()
+  private val referenceResampler = AdaptivePcm16Resampler()
+  private val nativeReferenceRing = Pcm16SpscRing(96_000)
+  private val captureRenderMapper = CaptureRenderPositionMapper()
+  @Volatile private var renderSourceToHardwareOffset = 0L
+  private val duplexMetrics = DuplexSignalMetrics()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
@@ -117,7 +121,9 @@ class GaiaAudioEngineModule : Module() {
         renderTs.framePosition, renderTs.nanoTime, playbackSampleRate
       ) else null
       val relativeDriftPpm = if (captureRatePpm != null && renderRatePpm != null) renderRatePpm - captureRatePpm else null
-      // Positive render-minus-capture drift means reference samples must be\n      // consumed slightly faster (fewer output frames), hence the sign inversion.\n      val appliedReferencePpm = referenceDriftController.update(relativeDriftPpm?.let { -it })
+      // Positive render-minus-capture drift means reference samples must be
+      // consumed slightly faster (fewer output frames), hence the sign inversion.
+      val appliedReferencePpm = referenceDriftController.update(relativeDriftPpm?.let { -it })
       mapOf(
         "platform" to "android",
         "captureClockRatePpm" to captureRatePpm,
