@@ -49,16 +49,15 @@ test('Missing custom native audio module cannot throw during module import', () 
 });
 
 test('Voice screen has an error boundary with a visible retry action', () => {
-  assert.match(route, /class VoiceErrorBoundary extends React\.Component/);
-  assert.match(route, /TRY AGAIN/);
-  assert.match(route, /this\.state\.error\.message/);
+  assert.match(voiceScreen, /class VoiceErrorBoundary extends React\\.Component/);
+  assert.match(voiceScreen, /TRY AGAIN/);
+  assert.match(voiceScreen, /this\\.state\\.error\\.message/);
 });
 
-
-test('Voice route lazy-loads the experience and exposes module-load failures', () => {
+test('Voice route uses a static native import and cannot remain on a dynamic-import spinner', () => {
   assert.ok(existsSync(path.join(root, voiceScreenPath)));
-  assert.match(route, /import\(['"]\.\.\/\.\.\/src\/screens\/VoiceAgronomistScreen['"]\)/);
-  assert.match(route, /GAIA Voice could not start/);
-  assert.match(route, /RETRY VOICE/);
+  assert.match(route, /import VoiceAgronomistScreen from ['"]\\.\\.\\/\\.\\.\\/src\\/screens\\/VoiceAgronomistScreen['"]/);
+  assert.match(route, /return <VoiceAgronomistScreen \/>/);
+  assert.doesNotMatch(route, /import\\(['"]/);
   assert.match(voiceScreen, /export default VoiceWrapped/);
 });
