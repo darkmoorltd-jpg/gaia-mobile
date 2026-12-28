@@ -83,7 +83,13 @@ test('fits logistic echo calibration and returns bounded probabilities', () => {
 
 
 test('adaptive delay tracker reports stable acoustic delay across windows', () => {
-  const reference=Float32Array.from({length:18000},(_,i)=>Math.sin(i*0.071)+0.35*Math.sin(i*0.193));
+  // Broadband deterministic excitation avoids periodic-lobe ambiguity in delay estimation.
+  const reference=new Float32Array(18000);
+  let seed=0x12345678;
+  for(let i=0;i<reference.length;i++){
+    seed=(1664525*seed+1013904223)>>>0;
+    reference[i]=((seed>>>8)/0x800000)*2-1;
+  }
   const delay=291;
   const microphone=new Float32Array(reference.length+delay+100);
   for(let i=0;i<reference.length;i++)microphone[i+delay]=reference[i]*0.5;
