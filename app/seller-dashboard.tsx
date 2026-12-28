@@ -105,7 +105,15 @@ export default function SellerDashboard() {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyIcon}>❌</Text>
             <Text style={styles.emptyTitle}>Could not verify</Text>
-            <Text style={styles.emptySub}>{verification.rejection_reason || 'Please contact support.'}</Text>
+            <Text style={styles.emptySub}>{verification.status === 'needs_fix' ? 'Admin has requested specific corrections. Update the highlighted details and resubmit.' : (verification.rejection_reason || 'Please contact support.')}</Text>
+            {verification.status === 'needs_fix' && verification.correction_fields ? (
+              <View style={{ alignSelf:'stretch', padding:12, borderRadius:10, borderWidth:1, borderColor:'#ffb300', backgroundColor:'rgba(255,179,0,0.08)', marginBottom:12 }}>
+                <Text style={{ color:'#ffb300', fontWeight:'900', fontSize:11, marginBottom:8 }}>REQUIRED CORRECTIONS</Text>
+                {Object.entries(verification.correction_fields as Record<string,string>).map(([field,reason]) => (
+                  <Text key={field} style={{ color:palette.text, fontSize:12, marginBottom:5 }}>• {field.replace(/_/g,' ')} — {reason}</Text>
+                ))}
+              </View>
+            ) : null}
             <Pressable onPress={() => router.push('/seller-verify' as any)} style={styles.cta}>
               <Text style={styles.ctaTxt}>FIX AND RESUBMIT</Text>
             </Pressable>
