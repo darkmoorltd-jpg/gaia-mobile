@@ -145,6 +145,15 @@ export function syncQueue(): Promise<void> {
       const now = Date.now();
       if (item.lastAttemptAt && now - item.lastAttemptAt < RETRY_DELAY_MS) {
         remaining.push(...queue.slice(index));
+        // A process restart clears in-memory timers. Re-arm the remaining
+        // cooldown so a retained queue cannot become dormant while online.
+        if (!retryTimer) {
+          const waitMs = Math.max(1, RETRY_DELAY_MS - (now - item.lastAttemptAt));
+          retryTimer = setTimeout(() => {
+            retryTimer = null;
+            void syncQueue().catch(error => console.warn('[offline] scheduled retry failed:', error));
+          }, waitMs);
+        }
         break;
       }
       try {
