@@ -204,12 +204,7 @@ export default function DriverApp() {
         .eq('driver_id', user.id)
         .is('ended_at', null)
         .maybeSingle();
-      if (existing) {
-        await supabase.from('driver_shifts')
-          .update({ started_at: new Date().toISOString() })
-          .eq('driver_id', user.id)
-          .is('ended_at', null);
-      } else {
+      if (!existing) {
         const { error } = await supabase.from('driver_shifts').insert({ driver_id: user.id });
         if (error) throw error;
       }
