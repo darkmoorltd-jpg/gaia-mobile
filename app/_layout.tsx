@@ -180,6 +180,7 @@ function RootNavigator() {
       <Stack.Screen name="warehouse-register" options={{ headerShown: false }} />
       <Stack.Screen name="warehouse-dashboard" options={{ headerShown: false }} />
       <Stack.Screen name="warehouse-manager" options={{ headerShown: false }} />
+      <Stack.Screen name="warehouse-assignment" options={{ headerShown: false }} />
       <Stack.Screen name="exporter-dashboard" options={{ headerShown: false }} />
       <Stack.Screen name="container-tracking" options={{ headerShown: false }} />
       <Stack.Screen name="farm-batches" options={{ headerShown: false }} />
