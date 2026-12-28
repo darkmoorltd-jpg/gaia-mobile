@@ -24,7 +24,7 @@ private class HardwareClockRateProbe {
 
   @Synchronized
   fun update(frame: Long, timeNs: Long, nominalRate: Int): Double? {
-    if (frame < 0L || timeNs <= 0L || nominalRate <= 0) return smoothedPpm
+    if (frame < 0L || timeNs <= 0L || nominalRate <= 0) return null
     if (previousFrame >= 0L && previousTimeNs > 0L) {
       val deltaFrames = frame - previousFrame
       val deltaNs = timeNs - previousTimeNs
@@ -117,7 +117,7 @@ class GaiaAudioEngineModule : Module() {
         renderTs.framePosition, renderTs.nanoTime, playbackSampleRate
       ) else null
       val relativeDriftPpm = if (captureRatePpm != null && renderRatePpm != null) renderRatePpm - captureRatePpm else null
-      val appliedReferencePpm = referenceDriftController.update(relativeDriftPpm)
+      // Positive render-minus-capture drift means reference samples must be\n      // consumed slightly faster (fewer output frames), hence the sign inversion.\n      val appliedReferencePpm = referenceDriftController.update(relativeDriftPpm?.let { -it })
       mapOf(
         "platform" to "android",
         "captureClockRatePpm" to captureRatePpm,
