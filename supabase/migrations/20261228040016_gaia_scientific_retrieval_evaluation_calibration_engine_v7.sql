@@ -11,7 +11,7 @@ create table if not exists gaia_intelligence.gaia_retrieval_benchmark_sets (
  version integer not null default 1 check(version>0), created_by uuid not null references auth.users(id),
  approved_by uuid references auth.users(id), approved_at timestamptz, created_at timestamptz not null default now(),
  updated_at timestamptz not null default now(),
- check ((status='draft' and approved_by is null and approved_at is null) or (status in ('active','retired') and approved_by is not null and approved_at is not null))
+ check ((status='active')=(approved_by is not null and approved_at is not null))
 );
 create table if not exists gaia_intelligence.gaia_retrieval_benchmark_cases (
  id uuid primary key default gen_random_uuid(), benchmark_set_id uuid not null references gaia_intelligence.gaia_retrieval_benchmark_sets(id) on delete restrict,
@@ -22,7 +22,7 @@ create table if not exists gaia_intelligence.gaia_retrieval_benchmark_cases (
  case_status text not null default 'pending' check(case_status in ('pending','approved','rejected','retired')),
  created_by uuid not null references auth.users(id), reviewed_by uuid references auth.users(id), reviewed_at timestamptz,
  created_at timestamptz not null default now(),
- check ((case_status in ('pending','retired') and reviewed_by is null and reviewed_at is null) or (case_status in ('approved','rejected') and reviewed_by is not null and reviewed_at is not null))
+ check ((case_status='approved')=(reviewed_by is not null and reviewed_at is not null))
 );
 create table if not exists gaia_intelligence.gaia_retrieval_evaluation_runs (
  id uuid primary key default gen_random_uuid(), benchmark_set_id uuid not null references gaia_intelligence.gaia_retrieval_benchmark_sets(id) on delete restrict,
