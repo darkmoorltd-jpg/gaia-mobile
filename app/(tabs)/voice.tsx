@@ -29,7 +29,7 @@ import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
 import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
 import { toByteArray } from 'base64-js';
-import { GaiaAudioEngine, GaiaAecMode, AecPcmTrialRecorder, PcmEvidenceTrial } from '../modules/gaia-audio-engine';
+import { GaiaAudioEngine, GaiaAecMode, AecPcmTrialRecorder, PcmEvidenceTrial } from '../../modules/gaia-audio-engine';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;

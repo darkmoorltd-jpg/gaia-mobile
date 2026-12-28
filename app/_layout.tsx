@@ -154,7 +154,6 @@ function RootNavigator() {
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="weedid" options={{ headerShown: false }} />
-      <Stack.Screen name="voice" />
       <Stack.Screen name="clinical-alert-centre" />
       <Stack.Screen name="clinical-command-centre" />
       <Stack.Screen name="clinical-staff-management" />
