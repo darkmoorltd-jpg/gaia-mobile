@@ -1421,13 +1421,13 @@ function Voice() {
                 <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>Platform AEC ERLE is intentionally unreported: the current capture path does not preserve a parallel raw-microphone signal.</Text>
               </View>
               <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,marginBottom:14}}>
-                <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL A/B TRIAL</Text>
+                <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL RUNTIME OBSERVATION</Text>
                 <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Run a 20-second trial for the selected mode, then switch mode and repeat under the same speaker volume, distance, room and route.</Text>
                 <Pressable disabled={aecTrialRunning} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRunning?0.5:1}}>
                   <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRunning?'TRIAL RUNNING…':'RECORD 20S TRIAL'}</Text>
                 </Pressable>
                 {aecTrials.slice(-2).map((trial,index)=><Text key={trial.startedAt} style={{color:theme.muted,fontSize:12,marginTop:8}}>Trial {index+1}: {trial.mode.toUpperCase()} · {trial.frames} frames · {String(trial.status?.aecEffectivePath||'unknown')} · {((trial.endedAt-trial.startedAt)/1000).toFixed(1)}s</Text>)}
-                <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>This records runtime/path evidence, not an acoustic quality score. A valid platform-versus-native ERLE comparison requires simultaneous raw and processed mic capture or repeatable external loopback; neither is implemented yet.</Text>
+                <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>This button records frame-count and active-path evidence only; it does not save PCM or calculate ERLE. The native offline evaluator now accepts explicitly recorded, same-rate pre/post-native-AEC PCM pairs with alignment gates. It is not wired to this button yet. Platform AEC still has no independent pre-platform microphone baseline.</Text>
               </View>
               <Pressable onPress={()=>setAutoContinue(v=>!v)} style={styles.controlsRow}>
                 <View style={{flex:1}}>
