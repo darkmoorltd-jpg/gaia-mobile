@@ -57,7 +57,7 @@ Deno.serve(async (req: Request) => {
     const batchSize = Math.max(1, Math.min(Number(body.batch_size) || 20, 25));
     const offset = Math.max(0, Math.min(Number(body.offset) || 0, 1000000));
     const { data: chunks, error: loadError } = await supabase.schema("gaia_intelligence")
-      .rpc("gaia_brain_embedding_batch", { p_offset: offset, p_limit: batchSize });
+      .rpc("gaia_brain_embedding_batch", { p_offset: 0, p_limit: batchSize });
     if (loadError) {
       console.error("knowledge_embedding_batch_load_failed", loadError.message);
       return json({ error: "embedding_batch_load_failed" }, 500);
@@ -71,7 +71,7 @@ Deno.serve(async (req: Request) => {
         const vector = validVector(await MODEL.run(String(chunk.content), { mean_pool: true, normalize: true }));
         const { data: updated, error: updateError } = await supabase.schema("gaia_intelligence")
           .from("gaia_brain_knowledge_chunks")
-          .update({ embedding: JSON.stringify(vector), embedding_model: MODEL_ID, embedding_generated_at: new Date().toISOString() })
+          .update({ embedding: JSON.stringify(vector), embedding_model: MODEL_ID, embedding_content_sha256: chunk.content_sha256, embedding_generated_at: new Date().toISOString() })
           .eq("id", chunk.id).eq("content_sha256", chunk.content_sha256).eq("farmer_guidance_eligible", false)
           .select("id").maybeSingle();
         if (updateError) throw updateError;
@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
         console.error("knowledge_chunk_embedding_failed", chunk.id, error instanceof Error ? error.message : "unknown");
       }
     }
-    return json({ ok: true, action, model: MODEL_ID, dimensions: 384, scanned: chunks.length, embedded, failed, offset, next_offset: offset + chunks.length, has_more: chunks.length === batchSize });
+    return json({ ok: true, action, model: MODEL_ID, dimensions: 384, scanned: chunks.length, embedded, failed, offset, next_offset: 0, has_more: chunks.length === batchSize });
   }
 
   const query = typeof body.query === "string" ? body.query.trim() : "";
