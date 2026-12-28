@@ -8,7 +8,6 @@ import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import NotificationBell from 'src/components/NotificationBell';
 import { usePushRegistration } from 'src/hooks/usePushRegistration';
-import { initiateDriverPayout } from 'src/utils/payouts';
 
 export default function WarehouseManager() {
   const router = useRouter();
@@ -46,38 +45,46 @@ export default function WarehouseManager() {
   };
 
   const confirmReceipt = async () => {
-    if (!selectedJob || !signature || !finalWeight) {
-      return Alert.alert('Missing', 'Please enter weight and take a signature photo.');
+    const verifiedWeight = Number(finalWeight);
+    if (!selectedJob || !signature || !finalWeight.trim() || !Number.isFinite(verifiedWeight) || verifiedWeight <= 0) {
+      return Alert.alert('Invalid receipt', 'Enter a valid verified weight greater than zero and capture the receiver signature.');
     }
 
     setBusy(true);
     try {
-      // 1. Upload signature
+      // Upload evidence first. The database receipt transaction is not called unless this succeeds.
       const base64 = await FileSystem.readAsStringAsync(signature, { encoding: 'base64' as any });
-      const path = `sign-${selectedJob.id}-${Date.now()}.jpg`;
+      const storagePath = `sign-${selectedJob.id}-${Date.now()}.jpg`;
       const binary = atob(base64);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      await supabase.storage.from('receiver-signatures').upload(path, bytes.buffer, { contentType: 'image/jpeg' });
-      const { data: pub } = supabase.storage.from('receiver-signatures').getPublicUrl(path);
+      const { error: uploadError } = await supabase.storage
+        .from('receiver-signatures')
+        .upload(storagePath, bytes, { contentType: 'image/jpeg', upsert: false });
+      if (uploadError) throw uploadError;
 
-      // 2. Update batch_movements
-      await supabase.from('batch_movements').update({
-        status: 'received',
-        receiver_id: user.id,
-        receiver_weight_kg: parseFloat(finalWeight),
-        receiver_signature_url: pub.publicUrl,
-        received_at: new Date().toISOString(),
-      }).eq('id', selectedJob.id);
+      const { data: publicFile } = supabase.storage
+        .from('receiver-signatures')
+        .getPublicUrl(storagePath);
+      if (!publicFile?.publicUrl) throw new Error('Could not resolve the uploaded signature evidence.');
 
-      // Payout queued server-side inside receive_trip()
-      Alert.alert('Confirmed', 'Cargo received. Driver payout queued.');
+      // The database function owns the receipt state transition and payout queue.
+      // Do not update batch_movements directly from the client.
+      const { error: receiptError } = await supabase.rpc('receive_trip', {
+        p_movement_id: selectedJob.id,
+        p_verified_weight: verifiedWeight,
+        p_signature_url: publicFile.publicUrl,
+      });
+      if (receiptError) throw receiptError;
+
+      Alert.alert('Receipt recorded', 'The warehouse receipt transaction completed. Driver payout processing is handled by the server.');
       setShowModal(false);
+      setSelectedJob(null);
       setSignature(null);
       setFinalWeight('');
-      load();
+      await load();
     } catch (e: any) {
-      Alert.alert('Error', e.message);
+      Alert.alert('Receipt failed', e?.message || 'The receipt could not be recorded. No success was reported.');
     } finally {
       setBusy(false);
     }
