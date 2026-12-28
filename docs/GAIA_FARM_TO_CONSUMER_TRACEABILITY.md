@@ -80,3 +80,17 @@ Production migration: `20261228141144_gaia_lifecycle_evidence_ownership_enforcem
 - Preserved lifecycle idempotency and the existing partner/batch authorization checks.
 
 Verification: production migration applied; the v1.4.9 SQL contract test passed against production. The evidence bucket was confirmed private. No serialized units or partner accounts exist, so a positive authenticated object-upload-to-lifecycle transition remains unproven and requires genuine partner accounts and an uploaded evidence object.
+
+
+## v1.5.0 — Verified Distribution & Transporter Custody (2026-12-28)
+
+Production migration: `20261228141648_gaia_verified_distribution_transporter_custody_v1_5_0`.
+
+- Added private-by-default distribution manifests, serialized-unit manifest items and append-only shipment audit.
+- Processor creates a manifest only for units from its own batch, a verified transporter and retailer, and active farmer-authorized participant relationships.
+- Transporter independently accepts the manifest with actor-owned private evidence. Processor dispatch then moves every manifest unit from `in_market` to `in_transit`. The assigned retailer independently receives the dispatched manifest with its own evidence; only then do units become `retailer_received`.
+- An active-shipment uniqueness index prevents a serialized unit appearing in multiple open manifests. Quantity and net weight are snapshotted into manifest items.
+- Legacy direct retailer receipt is disabled. Consumer QR trace includes shipment code, dispatch time and retailer receipt time without exposing evidence paths or partner IDs.
+- Distribution tables have RLS enabled and no direct API table grants. Shipment audit is immutable; authenticated RPCs are the only operational entry points.
+
+Verification: production catalog/security contract passed; all four distribution RPCs reject unauthenticated calls; legacy direct receipt rejects. No production shipment, partner or serialized-unit rows were created. Positive authenticated custody acceptance and physical delivery remain unverified because no eligible real partner accounts/product units are registered. Mobile distribution workflow is not yet wired to these RPCs and is the next engineering gate.
