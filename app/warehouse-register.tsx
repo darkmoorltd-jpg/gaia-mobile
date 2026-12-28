@@ -227,6 +227,7 @@ export default function WarehouseRegisterWizard() {
       if (acctNum.replace(/\D/g, '').length !== 10) return 'Valid 10-digit account number required';
       if (!acctName.trim()) return 'Account name required';
       if (!capacity || Number(capacity) <= 0) return 'Capacity required';
+      if (coldStorageAvailable && (!refrigerationCapacity.trim() || Number(refrigerationCapacity) <= 0)) return 'Enter the cold-storage refrigeration capacity in tonnes';
       if (!agreed) return 'You must accept the Warehouse Partner Agreement';
       if (!signature.trim()) return 'Type your full name as signature';
     }
