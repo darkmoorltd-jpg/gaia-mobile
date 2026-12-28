@@ -90,18 +90,38 @@ export async function connectLiveTranscription(
 export function normalizePcm16(input: ArrayBuffer, sourceRate: number, targetRate = 16000): ArrayBuffer {
   if (!input.byteLength || input.byteLength % 2 !== 0) return new ArrayBuffer(0);
   const source = new Int16Array(input);
-  if (!Number.isFinite(sourceRate) || sourceRate <= 0) return new ArrayBuffer(0);
+  if (!Number.isFinite(sourceRate) || sourceRate <= 0 || source.length === 0) return new ArrayBuffer(0);
   if (sourceRate === targetRate) return input;
+
   const outputLength = Math.max(1, Math.floor(source.length * targetRate / sourceRate));
   const output = new Int16Array(outputLength);
   const ratio = sourceRate / targetRate;
-  for (let i = 0; i < outputLength; i++) {
-    const position = i * ratio;
-    const left = Math.min(source.length - 1, Math.floor(position));
-    const right = Math.min(source.length - 1, left + 1);
-    const fraction = position - left;
-    const value = source[left] * (1 - fraction) + source[right] * fraction;
-    output[i] = Math.max(-32768, Math.min(32767, Math.round(value)));
+
+  if (ratio > 1) {
+    // Weighted box low-pass before decimation to reduce aliasing on 44.1/48 kHz devices.
+    for (let i = 0; i < outputLength; i++) {
+      const from = i * ratio;
+      const to = Math.min(source.length, (i + 1) * ratio);
+      let weighted = 0;
+      let weightTotal = 0;
+      for (let j = Math.floor(from); j < Math.ceil(to); j++) {
+        if (j < 0 || j >= source.length) continue;
+        const overlap = Math.max(0, Math.min(to, j + 1) - Math.max(from, j));
+        weighted += source[j] * overlap;
+        weightTotal += overlap;
+      }
+      output[i] = Math.max(-32768, Math.min(32767, Math.round(weightTotal ? weighted / weightTotal : 0)));
+    }
+  } else {
+    // Linear interpolation is appropriate when increasing the sample rate.
+    for (let i = 0; i < outputLength; i++) {
+      const position = i * ratio;
+      const left = Math.min(source.length - 1, Math.floor(position));
+      const right = Math.min(source.length - 1, left + 1);
+      const fraction = position - left;
+      const value = source[left] * (1 - fraction) + source[right] * fraction;
+      output[i] = Math.max(-32768, Math.min(32767, Math.round(value)));
+    }
   }
   return output.buffer;
 }
