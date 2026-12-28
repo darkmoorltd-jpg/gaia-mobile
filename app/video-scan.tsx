@@ -12,6 +12,7 @@ import {
   closeFieldCase, createFieldCase, uploadFieldEvidence,
 } from 'src/services/agriculturalIntelligence/fieldCaseRepository';
 import { assessFrameQuality } from 'src/services/agriculturalIntelligence/frameQuality';
+import { analyzeAndPersistFieldEvidence, type PersistedSpecialistResult } from 'src/services/agriculturalIntelligence/analyzeFieldEvidence';
 import {
   VideoCaptureController, type CaptureSummary,
 } from 'src/services/agriculturalIntelligence/videoCaptureController';
@@ -59,6 +60,7 @@ export default function VideoScanScreen() {
   const [lastQuality, setLastQuality] = useState<string>('');
   const [error, setError] = useState('');
   const [summary, setSummary] = useState<CaptureSummary | null>(null);
+  const [specialistResults, setSpecialistResults] = useState<PersistedSpecialistResult[]>([]);
 
   const selectedFarm = farms.find((farm) => farm.id === farmId) ?? null;
 
@@ -179,6 +181,7 @@ export default function VideoScanScreen() {
       setAcceptedCount(0);
       setRejectedCount(0);
       setLastQuality('');
+      setSpecialistResults([]);
 
       const controller = new VideoCaptureController<CameraFrame>({
         intervalMs: FRAME_INTERVAL_MS,
@@ -205,8 +208,9 @@ export default function VideoScanScreen() {
           }
 
           const location = locationRef.current;
-          await uploadFieldEvidence({
-            id: uuid(),
+          const evidenceId = uuid();
+          const uploaded = await uploadFieldEvidence({
+            id: evidenceId,
             caseId: created.id,
             uri: frame.value.uri,
             mimeType: 'image/jpeg',
@@ -230,6 +234,39 @@ export default function VideoScanScreen() {
             } : null,
           });
           setAcceptedCount((count) => count + 1);
+
+          // Specialist analysis starts only after the private object and ledger
+          // row are both committed. Failures never erase the accepted evidence.
+          try {
+            const results = await analyzeAndPersistFieldEvidence({
+              caseId: created.id,
+              imageUri: frame.value.uri,
+              farmId,
+              sessionId: created.session_id,
+              evidence: {
+                id: evidenceId,
+                modality: 'video_frame',
+                capturedAt: frame.capturedAt,
+                assetRef: uploaded.object_path,
+                frameIndex: frame.index,
+                quality: {
+                  accepted: true,
+                  blurScore: quality.blurScore,
+                  exposureScore: quality.exposureScore,
+                  glareDetected: quality.glareDetected,
+                  notes: quality.notes,
+                },
+                location: location ? {
+                  latitude: location.coords.latitude,
+                  longitude: location.coords.longitude,
+                  accuracyM: location.coords.accuracy,
+                } : null,
+              },
+            });
+            setSpecialistResults((current) => [...current, ...results]);
+          } catch (analysisError: any) {
+            setError(analysisError?.message || 'Evidence was saved, but specialist analysis could not start.');
+          }
           return true;
         },
         onError: (captureError) => {
@@ -325,6 +362,20 @@ export default function VideoScanScreen() {
           <View style={styles.stat}><Text style={styles.statValue}>{MAX_FRAMES}</Text><Text style={styles.muted}>Frame limit</Text></View>
         </View>
         {!!lastQuality && <Text style={styles.quality}>{lastQuality}</Text>}
+        {specialistResults.length > 0 && (
+          <View style={styles.resultsCard}>
+            <Text style={styles.resultsTitle}>SPECIALIST EVIDENCE</Text>
+            {specialistResults.slice(-12).map((item, index) => (
+              <View key={item.observationId || item.domain + index} style={styles.resultRow}>
+                <Text style={styles.resultName}>{item.specialistId || item.domain}</Text>
+                <Text style={item.status === 'persisted' ? styles.resultStatus : styles.resultWarning}>
+                  {item.status.toUpperCase()}
+                </Text>
+                {!!item.message && <Text style={styles.resultMessage}>{item.message}</Text>}
+              </View>
+            ))}
+          </View>
+        )}
         {!!error && <Text style={styles.error}>{error}</Text>}
         {summary && <Text style={styles.success}>Capture ended: {summary.reason}. {summary.acceptedFrames} accepted from {summary.attemptedFrames} attempts.</Text>}
 
@@ -373,6 +424,13 @@ function createStyles(p: Palette) {
     stat: { flex: 1, padding: 12, backgroundColor: p.surface, borderRadius: 12, alignItems: 'center' },
     statValue: { color: p.neon, fontSize: 22, fontWeight: '900' },
     quality: { color: p.textMuted, fontSize: 12, lineHeight: 18, marginTop: 10 },
+    resultsCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14, marginTop: 12 },
+    resultsTitle: { color: p.neon, fontSize: 11, fontWeight: '900', letterSpacing: 1, marginBottom: 8 },
+    resultRow: { borderTopWidth: 1, borderTopColor: p.border, paddingVertical: 8 },
+    resultName: { color: p.text, fontWeight: '800', fontSize: 12 },
+    resultStatus: { color: p.neon, fontSize: 10, fontWeight: '900', marginTop: 3 },
+    resultWarning: { color: p.warning, fontSize: 10, fontWeight: '900', marginTop: 3 },
+    resultMessage: { color: p.textMuted, fontSize: 11, lineHeight: 16, marginTop: 3 },
     error: { color: p.danger, fontSize: 12, marginTop: 10 },
     success: { color: p.neon, fontSize: 12, lineHeight: 18, marginTop: 10 },
     primaryButton: { backgroundColor: p.neon, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 18 },
