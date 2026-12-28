@@ -26,7 +26,14 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
   headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 
+type EncryptionKeyRing = { active_key_id: string; keys: Record<string, string> };
+type ImportedKeyRing = { activeKeyId: string; keys: Map<string, CryptoKey> };
+
 function decodeBase64(value: string): Uint8Array {
+  if (typeof value !== "string" || value.length === 0 || value.length % 4 !== 0 ||
+      !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
+    throw new Error("invalid_base64");
+  }
   const binary = atob(value);
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
@@ -37,21 +44,45 @@ function encodeBase64(value: Uint8Array): string {
   }
   return btoa(binary);
 }
-function getEncryptionKey(): Promise<CryptoKey> {
-  const raw = Deno.env.get("GAIA_PRIVACY_EXPORT_ENCRYPTION_KEY_B64");
-  if (!raw) throw new Error("encryption_key_missing");
-  const bytes = decodeBase64(raw);
-  if (bytes.length !== 32) throw new Error("encryption_key_must_be_32_bytes");
-  return crypto.subtle.importKey("raw", bytes, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+async function loadEncryptionKeyRing(): Promise<ImportedKeyRing> {
+  const raw = Deno.env.get("GAIA_PRIVACY_EXPORT_ENCRYPTION_KEYRING_JSON");
+  if (!raw) throw new Error("encryption_keyring_missing");
+  let parsed: EncryptionKeyRing;
+  try { parsed = JSON.parse(raw); } catch { throw new Error("encryption_keyring_invalid_json"); }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
+      typeof parsed.active_key_id !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(parsed.active_key_id) ||
+      !parsed.keys || typeof parsed.keys !== "object" || Array.isArray(parsed.keys)) {
+    throw new Error("encryption_keyring_invalid_shape");
+  }
+  const ids = Object.keys(parsed.keys);
+  if (ids.length < 1 || ids.length > 8 || !ids.includes(parsed.active_key_id)) {
+    throw new Error("encryption_keyring_invalid_ids");
+  }
+  const keys = new Map<string, CryptoKey>();
+  for (const id of ids) {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(id) || typeof parsed.keys[id] !== "string") {
+      throw new Error("encryption_keyring_invalid_key_entry");
+    }
+    const bytes = decodeBase64(parsed.keys[id]);
+    if (bytes.length !== 32) throw new Error("encryption_key_must_be_32_bytes");
+    keys.set(id, await crypto.subtle.importKey("raw", bytes, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]));
+  }
+  return { activeKeyId: parsed.active_key_id, keys };
 }
-async function encryptPayload(payload: Uint8Array, key: CryptoKey) {
+async function encryptPayload(payload: Uint8Array, ring: ImportedKeyRing) {
+  const key = ring.keys.get(ring.activeKeyId);
+  if (!key) throw new Error("active_encryption_key_unavailable");
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv, tagLength: 128 }, key, payload);
-  return { iv: encodeBase64(iv), ciphertext: new Uint8Array(ciphertext) };
+  return { keyId: ring.activeKeyId, iv: encodeBase64(iv), ciphertext: new Uint8Array(ciphertext) };
 }
-async function decryptPayload(ciphertext: Uint8Array, ivB64: string, key: CryptoKey) {
+async function decryptPayload(ciphertext: Uint8Array, ivB64: string, keyId: string, ring: ImportedKeyRing) {
+  const key = ring.keys.get(keyId);
+  if (!key) throw new Error("encryption_key_id_unknown");
+  const iv = decodeBase64(ivB64);
+  if (iv.length !== 12 || ciphertext.length < 16) throw new Error("invalid_encrypted_payload");
   const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: decodeBase64(ivB64), tagLength: 128 }, key, ciphertext,
+    { name: "AES-GCM", iv, tagLength: 128 }, key, ciphertext,
   );
   return new Uint8Array(plaintext);
 }
@@ -159,8 +190,8 @@ Deno.serve(async (req: Request) => {
   if (!requestRow) return json({ error: "privacy_request_not_found" }, 404);
   const privacyRequest = requestRow as ExportRequest;
 
-  let key: CryptoKey;
-  try { key = await getEncryptionKey(); } catch (error) {
+  let keyRing: ImportedKeyRing;
+  try { keyRing = await loadEncryptionKeyRing(); } catch (error) {
     console.error("privacy_export_encryption_config_invalid", error instanceof Error ? error.message : "unknown");
     return json({ error: "encrypted_delivery_not_configured" }, 503);
   }
@@ -184,10 +215,11 @@ Deno.serve(async (req: Request) => {
     const expiresAt = new Date(Date.now() + EXPORT_TTL_HOURS * 60 * 60 * 1000).toISOString();
     const plaintext = new TextEncoder().encode(JSON.stringify(payload));
     if (plaintext.byteLength > MAX_EXPORT_BYTES) return json({ error: "export_size_limit_exceeded" }, 413);
-    const encrypted = await encryptPayload(plaintext, key);
+    const encrypted = await encryptPayload(plaintext, keyRing);
     const envelope = new TextEncoder().encode(JSON.stringify({
-      envelope_version: 1,
+      envelope_version: 2,
       algorithm: "AES-256-GCM",
+      key_id: encrypted.keyId,
       iv: encrypted.iv,
       ciphertext: encodeBase64(encrypted.ciphertext),
     }));
@@ -208,6 +240,7 @@ Deno.serve(async (req: Request) => {
         bucket: BUCKET,
         object_path: objectPath,
         algorithm: "AES-256-GCM",
+        key_id: encrypted.keyId,
         expires_at: expiresAt,
         manifest_id: manifest.manifest_id,
         manifest_version: manifest.version,
@@ -236,6 +269,7 @@ Deno.serve(async (req: Request) => {
       artifact.manifest_id !== manifest.manifest_id ||
       artifact.manifest_version !== manifest.version ||
       artifact.algorithm !== "AES-256-GCM" ||
+      typeof artifact.key_id !== "string" ||
       typeof artifact.expires_at !== "string") {
     return json({ error: "export_artifact_unavailable" }, 404);
   }
@@ -250,11 +284,12 @@ Deno.serve(async (req: Request) => {
   }
   try {
     const envelope = JSON.parse(await file.text());
-    if (envelope.envelope_version !== 1 || envelope.algorithm !== "AES-256-GCM" ||
+    if (envelope.envelope_version !== 2 || envelope.algorithm !== "AES-256-GCM" ||
+        typeof envelope.key_id !== "string" || envelope.key_id !== artifact.key_id ||
         typeof envelope.iv !== "string" || typeof envelope.ciphertext !== "string") {
       throw new Error("invalid_envelope");
     }
-    const plaintext = await decryptPayload(decodeBase64(envelope.ciphertext), envelope.iv, key);
+    const plaintext = await decryptPayload(decodeBase64(envelope.ciphertext), envelope.iv, envelope.key_id, keyRing);
     return new Response(plaintext, {
       status: 200,
       headers: {
