@@ -58,6 +58,7 @@ export default function VideoScanScreen() {
   const [captureConsent, setCaptureConsent] = useState(false);
   const [locationConsent, setLocationConsent] = useState(false);
   const [captureFocus, setCaptureFocus] = useState<'vegetation' | 'soil_surface'>('vegetation');
+  const [selectedGrowthStage, setSelectedGrowthStage] = useState('unknown');
   const [scanning, setScanning] = useState(false);
   const [cameraEnabled, setCameraEnabled] = useState(false);
   const [preparing, setPreparing] = useState(false);
@@ -184,7 +185,7 @@ export default function VideoScanScreen() {
       const created = await createFieldCase({
         farmId,
         sessionId: uuid(),
-        cropContext: {},
+        cropContext: { growthStage: selectedGrowthStage, growthStageSource: 'farmer_reported' },
         captureConsentGranted: true,
         captureConsentVersion: CONSENT_VERSION,
         location: locationConsentSnapshot,
@@ -293,6 +294,7 @@ export default function VideoScanScreen() {
               farmId,
               sessionId: created.session_id,
               focus: captureFocus,
+              growthStage: selectedGrowthStage === 'unknown' ? null : selectedGrowthStage,
               evidence: {
                 id: evidenceId,
                 modality: 'video_frame',
@@ -417,7 +419,29 @@ export default function VideoScanScreen() {
           SoilID runs only on soil-surface frames. Plant frames are routed to CropID, WeedID and PestID. SoilID does not measure laboratory soil properties.
         </Text>
 
-        <Text style={styles.sectionTitle}>4. Spatial sampling</Text>
+        <Text style={styles.sectionTitle}>4. Crop growth stage</Text>
+        <View style={styles.consentCard}>
+          <Text style={styles.note}>Record the dominant crop growth stage for this inspection. This is farmer-reported context, not an AI-verified phenology measurement. Select Unknown when the stage is mixed or uncertain.</Text>
+          <View style={styles.focusRow}>
+            {[
+              ['unknown', 'Unknown'],
+              ['seedling', 'Seedling'],
+              ['vegetative', 'Vegetative'],
+              ['flowering', 'Flowering'],
+              ['fruiting_grain_fill', 'Fruiting / grain fill'],
+              ['maturity', 'Maturity'],
+            ].map(([value, label]) => (
+              <Pressable key={value} disabled={scanning || preparing}
+                onPress={() => setSelectedGrowthStage(value)}
+                style={[styles.focusButton, selectedGrowthStage === value && styles.focusSelected]}>
+                <Text style={styles.focusText}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Text style={styles.note}>Unknown-stage inspections remain available for diagnosis but are excluded from stage-controlled longitudinal comparisons.</Text>
+        </View>
+
+        <Text style={styles.sectionTitle}>5. Spatial sampling</Text>
         <View style={styles.consentCard}>
           <Text style={styles.note}>Farm sectors are assigned only when the selected farm has a verified GeoJSON boundary and a fresh GPS fix accurate to 30 m or better. GPS uncertainty touching the boundary is left unassigned.</Text>
           <Text style={styles.muted}>North-west: {zoneCounts.north_west ?? 0} · North-east: {zoneCounts.north_east ?? 0}</Text>
@@ -429,7 +453,7 @@ export default function VideoScanScreen() {
           <Text style={styles.note}>Station IDs are stable only while the verified boundary geometry and protocol remain unchanged. A GPS frame is matched only within 25 m with accuracy of 15 m or better. Unmatched evidence is retained but excluded from station-to-station comparisons.</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>5. Capture</Text>
+        <Text style={styles.sectionTitle}>6. Capture</Text>
         {cameraEnabled || cameraPermission?.granted ? (
           <View style={styles.cameraWrap}>
             <CameraView ref={cameraRef} style={styles.camera} facing="back" />
