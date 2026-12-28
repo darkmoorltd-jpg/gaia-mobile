@@ -15,29 +15,36 @@ export default function DriverEarnings() {
   const [expenses, setExpenses] = useState<any[]>([]);
   const [profile, setProfile] = useState<any>(null);
   const [busy, setBusy] = useState(true);
+  const [availableBalance, setAvailableBalance] = useState(0);
 
   const load = useCallback(async () => {
     if (!user) return;
     setBusy(true);
     
-    const [tripRes, expRes, profRes] = await Promise.all([
-      supabase.from('batch_movements').select('*, batches(batch_code, crop_name)').eq('driver_id', user.id).in('status', ['delivered', 'received']).order('arrived_at', { ascending: false }),
+    const [tripRes, expRes, profRes, balanceRes] = await Promise.all([
+      supabase.from('batch_movements').select('*, batches(batch_code, crop_name)').eq('driver_id', user.id).eq('status', 'received').order('arrived_at', { ascending: false }),
       supabase.from('trip_expenses').select('*').eq('driver_id', user.id),
-      supabase.from('driver_profiles').select('average_rating, total_ratings, completed_trips').eq('user_id', user.id).single()
+      supabase.from('driver_profiles').select('average_rating, total_ratings, completed_trips').eq('user_id', user.id).single(),
+      supabase.rpc('driver_wallet_balance')
     ]);
 
     if (tripRes.data) setTrips(tripRes.data);
     if (expRes.data) setExpenses(expRes.data);
     if (profRes.data) setProfile(profRes.data);
+    if (!balanceRes.error) setAvailableBalance(Number(balanceRes.data) || 0);
     setBusy(false);
   }, [user]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const totalGross = trips.reduce((sum, t) => sum + Number(t.delivery_fee || 0), 0);
-  const totalCommission = trips.reduce((sum, t) => sum + Number(t.gaia_commission || 0), 0);
-  const totalExpenses = expenses.reduce((sum, e) => sum + Number(e.amount_naira || 0), 0);
-  const totalNet = totalGross - totalCommission - totalExpenses;
+  const verifiedTrips = trips.filter((t: any) => t.custody_integrity_status === 'receipt_verified');
+  const heldTrips = trips.filter((t: any) => t.custody_integrity_status === 'reconciliation_required');
+  const verifiedIds = new Set(verifiedTrips.map((t: any) => t.id));
+  const verifiedExpenses = expenses.filter((e: any) => verifiedIds.has(e.movement_id));
+  const totalGross = verifiedTrips.reduce((sum, t) => sum + Number(t.delivery_fee || 0), 0);
+  const totalCommission = verifiedTrips.reduce((sum, t) => sum + Number(t.gaia_commission || 0), 0);
+  const totalExpenses = verifiedExpenses.reduce((sum, e) => sum + Number(e.amount_naira || 0), 0);
+  const verifiedNet = totalGross - totalCommission - totalExpenses;
 
   return (
     <View style={styles.container}>
@@ -59,32 +66,34 @@ export default function DriverEarnings() {
         ) : null}
 
         <View style={styles.walletCard}>
-          <Text style={styles.walletLabel}>NET EARNINGS</Text>
-          <Text style={styles.walletBal}>₦{totalNet.toLocaleString()}</Text>
-          <Text style={styles.walletSub}>Gross: ₦{totalGross.toLocaleString()} · Commission: -₦{totalCommission.toLocaleString()} · Expenses: -₦{totalExpenses.toLocaleString()}</Text>
-          
-          <Pressable style={styles.withdrawBtn} onPress={() => router.push('/driver-withdraw' as any)}>
+          <Text style={styles.walletLabel}>AVAILABLE WALLET BALANCE</Text>
+          <Text style={styles.walletBal}>₦{availableBalance.toLocaleString('en-NG')}</Text>
+          <Text style={styles.walletSub}>Ledger-confirmed funds only. Pending withdrawals and unresolved custody discrepancies are not withdrawable.</Text>
+          <Pressable style={[styles.withdrawBtn, availableBalance < 5000 && { opacity: 0.45 }]} disabled={availableBalance < 5000} onPress={() => router.push('/driver-withdraw' as any)}>
             <Text style={styles.withdrawTxt}>REQUEST WITHDRAWAL</Text>
           </Pressable>
         </View>
 
-        <Text style={styles.sectionLabel}>COMPLETED TRIPS</Text>
+        <Text style={styles.sectionLabel}>VERIFIED RECEIVED SHIPMENTS</Text>
+        <Text style={styles.meta}>Net received value: ₦{verifiedNet.toLocaleString('en-NG')} · {heldTrips.length} shipment(s) held for reconciliation</Text>
         {busy ? <ActivityIndicator color={palette.neon} /> : null}
         {trips.length === 0 && !busy ? <Text style={styles.empty}>No completed trips yet.</Text> : null}
 
         {trips.map((t) => {
           const tripExp = expenses.filter(e => e.movement_id === t.id).reduce((s, e) => s + Number(e.amount_naira), 0);
-          const net = Number(t.delivery_fee || 0) - Number(t.gaia_commission || 0) - tripExp;
+          const verified = t.custody_integrity_status === 'receipt_verified';
+          const net = verified ? Number(t.delivery_fee || 0) - Number(t.gaia_commission || 0) - tripExp : 0;
           return (
             <View key={t.id} style={styles.tripCard}>
               <View style={styles.row}>
                 <Text style={styles.batchCode}>{t.batches?.batch_code}</Text>
-                <Text style={styles.amount}>+₦{net.toLocaleString()}</Text>
+                <Text style={[styles.amount, !verified && { color: '#ffb300' }]}>{verified ? '+₦' + net.toLocaleString() : 'ON HOLD'}</Text>
               </View>
               <Text style={styles.meta}>{t.batches?.crop_name}</Text>
               <Text style={styles.meta}>{t.arrived_at ? new Date(t.arrived_at).toLocaleDateString() : 'N/A'}</Text>
               {tripExp > 0 ? <Text style={styles.loss}>Expenses: ₦{tripExp.toLocaleString()}</Text> : null}
               {t.loss_kg > 0 ? <Text style={styles.loss}>Cargo Loss: {t.loss_kg}kg</Text> : null}
+              {!verified ? <Text style={styles.loss}>Custody status: {t.custody_integrity_status || 'unverified'} · payout blocked pending reconciliation</Text> : null}
             </View>
           );
         })}
