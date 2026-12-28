@@ -169,6 +169,18 @@ export default function ResearchEvaluationCentre() {
       </View>)}
     </View>}
 
+    {snapshot?.role==='research_admin'&&<View style={styles.card}>
+      <Text style={styles.heading}>Calibration reliability review</Text>
+      {(snapshot?.pending_calibrations||[]).length===0?<Text style={styles.muted}>No calibration profiles awaiting review.</Text>:(snapshot.pending_calibrations||[]).map((p:any)=><View key={p.id} style={styles.run}>
+        <Text style={styles.setName}>{p.domain} · {p.engine_version}</Text>
+        <Text style={styles.muted}>Brier {pct(p.brier_score)} · ECE {pct(p.ece)} · Holdout {p.holdout_observations}</Text>
+        <View style={styles.chips}>
+          <Pressable disabled={busy} onPress={()=>reviewCalibration(p.id,'approve')} style={styles.button}><Text style={styles.buttonText}>Approve</Text></Pressable>
+          <Pressable disabled={busy} onPress={()=>reviewCalibration(p.id,'reject')} style={[styles.button,{backgroundColor:palette.danger}]}><Text style={styles.buttonText}>Reject</Text></Pressable>
+        </View>
+      </View>)}
+    </View>}
+
     {snapshot?.role!=='research_admin'&&<View style={styles.card}>
       <Text style={styles.heading}>Create benchmark set</Text>
       <TextInput value={setName} onChangeText={setSetName} placeholder="Benchmark name" placeholderTextColor={palette.textMuted} style={styles.input}/>
@@ -190,6 +202,15 @@ export default function ResearchEvaluationCentre() {
         <TextInput value={rationale} onChangeText={setRationale} placeholder="Why these chunks are relevant; scope and adjudication rationale (20+ chars)" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
         <Pressable disabled={busy||selected.status!=='draft'} onPress={addCase} style={[styles.button,selected.status!=='draft'&&styles.disabled]}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Submit case for independent review</Text>}</Pressable>
       </>}
+    </View>
+    <View style={styles.card}>
+      <Text style={styles.heading}>Calibration profiles</Text>
+      <Text style={styles.muted}>Semantic similarity is mapped to observed relevance using training cases; Brier score and ECE are measured on held-out cases. Profiles require independent approval before use.</Text>
+      {(snapshot?.calibration_profiles||[]).length===0?<Text style={styles.muted}>No calibration candidates yet. Build one from at least 40 approved benchmark cases.</Text>:(snapshot.calibration_profiles||[]).map((p:any)=><View key={p.id} style={styles.run}>
+        <Text style={styles.setName}>{p.domain} · {p.status.toUpperCase()}</Text>
+        <Text style={styles.muted}>Brier {pct(p.brier_score)} · ECE {pct(p.ece)} · Train {p.training_observations} · Holdout {p.holdout_observations}</Text>
+        {snapshot?.role==='research_admin'&&p.status==='approved'&&<Pressable disabled={busy} onPress={()=>activateCalibration(p.id)} style={styles.button}><Text style={styles.buttonText}>Activate calibrated relevance profile</Text></Pressable>}
+      </View>)}
     </View>
     <View style={styles.card}>
       <Text style={styles.heading}>Evaluation history</Text>
