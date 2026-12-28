@@ -38,7 +38,7 @@ The value is stored in `gaia_field_cases.crop_context` as farmer-reported contex
 
 The comparison service reads existing RLS-protected tables:
 - `gaia_field_cases`: farm, status and crop-stage context.
-- `gaia_specialist_observations`: domain, specialist, exact model version, candidate predictions, evidence IDs and observation timestamp.
+- `gaia_specialist_observations`: domain, specialist, exact model identifier, candidate predictions, evidence IDs and observation timestamp.
 - `gaia_field_evidence`: capture quality JSON containing the Gate 3.5.2 station match.
 
 No schema migration or new public storage surface is required. Reads use the signed-in Supabase session and existing RLS policies. Evidence images are not downloaded or made public.
@@ -49,7 +49,7 @@ The new **Comparable station trends** section reports:
 - Candidate identity and domain.
 - Fixed station ID.
 - Crop growth stage.
-- Exact specialist model version.
+- Exact stored specialist model identifier.
 - Number of distinct comparable inspections.
 - First and latest observation dates.
 - Whether a candidate was repeated at the same station or only recorded once.
@@ -61,17 +61,21 @@ The previous recurrence section is explicitly labelled as unstratified recorded 
 The engine tracks records excluded because of:
 - Incomplete or failed inspections.
 - Missing/unknown crop stage.
-- Missing specialist model version.
+- Missing stored specialist model identifier.
 - No matched station evidence.
 - Unsupported observation status (including non-detection and failed inference).
 
 A non-detection or failed inference is not interpreted as biological resolution. Multiple frames from one inspection are deduplicated to one distinct inspection in the trend count.
 
-## Model provenance limitation\n\nThe mobile comparison engine separates observations by the exact `specialist_version` value stored in the ledger. This is only as strong as the API contract supplying that value. Current adapter values include endpoint aliases and model labels; they are not guaranteed immutable artifact hashes. Thus this gate is model-identifier-aware, but not yet fully model-build-aware. Do not describe its comparisons as immune to silent model updates. The next backend hardening must expose an immutable build/revision or artifact digest per specialist inference and persist it in `specialist_version`.\n\n## Scientific and operational limits
+## Model provenance limitation
+
+The mobile comparison engine separates observations by the exact `specialist_version` value stored in the ledger. This is only as strong as the API contract supplying that value. Current adapter values include endpoint aliases and model labels; they are not guaranteed immutable artifact hashes. Thus this gate is model-identifier-aware, but not yet fully model-build-aware. Do not describe its comparisons as immune to silent model updates. The next backend hardening must expose an immutable build/revision or artifact digest per specialist inference and persist it in `specialist_version`.
+
+## Scientific and operational limits
 
 - Repeated candidate observations at a fixed station are not disease incidence, pest density, weed cover, severity, yield, or farm-wide prevalence.
-- Matching station, stage and model version reduces some confounding; it does not control cultivar, management, weather, camera distance/angle, observer behaviour or all biological variation.
-- Model-version changes are separated, not normalized. Cross-version trends are withheld.
+- Matching station, stage and model identifier reduces some confounding; it does not control cultivar, management, weather, camera distance/angle, observer behaviour or all biological variation.
+- Different model identifiers are separated, not normalized. Cross-version trends are withheld.
 - Confidence values are not compared as severity or biological improvement.
 - Farmer-reported stage can be wrong or mixed; it is a context field, not a measured BBCH scale or crop phenology classifier.
 - Candidate absence in a later sampled frame does not prove resolution.
@@ -81,7 +85,7 @@ A non-detection or failed inference is not interpreted as biological resolution.
 
 Added `tests/farmLongitudinalComparison.test.mts` and `npm run test:longitudinal-comparison`. The mobile validation workflow runs this test with the existing UAIA spatial and farm-twin tests.
 
-Coverage includes exact-match grouping, stage separation, model-version separation, boundary-signature changes, missing stage/version, unmatched station, incomplete inspection, unsupported status, multi-frame deduplication and no health-score generation.
+Coverage includes exact-match grouping, stage separation, model-identifier separation, boundary-signature changes, missing stage/version, unmatched station, incomplete inspection, unsupported status, multi-frame deduplication and no health-score generation.
 
 ## Remaining validation
 
