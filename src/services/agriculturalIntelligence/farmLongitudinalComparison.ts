@@ -121,7 +121,7 @@ export function buildComparableStationTrends(
       excluded.incomplete_inspections++;
       continue;
     }
-    const cropStage = parseStage(fieldCase.crop_context);
+    const cropStage = observation.domain === 'soil' ? 'not_applicable' : parseStage(fieldCase.crop_context);
     if (!cropStage) { excluded.missing_growth_stage++; continue; }
     const modelVersion = observation.specialist_version?.trim();
     if (!modelVersion) { excluded.missing_model_version++; continue; }
@@ -200,11 +200,15 @@ async function fetchObservations(caseIds: string[]): Promise<LongitudinalObserva
   const all: LongitudinalObservation[] = [];
   for (let offset = 0; offset < caseIds.length; offset += 100) {
     const batch = caseIds.slice(offset, offset + 100);
-    const { data, error } = await supabase.from('gaia_specialist_observations')
-      .select('id,case_id,domain,specialist_id,specialist_version,status,predictions,evidence_ids,observed_at')
-      .in('case_id', batch);
-    if (error) throw error;
-    all.push(...((data ?? []) as LongitudinalObservation[]));
+    for (let from = 0;; from += 500) {
+      const { data, error } = await supabase.from('gaia_specialist_observations')
+        .select('id,case_id,domain,specialist_id,specialist_version,status,predictions,evidence_ids,observed_at')
+        .in('case_id', batch).order('observed_at', { ascending: true }).range(from, from + 499);
+      if (error) throw error;
+      const page = (data ?? []) as LongitudinalObservation[];
+      all.push(...page);
+      if (page.length < 500) break;
+    }
   }
   return all;
 }
@@ -212,10 +216,14 @@ async function fetchEvidence(evidenceIds: string[]): Promise<LongitudinalEvidenc
   const all: LongitudinalEvidence[] = [];
   for (let offset = 0; offset < evidenceIds.length; offset += 100) {
     const batch = evidenceIds.slice(offset, offset + 100);
-    const { data, error } = await supabase.from('gaia_field_evidence')
-      .select('id,case_id,captured_at,quality').in('id', batch);
-    if (error) throw error;
-    all.push(...((data ?? []) as LongitudinalEvidence[]));
+    for (let from = 0;; from += 500) {
+      const { data, error } = await supabase.from('gaia_field_evidence')
+        .select('id,case_id,captured_at,quality').in('id', batch).range(from, from + 499);
+      if (error) throw error;
+      const page = (data ?? []) as LongitudinalEvidence[];
+      all.push(...page);
+      if (page.length < 500) break;
+    }
   }
   return all;
 }
@@ -226,11 +234,16 @@ export async function getFarmLongitudinalComparisons(farmId: string): Promise<Lo
   const { data: auth, error: authError } = await supabase.auth.getSession();
   if (authError) throw authError;
   if (!auth.session?.user?.id) throw new Error('Sign in to compare farm inspections.');
-  const { data: caseRows, error: caseError } = await supabase.from('gaia_field_cases')
-    .select('id,farm_id,status,crop_context,created_at').eq('farm_id', farmId)
-    .order('created_at', { ascending: true });
-  if (caseError) throw caseError;
-  const cases = (caseRows ?? []) as LongitudinalCase[];
+  const cases: LongitudinalCase[] = [];
+  for (let from = 0;; from += 500) {
+    const { data: caseRows, error: caseError } = await supabase.from('gaia_field_cases')
+      .select('id,farm_id,status,crop_context,created_at').eq('farm_id', farmId)
+      .order('created_at', { ascending: true }).range(from, from + 499);
+    if (caseError) throw caseError;
+    const page = (caseRows ?? []) as LongitudinalCase[];
+    cases.push(...page);
+    if (page.length < 500) break;
+  }
   if (!cases.length) return buildComparableStationTrends([], [], []);
   const caseIds = cases.map((row) => row.id);
   const observations = await fetchObservations(caseIds);
