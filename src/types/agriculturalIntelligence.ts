@@ -68,7 +68,7 @@ export interface SpecialistObservation {
   specialistVersion?: string | null;
   modelProvenance?: SpecialistModelProvenance | null;
   inferenceReceipt?: string | null;
-  inferenceResult?: Record<string, unknown> | null;
+  inferenceResult?: string | null;
   status: EvidenceStatus;
   predictions: SpecialistPrediction[];
   evidenceIds: string[];
