@@ -1,7 +1,7 @@
 # GAIA v16.5.8 — Full-Duplex Acoustic Loopback Instrumentation
 
 ## Scope
-This milestone adds native monotonic capture/playback timeline metadata and a deterministic JS evaluator for full-duplex loopback sessions. The native engine already exposes independent capture and playback start/stop operations; callers must start capture before playback and keep both active during the test.
+This milestone adds native monotonic capture/playback timeline metadata, a live full-duplex Device Lab route at `/vad-loopback`, and deterministic JS integrity primitives. The route starts microphone capture before speaker playback, consumes native microphone PCM events, resamples the captured stream to 16 kHz, and feeds those live frames into ONNX. The native engine already exposes independent capture and playback start/stop operations; callers must start capture before playback and keep both active during the test.
 
 ## Capture contract
 Each `onAudioFrame` event now includes:
@@ -31,4 +31,4 @@ Use synthetic or licensed non-personal fixtures. Do not persist raw microphone P
 6. Report FAR/FRR by condition, p50/p95 inference latency, and real-time factor separately for Android and iOS.
 
 ## Limitations
-This commit instruments the native full-duplex streams and supplies deterministic timeline/PCM integrity primitives. It does not claim a validated acoustic echo detector, a measured AEC performance result, or physical-device pass. Microphone sample-rate conversion and hardware-specific acoustic calibration must be validated on devices before production authority is granted.
+The Device Lab exports per-frame VAD probabilities from live microphone PCM and timing metadata; raw microphone PCM is not persisted. The resampler and native event timeline have automated integrity tests. This commit does not claim a validated acoustic echo detector, a measured AEC performance result, or physical-device pass. Native compilation, actual route behavior, microphone sample-rate conversion quality, clock drift, playback scheduling, and hardware-specific acoustic calibration still require Android/iOS device validation before production authority is granted.
