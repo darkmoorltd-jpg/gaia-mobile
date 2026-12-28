@@ -123,11 +123,13 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
         resolve();
       };
       activeServerFinish = finish;
-      setTimeout(finish, Math.ceil((bytes.length / 2 / 24000) * 1000) + 1500);
+      setTimeout(() => { finish(); void GaiaAudioEngine.stopPlayback(); }, Math.ceil((bytes.length / 2 / 24000) * 1000) + 1500);
     });
     return true;
   } catch (e) {
     if (requestTimeout) clearTimeout(requestTimeout);
+    try { await GaiaAudioEngine.stopPlayback(); } catch {}
+    nativePlaybackActive = false;
     return false;
   }
 }
