@@ -1,105 +1,138 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { supabase } from 'src/api/supabase';
 
+type PublicTrace = {
+  ok: boolean;
+  error?: string;
+  product?: {
+    product_name?: string | null;
+    sku?: string | null;
+    unit_code?: string | null;
+    quantity?: number | null;
+    unit_of_measure?: string | null;
+    status?: string | null;
+    packed_at?: string | null;
+    sold_at?: string | null;
+  };
+  source?: {
+    batch_code?: string | null;
+    crop_name?: string | null;
+    harvest_date?: string | null;
+    quality_grade?: string | null;
+    farm_boundary_approved?: boolean;
+  };
+  events?: Array<{
+    event_type: string;
+    occurred_at: string;
+    quantity_kg?: number | null;
+    location?: { name?: string | null; state?: string | null; lga?: string | null } | null;
+  }>;
+  notice?: string;
+};
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 export default function TraceBatch() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ token?: string | string[] }>();
   const { palette } = useTheme();
   const styles = createStyles(palette);
+  const routeToken = Array.isArray(params.token) ? params.token[0] : params.token;
 
-  const [code, setCode] = useState('');
+  const [token, setToken] = useState(routeToken || '');
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<any | null>(null);
+  const [result, setResult] = useState<PublicTrace | null>(null);
 
-  const trace = async () => {
-    if (!code.trim()) return;
-    setBusy(true);
-    setResult(null);
-
-    // 1. Fetch batch
-    const { data: batch, error } = await supabase
-      .from('batches')
-      .select('*, batch_events(*), gaia_supply_chain_events(*)')
-      .eq('batch_code', code.trim().toUpperCase())
-      .maybeSingle();
-
-    if (error || !batch) {
-      Alert.alert('Not Found', 'No batch found with that code.');
-      setBusy(false);
+  const trace = useCallback(async (value = token) => {
+    const normalized = value.trim();
+    if (!UUID_RE.test(normalized)) {
+      Alert.alert('Invalid QR token', 'Enter the complete GAIA product QR token.');
       return;
     }
 
-    // Fetch the registered farm origin without exposing farmer identity on the trace screen.
-    let sourceFarm = null;
-    if (batch.source_farm_id) {
-      const { data: farm } = await supabase
-        .from('farmer_farms')
-        .select('name, boundary_status, polygon_area_hectares')
-        .eq('id', batch.source_farm_id)
-        .maybeSingle();
-      sourceFarm = farm;
+    setBusy(true);
+    setResult(null);
+    try {
+      const { data, error } = await supabase.rpc('gaia_public_consumer_trace', {
+        p_public_token: normalized,
+      });
+      if (error) throw error;
+      const payload = data as PublicTrace;
+      if (!payload?.ok) {
+        Alert.alert('Product not found', 'This QR token is invalid, revoked, or not registered.');
+        return;
+      }
+      setResult(payload);
+    } catch (error: any) {
+      Alert.alert('Trace unavailable', error?.message || 'Could not retrieve the public trace record.');
+    } finally {
+      setBusy(false);
     }
+  }, [token]);
 
-    const { data: movements } = await supabase
-      .from('batch_movements')
-      .select('id, from_location, to_location, origin_location, destination_location, quantity_kg, receiver_weight_kg, loss_kg, status, dispatched_at, arrived_at, received_at')
-      .eq('batch_id', batch.id)
-      .order('dispatched_at', { ascending: false });
+  useEffect(() => {
+    if (routeToken && UUID_RE.test(routeToken)) {
+      setToken(routeToken);
+      void trace(routeToken);
+    }
+  }, [routeToken, trace]);
 
-    setResult({ ...batch, sourceFarm, movements: movements || [] });
-    setBusy(false);
-  };
+  const product = result?.product;
+  const source = result?.source;
 
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
-        <Text style={styles.title}>Trace a Batch</Text>
-        <Text style={styles.sub}>Enter a GAIA batch code to verify origin.</Text>
+        <Text style={styles.title}>Product Trace</Text>
+        <Text style={styles.sub}>Scan or enter the unique token printed in the GAIA product QR code.</Text>
 
-        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 24 }}>
+        <View style={styles.lookupRow}>
           <TextInput
-            value={code}
-            onChangeText={setCode}
-            placeholder="e.g. GAI-2025-CO-0001"
+            value={token}
+            onChangeText={setToken}
+            placeholder="GAIA public QR token"
             placeholderTextColor={palette.textDim}
             style={[styles.input, { flex: 1 }]}
-            autoCapitalize="characters"
+            autoCapitalize="none"
+            autoCorrect={false}
           />
-          <Pressable onPress={trace} disabled={busy} style={styles.btn}>
+          <Pressable onPress={() => void trace()} disabled={busy} style={styles.btn}>
             {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnTxt}>TRACE</Text>}
           </Pressable>
         </View>
 
-        {result ? (
+        {result && product && source ? (
           <View style={styles.resultBox}>
-            <Text style={styles.badge}>TRACEABILITY RECORD · NOT AN AUTHENTICITY CERTIFICATE</Text>
-            <Text style={styles.batchCode}>{result.batch_code}</Text>
-            <Text style={styles.cropName}>{result.quantity_kg}kg of {result.crop_name}</Text>
-            
-            <Text style={styles.sectionLabel}>ORIGIN RECORD</Text>
-            <Text style={styles.detail}>{result.sourceFarm?.name || 'No registered farm linked to this batch'}</Text>
-            <Text style={styles.detail}>Origin link: {result.source_farm_id ? 'Registered farm record linked' : 'Unlinked — origin not established'}</Text>
-            {result.sourceFarm?.boundary_status ? <Text style={styles.detail}>Farm boundary review: {String(result.sourceFarm.boundary_status).replace(/_/g, ' ')}</Text> : null}
-            {result.sourceFarm?.polygon_area_hectares ? <Text style={styles.detail}>Recorded area: {Number(result.sourceFarm.polygon_area_hectares).toFixed(2)} ha</Text> : null}
+            <Text style={styles.badge}>PUBLIC TRACE RECORD · NOT AN AUTHENTICITY CERTIFICATE</Text>
+            <Text style={styles.batchCode}>{product.product_name || source.crop_name || 'Agricultural product'}</Text>
+            <Text style={styles.cropName}>{product.quantity ?? '—'} {product.unit_of_measure || 'units'} · {product.status || 'status unavailable'}</Text>
 
-            <Text style={styles.sectionLabel}>SUPPLY-CHAIN EVENT LEDGER</Text>
-            {[...(result.gaia_supply_chain_events || []), ...(result.batch_events || [])]
-              .sort((a: any, b: any) => new Date(a.occurred_at || a.created_at).getTime() - new Date(b.occurred_at || b.created_at).getTime())
-              .map((e: any, i: number) => (
-              <View key={i} style={styles.timelineRow}>
+            <Text style={styles.sectionLabel}>SOURCE BATCH</Text>
+            <Text style={styles.detail}>Batch: {source.batch_code || 'Not recorded'}</Text>
+            <Text style={styles.detail}>Crop: {source.crop_name || 'Not recorded'}</Text>
+            <Text style={styles.detail}>Harvest date: {source.harvest_date || 'Not recorded'}</Text>
+            <Text style={styles.detail}>Quality grade: {source.quality_grade || 'Not recorded'}</Text>
+            <Text style={styles.detail}>Farm boundary: {source.farm_boundary_approved ? 'Ministry-approved record linked' : 'Not verified in the farm register'}</Text>
+            {product.packed_at ? <Text style={styles.detail}>Packed: {new Date(product.packed_at).toLocaleString()}</Text> : null}
+            {product.sold_at ? <Text style={styles.detail}>Sold: {new Date(product.sold_at).toLocaleString()}</Text> : null}
+
+            <Text style={styles.sectionLabel}>PUBLIC CUSTODY EVENTS</Text>
+            {(result.events || []).length ? (result.events || []).map((event, index) => (
+              <View key={index} style={styles.timelineRow}>
                 <View style={styles.dot} />
-                <View>
-                  <Text style={styles.eventType}>{e.event_type.toUpperCase()}</Text>
-                  <Text style={styles.eventNotes}>{e.notes || e.metadata?.crop_name || 'Recorded supply-chain event'}</Text>
-                  <Text style={styles.eventDate}>{new Date(e.occurred_at || e.created_at).toLocaleString()}</Text>
-                  {e.quantity_kg != null ? <Text style={styles.eventDate}>Quantity: {Number(e.quantity_kg).toLocaleString()} kg</Text> : null}
-                  {e.event_hash ? <Text style={styles.eventDate}>Record fingerprint: {String(e.event_hash).slice(0, 16)}…</Text> : null}
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.eventType}>{String(event.event_type || 'EVENT').replace(/_/g, ' ').toUpperCase()}</Text>
+                  <Text style={styles.eventDate}>{event.occurred_at ? new Date(event.occurred_at).toLocaleString() : 'Time not recorded'}</Text>
+                  {event.location ? <Text style={styles.eventNotes}>{[event.location.name, event.location.lga, event.location.state].filter(Boolean).join(', ')}</Text> : null}
+                  {event.quantity_kg != null ? <Text style={styles.eventDate}>Recorded quantity: {Number(event.quantity_kg).toLocaleString()} kg</Text> : null}
                 </View>
               </View>
-            ))}
+            )) : <Text style={styles.detail}>No consumer-visible custody events have been published for this batch.</Text>}
+            <Text style={styles.notice}>{result.notice}</Text>
           </View>
         ) : null}
       </ScrollView>
@@ -113,18 +146,20 @@ const createStyles = (p: any) => StyleSheet.create({
   back: { fontSize: 11, fontWeight: '800', color: p.textMuted, marginBottom: 12 },
   title: { fontSize: 26, fontWeight: '900', color: p.text },
   sub: { fontSize: 13, color: p.textMuted, marginTop: 4, marginBottom: 20 },
+  lookupRow: { flexDirection: 'row', gap: 8, marginBottom: 24 },
   input: { backgroundColor: p.surface, padding: 16, borderRadius: 12, color: p.text, borderWidth: 1, borderColor: p.border },
   btn: { backgroundColor: p.neon, paddingHorizontal: 20, borderRadius: 12, justifyContent: 'center' },
   btnTxt: { fontSize: 12, fontWeight: '900', color: p.obsidian, letterSpacing: 1 },
   resultBox: { backgroundColor: p.surface, padding: 20, borderRadius: 16, borderWidth: 1, borderColor: p.neon },
-  badge: { color: p.neon, fontSize: 12, fontWeight: '900', letterSpacing: 1, marginBottom: 12 },
-  batchCode: { fontSize: 22, fontWeight: '900', color: p.text, fontFamily: 'monospace' },
-  cropName: { fontSize: 16, color: p.textMuted, marginTop: 4, marginBottom: 20 },
+  badge: { color: p.neon, fontSize: 11, fontWeight: '900', letterSpacing: 1, marginBottom: 12 },
+  batchCode: { fontSize: 22, fontWeight: '900', color: p.text },
+  cropName: { fontSize: 15, color: p.textMuted, marginTop: 4, marginBottom: 12 },
   sectionLabel: { fontSize: 10, fontWeight: '900', color: p.neon, letterSpacing: 1.5, marginTop: 20, marginBottom: 8 },
-  detail: { fontSize: 14, color: p.text, marginBottom: 4 },
+  detail: { fontSize: 13, color: p.text, marginBottom: 5 },
   timelineRow: { flexDirection: 'row', gap: 12, marginBottom: 16 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: p.neon, marginTop: 4 },
   eventType: { fontSize: 12, fontWeight: '900', color: p.text },
-  eventNotes: { fontSize: 13, color: p.textMuted, marginTop: 2 },
+  eventNotes: { fontSize: 12, color: p.textMuted, marginTop: 3 },
   eventDate: { fontSize: 10, color: p.textDim, marginTop: 4 },
+  notice: { color: p.textDim, fontSize: 11, lineHeight: 16, marginTop: 18 },
 });
