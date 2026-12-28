@@ -41,7 +41,7 @@ export function summarizeAecTrials(trials: AecTrialMeasurement[]): AecTrialSumma
 export type NativeGaiaAudioEngine = {
   getCapabilities(): Promise<Record<string, unknown>>;
   getCaptureSourceCapabilities(): Promise<Record<string, unknown>>;
-  evaluateAecTrial(referenceData: string, microphoneBeforeAecData: string, microphoneAfterAecData: string, sampleRate: number, maxDelayMs: number, farEndOnly: boolean, captureTimestampValid: boolean, renderTimestampValid: boolean, routeStable: boolean, clipped: boolean, droppedFrames: number): Promise<AecTrialMeasurement>;
+  evaluateAecTrial(args: { referenceData: string; microphoneBeforeAecData: string; microphoneAfterAecData: string; sampleRate: number; maxDelayMs: number; farEndOnly: boolean; captureTimestampValid: boolean; renderTimestampValid: boolean; routeStable: boolean; clipped: boolean; droppedFrames: number }): Promise<AecTrialMeasurement>;
   getAudioProcessingStatus(): Promise<Record<string, unknown>>;
   setAecMode(mode: GaiaAecMode): Promise<Record<string, unknown>>;
   runAecBenchmark(durationMs: number): Promise<Record<string, unknown>>;
@@ -90,7 +90,7 @@ const emitter = new EventEmitter(Native as any);
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
   getCaptureSourceCapabilities: () => Native.getCaptureSourceCapabilities(),
-  evaluateAecTrial: (...args: Parameters<NativeGaiaAudioEngine['evaluateAecTrial']>) => Native.evaluateAecTrial(...args),
+  evaluateAecTrial: (referenceData: string, microphoneBeforeAecData: string, microphoneAfterAecData: string, sampleRate: number, maxDelayMs: number, farEndOnly: boolean, captureTimestampValid: boolean, renderTimestampValid: boolean, routeStable: boolean, clipped: boolean, droppedFrames: number) => Native.evaluateAecTrial({ referenceData, microphoneBeforeAecData, microphoneAfterAecData, sampleRate, maxDelayMs, farEndOnly, captureTimestampValid, renderTimestampValid, routeStable, clipped, droppedFrames }),
   getAudioProcessingStatus: () => Native.getAudioProcessingStatus(),
   setAecMode: (mode: GaiaAecMode) => Native.setAecMode(mode),
   runAecBenchmark: (durationMs = 3000) => Native.runAecBenchmark(durationMs),
