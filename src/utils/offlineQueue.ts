@@ -122,7 +122,11 @@ async function runItem(item: QueueItem) {
   if (item.action === 'rpc') {
     const { data, error } = await db.rpc(item.table, item.payload);
     if (error) throw error;
-    if (data && typeof data === 'object' && data.ok === false) {
+    if (item.table === 'agent_submit_farm_boundary_evidence') {
+      if (!data || typeof data !== 'object' || data.ok !== true || typeof data.event_id !== 'string') {
+        throw new Error('Server did not return a confirmed farm evidence event. The queued item was retained for safe retry.');
+      }
+    } else if (data && typeof data === 'object' && data.ok === false) {
       throw new Error(data.message || data.error || 'Server rejected queued operation.');
     }
     // Retire the persisted client intent only after the server acknowledges
@@ -227,6 +231,13 @@ export function syncQueue(expectedUserId?: string): Promise<void> {
   });
 }
 
+/** Return account-scoped queued RPC state for one farm without exposing other accounts' work. */
+export async function getQueuedRpcStatus(functionName: string, farmId: string) {
+  const userId = await currentUserId();
+  const queue = await readQueue(userId);
+  const items = queue.filter(item => item.action === 'rpc' && item.table === functionName && item.payload?.p_farm_id === farmId);
+  return { pending: items.length, oldestCreatedAt: items.length ? Math.min(...items.map(item => item.createdAt || Date.now())) : null };
+}
 export async function getOfflineQueueStatus() {
   const userId = await currentUserId();
   const queue = await readQueue(userId);
