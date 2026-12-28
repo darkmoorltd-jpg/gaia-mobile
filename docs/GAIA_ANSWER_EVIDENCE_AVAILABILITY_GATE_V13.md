@@ -31,3 +31,7 @@
 - Migration history reports version `20261228043518`.
 - Gateway source and mobile response handler were updated on `main`.
 - Deployment and authenticated end-to-end behavior must be separately verified before production reliability claims.
+
+
+## Additional fail-closed correction
+The evidence gate now applies to every classified agricultural, veterinary, aquaculture, climate, agronomy or agricultural-economics answer when no eligible release exists. It no longer relies on the risk classifier first labelling the request as moderate. General informational questions outside those domains can still be shown with an explicit unverified label. The deployed Edge Function is version 4.
