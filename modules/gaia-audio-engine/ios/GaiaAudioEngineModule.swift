@@ -20,7 +20,7 @@ public class GaiaAudioEngineModule: Module {
 
   public func definition() -> ModuleDefinition {
     Name("GaiaAudioEngine")
-    Events("onAudioFrame", "onAudioStatus")
+    Events("onAudioFrame", "onRenderReferenceFrame", "onAudioStatus")
 
     AsyncFunction("getCapabilities") { () -> [String: Any] in
       ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true,
@@ -160,6 +160,11 @@ public class GaiaAudioEngineModule: Module {
       self.playbackSampleCursor += Int64(count)
       self.timelineLock.unlock()
       self.player.scheduleBuffer(buffer)
+      self.sendEvent("onRenderReferenceFrame", [
+        "data": base64, "sampleRate": Int(sampleRate), "encoding": "pcm_s16le",
+        "sequence": sampleStart, "sampleStart": sampleStart, "frameCount": count,
+        "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
+      ])
       return ["writtenFrames": count, "playbackSampleStart": sampleStart,
         "playbackSampleEnd": sampleStart + Int64(count),
         "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)]
