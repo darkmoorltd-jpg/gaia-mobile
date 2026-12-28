@@ -579,6 +579,14 @@ export default function WarehouseRegisterWizard() {
                   {lat != null ? `📍 ${lat.toFixed(5)}, ${lon?.toFixed(5)}` : '📍 TAP TO PIN MY LOCATION'}
                 </Text>}
             </Pressable>
+            {lat != null && lon != null ? (
+              <View style={{ height: 190, borderRadius: 12, overflow: 'hidden', marginTop: 12 }}>
+                <MapView style={{ flex: 1 }} initialRegion={{ latitude: lat, longitude: lon, latitudeDelta: 0.004, longitudeDelta: 0.004 }}>
+                  <Marker coordinate={{ latitude: lat, longitude: lon }} title="Registered company address" />
+                </MapView>
+              </View>
+            ) : null}
+            <Text style={styles.metaSmall}>GPS horizontal accuracy: {gpsAccuracy == null ? 'not captured' : '±' + Math.round(gpsAccuracy) + ' metres'}. Capture this pin while physically present at the company site. A map pin alone does not prove occupancy; admin review and possible physical inspection remain mandatory.</Text>
           </>
         )}
 
