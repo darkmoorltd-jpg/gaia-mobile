@@ -10,6 +10,9 @@ on:
       - "package-lock.json"
       - "app.json"
       - "tsconfig.json"
+      - "metro.config.js"
+      - "types/**"
+      - "assets/models/**"
       - ".github/workflows/mobile-validation.yml"
   pull_request:
     branches: [main]
