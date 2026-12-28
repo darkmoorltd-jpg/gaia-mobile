@@ -412,7 +412,7 @@ export default function Home() {
       case 'agronomist':
         return (
           <Animated.View entering={FadeInDown.delay(140).duration(550)}>
-            <Pressable onPress={() => router.push('/voice' as any)} style={({ pressed }) => [styles.heroOuter, pressed && { opacity: 0.9 }]}>
+            <Pressable onPress={() => router.push('/(tabs)/voice' as any)} style={({ pressed }) => [styles.heroOuter, pressed && { opacity: 0.9 }]}>
               <LinearGradient colors={['#00cc6a', '#009e52', '#00582e']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.heroBg}>
                 <View style={styles.heroLeft}><Text style={styles.heroEmoji}>🧑‍🌾</Text></View>
                 <View style={styles.heroRight}>
