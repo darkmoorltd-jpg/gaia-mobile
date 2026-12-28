@@ -271,6 +271,8 @@ DECLARE
   v_wu public.warehouse_units%ROWTYPE;
   v_balance numeric(14,3);
   v_receipt_id uuid;
+  v_exp numeric;
+  v_payout numeric;
 BEGIN
   IF (SELECT auth.uid()) IS NULL THEN
     RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501';
@@ -377,9 +379,25 @@ BEGIN
          receipt_id = v_receipt_id
    WHERE id = v_m.id;
 
+  -- Queue driver payout in the same transaction as receipt and stock posting.
+  SELECT COALESCE(sum(amount_naira), 0) INTO v_exp
+    FROM public.trip_expenses WHERE movement_id = v_m.id;
+  v_payout := COALESCE(v_m.delivery_fee, 0)
+              - COALESCE(v_m.gaia_commission, 0) - v_exp;
+  IF v_m.driver_id IS NOT NULL AND v_payout > 0
+     AND NOT EXISTS (
+       SELECT 1 FROM public.payout_transfers
+        WHERE movement_id = v_m.id AND status = 'pending'
+     ) THEN
+    INSERT INTO public.payout_transfers
+      (recipient_type, recipient_id, movement_id, amount_naira, status, initiated_by, created_at)
+    VALUES
+      ('driver', v_m.driver_id, v_m.id, v_payout, 'pending', (SELECT auth.uid()), now());
+  END IF;
+
   RETURN v_receipt_id;
 END;
-$$;
+$;
 
 REVOKE ALL ON FUNCTION public.gaia_assign_movement_to_warehouse(uuid,uuid,uuid,uuid)
   FROM PUBLIC, anon;
