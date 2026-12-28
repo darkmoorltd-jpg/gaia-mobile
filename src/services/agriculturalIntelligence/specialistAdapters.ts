@@ -6,7 +6,6 @@
  * generic model and label it CropID/WeedID/DiseaseID.
  */
 import * as FileSystem from 'expo-file-system/legacy';
-import { diagnose } from '../../api/models';
 import type {
   AgriculturalDomain,
   EvidenceReference,
@@ -312,83 +311,15 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
   },
 };
 
-/** PestID: existing authenticated image classifier configured by app settings. */
-export const pestIdAdapter: FieldSpecialistAdapter = {
-  domain: 'pest',
-  specialistId: 'PestID',
-  async identify(request) {
-    requireAuth(request, 'PestID');
-    try {
-      const result = await diagnose(request.imageUri, 'pests_102class', request.accessToken, {
-        growthStage: request.growthStage || undefined,
-        cropHint: request.cropKey || undefined,
-        regionCode: request.regionCode || undefined,
-      }, { scanType: 'pest', saveToHistory: false });
-      const predictions = (result.predictions || []).map((item) =>
-        prediction(item.label, item.confidence, 'percent'),
-      ).filter(Boolean) as SpecialistPrediction[];
-      return observation(
-        request, 'pest', 'PestID',
-        predictions.length ? 'candidate' : 'insufficient_evidence',
-        predictions,
-        {
-          modelProvenance: readModelProvenance((result as any).model_provenance),
-          limitations: [
-            'Classifier output is a candidate identification, not a farm-wide pest count or infestation estimate.',
-            'Verify consequential pest findings in the field.',
-          ],
-          providerMetadata: {
-            endpoint: '/diagnose',
-            configuredModel: 'pests_102class',
-            processingMs: result.processingMs,
-          },
-        },
-      );
-    } catch (error: any) {
-      if (error instanceof SpecialistAdapterError) throw error;
-      throw new SpecialistAdapterError(error?.message || 'PestID analysis failed.', error?.status || 0, 'PestID');
-    }
-  },
-};
-
-/** SoilID: visual soil-class prediction only; not a laboratory soil analysis. */
-export const soilIdAdapter: FieldSpecialistAdapter = {
-  domain: 'soil',
-  specialistId: 'SoilID',
-  async identify(request) {
-    requireAuth(request, 'SoilID');
-    try {
-      const result = await diagnose(request.imageUri, 'soil_11class', request.accessToken, {
-        regionCode: request.regionCode || undefined,
-      }, { scanType: 'soil', saveToHistory: false });
-      const predictions = (result.predictions || []).map((item) =>
-        prediction(item.label, item.confidence, 'percent'),
-      ).filter(Boolean) as SpecialistPrediction[];
-      return observation(
-        request, 'soil', 'SoilID',
-        predictions.length ? 'candidate' : 'insufficient_evidence',
-        predictions,
-        {
-          modelProvenance: readModelProvenance((result as any).model_provenance),
-          limitations: [
-            'This is a visual soil-class prediction only.',
-            'It does not measure pH, NPK, organic carbon, salinity, contamination or soil biological activity.',
-            'Use a representative laboratory soil test for agronomic soil measurements.',
-          ],
-          providerMetadata: {
-            endpoint: '/diagnose',
-            configuredModel: 'soil_11class',
-            processingMs: result.processingMs,
-          },
-        },
-      );
-    } catch (error: any) {
-      if (error instanceof SpecialistAdapterError) throw error;
-      throw new SpecialistAdapterError(error?.message || 'SoilID analysis failed.', error?.status || 0, 'SoilID');
-    }
-  },
-};
-
+/**
+ * PestID and SoilID intentionally have no active adapters.
+ *
+ * The currently inspected POST /diagnose implementation is a crop-contextual
+ * L4/L5 differential pipeline. Its "model" form field is used as an effective
+ * crop key, not as a pest_102class or soil_11class model selector. Calling it
+ * from these adapters would mislabel crop/disease candidates as PestID/SoilID.
+ * Keep both domains fail-closed until dedicated backend routes are implemented.
+ */
 /**
  * Only verified and callable adapters are exported. DiseaseID, AnimalID,
  * AquacultureID and ClimateID remain unavailable to this video-frame router
@@ -397,8 +328,6 @@ export const soilIdAdapter: FieldSpecialistAdapter = {
 export const VERIFIED_FIELD_SPECIALISTS: readonly FieldSpecialistAdapter[] = [
   cropIdAdapter,
   weedIdAdapter,
-  pestIdAdapter,
-  soilIdAdapter,
 ];
 
 export function getVerifiedFieldSpecialists(): readonly FieldSpecialistAdapter[] {
