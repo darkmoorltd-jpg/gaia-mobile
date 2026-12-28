@@ -146,7 +146,6 @@ export interface LiveAcousticMetrics {
   peakDbfs: number;
   meanDbfs: number;
   finalSignalAgeMs: number | null;
-  calibrated: boolean;
 }
 
 /**
@@ -216,7 +215,6 @@ export class LiveAcousticTranscriptFusion {
       peakDbfs: this.peakDbfs,
       meanDbfs: this.frames ? this.dbfsTotal / this.frames : -120,
       finalSignalAgeMs: this.finalSignalAt === null ? null : Math.max(0, now - this.finalSignalAt),
-      calibrated: this.frames > 0,
     };
   }
 }
