@@ -48,8 +48,6 @@ revoke all on public.gaia_product_distribution_shipments,public.gaia_product_dis
 alter table public.gaia_consumer_product_units drop constraint gaia_consumer_product_units_status_check;
 alter table public.gaia_consumer_product_units add constraint gaia_consumer_product_units_status_check
  check(status=any(array['packed','in_market','in_transit','retailer_received','sold','recalled','expired','destroyed']));
-create trigger gaia_distribution_audit_immutable before update or delete on public.gaia_product_distribution_audit
- for each row execute function public.gaia_prevent_distribution_audit_mutation();
 grant usage on schema gaia_private to authenticated;
 revoke all on function gaia_private.gaia_create_product_distribution_shipment(uuid,uuid,uuid,uuid[],text) from public,anon;
 revoke all on function gaia_private.gaia_transporter_accept_distribution_shipment(uuid,text,text) from public,anon;
@@ -425,3 +423,5 @@ CREATE OR REPLACE FUNCTION public.gaia_transporter_accept_distribution_shipment(
  SET search_path TO ''
 AS $function$ select gaia_private.gaia_transporter_accept_distribution_shipment($1,$2,$3) $function$
 
+create trigger gaia_distribution_audit_immutable before update or delete on public.gaia_product_distribution_audit
+ for each row execute function public.gaia_prevent_distribution_audit_mutation();
