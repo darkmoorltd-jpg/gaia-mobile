@@ -1,4 +1,4 @@
-# GAIA Driver v1.6.3 — Full Driver-to-Warehouse End-to-End Acceptance
+# GAIA Driver v1.6.4 — Full Driver-to-Warehouse End-to-End Acceptance
 
 ## Purpose
 
@@ -16,6 +16,16 @@ This is the release acceptance protocol for the complete driver custody path. It
 - A real bank account on the driver's profile. Never paste access tokens, service-role keys, bank credentials or private documents into test logs.
 
 ## Acceptance sequence
+
+### 0. Driver identity and shift authorization
+
+1. Submit a driver application only through the authenticated registration RPC; confirm the profile and vehicle are created as pending.
+2. Confirm the driver cannot directly insert/update/delete driver profile, vehicle or shift rows, and cannot self-change approval, licence expiry, insurance expiry or bank verification fields.
+3. Sign the current agreement through the driver agreement RPC.
+4. Go online through the server-side shift RPC. Confirm a second concurrent start returns the same active shift and does not create another.
+5. Attempt to end a shift while a movement is assigned or in transit; the server must reject it even if the client UI is bypassed.
+6. End the shift only after no active movement remains. Confirm direct client shift writes are denied.
+
 
 ### 1. Dispatch marketplace and authorization
 
