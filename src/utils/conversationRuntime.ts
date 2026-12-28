@@ -300,7 +300,7 @@ export function scoreBargeInConfidence(input: BargeInConfidenceInput): BargeInCo
   const confidence = Math.max(0, Math.min(1, base * (1 - echoRisk * 0.9)));
   return {
     confidence,
-    accepted: confidence >= (input.playbackActive ? 0.72 : 0.48) && (!input.playbackActive || echoRisk < 0.72),
+    accepted: confidence >= (input.playbackActive ? 0.55 : 0.48) && (!input.playbackActive || echoRisk < 0.72),
     neuralVadAvailable: neural.available,
     echoRisk,
   };
