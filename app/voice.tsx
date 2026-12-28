@@ -295,7 +295,8 @@ function Voice() {
   const [aecMode, setAecModeState] = useState<GaiaAecMode>('auto');
   const [aecStatus, setAecStatus] = useState<Record<string, any> | null>(null);
   const [aecBusy, setAecBusy] = useState(false);
-  const [aecTrial, setAecTrial] = useState<{mode: GaiaAecMode; frames: number; startedAt: number; endedAt: number; status: Record<string, any> | null} | null>(null);
+  const [aecTrials, setAecTrials] = useState<Array<{mode: GaiaAecMode; frames: number; startedAt: number; endedAt: number; status: Record<string, any> | null}>>([]);
+  const [aecTrialRunning, setAecTrialRunning] = useState(false);
   const aecTrialRef = useRef<{mode: GaiaAecMode; frames: number; startedAt: number} | null>(null);
   const aecModeRef = useRef<GaiaAecMode>('auto');
 
@@ -436,14 +437,15 @@ function Voice() {
   const startAecTrial = () => {
     if (aecTrialRef.current) return;
     aecTrialRef.current = { mode: aecModeRef.current, frames: 0, startedAt: Date.now() };
-    setAecTrial(null);
+    setAecTrialRunning(true);
     setTimeout(async () => {
       const trial = aecTrialRef.current;
       if (!trial) return;
       aecTrialRef.current = null;
+      setAecTrialRunning(false);
       let status: Record<string, any> | null = null;
       try { status = await GaiaAudioEngine.getAudioProcessingStatus(); } catch {}
-      setAecTrial({ ...trial, endedAt: Date.now(), status });
+      setAecTrials(previous => [...previous, { ...trial, endedAt: Date.now(), status }].slice(-4));
     }, 20000);
   };
 
@@ -1400,10 +1402,10 @@ function Voice() {
               <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,marginBottom:14}}>
                 <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL A/B TRIAL</Text>
                 <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Run a 20-second trial for the selected mode, then switch mode and repeat under the same speaker volume, distance, room and route.</Text>
-                <Pressable disabled={!!aecTrialRef.current} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRef.current?0.5:1}}>
-                  <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRef.current?'TRIAL RUNNING…':'RECORD 20S TRIAL'}</Text>
+                <Pressable disabled={aecTrialRunning} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRunning?0.5:1}}>
+                  <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRunning?'TRIAL RUNNING…':'RECORD 20S TRIAL'}</Text>
                 </Pressable>
-                {aecTrial ? <Text style={{color:theme.muted,fontSize:12,marginTop:8}}>Last trial: {aecTrial.mode.toUpperCase()} · {aecTrial.frames} native frames / 20s · effective path: {String(aecTrial.status?.aecEffectivePath||'unknown')}</Text> : null}
+                {aecTrials.slice(-2).map((trial,index)=><Text key={trial.startedAt} style={{color:theme.muted,fontSize:12,marginTop:8}}>Trial {index+1}: {trial.mode.toUpperCase()} · {trial.frames} frames · {String(trial.status?.aecEffectivePath||'unknown')} · {((trial.endedAt-trial.startedAt)/1000).toFixed(1)}s</Text>)}
                 <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>This records runtime/path evidence, not an acoustic quality score. A valid platform-versus-native ERLE comparison requires simultaneous raw and processed mic capture or repeatable external loopback; neither is implemented yet.</Text>
               </View>
               <Pressable onPress={()=>setAutoContinue(v=>!v)} style={styles.controlsRow}>
