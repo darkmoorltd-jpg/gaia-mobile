@@ -29,7 +29,7 @@ export default function AdminWarehouses() {
     setBusy(true);
     const { data } = await supabase
       .from('warehouse_companies')
-      .select('id, company_name, cac_registration, state, verification_status, created_at, viewed_at, reviewed_at, checklist, auto_flags, registration_fee_paid_at, documents, bank_verified_at, reference_1, reference_2, agreement_signed_at')
+      .select('id, company_name, cac_registration, state, verification_status, created_at, viewed_at, reviewed_at, checklist, auto_flags, registration_fee_paid_at, verification_documents, bank_verified_at, reference_1, reference_2, agreement_signed_at')
       .order('created_at', { ascending: true });
     if (data) setRows(data);
     setBusy(false);
@@ -143,7 +143,7 @@ export default function AdminWarehouses() {
 
         {filtered.map(row => {
           const sla = slaOf(row);
-          const docCount = Array.isArray(row.documents) ? row.documents.length : 0;
+          const docCount = Array.isArray(row.verification_documents) ? row.verification_documents.length : 0;
           const checklist = row.checklist || {};
           const doneCount = ['docs_match_cac','bank_matches_cac','has_real_photo','spoke_to_contact','called_ref_1','called_ref_2']
             .filter(k => checklist[k]?.done === true).length;
