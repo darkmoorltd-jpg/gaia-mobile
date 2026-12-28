@@ -94,7 +94,8 @@ export async function assessFrameQuality(uri: string): Promise<FrameQuality> {
   return {
     accepted: blurScore >= MIN_LAPLACIAN_VARIANCE
       && clippedFraction <= MAX_CLIPPED_FRACTION
-      && darkFraction <= MAX_DARK_FRACTION,
+      && darkFraction <= MAX_DARK_FRACTION
+      && glareFraction <= 0.08,
     blurScore: Number(blurScore.toFixed(2)),
     exposureScore: Number((1 - Math.min(1, clippedFraction + darkFraction)).toFixed(3)),
     glareDetected: glareFraction > 0.08,
