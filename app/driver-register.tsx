@@ -191,6 +191,30 @@ export default function DriverRegister() {
       });
       if (error) throw error;
 
+      // Evidence is staged privately before the driver profile exists. Link each
+      // object to the newly created driver profile only after registration succeeds.
+      let evidenceLinked = true;
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData.session?.access_token || '';
+        const staged = [
+          [lfUrl, 'license_front'], [lbUrl, 'license_back'], [ninUrl, 'nin_slip'],
+          [vRegUrl, 'vehicle_registration'], [vInsUrl, 'insurance_certificate'],
+          [vRoadUrl, 'roadworthiness_certificate'], [vFrontUrl, 'other'], [vRearUrl, 'other'],
+        ];
+        const links = await Promise.all(staged.map(async ([objectPath, evidenceType]) => {
+          const response = await fetch(
+            `https://gaia-api-xuly.onrender.com/kyc/driver-evidence/finalize?evidence_type=${encodeURIComponent(evidenceType)}&object_path=${encodeURIComponent(objectPath)}`,
+            { method: 'POST', headers: { Authorization: `Bearer ${token}` } },
+          );
+          const result = await response.json().catch(() => ({}));
+          return response.ok && result?.ok;
+        }));
+        evidenceLinked = links.every(Boolean);
+      } catch {
+        evidenceLinked = false;
+      }
+
       // Trigger the paid licensing-authority check only after the application is saved.
       // A provider outage does not erase or roll back the submitted application.
       let licenceMessage = 'Licence verification is queued for review.';
@@ -228,7 +252,8 @@ export default function DriverRegister() {
       } catch {
         licenceMessage = 'Application saved. Licence registry check is temporarily unavailable and remains pending.';
       }
-      Alert.alert('Application submitted', `${licenceMessage} Admin review takes 1–3 business days.`, [{ text: 'OK', onPress: () => router.back() }]);
+      const evidenceMessage = evidenceLinked ? '' : ' Some document references could not be linked; admin approval will remain blocked until corrected.';
+      Alert.alert('Application submitted', `${licenceMessage}${evidenceMessage} Admin review takes 1–3 business days.`, [{ text: 'OK', onPress: () => router.back() }]);
     } catch (e: any) {
       Alert.alert('Failed', e.message);
     } finally { setBusy(false); }
