@@ -589,7 +589,9 @@ function Voice() {
       if (!uri) { failures++; continue; }
 
       setVoiceState('thinking');
+      const sttStartedAt = Date.now();
       const { text, lang } = await transcribeTurn(uri);
+      console.info('[GAIA voice latency]', { stage: 'stt_complete', duration_ms: Date.now() - sttStartedAt });
       if (!activeRef.current) break;
       if (!text) { failures++; continue; }
       failures = 0;
@@ -608,8 +610,11 @@ function Voice() {
 
       const turnController = new AbortController();
       voiceRequestAbortRef.current = turnController;
+      const generationStartedAt = Date.now();
       const reply = await askAI(text, lang, 'voice', voiceUserMessage.msg_id, turnController.signal);
       if (voiceRequestAbortRef.current === turnController) voiceRequestAbortRef.current = null;
+      if (!activeRef.current || turnController.signal.aborted) break;
+      console.info('[GAIA voice latency]', { stage: 'answer_governed', duration_ms: Date.now() - generationStartedAt });
       const finalReply = reply || 'Sorry, I did not catch that. Please say it again.';
       await appendMsg('assistant', finalReply);
       if (reply) {
