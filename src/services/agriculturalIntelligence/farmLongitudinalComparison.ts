@@ -196,13 +196,26 @@ export function buildComparableStationTrends(
   };
 }
 
-async function fetchRows<T>(table: string, columns: string, ids: string[], key: string): Promise<T[]> {
-  const all: T[] = [];
-  for (let offset = 0; offset < ids.length; offset += 100) {
-    const batch = ids.slice(offset, offset + 100);
-    const { data, error } = await supabase.from(table).select(columns).in(key, batch);
+async function fetchObservations(caseIds: string[]): Promise<LongitudinalObservation[]> {
+  const all: LongitudinalObservation[] = [];
+  for (let offset = 0; offset < caseIds.length; offset += 100) {
+    const batch = caseIds.slice(offset, offset + 100);
+    const { data, error } = await supabase.from('gaia_specialist_observations')
+      .select('id,case_id,domain,specialist_id,specialist_version,status,predictions,evidence_ids,observed_at')
+      .in('case_id', batch);
     if (error) throw error;
-    all.push(...((data ?? []) as T[]));
+    all.push(...((data ?? []) as LongitudinalObservation[]));
+  }
+  return all;
+}
+async function fetchEvidence(evidenceIds: string[]): Promise<LongitudinalEvidence[]> {
+  const all: LongitudinalEvidence[] = [];
+  for (let offset = 0; offset < evidenceIds.length; offset += 100) {
+    const batch = evidenceIds.slice(offset, offset + 100);
+    const { data, error } = await supabase.from('gaia_field_evidence')
+      .select('id,case_id,captured_at,quality').in('id', batch);
+    if (error) throw error;
+    all.push(...((data ?? []) as LongitudinalEvidence[]));
   }
   return all;
 }
@@ -220,14 +233,8 @@ export async function getFarmLongitudinalComparisons(farmId: string): Promise<Lo
   const cases = (caseRows ?? []) as LongitudinalCase[];
   if (!cases.length) return buildComparableStationTrends([], [], []);
   const caseIds = cases.map((row) => row.id);
-  const observations = await fetchRows<LongitudinalObservation>(
-    'gaia_specialist_observations',
-    'id,case_id,domain,specialist_id,specialist_version,status,predictions,evidence_ids,observed_at',
-    caseIds, 'case_id',
-  );
+  const observations = await fetchObservations(caseIds);
   const evidenceIds = [...new Set(observations.flatMap((row) => row.evidence_ids ?? []))];
-  const evidence = evidenceIds.length ? await fetchRows<LongitudinalEvidence>(
-    'gaia_field_evidence', 'id,case_id,captured_at,quality', evidenceIds, 'id',
-  ) : [];
+  const evidence = evidenceIds.length ? await fetchEvidence(evidenceIds) : [];
   return buildComparableStationTrends(cases, observations, evidence);
 }
