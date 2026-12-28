@@ -36,6 +36,8 @@ export const GaiaAudioEngine = {
   stopPlayback: () => Native.stopPlayback(),
   addAudioFrameListener: (listener: (frame: GaiaAudioFrame) => void) =>
     emitter.addListener('onAudioFrame', listener),
+  addRenderReferenceListener: (listener: (frame: GaiaAudioFrame) => void) =>
+    emitter.addListener('onRenderReferenceFrame', listener),
   addStatusListener: (listener: (status: Record<string, unknown>) => void) =>
     emitter.addListener('onAudioStatus', listener),
 };
