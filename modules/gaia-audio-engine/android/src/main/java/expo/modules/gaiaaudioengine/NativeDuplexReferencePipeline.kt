@@ -21,10 +21,11 @@ internal class Pcm16SpscRing(capacityFrames: Int) {
     val w = writeSequence
     val end = w + length
     val minimumRead = end - capacity
-    if (minimumRead > readSequence) { readSequence = minimumRead; overrunCount++ }
+    val overflowed = minimumRead > readSequence
+    if (overflowed) overrunCount++
     for (i in 0 until length) data[((w + i) % capacity).toInt()] = source[offset + i]
     writeSequence = end
-    return minimumRead <= readSequence
+    return !overflowed
   }
 
   /** Copies a retained absolute frame window. Invalid windows are zero-filled. */
@@ -107,6 +108,7 @@ internal class DuplexSignalMetrics {
                       val residualRms: Double, val droppedReferenceFrames: Long)
   @Volatile private var dropped = 0L
   fun recordDrop(frames: Int) { if (frames > 0) dropped += frames }
+  fun droppedFrames(): Long = dropped
   fun measure(reference: ShortArray, capture: ShortArray, residual: ShortArray): Snapshot {
     val n = minOf(reference.size, capture.size, residual.size)
     if (n == 0) return Snapshot(null, 0.0, 0.0, 0.0, dropped)
