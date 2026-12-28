@@ -28,7 +28,7 @@ import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
 import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
 import { toByteArray } from 'base64-js';
-import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
+import { GaiaAudioEngine, GaiaAecMode } from '../modules/gaia-audio-engine';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
@@ -292,6 +292,12 @@ function Voice() {
   const [knowledgeEnabled, setKnowledgeEnabled] = useState(false);
   const [lastCitations, setLastCitations] = useState<any[]>([]);
   const [voiceSpeed, setVoiceSpeed] = useState<'slow'|'normal'|'fast'>('normal');
+  const [aecMode, setAecModeState] = useState<GaiaAecMode>('auto');
+  const [aecStatus, setAecStatus] = useState<Record<string, any> | null>(null);
+  const [aecBusy, setAecBusy] = useState(false);
+  const [aecTrial, setAecTrial] = useState<{mode: GaiaAecMode; frames: number; startedAt: number; endedAt: number; status: Record<string, any> | null} | null>(null);
+  const aecTrialRef = useRef<{mode: GaiaAecMode; frames: number; startedAt: number} | null>(null);
+  const aecModeRef = useRef<GaiaAecMode>('auto');
 
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
@@ -372,6 +378,74 @@ function Voice() {
   // Persist voiceLang
   useEffect(() => { (async()=>{ try { const s=await AsyncStorage.getItem('gaia_voice_lang'); if(s) setVoiceLang(normalizeDetectedLanguage(s) || 'auto'); } catch {} })(); }, [user]);
   useEffect(() => { AsyncStorage.setItem('gaia_voice_lang', voiceLang).catch(()=>{}); }, [voiceLang]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const saved = await AsyncStorage.getItem('gaia_aec_mode');
+        const mode = (['auto','platform','native','off'].includes(saved || '') ? saved : 'auto') as GaiaAecMode;
+        const effective = Platform.OS === 'ios' && mode === 'native' ? 'auto' : mode;
+        await GaiaAudioEngine.setAecMode(effective);
+        const status = await GaiaAudioEngine.getAudioProcessingStatus();
+        if (!cancelled) {
+          aecModeRef.current = effective;
+          setAecModeState(effective);
+          setAecStatus(status);
+        }
+      } catch (error) {
+        console.warn('[GAIA AEC] runtime settings unavailable', error);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!showVoiceControls) return;
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const status = await GaiaAudioEngine.getAudioProcessingStatus();
+        if (!cancelled) setAecStatus(status);
+      } catch (error) {
+        if (!cancelled) console.warn('[GAIA AEC] telemetry refresh failed', error);
+      }
+    };
+    void refresh();
+    const timer = setInterval(refresh, 1500);
+    return () => { cancelled = true; clearInterval(timer); };
+  }, [showVoiceControls]);
+
+  const applyAecMode = async (mode: GaiaAecMode) => {
+    if (Platform.OS === 'ios' && mode === 'native') return;
+    setAecBusy(true);
+    try {
+      const result = await GaiaAudioEngine.setAecMode(mode);
+      aecModeRef.current = mode;
+      setAecModeState(mode);
+      setAecStatus(await GaiaAudioEngine.getAudioProcessingStatus());
+      await AsyncStorage.setItem('gaia_aec_mode', mode);
+      console.info('[GAIA AEC] runtime mode applied', result);
+    } catch (error: any) {
+      Alert.alert('AEC mode not applied', error?.message || 'The native audio engine rejected this mode.');
+    } finally {
+      setAecBusy(false);
+    }
+  };
+
+  const startAecTrial = () => {
+    if (aecTrialRef.current) return;
+    aecTrialRef.current = { mode: aecModeRef.current, frames: 0, startedAt: Date.now() };
+    setAecTrial(null);
+    setTimeout(async () => {
+      const trial = aecTrialRef.current;
+      if (!trial) return;
+      aecTrialRef.current = null;
+      let status: Record<string, any> | null = null;
+      try { status = await GaiaAudioEngine.getAudioProcessingStatus(); } catch {}
+      setAecTrial({ ...trial, endedAt: Date.now(), status });
+    }, 20000);
+  };
 
   // ── Persistence ──
   const persistSession = async (msgs: ChatMsg[]) => {
@@ -679,6 +753,7 @@ function Voice() {
     try {
       try {
         nativeFrameSub = GaiaAudioEngine.addAudioFrameListener((frame) => {
+          if (aecTrialRef.current) aecTrialRef.current.frames += 1;
           const current = liveSessionRef.current;
           if (!current || !frame?.data || frame.encoding !== 'pcm_s16le') return;
           try {
@@ -1301,6 +1376,35 @@ function Voice() {
               <View style={styles.controlsHeader}>
                 <Text style={[styles.controlsTitle,{color:theme.ink}]}>Voice Controls</Text>
                 <Pressable onPress={()=>setShowVoiceControls(false)}><Ionicons name="close" size={22} color={theme.ink} /></Pressable>
+              </View>
+              <Text style={[styles.controlsLabel,{color:theme.accent,marginBottom:8}]}>ACOUSTIC ECHO CANCELLATION</Text>
+              <Text style={[styles.controlsSub,{color:theme.muted,marginBottom:10}]}>Select one processing path. Do not stack platform and native AEC.</Text>
+              <View style={{flexDirection:'row',flexWrap:'wrap',gap:8,marginBottom:12}}>
+                {(['auto','platform','native','off'] as GaiaAecMode[]).filter(mode=>Platform.OS!=='ios'||mode!=='native').map(mode=>(
+                  <Pressable key={mode} disabled={aecBusy} onPress={()=>void applyAecMode(mode)}
+                    style={{paddingVertical:9,paddingHorizontal:13,borderRadius:18,borderWidth:1,borderColor:aecMode===mode?theme.accent:theme.border,backgroundColor:aecMode===mode?theme.accentSoftBg:theme.surface,opacity:aecBusy?0.55:1}}>
+                    <Text style={{color:aecMode===mode?theme.accent:theme.ink,fontWeight:'800',fontSize:12}}>{mode.toUpperCase()}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,backgroundColor:theme.bg,marginBottom:12}}>
+                <Text style={{color:theme.ink,fontWeight:'800',marginBottom:6}}>LIVE AEC TELEMETRY</Text>
+                <Text style={{color:theme.muted,fontSize:12}}>Requested: {String(aecStatus?.aecRuntimeMode || aecStatus?.aecMode || aecMode).toUpperCase()} · Effective: {String(aecStatus?.aecEffectivePath || 'awaiting capture')}</Text>
+                {Platform.OS==='android' ? <>
+                  <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Platform AEC: {aecStatus?.aec?.available?'available':'unavailable'} / {aecStatus?.aec?.enabled?'enabled':'disabled'} · control: {aecStatus?.aec?.hasControl?'yes':'no'}</Text>
+                  <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Native AEC: {aecStatus?.nativePartitionedAec?.enabled?'active':'inactive'} · adapting: {aecStatus?.nativePartitionedAec?.adapting?'yes':'no'}</Text>
+                  <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Native ERLE: {Number.isFinite(aecStatus?.nativePartitionedAec?.erleDb)?Number(aecStatus?.nativePartitionedAec?.erleDb).toFixed(1)+' dB':'unmeasured'} · coherence: {Number.isFinite(aecStatus?.nativePartitionedAec?.coherence)?Number(aecStatus?.nativePartitionedAec?.coherence).toFixed(2):'—'}</Text>
+                </> : <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>iOS voice processing: {aecStatus?.voiceProcessingEnabled?'enabled':'not confirmed'} · native partitioned AEC: unsupported</Text>}
+                <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>Platform AEC ERLE is intentionally unreported: the current capture path does not preserve a parallel raw-microphone signal.</Text>
+              </View>
+              <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,marginBottom:14}}>
+                <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL A/B TRIAL</Text>
+                <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Run a 20-second trial for the selected mode, then switch mode and repeat under the same speaker volume, distance, room and route.</Text>
+                <Pressable disabled={!!aecTrialRef.current} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRef.current?0.5:1}}>
+                  <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRef.current?'TRIAL RUNNING…':'RECORD 20S TRIAL'}</Text>
+                </Pressable>
+                {aecTrial ? <Text style={{color:theme.muted,fontSize:12,marginTop:8}}>Last trial: {aecTrial.mode.toUpperCase()} · {aecTrial.frames} native frames / 20s · effective path: {String(aecTrial.status?.aecEffectivePath||'unknown')}</Text> : null}
+                <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>This records runtime/path evidence, not an acoustic quality score. A valid platform-versus-native ERLE comparison requires simultaneous raw and processed mic capture or repeatable external loopback; neither is implemented yet.</Text>
               </View>
               <Pressable onPress={()=>setAutoContinue(v=>!v)} style={styles.controlsRow}>
                 <View style={{flex:1}}>
