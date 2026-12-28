@@ -48,13 +48,13 @@ export default function AdminDrivers() {
 
   const stats = useMemo(() => {
     const cnt = (s: string) => rows.filter(r => r.status === s).length;
-    const today = rows.filter(r => r.status === 'active').length;
+    const today = rows.filter(r => r.status === 'active' || r.status === 'approved').length;
     return { pending: cnt('pending'), active: today, suspended: cnt('suspended'), rejected: cnt('rejected') };
   }, [rows]);
 
   const filtered = useMemo(() => {
     let r = rows;
-    if (tab !== 'all') r = r.filter(x => x.status === tab);
+    if (tab !== 'all') r = tab === 'active' ? r.filter(x => x.status === 'active' || x.status === 'approved') : r.filter(x => x.status === tab);
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       r = r.filter(x =>
@@ -124,7 +124,7 @@ export default function AdminDrivers() {
           const flags = flagsOf(r);
           const v = Array.isArray(r.vehicle) ? r.vehicle[0] : r.vehicle;
           const statusColor =
-            r.status === 'active' ? palette.neon :
+            r.status === 'active' || r.status === 'approved' ? palette.neon :
             r.status === 'pending' ? '#ffb300' :
             r.status === 'suspended' ? '#3b82f6' : '#ff3b5c';
 
@@ -141,7 +141,7 @@ export default function AdminDrivers() {
               <Text style={styles.meta}>{v?.plate_number || '—'} · {v?.capacity_tonnes || '—'}t</Text>
               <View style={styles.chipsRow}>
                 <View style={[styles.chipBadge, { borderColor: statusColor }]}>
-                  <Text style={[styles.chipBadgeTxt, { color: statusColor }]}>{String(r.status).toUpperCase()}</Text>
+                  <Text style={[styles.chipBadgeTxt, { color: statusColor }]}>{r.status === 'approved' ? 'ACTIVE' : String(r.status).toUpperCase()}</Text>
                 </View>
                 {flags.length > 0 ? <Text style={styles.flagTxt}>⚠ {flags.length} flag{flags.length > 1 ? 's' : ''}</Text> : null}
               </View>
