@@ -5,7 +5,7 @@ import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 import { getFarmTwinTimeline, type FarmTwinTimeline, type FarmTwinInspection } from '../src/services/agriculturalIntelligence/farmTemporalIntelligence';
 
-type FarmSummary = { id:string; name:string|null; crop:string|null; state:string|null; lga:string|null };
+type FarmSummary = { id:string; name:string|null };
 
 function formatDate(value:string|null|undefined):string {
   if (!value) return 'Not recorded';
@@ -34,7 +34,7 @@ export default function FarmTwinScreen() {
     setError('');
     try {
       const {data:farmData,error:farmError}=await supabase.from('farmer_farms')
-        .select('id,name,crop,state,lga').eq('id',resolvedFarmId).maybeSingle();
+        .select('id,name').eq('id',resolvedFarmId).maybeSingle();
       if(farmError) throw farmError;
       if(!farmData) throw new Error('Farm not found or you do not have access to it.');
       setFarm(farmData as FarmSummary);
@@ -91,7 +91,7 @@ export default function FarmTwinScreen() {
       {farm&&timeline?<>
         <View style={styles.farmCard}>
           <Text style={styles.farmName}>{farm.name||'Registered farm'}</Text>
-          <Text style={styles.farmMeta}>{[farm.crop,farm.lga,farm.state].filter(Boolean).join(' · ')||'Farm details not fully recorded'}</Text>
+          <Text style={styles.farmMeta}>Registered farm · longitudinal inspection history</Text>
           <View style={styles.summaryRow}>
             <View style={styles.summaryCell}><Text style={styles.summaryValue}>{timeline.inspectionCount}</Text><Text style={styles.summaryLabel}>INSPECTIONS</Text></View>
             <View style={styles.summaryCell}><Text style={styles.summaryValue}>{timeline.completedInspectionCount}</Text><Text style={styles.summaryLabel}>COMPLETED</Text></View>
