@@ -114,7 +114,6 @@ export function GoogleMap({
       <MapLibreMap
         style={styles.map}
         mapStyle={mapStyle as any}
-        attributionEnabled={true}
         compassEnabled
         rotateEnabled={false}
         pitchEnabled={false}
