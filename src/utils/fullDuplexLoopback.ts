@@ -87,3 +87,113 @@ export class StreamingLinearResampler {
   }
   reset() { this.previous = null; this.position = 0; }
 }
+
+
+export type EchoAlignment = {
+  delaySamples: number;
+  delayMs: number;
+  correlation: number;
+  fittedGain: number;
+  residualRatio: number;
+  referenceRms: number;
+  microphoneRms: number;
+};
+
+/**
+ * Finds the positive delay at which the microphone best matches the playback
+ * reference. Uses bounded, decimated search followed by a full-rate refinement.
+ * Diagnostic only: speech mixed with playback can still correlate.
+ */
+export function estimateEchoAlignment(
+  reference: Float32Array,
+  microphone: Float32Array,
+  sampleRate = 16000,
+  maxDelaySamples = 8000,
+): EchoAlignment {
+  if (!reference.length || !microphone.length) throw new Error('Reference and microphone signals are required');
+  if (!Number.isFinite(sampleRate) || sampleRate <= 0 ||
+      !Number.isInteger(maxDelaySamples) || maxDelaySamples < 0) throw new Error('Invalid alignment parameters');
+  const stride = 4;
+  let bestLag = 0, bestCorrelation = 0;
+  const evaluate = (lag: number, step: number) => {
+    let dot=0, rr=0, mm=0, n=0;
+    const limit=Math.min(reference.length, microphone.length-lag);
+    for(let i=0;i<limit;i+=step) {
+      const r=reference[i], m=microphone[i+lag];
+      dot+=r*m; rr+=r*r; mm+=m*m; n++;
+    }
+    if(n<128 || rr<1e-9 || mm<1e-9) return 0;
+    return Math.abs(dot/Math.sqrt(rr*mm));
+  };
+  for(let lag=0;lag<=maxDelaySamples;lag+=stride) {
+    const score=evaluate(lag,stride);
+    if(score>bestCorrelation){bestCorrelation=score;bestLag=lag;}
+  }
+  const coarse=bestLag;
+  const from=Math.max(0,coarse-stride+1), to=Math.min(maxDelaySamples,coarse+stride-1);
+  for(let lag=from;lag<=to;lag++) {
+    const score=evaluate(lag,1);
+    if(score>bestCorrelation){bestCorrelation=score;bestLag=lag;}
+  }
+  let dot=0, rr=0, mm=0;
+  const limit=Math.min(reference.length,microphone.length-bestLag);
+  for(let i=0;i<limit;i++){const r=reference[i],m=microphone[i+bestLag];dot+=r*m;rr+=r*r;mm+=m*m;}
+  const gain=rr>1e-9?dot/rr:0;
+  const residual=Math.max(0,mm-2*gain*dot+gain*gain*rr);
+  return {
+    delaySamples:bestLag, delayMs:bestLag*1000/sampleRate,
+    correlation:bestCorrelation, fittedGain:gain,
+    residualRatio:mm>1e-9?residual/mm:1,
+    referenceRms:Math.sqrt(rr/Math.max(1,limit)),
+    microphoneRms:Math.sqrt(mm/Math.max(1,limit)),
+  };
+}
+
+export type EchoCalibrationRecord = { score: number; label: 0 | 1 };
+export type EchoProbabilityCalibration = {
+  version: 1;
+  method: 'platt_logistic';
+  intercept: number;
+  slope: number;
+  sampleCount: number;
+  positiveCount: number;
+  negativeCount: number;
+};
+
+/** Fit Platt-style logistic calibration from independently labelled held-out sessions. */
+export function fitEchoProbabilityCalibration(
+  records: EchoCalibrationRecord[],
+  minimumPerClass = 10,
+): EchoProbabilityCalibration {
+  if(!Number.isInteger(minimumPerClass)||minimumPerClass<2) throw new Error('minimumPerClass must be at least 2');
+  const positives=records.filter(r=>r.label===1).length;
+  const negatives=records.filter(r=>r.label===0).length;
+  if(positives<minimumPerClass||negatives<minimumPerClass) throw new Error('Insufficient independently labelled examples in both classes');
+  if(records.some(r=>!Number.isFinite(r.score)||(r.label!==0&&r.label!==1))) throw new Error('Invalid calibration record');
+  let intercept=0, slope=1;
+  const sigmoid=(x:number)=>1/(1+Math.exp(-Math.max(-30,Math.min(30,x))));
+  for(let iteration=0;iteration<4000;iteration++){
+    let gi=0,gs=0;
+    for(const record of records){
+      const p=sigmoid(intercept+slope*record.score);
+      const error=p-record.label;
+      gi+=error; gs+=error*record.score;
+    }
+    const rate=0.03/records.length;
+    intercept-=rate*gi; slope-=rate*gs;
+    if(!Number.isFinite(intercept)||!Number.isFinite(slope)) throw new Error('Calibration optimization diverged');
+  }
+  return {version:1,method:'platt_logistic',intercept,slope,sampleCount:records.length,positiveCount:positives,negativeCount:negatives};
+}
+
+export function calibratedEchoProbability(score:number, calibration:EchoProbabilityCalibration):number {
+  if(!Number.isFinite(score)||calibration.version!==1||calibration.method!=='platt_logistic'||
+     !Number.isFinite(calibration.intercept)||!Number.isFinite(calibration.slope)) throw new Error('Invalid echo calibration input');
+  const z=Math.max(-30,Math.min(30,calibration.intercept+calibration.slope*score));
+  return 1/(1+Math.exp(-z));
+}
+
+export function echoAlignmentScore(alignment:EchoAlignment):number {
+  if(![alignment.correlation,alignment.residualRatio].every(Number.isFinite)) throw new Error('Invalid alignment features');
+  return Math.max(0,Math.min(1,alignment.correlation*(1-Math.max(0,Math.min(1,alignment.residualRatio)))));
+}
