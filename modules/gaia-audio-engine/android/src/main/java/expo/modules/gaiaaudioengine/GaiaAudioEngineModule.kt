@@ -15,6 +15,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 private fun ShortArray.toPcm16LeBytes(): ByteArray {
@@ -76,6 +77,7 @@ class GaiaAudioEngineModule : Module() {
   private val delayEstimatorCadence = AtomicLong(0)
   private val duplexMetrics = DuplexSignalMetrics()
   private val nativePartitionedAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
+  private val nativeAecMode = AtomicReference("auto")
   @Volatile private var nativeAecLastMetrics: NativePartitionedAec.Metrics? = null
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
@@ -85,6 +87,13 @@ class GaiaAudioEngineModule : Module() {
   private var aec: AcousticEchoCanceler? = null
   private var ns: NoiseSuppressor? = null
   private var agc: AutomaticGainControl? = null
+
+  private fun effectiveAecPath(): String = when (nativeAecMode.get()) {
+    "off" -> "none"
+    "native" -> if (running.get()) "native_partitioned" else "native_partitioned_selected"
+    "platform" -> if (aec?.enabled == true) "android_platform" else "platform_unavailable"
+    else -> if (aec?.enabled == true) "android_platform" else "native_partitioned_fallback"
+  }
 
   override fun definition() = ModuleDefinition {
     Name("GaiaAudioEngine")
@@ -98,9 +107,10 @@ class GaiaAudioEngineModule : Module() {
         "noiseSuppressorAvailable" to NoiseSuppressor.isAvailable(),
         "automaticGainControlAvailable" to AutomaticGainControl.isAvailable(),
         "clockTimestampApiAvailable" to true,
-        "aecMode" to "android_platform_effect_when_available",
+        "aecMode" to nativeAecMode.get(),
+        "aecModesSupported" to listOf("auto", "platform", "native", "off"),
         "nativePartitionedAecEngineAvailable" to true,
-        "nativePartitionedAecMode" to "fallback_only_when_platform_aec_is_not_enabled"
+        "nativePartitionedAecMode" to "runtime_selectable"
       )
     }
 
@@ -114,6 +124,8 @@ class GaiaAudioEngineModule : Module() {
         "platform" to "android",
         "captureActive" to running.get(),
         "audioSessionId" to (recorder?.audioSessionId ?: -1),
+        "aecRuntimeMode" to nativeAecMode.get(),
+        "aecEffectivePath" to effectiveAecPath(),
         "aec" to effectStatus(aec),
         "noiseSuppressor" to effectStatus(ns),
         "automaticGainControl" to effectStatus(agc),
@@ -127,8 +139,37 @@ class GaiaAudioEngineModule : Module() {
           "erleDb" to nativeAecLastMetrics?.erleDb,
           "coherence" to nativeAecLastMetrics?.coherence,
           "filterTaps" to 4096,
-          "policy" to "fallback_only_when_platform_aec_is_not_enabled"
+          "policy" to "runtime_selectable",
+          "effectivePath" to effectiveAecPath()
         )
+      )
+    }
+
+    AsyncFunction("setAecMode") { requestedMode: String ->
+      val mode = requestedMode.trim().lowercase()
+      require(mode in setOf("auto", "platform", "native", "off")) {
+        "AEC mode must be one of: auto, platform, native, off"
+      }
+      nativeAecMode.set(mode)
+      val platformEffect = aec
+      when (mode) {
+        "platform", "auto" -> {
+          if (platformEffect != null) platformEffect.enabled = true
+          nativePartitionedAec.reset()
+          nativeAecLastMetrics = null
+        }
+        "native", "off" -> {
+          if (platformEffect != null) platformEffect.enabled = false
+          nativePartitionedAec.reset()
+          nativeAecLastMetrics = null
+        }
+      }
+      mapOf(
+        "requestedMode" to mode,
+        "effectivePath" to effectiveAecPath(),
+        "platformAecAvailable" to AcousticEchoCanceler.isAvailable(),
+        "platformAecEnabled" to (platformEffect?.enabled == true),
+        "nativeAecAvailable" to true
       )
     }
 
@@ -263,7 +304,11 @@ class GaiaAudioEngineModule : Module() {
       captureSampleRate = sampleRate
       captureClockProbe.reset()
       nativeReferenceRing.reset(); captureRenderMapper.reset(); renderSourceToHardwareOffset = 0L; estimatedAcousticDelaySamples = 0
-      aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
+      nativePartitionedAec.reset()
+      nativeAecLastMetrics = null
+      aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also {
+        it.enabled = nativeAecMode.get() == "auto" || nativeAecMode.get() == "platform"
+      } else null
       ns = if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       audioRecord.startRecording()
@@ -308,9 +353,12 @@ class GaiaAudioEngineModule : Module() {
                   if (referenceValid) {
                     appliedReferencePpm = referenceDriftController.currentPpm()
                     alignedReference = FixedWindowPcm16Resampler.process(rawReference, frameCount, appliedReferencePpm)
-                    // Do not stack a custom adaptive filter over Android platform AEC.
-                    // Partitioned native AEC is a fallback only when the platform effect is not enabled.
-                    if (aec?.enabled != true) {
+                    // Runtime policy selects exactly one AEC path. Auto prefers the
+                    // platform effect and falls back to native when unavailable.
+                    val mode = nativeAecMode.get()
+                    val runNativeAec = mode == "native" ||
+                      (mode == "auto" && aec?.enabled != true)
+                    if (runNativeAec) {
                       val residual = ShortArray(frameCount)
                       nativeAecMetrics = nativePartitionedAec.processInto(alignedReference!!, capturedPcm, residual, frameCount)
                       nativeAecLastMetrics = nativeAecMetrics
@@ -343,6 +391,8 @@ class GaiaAudioEngineModule : Module() {
               "data" to Base64.encodeToString(processedPcm.toPcm16LeBytes(), Base64.NO_WRAP),
               "rawCapturePreserved" to false,
               "nativeAecApplied" to (nativeAecMetrics != null),
+              "aecRuntimeMode" to nativeAecMode.get(),
+              "aecEffectivePath" to if (nativeAecMetrics != null) "native_partitioned" else if (aec?.enabled == true) "android_platform" else "none",
               "nativeAecActive" to (nativeAecMetrics?.active == true),
               "nativeAecAdapting" to (nativeAecMetrics?.adapting == true),
               "nativeAecErleDb" to nativeAecMetrics?.erleDb,
@@ -362,7 +412,7 @@ class GaiaAudioEngineModule : Module() {
           else if (count < 0) { sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count)); break }
         }
       }
-      mapOf("started" to true, "sampleRate" to sampleRate, "aecEnabled" to (aec?.enabled == true), "noiseSuppressorEnabled" to (ns?.enabled == true), "agcEnabled" to (agc?.enabled == true))
+      mapOf("started" to true, "sampleRate" to sampleRate, "aecMode" to nativeAecMode.get(), "aecEffectivePath" to effectiveAecPath(), "aecEnabled" to (aec?.enabled == true), "noiseSuppressorEnabled" to (ns?.enabled == true), "agcEnabled" to (agc?.enabled == true))
     }
 
     AsyncFunction("startPlayback") { sampleRate: Int ->
