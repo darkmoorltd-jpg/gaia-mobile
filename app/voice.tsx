@@ -19,7 +19,7 @@ import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
-import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion } from 'src/utils/conversationRuntime';
+import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion, classifyPlaybackEcho, scoreBargeInConfidence } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -300,7 +300,7 @@ function Voice() {
   const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
   const liveFusionRef = useRef<LiveAcousticTranscriptFusion | null>(null);
   const liveFinalTextRef = useRef('');
-  const liveFinishRef = useRef<((text: string) => void) | null>(null);
+  const liveFinishRef = useRef<((text: string) => void) | null>(null);\n  const liveLastAcousticMetricsRef = useRef<{ voicedFrames: number; speechDurationMs: number } | null>(null);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const pendingBargeInRef = useRef<{text:string; lang:string}|null>(null);
@@ -753,14 +753,7 @@ function Voice() {
   // Prefer GAIA's configured native neural voice; the shared utility falls
   // back to the device voice if the server TTS provider is unavailable.
   const playbackEchoMatch = (heard: string, spoken: string): boolean => {
-    const tokens = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
-    const h = tokens(heard);
-    const s = tokens(spoken);
-    if (h.length < 4 || s.length < 4) return false;
-    const set = new Set(s);
-    const overlap = h.filter(token => set.has(token)).length / h.length;
-    const lengthRatio = Math.min(h.length, s.length) / Math.max(h.length, s.length);
-    return overlap >= 0.78 && lengthRatio >= 0.62;
+    return classifyPlaybackEcho(heard, spoken, true).isLikelyEcho;
   };
 
   const speak = async (text: string, lang: string): Promise<{text:string; lang:string}|null> => {
@@ -801,13 +794,28 @@ function Voice() {
       );
       const next = first.type === 'capture_ready' ? await Promise.race([playback, monitor]) : await playback;
       if (next.type === 'input' && next.value?.text) {
-        if (!playbackEchoMatch(next.value.text, text)) {
+        const echo = classifyPlaybackEcho(next.value.text, text, true);
+        const acoustic = liveLastAcousticMetricsRef.current;
+        const confidence = scoreBargeInConfidence({
+          acousticVoicedFrames: acoustic?.voicedFrames || 0,
+          speechSpanMs: acoustic?.speechDurationMs || 0,
+          neuralVadProbability: null,
+          echoProbability: echo.probability,
+          playbackActive: true,
+        });
+        console.info('[GAIA v16.4] barge-in decision', {
+          confidence: Number(confidence.confidence.toFixed(3)),
+          accepted: confidence.accepted,
+          neuralVadAvailable: confidence.neuralVadAvailable,
+          echoRisk: Number(confidence.echoRisk.toFixed(3)),
+        });
+        if (confidence.accepted && !playbackEchoMatch(next.value.text, text)) {
           interrupted = next.value;
           duplexControllerRef.current.interruptSpeaking();
           setVoiceState('listening');
           try { stopSpeaking(); } catch {}
         } else {
-          console.info('[GAIA barge-in] ignored transcript matching active playback');
+          console.info('[GAIA barge-in] candidate suppressed by confidence/echo gate');
         }
       } else if (next.type === 'playback_error') {
         console.warn('[voice] speech playback failed', next.error);
