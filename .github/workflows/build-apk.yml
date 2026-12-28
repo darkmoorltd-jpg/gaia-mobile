@@ -3,7 +3,25 @@ name: Build GAIA APK
 on:
   push:
     branches: [ main ]
+    paths:
+      - "app/**"
+      - "src/**"
+      - "modules/**"
+      - "assets/**"
+      - "package.json"
+      - "package-lock.json"
+      - "app.json"
+      - "eas.json"
+      - "metro.config.js"
+      - "babel.config.js"
+      - "tsconfig.json"
+      - "patches/**"
+      - ".github/workflows/build-apk.yml"
   workflow_dispatch:
+
+concurrency:
+  group: gaia-apk-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
