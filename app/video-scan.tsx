@@ -228,7 +228,7 @@ export default function VideoScanScreen() {
           let frameLocation: Location.LocationObject | null = null;
           if (locationConsent && locationPermissionGrantedRef.current) {
             try {
-              frameLocation = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+              frameLocation = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
               locationRef.current = frameLocation;
             } catch {
               frameLocation = null;
