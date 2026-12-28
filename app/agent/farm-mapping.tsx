@@ -18,7 +18,7 @@ import {
   P, polygonArea, polygonPerimeter, polygonCentroid,
   validatePolygon, toGeoJSON, parseBoundary, haversineDistance,
 } from '../../src/utils/geo';
-import { enqueueRpc, syncQueue } from '../../src/utils/offlineQueue';
+import { enqueueRpc, syncQueue, getQueuedRpcStatus } from '../../src/utils/offlineQueue';
 
 const createEventUuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
   const r = Math.floor(Math.random() * 16);
@@ -157,6 +157,54 @@ export default function FarmMapping() {
   const [farmerCard, setFarmerCard] = useState<any>(null);
   const [overlap, setOverlap] = useState<any>(null);
   const [versions, setVersions] = useState<any[]>([]);
+  const [evidenceReconciliation, setEvidenceReconciliation] = useState<{ loading: boolean; label: string; detail: string; checkedAt: string | null; }>({ loading: true, label: 'Checking evidence state', detail: 'Reading authoritative farm and evidence records.', checkedAt: null });
+
+  const reconcileFarmEvidence = useCallback(async () => {
+    if (!params.farmId || !user?.id) {
+      setEvidenceReconciliation({ loading: false, label: 'Boundary mapping only', detail: 'No specific farm record is attached to this mapping session.', checkedAt: new Date().toISOString() });
+      return;
+    }
+    setEvidenceReconciliation(prev => ({ ...prev, loading: true }));
+    try {
+      const [{ data: farm, error: farmError }, { data: events, error: eventsError }, rawIntent, queued] = await Promise.all([
+        supabase.from('farmer_farms').select('id,polygon_geojson,boundary_status,boundary_submitted_at,boundary_verified_at,boundary_rejection_reason,gps_accuracy_m').eq('id', params.farmId).maybeSingle(),
+        supabase.from('gaia_farm_boundary_events').select('id,event_type,status,created_at,client_event_id,notes').eq('farm_id', params.farmId).order('created_at', { ascending: false }).limit(1),
+        AsyncStorage.getItem(EVIDENCE_INTENT_KEY(params.farmId)),
+        getQueuedRpcStatus('agent_submit_farm_boundary_evidence', params.farmId),
+      ]);
+      if (farmError) throw farmError;
+      if (eventsError) throw eventsError;
+      if (!farm) throw new Error('Farm record is not visible to this agent account.');
+      const latest = Array.isArray(events) ? events[0] : null;
+      let intent: FarmEvidenceArgs | null = null;
+      if (rawIntent) { try { intent = JSON.parse(rawIntent) as FarmEvidenceArgs; } catch { /* preserve malformed intent */ } }
+      const polygonSaved = !!farm.polygon_geojson;
+      let label = 'Boundary not submitted';
+      let detail = polygonSaved ? 'Polygon is saved, but no server-accepted GPS evidence event is visible.' : 'No saved polygon or accepted GPS evidence is visible.';
+      if (farm.boundary_status === 'approved') {
+        label = 'Ministry approved';
+        detail = 'Server farm record confirms approval' + (farm.boundary_verified_at ? ' at ' + new Date(farm.boundary_verified_at).toLocaleString() : '') + '.';
+      } else if (farm.boundary_status === 'rejected') {
+        label = 'Evidence rejected';
+        detail = farm.boundary_rejection_reason || latest?.notes || 'Ministry rejected the submitted boundary. Review the reason before resubmission.';
+      } else if (farm.boundary_status === 'pending' && latest) {
+        label = 'Server accepted · Ministry review pending';
+        detail = latest.event_type + ' evidence recorded ' + new Date(latest.created_at).toLocaleString() + (latest.client_event_id ? ' · Event ' + latest.client_event_id.slice(0, 8) : '') + '.';
+      } else if (queued.pending) {
+        label = 'Evidence queued on this device';
+        detail = queued.pending + ' queued operation(s). This is not server acceptance; synchronization is still required.';
+      } else if (intent) {
+        label = 'GPS evidence captured locally · retry required';
+        detail = 'A persisted evidence intent exists, but no matching server event or queued operation is visible.';
+      } else if (polygonSaved) {
+        label = 'Polygon saved · GPS evidence missing';
+        detail = 'Geometry exists on the server, but evidence submission is not confirmed.';
+      }
+      setEvidenceReconciliation({ loading: false, label, detail, checkedAt: new Date().toISOString() });
+    } catch (error: any) {
+      setEvidenceReconciliation({ loading: false, label: 'Evidence state unavailable', detail: String(error?.message || error || 'Could not reconcile farm evidence.'), checkedAt: new Date().toISOString() });
+    }
+  }, [params.farmId, user?.id]);
 
   // ─── UI state ───
   const [satOpen, setSatOpen] = useState(false);
@@ -192,6 +240,7 @@ export default function FarmMapping() {
       }
       try {
         await syncQueue();
+        await reconcileFarmEvidence();
       } catch (error) {
         console.warn('[farm-boundary] offline evidence sync deferred:', error);
       }
@@ -203,7 +252,11 @@ export default function FarmMapping() {
     });
     void NetInfo.fetch().then(state => syncWhenOnline(state.isConnected)).catch(() => {});
     return () => { mounted = false; unsub(); };
-  }, []);
+  }, [reconcileFarmEvidence]);
+
+  useEffect(() => {
+    void reconcileFarmEvidence();
+  }, [reconcileFarmEvidence]);
 
   useEffect(() => {
     if (saving) return;
@@ -750,6 +803,15 @@ export default function FarmMapping() {
             </Text>
             <Text style={styles.attribTxt}>· {Platform.OS === 'ios' ? 'Apple Maps' : 'Google Maps'}</Text>
           </View>
+          {params.farmId ? (
+            <View style={{ marginTop: 7, paddingTop: 7, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' }}>
+              <Text style={{ color: palette.neon, fontSize: 9, fontWeight: '900', letterSpacing: 0.8 }}>
+                {evidenceReconciliation.loading ? 'RECONCILING FARM EVIDENCE…' : evidenceReconciliation.label.toUpperCase()}
+              </Text>
+              <Text style={{ color: '#ccc', fontSize: 9, lineHeight: 13, marginTop: 3 }}>{evidenceReconciliation.detail}</Text>
+              {evidenceReconciliation.checkedAt ? <Text style={{ color: '#777', fontSize: 8, marginTop: 2 }}>SERVER CHECK · {new Date(evidenceReconciliation.checkedAt).toLocaleTimeString()}</Text> : null}
+            </View>
+          ) : null}
         </View>
 
         {/* CONTROLS */}
