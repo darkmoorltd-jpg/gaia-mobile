@@ -292,6 +292,7 @@ function Voice() {
     ios: { ...(RecordingPresets.HIGH_QUALITY.ios || {}), isMeteringEnabled: true },
   });
   const activeRef = useRef(false);
+  const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
 
@@ -370,7 +371,7 @@ function Voice() {
   const newChat = () => { setMessages([]); setSessionId(newSessionId()); setShowComplete(false); setScreen('chat'); };
 
   // Every text and voice answer crosses the same governance gateway before display.
-  const askAI = async (question: string, lang: string, channel: 'text'|'voice' = 'text', messageId?: string): Promise<string> => {
+  const askAI = async (question: string, lang: string, channel: 'text'|'voice' = 'text', messageId?: string, signal?: AbortSignal): Promise<string> => {
     const { data: { session } } = await supabase.auth.getSession();
     const token = session?.access_token;
     if (!token) return 'Please sign in again. GAIA could not verify your session.';
@@ -402,6 +403,7 @@ function Voice() {
           lang || voiceLang || resolveLanguage(question || ''),
           history,
           token,
+          signal,
         );
       } catch {
         return 'GAIA could not reach the answer service. Please try again.';
@@ -501,6 +503,8 @@ function Voice() {
 
   const stopConversation = async () => {
     activeRef.current = false;
+    voiceRequestAbortRef.current?.abort();
+    voiceRequestAbortRef.current = null;
     setActiveConv(false);
     setVoiceState('idle');
     try { stopSpeaking(); } catch {}
@@ -602,7 +606,10 @@ function Voice() {
         break;
       }
 
-      const reply = await askAI(text, lang, 'voice', voiceUserMessage.msg_id);
+      const turnController = new AbortController();
+      voiceRequestAbortRef.current = turnController;
+      const reply = await askAI(text, lang, 'voice', voiceUserMessage.msg_id, turnController.signal);
+      if (voiceRequestAbortRef.current === turnController) voiceRequestAbortRef.current = null;
       const finalReply = reply || 'Sorry, I did not catch that. Please say it again.';
       await appendMsg('assistant', finalReply);
       if (reply) {
