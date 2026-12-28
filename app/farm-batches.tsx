@@ -307,6 +307,10 @@ export default function FarmBatches() {
           </View>
         </View>
 
+        <Pressable onPress={() => router.push('/warehouse-assignment' as any)} style={[styles.cta, { backgroundColor: '#253a32', marginTop: 10 }]}>
+          <Text style={styles.ctaTxt}>WAREHOUSE ASSIGNMENT CONSOLE</Text>
+        </Pressable>
+
         <Pressable onPress={() => setShowCreate(true)} style={styles.cta}>
           <Text style={styles.ctaTxt}>+ CREATE NEW BATCH</Text>
         </Pressable>
