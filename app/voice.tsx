@@ -301,7 +301,49 @@ function Voice() {
   const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
   const liveFusionRef = useRef<LiveAcousticTranscriptFusion | null>(null);
   const liveFinalTextRef = useRef('');
-  const liveFinishRef = useRef<((text: string) => void) | null>(null);\n  const liveLastAcousticMetricsRef = useRef<{ voicedFrames: number; speechDurationMs: number } | null>(null);
+  const liveFinishRef = useRef<((text: string) => void) | null>(null);
+  const liveLastAcousticMetricsRef = useRef<{
+    voicedFrames: number;
+    speechDurationMs: number;
+    neuralVadProbability: number | null;
+  } | null>(null);
+  const neuralVadRef = useRef<StreamingOnnxVad | null>(null);
+  const neuralVadFramerRef = useRef(new StreamingVadPcmFramer());
+  const neuralVadProbabilityRef = useRef<number | null>(null);
+
+  const processNeuralVadPcm = (pcm: ArrayBuffer) => {
+    const runtime = neuralVadRef.current;
+    if (!runtime?.diagnostics().ready || !pcm.byteLength) return;
+    const frames = neuralVadFramerRef.current.pushPcm16(pcm);
+    for (const frame of frames) {
+      void runtime.pushFrame(frame).then(probability => {
+        if (probability !== null) neuralVadProbabilityRef.current = probability;
+      }).catch(error => {
+        neuralVadProbabilityRef.current = null;
+        console.warn('[GAIA neural VAD] inference unavailable; adaptive VAD remains active', error);
+      });
+    }
+  };
+
+  useEffect(() => {
+    const runtime = new StreamingOnnxVad();
+    neuralVadRef.current = runtime;
+    let disposed = false;
+    const initialization = runtime.initializeBundled().then(async () => {
+      if (disposed) {
+        await runtime.close();
+        return;
+      }
+      console.info('[GAIA v16.5.2] ONNX neural VAD ready', runtime.diagnostics());
+    }).catch(error => {
+      console.warn('[GAIA neural VAD] model unavailable; adaptive VAD fallback active', error);
+    });
+    return () => {
+      disposed = true;
+      if (neuralVadRef.current === runtime) neuralVadRef.current = null;
+      void initialization.then(() => runtime.close());
+    };
+  }, []);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const pendingBargeInRef = useRef<{text:string; lang:string}|null>(null);
