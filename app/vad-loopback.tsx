@@ -7,7 +7,8 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
-import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, estimateAdaptiveEchoDelay, echoAlignmentScore, calibratedEchoProbability, estimateNativeClockDrift } from '../src/utils/fullDuplexLoopback';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, estimateAdaptiveEchoDelay, echoAlignmentScore, calibratedEchoProbability } from '../src/utils/fullDuplexLoopback';
+s=s.replace("import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';","import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';\nimport { estimateNativeClockDrift } from '../src/utils/acousticEchoControl';
 import type { LoopbackCaptureEvent, EchoProbabilityCalibration } from '../src/utils/fullDuplexLoopback';
 
 type Fixture = { pcm: Uint8Array; name: string };
