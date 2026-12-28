@@ -33,7 +33,7 @@ function buildInput(claim: Record<string, unknown>): string {
   ];
   // gte-small accepts at most 512 tokens. This conservative character cap avoids
   // routinely exceeding that limit; exact tokenization remains model-controlled.
-  return parts.join("\n").slice(0, 3000);
+  return parts.join("\n").slice(0, 1800);
 }
 
 Deno.serve(async (req: Request) => {
@@ -72,11 +72,12 @@ Deno.serve(async (req: Request) => {
   if (!isAdmin && domains.length === 0) return json({ error: "approved_research_domain_required" }, 403);
 
   const batchSize = Math.max(1, Math.min(Number(body.batch_size) || 20, 25));
+  const scanOffset = Math.max(0, Math.min(Number(body.scan_offset) || 0, 1000000));
   let claimQuery = supabase.schema("gaia_intelligence").from("research_claims")
     .select("id,source_id,claim_text,supporting_excerpt,domain,claim_type,entities,study_design,sample_size,methods_summary,limitations")
     .eq("review_status", "verified")
     .order("created_at", { ascending: true })
-    .limit(500);
+    .range(scanOffset, scanOffset + 499);
   if (!isAdmin) claimQuery = claimQuery.in("domain", domains);
 
   const { data: claims, error: claimsError } = await claimQuery;
@@ -155,7 +156,8 @@ Deno.serve(async (req: Request) => {
 
   return json({
     ok: true, model: MODEL_ID, dimensions: 384, language: "English only",
-    scanned: claims.length, eligible_verified_source: eligible.length, embedded: rows.length,
+    scanned: claims.length, scan_offset: scanOffset, has_more_claim_pages: claims.length === 500,
+    eligible_verified_source: eligible.length, embedded: rows.length,
     unchanged, pending_changed: Math.max(0, changed.length - work.length),
     skipped_unverified_source: skippedUnverified,
     failed: work.length - rows.length,
