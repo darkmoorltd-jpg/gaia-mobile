@@ -365,6 +365,16 @@ export default function VideoScanScreen() {
           </Pressable>
         ))}
 
+        {selectedFarm ? (
+          <Pressable
+            onPress={() => router.push({ pathname: '/farm-twin', params: { farmId: selectedFarm.id } } as any)}
+            style={[styles.farmCard, { borderColor: palette.neon }]}
+          >
+            <Text style={styles.farmName}>OPEN DIGITAL FARM TWIN</Text>
+            <Text style={styles.muted}>Review this farm's inspection history and recurring specialist observations.</Text>
+          </Pressable>
+        ) : null}
+
         <Text style={styles.sectionTitle}>2. Permissions and consent</Text>
         <View style={styles.consentCard}>
           <Checkbox checked={captureConsent} onPress={() => setCaptureConsent((v) => !v)}
