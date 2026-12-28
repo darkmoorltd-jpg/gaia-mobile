@@ -15,7 +15,7 @@
 - Historical blob inventory: docs/migration-recovery/GAIA_V1_5_5E_HISTORICAL_DELETED_BLOB_CANDIDATES.json
 
 ### Scope honesty
-The 261-commit index was enumerated, but every historical commit object, unreachable Git object, deleted ref, fork, private archive, and external deployment artifact was not exhaustively traversed. The accessible GitHub integration does not expose a full git rev-list --all --objects or repository object-database export. Therefore this is an exhaustive index enumeration plus a targeted deletion-commit recovery pass, not proof that every historical source location has been exhausted.
+The 261-commit index was enumerated, but every historical commit object, unreachable Git object, deleted ref, fork, private archive, and external deployment artifact was not exhaustively traversed. This pass inspected selected deletion commits, not all 261 commit diffs. The accessible GitHub integration does not expose a full git rev-list --all --objects or repository object-database export. Therefore this is an exhaustive index enumeration plus a targeted deletion-commit recovery pass, not proof that every historical source location has been exhausted.
 
 ## Artifact and export acquisition
 - All 635 GitHub Actions artifacts were enumerated across seven pages: 30 github-pages and 605 gaia-debug-apk. No SQL dump, schema export, database backup, or migration archive was present.
