@@ -5,6 +5,7 @@ public class GaiaAudioEngineModule: Module {
   private let engine = AVAudioEngine()
   private let player = AVAudioPlayerNode()
   private var isRunning = false
+  private var isCaptureRunning = false
   private var isPlaybackRunning = false
   private let captureQueue = DispatchQueue(label: "ai.darkmoor.gaia.audio-capture")
   private var activeSampleRate: Double = 0
@@ -19,7 +20,7 @@ public class GaiaAudioEngineModule: Module {
     }
 
     AsyncFunction("startCapture") { (sampleRate: Int) throws -> [String: Any] in
-      if self.isRunning { return ["started": true, "alreadyRunning": true] }
+      if self.isCaptureRunning { return ["started": true, "alreadyRunning": true] }
       guard (8000...48000).contains(sampleRate) else { throw self.error(1, "Unsupported sample rate") }
       let session = AVAudioSession.sharedInstance()
       try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.allowBluetooth, .defaultToSpeaker])
@@ -39,9 +40,12 @@ public class GaiaAudioEngineModule: Module {
         let encoded = Data(bytes: pcm, count: count * MemoryLayout<Int16>.size).base64EncodedString()
         self.sendEvent("onAudioFrame", ["data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le"])
       }
-      self.engine.prepare()
-      try self.engine.start()
-      self.isRunning = true
+      if !self.engine.isRunning {
+        self.engine.prepare()
+        try self.engine.start()
+        self.isRunning = true
+      }
+      self.isCaptureRunning = true
       return ["started": true, "sampleRate": format.sampleRate, "voiceProcessingEnabled": true]
     }
 
@@ -86,24 +90,33 @@ public class GaiaAudioEngineModule: Module {
       self.player.stop()
       self.isPlaybackRunning = false
       self.playbackFormat = nil
-      if !self.isRunning { self.engine.stop() }
+      if !self.isCaptureRunning && self.engine.isRunning {
+        self.engine.stop()
+        self.isRunning = false
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+      }
       return ["stopped": true]
     }
 
     AsyncFunction("stopCapture") { () -> [String: Bool] in
-      if self.isRunning {
+      if self.isCaptureRunning {
         self.engine.inputNode.removeTap(onBus: 0)
-        if !self.isPlaybackRunning { self.engine.stop() }
-        self.isRunning = false
-        if !self.isPlaybackRunning { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        self.isCaptureRunning = false
+        if !self.isPlaybackRunning {
+          self.engine.stop()
+          self.isRunning = false
+          try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
       }
       return ["stopped": true]
     }
 
     OnDestroy {
       self.player.stop()
-      if self.isRunning { self.engine.inputNode.removeTap(onBus: 0); self.engine.stop() }
+      if self.isCaptureRunning { self.engine.inputNode.removeTap(onBus: 0) }
+      if self.engine.isRunning { self.engine.stop() }
       self.isRunning = false
+      self.isCaptureRunning = false
       self.isPlaybackRunning = false
     }
   }
