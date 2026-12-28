@@ -33,6 +33,8 @@ class AecTrialEvaluatorTest {
     assertTrue(result.correlationPeak >= 0.55)
     assertNotNull(result.erleDb)
     assertEquals(20.0, result.erleDb!!, 1.0)
+    assertNotNull(result.correlatedEchoAttenuationDb)
+    assertEquals(20.0, result.correlatedEchoAttenuationDb!!, 1.0)
   }
 
   @Test
