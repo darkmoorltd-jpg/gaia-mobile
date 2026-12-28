@@ -1,0 +1,130 @@
+{
+  "manifest_id": "gaia-subject-export",
+  "version": "1.0.0",
+  "schema_snapshot": "2026-12-28",
+  "execution_enabled": false,
+  "approval_state": "engineering_allowlist_pending_privacy_and_legal_review",
+  "identity_binding": {
+    "source": "verified_supabase_auth_jwt",
+    "subject_column": "user_id",
+    "client_supplied_subject_id_allowed": false
+  },
+  "tables": [
+    {
+      "schema": "public",
+      "table": "farmer_profiles",
+      "export_class": "farmer_profile",
+      "ownership": {
+        "kind": "direct_subject_foreign_key",
+        "column": "user_id",
+        "verified_target": "auth.users.id"
+      },
+      "fields": [
+        "farmer_id",
+        "is_verified",
+        "total_harvests",
+        "created_at"
+      ],
+      "excluded_fields": [
+        "wallet_balance",
+        "total_sales"
+      ],
+      "shared_record": false,
+      "retention_review_required": false,
+      "notes": "Wallet and sales values are excluded from this ordinary profile export allowlist; financial records require a separate reviewed export class."
+    },
+    {
+      "schema": "public",
+      "table": "seller_profiles",
+      "export_class": "seller_profile",
+      "ownership": {
+        "kind": "direct_subject_foreign_key",
+        "column": "user_id",
+        "verified_target": "auth.users.id"
+      },
+      "fields": [
+        "full_name",
+        "phone",
+        "whatsapp",
+        "email",
+        "address",
+        "state",
+        "lga",
+        "farm_location",
+        "farm_size_acres",
+        "years_experience",
+        "primary_crops",
+        "profile_photo_url",
+        "id_verified",
+        "created_at",
+        "updated_at"
+      ],
+      "excluded_fields": [],
+      "shared_record": false,
+      "retention_review_required": false,
+      "notes": "Identity-document bytes and raw identity numbers are not present in this allowlist."
+    },
+    {
+      "schema": "public",
+      "table": "user_status",
+      "export_class": "account_activity",
+      "ownership": {
+        "kind": "direct_subject_primary_key",
+        "column": "user_id",
+        "verified_target": "auth.users.id"
+      },
+      "fields": [
+        "is_online",
+        "last_seen"
+      ],
+      "excluded_fields": [],
+      "shared_record": false,
+      "retention_review_required": false,
+      "notes": "Presence information is personal data and is included only for the subject's own row."
+    }
+  ],
+  "deferred_tables": [
+    {
+      "table": "messages",
+      "reason": "Shared sender/receiver records. A participant-aware export must preserve both parties' rights and redact unrelated content; no generic sender_id/receiver_id dump is permitted."
+    },
+    {
+      "table": "payment_history",
+      "reason": "Financial transaction record; separate legal-retention and counterparty review required."
+    },
+    {
+      "table": "wallet_transactions",
+      "reason": "Financial transaction and counterparty data; separate legal-retention and redaction review required."
+    },
+    {
+      "table": "insurance_policies",
+      "reason": "Contractual and potentially third-party data; separate policyholder/insurer review required."
+    },
+    {
+      "table": "insurance_claims",
+      "reason": "Shared claims/evidence and contractual records; separate legal-retention and counterparty review required."
+    }
+  ],
+  "global_exclusions": [
+    "password_hash",
+    "access_token",
+    "refresh_token",
+    "session_token",
+    "wallet_pin",
+    "wallet_pin_hash",
+    "bvn",
+    "nin",
+    "service_role_key",
+    "api_key",
+    "webhook_secret",
+    "identity_document_bytes"
+  ],
+  "storage": {
+    "enabled": false,
+    "reason": "No verified object-path-to-subject ownership contract has been approved for any bucket."
+  },
+  "deletion": {
+    "enabled": false,
+    "reason": "This manifest authorizes no deletion. Deletion requires a separate dependency-aware, retention-aware manifest and audited worker."
+  }
+}
