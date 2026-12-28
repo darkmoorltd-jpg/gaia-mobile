@@ -21,7 +21,8 @@ import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } 
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
 import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion, classifyPlaybackEcho, scoreBargeInConfidence } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
-import { StreamingOnnxVad, StreamingVadPcmFramer } from 'src/utils/streamingOnnxVad';
+import { StreamingOnnxVad } from 'src/utils/streamingOnnxVad';
+import { StreamingVadPcmFramer } from 'src/utils/streamingVadPcmFramer';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
