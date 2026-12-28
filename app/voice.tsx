@@ -20,6 +20,7 @@ import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
 import { classifyVoiceCommand, buildConversationalHistory } from 'src/utils/conversationRuntime';
+import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
@@ -295,6 +296,7 @@ function Voice() {
     ios: { ...(RecordingPresets.HIGH_QUALITY.ios || {}), isMeteringEnabled: true },
   });
   const activeRef = useRef(false);
+  const duplexControllerRef = useRef(new DuplexConversationController());
   const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
@@ -503,6 +505,8 @@ function Voice() {
     if (!user) { Alert.alert('Sign in required'); return; }
     if (activeRef.current) return;
     activeRef.current = true;
+    duplexControllerRef.current.startSession();
+    duplexControllerRef.current.beginListening();
     setActiveConv(true);
     setVoiceState('listening');
     setVoiceStart(Date.now());
@@ -514,6 +518,7 @@ function Voice() {
 
   const stopConversation = async () => {
     activeRef.current = false;
+    duplexControllerRef.current.endSession();
     voiceRequestAbortRef.current?.abort();
     voiceRequestAbortRef.current = null;
     setActiveConv(false);
@@ -650,10 +655,13 @@ function Voice() {
   // back to the device voice if the server TTS provider is unavailable.
   const speak = async (text: string, lang: string): Promise<void> => {
     if (muted || !text.trim()) return;
+    const speechTurn = duplexControllerRef.current.beginSpeaking();
     try {
       await speakSmart(text, normalizeDetectedLanguage(lang) || 'en');
     } catch (error) {
       console.warn('[voice] speech playback failed', error);
+    } finally {
+      duplexControllerRef.current.finishSpeaking(speechTurn);
     }
   };
 
@@ -662,6 +670,7 @@ function Voice() {
     let failures = 0;
     let completedTurns = 0;
     while (activeRef.current && failures < MAX_FAILURES) {
+      duplexControllerRef.current.beginListening();
       setVoiceState('listening');
       let liveResult: {text:string; lang:string}|null = null;
       try { liveResult = await recordLiveTurn(); } catch (error) {
@@ -687,6 +696,7 @@ function Voice() {
       if (!activeRef.current) break;
       if (!text) { failures++; continue; }
       failures = 0;
+      duplexControllerRef.current.beginThinking();
       setVoiceState('thinking');
       if (!activeRef.current) break;
       if (!text) { failures++; continue; }
@@ -757,6 +767,8 @@ function Voice() {
 
   // ── FIX 2: interrupt stops TTS ──
   const handleInterrupt = async () => {
+    const interrupted = duplexControllerRef.current.interruptSpeaking();
+    if (!interrupted) return;
     try { stopSpeaking(); } catch {}
     setMuted(false);
     setVoiceState('listening');
