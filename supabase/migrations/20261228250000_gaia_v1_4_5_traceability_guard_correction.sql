@@ -21,7 +21,7 @@ BEGIN
     RAISE EXCEPTION 'Serialized product identity and origin are immutable';
   END IF;
   IF NEW.status IS DISTINCT FROM OLD.status AND NOT (
-    (OLD.status='packed' AND NEW.status IN ('in_market','recalled','destroyed')) OR
+    (OLD.status='packed' AND NEW.status IN ('in_market','recalled','expired','destroyed')) OR
     (OLD.status='in_market' AND NEW.status IN ('sold','recalled','expired','destroyed'))
   ) THEN
     RAISE EXCEPTION 'Invalid consumer product lifecycle transition: % -> %',OLD.status,NEW.status;
@@ -66,7 +66,7 @@ BEGIN
   ) INTO v_result
   FROM public.gaia_consumer_product_units u JOIN public.batches b ON b.id=u.batch_id
   WHERE u.public_token=p_public_token
-    AND u.status IN ('packed','in_market','sold','recalled','expired') LIMIT 1;
+    AND u.status IN ('packed','in_market','sold','recalled','expired','destroyed') LIMIT 1;
   RETURN COALESCE(v_result,jsonb_build_object('ok',false,'error','not_found'));
 END; $$;
 REVOKE ALL ON FUNCTION public.gaia_public_consumer_trace(uuid) FROM PUBLIC;
