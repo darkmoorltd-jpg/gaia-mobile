@@ -113,13 +113,23 @@ class GaiaAudioEngineModule : Module() {
           if (count > 0 && running.get()) {
             val evenCount = count - (count % 2)
             val sequence = captureSequence.getAndIncrement()
-            val sampleStart = captureSamples.getAndAdd((evenCount / 2).toLong())
+            val frameCount = evenCount / 2
+            val sampleStart = captureSamples.getAndAdd(frameCount.toLong())
+            // Hardware timestamp is a separate clock observation; it is not
+            // assumed to be the exact start time of this read() buffer.
+            val captureTimestamp = AudioTimestamp()
+            val captureTimestampValid = audioRecord.getTimestamp(
+              captureTimestamp, AudioTimestamp.TIMEBASE_MONOTONIC
+            ) == AudioRecord.SUCCESS
             sendEvent("onAudioFrame", mapOf(
               "data" to Base64.encodeToString(bytes.copyOf(evenCount), Base64.NO_WRAP),
               "sampleRate" to sampleRate, "encoding" to "pcm_s16le",
               "sequence" to sequence, "sampleStart" to sampleStart,
-              "frameCount" to (evenCount / 2),
-              "monotonicNs" to System.nanoTime()
+              "frameCount" to frameCount,
+              "monotonicNs" to System.nanoTime(),
+              "captureHardwareTimestampValid" to captureTimestampValid,
+              "captureHardwareFramePosition" to if (captureTimestampValid) captureTimestamp.framePosition else -1L,
+              "captureHardwareTimeNs" to if (captureTimestampValid) captureTimestamp.nanoTime else -1L
             ))
           }
           else if (count < 0) { sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count)); break }
@@ -157,11 +167,19 @@ class GaiaAudioEngineModule : Module() {
         offset += written
       }
       val sampleStart = playbackSamples.getAndAdd((bytes.size / 2).toLong())
+      // This reports the AudioTrack hardware playback head clock alongside
+      // the submitted source-frame range. The clocks must be correlated before
+      // a reference buffer is treated as sample-aligned with microphone PCM.
+      val renderTimestamp = AudioTimestamp()
+      val renderTimestampValid = track.getTimestamp(renderTimestamp)
       sendEvent("onRenderReferenceFrame", mapOf(
         "data" to Base64.encodeToString(bytes, Base64.NO_WRAP),
         "sampleRate" to playbackSampleRate, "encoding" to "pcm_s16le",
         "sequence" to sampleStart, "sampleStart" to sampleStart,
-        "frameCount" to (bytes.size / 2), "monotonicNs" to System.nanoTime()
+        "frameCount" to (bytes.size / 2), "monotonicNs" to System.nanoTime(),
+        "renderHardwareTimestampValid" to renderTimestampValid,
+        "renderHardwareFramePosition" to if (renderTimestampValid) renderTimestamp.framePosition else -1L,
+        "renderHardwareTimeNs" to if (renderTimestampValid) renderTimestamp.nanoTime else -1L
       ))
       mapOf("writtenBytes" to bytes.size, "playbackSampleStart" to sampleStart,
         "playbackSampleEnd" to sampleStart + (bytes.size / 2).toLong(),
