@@ -85,3 +85,21 @@ test('deduplicates multiple frames from one inspection and never computes a heal
  assert.equal(result.trends[0].inspection_count,2);
  assert.equal('healthScore' in result,false);
 });
+
+test('soil visual-class trends do not require crop growth stage',()=>{
+ const soilCases: LongitudinalCase[] = [
+  {id:'s1',farm_id:'f1',status:'completed',crop_context:{},created_at:'2026-02-01T00:00:00Z'},
+  {id:'s2',farm_id:'f1',status:'completed',crop_context:null,created_at:'2026-02-08T00:00:00Z'},
+ ];
+ const soilObservation=(id:string,caseId:string):LongitudinalObservation=>({
+  id,case_id:caseId,domain:'soil',specialist_id:'SoilID',specialist_version:'soil_11class',
+  status:'candidate',predictions:[{label:'loamy soil',confidence:0.7}],
+  evidence_ids:['e-'+id],observed_at:'2026-02-01T00:01:00Z',
+ });
+ const result=buildComparableStationTrends(soilCases,[soilObservation('s-o1','s1'),soilObservation('s-o2','s2')],[
+  evidence('e-s-o1','s1'),evidence('e-s-o2','s2'),
+ ]);
+ assert.equal(result.trends.length,1);
+ assert.equal(result.trends[0].crop_stage,'not_applicable');
+ assert.equal(result.trends[0].inspection_count,2);
+});
