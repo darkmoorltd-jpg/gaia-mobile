@@ -1,0 +1,378 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View,
+} from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+import * as Location from 'expo-location';
+import { useRouter } from 'expo-router';
+import { useTheme } from 'src/theme';
+import { useAuth } from 'src/store/auth';
+import { supabase } from 'src/api/supabase';
+import {
+  closeFieldCase, createFieldCase, uploadFieldEvidence,
+} from 'src/services/agriculturalIntelligence/fieldCaseRepository';
+import { assessFrameQuality } from 'src/services/agriculturalIntelligence/frameQuality';
+import {
+  VideoCaptureController, type CaptureSummary,
+} from 'src/services/agriculturalIntelligence/videoCaptureController';
+
+type Farm = {
+  id: string;
+  name: string | null;
+  boundary_status: string | null;
+};
+
+type CameraFrame = { uri: string };
+
+const CONSENT_VERSION = 'uaia-video-capture-v1.0';
+const MAX_FRAMES = 20;
+const FRAME_INTERVAL_MS = 2_000;
+
+function uuid(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.floor(Math.random() * 16);
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+export default function VideoScanScreen() {
+  const router = useRouter();
+  const { palette } = useTheme();
+  const styles = createStyles(palette);
+  const { user } = useAuth();
+  const [cameraPermission, requestCameraPermission] = useCameraPermissions();
+  const cameraRef = useRef<CameraView>(null);
+  const controllerRef = useRef<VideoCaptureController<CameraFrame> | null>(null);
+  const activeCaseIdRef = useRef<string | null>(null);
+  const locationRef = useRef<Location.LocationObject | null>(null);
+
+  const [farms, setFarms] = useState<Farm[]>([]);
+  const [farmId, setFarmId] = useState('');
+  const [loadingFarms, setLoadingFarms] = useState(true);
+  const [captureConsent, setCaptureConsent] = useState(false);
+  const [locationConsent, setLocationConsent] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const [acceptedCount, setAcceptedCount] = useState(0);
+  const [rejectedCount, setRejectedCount] = useState(0);
+  const [lastQuality, setLastQuality] = useState<string>('');
+  const [error, setError] = useState('');
+  const [summary, setSummary] = useState<CaptureSummary | null>(null);
+
+  const selectedFarm = farms.find((farm) => farm.id === farmId) ?? null;
+
+  useEffect(() => {
+    let mounted = true;
+    const loadFarms = async () => {
+      if (!user?.id) {
+        if (mounted) {
+          setFarms([]);
+          setLoadingFarms(false);
+        }
+        return;
+      }
+      setLoadingFarms(true);
+      const { data, error: queryError } = await supabase
+        .from('farmer_farms')
+        .select('id,name,boundary_status')
+        .eq('farmer_user_id', user.id)
+        .order('created_at', { ascending: false });
+      if (!mounted) return;
+      if (queryError) setError(queryError.message);
+      const owned = (data ?? []) as Farm[];
+      setFarms(owned);
+      setFarmId((current) => current && owned.some((farm) => farm.id === current)
+        ? current : (owned[0]?.id ?? ''));
+      setLoadingFarms(false);
+    };
+    void loadFarms();
+    return () => { mounted = false; };
+  }, [user?.id]);
+
+  const finishCapture = useCallback(async (result: CaptureSummary) => {
+    setScanning(false);
+    setSummary(result);
+    const caseId = activeCaseIdRef.current;
+    if (caseId) {
+      try {
+        await closeFieldCase(caseId, result.acceptedFrames > 0 ? 'completed' : 'failed');
+      } catch (closeError: any) {
+        setError(closeError?.message ?? 'Could not close the field case.');
+      }
+    }
+    activeCaseIdRef.current = null;
+    controllerRef.current = null;
+  }, []);
+
+  const startCapture = async () => {
+    if (!user?.id) {
+      setError('Sign in before starting a farm video assessment.');
+      return;
+    }
+    if (!farmId) {
+      setError('Select one of your registered farms first.');
+      return;
+    }
+    if (!captureConsent) {
+      setError('Agree to field image capture before starting.');
+      return;
+    }
+    setError('');
+    setSummary(null);
+    setPreparing(true);
+    try {
+      let cameraGranted = cameraPermission?.granted ?? false;
+      if (!cameraGranted) {
+        const permission = await requestCameraPermission();
+        cameraGranted = permission.granted;
+      }
+      if (!cameraGranted) throw new Error('Camera permission is required to capture farm evidence.');
+
+      locationRef.current = null;
+      let locationConsentSnapshot: {
+        granted: boolean;
+        latitude?: number;
+        longitude?: number;
+        accuracyM?: number | null;
+        capturedAt?: string;
+      } = { granted: false };
+
+      // Location is requested only after the user explicitly opts in.
+      if (locationConsent) {
+        const permission = await Location.requestForegroundPermissionsAsync();
+        if (permission.granted) {
+          const location = await Location.getCurrentPositionAsync({
+            accuracy: Location.Accuracy.Balanced,
+          });
+          locationRef.current = location;
+          locationConsentSnapshot = {
+            granted: true,
+            latitude: location.coords.latitude,
+            longitude: location.coords.longitude,
+            accuracyM: location.coords.accuracy,
+            capturedAt: new Date(location.timestamp).toISOString(),
+          };
+        } else {
+          Alert.alert(
+            'Location not shared',
+            'GAIA will continue without GPS. You can still capture and assess visual evidence.',
+          );
+        }
+      }
+
+      const created = await createFieldCase({
+        farmId,
+        sessionId: uuid(),
+        cropContext: {},
+        captureConsentGranted: true,
+        captureConsentVersion: CONSENT_VERSION,
+        location: locationConsentSnapshot,
+      });
+      activeCaseIdRef.current = created.id;
+      setAcceptedCount(0);
+      setRejectedCount(0);
+      setLastQuality('');
+
+      const controller = new VideoCaptureController<CameraFrame>({
+        intervalMs: FRAME_INTERVAL_MS,
+        maxFrames: MAX_FRAMES,
+        maxDurationMs: 60_000,
+        capture: async () => {
+          if (!cameraRef.current) throw new Error('Camera is not ready.');
+          const picture = await cameraRef.current.takePictureAsync({
+            quality: 0.82,
+            skipProcessing: false,
+          });
+          return picture?.uri ? { uri: picture.uri } : null;
+        },
+        onFrame: async (frame) => {
+          const quality = await assessFrameQuality(frame.value.uri);
+          setLastQuality(
+            quality.accepted
+              ? `Frame ${frame.index + 1}: quality accepted (blur ${quality.blurScore}).`
+              : `Frame ${frame.index + 1}: rejected — ${quality.notes.join(' ')}`,
+          );
+          if (!quality.accepted) {
+            setRejectedCount((count) => count + 1);
+            return false;
+          }
+
+          const location = locationRef.current;
+          await uploadFieldEvidence({
+            id: uuid(),
+            caseId: created.id,
+            uri: frame.value.uri,
+            mimeType: 'image/jpeg',
+            modality: 'video_frame',
+            capturedAt: frame.capturedAt,
+            frameIndex: frame.index,
+            quality: {
+              accepted: true,
+              blurScore: quality.blurScore,
+              exposureScore: quality.exposureScore,
+              glareDetected: quality.glareDetected,
+              notes: quality.notes,
+              sampledWidth: quality.sampledWidth,
+              sampledHeight: quality.sampledHeight,
+            },
+            location: location ? {
+              latitude: location.coords.latitude,
+              longitude: location.coords.longitude,
+              accuracyM: location.coords.accuracy,
+              capturedAt: new Date(location.timestamp).toISOString(),
+            } : null,
+          });
+          setAcceptedCount((count) => count + 1);
+          return true;
+        },
+        onError: (captureError) => {
+          setError(captureError instanceof Error ? captureError.message : 'A frame could not be processed.');
+        },
+        onStopped: finishCapture,
+      });
+      controllerRef.current = controller;
+      setScanning(true);
+      controller.start();
+    } catch (startError: any) {
+      const caseId = activeCaseIdRef.current;
+      if (caseId) {
+        try { await closeFieldCase(caseId, 'failed'); } catch {}
+      }
+      activeCaseIdRef.current = null;
+      setError(startError?.message ?? 'Could not start video capture.');
+    } finally {
+      setPreparing(false);
+    }
+  };
+
+  const stopCapture = async () => {
+    const controller = controllerRef.current;
+    if (controller) await controller.stop('manual');
+  };
+
+  useEffect(() => () => {
+    const controller = controllerRef.current;
+    if (controller?.isRunning) void controller.stop('cancelled');
+  }, []);
+
+  const Checkbox = ({ checked, onPress, label }: {
+    checked: boolean; onPress: () => void; label: string;
+  }) => (
+    <Pressable onPress={onPress} style={styles.consentRow} accessibilityRole="checkbox" accessibilityState={{ checked }}>
+      <View style={[styles.checkbox, checked && styles.checkboxOn]}>
+        {checked ? <Text style={styles.checkmark}>✓</Text> : null}
+      </View>
+      <Text style={styles.consentText}>{label}</Text>
+    </Pressable>
+  );
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Pressable onPress={() => router.back()}><Text style={styles.back}>‹ BACK</Text></Pressable>
+        <Text style={styles.kicker}>DARKMOORAI · FIELD INSTRUMENT</Text>
+        <Text style={styles.title}>Video Agronomist</Text>
+        <Text style={styles.subtitle}>Capture traceable farm evidence. GAIA does not infer field-wide disease or yield from a few frames.</Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.sectionTitle}>1. Select your farm</Text>
+        {loadingFarms ? <ActivityIndicator color={palette.neon} /> : farms.length === 0 ? (
+          <Text style={styles.muted}>No farms are registered to this account. Register a farm before starting.</Text>
+        ) : farms.map((farm) => (
+          <Pressable key={farm.id} disabled={scanning || preparing} onPress={() => setFarmId(farm.id)}
+            style={[styles.farmCard, farmId === farm.id && styles.farmSelected]}>
+            <Text style={styles.farmName}>{farm.name || 'Unnamed farm'}</Text>
+            <Text style={styles.muted}>Boundary: {farm.boundary_status || 'Not verified'}</Text>
+            {farmId === farm.id ? <Text style={styles.selectedTag}>SELECTED</Text> : null}
+          </Pressable>
+        ))}
+
+        <Text style={styles.sectionTitle}>2. Permissions and consent</Text>
+        <View style={styles.consentCard}>
+          <Checkbox checked={captureConsent} onPress={() => setCaptureConsent((v) => !v)}
+            label="I agree that GAIA may capture and securely store photographs/video frames from this farm for the farm assessment I requested. This is operational diagnosis, not automatic permission for AI training." />
+          <View style={styles.divider} />
+          <Checkbox checked={locationConsent} onPress={() => setLocationConsent((v) => !v)}
+            label="Optional: I agree to share my foreground GPS location with this assessment so evidence can be geographically contextualized. I can leave this off." />
+          <Text style={styles.note}>Camera permission is requested by your device when you start. GPS permission is requested only if you enable the separate location option.</Text>
+        </View>
+
+        <Text style={styles.sectionTitle}>3. Capture</Text>
+        {cameraPermission?.granted ? (
+          <View style={styles.cameraWrap}>
+            <CameraView ref={cameraRef} style={styles.camera} facing="back" />
+            {!scanning ? <View pointerEvents="none" style={styles.cameraOverlay}>
+              <Text style={styles.cameraOverlayText}>Aim steadily at representative crop and field areas</Text>
+            </View> : null}
+          </View>
+        ) : (
+          <View style={styles.cameraPlaceholder}>
+            <Text style={styles.muted}>Camera preview appears after you grant camera permission.</Text>
+          </View>
+        )}
+
+        <View style={styles.statsRow}>
+          <View style={styles.stat}><Text style={styles.statValue}>{acceptedCount}</Text><Text style={styles.muted}>Accepted</Text></View>
+          <View style={styles.stat}><Text style={styles.statValue}>{rejectedCount}</Text><Text style={styles.muted}>Rejected</Text></View>
+          <View style={styles.stat}><Text style={styles.statValue}>{MAX_FRAMES}</Text><Text style={styles.muted}>Frame limit</Text></View>
+        </View>
+        {!!lastQuality && <Text style={styles.quality}>{lastQuality}</Text>}
+        {!!error && <Text style={styles.error}>{error}</Text>}
+        {summary && <Text style={styles.success}>Capture ended: {summary.reason}. {summary.acceptedFrames} accepted from {summary.attemptedFrames} attempts.</Text>}
+
+        <Pressable
+          disabled={preparing || loadingFarms || !selectedFarm || !captureConsent || scanning}
+          onPress={startCapture}
+          style={[styles.primaryButton, (preparing || loadingFarms || !selectedFarm || !captureConsent || scanning) && styles.disabledButton]}>
+          {preparing ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>START FIELD CAPTURE</Text>}
+        </Pressable>
+        {scanning && <Pressable onPress={stopCapture} style={styles.stopButton}><Text style={styles.stopText}>STOP CAPTURE</Text></Pressable>}
+        <Text style={styles.footer}>Keyframes are sampled sequentially every 2 seconds, capped at 20 frames or 60 seconds. Blurry, excessively dark or overexposed frames are rejected before upload.</Text>
+      </ScrollView>
+    </View>
+  );
+}
+
+function createStyles(p: ReturnType<typeof useTheme>['palette']) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: p.abyss },
+    header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 18, backgroundColor: p.obsidian, borderBottomWidth: 1, borderColor: p.border },
+    back: { color: p.neon, fontWeight: '800', marginBottom: 16 },
+    kicker: { color: p.neon, fontSize: 10, fontWeight: '800', letterSpacing: 1.5 },
+    title: { color: p.text, fontSize: 27, fontWeight: '900', marginTop: 6 },
+    subtitle: { color: p.textMuted, fontSize: 13, lineHeight: 19, marginTop: 7 },
+    content: { padding: 18, paddingBottom: 44 },
+    sectionTitle: { color: p.text, fontSize: 16, fontWeight: '800', marginTop: 14, marginBottom: 10 },
+    farmCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, padding: 14, borderRadius: 14, marginBottom: 8 },
+    farmSelected: { borderColor: p.neon, backgroundColor: p.neonSoft },
+    farmName: { color: p.text, fontWeight: '800', fontSize: 15 },
+    muted: { color: p.textMuted, fontSize: 12, marginTop: 5 },
+    selectedTag: { color: p.neon, fontSize: 10, fontWeight: '900', marginTop: 8 },
+    consentCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14 },
+    consentRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 8 },
+    checkbox: { width: 21, height: 21, borderRadius: 5, borderWidth: 1, borderColor: p.textMuted, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+    checkboxOn: { backgroundColor: p.neon, borderColor: p.neon },
+    checkmark: { color: '#001a0d', fontWeight: '900' },
+    consentText: { color: p.text, flex: 1, fontSize: 12, lineHeight: 18 },
+    divider: { height: 1, backgroundColor: p.border, marginVertical: 8 },
+    note: { color: p.textMuted, fontSize: 11, lineHeight: 16, marginTop: 8 },
+    cameraWrap: { height: 280, borderRadius: 16, overflow: 'hidden', backgroundColor: '#111', borderWidth: 1, borderColor: p.border },
+    camera: { flex: 1 },
+    cameraOverlay: { position: 'absolute', left: 16, right: 16, bottom: 16, backgroundColor: 'rgba(0,0,0,0.55)', padding: 10, borderRadius: 8 },
+    cameraOverlayText: { color: '#fff', textAlign: 'center', fontSize: 12 },
+    cameraPlaceholder: { height: 150, borderRadius: 16, borderWidth: 1, borderColor: p.border, alignItems: 'center', justifyContent: 'center', padding: 20 },
+    statsRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
+    stat: { flex: 1, padding: 12, backgroundColor: p.surface, borderRadius: 12, alignItems: 'center' },
+    statValue: { color: p.neon, fontSize: 22, fontWeight: '900' },
+    quality: { color: p.textMuted, fontSize: 12, lineHeight: 18, marginTop: 10 },
+    error: { color: p.danger, fontSize: 12, marginTop: 10 },
+    success: { color: p.neon, fontSize: 12, lineHeight: 18, marginTop: 10 },
+    primaryButton: { backgroundColor: p.neon, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 18 },
+    disabledButton: { opacity: 0.4 },
+    primaryText: { color: '#001a0d', fontWeight: '900', letterSpacing: 0.6 },
+    stopButton: { borderWidth: 1, borderColor: p.danger, borderRadius: 14, padding: 15, alignItems: 'center', marginTop: 10 },
+    stopText: { color: p.danger, fontWeight: '900' },
+    footer: { color: p.textMuted, fontSize: 11, lineHeight: 17, marginTop: 14 },
+  });
+}
