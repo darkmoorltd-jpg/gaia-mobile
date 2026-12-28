@@ -92,6 +92,11 @@ export default function ResearchCommandCentre() {
   const [semanticScanOffset, setSemanticScanOffset] = useState(0);
   const [semanticWorkerBusy, setSemanticWorkerBusy] = useState(false);
   const [semanticReviewReasons, setSemanticReviewReasons] = useState<Record<string,string>>({});
+  const [contextClaimId, setContextClaimId] = useState('');
+  const [contextJson, setContextJson] = useState('{"crop":"","cultivar":"","pathogen":"","geography":{"country":"Nigeria","region":""},"soil":{},"climate":{},"treatment":"","dosage":"","study_design":"","outcomes":"","temporal_conditions":""}');
+  const [panelContextJson, setPanelContextJson] = useState('{"crop":"unknown","cultivar":"unknown","geography":"unknown","soil":"unknown","climate":"unknown","treatment":"unknown","study_design":"unknown","outcomes":"unknown","temporal_conditions":"unknown"}');
+  const [contextPanels, setContextPanels] = useState<any[]>([]);
+  const [panelAssessment, setPanelAssessment] = useState<Record<string,any>>({});
 
 
 
@@ -135,14 +140,14 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }, { data: semantic, error: semanticError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }, { data: semantic, error: semanticError }, { data: panels, error: panelsError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
         supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
         supabase.rpc('gaia_researcher_list_synthesis_reports', { p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_comparison_candidates', { p_status: 'pending_comparison', p_limit: 40 }),
-        supabase.rpc('gaia_researcher_list_semantic_candidates', { p_status: 'pending_expert_assessment', p_limit: 40 }),
+        supabase.rpc('gaia_researcher_list_semantic_candidates', { p_status: 'pending_expert_assessment', p_limit: 40 }),\n        supabase.rpc('gaia_researcher_list_multi_expert_context_panels', { p_limit: 30 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
@@ -150,14 +155,14 @@ export default function ResearchCommandCentre() {
       if (jobsError) setError(jobsError.message);
       if (synthesesError) setError(synthesesError.message);
       if (candidatesError) setError(candidatesError.message);
-      if (semanticError) setError(semanticError.message);
+      if (semanticError) setError(semanticError.message);\n      if (panelsError) setError(panelsError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
       setLiteratureJobs(jobs || []);
       setSynthesisReports(syntheses || []);
       setComparisonCandidates(candidates || []);
-      setSemanticCandidates(semantic || []);
+      setSemanticCandidates(semantic || []);\n      setContextPanels(panels || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
@@ -165,7 +170,7 @@ export default function ResearchCommandCentre() {
       setLiteratureJobs([]);
       setSynthesisReports([]);
       setComparisonCandidates([]);
-      setSemanticCandidates([]);
+      setSemanticCandidates([]);\n      setContextPanels([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -819,6 +824,45 @@ export default function ResearchCommandCentre() {
                 {candidate.assessment ? <Text style={styles.muted}>Independent assessment: {pretty(candidate.assessment)} · {candidate.review_rationale}</Text> : null}
               </View>
             ))}
+
+
+            <Text style={styles.sectionTitle}>Scientific Context & Multi-Expert Reasoning v3</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Structured context normalization</Text>
+              <Text style={styles.muted}>Record the conditions under which a claim was observed: crop/species, cultivar, pathogen, geography, soil, climate, treatment and dose, study design, outcomes and time window. Use explicit "unknown" rather than silently filling missing values. Context records are versioned and never overwrite source evidence.</Text>
+              <Text style={styles.label}>Verified claim to contextualize</Text>
+              <View style={styles.chips}>{researchClaims.filter((c:any)=>c.review_status==='verified').slice(0,30).map((c:any)=><Chip key={c.id} label={(c.claim_text||'').slice(0,34)} active={contextClaimId===c.id} onPress={()=>setContextClaimId(c.id)} styles={styles}/>)}</View>
+              <Field label="Context JSON (structured fields; unknown is not a match)" value={contextJson} onChangeText={setContextJson} multiline styles={styles}/>
+              <Action label="SAVE VERSIONED CLAIM CONTEXT" onPress={async()=>{
+                if(!contextClaimId){Alert.alert('Select a claim','Choose a verified claim first.');return;}
+                try{const parsed=JSON.parse(contextJson);const {error:e}=await supabase.rpc('gaia_researcher_upsert_claim_context',{p_claim_id:contextClaimId,p_context:parsed});if(e)throw e;Alert.alert('Context version saved','The new context profile is stored separately from the source claim.');}catch(e:any){Alert.alert('Context not saved',e?.message||'Invalid JSON.');}
+              }} styles={styles}/>
+            </View>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Independent multi-expert panel</Text>
+              <Text style={styles.muted}>Open a panel from a semantic candidate. Three or more verified experts in the research domain must assess applicability, methodological quality, limitations and context alignment. The panel reports disagreement; it does not turn majority vote into scientific truth.</Text>
+              <Field label="Context comparison JSON (claim A vs B; record match/mismatch/unknown)" value={panelContextJson} onChangeText={setPanelContextJson} multiline styles={styles}/>
+              {semanticCandidates.map((c:any)=><View key={c.id} style={{marginTop:8}}>
+                <Text style={styles.small}>{(c.claim_a?.claim_text||'').slice(0,90)} ↔ {(c.claim_b?.claim_text||'').slice(0,90)}</Text>
+                <Action label="OPEN 3-EXPERT PANEL" onPress={async()=>{try{const parsed=JSON.parse(panelContextJson);const {error:e}=await supabase.rpc('gaia_researcher_open_multi_expert_context_panel',{p_candidate_id:c.id,p_context_comparison:parsed,p_minimum_reviewers:3});if(e)throw e;Alert.alert('Panel opened','Independent domain experts can now submit separate assessments.');await load();}catch(e:any){Alert.alert('Panel not opened',e?.message||'Invalid comparison JSON.');}}} styles={styles} compact/>
+              </View>)}
+            </View>
+            {contextPanels.map((panel:any)=><View key={panel.panel_id} style={styles.card}>
+              <View style={styles.rowBetween}><Text style={styles.cardTitle}>Expert context panel</Text><Badge label={panel.status} styles={styles}/></View>
+              <Text style={styles.small}>Independent assessments: {panel.review_count}/{panel.minimum_reviewers}</Text>
+              <Text style={styles.body}>Claim A: {panel.claim_a}</Text><Text style={styles.body}>Claim B: {panel.claim_b}</Text>
+              <Text style={styles.small}>Context comparison: {JSON.stringify(panel.context_comparison)}</Text>
+              {(panel.assessments||[]).map((a:any,i:number)=><View key={i} style={{marginTop:8}}><Text style={styles.label}>{pretty(a.assessment)} · quality {a.methodological_quality}/5 · context {a.context_alignment}</Text><Text style={styles.small}>Applicability: {a.applicability}</Text><Text style={styles.small}>Limitations: {a.limitations}</Text></View>)}
+              {panel.status==='open' ? <>
+                <Text style={styles.label}>Your independent assessment</Text>
+                <View style={styles.chips}>{['supports','contradicts','context_dependent','not_comparable','inconclusive'].map(x=><Chip key={x} label={pretty(x)} active={panelAssessment[panel.panel_id]?.assessment===x} onPress={()=>setPanelAssessment(old=>({...old,[panel.panel_id]:{...(old[panel.panel_id]||{}),assessment:x}}))} styles={styles}/>)}</View>
+                <Field label="Applicability boundary (40+ chars)" value={panelAssessment[panel.panel_id]?.applicability||''} onChangeText={(v:string)=>setPanelAssessment(old=>({...old,[panel.panel_id]:{...(old[panel.panel_id]||{}),applicability:v}}))} multiline styles={styles}/>
+                <Field label="Methodological quality (1–5)" value={panelAssessment[panel.panel_id]?.quality||'3'} onChangeText={(v:string)=>setPanelAssessment(old=>({...old,[panel.panel_id]:{...(old[panel.panel_id]||{}),quality:v}}))} styles={styles}/>
+                <Field label="Methodological limitations (30+ chars)" value={panelAssessment[panel.panel_id]?.limitations||''} onChangeText={(v:string)=>setPanelAssessment(old=>({...old,[panel.panel_id]:{...(old[panel.panel_id]||{}),limitations:v}}))} multiline styles={styles}/>
+                <View style={styles.chips}>{['high','partial','low','unknown'].map(x=><Chip key={x} label={'Context '+x} active={panelAssessment[panel.panel_id]?.alignment===x} onPress={()=>setPanelAssessment(old=>({...old,[panel.panel_id]:{...(old[panel.panel_id]||{}),alignment:x}}))} styles={styles}/>)}</View>
+                <Action label="SUBMIT INDEPENDENT ASSESSMENT" onPress={async()=>{const a=panelAssessment[panel.panel_id]||{};try{const {error:e}=await supabase.rpc('gaia_researcher_submit_multi_expert_context_assessment',{p_panel_id:panel.panel_id,p_assessment:a.assessment,p_applicability:a.applicability,p_methodological_quality:Number(a.quality),p_limitations:a.limitations,p_context_alignment:a.alignment,p_declared_conflict:false,p_conflict_details:null});if(e)throw e;Alert.alert('Assessment recorded','Your independent assessment is immutable and attributed to your verified researcher identity.');await load();}catch(e:any){Alert.alert('Assessment not saved',e?.message||'Complete every field.');}}} styles={styles}/>
+              </>:null}
+            </View>)}
 
             <Text style={styles.sectionTitle}>Scientific Knowledge Synthesis</Text>
             <View style={styles.panel}>
