@@ -1,7 +1,6 @@
 package expo.modules.gaiaaudioengine
 
 import kotlin.math.abs
-import kotlin.math.ln
 import kotlin.math.sqrt
 
 /**
@@ -88,6 +87,7 @@ internal object AecTrialEvaluator {
     }
     val peakToSidelobeDb = if (secondScore > 1e-9) 20.0 * kotlin.math.log10(bestScore / secondScore) else 99.0
     if (bestScore < 0.55) return invalid("reference_alignment_confidence_too_low")
+    if (peakToSidelobeDb < 3.0) return invalid("reference_alignment_peak_is_ambiguous")
 
     val count = n - bestLag
     var refEnergy = 0.0
