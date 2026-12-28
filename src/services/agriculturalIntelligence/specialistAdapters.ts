@@ -12,6 +12,7 @@ import type {
   EvidenceReference,
   SpecialistObservation,
   SpecialistPrediction,
+  SpecialistModelProvenance,
 } from '../../types/agriculturalIntelligence';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
@@ -59,6 +60,39 @@ function requireAuth(request: FieldSpecialistRequest, specialistId: string) {
   }
 }
 
+
+function readModelProvenance(value: unknown): SpecialistModelProvenance {
+  const raw = value && typeof value === 'object' ? value as Record<string, unknown> : {};
+  const artifact = typeof raw.artifact_sha256 === 'string' ? raw.artifact_sha256.toLowerCase() : null;
+  const fingerprint = typeof raw.fingerprint === 'string' ? raw.fingerprint : null;
+  const configVersion = typeof raw.config_version === 'string' ? raw.config_version : null;
+  const provider = typeof raw.provider === 'string' ? raw.provider : null;
+  const modelId = typeof raw.model_id === 'string' ? raw.model_id : null;
+  const verified = raw.status === 'verified'
+    && !!artifact && /^[0-9a-f]{64}$/.test(artifact)
+    && !!fingerprint && /^sha256:[0-9a-f]{64}$/.test(fingerprint)
+    && !!configVersion && !!provider && !!modelId;
+  const limitations = Array.isArray(raw.limitations)
+    ? raw.limitations.filter((item): item is string => typeof item === 'string')
+    : [];
+  return {
+    schemaVersion: typeof raw.schema_version === 'string' ? raw.schema_version : '1.0',
+    status: verified ? 'verified' : 'unverifiable',
+    provider,
+    modelId,
+    apiBuildSha: typeof raw.api_build_sha === 'string' ? raw.api_build_sha : null,
+    artifactSha256: verified ? artifact : null,
+    configVersion,
+    fingerprint: verified ? fingerprint : null,
+    fingerprintAlgorithm: verified && typeof raw.fingerprint_algorithm === 'string'
+      ? raw.fingerprint_algorithm : null,
+    limitations: verified ? limitations : [
+      ...limitations,
+      'Immutable model artifact provenance is unavailable; excluded from strict longitudinal comparison.',
+    ],
+  };
+}
+
 function confidence01(value: unknown, scale: 'fraction' | 'percent' = 'fraction'): number {
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return 0;
@@ -88,7 +122,7 @@ function observation(
   predictions: SpecialistPrediction[],
   options: {
     confirmation?: SpecialistObservation['confirmation'];
-    specialistVersion?: string | null;
+    modelProvenance?: SpecialistModelProvenance | null;
     limitations?: string[];
     providerMetadata?: SpecialistObservation['providerMetadata'];
     cropName?: string | null;
@@ -98,7 +132,9 @@ function observation(
     id: `${request.sessionId}:${request.evidence.id}:${specialistId}`,
     domain,
     specialistId,
-    specialistVersion: options.specialistVersion ?? null,
+    specialistVersion: options.modelProvenance?.status === 'verified'
+      ? options.modelProvenance.fingerprint : null,
+    modelProvenance: options.modelProvenance ?? null,
     status,
     predictions,
     evidenceIds: [request.evidence.id],
@@ -195,7 +231,7 @@ export const cropIdAdapter: FieldSpecialistAdapter = {
       identified ? 'identified' : top ? 'candidate' : 'insufficient_evidence',
       predictions,
       {
-        specialistVersion: 'identify-crop-api',
+        modelProvenance: readModelProvenance(body.model_provenance),
         limitations: identified ? [] : [
           'The botanical candidate is not yet a high-confidence canonical crop match.',
           'Confirm the crop identity in the field before using it as farm inventory.',
@@ -259,7 +295,7 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
         ? 'not_detected'
         : predictions.length ? 'candidate' : 'insufficient_evidence';
     return observation(request, 'weed', 'WeedID', status, predictions, {
-      specialistVersion: 'weed-diagnose-api',
+      modelProvenance: readModelProvenance(body.model_provenance),
       limitations: identified ? [] : [
         body.identification_note || 'Weed species could not be confirmed from this frame.',
         'A single frame does not quantify weed coverage or farm-wide infestation.',
@@ -295,7 +331,7 @@ export const pestIdAdapter: FieldSpecialistAdapter = {
         predictions.length ? 'candidate' : 'insufficient_evidence',
         predictions,
         {
-          specialistVersion: result.model || 'pests_102class',
+          modelProvenance: readModelProvenance((result as any).model_provenance),
           limitations: [
             'Classifier output is a candidate identification, not a farm-wide pest count or infestation estimate.',
             'Verify consequential pest findings in the field.',
@@ -332,7 +368,7 @@ export const soilIdAdapter: FieldSpecialistAdapter = {
         predictions.length ? 'candidate' : 'insufficient_evidence',
         predictions,
         {
-          specialistVersion: result.model || 'soil_11class',
+          modelProvenance: readModelProvenance((result as any).model_provenance),
           limitations: [
             'This is a visual soil-class prediction only.',
             'It does not measure pH, NPK, organic carbon, salinity, contamination or soil biological activity.',
