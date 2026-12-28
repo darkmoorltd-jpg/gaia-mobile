@@ -126,7 +126,7 @@ export function GoogleMap({
             <Layer
               id="gaia-farm-boundary-line"
               type="line"
-              paint={{ 'line-color': '#00ff88', 'line-width': 4, 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': '#00ff88', 'line-width': 4, 'line-cap': 'round', 'line-join': 'round' } as any}
             />
           </GeoJSONSource>
         ) : null}
