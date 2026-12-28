@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, ActivityIndicator } from 'react-native';
+import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, ActivityIndicator } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
@@ -78,6 +78,7 @@ export default function VadBenchmarkScreen() {
   const [status, setStatus] = useState('Select a WAV fixture and its independently annotated JSONL labels.');
   const [reportUri, setReportUri] = useState<string | null>(null);
   const [playback, setPlayback] = useState(false);
+  const [appCommit, setAppCommit] = useState('');
   const alive = useRef(true);
 
   useEffect(() => () => {
@@ -140,8 +141,9 @@ export default function VadBenchmarkScreen() {
     setBusy(true);
     try {
       const frames: LabelledVadFrame[] = wav.frames.map((frame, i) => ({ frame, ...labels[i] }));
+      if (!/^[a-f0-9]{7,40}$/i.test(appCommit.trim())) throw new Error('Enter the exact tested Git commit SHA (7–40 hexadecimal characters) before benchmarking.');
       const result = await captureLabelledVadRun(vad, frames, {
-        appCommit: 'unrecorded-device-build',
+        appCommit: appCommit.trim(),
         runId: `vad-${Date.now()}`,
         repeat: 1,
         fixtureSet: wavName,
@@ -181,6 +183,7 @@ export default function VadBenchmarkScreen() {
         <View style={styles.card}>
           <Text style={styles.section}>3. Device ONNX runtime</Text>
           <Text style={ready ? styles.good : styles.meta}>{ready ? 'Model ready' : 'Model not initialized'}</Text>
+          <TextInput value={appCommit} onChangeText={setAppCommit} autoCapitalize="none" autoCorrect={false} placeholder="Exact tested Git commit SHA" placeholderTextColor="#627589" style={styles.input} />
           <Button label="INITIALIZE BUNDLED MODEL" onPress={initialize} disabled={busy || ready} />
           <Button label="RUN LABELLED BENCHMARK" onPress={runBenchmark} disabled={busy || !ready || !wav || !labels} />
           <Button label="EXPORT JSONL REPORT" onPress={exportReport} disabled={!reportUri || busy} />
@@ -207,6 +210,7 @@ const styles=StyleSheet.create({
   section:{color:'#eaf4f8',fontSize:16,fontWeight:'800',marginBottom:8},
   meta:{color:'#a5b3c2',fontSize:12,marginBottom:10},
   hint:{color:'#71869a',fontSize:11,lineHeight:17,marginTop:8},
+  input:{backgroundColor:'#07111d',borderWidth:1,borderColor:'#294357',borderRadius:9,padding:12,color:'#eaf4f8',fontSize:12,marginTop:8},
   button:{backgroundColor:'#00ff88',borderRadius:10,padding:13,alignItems:'center',marginTop:9},
   disabled:{opacity:0.35},
   buttonText:{color:'#04110b',fontSize:11,fontWeight:'900',letterSpacing:0.5},
