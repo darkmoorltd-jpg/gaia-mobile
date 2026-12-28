@@ -76,8 +76,8 @@ export default function EUDRPDF() {
 <body>
   <div class="header">
     <h1 class="title">GAIA</h1>
-    <div class="subtitle">EU DEFORESTATION REGULATION · DUE DILIGENCE STATEMENT</div>
-    <div class="badge">EUDR COMPLIANT</div>
+    <div class="subtitle">EU DEFORESTATION REGULATION · TRACEABILITY EVIDENCE</div>
+    <div class="badge">EVIDENCE REPORT · COMPLIANCE NOT DETERMINED</div>
   </div>
 
   <div class="section">
@@ -200,7 +200,7 @@ export default function EUDRPDF() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>EUDR Document</Text>
-        <Text style={styles.sub}>Generate a real EU Due Diligence Statement.</Text>
+        <Text style={styles.sub}>Generate a traceability evidence report. This is not a statutory EU Due Diligence Statement.</Text>
 
         <View style={styles.inputRow}>
           <TextInput value={code} onChangeText={setCode} placeholder="Batch code" placeholderTextColor={palette.textDim} style={[styles.input, { flex: 1 }]} autoCapitalize="characters" />
