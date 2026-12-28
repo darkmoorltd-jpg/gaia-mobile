@@ -79,7 +79,7 @@ export class AdaptiveVoiceActivityDetector {
     }
     if (!this.calibrated && elapsedMs <= this.calibrationMs) {
       this.samples.push(levelDb);
-      if (elapsedMs >= this.calibrationMs || this.samples.length >= 5) {
+      if (elapsedMs >= this.calibrationMs) {
         const sorted = [...this.samples].sort((a, b) => a - b);
         this.noiseFloorDb = sorted[Math.floor((sorted.length - 1) * 0.25)] ?? -58;
         this.thresholdDb = this.boundThreshold(this.noiseFloorDb + 12);
