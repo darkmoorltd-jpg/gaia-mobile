@@ -68,6 +68,13 @@ export default function ResearchCommandCentre() {
   const [submittingClaim, setSubmittingClaim] = useState(false);
   const [claimReviewReasons, setClaimReviewReasons] = useState<Record<string,string>>({});
   const [literatureJobs, setLiteratureJobs] = useState<any[]>([]);
+  const [synthesisReports, setSynthesisReports] = useState<any[]>([]);
+  const [synthesisTitle, setSynthesisTitle] = useState('');
+  const [synthesisDomain, setSynthesisDomain] = useState('crop');
+  const [synthesisScope, setSynthesisScope] = useState('');
+  const [synthesisGeography, setSynthesisGeography] = useState('Nigeria');
+  const [synthesisSubject, setSynthesisSubject] = useState('');
+  const [creatingSynthesis, setCreatingSynthesis] = useState(false);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -108,25 +115,29 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
         supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
+        supabase.rpc('gaia_researcher_list_synthesis_reports', { p_limit: 40 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
       if (claimsError) setError(claimsError.message);
       if (jobsError) setError(jobsError.message);
+      if (synthesesError) setError(synthesesError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
       setLiteratureJobs(jobs || []);
+      setSynthesisReports(syntheses || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
       setResearchClaims([]);
       setLiteratureJobs([]);
+      setSynthesisReports([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -223,6 +234,27 @@ export default function ResearchCommandCentre() {
     if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
     setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote(''); setSelectedSourceIds([]);
     Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const createSynthesisReport = async () => {
+    if (synthesisTitle.trim().length < 8 || synthesisScope.trim().length < 30) {
+      Alert.alert('Incomplete synthesis scope', 'Enter a title of at least 8 characters and a scope statement of at least 30 characters.');
+      return;
+    }
+    setCreatingSynthesis(true);
+    const { data, error: rpcError } = await supabase.rpc('gaia_researcher_create_synthesis_report', {
+      p_title: synthesisTitle.trim(),
+      p_domain: synthesisDomain,
+      p_scope_statement: synthesisScope.trim(),
+      p_geography: synthesisGeography.trim() || null,
+      p_species_or_crop: synthesisSubject.trim() || null,
+      p_conditions: {},
+    });
+    setCreatingSynthesis(false);
+    if (rpcError) { Alert.alert('Synthesis draft not created', rpcError.message); return; }
+    setSynthesisTitle(''); setSynthesisScope(''); setSynthesisSubject('');
+    Alert.alert('Synthesis draft created', 'Attach only independently verified claims from at least two distinct publications before submitting it for expert review.');
     await load();
   };
 
@@ -539,6 +571,27 @@ export default function ResearchCommandCentre() {
                 <Text style={styles.muted}>Attempts: {job.attempts} · Extracted claims: {job.extracted_claim_count}</Text>
                 {job.error_code ? <Text style={styles.small}>Last error: {job.error_code}</Text> : null}
                 <Text style={styles.small}>Submitted: {new Date(job.created_at).toLocaleString()}</Text>
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Scientific Knowledge Synthesis</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Create an evidence synthesis draft</Text>
+              <Text style={styles.muted}>A synthesis is not a vote and does not turn a majority into scientific truth. Record the precise scope and context. Only verified claims can be attached, and publication requires at least two claims from two distinct publications plus explicit uncertainty.</Text>
+              <Field label="Synthesis title" value={synthesisTitle} onChangeText={setSynthesisTitle} styles={styles}/>
+              <Field label="Scope statement (population, intervention/exposure, outcome and study context)" value={synthesisScope} onChangeText={setSynthesisScope} multiline styles={styles}/>
+              <Text style={styles.label}>Research domain</Text>
+              <View style={styles.chips}>{DOMAINS.map(x=><Chip key={x} label={pretty(x)} active={synthesisDomain===x} onPress={()=>setSynthesisDomain(x)} styles={styles}/>)}</View>
+              <Field label="Geography (e.g. Nigeria, humid tropics)" value={synthesisGeography} onChangeText={setSynthesisGeography} styles={styles}/>
+              <Field label="Crop, species or production system" value={synthesisSubject} onChangeText={setSynthesisSubject} styles={styles}/>
+              <Action label={creatingSynthesis?'CREATING…':'CREATE SYNTHESIS DRAFT'} disabled={creatingSynthesis} onPress={createSynthesisReport} styles={styles}/>
+            </View>
+            {synthesisReports.length===0 ? <Text style={styles.empty}>No synthesis reports created yet.</Text> : synthesisReports.map((report:any)=>(
+              <View key={report.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>{report.title}</Text><Badge label={report.status} styles={styles}/></View>
+                <Text style={styles.muted}>{pretty(report.domain)} · {report.geography || 'Geography not specified'} · Version {report.version}</Text>
+                <Text style={styles.body}>{report.scope_statement}</Text>
+                <Text style={styles.small}>{report.claim_count} linked claims · {report.source_count} distinct publications</Text>
               </View>
             ))}
 
