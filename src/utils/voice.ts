@@ -42,6 +42,7 @@ export const LANGUAGES: LangOption[] = [
 ];
 
 let cachedVoices: Speech.Voice[] | null = null;
+let activeServerPlayer: any = null;
 
 export async function getVoicesOnce(): Promise<Speech.Voice[]> {
   if (cachedVoices) return cachedVoices;
@@ -99,12 +100,13 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
     await FileSystem.writeAsStringAsync(path, b64, { encoding: FileSystem.EncodingType.Base64 });
     const { createAudioPlayer } = await import('expo-audio');
     const player = createAudioPlayer({ uri: path });
+    activeServerPlayer = player;
     await new Promise<void>((resolve) => {
       let done = false;
       const finish = () => {
         if (done) return;
         done = true;
-        try { player.remove(); } catch {}
+        try { if (activeServerPlayer === player) activeServerPlayer = null; player.remove(); } catch {}
         try { FileSystem.deleteAsync(path, { idempotent: true }); } catch {}
         resolve();
       };
@@ -127,6 +129,8 @@ export async function speakSmart(text: string, languageCode: string, onDone?: ()
     || LANGUAGES.find((l) => l.ttsCode === languageCode)
     || LANGUAGES[0];
 
+  // Stop any previous audio before starting the next answer.
+  stopSpeaking();
   // 1. Try server-side neural TTS (native-sounding)
   const ok = await tryServerTTS(text, lang.code);
   if (ok) { onDone?.(); return; }
@@ -154,7 +158,11 @@ export function speak(text: string, langCode: string, onDone?: () => void): Prom
   return speakSmart(text, langCode, onDone);
 }
 
-export function stopSpeaking() { Speech.stop(); }
+export function stopSpeaking() {
+  try { Speech.stop(); } catch {}
+  try { activeServerPlayer?.stop(); activeServerPlayer?.remove(); } catch {}
+  activeServerPlayer = null;
+}
 export async function isSpeaking(): Promise<boolean> { return Speech.isSpeakingAsync(); }
 
 export function detectLanguage(text: string): string {
