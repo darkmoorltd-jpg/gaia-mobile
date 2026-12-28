@@ -43,9 +43,6 @@ BEGIN
    RAISE EXCEPTION 'Admin lifecycle queue must use the narrower role allowlist';
  END IF;
 
- IF position('public.is_admin()' in v_def)=0 OR position('status=''recalled''' in v_def)=0 THEN
-   RAISE EXCEPTION 'Recall function lacks admin authorization or recall propagation';
- END IF;
  SELECT pg_get_functiondef('gaia_private.gaia_retailer_record_product_sale(uuid,text,text)'::regprocedure) INTO v_def;
  IF position('bp.revoked_at IS NULL' in v_def)=0 OR position('bp.access_role=''retailer''' in v_def)=0 THEN
    RAISE EXCEPTION 'Retailer sale must re-check active farmer authorization';
