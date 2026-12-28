@@ -60,8 +60,8 @@ test('empty callbacks do not consume or corrupt a pending half-sample', () => {
 
 test('reset clears buffered samples and incomplete byte state', () => {
   const framer = new StreamingVadPcmFramer();
-  framer.pushPcm16(bytes.slice(0, 1025).buffer);
-  assert.equal(framer.bufferedSamples(), 512);
+  framer.pushPcm16(bytes.slice(0, 1023).buffer);
+  assert.equal(framer.bufferedSamples(), 511);
   assert.equal(framer.hasIncompleteSample(), true);
   framer.reset();
   assert.equal(framer.bufferedSamples(), 0);
