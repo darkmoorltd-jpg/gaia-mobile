@@ -303,6 +303,16 @@ function Voice() {
   const aecPcmRecorderRef = useRef<AecPcmTrialRecorder | null>(null);
   const aecTrialTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const aecModeRef = useRef<GaiaAecMode>('auto');
+  useEffect(() => () => {
+    if (aecTrialTimerRef.current) clearTimeout(aecTrialTimerRef.current);
+    aecTrialTimerRef.current = null;
+    const activeTrialRecorder = aecPcmRecorderRef.current;
+    aecPcmRecorderRef.current = null;
+    if (activeTrialRecorder?.isActive()) {
+      try { activeTrialRecorder.stop(); } catch {}
+    }
+  }, []);
+
 
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
