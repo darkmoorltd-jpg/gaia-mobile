@@ -89,6 +89,7 @@ export default function ResearchCommandCentre() {
   const [comparisonReviewReasons, setComparisonReviewReasons] = useState<Record<string,string>>({});
   const [semanticCandidates, setSemanticCandidates] = useState<any[]>([]);
   const [semanticThreshold, setSemanticThreshold] = useState('0.68');
+  const [semanticScanOffset, setSemanticScanOffset] = useState(0);
   const [semanticWorkerBusy, setSemanticWorkerBusy] = useState(false);
   const [semanticReviewReasons, setSemanticReviewReasons] = useState<Record<string,string>>({});
 
@@ -305,12 +306,17 @@ export default function ResearchCommandCentre() {
         { text: 'CONFIRM & RUN', onPress: async () => {
           setSemanticWorkerBusy(true);
           const { data: worker, error: workerError } = await supabase.functions.invoke('gaia-semantic-embedding-worker', {
-            body: { confirm_english_only: true, batch_size: 20 },
+            body: { confirm_english_only: true, batch_size: 20, scan_offset: semanticScanOffset },
           });
           if (workerError || worker?.error) {
             setSemanticWorkerBusy(false);
             Alert.alert('Embedding worker failed', workerError?.message || worker?.error || 'Unknown worker error.');
             return;
+          }
+          if ((worker?.pending_changed || 0) === 0 && (worker?.failed || 0) === 0 && worker?.has_more_claim_pages) {
+            setSemanticScanOffset((current:number) => current + 500);
+          } else if (!worker?.has_more_claim_pages && (worker?.pending_changed || 0) === 0 && (worker?.failed || 0) === 0) {
+            setSemanticScanOffset(0);
           }
           const { data: discovery, error: discoveryError } = await supabase.rpc('gaia_researcher_generate_semantic_candidates', {
             p_similarity_threshold: threshold, p_limit: 250,
@@ -325,7 +331,7 @@ export default function ResearchCommandCentre() {
             'Semantic retrieval completed',
             (worker?.embedded || 0) + ' claims embedded; ' + (discovery?.new_candidates_created || 0) +
             ' new semantic candidates created.' +
-            ((worker?.pending_changed || 0) > 0 ? ' More changed claims remain; run the next batch again.' : '') +
+            ((worker?.pending_changed || 0) > 0 ? ' More changed claims remain on this page; run the next batch again.' : (worker?.has_more_claim_pages ? ' Current page complete; the next run scans the next page.' : ' Current verified-claim scan is complete.')) +
             ' No scientific conclusion was generated.'
           );
           await load();
@@ -774,7 +780,7 @@ export default function ResearchCommandCentre() {
               <Text style={styles.small}>Semantic similarity is not a contradiction probability, evidence grade, causal conclusion or measure of study quality. Claims must be compared in their actual scientific context.</Text>
               <Field label="Cosine similarity threshold (0.35–0.95)" value={semanticThreshold} onChangeText={setSemanticThreshold} styles={styles}/>
               <Action label={semanticWorkerBusy?'GENERATING EMBEDDINGS…':'GENERATE EMBEDDINGS & DISCOVER SEMANTIC CANDIDATES'} disabled={semanticWorkerBusy} onPress={runSemanticEvidenceEngine} styles={styles}/>
-              <Text style={styles.small}>Each run processes up to 20 changed claims from a scan of the first 500 verified claims in your approved domains. Repeat to process further batches. No third-party embedding API is used.</Text>
+              <Text style={styles.small}>Each run processes up to 20 changed claims from a 500-claim page in your approved domains. The workspace advances through pages and repeats changed batches until the scan is complete. No third-party embedding API is used.</Text>
             </View>
             {semanticCandidates.length===0 ? <Text style={styles.empty}>No pending semantic candidates. Generate embeddings after verified research claims have been registered.</Text> : semanticCandidates.map((candidate:any)=>(
               <View key={candidate.id} style={styles.card}>
