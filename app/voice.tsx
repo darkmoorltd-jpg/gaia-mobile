@@ -289,7 +289,7 @@ function Voice() {
 
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
-    ios: { ...RecordingPresets.HIGH_QUALITY.ios, isMeteringEnabled: true },
+    ios: { ...(RecordingPresets.HIGH_QUALITY.ios || {}), isMeteringEnabled: true },
   });
   const activeRef = useRef(false);
   const msgRef = useRef<ChatMsg[]>([]);
