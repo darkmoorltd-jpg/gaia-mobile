@@ -56,9 +56,10 @@ export default function ProductLifecycle(){
  return <View style={styles.container}><ScrollView contentContainerStyle={styles.content}>
   <Pressable onPress={()=>router.back()}><Text style={styles.back}>BACK</Text></Pressable>
   <Text style={styles.title}>Product Lifecycle Operations</Text>
-  <Text style={styles.sub}>Authenticated processor, retailer and Ministry actions. Every accepted transition requires a private evidence image and is recorded against the immutable serialized unit.</Text>
+  <Text style={styles.sub}>Authenticated product lifecycle and Ministry actions. Physical distribution custody is handled through independent shipment acceptance, dispatch and retailer receipt.</Text>
   <View style={styles.rolePill}><Text style={styles.roleText}>{partnerType.toUpperCase()||'CHECKING ACCESS'}</Text></View>
   {partnerType==='admin'?<><Text style={styles.label}>RECALL REASON</Text><TextInput value={recallReason} onChangeText={setRecallReason} multiline placeholder="Document the safety, quality or regulatory basis for recall (20+ characters)" placeholderTextColor={palette.textDim} style={[styles.input,{minHeight:84}]}/></>:null}
+  {partnerType==='processor'||partnerType==='transporter'||partnerType==='retailer'?<Pressable onPress={()=>router.push('/distribution-shipments' as any)} style={[styles.action,{marginTop:18,alignSelf:'stretch'}]}><Text style={styles.actionText}>OPEN DISTRIBUTION & CUSTODY OPERATIONS →</Text></Pressable>:null}
   <Text style={styles.section}>AUTHORIZED PRODUCT UNITS</Text>
   {loading?<ActivityIndicator color={palette.neon}/>:units.length===0?<Text style={styles.empty}>No product units are currently available to this account. The live database currently has no serialized units.</Text>:units.map(u=><View key={u.product_unit_id} style={styles.card}>
    <Text style={styles.code}>{u.unit_code}</Text><Text style={styles.name}>{u.product_name}</Text>
@@ -66,7 +67,6 @@ export default function ProductLifecycle(){
    {u.retailer_name?<Text style={styles.meta}>Retailer: {u.retailer_name}</Text>:null}
    <View style={styles.actions}>
     {partnerType==='processor'&&u.status==='packed'?<Pressable disabled={busy} onPress={()=>void run(u,'release')} style={styles.action}><Text style={styles.actionText}>CAPTURE EVIDENCE + RELEASE</Text></Pressable>:null}
-    {partnerType==='retailer'&&u.status==='in_market'?<Pressable disabled={busy} onPress={()=>void run(u,'receive')} style={styles.action}><Text style={styles.actionText}>CAPTURE EVIDENCE + RECEIVE</Text></Pressable>:null}
     {partnerType==='retailer'&&u.status==='retailer_received'?<Pressable disabled={busy} onPress={()=>void run(u,'sale')} style={styles.action}><Text style={styles.actionText}>CAPTURE EVIDENCE + RECORD SALE</Text></Pressable>:null}
     {partnerType==='admin'&&!['recalled','expired','destroyed'].includes(u.status)?<Pressable disabled={busy} onPress={()=>void run(u,'recall')} style={styles.recall}><Text style={styles.actionText}>CAPTURE EVIDENCE + RECALL BATCH</Text></Pressable>:null}
    </View>
