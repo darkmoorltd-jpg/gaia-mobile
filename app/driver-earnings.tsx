@@ -63,8 +63,8 @@ export default function DriverEarnings() {
           <Text style={styles.walletBal}>₦{totalNet.toLocaleString()}</Text>
           <Text style={styles.walletSub}>Gross: ₦{totalGross.toLocaleString()} · Commission: -₦{totalCommission.toLocaleString()} · Expenses: -₦{totalExpenses.toLocaleString()}</Text>
           
-          <Pressable style={styles.withdrawBtn} onPress={() => alert('Withdrawal feature coming soon via Paystack.')}>
-            <Text style={styles.withdrawTxt}>WITHDRAW TO BANK</Text>
+          <Pressable style={styles.withdrawBtn} onPress={() => router.push('/driver-withdraw' as any)}>
+            <Text style={styles.withdrawTxt}>REQUEST WITHDRAWAL</Text>
           </Pressable>
         </View>
 
