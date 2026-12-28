@@ -71,6 +71,16 @@ export class VideoCaptureController<T> {
     return this.finishPromise;
   }
 
+  private finishFromCapture(reason: CaptureStopReason): void {
+    if (this.finishPromise) return;
+    this.running = false;
+    this.stopReason = reason;
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+    const summary = this.summary();
+    this.finishPromise = Promise.resolve(this.options.onStopped?.(summary)).then(() => summary);
+  }
+
   private summary(): CaptureSummary {
     const ended = Date.now();
     return {
@@ -88,15 +98,11 @@ export class VideoCaptureController<T> {
     const maxFrames = this.options.maxFrames ?? 20;
     const maxDuration = this.options.maxDurationMs ?? 45_000;
     if (this.attempted >= maxFrames) {
-      this.running = false;
-      this.stopReason = 'max_frames';
-      void this.stop('max_frames');
+      this.finishFromCapture('max_frames');
       return;
     }
     if (Date.now() - this.startedAtMs >= maxDuration) {
-      this.running = false;
-      this.stopReason = 'max_duration';
-      void this.stop('max_duration');
+      this.finishFromCapture('max_duration');
       return;
     }
 
@@ -120,16 +126,11 @@ export class VideoCaptureController<T> {
 
     if (!this.running) return;
     if (this.attempted >= maxFrames) {
-      this.running = false;
-      this.stopReason = 'max_frames';
-      // The current callback has completed; stop() can now finalize safely.
-      void this.stop('max_frames');
+      this.finishFromCapture('max_frames');
       return;
     }
     if (Date.now() - this.startedAtMs >= maxDuration) {
-      this.running = false;
-      this.stopReason = 'max_duration';
-      void this.stop('max_duration');
+      this.finishFromCapture('max_duration');
       return;
     }
     this.timer = setTimeout(() => {
