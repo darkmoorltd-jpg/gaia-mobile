@@ -680,7 +680,7 @@ function Voice() {
   // Prefer GAIA's configured native neural voice; the shared utility falls
   // back to the device voice if the server TTS provider is unavailable.
   const playbackEchoMatch = (heard: string, spoken: string): boolean => {
-    const tokens = (value: string) => value.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').split(/\\s+/).filter(Boolean);
+    const tokens = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
     const h = tokens(heard);
     const s = tokens(spoken);
     if (h.length < 4 || s.length < 4) return false;
