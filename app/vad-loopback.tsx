@@ -7,7 +7,8 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
-import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, LoopbackCaptureEvent } from '../src/utils/fullDuplexLoopback';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline } from '../src/utils/fullDuplexLoopback';
+import type { LoopbackCaptureEvent } from '../src/utils/fullDuplexLoopback';
 
 type Fixture = { pcm: Uint8Array; name: string };
 function parseWav(bytes: Uint8Array): Fixture {
