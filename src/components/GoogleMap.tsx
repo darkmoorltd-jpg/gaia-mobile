@@ -114,7 +114,6 @@ export function GoogleMap({
       <MapLibreMap
         style={styles.map}
         mapStyle={mapStyle as any}
-        logoEnabled={false}
         attributionEnabled={true}
         compassEnabled
         rotateEnabled={false}
@@ -134,7 +133,6 @@ export function GoogleMap({
           <ViewAnnotation
             key={`gaia-farm-pin-${index}`}
             lngLat={[point.longitude, point.latitude]}
-            anchor={{ x: 0.5, y: 0.5 }}
           >
             <View style={index === 0 ? styles.startPin : styles.cornerPin} />
           </ViewAnnotation>
@@ -142,7 +140,6 @@ export function GoogleMap({
         {userLocation ? (
           <ViewAnnotation
             lngLat={[userLocation.longitude, userLocation.latitude]}
-            anchor={{ x: 0.5, y: 0.5 }}
           >
             <View style={styles.userPin} />
           </ViewAnnotation>
