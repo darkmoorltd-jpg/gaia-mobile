@@ -665,7 +665,7 @@ export default function ResearchCommandCentre() {
             <View style={styles.panel}>
               <Text style={styles.panelTitle}>Cross-publication claim comparison</Text>
               <Text style={styles.muted}>This first release uses PostgreSQL trigram lexical similarity to find potentially related wording across independently verified claims and publications. It does not understand meaning, detect negation reliably, infer contradiction, rank study quality or establish scientific truth. Every candidate requires expert comparison.</Text>
-              <Field label="Lexical similarity threshold (0.08–0.65)" value={comparisonThreshold} onChangeText={setComparisonThreshold} keyboardType="decimal-pad" styles={styles}/>
+              <Field label="Lexical similarity threshold (0.08–0.65)" value={comparisonThreshold} onChangeText={setComparisonThreshold} styles={styles}/>
               <Action label={comparisonScanning?'SCANNING…':'DISCOVER COMPARISON CANDIDATES'} disabled={comparisonScanning} onPress={runComparisonDiscovery} styles={styles}/>
               <Text style={styles.small}>Only verified claims from verified publications within your approved research domains are considered. Different publications and matching domains are required.</Text>
             </View>
