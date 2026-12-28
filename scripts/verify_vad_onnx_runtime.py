@@ -21,7 +21,9 @@ expected_inputs = {
 }
 expected_outputs = {
     "output": ("tensor(float)", [None, 1]),
-    "stateN": ("tensor(float)", [2, None, 128]),
+    # The exported graph declares all recurrent-state dimensions dynamic.
+    # Runtime inference below still enforces the concrete [2, 1, 128] contract.
+    "stateN": ("tensor(float)", [None, None, None]),
 }
 
 def validate(meta, expected, label):
