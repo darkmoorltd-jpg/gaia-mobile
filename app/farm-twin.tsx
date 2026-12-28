@@ -4,6 +4,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 import { getFarmTwinTimeline, type FarmTwinTimeline, type FarmTwinInspection } from '../src/services/agriculturalIntelligence/farmTemporalIntelligence';
+import { getFarmLongitudinalComparisons, type LongitudinalComparisonResult } from '../src/services/agriculturalIntelligence/farmLongitudinalComparison';
 
 type FarmSummary = { id:string; name:string|null };
 
@@ -24,6 +25,7 @@ export default function FarmTwinScreen() {
   const styles=useMemo(()=>createStyles(palette),[palette]);
   const [farm,setFarm]=useState<FarmSummary|null>(null);
   const [timeline,setTimeline]=useState<FarmTwinTimeline|null>(null);
+  const [comparisons,setComparisons]=useState<LongitudinalComparisonResult|null>(null);
   const [loading,setLoading]=useState(true);
   const [refreshing,setRefreshing]=useState(false);
   const [error,setError]=useState('');
@@ -38,11 +40,15 @@ export default function FarmTwinScreen() {
       if(farmError) throw farmError;
       if(!farmData) throw new Error('Farm not found or you do not have access to it.');
       setFarm(farmData as FarmSummary);
-      const result=await getFarmTwinTimeline(resolvedFarmId);
+      const [result, comparisonResult]=await Promise.all([
+        getFarmTwinTimeline(resolvedFarmId),
+        getFarmLongitudinalComparisons(resolvedFarmId),
+      ]);
       setTimeline(result);
+      setComparisons(comparisonResult);
     } catch(e:any) {
       setError(e?.message??'Could not load the farm history.');
-      setFarm(null); setTimeline(null);
+      setFarm(null); setTimeline(null); setComparisons(null);
     } finally {setLoading(false);setRefreshing(false);}
   },[resolvedFarmId]);
 
@@ -108,6 +114,37 @@ export default function FarmTwinScreen() {
             <Text style={styles.candidateDates}>Latest: {formatDate(item.lastSeenAt)}</Text>
             <View style={[styles.statusPill,item.interpretation==='repeated_across_inspections'?styles.statusGood:styles.statusOther]}><Text style={styles.statusText}>{item.interpretation==='repeated_across_inspections'?'Repeated across inspections':'Single inspection'}</Text></View>
           </View>)}
+
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Comparable station trends</Text>
+          <Text style={styles.sectionCount}>{comparisons?.trends.length ?? 0}</Text>
+        </View>
+        {comparisons?.trends.length ? comparisons.trends.map(item => (
+          <View key={item.key} style={styles.candidateCard}>
+            <View style={styles.candidateHeader}>
+              <Text style={styles.candidateName}>{item.candidate_label}</Text>
+              <Text style={styles.candidateDomain}>{titleCase(item.domain)}</Text>
+            </View>
+            <Text style={styles.candidateMeta}>{item.specialist_id} · Station {item.station_id} · {item.inspection_count} comparable inspection{item.inspection_count===1?'':'s'}</Text>
+            <Text style={styles.candidateDates}>Crop stage: {titleCase(item.crop_stage)}</Text>
+            <Text style={styles.candidateDates}>Model version: {item.specialist_version}</Text>
+            <Text style={styles.candidateDates}>First: {formatDate(item.first_seen_at)}</Text>
+            <Text style={styles.candidateDates}>Latest: {formatDate(item.latest_seen_at)}</Text>
+            <View style={[styles.statusPill,item.interpretation==='repeated_at_station'?styles.statusGood:styles.statusOther]}>
+              <Text style={styles.statusText}>{item.interpretation==='repeated_at_station'?'Repeated at same station':'Single comparable observation'}</Text>
+            </View>
+            <Text style={styles.notice}>Same protocol and verified boundary signature. This is candidate recurrence, not prevalence, severity or proof of resolution.</Text>
+          </View>
+        )) : (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTitle}>No comparable station trends yet</Text>
+            <Text style={styles.muted}>GAIA requires completed inspections with a matched station, the same crop growth stage, the same verified boundary and the exact same specialist model version.</Text>
+            {comparisons ? <Text style={styles.muted}>Excluded records — missing stage: {comparisons.excluded.missing_growth_stage}; missing model version: {comparisons.excluded.missing_model_version}; unmatched station: {comparisons.excluded.unmatched_station_evidence}; incomplete inspection: {comparisons.excluded.incomplete_inspections}.</Text> : null}
+          </View>
+        )}
+        {comparisons ? <View style={styles.noticeCard}>
+          {comparisons.limitations.map((item,index)=><Text key={index} style={styles.noticeBullet}>• {item}</Text>)}
+        </View> : null}
 
         <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Inspection history</Text><Text style={styles.sectionCount}>{timeline.inspections.length}</Text></View>
         {timeline.inspections.length===0?<View style={styles.emptyCard}><Text style={styles.emptyTitle}>No inspections yet</Text><Text style={styles.muted}>Start a Video Agronomist field inspection to begin building this farm's history.</Text><Pressable onPress={()=>router.push({pathname:'/video-scan',params:{farmId:resolvedFarmId}} as any)} style={styles.primaryButton}><Text style={styles.primaryText}>START FIELD INSPECTION</Text></Pressable></View>:
