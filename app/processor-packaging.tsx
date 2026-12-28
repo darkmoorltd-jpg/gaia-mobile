@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import QRCode from 'react-native-qrcode-svg';
 import { useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
 import { supabase } from 'src/api/supabase';
@@ -139,6 +140,9 @@ export default function ProcessorPackaging() {
             <Text style={styles.detail}>Product unit ID: {created.product_unit_id}</Text>
             <Text style={styles.detail}>Public QR token:</Text>
             <Text selectable style={styles.token}>{created.public_token}</Text>
+            <View style={styles.qrFrame}>
+              <QRCode value={`gaia://trace-batch?token=${created.public_token}`} size={190} />
+            </View>
             <Text style={styles.warning}>The token is the QR payload. It does not independently certify authenticity or regulatory compliance.</Text>
           </View>
         ) : null}
@@ -170,4 +174,5 @@ const createStyles = (p: any) => StyleSheet.create({
   result: { marginTop: 20, backgroundColor: p.surface, borderWidth: 1, borderColor: p.neon, borderRadius: 14, padding: 15 },
   resultTitle: { color: p.neon, fontWeight: '900', fontSize: 12, marginBottom: 8 },
   token: { color: p.text, fontFamily: 'monospace', fontSize: 12, marginTop: 6 },
+  qrFrame: { alignSelf: 'center', backgroundColor: '#FFFFFF', padding: 14, borderRadius: 12, marginTop: 14 },
 });
