@@ -75,7 +75,7 @@ class GaiaAudioEngineModule : Module() {
   @Volatile private var estimatedAcousticDelaySamples = 0
   private val delayEstimatorCadence = AtomicLong(0)
   private val duplexMetrics = DuplexSignalMetrics()
-  private val nativeNlmsAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
+  private val nativePartitionedAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
   @Volatile private var nativeAecLastMetrics: NativePartitionedAec.Metrics? = null
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
@@ -120,7 +120,7 @@ class GaiaAudioEngineModule : Module() {
         "aecApiAvailable" to AcousticEchoCanceler.isAvailable(),
         "noiseSuppressorApiAvailable" to NoiseSuppressor.isAvailable(),
         "agcApiAvailable" to AutomaticGainControl.isAvailable(),
-        "nativeNlmsAec" to mapOf(
+        "nativePartitionedAec" to mapOf(
           "available" to true,
           "enabled" to (nativeAecLastMetrics?.active == true),
           "adapting" to (nativeAecLastMetrics?.adapting == true),
@@ -288,7 +288,7 @@ class GaiaAudioEngineModule : Module() {
             var referenceValid = false
             var appliedReferencePpm = 0.0
             var processedPcm = capturedPcm
-            var nativeAecMetrics: NativeNlmsAec.Metrics? = null
+            var nativeAecMetrics: NativePartitionedAec.Metrics? = null
             if (captureTimestampValid && playbackRunning.get() && playbackSampleRate == sampleRate) {
               val mapping = captureRenderMapper.mapCaptureTime(captureTimestamp.nanoTime, estimatedAcousticDelaySamples)
               if (mapping.valid) {
