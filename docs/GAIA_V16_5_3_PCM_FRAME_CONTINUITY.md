@@ -16,4 +16,4 @@ Native audio callbacks and transport buffers are not guaranteed to align to a 51
 - Verify exact 512-sample frame contents and leftover samples.
 - Run TypeScript validation and Android/iOS native builds.
 - Run exact-model ONNX smoke inference on physical devices and measure p50/p95 latency.
-- Neural probability remains telemetry-only; adaptive VAD continues to govern production endpointing and barge-in.
+- Neural probability is now one weighted input to the existing barge-in confidence fusion; it cannot independently trigger interruption. Adaptive acoustic VAD continues to govern endpointing. Model failure retains the adaptive-VAD/STT fallback.
