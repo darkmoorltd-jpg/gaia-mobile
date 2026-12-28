@@ -183,6 +183,12 @@ export function syncQueue(expectedUserId?: string): Promise<void> {
 
     const remaining: QueueItem[] = [];
     for (let index = 0; index < queue.length; index++) {
+      // Auth may change while the queue is running. Stop before issuing the
+      // next operation under a different account; retain this and later items.
+      if (await currentUserId() !== userId) {
+        remaining.push(...queue.slice(index));
+        break;
+      }
       const item = queue[index];
       const now = Date.now();
       if (item.lastAttemptAt && now - item.lastAttemptAt < RETRY_DELAY_MS) {
@@ -206,9 +212,8 @@ export function syncQueue(expectedUserId?: string): Promise<void> {
         break;
       }
     }
-    // Do not write a stale account's queue after an account switch. Completed
-    // server operations are idempotent and can safely replay on the next sync.
-    if (await currentUserId() !== userId) return;
+    // This key is scoped to the original user, so persisting its remaining
+    // items is safe even after sign-out. No other account's queue is touched.
     await writeQueue(userId, remaining);
 
     // The unscoped v1 queue cannot be safely attributed to a user. Leave it untouched
