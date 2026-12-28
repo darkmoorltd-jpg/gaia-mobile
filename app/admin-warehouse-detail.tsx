@@ -360,7 +360,7 @@ export default function AdminWarehouseDetail() {
           <Text style={{color: paymentVerified ? palette.neon : '#ffb300',fontWeight:'900',fontSize:15,marginBottom:10}}>{paymentVerified ? '✓ PAYMENT VERIFIED' : '⚠ PAYMENT NOT VERIFIED'}</Text>
           {([
             ['Paystack transaction verified',paymentChecks.transaction],
-            ['Payment reference present',paymentChecks.reference],
+            ['Paystack reference reconciled to GAIA payment record',paymentChecks.reference],
             ['Company ID matches application',paymentChecks.company],
             ['Amount equals 2,000,000 kobo',paymentChecks.amount],
             ['Currency is NGN',paymentChecks.currency],
