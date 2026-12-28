@@ -35,6 +35,14 @@ BEGIN
    RAISE EXCEPTION 'Product identity/delete/sold timestamp guard is incomplete';
  END IF;
  SELECT pg_get_functiondef('gaia_private.gaia_admin_recall_batch(uuid,text,text,text)'::regprocedure) INTO v_def;
+ IF position('has_warehouse_role' in v_def)=0 OR position('public.is_admin()' in v_def)>0 THEN
+   RAISE EXCEPTION 'Recall must use the narrower compliance-admin role allowlist';
+ END IF;
+ SELECT pg_get_functiondef('gaia_private.gaia_list_product_lifecycle_units()'::regprocedure) INTO v_def;
+ IF position('has_warehouse_role' in v_def)=0 OR position('public.is_admin()' in v_def)>0 THEN
+   RAISE EXCEPTION 'Admin lifecycle queue must use the narrower role allowlist';
+ END IF;
+
  IF position('public.is_admin()' in v_def)=0 OR position('status=''recalled''' in v_def)=0 THEN
    RAISE EXCEPTION 'Recall function lacks admin authorization or recall propagation';
  END IF;
