@@ -1,29 +1,44 @@
-# GAIA v16.5.2 — ONNX streaming runtime hardening
+# GAIA v16.5.2 — ONNX model artifact integration and live PCM connection
 
-## Changes
+## Delivered
 
-- Corrected the Silero sample-rate tensor to int64 shape `[1]` containing 16000, matching the upstream reference implementation.
-- Replaced an eager recurrent-state reset flag with a serialized reset barrier inserted after already-accepted inference frames. This preserves chronological ordering when VAD frames are dropped.
-- Made inference failures fail closed: the runtime records the reason, releases the failed session, and rejects subsequent queued inference rather than continuing with stale recurrent state.
-- Kept the VAD queue bounded and independent of the STT PCM delivery path.
+- Vendored the official Silero VAD v6.2.2 ONNX artifact at `assets/models/silero_vad.onnx` (2,327,524 bytes).
+- Preserved the upstream MIT license in `assets/models/SILERO_VAD_LICENSE`.
+- Pinned upstream tag `v6.2.2`, upstream commit `60b7ffa243625ebdc1070275a29f18c87843786a`, and upstream Git blob `80c5592ef1f4c9ede3e357bbd02eb863358a6a9d`.
+- Calculated SHA-256 over the decoded model bytes: `1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3`.
+- Added a bundled-asset loader that hashes the exact local model bytes before ONNX session creation. Hash mismatch fails closed.
+- Added Metro `.onnx` asset registration and a TypeScript asset declaration.
+- Added PCM16LE-to-float32 framing into contiguous 512-sample, 16 kHz frames.
+- Connected neural VAD frame inference to both native capture and Expo audio-stream capture.
+- Fed the latest neural probability into existing barge-in confidence fusion. If model load/inference fails, the existing adaptive acoustic VAD and STT path continue as fallback.
+- Corrected the Silero sample-rate tensor to int64 shape `[1]` containing 16000.
+- Serialized inference and recurrent-state reset barriers; bounded queue drops VAD work rather than blocking STT PCM.
+- Inference failure releases the failed ONNX session and disables further inference for that runtime instance.
 
-## Upstream contract verification
+## Upstream tensor contract
 
-The Silero reference implementation uses input names `input`, `state`, `sr`, output names `output`, `stateN`, a 64-sample context at 16 kHz, 512 new samples per inference, recurrent state `[2,1,128]`, and a rank-1 sample-rate tensor `[1]`. See the upstream C++ and C# examples.
+The v6.2.2 reference implementation uses:
+- `input`: float32 `[1,576]` (64 context samples + 512 new samples);
+- `state`: float32 `[2,1,128]`;
+- `sr`: int64 `[1]` containing 16000;
+- `output`: float32 speech probability;
+- `stateN`: float32 next recurrent state.
 
-## Still blocked
+The 64-sample context and recurrent state are carried between contiguous frames. A dropped frame inserts a reset barrier after previously accepted frames.
 
-- No ONNX binary is committed.
-- SHA-256 remains null; model admission remains fail-closed.
-- The runtime adapter is not wired to the live microphone callback.
-- No local TypeScript compile, ONNX inference fixture test, Android/iOS build, or physical-device benchmark has been run in this change.
+## Validation status
 
-## Required before activation
+Implemented and committed, but not yet proven on devices:
+- ONNX Runtime model session creation on Android/iOS;
+- positive-speech and silence fixture inference;
+- tensor metadata inspection against the actual loaded graph;
+- Expo Metro bundling of the ONNX asset;
+- Android and iOS native builds;
+- low-end-device p50/p95 inference latency;
+- barge-in false-positive and missed-interruption rates.
 
-1. Vendor the exact model file from the pinned upstream release and retain its license notice.
-2. Compute SHA-256 from the checked-in artifact and pin it in the manifest.
-3. Inspect the artifact's real input/output names, types and shapes; compare them with the manifest.
-4. Run known-speech and silence fixtures on the exact React Native ONNX Runtime package.
-5. Wire native 16 kHz PCM into a 512-sample frame assembler. Do not convert Int16 PCM to Float32 by casting the underlying buffer; normalize each sample by 32768.
-6. Prove frame-order, gap-reset, teardown and bounded-queue behavior with automated tests.
-7. Verify Expo prebuild and Android/iOS native builds before enabling the feature.
+GitHub Actions were pending at the time of this update. No successful build or physical-device test is claimed.
+
+## Safety and fallback behavior
+
+The model runs only as an additional speech-probability signal. The existing acoustic VAD and live STT remain available if model initialization fails. Do not treat a neural probability alone as proof that a user is speaking; the current barge-in confidence gate continues to combine acoustic, transcript and echo-risk evidence.
