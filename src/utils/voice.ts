@@ -72,14 +72,18 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
   try {
     const s = await supabase.auth.getSession();
     const token = s.data.session?.access_token;
+    const controller = new AbortController();
+    const requestTimeout = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(API_BASE + '/tts', {
       method: 'POST',
+      signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: 'Bearer ' + token } : {}),
       },
       body: JSON.stringify({ text: text.slice(0, 1500), language: langCode }),
     });
+    clearTimeout(requestTimeout);
     if (!res.ok) return false;
     const buf = await res.arrayBuffer();
     if (!buf || buf.byteLength < 500) return false;
