@@ -110,7 +110,6 @@ export default function VadLoopbackScreen() {
           captureTimeSeconds,renderTimeSeconds,captureSampleRate:Number(raw.captureSampleRate),
           renderSampleRate:Number(ios?raw.renderSampleRate:raw.renderSampleRate),raw});
       };
-      await readClockSnapshot();
       let lastClockRead=Date.now();
       for(let offset=0;offset+1024<=fixture.pcm.length;offset+=1024){
         const playbackAck=await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
@@ -119,7 +118,8 @@ export default function VadLoopbackScreen() {
         const monotonicNs=Number(playbackAck.monotonicNs);
         if(![sampleStart,sampleEnd,monotonicNs].every(Number.isFinite)||sampleEnd<=sampleStart)throw new Error('Invalid native playback reference timeline');
         playbackTimeline.push({sampleStart,sampleEnd,monotonicNs});
-        if(Date.now()-lastClockRead>=1000){await readClockSnapshot();lastClockRead=Date.now();}
+        if(offset===0){await wait(200);await readClockSnapshot();lastClockRead=Date.now();}
+        else if(Date.now()-lastClockRead>=1000){await readClockSnapshot();lastClockRead=Date.now();}
         // AVAudioPlayerNode scheduling is asynchronous; pace iOS writes to fixture time.
         if(Platform.OS==='ios')await wait(32);
       }
