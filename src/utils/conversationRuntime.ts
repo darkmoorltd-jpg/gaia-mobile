@@ -218,3 +218,90 @@ export class LiveAcousticTranscriptFusion {
     };
   }
 }
+
+
+export interface NeuralVadFrameScore {
+  probability: number;
+  available: boolean;
+  modelId?: string;
+}
+
+/**
+ * Neural-VAD integration boundary. A verified ONNX model adapter can provide
+ * frame probabilities here. No model is bundled/configured in this repository
+ * yet, so null is deliberately treated as unavailable, never as a prediction.
+ */
+export function normalizeNeuralVadScore(value: number | null | undefined): NeuralVadFrameScore {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return { probability: 0, available: false };
+  }
+  return { probability: Math.max(0, Math.min(1, value)), available: true };
+}
+
+export interface EchoClassification {
+  probability: number;
+  isLikelyEcho: boolean;
+  tokenOverlap: number;
+  lengthRatio: number;
+}
+
+/** Transcript-domain echo risk classifier; not a waveform/AEC echo canceller. */
+export function classifyPlaybackEcho(heard: string, playback: string, playbackActive: boolean): EchoClassification {
+  const tokenize = (value: string) => value.toLowerCase()
+    .normalize('NFKC').replace(/[^\\p{L}\\p{N}\\s]/gu, ' ')
+    .split(/\\s+/).filter(Boolean);
+  const h = tokenize(heard);
+  const p = tokenize(playback);
+  if (!playbackActive || h.length < 3 || p.length < 3) {
+    return { probability: 0, isLikelyEcho: false, tokenOverlap: 0, lengthRatio: 0 };
+  }
+  const counts = new Map<string, number>();
+  for (const token of p) counts.set(token, (counts.get(token) || 0) + 1);
+  let matches = 0;
+  for (const token of h) {
+    const count = counts.get(token) || 0;
+    if (count > 0) { matches++; counts.set(token, count - 1); }
+  }
+  const tokenOverlap = matches / h.length;
+  const lengthRatio = Math.min(h.length, p.length) / Math.max(h.length, p.length);
+  const probability = Math.max(0, Math.min(1, tokenOverlap * 0.65 + lengthRatio * 0.35));
+  return { probability, isLikelyEcho: tokenOverlap >= 0.72 && lengthRatio >= 0.5, tokenOverlap, lengthRatio };
+}
+
+export interface BargeInConfidenceInput {
+  acousticVoicedFrames: number;
+  speechSpanMs: number;
+  transcriptConfidence?: number;
+  neuralVadProbability?: number | null;
+  echoProbability?: number;
+  playbackActive: boolean;
+}
+
+export interface BargeInConfidenceResult {
+  confidence: number;
+  accepted: boolean;
+  neuralVadAvailable: boolean;
+  echoRisk: number;
+}
+
+/** Conservative confidence fusion with explicit neural-model availability. */
+export function scoreBargeInConfidence(input: BargeInConfidenceInput): BargeInConfidenceResult {
+  const neural = normalizeNeuralVadScore(input.neuralVadProbability);
+  const acoustic = Math.max(0, Math.min(1,
+    Math.min(1, input.acousticVoicedFrames / 5) * 0.55 +
+    Math.min(1, Math.max(0, input.speechSpanMs) / 260) * 0.45));
+  const transcript = typeof input.transcriptConfidence === 'number'
+    ? Math.max(0, Math.min(1, input.transcriptConfidence)) : 0.55;
+  const echoRisk = input.playbackActive
+    ? Math.max(0, Math.min(1, input.echoProbability || 0)) : 0;
+  // Acoustic + STT evidence remains primary until a real neural model is installed.
+  const base = neural.available ? acoustic * 0.35 + neural.probability * 0.4 + transcript * 0.25
+    : acoustic * 0.65 + transcript * 0.35;
+  const confidence = Math.max(0, Math.min(1, base * (1 - echoRisk * 0.9)));
+  return {
+    confidence,
+    accepted: confidence >= (input.playbackActive ? 0.72 : 0.48) && (!input.playbackActive || echoRisk < 0.72),
+    neuralVadAvailable: neural.available,
+    echoRisk,
+  };
+}
