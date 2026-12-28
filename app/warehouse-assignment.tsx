@@ -36,7 +36,8 @@ export default function WarehouseAssignment() {
           .order('created_at', { ascending: false }),
         supabase.from('warehouse_companies')
           .select('id,company_name,owner_id,verification_status,supply_chain_partner_id')
-          .eq('verification_status', 'verified')
+          .eq('verification_status', 'approved')
+          .not('registration_fee_paid_at', 'is', null)
           .not('supply_chain_partner_id', 'is', null)
           .order('company_name'),
       ]);
