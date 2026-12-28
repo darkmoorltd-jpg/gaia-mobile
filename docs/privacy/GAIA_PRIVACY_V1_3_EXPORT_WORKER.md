@@ -27,7 +27,7 @@ Both actions require a valid Supabase Auth user access token in `Authorization: 
 
 Set these secrets only in the Supabase Edge Function environment:
 
-- `GAIA_PRIVACY_EXPORT_ENCRYPTION_KEY_B64`: base64 encoding of exactly 32 cryptographically random bytes. Generate outside the app; never commit it or place it in Expo environment variables.
+- `GAIA_PRIVACY_EXPORT_ENCRYPTION_KEYRING_JSON`: server-only JSON key ring with an `active_key_id` and a `keys` object containing one or more immutable key IDs mapped to base64-encoded 32-byte AES keys. See the v1.4 key-ring procedure. Never commit key material or place it in Expo environment variables.
 - Supabase-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 
 The bucket is configured with a 32 MiB object limit to accommodate the base64 AES-GCM envelope for a maximum 20 MiB plaintext payload. Provision a **private** Storage bucket named `gaia-privacy-exports` using `supabase/diagnostics/gaia_privacy_export_bucket_setup.sql`. Do not create public read policies. Only the service role used inside the Edge Function accesses the bucket. The setup SQL is committed but intentionally not executed because staging has not been restored and the privacy tables do not yet exist in staging.
@@ -48,7 +48,7 @@ Do not flip this flag until the allowlist is reviewed against a fresh production
 - The current client app flow does not perform the administrator identity review; an authorized administrator must move the request into `in_progress` through the existing reviewed workflow.
 - It does not export Storage objects, shared messages, financial records, identity documents, BVN/NIN, wallet PIN material or tokens.
 - Delivery is an authenticated HTTPS response. The encrypted object is protected at rest; plaintext exists transiently in function memory during authenticated download.
-- The current design uses a server-held AES key, so key rotation and disaster recovery must be operationally managed. Rotating the key without re-encrypting or expiring outstanding artifacts makes old exports undecryptable.
+- The v1.4.1 worker uses a versioned server-held AES key ring. Each v2 envelope records its key ID; retain historical keys until all corresponding artifacts expire and cleanup is verified.
 - Artifact expiry is checked on download (24 hours). Automated object cleanup is a separate scheduled-worker gate and is not implemented here.
 - A duplicate concurrent processing request may lose the non-upsert Storage write; it must be retried only after checking request state and the object. No blind overwrite is allowed.
 
