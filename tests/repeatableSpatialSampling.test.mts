@@ -50,7 +50,7 @@ test('withholds a station match when GPS uncertainty cannot distinguish close st
   const small={type:'Polygon',coordinates:[[[0,0],[0.0006,0],[0.0006,0.0006],[0,0.0006],[0,0]]]};
   const plan=createFarmSamplingPlan(small,'verified');
   assert.ok(plan);
-  const result=matchPointToSamplingStation(plan,gps(0.0001,0.0003,10));
+  const result=matchPointToSamplingStation(plan,gps(0.0001,0.0002,10));
   assert.equal(result.status,'ambiguous');
 });
 
