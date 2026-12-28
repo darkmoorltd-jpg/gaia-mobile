@@ -77,7 +77,8 @@ export default function WarehouseManager() {
     try {
       // Upload evidence first. The database receipt transaction is not called unless this succeeds.
       const base64 = await FileSystem.readAsStringAsync(signature, { encoding: 'base64' as any });
-      const storagePath = `sign-${selectedJob.id}-${Date.now()}.jpg`;
+      if (!user?.id) throw new Error('Authenticated receiver session is required.');
+      const storagePath = `${user.id}/${selectedJob.id}/signature-${Date.now()}.jpg`;
       const binary = atob(base64);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -86,23 +87,17 @@ export default function WarehouseManager() {
         .upload(storagePath, bytes, { contentType: 'image/jpeg', upsert: false });
       if (uploadError) throw uploadError;
 
-      const { data: publicFile } = supabase.storage
-        .from('receiver-signatures')
-        .getPublicUrl(storagePath);
-      if (!publicFile?.publicUrl) throw new Error('Could not resolve the uploaded signature evidence.');
-
       let varianceEvidenceUrl: string | null = null;
       if (hasVariance && varianceEvidence) {
         const varianceBase64 = await FileSystem.readAsStringAsync(varianceEvidence, { encoding: 'base64' as any });
         const varianceBinary = atob(varianceBase64);
         const varianceBytes = new Uint8Array(varianceBinary.length);
         for (let i = 0; i < varianceBinary.length; i++) varianceBytes[i] = varianceBinary.charCodeAt(i);
-        const variancePath = `variance-${selectedJob.id}-${Date.now()}.jpg`;
+        const variancePath = `${user.id}/${selectedJob.id}/variance-${Date.now()}.jpg`;
         const { error: varianceUploadError } = await supabase.storage.from('receiver-signatures')
           .upload(variancePath, varianceBytes, { contentType: 'image/jpeg', upsert: false });
         if (varianceUploadError) throw varianceUploadError;
-        varianceEvidenceUrl = supabase.storage.from('receiver-signatures').getPublicUrl(variancePath).data.publicUrl;
-        if (!varianceEvidenceUrl) throw new Error('Could not resolve the variance evidence photo.');
+        varianceEvidenceUrl = variancePath;
       }
 
       // The database function owns the receipt state transition and payout queue.
@@ -110,7 +105,7 @@ export default function WarehouseManager() {
       const { error: receiptError } = await supabase.rpc('gaia_receive_warehouse_movement', {
         p_movement_id: selectedJob.id,
         p_verified_weight_kg: verifiedWeight,
-        p_signature_evidence_url: publicFile.publicUrl,
+        p_signature_evidence_url: storagePath,
         p_idempotency_key: receiptIdempotencyKey,
         p_variance_reason: hasVariance ? varianceReason.trim() : null,
         p_variance_evidence_url: varianceEvidenceUrl,
