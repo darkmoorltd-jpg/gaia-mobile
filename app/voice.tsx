@@ -569,9 +569,8 @@ function Voice() {
         rejectTurn(new Error(event.type === 'error' ? event.code : 'unsupported_language'));
       }
     }, () => {
-      if (!settled) finish(finalText.trim()
-        ? { text: finalText.trim(), lang: detectNativeLanguage(finalText, selected) }
-        : null);
+      // A dropped socket is not a valid end-of-utterance signal.
+      if (!settled) finish(null);
     });
     liveSessionRef.current = session;
     try {
@@ -579,7 +578,7 @@ function Voice() {
       timer = setTimeout(() => {
         const text = (finalText || interimText).trim();
         finish(text ? { text, lang: detectNativeLanguage(text, selected) } : null);
-      }, 15000);
+      }, 30000);
       return await result;
     } finally {
       if (timer) clearTimeout(timer);
