@@ -1,2 +1,7 @@
-export { GaiaAudioEngine } from './src/GaiaAudioEngine';
-export type { GaiaAudioFrame, GaiaAecMode } from './src/GaiaAudioEngine';
+export { GaiaAudioEngine, summarizeAecTrials } from './src/GaiaAudioEngine';
+export type {
+  GaiaAudioFrame,
+  GaiaAecMode,
+  AecTrialMeasurement,
+  AecTrialSummary,
+} from './src/GaiaAudioEngine';
