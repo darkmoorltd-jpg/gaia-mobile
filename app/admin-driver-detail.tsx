@@ -78,8 +78,8 @@ export default function AdminDriverDetail() {
       ];
 
       const signOne = async (path: string) => {
-        const clean = path.split('/').pop();
-        const { data: s } = await supabase.storage.from('driver-docs').createSignedUrl(clean!, 60 * 60 * 24);
+        const clean = String(path).replace(/^driver-docs\\//, '').replace(/^\\/+/, '');
+        const { data: s } = await supabase.storage.from('driver-docs').createSignedUrl(clean, 60 * 60 * 24);
         return s?.signedUrl || '';
       };
 
@@ -190,12 +190,20 @@ export default function AdminDriverDetail() {
           <Row ok={insExpiry?.color === palette.neon} text={insExpiry ? `Insurance: ${insExpiry.text}` : 'Insurance expiry unknown'} />
         </View>
 
-        <Text style={styles.sectionLabel}>PERSONAL</Text>
+        <Text style={styles.sectionLabel}>DRIVER ACCOUNT & PERSONAL</Text>
         <View style={styles.block}>
-          <KV k="DOB" v={driver.date_of_birth || '—'} />
-          <KV k="Phone" v={profile?.phone || '—'} action={() => Linking.openURL(`tel:${profile?.phone}`)} actionLabel="Call" />
-          <KV k="State / LGA" v={`${driver.home_state || '—'} / ${driver.home_lga || '—'}`} />
-          <KV k="Address" v={driver.home_address || '—'} />
+          <KV k="User ID" v={driver.user_id || id || '—'} mono />
+          <KV k="First name" v={profile?.first_name || '—'} />
+          <KV k="Last name" v={profile?.last_name || '—'} />
+          <KV k="Email" v={profile?.email || '—'} />
+          <KV k="Phone" v={profile?.phone || '—'} action={profile?.phone ? () => Linking.openURL(`tel:${profile.phone}`) : undefined} actionLabel="Call" />
+          <KV k="Date of birth" v={driver.date_of_birth || '—'} />
+          <KV k="NIN" v={driver.nin || '—'} mono />
+          <KV k="Home state" v={driver.home_state || '—'} />
+          <KV k="Home LGA" v={driver.home_lga || '—'} />
+          <KV k="Home address" v={driver.home_address || '—'} />
+          <KV k="Profile state" v={profile?.state || '—'} />
+          <KV k="Profile LGA" v={profile?.lga || '—'} />
         </View>
 
         <Text style={styles.sectionLabel}>EMERGENCY CONTACT</Text>
@@ -230,6 +238,9 @@ export default function AdminDriverDetail() {
               <KV k="Capacity" v={`${vehicle.capacity_tonnes ?? 0} t`} />
               <KV k="Chassis" v={vehicle.chassis_number || '—'} mono />
               <KV k="Insurance expiry" v={vehicle.insurance_expiry || '—'} />
+              <KV k="Vehicle ID" v={vehicle.id || '—'} mono />
+              <KV k="Driver ID" v={vehicle.driver_id || '—'} mono />
+              <KV k="Created at" v={vehicle.created_at || '—'} />
             </>
           ) : <Text style={styles.hint}>No vehicle on file</Text>}
         </View>
@@ -246,11 +257,35 @@ export default function AdminDriverDetail() {
           onOpen={setDocModal}
         />
 
-        <Text style={styles.sectionLabel}>BANK</Text>
+        <Text style={styles.sectionLabel}>BANK & PAYOUT VERIFICATION</Text>
         <View style={styles.block}>
           <KV k="Bank" v={driver.bank_name || '—'} />
-          <KV k="Account" v={driver.bank_account_number || '—'} mono />
+          <KV k="Account number" v={driver.bank_account_number || '—'} mono />
           <KV k="Account name" v={driver.bank_account_name || '—'} />
+          <KV k="Bank verified at" v={driver.bank_verified_at || '—'} />
+          <KV k="Verified account name" v={driver.bank_verified_name || '—'} />
+        </View>
+
+        <Text style={styles.sectionLabel}>DRIVER AGREEMENT & PERFORMANCE</Text>
+        <View style={styles.block}>
+          <KV k="Agreement signed" v={driver.agreement_signed_at || '—'} />
+          <KV k="Agreement version" v={driver.agreement_version || '—'} />
+          <KV k="Signature" v={driver.agreement_signature || '—'} />
+          <KV k="Tier" v={driver.tier ?? '—'} />
+          <KV k="Rating" v={driver.average_rating ?? driver.rating ?? '—'} />
+          <KV k="Total ratings" v={driver.total_ratings ?? '—'} />
+          <KV k="Completed trips" v={driver.completed_trips ?? '—'} />
+          <KV k="Application created" v={driver.created_at || '—'} />
+        </View>
+
+        <Text style={styles.sectionLabel}>ADMIN REVIEW AUDIT</Text>
+        <View style={styles.block}>
+          <KV k="Reviewed at" v={driver.reviewed_at || '—'} />
+          <KV k="Reviewed by" v={driver.reviewed_by || '—'} mono />
+          <KV k="Rejection reason" v={driver.rejection_reason || '—'} />
+          <KV k="Admin notes" v={driver.admin_notes || '—'} />
+          <KV k="Checklist JSON" v={JSON.stringify(driver.checklist || {})} />
+          <KV k="Guarantor record" v={JSON.stringify(driver.guarantor || {})} />
         </View>
 
         <Text style={styles.sectionLabel}>CHECKLIST ({doneCount}/5)</Text>
