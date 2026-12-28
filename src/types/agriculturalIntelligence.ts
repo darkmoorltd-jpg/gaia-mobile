@@ -47,11 +47,26 @@ export interface SpecialistPrediction {
   confidence: number;
 }
 
+export interface SpecialistModelProvenance {
+  schemaVersion: string;
+  status: 'verified' | 'unverifiable';
+  provider: string | null;
+  modelId: string | null;
+  apiBuildSha: string | null;
+  artifactSha256: string | null;
+  configVersion: string | null;
+  fingerprint: string | null;
+  fingerprintAlgorithm: string | null;
+  limitations: string[];
+}
+
 export interface SpecialistObservation {
   id: string;
   domain: AgriculturalDomain;
   specialistId: string;
+  /** Strict longitudinal key: only a verified immutable model fingerprint. */
   specialistVersion?: string | null;
+  modelProvenance?: SpecialistModelProvenance | null;
   status: EvidenceStatus;
   predictions: SpecialistPrediction[];
   evidenceIds: string[];
