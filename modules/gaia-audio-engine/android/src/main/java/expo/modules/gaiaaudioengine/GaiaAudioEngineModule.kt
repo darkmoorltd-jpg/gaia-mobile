@@ -198,7 +198,12 @@ class GaiaAudioEngineModule : Module() {
         "estimatedAcousticDelayMs" to if (playbackSampleRate > 0) estimatedAcousticDelaySamples * 1000.0 / playbackSampleRate else 0.0,
         "controllerLocked" to referenceDriftController.isLocked(),
         "appliedDriftPpm" to referenceDriftController.currentPpm(),
-        "resampler" to "linear_pcm16_mono_worker_thread",\n        "nativeAecAlgorithm" to "uniform_partitioned_frequency_domain_MDF",\n        "nativeAecBlockSize" to 128,\n        "nativeAecPartitions" to 32,\n        "nativeAecFilterLengthSamples" to 4096,\n        "nativeAecFilterLengthMsAt16k" to 256.0,
+        "resampler" to "linear_pcm16_mono_worker_thread",
+        "nativeAecAlgorithm" to "uniform_partitioned_frequency_domain_MDF",
+        "nativeAecBlockSize" to 128,
+        "nativeAecPartitions" to 32,
+        "nativeAecFilterLengthSamples" to 4096,
+        "nativeAecFilterLengthMsAt16k" to 256.0,
         "delayEstimator" to "normalized_cross_correlation_diagnostic_only",
         "maxResamplerCorrectionPpm" to 1000.0,
         "maxSlewPpmPerCall" to 5.0
@@ -338,7 +343,9 @@ class GaiaAudioEngineModule : Module() {
               "nativeAecAdapting" to (nativeAecMetrics?.adapting == true),
               "nativeAecErleDb" to nativeAecMetrics?.erleDb,
               "nativeAecCoherence" to nativeAecMetrics?.coherence,
-              "nativeAecDivergenceDetected" to (nativeAecMetrics?.divergenceDetected == true),\n              "nativeAecFilterTaps" to (nativeAecMetrics?.filterTaps ?: 4096),\n              "nativeAecProcessedBlocks" to (nativeAecMetrics?.processedBlocks ?: 0),
+              "nativeAecDivergenceDetected" to (nativeAecMetrics?.divergenceDetected == true),
+              "nativeAecFilterTaps" to (nativeAecMetrics?.filterTaps ?: 4096),
+              "nativeAecProcessedBlocks" to (nativeAecMetrics?.processedBlocks ?: 0),
               "sampleRate" to sampleRate, "encoding" to "pcm_s16le",
               "sequence" to sequence, "sampleStart" to sampleStart,
               "frameCount" to frameCount,
@@ -428,7 +435,7 @@ class GaiaAudioEngineModule : Module() {
       recorder?.release(); recorder = null
       captureSampleRate = 0
       captureClockProbe.reset()
-      nativeNlmsAec.reset(); nativeAecLastMetrics = null
+      nativePartitionedAec.reset(); nativeAecLastMetrics = null
       aec?.release(); aec = null
       ns?.release(); ns = null
       agc?.release(); agc = null
