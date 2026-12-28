@@ -380,6 +380,7 @@ export default function AdminSellerVerify() {
 
             <Text style={styles.sectionLbl}>APPLICANT & IDENTITY</Text>
             <View style={styles.block}>
+              <KV k="Verification ID" v={selected?.id || '—'} mono />
               <KV k="User ID" v={selected?.user_id || '—'} mono />
               <KV k="Legal name" v={selected?.legal_name || '—'} />
               <KV k="Date of birth" v={selected?.date_of_birth || '—'} />
