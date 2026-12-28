@@ -72,6 +72,7 @@ export default function AdminWarehouseDetail() {
 
   const [company, setCompany] = useState<any>(null);
   const [activities, setActivities] = useState<any[]>([]);
+  const [auditEvents, setAuditEvents] = useState<any[]>([]);
   const [payments, setPayments] = useState<any[]>([]);
   const [riskFlags, setRiskFlags] = useState<any[]>([]);
   const [inspections, setInspections] = useState<any[]>([]);
@@ -105,12 +106,14 @@ export default function AdminWarehouseDetail() {
     if (isAdmin !== true || !id) return;
     setBusy(true);
     try {
-      const [{ data: co }, { data: acts }] = await Promise.all([
+      const [{ data: co }, { data: acts }, { data: audit }] = await Promise.all([
         supabase.from('warehouse_companies').select('*').eq('id', id).maybeSingle(),
         supabase.from('warehouse_review_actions').select('*').eq('company_id', id).order('created_at', { ascending: false }).limit(50),
+        supabase.from('warehouse_compliance_audit_events').select('*').eq('company_id',id).order('created_at',{ascending:false}).limit(100),
       ]);
       setCompany(co);
       setActivities(acts || []);
+      setAuditEvents(audit || []);
       if (co?.id) {
         await supabase.rpc('gaia_assess_warehouse_risk_extended', { p_company_id: co.id });
         const [{ data: payRows }, { data: riskRows }, { data: inspectionRows }, { data: assignmentRows }] = await Promise.all([
@@ -587,6 +590,19 @@ export default function AdminWarehouseDetail() {
               </View>
             </View>
           ))}
+        </View>
+
+        <Text style={styles.sectionLabel}>APPEND-ONLY COMPLIANCE AUDIT TRAIL ({auditEvents.length})</Text>
+        <View style={styles.block}>
+          {auditEvents.length===0?<Text style={styles.emptyText}>No audit events recorded yet.</Text>:auditEvents.map(ev=><View key={ev.id} style={styles.actRow}>
+            <View style={styles.actDot}/>
+            <View style={{flex:1}}>
+              <Text style={styles.actAction}>{String(ev.event_type).replace(/_/g,' ').toUpperCase()}</Text>
+              <Text style={styles.actDetail}>{ev.actor_type.toUpperCase()} · {ev.actor_id||'SYSTEM'}</Text>
+              <Text style={styles.actDetail}>{JSON.stringify(ev.event_data||{})}</Text>
+              <Text style={styles.actTime}>{new Date(ev.created_at).toLocaleString()}</Text>
+            </View>
+          </View>)}
         </View>
 
         {/* DECISION BUTTONS */}
