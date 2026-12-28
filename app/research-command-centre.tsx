@@ -956,7 +956,7 @@ export default function ResearchCommandCentre() {
               <View style={styles.buttonRow}>
                 <Action label={brainEmbeddingBusy?"EMBEDDING…":"GENERATE KNOWLEDGE EMBEDDINGS"} disabled={brainEmbeddingBusy} onPress={async()=>{setBrainEmbeddingBusy(true);try{const {data,error:e}=await supabase.functions.invoke("gaia-brain-semantic-engine",{body:{action:"embed",batch_size:20,offset:brainEmbeddingOffset}});if(e)throw e;if(!data?.ok)throw new Error(data?.error||"Embedding worker failed");setBrainEmbeddingOffset(data.next_offset||0);setBrainEmbeddingStatus("Scanned "+data.scanned+" · Embedded "+data.embedded+" · Failed "+data.failed+" · "+(data.has_more?"More batches remain":"No more eligible chunks in this batch"));}catch(e:any){Alert.alert("Embedding worker failed",e?.message||"Unable to generate embeddings.");}finally{setBrainEmbeddingBusy(false);}}} styles={styles} compact/>
               </View>
-              {brainEmbeddingStatus?<Text style={styles.small}>{brainEmbeddingStatus}</Text>:null}>
+              {brainEmbeddingStatus?<Text style={styles.small}>{brainEmbeddingStatus}</Text>:null}
             </View>
             {brainSearchResults.map((item:any)=><View key={item.chunk_id} style={styles.card}>
               <Text style={styles.cardTitle}>{item.source_title}</Text>
