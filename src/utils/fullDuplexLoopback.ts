@@ -97,6 +97,8 @@ export type EchoAlignment = {
   residualRatio: number;
   referenceRms: number;
   microphoneRms: number;
+  delayJitterSamples: number;
+  stableWindows: number;
 };
 
 /**
@@ -145,7 +147,7 @@ export function estimateEchoAlignment(
     correlation:bestCorrelation, fittedGain:gain,
     residualRatio:mm>1e-9?residual/mm:1,
     referenceRms:Math.sqrt(rr/Math.max(1,limit)),
-    microphoneRms:Math.sqrt(mm/Math.max(1,limit)),
+    microphoneRms:Math.sqrt(mm/Math.max(1,limit)), delayJitterSamples:0, stableWindows:0,
   };
 }
 
@@ -195,5 +197,53 @@ export function calibratedEchoProbability(score:number, calibration:EchoProbabil
 
 export function echoAlignmentScore(alignment:EchoAlignment):number {
   if(![alignment.correlation,alignment.residualRatio].every(Number.isFinite)) throw new Error('Invalid alignment features');
-  return Math.max(0,Math.min(1,alignment.correlation*(1-Math.max(0,Math.min(1,alignment.residualRatio)))));
+  const stability=Math.exp(-Math.max(0,alignment.delayJitterSamples)/160);
+  return Math.max(0,Math.min(1,alignment.correlation*(1-Math.max(0,Math.min(1,alignment.residualRatio)))*stability));
+}
+
+
+export type AdaptiveEchoDelay = {
+  delaySamples: number;
+  delayMs: number;
+  jitterP95Samples: number;
+  stableWindows: number;
+  totalWindows: number;
+};
+
+/** Tracks local delay around the global estimate to expose clock/route drift. */
+export function estimateAdaptiveEchoDelay(
+  reference:Float32Array,
+  microphone:Float32Array,
+  sampleRate=16000,
+  maxDelaySamples=8000,
+  windowSamples=2048,
+  hopSamples=4096,
+):AdaptiveEchoDelay {
+  if(!Number.isInteger(windowSamples)||windowSamples<512||!Number.isInteger(hopSamples)||hopSamples<windowSamples) throw new Error('Invalid delay tracking window');
+  const global=estimateEchoAlignment(reference,microphone,sampleRate,maxDelaySamples);
+  const delays:number[]=[];
+  const limit=Math.min(reference.length,microphone.length-global.delaySamples);
+  const maxDrift=160;
+  for(let start=0;start+windowSamples<=limit;start+=hopSamples){
+    let best=global.delaySamples,bestScore=0;
+    const from=Math.max(0,global.delaySamples-maxDrift),to=Math.min(maxDelaySamples,global.delaySamples+maxDrift);
+    for(let lag=from;lag<=to;lag+=2){
+      let dot=0,rr=0,mm=0;
+      for(let i=0;i<windowSamples;i+=2){
+        const r=reference[start+i],m=microphone[start+i+lag];
+        dot+=r*m;rr+=r*r;mm+=m*m;
+      }
+      if(rr>1e-9&&mm>1e-9){
+        const score=Math.abs(dot/Math.sqrt(rr*mm));
+        if(score>bestScore){bestScore=score;best=lag;}
+      }
+    }
+    if(bestScore>0.05)delays.push(best);
+  }
+  if(!delays.length)return {delaySamples:global.delaySamples,delayMs:global.delayMs,jitterP95Samples:0,stableWindows:0,totalWindows:0};
+  const sorted=[...delays].sort((a,b)=>a-b);
+  const median=sorted[Math.floor(sorted.length/2)];
+  const deviations=delays.map(v=>Math.abs(v-median)).sort((a,b)=>a-b);
+  const jitter=deviations[Math.min(deviations.length-1,Math.floor(deviations.length*0.95))];
+  return {delaySamples:median,delayMs:median*1000/sampleRate,jitterP95Samples:jitter,stableWindows:delays.filter(v=>Math.abs(v-median)<=32).length,totalWindows:delays.length};
 }
