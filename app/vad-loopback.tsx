@@ -7,8 +7,8 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
-import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline } from '../src/utils/fullDuplexLoopback';
-import type { LoopbackCaptureEvent } from '../src/utils/fullDuplexLoopback';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, echoAlignmentScore, calibratedEchoProbability } from '../src/utils/fullDuplexLoopback';
+import type { LoopbackCaptureEvent, EchoProbabilityCalibration } from '../src/utils/fullDuplexLoopback';
 
 type Fixture = { pcm: Uint8Array; name: string };
 function parseWav(bytes: Uint8Array): Fixture {
@@ -25,6 +25,7 @@ function parseWav(bytes: Uint8Array): Fixture {
     offset=body+length+(length%2);
   }
   if(format!==1||channels!==1||rate!==16000||bits!==16||data<0||size<1024||size%2) throw new Error('Use mono PCM16LE 16 kHz WAV');
+  if(size>16000*2*30) throw new Error('Loopback fixtures are limited to 30 seconds');
   return {pcm:bytes.slice(data,data+size),name:''};
 }
 const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -37,6 +38,8 @@ export default function VadLoopbackScreen() {
   const [status,setStatus]=useState('Choose a 16 kHz mono PCM WAV fixture.');
   const [reportUri,setReportUri]=useState<string|null>(null);
   const [summary,setSummary]=useState('');
+  const [alignmentSummary,setAlignmentSummary]=useState('');
+  const [calibration,setCalibration]=useState<EchoProbabilityCalibration|null>(null);
   const alive=useRef(true);
   useEffect(()=>()=>{alive.current=false;void GaiaAudioEngine.stopPlayback().catch(()=>{});void GaiaAudioEngine.stopCapture().catch(()=>{});void vad.close().catch(()=>{});},[vad]);
 
@@ -59,6 +62,7 @@ export default function VadLoopbackScreen() {
     const timeline:LoopbackCaptureEvent[]=[];
     const playbackTimeline:Array<{sampleStart:number;sampleEnd:number;monotonicNs:number}> = [];
     const probabilities:number[]=[];
+    const capturedMicSamples:number[]=[];
     const pcmBuffer:number[]=[];
     let resampler:StreamingLinearResampler|null=null;
     let inferenceTail=Promise.resolve();
@@ -74,7 +78,7 @@ export default function VadLoopbackScreen() {
         const input=pcm16LeToFloat32(toByteArray(event.data));
         if(input.length!==event.frameCount)throw new Error('Native PCM frame count does not match event metadata');
         const normalized=resampler.process(input);
-        for(let i=0;i<normalized.length;i++)pcmBuffer.push(normalized[i]);
+        for(let i=0;i<normalized.length;i++){pcmBuffer.push(normalized[i]);if(capturedMicSamples.length<16000*32)capturedMicSamples.push(normalized[i]);}
         while(pcmBuffer.length>=512){
           const frame=Float32Array.from(pcmBuffer.splice(0,512));
           const id=frameId++;
@@ -117,8 +121,11 @@ export default function VadLoopbackScreen() {
       const maxProbability=probabilities.reduce((a,b)=>Math.max(a,b),0);
       const sorted=[...probabilities].sort((a,b)=>a-b);
       const p95=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))];
+      const alignment=estimateEchoAlignment(pcm16LeToFloat32(fixture.pcm),Float32Array.from(capturedMicSamples),16000,8000);
+      const rawEchoScore=echoAlignmentScore(alignment);
+      const calibratedProbability=calibration?calibratedEchoProbability(rawEchoScore,calibration):null;
       const report=[
-        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,echoAlignment:alignment,rawEchoAlignmentScore:rawEchoScore,calibration:calibration?{...calibration,calibratedEchoProbability:calibratedProbability}:null,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
         ...playbackTimeline.map((item,index)=>JSON.stringify({type:'playback_reference',blockId:index,...item})),
         ...timeline.map(item=>JSON.stringify({type:'capture_timeline',...item})),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
@@ -128,11 +135,24 @@ export default function VadLoopbackScreen() {
       await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
       setReportUri(uri);
       setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${maxProbability.toFixed(3)} • p95: ${p95.toFixed(3)}`);
+      setAlignmentSummary(`Estimated delay: ${alignment.delayMs.toFixed(1)} ms • correlation: ${alignment.correlation.toFixed(3)} • residual: ${alignment.residualRatio.toFixed(3)} • ${calibratedProbability===null?'No labelled calibration loaded':`calibrated echo probability: ${(calibratedProbability*100).toFixed(1)}%`}`);
       setStatus(`Full-duplex run captured ${checked.samples} mic samples at ${captureRate} Hz. Timeline contiguous. Export metrics for offline analysis.`);
     }catch(e){
       await GaiaAudioEngine.stopPlayback().catch(()=>{});await GaiaAudioEngine.stopCapture().catch(()=>{});
       setStatus(e instanceof Error?e.message:'Full-duplex loopback failed');
     }finally{subscription.remove();if(alive.current)setBusy(false);}
+  }
+
+  async function loadCalibration(){
+    const picked=await DocumentPicker.getDocumentAsync({type:['application/json','text/json'],copyToCacheDirectory:true});
+    if(picked.canceled)return;
+    try{
+      const raw=await FileSystem.readAsStringAsync(picked.assets[0].uri,{encoding:FileSystem.EncodingType.UTF8});
+      const parsed=JSON.parse(raw) as EchoProbabilityCalibration;
+      if(parsed.version!==1||parsed.method!=='platt_logistic'||!Number.isFinite(parsed.intercept)||!Number.isFinite(parsed.slope)||parsed.sampleCount<20||parsed.positiveCount<10||parsed.negativeCount<10)throw new Error('Calibration must be a version 1 Platt model trained on at least 10 independent examples per class');
+      setCalibration(parsed);
+      setStatus('Labelled echo calibration loaded. Verify it on a separate held-out device/session set before interpreting probabilities as production-calibrated.');
+    }catch(e){Alert.alert('Calibration rejected',e instanceof Error?e.message:'Invalid calibration JSON');}
   }
 
   async function exportReport(){
@@ -149,6 +169,7 @@ export default function VadLoopbackScreen() {
       <Text style={styles.label}>1. Playback reference</Text>
       <Text style={styles.meta}>{fixture?.name||'No WAV selected'}</Text>
       <Button label="SELECT 16 kHz WAV" onPress={pickFixture} disabled={busy}/>
+      <Button label={calibration?'CALIBRATION LOADED':'LOAD LABELLED CALIBRATION JSON'} onPress={loadCalibration} disabled={busy}/>
     </View>
     <View style={styles.card}>
       <Text style={styles.label}>2. Trial condition</Text>
@@ -157,9 +178,9 @@ export default function VadLoopbackScreen() {
       <Button label="START LIVE MIC + SPEAKER TEST" onPress={runLoopback} disabled={busy||!fixture}/>
       <Button label="EXPORT METRICS JSONL" onPress={exportReport} disabled={busy||!reportUri}/>
     </View>
-    {!!summary&&<View style={styles.card}><Text style={styles.summary}>{summary}</Text></View>}
+    {!!summary&&<View style={styles.card}><Text style={styles.summary}>{summary}</Text><Text style={styles.meta}>{alignmentSummary}</Text></View>}
     <Text style={styles.status}>{status}</Text>
-    <Text style={styles.warning}>The reported value is ONNX speech probability on captured microphone PCM. During an echo-only trial it estimates false speech response under playback; it is not an acoustic echo probability or proof of AEC effectiveness. Raw microphone PCM is not saved.</Text>
+    <Text style={styles.warning}>The alignment score is a waveform similarity diagnostic, not proof of echo. Calibrated echo probability is only emitted when a separately labelled calibration JSON is loaded; validate it on held-out devices and sessions. Raw microphone PCM is not saved.</Text>
     {busy&&<ActivityIndicator color="#00ff88" style={{marginTop:16}}/>}
   </ScrollView></SafeAreaView>;
 }
