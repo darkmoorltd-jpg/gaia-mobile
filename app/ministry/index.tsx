@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useEffect } from 'react';
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -7,9 +7,9 @@ import { supabase } from '../../src/api/supabase';
 
 export default function MinistryDashboard() {
   const router = useRouter();
-  const { palette } = useTheme();
+  const palette = useTheme((s) => s.palette);
   const user = useAuth((s: any) => s.user);
-  const styles = createStyles(palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [stats, setStats] = useState<any>(null);
   const [busy, setBusy] = useState(true);
@@ -71,8 +71,8 @@ export default function MinistryDashboard() {
         <Pressable onPress={() => router.push('/ministry/farmers' as any)} style={styles.cta}>
           <Text style={styles.ctaTxt}>VIEW FARMERS ({stats?.total_farmers || 0})</Text>
         </Pressable>
-        <Pressable onPress={() => router.push('/ministry/map' as any)} style={[styles.cta, { backgroundColor: '#3b82f6' }]}>
-          <Text style={[styles.ctaTxt, { color: '#fff' }]}>OPEN MAP</Text>
+        <Pressable onPress={() => router.push('/ministry/map' as any)} style={[styles.cta, { backgroundColor: palette.info || palette.neonDim }]}>
+          <Text style={[styles.ctaTxt, { color: palette.obsidian }]}>OPEN MAP</Text>
         </Pressable>
 
         <Text style={styles.sectionLbl}>BY STATE</Text>
@@ -135,18 +135,18 @@ const createStyles = (p: any) => StyleSheet.create({
   kpiSmallNum: { fontSize: 20, fontWeight: '900', color: p.text },
   kpiSmallLbl: { fontSize: 9, fontWeight: '800', color: p.textMuted, marginTop: 2, letterSpacing: 0.5 },
   cta: { marginTop: 16, padding: 16, borderRadius: 12, backgroundColor: p.neon, alignItems: 'center' },
-  ctaTxt: { fontSize: 13, fontWeight: '900', color: '#000', letterSpacing: 1 },
+  ctaTxt: { fontSize: 13, fontWeight: '900', color: p.obsidian, letterSpacing: 1 },
   sectionLbl: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 24, marginBottom: 12 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   barLabel: { fontSize: 12, color: p.text, width: 100, fontWeight: '700' },
-  barTrack: { flex: 1, height: 8, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 4, overflow: 'hidden' },
+  barTrack: { flex: 1, height: 8, backgroundColor: p.surfaceHi, borderRadius: 4, overflow: 'hidden' },
   barFill: { height: '100%', backgroundColor: p.neon, borderRadius: 4 },
   barCount: { fontSize: 11, fontWeight: '900', color: p.textMuted, width: 60, textAlign: 'right' },
   pieRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pieItem: { flex: 1, minWidth: 80, padding: 12, borderRadius: 10, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, alignItems: 'center' },
   pieNum: { fontSize: 20, fontWeight: '900', color: p.text },
   pieLbl: { fontSize: 9, fontWeight: '800', color: p.textMuted, marginTop: 4, letterSpacing: 0.5 },
-  lgaRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
+  lgaRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.border },
   lgaName: { fontSize: 13, color: p.text },
   lgaCount: { fontSize: 13, fontWeight: '900', color: p.neon },
 });
