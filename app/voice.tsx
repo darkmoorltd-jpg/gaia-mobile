@@ -21,6 +21,7 @@ import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } 
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
 import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion, classifyPlaybackEcho, scoreBargeInConfidence } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
+import { StreamingOnnxVad, StreamingVadPcmFramer } from 'src/utils/streamingOnnxVad';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
@@ -312,6 +313,7 @@ function Voice() {
     const pcm = normalizePcm16(buffer.data, buffer.sampleRate, 16000);
     if (!pcm.byteLength) return;
     session.sendPcm(pcm);
+    processNeuralVadPcm(pcm);
     const fusion = liveFusionRef.current;
     if (fusion) {
       fusion.updatePcm16(pcm);
@@ -567,6 +569,9 @@ function Voice() {
     let rejectTurn!: (error: Error) => void;
     const result = new Promise<{text:string; lang:string}|null>((resolve,reject) => { resolveTurn=resolve; rejectTurn=reject; });
     const acousticFusion = new LiveAcousticTranscriptFusion();
+    neuralVadFramerRef.current.reset();
+    neuralVadProbabilityRef.current = null;
+    neuralVadRef.current?.resetStream();
     liveFusionRef.current = acousticFusion;
     liveFinalTextRef.current = '';
     const finish = (value: {text:string; lang:string}|null) => {
@@ -574,7 +579,13 @@ function Voice() {
       settled = true;
       // Keep per-turn acoustic telemetry out of farmer-facing UI and persisted chat.
       const acousticMetrics = acousticFusion.getMetrics();
-      console.info('[GAIA v16.3] live-turn acoustic benchmark', {
+      liveLastAcousticMetricsRef.current = {
+        voicedFrames: acousticMetrics.voicedFrames,
+        speechDurationMs: acousticMetrics.speechDurationMs,
+        neuralVadProbability: neuralVadProbabilityRef.current,
+      };
+      console.info('[GAIA v16.5.2] live-turn acoustic/neural benchmark', {
+        neuralVadProbability: neuralVadProbabilityRef.current,
         ...acousticMetrics,
         transcriptPresent: Boolean(value?.text?.trim()),
         outcome: value ? 'completed' : 'cancelled',
@@ -634,6 +645,7 @@ function Voice() {
               const normalized = normalizePcm16(raw, Number(frame.sampleRate) || 16000, 16000);
               if (normalized.byteLength) {
                 current.sendPcm(normalized);
+                processNeuralVadPcm(normalized);
                 acousticFusion.updatePcm16(normalized);
                 if (acousticFusion.shouldFinalize()) {
                   const text = liveFinalTextRef.current.trim();
@@ -799,7 +811,7 @@ function Voice() {
         const confidence = scoreBargeInConfidence({
           acousticVoicedFrames: acoustic?.voicedFrames || 0,
           speechSpanMs: acoustic?.speechDurationMs || 0,
-          neuralVadProbability: null,
+          neuralVadProbability: acoustic?.neuralVadProbability ?? null,
           echoProbability: echo.probability,
           playbackActive: true,
         });
