@@ -585,8 +585,6 @@ function Voice() {
     let nativeCaptureStarted = false;
     try {
       try {
-        await GaiaAudioEngine.startCapture(16000);
-        nativeCaptureStarted = true;
         nativeFrameSub = GaiaAudioEngine.addAudioFrameListener((frame) => {
           const current = liveSessionRef.current;
           if (!current || !frame?.data || frame.encoding !== 'pcm_s16le') return;
@@ -595,6 +593,8 @@ function Voice() {
             if (pcm.byteLength) current.sendPcm(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength));
           } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
         });
+        await GaiaAudioEngine.startCapture(16000);
+        nativeCaptureStarted = true;
       } catch (nativeError) {
         console.warn('[GAIA native audio] capture unavailable; using Expo capture', nativeError);
         await liveAudioStream.stream.start();
