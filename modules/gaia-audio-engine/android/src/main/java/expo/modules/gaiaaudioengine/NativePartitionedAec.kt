@@ -21,7 +21,7 @@ internal class NativePartitionedAec(
   private val adaptationStep: Double = 0.18,
   private val leakage: Double = 0.999995,
   private val minimumReferenceRms: Double = 80.0,
-  private val doubleTalkThreshold: Double = 0.075,
+  private val doubleTalkThreshold: Double = 0.18,
   private val partitionsUpdatedPerBlock: Int = 8
 ) {
   private val fftSize = blockSize * 2
