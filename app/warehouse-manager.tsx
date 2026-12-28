@@ -23,6 +23,7 @@ export default function WarehouseManager() {
   const [selectedJob, setSelectedJob] = useState<any | null>(null);
   const [finalWeight, setFinalWeight] = useState('');
   const [signature, setSignature] = useState<string | null>(null);
+  const [receiptIdempotencyKey, setReceiptIdempotencyKey] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
 
   const load = useCallback(async () => {
@@ -70,17 +71,19 @@ export default function WarehouseManager() {
 
       // The database function owns the receipt state transition and payout queue.
       // Do not update batch_movements directly from the client.
-      const { error: receiptError } = await supabase.rpc('receive_trip', {
+      const { error: receiptError } = await supabase.rpc('gaia_receive_warehouse_movement', {
         p_movement_id: selectedJob.id,
-        p_verified_weight: verifiedWeight,
-        p_signature_url: publicFile.publicUrl,
+        p_verified_weight_kg: verifiedWeight,
+        p_signature_evidence_url: publicFile.publicUrl,
+        p_idempotency_key: receiptIdempotencyKey,
       });
       if (receiptError) throw receiptError;
 
-      Alert.alert('Receipt recorded', 'The warehouse receipt transaction completed. Driver payout processing is handled by the server.');
+      Alert.alert('Receipt recorded', 'The receipt and inventory posting completed. Any eligible driver payout was queued by the server.');
       setShowModal(false);
       setSelectedJob(null);
       setSignature(null);
+      setReceiptIdempotencyKey(null);
       setFinalWeight('');
       await load();
     } catch (e: any) {
@@ -113,7 +116,7 @@ export default function WarehouseManager() {
             <Text style={styles.meta}>Driver entered: {job.quantity_kg}kg</Text>
             <Text style={styles.meta}>Driver: {job.driver_profiles?.user_profiles?.first_name} ({job.driver_profiles?.license_number})</Text>
 
-            <Pressable onPress={() => { setSelectedJob(job); setFinalWeight(String(job.quantity_kg || '')); setShowModal(true); }} style={[styles.btn, { marginTop: 16 }]}>
+            <Pressable onPress={() => { setSelectedJob(job); setReceiptIdempotencyKey(`${job.id}:${user?.id}:${Date.now()}`); setFinalWeight(String(job.quantity_kg || '')); setShowModal(true); }} style={[styles.btn, { marginTop: 16 }]}>
               <Text style={styles.btnTxt}>📝 CONFIRM RECEIPT</Text>
             </Pressable>
           </View>
@@ -135,7 +138,7 @@ export default function WarehouseManager() {
             </Pressable>
 
             <Pressable onPress={confirmReceipt} disabled={busy} style={[styles.btn, { marginTop: 20 }]}>
-              {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnTxt}>CONFIRM & RELEASE PAYMENT</Text>}
+              {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnTxt}>CONFIRM RECEIPT & UPDATE STOCK</Text>}
             </Pressable>
             <Pressable onPress={() => setShowModal(false)} style={{ marginTop: 16, alignItems: 'center' }}>
               <Text style={{ color: '#888' }}>Cancel</Text>
