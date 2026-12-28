@@ -68,3 +68,15 @@ Production migration: `20261228140635_gaia_farm_consumer_batch_privacy_and_legac
 - Preserved authenticated harvest creation and anonymous public QR lookup through their existing RPCs.
 
 Verification: production catalog/privilege contract passed. Operational data remains empty (0 batches, 0 legacy batch events, 0 movements, 0 supply-chain events, 0 serialized units), so positive farmer/driver/warehouse row-access and QR journey tests still require genuine authenticated accounts and a real batch. This release does not claim a completed physical supply-chain journey.
+
+
+## v1.4.9 — Lifecycle Evidence Ownership Enforcement (2026-12-28)
+
+Production migration: `20261228141144_gaia_lifecycle_evidence_ownership_enforcement_v1_4_9`.
+
+- Added a private database predicate that requires the evidence reference to resolve to an existing object in the private `gaia-product-lifecycle-evidence` bucket, under the authenticated actor's UUID folder, with Storage `owner_id` matching that actor.
+- Enforced that predicate in processor release, retailer receipt, retailer sale and administrator recall RPCs. A caller can no longer satisfy the evidence parameter with an arbitrary string or another user's object path.
+- Kept the helper inaccessible to anon and authenticated direct RPC execution; lifecycle wrapper RPCs remain authenticated-only.
+- Preserved lifecycle idempotency and the existing partner/batch authorization checks.
+
+Verification: production migration applied; the v1.4.9 SQL contract test passed against production. The evidence bucket was confirmed private. No serialized units or partner accounts exist, so a positive authenticated object-upload-to-lifecycle transition remains unproven and requires genuine partner accounts and an uploaded evidence object.
