@@ -9,8 +9,6 @@ import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import MapView, { Marker } from 'react-native-maps';
 
-const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
-
 const MANDATORY = ['docs_match_cac', 'bank_matches_cac', 'has_real_photo', 'site_photos_15', 'site_video', 'site_gps_confirmed'] as const;
 const OPTIONAL = ['spoke_to_contact', 'called_ref_1', 'called_ref_2'] as const;
 const ALL_ITEMS = [...MANDATORY, ...OPTIONAL];
@@ -69,11 +67,15 @@ export default function AdminWarehouseDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { palette } = useTheme();
   const user = useAuth((s: any) => s.user);
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL;
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [company, setCompany] = useState<any>(null);
   const [activities, setActivities] = useState<any[]>([]);
+  const [payments, setPayments] = useState<any[]>([]);
+  const [riskFlags, setRiskFlags] = useState<any[]>([]);
+  const [inspections, setInspections] = useState<any[]>([]);
+  const [riskNote, setRiskNote] = useState('');
   const [signedDocs, setSignedDocs] = useState<{ slot: string; url: string; ext: string }[]>([]);
   const [sitePhotoUrls, setSitePhotoUrls] = useState<string[]>([]);
   const [siteVideoUrl, setSiteVideoUrl] = useState<string | null>(null);
@@ -90,16 +92,32 @@ export default function AdminWarehouseDetail() {
   const [needsInfoFields, setNeedsInfoFields] = useState<string[]>([]);
   const [deciding, setDeciding] = useState(false);
 
+  useEffect(() => {
+    let alive = true;
+    if (!user?.id) { setIsAdmin(false); return; }
+    supabase.rpc('is_admin').then(({ data, error }) => { if (alive) setIsAdmin(!error && data === true); });
+    return () => { alive = false; };
+  }, [user?.id]);
+
   const load = useCallback(async () => {
-    if (!isAdmin || !id) return;
+    if (isAdmin !== true || !id) return;
     setBusy(true);
     try {
       const [{ data: co }, { data: acts }] = await Promise.all([
         supabase.from('warehouse_companies').select('*').eq('id', id).maybeSingle(),
-        supabase.from('warehouse_review_actions').select('*').eq('company_id', id).order('created_at', { ascending: false }).limit(30),
+        supabase.from('warehouse_review_actions').select('*').eq('company_id', id).order('created_at', { ascending: false }).limit(50),
       ]);
       setCompany(co);
       setActivities(acts || []);
+      if (co?.id) {
+        await supabase.rpc('gaia_assess_warehouse_risk', { p_company_id: co.id });
+        const [{ data: payRows }, { data: riskRows }, { data: inspectionRows }] = await Promise.all([
+          supabase.from('warehouse_registration_payments').select('*').eq('company_id', co.id).order('created_at', { ascending: false }),
+          supabase.from('warehouse_risk_flags').select('*').eq('company_id', co.id).order('generated_at', { ascending: false }),
+          supabase.from('warehouse_inspections').select('*').eq('company_id', co.id).order('created_at', { ascending: false }),
+        ]);
+        setPayments(payRows || []); setRiskFlags(riskRows || []); setInspections(inspectionRows || []);
+      }
       if (co?.admin_notes != null) setNotes(co.admin_notes);
       setNotesDirty(false);
 
@@ -123,6 +141,10 @@ export default function AdminWarehouseDetail() {
         setSitePhotoUrls([]);
         setSiteVideoUrl(null);
       }
+      const facility = Array.isArray(co?.facility_photos) ? co.facility_photos : [];
+      const photoUrls = await Promise.all(facility.map(async (p: any) => { const { data } = await supabase.storage.from('warehouse-docs').createSignedUrl(p.path, 3600); return data?.signedUrl || ''; }));
+      setSitePhotoUrls(photoUrls.filter(Boolean));
+      if (co?.site_video_path) { const { data } = await supabase.storage.from('warehouse-docs').createSignedUrl(co.site_video_path, 3600); setSiteVideoUrl(data?.signedUrl || null); } else setSiteVideoUrl(null);
     } finally {
       setBusy(false);
     }
@@ -156,6 +178,15 @@ export default function AdminWarehouseDetail() {
   const checklist = company?.checklist || {};
   const isDone = (k: string) => checklist[k]?.done === true;
   const mandatoryDone = MANDATORY.every(isDone);
+  const latestPayment = payments[0] || null;
+  const paymentChecks = latestPayment ? {
+    transaction: latestPayment.status === 'completed' && !!latestPayment.paystack_transaction_id,
+    reference: typeof latestPayment.reference === 'string' && latestPayment.reference.length >= 8,
+    company: latestPayment.company_id === company?.id,
+    amount: Number(latestPayment.amount_kobo) === 2000000,
+    currency: latestPayment.currency === 'NGN',
+  } : { transaction: false, reference: false, company: false, amount: false, currency: false };
+  const paymentVerified = Object.values(paymentChecks).every(Boolean) && latestPayment?.status === 'completed';
   const doneCount = ALL_ITEMS.filter(isDone).length;
 
   const toggleCheck = async (key: string) => {
@@ -189,8 +220,8 @@ export default function AdminWarehouseDetail() {
       Alert.alert('Reason required', 'Enter at least a few characters.');
       return;
     }
-    if (decision === 'approved' && (!mandatoryDone || sitePhotoUrls.length < 15 || !siteVideoUrl || company.head_office_lat == null || company.head_office_lon == null || company.site_location_accuracy_m == null || Number(company.site_location_accuracy_m) > 50)) {
-      Alert.alert('Cannot approve', 'Complete all six mandatory checks, review at least 15 site photos and the walkthrough video, and confirm GPS accuracy of 50m or better.');
+    if (decision === 'approved' && (!mandatoryDone || !paymentVerified || !company.registration_fee_paid_at || !company.cac_verified_at || sitePhotoUrls.length < 15 || !siteVideoUrl || company.head_office_lat == null || company.head_office_lon == null || company.site_location_accuracy_m == null || Number(company.site_location_accuracy_m) > 50)) {
+      Alert.alert('Cannot approve', 'Approval requires verified CAC, reconciled ₦20,000 payment (all five checks), all six mandatory checks, 15 photos, video and valid GPS.');
       return;
     }
     setDeciding(true);
@@ -212,7 +243,7 @@ export default function AdminWarehouseDetail() {
         decision === 'rejected' ? 'Rejected' :
         'Info requested',
         decision === 'approved'
-          ? 'Applicant can now pay the ₦20,000 registration fee.'
+          ? 'Warehouse application approved. Payment was already reconciled.'
           : 'Applicant has been notified.',
       );
     } catch (e: any) {
@@ -222,6 +253,7 @@ export default function AdminWarehouseDetail() {
     }
   };
 
+  if (isAdmin === null) return <View style={styles.blocked}><ActivityIndicator color={palette.neon} /></View>;
   if (!isAdmin) {
     return <View style={styles.blocked}><Text style={styles.blockedText}>Access denied</Text></View>;
   }
@@ -296,11 +328,41 @@ export default function AdminWarehouseDetail() {
               ? `Agreement signed ${new Date(company.agreement_signed_at).toLocaleDateString()} — "${company.agreement_signature || ''}" (v${company.agreement_version || '?'})`
               : 'Agreement not signed'
           } />
-          <Row ok={!!company.registration_fee_paid_at} text={
-            company.registration_fee_paid_at
-              ? `₦${Number(company.registration_fee_amount || 20000).toLocaleString()} registration fee paid`
-              : 'Registration fee not paid (applicant pays after approval)'
-          } />
+          <Row ok={paymentVerified && !!company.registration_fee_paid_at} text={paymentVerified && company.registration_fee_paid_at ? 'PAYMENT VERIFIED — ₦20,000 reconciled' : 'Payment not verified / reconciliation required'} />
+        </View>
+
+        {/* PAYMENT RECONCILIATION */}
+        <Text style={styles.sectionLabel}>PAYMENT VERIFICATION · ₦20,000</Text>
+        <View style={styles.block}>
+          <Text style={{color: paymentVerified ? palette.neon : '#ffb300',fontWeight:'900',fontSize:15,marginBottom:10}}>{paymentVerified ? '✓ PAYMENT VERIFIED' : '⚠ PAYMENT NOT VERIFIED'}</Text>
+          {([
+            ['Paystack transaction verified',paymentChecks.transaction],
+            ['Payment reference present',paymentChecks.reference],
+            ['Company ID matches application',paymentChecks.company],
+            ['Amount equals 2,000,000 kobo',paymentChecks.amount],
+            ['Currency is NGN',paymentChecks.currency],
+          ] as [string,boolean][]).map(([label,ok])=><Row key={label} ok={ok} text={label}/>)}
+          {latestPayment ? <>
+            <KV k="Reference" v={latestPayment.reference || '—'} mono/>
+            <KV k="Provider" v="Paystack"/>
+            <KV k="Transaction ID" v={latestPayment.paystack_transaction_id || '—'} mono/>
+            <KV k="Amount" v={'₦'+(Number(latestPayment.amount_kobo||0)/100).toLocaleString()}/>
+            <KV k="Currency" v={latestPayment.currency || '—'}/>
+            <KV k="Status" v={String(latestPayment.status).toUpperCase()}/>
+            <KV k="Initiated" v={new Date(latestPayment.created_at).toLocaleString()}/>
+            <KV k="Confirmed" v={latestPayment.paid_at ? new Date(latestPayment.paid_at).toLocaleString() : '—'}/>
+          </> : <Text style={styles.emptyText}>No payment attempts recorded.</Text>}
+        </View>
+        <Text style={styles.sectionLabel}>PAYMENT HISTORY ({payments.length})</Text>
+        <View style={styles.block}>
+          {payments.length===0 ? <Text style={styles.emptyText}>No payment history.</Text> : payments.map(p=><View key={p.id} style={styles.actRow}>
+            <View style={styles.actDot}/>
+            <View style={{flex:1}}>
+              <Text style={styles.actAction}>{String(p.status).toUpperCase()} · ₦{(Number(p.amount_kobo||0)/100).toLocaleString()}</Text>
+              <Text style={styles.actDetail}>{p.reference} · {p.currency}</Text>
+              <Text style={styles.actTime}>{new Date(p.created_at).toLocaleString()} {p.paystack_transaction_id ? '· Tx '+p.paystack_transaction_id : ''}</Text>
+            </View>
+          </View>)}
         </View>
 
         {/* COMPANY */}
@@ -379,7 +441,7 @@ export default function AdminWarehouseDetail() {
         <Text style={styles.sectionLabel}>BANK ACCOUNT</Text>
         <View style={styles.block}>
           <KV k="Bank" v={company.bank_name || '—'} />
-          <KV k="Account" v={company.bank_account_number || '—'} mono />
+          <KV k="Account" v={company.bank_account_number ? `••••${String(company.bank_account_number).slice(-4)}` : '—'} mono />
           <KV k="Account name" v={company.bank_account_name || '—'} />
           <KV k="Verified" v={company.bank_verified_at ? new Date(company.bank_verified_at).toLocaleDateString() : 'Not verified'} />
         </View>
@@ -409,6 +471,45 @@ export default function AdminWarehouseDetail() {
           ) : null}
         </View>
 
+        {/* RISK ASSESSMENT */}
+        <Text style={styles.sectionLabel}>RISK & FRAUD SIGNALS ({riskFlags.filter(x=>['open','confirmed'].includes(x.status)).length})</Text>
+        <View style={styles.block}>
+          <Text style={{fontWeight:'900',color:riskFlags.some(x=>x.severity==='high'&&['open','confirmed'].includes(x.status))?'#ff3b5c':riskFlags.some(x=>x.status==='open')?'#ffb300':palette.neon,marginBottom:8}}>
+            {riskFlags.some(x=>x.severity==='high'&&['open','confirmed'].includes(x.status))?'HIGH RISK — INVESTIGATION REQUIRED':riskFlags.some(x=>x.status==='open')?'INVESTIGATION REQUIRED':'NO OPEN AUTOMATED FLAGS'}
+          </Text>
+          {riskFlags.length===0?<Text style={styles.emptyText}>No automated risk signals currently recorded. This is not a guarantee of legitimacy.</Text>:riskFlags.map(flag=><View key={flag.id} style={{paddingVertical:10,borderBottomWidth:1,borderColor:palette.border}}>
+            <Text style={{color:flag.severity==='high'?'#ff3b5c':'#ffb300',fontWeight:'900'}}>{flag.severity.toUpperCase()} · {flag.rule_key}</Text>
+            <Text style={styles.checkLabel}>{flag.summary}</Text>
+            <Text style={styles.actTime}>Status: {flag.status} · {new Date(flag.generated_at).toLocaleString()}</Text>
+            {flag.status==='open'?<>
+              <TextInput value={riskNote} onChangeText={setRiskNote} placeholder="Record evidence-based review note (required)" placeholderTextColor={palette.textMuted} style={styles.notesInput}/>
+              <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
+                {(['false_positive','confirmed','resolved'] as const).map(s=><Pressable key={s} onPress={async()=>{try{const {error}=await supabase.rpc('warehouse_review_risk_flag',{p_flag_id:flag.id,p_status:s,p_note:riskNote.trim()});if(error)throw error;setRiskNote('');await load();}catch(e:any){Alert.alert('Risk review failed',e.message);}}} style={[styles.decBtn,{borderColor:s==='confirmed'?'#ff3b5c':palette.neon}]}><Text style={[styles.decTxt,{color:s==='confirmed'?'#ff3b5c':palette.neon}]}>{s.replace('_',' ').toUpperCase()}</Text></Pressable>)}
+              </View>
+            </>:<Text style={styles.actDetail}>Reviewed: {flag.review_note || '—'}</Text>}
+          </View>)}
+        </View>
+
+        {/* INDEPENDENT INSPECTIONS */}
+        <Text style={styles.sectionLabel}>INDEPENDENT WAREHOUSE INSPECTION ({inspections.length})</Text>
+        <View style={styles.block}>
+          <Row ok={!company.physical_inspection_required || inspections.some(x=>x.status==='verified')} text={company.physical_inspection_required?'Physical inspection is mandatory':'Physical inspection is configurable'}/>
+          <Pressable onPress={()=>router.push({pathname:'/warehouse-inspection',params:{companyId:company.id}} as any)} style={styles.saveNotesBtn}><Text style={styles.saveNotesTxt}>OPEN INSPECTOR FIELD FORM</Text></Pressable>
+          {inspections.length===0?<Text style={styles.emptyText}>No independent inspection submitted.</Text>:inspections.map(ins=><View key={ins.id} style={{paddingVertical:10,borderBottomWidth:1,borderColor:palette.border}}>
+            <Text style={styles.actAction}>{String(ins.status).toUpperCase()} · {String(ins.recommendation).toUpperCase()}</Text>
+            <KV k="Inspector" v={ins.inspector_id}/>
+            <KV k="Distance from registered pin" v={ins.distance_from_registered_m==null?'Unavailable':Math.round(Number(ins.distance_from_registered_m))+' metres'}/>
+            <KV k="GPS accuracy" v={ins.gps_accuracy_m==null?'—':'±'+ins.gps_accuracy_m+'m'}/>
+            <KV k="Address / signage / operational" v={[ins.address_confirmed?'Address ✓':'Address ✕',ins.signage_present?'Signage ✓':'Signage ✕',ins.facility_operational?'Operational ✓':'Not operational'].join(' · ')}/>
+            <KV k="Measured capacity" v={ins.capacity_measured_tonnes==null?'—':ins.capacity_measured_tonnes+' tonnes'}/>
+            <Text style={styles.actDetail}>{ins.observations}</Text>
+            {ins.status==='submitted'?<View style={{flexDirection:'row',gap:8}}>
+              <Pressable onPress={async()=>{try{const {error}=await supabase.rpc('warehouse_review_inspection',{p_inspection_id:ins.id,p_status:'verified',p_note:'Independent inspection evidence reviewed by authorised admin.'});if(error)throw error;await load();}catch(e:any){Alert.alert('Inspection review failed',e.message);}}} style={[styles.decBtn,{borderColor:palette.neon}]}><Text style={[styles.decTxt,{color:palette.neon}]}>VERIFY INSPECTION</Text></Pressable>
+              <Pressable onPress={async()=>{try{const {error}=await supabase.rpc('warehouse_review_inspection',{p_inspection_id:ins.id,p_status:'failed',p_note:'Inspection failed admin evidence review.'});if(error)throw error;await load();}catch(e:any){Alert.alert('Inspection review failed',e.message);}}} style={[styles.decBtn,{borderColor:'#ff3b5c'}]}><Text style={[styles.decTxt,{color:'#ff3b5c'}]}>FAIL</Text></Pressable>
+            </View>:null}
+          </View>)}
+        </View>
+
         {/* NOTES */}
         <Text style={styles.sectionLabel}>ADMIN NOTES (internal)</Text>
         <TextInput
@@ -426,7 +527,7 @@ export default function AdminWarehouseDetail() {
         ) : null}
 
         {/* CHECKLIST */}
-        <Text style={styles.sectionLabel}>VERIFICATION CHECKLIST ({doneCount}/6)</Text>
+        <Text style={styles.sectionLabel}>VERIFICATION CHECKLIST ({doneCount}/{ALL_ITEMS.length})</Text>
         <View style={styles.block}>
           <Text style={styles.checkGroup}>MANDATORY — PHYSICAL DUE DILIGENCE (blocks approval)</Text>
           {MANDATORY.map(k => (
@@ -475,10 +576,10 @@ export default function AdminWarehouseDetail() {
                 <Text style={[styles.decTxt, { color: '#3b82f6' }]}>REQUEST INFO</Text>
               </Pressable>
               <Pressable
-                onPress={() => mandatoryDone ? setDecision('approved') : Alert.alert('Cannot approve', 'Complete the 3 mandatory checklist items first.')}
-                style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: mandatoryDone ? palette.neon : 'transparent' }]}
+                onPress={() => mandatoryDone && paymentVerified ? setDecision('approved') : Alert.alert('Cannot approve', 'Payment must be reconciled and all six mandatory checks must pass.')}
+                style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: mandatoryDone && paymentVerified ? palette.neon : 'transparent' }]}
               >
-                <Text style={[styles.decTxt, { color: mandatoryDone ? '#000' : palette.neon }]}>APPROVE</Text>
+                <Text style={[styles.decTxt, { color: mandatoryDone && paymentVerified ? '#000' : palette.neon }]}>APPROVE</Text>
               </Pressable>
             </View>
           </>
