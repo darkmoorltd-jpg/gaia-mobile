@@ -313,6 +313,17 @@ function Voice() {
     }
   }, []);
 
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const renderEvidenceSubscription = GaiaAudioEngine.addRenderReferenceListener((frame) => {
+      const evidenceRecorder = aecPcmRecorderRef.current;
+      if (evidenceRecorder?.isActive() && frame?.data && frame.encoding === 'pcm_s16le') {
+        evidenceRecorder.appendRender(frame);
+      }
+    });
+    return () => { try { renderEvidenceSubscription.remove(); } catch {} };
+  }, []);
+
 
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
@@ -823,7 +834,6 @@ function Voice() {
       return null;
     }
     let nativeFrameSub: { remove: () => void } | null = null;
-    let nativeRenderSub: { remove: () => void } | null = null;
     let nativeCaptureStarted = false;
     try {
       try {
@@ -856,12 +866,6 @@ function Voice() {
             }
           } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
         });
-        nativeRenderSub = GaiaAudioEngine.addRenderReferenceListener((frame) => {
-          const evidenceRecorder = aecPcmRecorderRef.current;
-          if (evidenceRecorder?.isActive() && frame?.data && frame.encoding === 'pcm_s16le') {
-            evidenceRecorder.appendRender(frame);
-          }
-        });
         await GaiaAudioEngine.startCapture(16000);
         nativeCaptureStarted = true;
         onCaptureReady?.();
@@ -881,7 +885,6 @@ function Voice() {
       liveFusionRef.current = null;
       liveFinishRef.current = null;
       try { nativeFrameSub?.remove(); } catch {}
-      try { nativeRenderSub?.remove(); } catch {}
       if (nativeCaptureStarted) { try { await GaiaAudioEngine.stopCapture(); } catch {} }
       else { try { liveAudioStream.stream.stop(); } catch {} }
       session.close();
@@ -1496,7 +1499,7 @@ function Voice() {
               </View>
               <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,marginBottom:14}}>
                 <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL RUNTIME OBSERVATION</Text>
-                <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Record 20 seconds of native microphone and render-reference PCM while a native capture session is active. Capture is 16 kHz; render PCM retains its own sample rate. Raw diagnostics must be enabled first.</Text>
+                <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Collect up to 20 seconds of native microphone and render-reference PCM events during the trial window. These event streams may occur at different times; this recorder does not establish simultaneous acoustic capture or sample alignment. Capture is 16 kHz; render PCM retains its own sample rate. Raw diagnostics must be enabled first.</Text>
                 <Pressable disabled={aecTrialRunning} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRunning?0.5:1}}>
                   <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRunning?'RECORDING PCM…':'RECORD 20S PCM TRIAL'}</Text>
                 </Pressable>
@@ -1507,7 +1510,7 @@ function Voice() {
                   <Text style={{color:theme.muted,fontSize:11,marginTop:3}}>ERLE: unavailable · alignment: {trial.alignmentStatus} · winner: none</Text>
                   <Pressable onPress={()=>void exportAecPcmTrial(trial)} style={{marginTop:6,alignSelf:'flex-start',paddingVertical:7,paddingHorizontal:11,borderRadius:14,backgroundColor:theme.surface,borderWidth:1,borderColor:theme.border}}><Text style={{color:theme.accent,fontSize:11,fontWeight:'900'}}>EXPORT JSON EVIDENCE</Text></Pressable>
                 </View>)}
-                <Text style={{color:theme.muted,fontSize:11,marginTop:8}}>PCM contains potentially sensitive speech. Evidence is retained in memory only until export or screen teardown. Hardware timestamp observations do not establish sample-accurate alignment. No ERLE or AEC winner is reported by this recorder.</Text>
+                <Text style={{color:theme.muted,fontSize:11,marginTop:8}}>PCM contains potentially sensitive speech. Evidence is retained in memory only until export or screen teardown. Capture and render events are gathered independently and may not overlap in time. Hardware timestamp observations do not establish sample-accurate alignment. No ERLE or AEC winner is reported by this recorder.</Text>
               </View>
               <Pressable onPress={()=>setAutoContinue(v=>!v)} style={styles.controlsRow}>
                 <View style={{flex:1}}>
