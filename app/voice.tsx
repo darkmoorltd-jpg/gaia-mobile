@@ -549,18 +549,44 @@ function Voice() {
     } catch { return { text:'', lang:'en-NG' }; }
   };
 
+  // Resolve only when speech has actually finished (or stopped/failed).
+  // This prevents the microphone loop from reopening while GAIA is still speaking.
   const speak = async (text: string, lang: string): Promise<void> => {
-    if (muted) return;
+    if (muted || !text.trim()) return;
     try {
       try { await Speech.stop(); } catch {}
       const rate = voiceSpeed==='slow' ? 0.35 : voiceSpeed==='fast' ? 0.6 : 0.5;
-      Speech.speak(text, { language: lang || voiceLang, rate, pitch: 1.0 });
-    } catch { try { await Speech.stop(); } catch {} }
+      await new Promise<void>((resolve) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          resolve();
+        };
+        const timeout = setTimeout(finish, 60000);
+        Speech.speak(text, {
+          language: lang || voiceLang,
+          rate,
+          pitch: 1.0,
+          onDone: finish,
+          onStopped: finish,
+          onError: (error) => {
+            console.warn('[voice] speech synthesis failed', error);
+            finish();
+          },
+        });
+      });
+    } catch (error) {
+      console.warn('[voice] speech playback failed', error);
+      try { await Speech.stop(); } catch {}
+    }
   };
 
-  // ── FIX 3: runLoop has failure counter, ends with complete modal ──
+  // ── Voice loop: wait for TTS completion before opening the microphone again. ──
   const runLoop = async () => {
     let failures = 0;
+    let completedTurns = 0;
     while (activeRef.current && failures < MAX_FAILURES) {
       setVoiceState('listening');
       const uri = await recordTurn();
@@ -607,15 +633,16 @@ function Voice() {
         }
       }
       setVoiceMsgCount(c => c + 1);
+      completedTurns++;
 
       setVoiceState('speaking');
       await speak(finalReply, lang);
-      if (!autoContinue) break;
+      if (!activeRef.current || !autoContinue) break;
     }
     activeRef.current = false;
     setActiveConv(false);
     setVoiceState('idle');
-    if (voiceMsgCount > 0) setShowComplete(true);
+    if (completedTurns > 0) setShowComplete(true);
   };
 
   const onMicPress = () => { if (activeConv) stopConversation(); else startConversation(); };
