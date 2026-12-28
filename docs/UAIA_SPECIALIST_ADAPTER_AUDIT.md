@@ -53,4 +53,4 @@
 - [ ] Live model/version and response calibration verification.
 - [ ] Video Agronomist integration and farm-session persistence.
 
-Gate 2 is an implementation foundation, not production acceptance. Do not enable these adapters in a farmer-facing video workflow until the remaining validation items pass.
+Gate 2 is an implementation foundation, not production acceptance. CropID and WeedID are the only registered frame adapters; do not claim production acceptance until the remaining validation items pass.
