@@ -20,8 +20,24 @@ export interface QueueItem {
 }
 
 let storageTail: Promise<unknown> = Promise.resolve();
-let activeSync: Promise<void> | null = null;
-let retryTimer: ReturnType<typeof setTimeout> | null = null;
+const activeSyncByUser = new Map<string, Promise<void>>();
+const retryTimersByUser = new Map<string, ReturnType<typeof setTimeout>>();
+
+function scheduleRetry(userId: string, delayMs: number) {
+  if (retryTimersByUser.has(userId)) return;
+  const timer = setTimeout(() => {
+    retryTimersByUser.delete(userId);
+    // A timer belongs to the account that created it. Never let an old
+    // account's retry silently process whichever account is now signed in.
+    void currentUserId()
+      .then(activeUserId => {
+        if (activeUserId !== userId) return;
+        return syncQueue(userId);
+      })
+      .catch(error => console.warn('[offline] account-scoped scheduled retry failed:', error));
+  }, Math.max(1, delayMs));
+  retryTimersByUser.set(userId, timer);
+}
 
 function withStorageLock<T>(work: () => Promise<T>): Promise<T> {
   const next = storageTail.then(work, work);
@@ -129,10 +145,16 @@ async function runItem(item: QueueItem) {
  * Processes one user's queue in strict FIFO order. A failed item and all dependants
  * remain queued; no later evidence operation can overtake its polygon save.
  */
-export function syncQueue(): Promise<void> {
-  if (activeSync) return activeSync;
-  activeSync = withStorageLock(async () => {
+export function syncQueue(expectedUserId?: string): Promise<void> {
+  const requestedUserIdPromise = expectedUserId
+    ? Promise.resolve(expectedUserId)
+    : currentUserId();
+  return requestedUserIdPromise.then(requestedUserId => {
+    const existing = activeSyncByUser.get(requestedUserId);
+    if (existing) return existing;
+    const sync = withStorageLock(async () => {
     const userId = await currentUserId();
+    if (userId !== requestedUserId) return;
     const network = await NetInfo.fetch();
     if (!network.isConnected) return;
 
@@ -147,13 +169,8 @@ export function syncQueue(): Promise<void> {
         remaining.push(...queue.slice(index));
         // A process restart clears in-memory timers. Re-arm the remaining
         // cooldown so a retained queue cannot become dormant while online.
-        if (!retryTimer) {
-          const waitMs = Math.max(1, RETRY_DELAY_MS - (now - item.lastAttemptAt));
-          retryTimer = setTimeout(() => {
-            retryTimer = null;
-            void syncQueue().catch(error => console.warn('[offline] scheduled retry failed:', error));
-          }, waitMs);
-        }
+        const waitMs = Math.max(1, RETRY_DELAY_MS - (now - item.lastAttemptAt));
+        scheduleRetry(userId, waitMs);
         break;
       }
       try {
@@ -165,15 +182,13 @@ export function syncQueue(): Promise<void> {
         remaining.push(item, ...queue.slice(index + 1));
         // Retry automatically even if the device remains online and emits no
         // further connectivity event. The failed item stays at the FIFO head.
-        if (!retryTimer) {
-          retryTimer = setTimeout(() => {
-            retryTimer = null;
-            void syncQueue().catch(error => console.warn('[offline] scheduled retry failed:', error));
-          }, RETRY_DELAY_MS);
-        }
+        scheduleRetry(userId, RETRY_DELAY_MS);
         break;
       }
     }
+    // Do not write a stale account's queue after an account switch. Completed
+    // server operations are idempotent and can safely replay on the next sync.
+    if (await currentUserId() !== userId) return;
     await writeQueue(userId, remaining);
 
     // The unscoped v1 queue cannot be safely attributed to a user. Leave it untouched
@@ -181,8 +196,10 @@ export function syncQueue(): Promise<void> {
     const legacy = await AsyncStorage.getItem(LEGACY_QUEUE_KEY);
     if (legacy && __DEV__) console.warn('[offline] legacy unscoped queue retained for manual recovery');
     console.log('[offline] account queue synced; remaining:', remaining.length);
-  }).finally(() => { activeSync = null; });
-  return activeSync;
+    }).finally(() => { activeSyncByUser.delete(requestedUserId); });
+    activeSyncByUser.set(requestedUserId, sync);
+    return sync;
+  });
 }
 
 export async function getOfflineQueueStatus() {
