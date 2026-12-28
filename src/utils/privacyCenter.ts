@@ -52,10 +52,12 @@ export async function downloadPrivacyExport(requestId:string):Promise<void> {
  }
  const bytes=new Uint8Array(await response.arrayBuffer());
  const base64=toBase64(bytes);
- const directory=FileSystem.documentDirectory;
+ const directory=FileSystem.cacheDirectory;
  if(!directory) throw new Error('Secure app document storage is unavailable.');
  const uri=`${directory}gaia-data-export-${requestId}.json`;
  await FileSystem.writeAsStringAsync(uri,base64,{encoding:FileSystem.EncodingType.Base64});
- if(await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri,{mimeType:'application/json',dialogTitle:'Your GAIA data export',UTI:'public.json'});
- else throw new Error('File sharing is not available on this device.');
+ try {
+  if(await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri,{mimeType:'application/json',dialogTitle:'Your GAIA data export',UTI:'public.json'});
+  else throw new Error('File sharing is not available on this device.');
+ } finally { await FileSystem.deleteAsync(uri,{idempotent:true}).catch(()=>undefined); }
 }
