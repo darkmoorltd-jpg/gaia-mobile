@@ -133,6 +133,7 @@ export class StreamingOnnxVad {
   private latencies: number[] = [];
   private lastLatency: number | null = null;
   private unavailableReason: string | null = 'Model has not been initialized';
+  private lifecycleGeneration = 0;
 
   static readonly manifest = MODEL;
 
@@ -168,6 +169,12 @@ export class StreamingOnnxVad {
    * artifactSha256 must be calculated from those exact bytes and match the pinned manifest.
    */
   async initialize(modelUri: string, artifactSha256: string): Promise<void> {
+    const generation = ++this.lifecycleGeneration;
+    this.unavailableReason = 'ONNX VAD initialization in progress';
+    await this.tail;
+    const previousSession = this.session;
+    this.session = null;
+    if (previousSession) await previousSession.release();
     const expected = MODEL.sha256;
     if (!expected || !/^[a-f0-9]{64}$/i.test(expected)) {
       this.unavailableReason = 'Model admission blocked: manifest SHA-256 is not pinned';
@@ -179,21 +186,35 @@ export class StreamingOnnxVad {
       throw new Error(this.unavailableReason);
     }
 
-    const session = await ort.InferenceSession.create(modelUri, {
-      executionProviders: ['cpu'],
-      graphOptimizationLevel: 'all',
-    });
-    const requiredInputs = [MODEL.inputs.audio, MODEL.inputs.state, MODEL.inputs.sampleRate];
-    const requiredOutputs = [MODEL.outputs.probability, MODEL.outputs.nextState];
-    if (requiredInputs.some(name => !session.inputNames.includes(name)) ||
-        requiredOutputs.some(name => !session.outputNames.includes(name))) {
-      this.unavailableReason = 'Model admission blocked: ONNX tensor names do not match manifest';
-      await session.release();
-      throw new Error(this.unavailableReason);
+    let session: ort.InferenceSession | null = null;
+    try {
+      session = await ort.InferenceSession.create(modelUri, {
+        executionProviders: ['cpu'],
+        graphOptimizationLevel: 'all',
+      });
+      const requiredInputs = [MODEL.inputs.audio, MODEL.inputs.state, MODEL.inputs.sampleRate];
+      const requiredOutputs = [MODEL.outputs.probability, MODEL.outputs.nextState];
+      if (requiredInputs.some(name => !session!.inputNames.includes(name)) ||
+          requiredOutputs.some(name => !session!.outputNames.includes(name))) {
+        throw new Error('Model admission blocked: ONNX tensor names do not match manifest');
+      }
+      if (generation !== this.lifecycleGeneration) {
+        await session.release();
+        throw new Error('ONNX VAD initialization superseded by a newer lifecycle operation');
+      }
+      this.session = session;
+      this.resetStateNow();
+      this.unavailableReason = null;
+    } catch (error) {
+      if (session && this.session !== session) {
+        try { await session.release(); } catch {}
+      }
+      if (generation === this.lifecycleGeneration) {
+        this.session = null;
+        this.unavailableReason = error instanceof Error ? error.message : 'ONNX VAD initialization failed';
+      }
+      throw error;
     }
-    this.session = session;
-    await this.resetStream();
-    this.unavailableReason = null;
   }
 
   /**
@@ -251,6 +272,7 @@ export class StreamingOnnxVad {
         const nextStateTensor = output[MODEL.outputs.nextState];
         if (!probabilityTensor || !nextStateTensor || !(probabilityTensor.data instanceof Float32Array) ||
             !(nextStateTensor.data instanceof Float32Array) || probabilityTensor.data.length !== 1 ||
+            probabilityTensor.type !== 'float32' || nextStateTensor.type !== 'float32' ||
             nextStateTensor.data.length !== this.recurrentState.length ||
             probabilityTensor.dims.length !== 2 || probabilityTensor.dims[0] !== 1 || probabilityTensor.dims[1] !== 1 ||
             nextStateTensor.dims.length !== 3 || nextStateTensor.dims[0] !== 2 ||
@@ -274,6 +296,7 @@ export class StreamingOnnxVad {
         this.unavailableReason = error instanceof Error ? error.message : 'ONNX inference failed';
         const failedSession = this.session;
         this.session = null;
+        this.resetStateNow();
         try { await failedSession?.release(); } catch {}
         rejectResult(error);
       } finally {
@@ -334,6 +357,8 @@ export class StreamingOnnxVad {
   }
 
   async close(): Promise<void> {
+    this.lifecycleGeneration += 1;
+    this.unavailableReason = 'ONNX VAD session is closed';
     await this.tail;
     if (this.session) await this.session.release();
     this.session = null;
