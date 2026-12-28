@@ -83,6 +83,11 @@ export default function ResearchCommandCentre() {
   const [synthesisUncertainty, setSynthesisUncertainty] = useState('');
   const [synthesisImplications, setSynthesisImplications] = useState('');
   const [synthesisReviewReason, setSynthesisReviewReason] = useState<Record<string,string>>({});
+  const [comparisonCandidates, setComparisonCandidates] = useState<any[]>([]);
+  const [comparisonThreshold, setComparisonThreshold] = useState('0.18');
+  const [comparisonScanning, setComparisonScanning] = useState(false);
+  const [comparisonReviewReasons, setComparisonReviewReasons] = useState<Record<string,string>>({});
+
 
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -124,29 +129,33 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
         supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
         supabase.rpc('gaia_researcher_list_synthesis_reports', { p_limit: 40 }),
+        supabase.rpc('gaia_researcher_list_comparison_candidates', { p_status: 'pending_comparison', p_limit: 40 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
       if (claimsError) setError(claimsError.message);
       if (jobsError) setError(jobsError.message);
       if (synthesesError) setError(synthesesError.message);
+      if (candidatesError) setError(candidatesError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
       setLiteratureJobs(jobs || []);
       setSynthesisReports(syntheses || []);
+      setComparisonCandidates(candidates || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
       setResearchClaims([]);
       setLiteratureJobs([]);
       setSynthesisReports([]);
+      setComparisonCandidates([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -243,6 +252,33 @@ export default function ResearchCommandCentre() {
     if (rpcError) { Alert.alert('Opinion not submitted', rpcError.message); return; }
     setOpinionCase(null); setFinding(''); setRationale(''); setEvidenceNote(''); setSelectedSourceIds([]);
     Alert.alert('Independent opinion recorded', 'Your opinion has been preserved separately from the original review.');
+    await load();
+  };
+
+  const runComparisonDiscovery = async () => {
+    const threshold = Number(comparisonThreshold);
+    if (!Number.isFinite(threshold) || threshold < 0.08 || threshold > 0.65) {
+      Alert.alert('Invalid retrieval threshold', 'Use a value between 0.08 and 0.65. Lower values return more lexical matches and more noise.');
+      return;
+    }
+    setComparisonScanning(true);
+    const { data, error: rpcError } = await supabase.rpc('gaia_researcher_generate_comparison_candidates', {
+      p_similarity_threshold: threshold, p_limit: 300,
+    });
+    setComparisonScanning(false);
+    if (rpcError) { Alert.alert('Comparison discovery failed', rpcError.message); return; }
+    Alert.alert('Candidate scan completed', (data?.new_candidates_created || 0) + ' new lexical comparison candidates created. These are not confirmed contradictions.');
+    await load();
+  };
+
+  const reviewComparisonCandidate = async (candidate:any, decision:'reviewed_related'|'reviewed_not_relevant'|'escalated_to_adjudication') => {
+    const reason = (comparisonReviewReasons[candidate.id] || '').trim();
+    if (reason.length < 30) { Alert.alert('Review rationale required', 'Provide at least 30 characters explaining the comparison decision.'); return; }
+    const { error: rpcError } = await supabase.rpc('gaia_research_admin_review_comparison_candidate', {
+      p_candidate_id: candidate.id, p_decision: decision, p_rationale: reason,
+    });
+    if (rpcError) { Alert.alert('Candidate review failed', rpcError.message); return; }
+    Alert.alert('Candidate review recorded', decision==='reviewed_related' ? 'Marked as related evidence; no support/contradiction conclusion was made.' : decision==='reviewed_not_relevant' ? 'Marked as not relevant to the comparison queue.' : 'Flagged for adjudication follow-up. No adjudication case was automatically created.');
     await load();
   };
 
@@ -622,6 +658,44 @@ export default function ResearchCommandCentre() {
                 <Text style={styles.muted}>Attempts: {job.attempts} · Extracted claims: {job.extracted_claim_count}</Text>
                 {job.error_code ? <Text style={styles.small}>Last error: {job.error_code}</Text> : null}
                 <Text style={styles.small}>Submitted: {new Date(job.created_at).toLocaleString()}</Text>
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Evidence Intelligence & Contradiction Discovery</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Cross-publication claim comparison</Text>
+              <Text style={styles.muted}>This first release uses PostgreSQL trigram lexical similarity to find potentially related wording across independently verified claims and publications. It does not understand meaning, detect negation reliably, infer contradiction, rank study quality or establish scientific truth. Every candidate requires expert comparison.</Text>
+              <Field label="Lexical similarity threshold (0.08–0.65)" value={comparisonThreshold} onChangeText={setComparisonThreshold} keyboardType="decimal-pad" styles={styles}/>
+              <Action label={comparisonScanning?'SCANNING…':'DISCOVER COMPARISON CANDIDATES'} disabled={comparisonScanning} onPress={runComparisonDiscovery} styles={styles}/>
+              <Text style={styles.small}>Only verified claims from verified publications within your approved research domains are considered. Different publications and matching domains are required.</Text>
+            </View>
+            {comparisonCandidates.length===0 ? <Text style={styles.empty}>No pending comparison candidates. Run discovery after verified claims have been registered.</Text> : comparisonCandidates.map((candidate:any)=>(
+              <View key={candidate.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>Potentially related claims</Text><Badge label={candidate.status} styles={styles}/></View>
+                <Text style={styles.small}>Lexical overlap: {(Number(candidate.lexical_similarity)*100).toFixed(1)}% · {candidate.candidate_method}</Text>
+                <Text style={styles.small}>This percentage is character/word-pattern overlap, not probability of contradiction.</Text>
+                {[candidate.claim_a,candidate.claim_b].map((claim:any,index:number)=>(
+                  <View key={claim.id} style={{marginTop:12,paddingTop:10,borderTopWidth:1,borderTopColor:p.border}}>
+                    <Text style={styles.label}>Publication {index+1}: {claim.source_title}</Text>
+                    <Text style={styles.body}>{claim.claim_text}</Text>
+                    <Text style={styles.small}>{claim.publisher || 'Publisher not recorded'} · pp. {claim.page_start ?? '—'}–{claim.page_end ?? '—'} · {pretty(claim.study_design || 'study design not recorded')}</Text>
+                    <Text style={styles.small}>Sample: {claim.sample_size || 'Not recorded'} · DOI: {claim.doi || 'Not recorded'}</Text>
+                    {claim.excerpt ? <Text style={styles.muted}>“{claim.excerpt}”</Text> : null}
+                    {claim.limitations ? <Text style={styles.small}>Limitations: {claim.limitations}</Text> : null}
+                  </View>
+                ))}
+                <Text style={styles.small}>Context comparison: study design differs — {candidate.context_differences?.study_design_differs ? 'yes' : 'no / not recorded'}; methods differ — {candidate.context_differences?.methods_summary_differs ? 'yes' : 'no / not recorded'}.</Text>
+                {snapshot?.membership?.professional_role==='research_admin' && candidate.status==='pending_comparison' ? (
+                  <>
+                    <Field label="Independent review rationale (30+ characters)" value={comparisonReviewReasons[candidate.id]||''} onChangeText={(v:string)=>setComparisonReviewReasons(old=>({...old,[candidate.id]:v}))} multiline styles={styles}/>
+                    <View style={styles.buttonRow}>
+                      <Action label="RELATED" onPress={()=>reviewComparisonCandidate(candidate,'reviewed_related')} styles={styles} compact/>
+                      <Action label="NOT RELEVANT" onPress={()=>reviewComparisonCandidate(candidate,'reviewed_not_relevant')} styles={styles} compact danger/>
+                    </View>
+                    <Action label="FLAG FOR ADJUDICATION FOLLOW-UP" onPress={()=>reviewComparisonCandidate(candidate,'escalated_to_adjudication')} styles={styles} secondary/>
+                  </>
+                ) : null}
+                {candidate.review_rationale ? <Text style={styles.muted}>Review: {candidate.review_rationale}</Text> : null}
               </View>
             ))}
 
