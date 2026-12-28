@@ -76,7 +76,7 @@ Deno.serve(async (req: Request) => {
     .select("id,source_id,claim_text,supporting_excerpt,domain,claim_type,entities,study_design,sample_size,methods_summary,limitations")
     .eq("review_status", "verified")
     .order("created_at", { ascending: true })
-    .limit(batchSize);
+    .limit(500);
   if (!isAdmin) claimQuery = claimQuery.in("domain", domains);
 
   const { data: claims, error: claimsError } = await claimQuery;
@@ -110,11 +110,17 @@ Deno.serve(async (req: Request) => {
   const hashes = new Map((existing ?? []).map((row: any) => [row.claim_id, row.input_sha256]));
 
   const rows: Record<string, unknown>[] = [];
-  let unchanged = 0;
+  const changed = [];
   for (const claim of eligible) {
+    const inputHash = await sha256(buildInput(claim as Record<string, unknown>));
+    if (hashes.get(claim.id) !== inputHash) changed.push({ claim, inputHash });
+  }
+  const work = changed.slice(0, batchSize);
+  const unchanged = eligible.length - changed.length;
+  for (const item of work) {
+    const claim = item.claim;
     const input = buildInput(claim as Record<string, unknown>);
-    const inputHash = await sha256(input);
-    if (hashes.get(claim.id) === inputHash) { unchanged++; continue; }
+    const inputHash = item.inputHash;
     try {
       const output = await MODEL.run(input, { mean_pool: true, normalize: true });
       const embedding = Array.from(output as Iterable<number>);
@@ -149,9 +155,10 @@ Deno.serve(async (req: Request) => {
 
   return json({
     ok: true, model: MODEL_ID, dimensions: 384, language: "English only",
-    scanned: claims.length, embedded: rows.length, unchanged,
+    scanned: claims.length, eligible_verified_source: eligible.length, embedded: rows.length,
+    unchanged, pending_changed: Math.max(0, changed.length - work.length),
     skipped_unverified_source: skippedUnverified,
-    failed: eligible.length - rows.length - unchanged,
+    failed: work.length - rows.length,
     note: "Embeddings support semantic retrieval only. They do not classify scientific agreement or contradiction.",
   });
 });
