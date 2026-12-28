@@ -306,7 +306,7 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
     return observation(request, 'weed', 'WeedID', status, predictions, {
       modelProvenance: readModelProvenance(body.model_provenance),
       inferenceReceipt: typeof body.inference_receipt === 'string' ? body.inference_receipt : null,
-      inferenceResult: Object.fromEntries(Object.entries(body).filter(([key]) => key !== 'inference_receipt')),
+      inferenceResult: typeof body.inference_result_canonical === 'string' ? body.inference_result_canonical : null,
       limitations: identified ? [] : [
         body.identification_note || 'Weed species could not be confirmed from this frame.',
         'A single frame does not quantify weed coverage or farm-wide infestation.',
