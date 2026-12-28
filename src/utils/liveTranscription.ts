@@ -35,9 +35,9 @@ export async function connectLiveTranscription(
     '/stt/live?language=' + encodeURIComponent(normalized);
 
   // React Native's WebSocket implementation accepts an options object with headers.
-  const socket = new WebSocket(url, [], {
+  const socket = new (WebSocket as any)(url, [], {
     headers: { Authorization: 'Bearer ' + token },
-  } as any);
+  }) as WebSocket;
 
   let closed = false;
   const opened = await new Promise<void>((resolve, reject) => {
