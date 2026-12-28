@@ -295,6 +295,7 @@ function Voice() {
   const [aecMode, setAecModeState] = useState<GaiaAecMode>('auto');
   const [aecStatus, setAecStatus] = useState<Record<string, any> | null>(null);
   const [aecBusy, setAecBusy] = useState(false);
+  const [rawCaptureDiagnosticsEnabled, setRawCaptureDiagnosticsEnabled] = useState(false);
   const [aecTrials, setAecTrials] = useState<Array<{mode: GaiaAecMode; frames: number; startedAt: number; endedAt: number; status: Record<string, any> | null}>>([]);
   const [aecTrialRunning, setAecTrialRunning] = useState(false);
   const aecTrialRef = useRef<{mode: GaiaAecMode; frames: number; startedAt: number} | null>(null);
@@ -416,6 +417,19 @@ function Voice() {
     const timer = setInterval(refresh, 1500);
     return () => { cancelled = true; clearInterval(timer); };
   }, [showVoiceControls]);
+
+  const toggleRawCaptureDiagnostics = async () => {
+    if (Platform.OS !== 'android') return;
+    try {
+      const next = !rawCaptureDiagnosticsEnabled;
+      await GaiaAudioEngine.setRawCaptureDiagnostics(next);
+      setRawCaptureDiagnosticsEnabled(next);
+      Alert.alert(next ? 'Raw capture diagnostics enabled' : 'Raw capture diagnostics disabled',
+        next ? 'PCM baseline frames may contain private speech. Capture is not guaranteed hardware-unprocessed because Android/OEM DSP may act before GAIA receives it.' : 'Diagnostic PCM emission is disabled.');
+    } catch (error: any) {
+      Alert.alert('Diagnostics unavailable', error?.message || 'Could not change raw capture diagnostics.');
+    }
+  };
 
   const applyAecMode = async (mode: GaiaAecMode) => {
     if (Platform.OS === 'ios' && mode === 'native') return;
@@ -1389,6 +1403,13 @@ function Voice() {
                   </Pressable>
                 ))}
               </View>
+              {Platform.OS === 'android' ? <Pressable onPress={()=>void toggleRawCaptureDiagnostics()} style={{padding:12,borderRadius:12,borderWidth:1,borderColor:rawCaptureDiagnosticsEnabled?theme.accent:theme.border,marginBottom:12,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+                <View style={{flex:1,paddingRight:12}}>
+                  <Text style={{color:theme.ink,fontWeight:'800'}}>RAW CAPTURE EVIDENCE</Text>
+                  <Text style={{color:theme.muted,fontSize:11,marginTop:4}}>Emit pre-GAIA-AEC PCM alongside processed audio. Android/OEM DSP may already have altered it; disable after testing.</Text>
+                </View>
+                <Text style={{color:rawCaptureDiagnosticsEnabled?theme.accent:theme.muted,fontWeight:'900',fontSize:12}}>{rawCaptureDiagnosticsEnabled?'ON':'OFF'}</Text>
+              </Pressable> : null}
               <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,backgroundColor:theme.bg,marginBottom:12}}>
                 <Text style={{color:theme.ink,fontWeight:'800',marginBottom:6}}>LIVE AEC TELEMETRY</Text>
                 <Text style={{color:theme.muted,fontSize:12}}>Requested: {String(aecStatus?.aecRuntimeMode || aecStatus?.aecMode || aecMode).toUpperCase()} · Effective: {String(aecStatus?.aecEffectivePath || 'awaiting capture')}</Text>
