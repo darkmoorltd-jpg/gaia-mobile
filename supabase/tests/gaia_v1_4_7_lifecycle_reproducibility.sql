@@ -18,10 +18,11 @@ BEGIN
     ('20261228111530','gaia_v1_4_6_farmer_retailer_access_directory'),
     ('20261228111538','gaia_v1_4_6_admin_lifecycle_queue_visibility'),
     ('20261228111821','gaia_v1_4_6_private_lifecycle_evidence_enforcement'),
-    ('20261228111926','gaia_v1_4_6_retailer_revocation_enforced_at_sale')
+    ('20261228111926','gaia_v1_4_6_retailer_revocation_enforced_at_sale'),
+    ('20261228112159','gaia_v1_4_6_recall_authority_scope_hardening')
   );
-  IF v_actual <> 6 THEN
-    RAISE EXCEPTION 'Expected six v1.4.6 migrations in remote history; found %',v_actual;
+  IF v_actual <> 7 THEN
+    RAISE EXCEPTION 'Expected seven v1.4.6 migrations in remote history; found %',v_actual;
   END IF;
 
   -- Product identity remains immutable to clients; lifecycle is RPC-only.
@@ -69,8 +70,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='storage' AND tablename='objects'
       AND policyname='gaia_product_lifecycle_evidence_upload' AND cmd='INSERT')
      OR NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='storage' AND tablename='objects'
-      AND policyname='gaia_product_lifecycle_evidence_read' AND cmd='SELECT') THEN
-    RAISE EXCEPTION 'Lifecycle evidence storage policies missing';
+      AND policyname='gaia_product_lifecycle_evidence_read' AND cmd='SELECT'
+      AND position('has_warehouse_role' IN coalesce(qual,''))>0) THEN
+    RAISE EXCEPTION 'Lifecycle evidence storage policies or compliance-role read scope missing';
   END IF;
   SELECT pg_get_functiondef('public.gaia_guard_consumer_unit_identity()'::regprocedure) INTO v_definition;
   IF position('storage.objects' IN v_definition)=0
