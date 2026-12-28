@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -7,7 +7,8 @@ import { supabase } from '../../src/api/supabase';
 
 export default function MinistryProfile() {
   const router = useRouter();
-  const { palette } = useTheme();
+  const palette = useTheme((s) => s.palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const user = useAuth((s: any) => s.user);
   const signOut = useAuth((s: any) => s.signOut);
   const [access, setAccess] = useState<any>(null);
@@ -49,16 +50,18 @@ export default function MinistryProfile() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0a0a0a' },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a' },
-  scroll: { padding: 20, paddingTop: 60 },
-  title: { fontSize: 26, fontWeight: '900', color: '#fff' },
-  sub: { fontSize: 12, color: '#888', marginTop: 4, marginBottom: 24 },
-  card: { padding: 20, borderRadius: 16, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#333' },
-  lbl: { fontSize: 10, fontWeight: '800', color: '#00ff88', letterSpacing: 1.5, marginTop: 12 },
-  val: { fontSize: 16, fontWeight: '800', color: '#fff', marginTop: 4 },
-  warn: { fontSize: 13, color: '#ffb300', textAlign: 'center', padding: 20 },
-  logout: { marginTop: 24, padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: '#ff3b5c', alignItems: 'center' },
-  logoutTxt: { fontSize: 12, fontWeight: '900', color: '#ff3b5c', letterSpacing: 1 },
-});
+function createStyles(palette: ReturnType<typeof useTheme.getState>['palette']) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: palette.abyss },
+    center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.abyss },
+    scroll: { padding: 20, paddingTop: 60 },
+    title: { fontSize: 26, fontWeight: '900', color: palette.text },
+    sub: { fontSize: 12, color: palette.textMuted, marginTop: 4, marginBottom: 24 },
+    card: { padding: 20, borderRadius: 16, backgroundColor: palette.surfaceHi, borderWidth: 1, borderColor: palette.border },
+    lbl: { fontSize: 10, fontWeight: '800', color: palette.neon, letterSpacing: 1.5, marginTop: 12 },
+    val: { fontSize: 16, fontWeight: '800', color: palette.text, marginTop: 4 },
+    warn: { fontSize: 13, color: palette.warning, textAlign: 'center', padding: 20 },
+    logout: { marginTop: 24, padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: palette.danger, alignItems: 'center' },
+    logoutTxt: { fontSize: 12, fontWeight: '900', color: palette.danger, letterSpacing: 1 },
+  });
+}
