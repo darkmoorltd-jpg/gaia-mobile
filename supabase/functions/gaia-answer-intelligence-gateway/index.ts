@@ -108,14 +108,14 @@ Deno.serve(async (req: Request) => {
     if (chunks) eligibleReleaseCount = new Set(chunks.map((x: any) => x.knowledge_release_id)).size;
   }
   const expertHold = risk === "high" || risk === "critical";
-  const evidenceHold = risk === "moderate" && eligibleReleaseCount === 0;
+  const evidenceHold = domain !== "general" && eligibleReleaseCount === 0;
   const gateAction = expertHold ? "hold_for_expert_review"
     : evidenceHold ? "hold_for_evidence_review"
     : "allow_unverified_draft";
   const gateReason = expertHold
     ? "High-risk or critical advice is withheld pending independent expert review; the generated draft is retained only in the restricted intake record."
     : evidenceHold
-      ? "Actionable guidance is withheld because no active farmer-guidance-eligible knowledge release was found for the classified domain."
+      ? "Domain-specific agricultural guidance is withheld because no active farmer-guidance-eligible knowledge release was found for the classified domain."
       : eligibleReleaseCount > 0
         ? "The answer may be shown only as unverified information. Eligible knowledge exists in this domain, but no claim-level support check has been performed."
         : "This general-information answer is explicitly unverified; no eligible domain knowledge was identified.";
