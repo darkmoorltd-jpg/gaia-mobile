@@ -7,7 +7,7 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
-import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, estimateAdaptiveEchoDelay, echoAlignmentScore, calibratedEchoProbability } from '../src/utils/fullDuplexLoopback';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, estimateAdaptiveEchoDelay, echoAlignmentScore, calibratedEchoProbability, estimateNativeClockDrift } from '../src/utils/fullDuplexLoopback';
 import type { LoopbackCaptureEvent, EchoProbabilityCalibration } from '../src/utils/fullDuplexLoopback';
 
 type Fixture = { pcm: Uint8Array; name: string };
@@ -61,6 +61,7 @@ export default function VadLoopbackScreen() {
     setBusy(true);setSummary('');setReportUri(null);
     const timeline:LoopbackCaptureEvent[]=[];
     const playbackTimeline:Array<{sampleStart:number;sampleEnd:number;monotonicNs:number}> = [];
+    const nativeClockSnapshots:Array<any> = [];
     const probabilities:number[]=[];
     const capturedMicSamples:number[]=[];
     const pcmBuffer:number[]=[];
@@ -98,6 +99,18 @@ export default function VadLoopbackScreen() {
       const rate=Number(started.sampleRate||16000);
       setStatus(`Live microphone active at ${rate} Hz. Starting speaker fixture without stopping capture…`);
       await GaiaAudioEngine.startPlayback(16000);
+      const readClockSnapshot=async()=>{
+        const raw=await GaiaAudioEngine.getClockSnapshot();
+        const ios=Platform.OS==='ios';
+        const captureTimeSeconds=ios?Number(raw.captureHostTimeSeconds):Number(raw.captureTimeNs)/1e9;
+        const renderTimeSeconds=ios?Number(raw.renderHostTimeSeconds):Number(raw.renderTimeNs)/1e9;
+        nativeClockSnapshots.push({captureValid:Boolean(raw.captureValid),renderValid:Boolean(raw.renderValid),
+          captureFramePosition:Number(raw.captureFramePosition),renderFramePosition:Number(raw.renderFramePosition),
+          captureTimeSeconds,renderTimeSeconds,captureSampleRate:Number(raw.captureSampleRate),
+          renderSampleRate:Number(ios?raw.renderSampleRate:raw.renderSampleRate),raw});
+      };
+      await readClockSnapshot();
+      let lastClockRead=Date.now();
       for(let offset=0;offset+1024<=fixture.pcm.length;offset+=1024){
         const playbackAck=await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
         const sampleStart=Number(playbackAck.playbackSampleStart);
@@ -105,10 +118,12 @@ export default function VadLoopbackScreen() {
         const monotonicNs=Number(playbackAck.monotonicNs);
         if(![sampleStart,sampleEnd,monotonicNs].every(Number.isFinite)||sampleEnd<=sampleStart)throw new Error('Invalid native playback reference timeline');
         playbackTimeline.push({sampleStart,sampleEnd,monotonicNs});
+        if(Date.now()-lastClockRead>=1000){await readClockSnapshot();lastClockRead=Date.now();}
         // AVAudioPlayerNode scheduling is asynchronous; pace iOS writes to fixture time.
         if(Platform.OS==='ios')await wait(32);
       }
       await wait(500);
+      await readClockSnapshot();
       await GaiaAudioEngine.stopPlayback();
       await wait(150);
       await GaiaAudioEngine.stopCapture();
@@ -127,9 +142,12 @@ export default function VadLoopbackScreen() {
       const delayTrack=estimateAdaptiveEchoDelay(referenceSamples,microphoneSamples,16000,8000);
       const alignment={...alignmentBase,delaySamples:delayTrack.delaySamples,delayMs:delayTrack.delayMs,delayJitterSamples:delayTrack.jitterP95Samples,stableWindows:delayTrack.stableWindows};
       const rawEchoScore=echoAlignmentScore(alignment);
+      let nativeClockDrift:any=null;
+      const validClockSnapshots=nativeClockSnapshots.filter(x=>x.captureValid&&x.renderValid&&Number.isFinite(x.captureTimeSeconds)&&Number.isFinite(x.renderTimeSeconds)&&x.captureTimeSeconds>=0&&x.renderTimeSeconds>=0&&x.captureSampleRate>0&&x.renderSampleRate>0);
+      if(validClockSnapshots.length>=2){try{nativeClockDrift=estimateNativeClockDrift(validClockSnapshots[0],validClockSnapshots[validClockSnapshots.length-1]);}catch{nativeClockDrift={suppressedReason:'Native clock snapshots invalid or discontinuous'};}}
       const calibratedProbability=calibration&&delayTrack.totalWindows>=3&&delayTrack.stableWindows>=3?calibratedEchoProbability(rawEchoScore,calibration):null;
       const report=[
-        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,echoAlignment:alignment,adaptiveDelayTrack:delayTrack,rawEchoAlignmentScore:rawEchoScore,calibration:calibration?{...calibration,calibratedEchoProbability:calibratedProbability,calibrationSuppressedReason:calibratedProbability===null?'Insufficient stable delay windows or no calibration model':null}:null,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,nativeClockSnapshots:nativeClockSnapshots.map(({raw,...rest})=>rest),nativeClockDrift,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,echoAlignment:alignment,adaptiveDelayTrack:delayTrack,rawEchoAlignmentScore:rawEchoScore,calibration:calibration?{...calibration,calibratedEchoProbability:calibratedProbability,calibrationSuppressedReason:calibratedProbability===null?'Insufficient stable delay windows or no calibration model':null}:null,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
         ...playbackTimeline.map((item,index)=>JSON.stringify({type:'playback_reference',blockId:index,...item})),
         ...timeline.map(item=>JSON.stringify({type:'capture_timeline',...item})),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
@@ -139,7 +157,7 @@ export default function VadLoopbackScreen() {
       await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
       setReportUri(uri);
       setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${maxProbability.toFixed(3)} • p95: ${p95.toFixed(3)}`);
-      setAlignmentSummary(`Estimated delay: ${alignment.delayMs.toFixed(1)} ms • jitter p95: ${(alignment.delayJitterSamples*1000/16000).toFixed(1)} ms • correlation: ${alignment.correlation.toFixed(3)} • residual: ${alignment.residualRatio.toFixed(3)} • ${calibratedProbability===null?'No validated calibration / stable delay windows':`calibrated echo probability: ${(calibratedProbability*100).toFixed(1)}%`}`);
+      setAlignmentSummary(`Hardware drift: ${nativeClockDrift&&Number.isFinite(nativeClockDrift.driftPpm)?`${nativeClockDrift.driftPpm.toFixed(1)} ppm`:'unavailable'} • Estimated delay: ${alignment.delayMs.toFixed(1)} ms • jitter p95: ${(alignment.delayJitterSamples*1000/16000).toFixed(1)} ms • correlation: ${alignment.correlation.toFixed(3)} • residual: ${alignment.residualRatio.toFixed(3)} • ${calibratedProbability===null?'No validated calibration / stable delay windows':`calibrated echo probability: ${(calibratedProbability*100).toFixed(1)}%`}`);
       setStatus(`Full-duplex run captured ${checked.samples} mic samples at ${captureRate} Hz. Timeline contiguous. Export metrics for offline analysis.`);
     }catch(e){
       await GaiaAudioEngine.stopPlayback().catch(()=>{});await GaiaAudioEngine.stopCapture().catch(()=>{});
