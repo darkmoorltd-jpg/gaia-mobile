@@ -12,7 +12,7 @@ test('AEC rejects mismatched frames',()=>assert.throws(()=>new AdaptiveNlmsEchoC
 import {estimateNativeClockDrift} from '../src/utils/acousticEchoControl.ts';
 test('native hardware snapshots estimate relative clock drift',()=>{
  const previous={captureValid:true,renderValid:true,captureFramePosition:0,renderFramePosition:0,captureTimeSeconds:10,renderTimeSeconds:10,captureSampleRate:48000,renderSampleRate:48000};
- const current={...previous,captureFramePosition:480480,renderFramePosition:480000,captureTimeSeconds:20.01,renderTimeSeconds:20};
+ const current={...previous,captureFramePosition:480480,renderFramePosition:480000,captureTimeSeconds:20,renderTimeSeconds:20};
  const result=estimateNativeClockDrift(previous,current);
  assert.ok(Math.abs(result.driftPpm-100)<0.01);
 });
