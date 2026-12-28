@@ -67,6 +67,8 @@ export interface SpecialistObservation {
   /** Strict longitudinal key: only a verified immutable model fingerprint. */
   specialistVersion?: string | null;
   modelProvenance?: SpecialistModelProvenance | null;
+  inferenceReceipt?: string | null;
+  inferenceResult?: Record<string, unknown> | null;
   status: EvidenceStatus;
   predictions: SpecialistPrediction[];
   evidenceIds: string[];
