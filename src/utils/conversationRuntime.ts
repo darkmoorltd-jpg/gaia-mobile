@@ -60,13 +60,14 @@ export function buildConversationalHistory<T extends { role: string; content: st
 }
 
 
-/** Adaptive metering-based VAD for devices exposing recorder dBFS values. */
+/** Adaptive metering-based VAD with bounded slow noise-floor tracking. */
 export class AdaptiveVoiceActivityDetector {
   private samples: number[] = [];
   private calibrated = false;
   private active = false;
   private onsetFrames = 0;
   private offsetFrames = 0;
+  private noiseFloorDb = -60;
   private thresholdDb = -48;
   private readonly calibrationMs: number;
 
@@ -80,16 +81,25 @@ export class AdaptiveVoiceActivityDetector {
       this.samples.push(levelDb);
       if (elapsedMs >= this.calibrationMs || this.samples.length >= 5) {
         const sorted = [...this.samples].sort((a, b) => a - b);
-        const floor = sorted[Math.floor((sorted.length - 1) * 0.25)] ?? -58;
-        this.thresholdDb = Math.max(-56, Math.min(-34, floor + 12));
+        this.noiseFloorDb = sorted[Math.floor((sorted.length - 1) * 0.25)] ?? -58;
+        this.thresholdDb = this.boundThreshold(this.noiseFloorDb + 12);
         this.calibrated = true;
       }
       return { speaking: this.active, thresholdDb: this.thresholdDb, calibrated: this.calibrated };
     }
     if (!this.calibrated) {
+      this.noiseFloorDb = -60;
       this.thresholdDb = -48;
       this.calibrated = true;
     }
+
+    // Track only quieter, inactive frames. Freeze the floor while speech is active
+    // so a long utterance cannot teach the detector that speech is background noise.
+    if (!this.active && levelDb < this.thresholdDb - 3) {
+      this.noiseFloorDb = this.noiseFloorDb * 0.96 + levelDb * 0.04;
+      this.thresholdDb = this.boundThreshold(this.noiseFloorDb + 12);
+    }
+
     if (!this.active) {
       this.onsetFrames = levelDb >= this.thresholdDb ? this.onsetFrames + 1 : 0;
       if (this.onsetFrames >= 2) { this.active = true; this.offsetFrames = 0; }
@@ -99,4 +109,29 @@ export class AdaptiveVoiceActivityDetector {
     }
     return { speaking: this.active, thresholdDb: this.thresholdDb, calibrated: this.calibrated };
   }
+
+  private boundThreshold(value: number): number {
+    return Math.max(-56, Math.min(-34, value));
+  }
+}
+
+export interface AdaptiveEndpointInput {
+  speechDurationMs: number;
+  pauseCount: number;
+  language?: string;
+}
+
+/**
+ * Conservative endpoint timing heuristic. Language only adds a small grace
+ * allowance; this is not phoneme-aware or language-trained endpointing.
+ */
+export function getAdaptiveEndpointSilenceMs(input: AdaptiveEndpointInput): number {
+  const duration = Math.max(0, Number.isFinite(input.speechDurationMs) ? input.speechDurationMs : 0);
+  const pauses = Math.max(0, Math.floor(input.pauseCount || 0));
+  const language = (input.language || 'auto').toLowerCase().split('-')[0];
+  let windowMs = duration < 1800 ? 620 : duration < 5000 ? 780 : duration < 10000 ? 920 : 1050;
+  windowMs += Math.min(3, pauses) * 65;
+  // A modest multilingual safety margin, not a claim about language-specific syntax.
+  if (['ha', 'yo', 'ig', 'pcm'].includes(language)) windowMs += 70;
+  return Math.max(550, Math.min(1300, windowMs));
 }
