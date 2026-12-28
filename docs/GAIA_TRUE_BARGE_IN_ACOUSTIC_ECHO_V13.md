@@ -11,7 +11,7 @@
 
 ## Runtime behavior
 1. GAIA begins native/device TTS.
-2. A second authenticated live-STT session captures concurrently while TTS is playing.
+2. GAIA establishes the voice-processed capture path first, then starts TTS so iOS voice processing can be configured before the render engine starts. A second authenticated live-STT session captures concurrently while TTS is playing.
 3. When STT emits a finalized utterance, GAIA compares it with the current spoken response.
 4. A non-matching transcript stops playback and is queued for the next conversation turn.
 5. When playback ends normally, GAIA cancels the monitor and returns to listening.
