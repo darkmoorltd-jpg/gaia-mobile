@@ -180,7 +180,7 @@ class GaiaAudioEngineModule : Module() {
         "ringUnderruns" to ring.underruns,
         "droppedReferenceFrames" to duplexMetrics.droppedFrames(),
         "erleAvailable" to (nativeAecLastMetrics?.erleDb != null),
-        "erleStatus" to if (nativeAecLastMetrics?.erleDb != null) "measured_from_native_nlms_residual" else "unavailable_without_valid_reference_or_active_far_end",
+        "erleStatus" to if (nativeAecLastMetrics?.erleDb != null) "measured_from_native_partitioned_aec_residual" else "unavailable_without_valid_reference_or_active_far_end",
         "nativeAec" to mapOf(
           "engine" to "partitioned_frequency_domain_MDF",
           "active" to (nativeAecLastMetrics?.active == true),
@@ -300,10 +300,10 @@ class GaiaAudioEngineModule : Module() {
                     appliedReferencePpm = referenceDriftController.currentPpm()
                     alignedReference = FixedWindowPcm16Resampler.process(rawReference, frameCount, appliedReferencePpm)
                     // Do not stack a custom adaptive filter over Android platform AEC.
-                    // Native NLMS is a fallback only when the platform effect is not enabled.
+                    // Partitioned native AEC is a fallback only when the platform effect is not enabled.
                     if (aec?.enabled != true) {
                       val residual = ShortArray(frameCount)
-                      nativeAecMetrics = nativeNlmsAec.processInto(alignedReference!!, capturedPcm, residual, frameCount)
+                      nativeAecMetrics = nativePartitionedAec.processInto(alignedReference!!, capturedPcm, residual, frameCount)
                       nativeAecLastMetrics = nativeAecMetrics
                       processedPcm = residual
                     }
