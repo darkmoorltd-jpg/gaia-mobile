@@ -150,7 +150,7 @@ export default function WarehouseRegisterWizard() {
     setAgreed(!!existing.agreement_signed_at);
 
     // Load signed URLs for existing documents
-    const raw = Array.isArray(existing.documents) ? existing.documents : [];
+    const raw = Array.isArray(existing.verification_documents) ? existing.verification_documents : [];
     if (raw.length > 0) {
       Promise.all(
         raw.map(async (d: any) => {
@@ -320,7 +320,7 @@ export default function WarehouseRegisterWizard() {
           p_state: state,
           p_address: address.trim(),
           p_years_in_business: parseInt(years) || 0,
-          p_documents: docPaths.map(d => d.path),
+          p_documents: docPaths,
           p_photos: [],
         });
         if (error) throw error;
@@ -336,7 +336,7 @@ export default function WarehouseRegisterWizard() {
             total_capacity_tonnes: Number(capacity),
             facility_count: parseInt(facilityCount) || 1,
             unit_types: unitTypes,
-            documents: docPaths,
+            verification_documents: docPaths,
             contact_role: contactRole,
             reference_1: ref1,
             reference_2: ref2,
