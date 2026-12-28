@@ -9,6 +9,7 @@ The app and Supabase project already contain operational modules and tables incl
 ## New additive traceability foundation
 - `gaia_supply_chain_partners`: verified actor identity and partner category.
 - `gaia_supply_chain_locations`: typed geospatial supply-chain locations.
+- `gaia_batch_participants`: farmer-granted, revocable access linking verified partners to specific batches, so each organisation sees only the custody records it is authorised to handle.
 - `gaia_supply_chain_events`: common event ledger with actor, time, place, quantity, conditions, provenance, idempotency and SHA-256 row fingerprint. Events are append-only; corrections are new events.
 - `gaia_batch_lineage`: split/merge/process/repack genealogy, preserving parent-to-child quantity relationships.
 - `gaia_batch_evidence`: evidence metadata, storage path, checksum and verification state.
