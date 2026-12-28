@@ -6,7 +6,7 @@ import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
 
-type Tab = 'pending' | 'approved' | 'rejected' | 'all';
+type Tab = 'pending' | 'approved' | 'rejected' | 'invalidated' | 'all';
 
 export default function AdminFarmBoundaryReview() {
   const router = useRouter();
@@ -77,6 +77,28 @@ export default function AdminFarmBoundaryReview() {
       ]);
   };
 
+  const invalidate = async (farmId: string) => {
+    const note = (notes[farmId] || '').trim();
+    if (note.length < 10) {
+      Alert.alert('Invalidation rationale required', 'Explain why the previously approved boundary must be invalidated (minimum 10 characters).');
+      return;
+    }
+    Alert.alert('Invalidate approved boundary?',
+      'This removes the farm’s verified status and requires fresh GPS evidence and a new Ministry review. Existing traceability batches referencing this farm will block invalidation.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'INVALIDATE', style: 'destructive', onPress: async () => {
+          setActing(farmId);
+          const { data, error } = await supabase.rpc('admin_invalidate_farm_boundary', { p_farm_id: farmId, p_notes: note });
+          setActing(null);
+          if (error) { Alert.alert('Invalidation blocked', error.message); return; }
+          if (!data?.ok || data.status !== 'invalidated') { Alert.alert('Invalidation failed', 'The database did not confirm invalidation.'); return; }
+          setNotes(prev => ({ ...prev, [farmId]: '' }));
+          await load();
+          Alert.alert('Boundary invalidated', 'The previous approval is revoked. Fresh GPS evidence and Ministry review are required before this farm can be used as a verified origin.');
+        } },
+      ]);
+  };
   if (authLoading || (user && role == null)) return <View style={styles.blocked}><ActivityIndicator color={palette.neon} /><Text style={styles.meta}>Loading account permissions…</Text></View>;
   if (!isAdmin) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Access denied</Text></View>;
 
@@ -88,7 +110,7 @@ export default function AdminFarmBoundaryReview() {
         <Text style={styles.sub}>Independent Ministry review · geospatial evidence</Text>
       </View>
       <View style={styles.tabs}>
-        {(['pending','approved','rejected','all'] as Tab[]).map(t => (
+        {(['pending','approved','rejected','invalidated','all'] as Tab[]).map(t => (
           <Pressable key={t} onPress={() => setTab(t)} style={[styles.tab, tab === t && styles.tabActive]}>
             <Text style={[styles.tabText, tab === t && { color: '#000' }]}>{t.toUpperCase()}</Text>
           </Pressable>
@@ -155,6 +177,15 @@ export default function AdminFarmBoundaryReview() {
                       <Text style={styles.actionLight}>REJECT</Text>
                     </Pressable>
                   </View>
+                </>
+              ) : null}
+              {r.status === 'approved' ? (
+                <>
+                  <TextInput value={notes[r.farm_id] || ''} onChangeText={v => setNotes(prev => ({ ...prev, [r.farm_id]: v }))}
+                    placeholder="Reason for invalidation (minimum 10 characters)" placeholderTextColor="#777" multiline style={styles.input} />
+                  <Pressable disabled={acting === r.farm_id} onPress={() => invalidate(r.farm_id)} style={[styles.action, styles.reject, { marginTop: 8 }]} >
+                    {acting === r.farm_id ? <ActivityIndicator color="#fff" /> : <Text style={styles.actionLight}>INVALIDATE APPROVED BOUNDARY</Text>}
+                  </Pressable>
                 </>
               ) : null}
             </View>
