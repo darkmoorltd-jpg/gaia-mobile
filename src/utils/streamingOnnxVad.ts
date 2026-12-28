@@ -17,12 +17,22 @@ export interface StreamingVadManifest {
   outputs: { probability: string; nextState: string };
 }
 
+export interface StreamingVadBenchmark {
+  framesRequested: number;
+  framesCompleted: number;
+  elapsedMs: number;
+  inferenceMsP50: number | null;
+  inferenceMsP95: number | null;
+  realTimeFactor: number | null;
+}
+
 export interface StreamingVadDiagnostics {
   ready: boolean;
   modelId: string;
   framesProcessed: number;
   framesDropped: number;
   inferenceMsLast: number | null;
+  inferenceMsP50: number | null;
   inferenceMsP95: number | null;
   queuedFrames: number;
   unavailableReason: string | null;
@@ -282,6 +292,38 @@ export class StreamingOnnxVad {
     this.context.fill(0);
   }
 
+  /**
+   * Run a sequential inference benchmark against caller-supplied 32 ms frames.
+   * This measures runtime throughput only; it does not measure speech accuracy.
+   */
+  async benchmarkFrames(frames: Float32Array[]): Promise<StreamingVadBenchmark> {
+    if (!this.session) throw new Error(this.unavailableReason || 'VAD model is not ready');
+    const started = Date.now();
+    const completedLatencies: number[] = [];
+    let completed = 0;
+    for (const frame of frames) {
+      const before = Date.now();
+      const probability = await this.pushFrame(frame);
+      if (probability !== null) {
+        completed += 1;
+        completedLatencies.push(Date.now() - before);
+      }
+    }
+    const elapsedMs = Date.now() - started;
+    const sorted = completedLatencies.sort((a, b) => a - b);
+    const percentile = (fraction: number) => sorted.length
+      ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * fraction) - 1)]
+      : null;
+    return {
+      framesRequested: frames.length,
+      framesCompleted: completed,
+      elapsedMs,
+      inferenceMsP50: percentile(0.5),
+      inferenceMsP95: percentile(0.95),
+      realTimeFactor: completed ? elapsedMs / (completed * 32) : null,
+    };
+  }
+
   /** Queue a stream reset after all earlier frames, preserving frame order. */
   resetStream(): Promise<void> {
     this.tail = this.tail.then(() => {
@@ -305,6 +347,7 @@ export class StreamingOnnxVad {
 
   diagnostics(): StreamingVadDiagnostics {
     const sorted = [...this.latencies].sort((a, b) => a - b);
+    const p50 = sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * 0.5) - 1)] : null;
     const p95 = sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * 0.95) - 1)] : null;
     return {
       ready: this.session !== null,
@@ -312,6 +355,7 @@ export class StreamingOnnxVad {
       framesProcessed: this.processed,
       framesDropped: this.dropped,
       inferenceMsLast: this.lastLatency,
+      inferenceMsP50: p50,
       inferenceMsP95: p95,
       queuedFrames: this.queuedFrames,
       unavailableReason: this.unavailableReason,
