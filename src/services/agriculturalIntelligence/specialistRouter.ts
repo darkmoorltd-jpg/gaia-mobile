@@ -66,6 +66,14 @@ export async function runFieldIntelligence(
         reason: 'No verified video-frame adapter is registered for this specialist.',
       };
     }
+    if (domain === 'weed' && !request.cropKey) {
+      return {
+        domain,
+        specialistId: adapter.specialistId,
+        status: 'unsupported',
+        reason: 'WeedID requires a verified cultivated-crop key; CropID did not provide one for this evidence.',
+      };
+    }
 
     try {
       const observation = await adapter.identify(request);
