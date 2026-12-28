@@ -10,7 +10,7 @@
 - Device Lab can load a calibration model and reports a calibrated probability only when at least three stable delay windows are available.
 
 ## Measurement interpretation
-The raw alignment score is a waveform similarity feature, not a probability. Correlation alone cannot distinguish echo from speech that happens to resemble the playback reference. The calibrated probability is only as valid as the independently labelled calibration set, device/route coverage, and held-out validation. A calibration JSON file is not evidence that the model is production-calibrated.
+The raw alignment score is a waveform similarity feature, not a probability. Correlation work is bounded to the loudest four-second reference window to limit mobile CPU cost; local delay tracking uses overlapping time windows. Correlation alone cannot distinguish echo from speech that happens to resemble the playback reference. The calibrated probability is only as valid as the independently labelled calibration set, device/route coverage, and held-out validation. A calibration JSON file is not evidence that the model is production-calibrated.
 
 The delay estimator searches a bounded positive delay (default 0–500 ms at 16 kHz), then tracks local delay in windows. Large delay jitter can result from clock drift, route changes, dropped buffers, reverberation, or a poor reference. The current tracker reports jitter; it does not yet perform continuous asynchronous sample-rate correction or adaptive echo cancellation.
 
@@ -23,9 +23,13 @@ The delay estimator searches a bounded positive delay (default 0–500 ms at 16 
    ```bash
    npm run calibrate:echo -- annotated-echo-sessions.jsonl echo-calibration.json
    ```
-6. Load the resulting JSON into the Device Lab. Evaluate the probability on a separate held-out set and report Brier score, reliability bins, FAR/FRR, and per-device performance before using the term calibrated in product claims.
+6. Load the resulting JSON into the Device Lab. Evaluate it on a separate held-out set:
+   ```bash
+   npm run evaluate:echo -- held-out-annotated.jsonl echo-calibration.json
+   ```
+7. Review Brier score, reliability bins, FAR/FRR, and per-device performance before using the term calibrated in product claims.
 
-The CLI requires at least 10 independently labelled sessions per class. That is a minimum input guard, not a statistically sufficient production dataset.
+The training CLI requires at least 10 independently labelled sessions per class. The held-out evaluator requires at least 20 labelled sessions. These are minimum input guards, not statistically sufficient production datasets.
 
 ## Exported diagnostics
 - `echoAlignment.delaySamples`, `delayMs`, `delayJitterSamples`, `stableWindows`
