@@ -65,6 +65,8 @@ jobs:
         run: npm run test:vad-pcm
       - name: VAD labelled accuracy evaluator tests
         run: python tests/test_vad_accuracy_eval.py
+      - name: Voice route regression tests
+        run: npm run test:voice-route
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
