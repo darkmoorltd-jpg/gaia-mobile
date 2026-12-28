@@ -586,6 +586,14 @@ function Voice() {
       if (!settled) finish(null);
     });
     liveSessionRef.current = session;
+    // Cancellation may occur while the authenticated websocket is connecting.
+    // Do not start microphone capture after the caller has already abandoned this turn.
+    if (settled) {
+      session.close();
+      if (liveSessionRef.current === session) liveSessionRef.current = null;
+      try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
+      return null;
+    }
     let nativeFrameSub: { remove: () => void } | null = null;
     let nativeCaptureStarted = false;
     try {
