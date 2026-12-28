@@ -226,24 +226,26 @@ export async function recordSpecialistObservation(
     throw new Error('Specialist prediction confidence must be between 0 and 1.');
   }
 
+  if (!observation.inferenceReceipt || !observation.inferenceResult) {
+    throw new Error('A signed server inference receipt is required. Direct client observation writes are disabled.');
+  }
   const session = await requireSession();
-  const { data, error } = await supabase.from('gaia_specialist_observations').insert({
-    case_id: caseId,
-    owner_user_id: session.user.id,
-    domain: observation.domain,
-    specialist_id: observation.specialistId,
-    specialist_version: observation.specialistVersion ?? null,
-    model_provenance: observation.modelProvenance ?? {},
-    status: observation.status,
-    predictions: observation.predictions,
-    evidence_ids: observation.evidenceIds,
-    confirmation: observation.confirmation,
-    limitations: observation.limitations ?? [],
-    provider_metadata: observation.providerMetadata ?? {},
-    observed_at: observation.observedAt,
-  }).select('id,case_id,domain,specialist_id,status,observed_at').single();
-  if (error) throw error;
-  return data;
+  const response = await fetch('https://gaia-api-xuly.onrender.com/uaia/observations/ingest', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ receipt: observation.inferenceReceipt, result: observation.inferenceResult }),
+  });
+  let payload: any = {};
+  try { payload = await response.json(); } catch {}
+  if (!response.ok || payload.ok !== true || !payload.observation?.id) {
+    throw new Error(payload.detail || 'Trusted inference ingestion failed. Rerun the specialist analysis for a fresh receipt.');
+  }
+  if (payload.observation.case_id !== caseId || payload.observation.owner_user_id !== session.user.id
+    || !observation.evidenceIds.includes(payload.observation.evidence_ids?.[0])) {
+    throw new Error('Trusted ingestion returned mismatched case/evidence ownership.');
+  }
+  return { id: payload.observation.id, case_id: payload.observation.case_id, domain: payload.observation.domain,
+    specialist_id: payload.observation.specialist_id, status: payload.observation.status, observed_at: payload.observation.observed_at };
 }
 
 export async function closeFieldCase(
