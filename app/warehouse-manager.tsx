@@ -17,6 +17,7 @@ export default function WarehouseManager() {
   const styles = createStyles(palette);
 
   const [incoming, setIncoming] = useState<any[]>([]);
+  const [canInspect, setCanInspect] = useState(false);
   const [busy, setBusy] = useState(true);
 
   // Modal
@@ -39,7 +40,12 @@ export default function WarehouseManager() {
     setBusy(false);
   }, [user]);
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
+  useFocusEffect(useCallback(() => {
+    load();
+    let alive = true;
+    supabase.rpc('has_warehouse_role', { p_roles: ['warehouse_inspector','warehouse_admin','super_admin'] }).then(({ data }) => { if (alive) setCanInspect(data === true); });
+    return () => { alive = false; };
+  }, [load]));
 
   const pickSignature = async () => {
     const r = await ImagePicker.launchCameraAsync({ quality: 0.6 });
@@ -98,6 +104,7 @@ export default function WarehouseManager() {
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
+        {canInspect ? <Pressable onPress={() => router.push('/warehouse-inspection-queue' as any)} style={[styles.btn,{marginBottom:14}]}><Text style={styles.btnTxt}>🧭 INDEPENDENT INSPECTION TASKS</Text></Pressable> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={styles.title}>Incoming Deliveries</Text>
           <NotificationBell />
