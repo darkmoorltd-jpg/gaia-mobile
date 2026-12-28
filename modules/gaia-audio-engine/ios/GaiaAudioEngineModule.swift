@@ -164,7 +164,7 @@ public class GaiaAudioEngineModule: Module {
       self.timelineLock.unlock()
       self.player.scheduleBuffer(buffer)
       self.sendEvent("onRenderReferenceFrame", [
-        "data": base64, "sampleRate": Int(sampleRate), "encoding": "pcm_s16le",
+        "data": base64, "sampleRate": Int(format.sampleRate), "encoding": "pcm_s16le",
         "sequence": sampleStart, "sampleStart": sampleStart, "frameCount": count,
         "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
       ])
