@@ -15,7 +15,7 @@ An authenticated farmer can create a field case only for a `farmer_farms` row wh
 
 Capture consent is mandatory. The database issues the capture-consent timestamp and freezes farm, session, crop context and consent fields. Location is optional and is cleared unless a separate location-consent flag is true. A completed case receives a server-generated completion timestamp.
 
-Research eligibility is a separate snapshot derived server-side from the user's active `gaia_data_consent` row: both `image_research` and `research_training` must be true, the consent must not be withdrawn, and `consented_at` must exist. Operational diagnosis does not depend on research consent.
+Research eligibility is a separate snapshot derived server-side from the user's active `gaia_data_consent` row: both `image_research` and `research_training` must be true, the consent must not be withdrawn, and `consented_at` must exist. Operational diagnosis does not depend on research consent. This snapshot is an audit-time eligibility record, not a perpetual research licence. Every later curation, export or training pipeline must re-check current consent and withdrawal/deletion state before using the evidence.
 
 ### `gaia-field-evidence` private bucket
 
