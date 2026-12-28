@@ -105,7 +105,8 @@ export default function FarmTwinScreen() {
           </View>
         </View>
 
-        <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Recurring observations</Text><Text style={styles.sectionCount}>{timeline.recurringCandidates.length}</Text></View>
+        <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Recorded candidate recurrence</Text><Text style={styles.sectionCount}>{timeline.recurringCandidates.length}</Text></View>
+        <Text style={styles.muted}>This section groups candidates across recorded inspections without proving they came from the same station, crop stage or model version. Use Comparable station trends below for controlled exact-match comparisons.</Text>
         {timeline.recurringCandidates.length===0?<View style={styles.emptyCard}><Text style={styles.emptyTitle}>No recurring candidates recorded</Text><Text style={styles.muted}>A candidate appears here only when the same specialist identity is recorded across distinct field cases.</Text></View>:
           timeline.recurringCandidates.map(item=><View key={item.key} style={styles.candidateCard}>
             <View style={styles.candidateHeader}><Text style={styles.candidateName}>{item.label}</Text><Text style={styles.candidateDomain}>{titleCase(item.domain)}</Text></View>
