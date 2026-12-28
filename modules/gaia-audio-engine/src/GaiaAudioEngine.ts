@@ -85,7 +85,7 @@ export type GaiaAudioFrame = {
 };
 
 const Native = requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
-const emitter = new EventEmitter(Native as any);
+const emitter: any = new EventEmitter(Native as any);
 
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
