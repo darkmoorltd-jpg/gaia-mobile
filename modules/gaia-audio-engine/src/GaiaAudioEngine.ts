@@ -2,9 +2,46 @@ import { requireNativeModule, EventEmitter } from 'expo-modules-core';
 
 export type GaiaAecMode = 'auto' | 'platform' | 'native' | 'off';
 
+export type AecTrialMeasurement = {
+  validForErle: boolean; reason: string; sampleRate: number; alignedSamples: number;
+  delaySamples: number; delayMs: number; correlationPeak: number; peakToSidelobeDb: number;
+  rawEchoGain: number | null; residualEchoGain: number | null; erleDb: number | null;
+  rawRms: number; residualRms: number;
+  rawEchoExplainedPower: number | null; residualEchoExplainedPower: number | null;
+  measurement?: string; winnerDeclared?: false;
+};
+export type AecTrialSummary = {
+  totalTrials: number; validTrials: number; rejectedTrials: number;
+  medianErleDb: number | null; q1ErleDb: number | null; q3ErleDb: number | null;
+  medianDelayMs: number | null; medianCorrelation: number | null;
+  minimumTrialsMet: boolean; winnerDeclared: false;
+};
+function quantile(values: number[], q: number): number | null {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const position = (sorted.length - 1) * q;
+  const lower = Math.floor(position), upper = Math.ceil(position);
+  return sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);
+}
+/** Descriptive repeated-trial statistics only; this function never selects an AEC winner. */
+export function summarizeAecTrials(trials: AecTrialMeasurement[]): AecTrialSummary {
+  const valid = trials.filter(t => t.validForErle && Number.isFinite(t.erleDb));
+  const erle = valid.map(t => t.erleDb as number);
+  const delay = valid.map(t => t.delayMs).filter(Number.isFinite);
+  const correlation = valid.map(t => t.correlationPeak).filter(Number.isFinite);
+  return {
+    totalTrials: trials.length, validTrials: valid.length, rejectedTrials: trials.length - valid.length,
+    medianErleDb: quantile(erle, 0.5), q1ErleDb: quantile(erle, 0.25), q3ErleDb: quantile(erle, 0.75),
+    medianDelayMs: quantile(delay, 0.5), medianCorrelation: quantile(correlation, 0.5),
+    minimumTrialsMet: valid.length >= 5, winnerDeclared: false,
+  };
+}
+
+
 export type NativeGaiaAudioEngine = {
   getCapabilities(): Promise<Record<string, unknown>>;
   getCaptureSourceCapabilities(): Promise<Record<string, unknown>>;
+  evaluateAecTrial(referenceData: string, microphoneBeforeAecData: string, microphoneAfterAecData: string, sampleRate: number, maxDelayMs: number, farEndOnly: boolean, captureTimestampValid: boolean, renderTimestampValid: boolean, routeStable: boolean, clipped: boolean, droppedFrames: number): Promise<AecTrialMeasurement>;
   getAudioProcessingStatus(): Promise<Record<string, unknown>>;
   setAecMode(mode: GaiaAecMode): Promise<Record<string, unknown>>;
   runAecBenchmark(durationMs: number): Promise<Record<string, unknown>>;
@@ -53,6 +90,7 @@ const emitter = new EventEmitter(Native as any);
 export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
   getCaptureSourceCapabilities: () => Native.getCaptureSourceCapabilities(),
+  evaluateAecTrial: (...args: Parameters<NativeGaiaAudioEngine['evaluateAecTrial']>) => Native.evaluateAecTrial(...args),
   getAudioProcessingStatus: () => Native.getAudioProcessingStatus(),
   setAecMode: (mode: GaiaAecMode) => Native.setAecMode(mode),
   runAecBenchmark: (durationMs = 3000) => Native.runAecBenchmark(durationMs),
