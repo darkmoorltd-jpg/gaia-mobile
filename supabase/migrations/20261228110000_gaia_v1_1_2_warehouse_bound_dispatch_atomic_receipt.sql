@@ -414,7 +414,8 @@ GRANT EXECUTE ON FUNCTION public.gaia_receive_warehouse_movement(uuid,numeric,te
 
 -- Authenticated clients cannot mutate movement rows directly. All state transitions
 -- are mediated by the narrowly scoped RPCs above.
-REVOKE INSERT, UPDATE, DELETE ON public.batch_movements FROM anon, authenticated;
+REVOKE ALL ON public.batch_movements FROM anon;
+REVOKE INSERT, UPDATE, DELETE ON public.batch_movements FROM authenticated;
 GRANT SELECT ON public.batch_movements TO authenticated;
 GRANT ALL ON public.batch_movements TO service_role;
 
