@@ -41,7 +41,7 @@ function validDate(value: string): number {
 }
 function candidateKey(domain: string, specialistId: string, prediction: TwinSpecialistObservation['predictions'][number]): string {
   const identity = prediction.taxonId?.trim() || prediction.scientificName?.trim().toLowerCase()
-    || prediction.label.trim().toLowerCase().replace(/\\s+/g, ' ');
+    || prediction.label.trim().toLowerCase().replace(/\s+/g, ' ');
   return domain + '|' + specialistId + '|' + identity;
 }
 
