@@ -361,10 +361,26 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
-    AsyncFunction("evaluateAecTrial") { referenceData: String, microphoneBeforeAecData: String, microphoneAfterAecData: String,
-      sampleRate: Int, maxDelayMs: Int, farEndOnly: Boolean,
-      captureTimestampValid: Boolean, renderTimestampValid: Boolean,
-      routeStable: Boolean, clipped: Boolean, droppedFrames: Long ->
+    AsyncFunction("evaluateAecTrial") { options: Map<String, Any?> ->
+      fun stringArg(key: String): String = options[key] as? String
+        ?: throw IllegalArgumentException("Missing string argument: $key")
+      fun intArg(key: String): Int = (options[key] as? Number)?.toInt()
+        ?: throw IllegalArgumentException("Missing numeric argument: $key")
+      fun longArg(key: String): Long = (options[key] as? Number)?.toLong()
+        ?: throw IllegalArgumentException("Missing numeric argument: $key")
+      fun booleanArg(key: String): Boolean = options[key] as? Boolean
+        ?: throw IllegalArgumentException("Missing boolean argument: $key")
+      val referenceData = stringArg("referenceData")
+      val microphoneBeforeAecData = stringArg("microphoneBeforeAecData")
+      val microphoneAfterAecData = stringArg("microphoneAfterAecData")
+      val sampleRate = intArg("sampleRate")
+      val maxDelayMs = intArg("maxDelayMs")
+      val farEndOnly = booleanArg("farEndOnly")
+      val captureTimestampValid = booleanArg("captureTimestampValid")
+      val renderTimestampValid = booleanArg("renderTimestampValid")
+      val routeStable = booleanArg("routeStable")
+      val clipped = booleanArg("clipped")
+      val droppedFrames = longArg("droppedFrames")
       fun decodeTrialPcm(value: String): ShortArray {
         val bytes = Base64.decode(value, Base64.DEFAULT)
         require(bytes.size >= 1024 && bytes.size % 2 == 0) { "Expected at least 512 PCM16LE mono samples" }
