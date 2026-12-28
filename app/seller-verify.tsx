@@ -159,6 +159,26 @@ export default function SellerVerify() {
       const idPath = idDoc ? await upload(idDoc, 'id') : existingDocs.id_document;
       const cacPath = cacCert ? await upload(cacCert, 'cac') : existingDocs.cac_certificate;
 
+      if (isCorrection) {
+        const { data: current, error: currentError } = await supabase.from('seller_verifications').select('id').eq('user_id', user!.id).single();
+        if (currentError) throw currentError;
+        const verificationIdBeforeSubmit = current.id;
+        const replacementDocs = [
+          { doc_type: 'selfie_with_id', file_path: selfiePath, changed: !!selfie },
+          { doc_type: 'id_document', file_path: idPath, changed: !!idDoc },
+          { doc_type: 'cac_certificate', file_path: cacPath, changed: !!cacCert },
+        ];
+        for (const d of replacementDocs) {
+          if (!d.changed || !d.file_path) continue;
+          const { data: prior, error: lookupError } = await supabase.from('seller_documents').select('id').eq('verification_id', verificationIdBeforeSubmit).eq('doc_type', d.doc_type).maybeSingle();
+          if (lookupError) throw lookupError;
+          const write = prior?.id
+            ? await supabase.from('seller_documents').update({ file_path: d.file_path }).eq('id', prior.id)
+            : await supabase.from('seller_documents').insert({ user_id: user!.id, verification_id: verificationIdBeforeSubmit, doc_type: d.doc_type, file_path: d.file_path });
+          if (write.error) throw write.error;
+        }
+      }
+
       const { data, error } = await supabase.rpc('submit_seller_verification', {
         p_legal_name: legalName.trim(),
         p_date_of_birth: dob,
@@ -182,14 +202,14 @@ export default function SellerVerify() {
         { doc_type: 'id_document', file_path: idPath },
         { doc_type: 'cac_certificate', file_path: cacPath },
       ];
-      for (const d of docs) {
-        if (!d.file_path) continue;
-        const { data: prior, error: lookupError } = await supabase.from('seller_documents').select('id').eq('verification_id', verificationId).eq('doc_type', d.doc_type).maybeSingle();
-        if (lookupError) throw lookupError;
-        const write = prior?.id
-          ? await supabase.from('seller_documents').update({ file_path: d.file_path }).eq('id', prior.id)
-          : await supabase.from('seller_documents').insert({ user_id: user!.id, verification_id: verificationId, doc_type: d.doc_type, file_path: d.file_path });
-        if (write.error) throw write.error;
+      if (!isCorrection) {
+        for (const d of docs) {
+          if (!d.file_path) continue;
+          const { error: writeError } = await supabase.from('seller_documents').insert({
+            user_id: user!.id, verification_id: verificationId, doc_type: d.doc_type, file_path: d.file_path,
+          });
+          if (writeError) throw writeError;
+        }
       }
 
       Alert.alert('Submitted', 'Admin will review within 1-2 business days.', [
