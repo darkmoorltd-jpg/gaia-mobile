@@ -176,7 +176,7 @@ class GaiaAudioEngineModule : Module() {
     AsyncFunction("runAecBenchmark") { durationMs: Int ->
       require(durationMs in 500..10000) { "Benchmark duration must be between 500 and 10000 ms" }
       val sampleRate = 16000
-      val totalSamples = (sampleRate.toLong() * durationMs / 1000L).toInt()
+      val totalSamples = ((sampleRate.toLong() * durationMs / 1000L) / 128L * 128L).toInt()
       val benchmarkAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
       var rng = 0x13579BDF
       fun nextNoise(): Double {
@@ -192,7 +192,6 @@ class GaiaAudioEngineModule : Module() {
         val echo = 0.62 * tap(96) + 0.21 * tap(137) - 0.11 * tap(211)
         (echo + nextNoise()).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
       }
-      val residual = ShortArray(totalSamples)
       var inputEnergy = 0.0
       var outputEnergy = 0.0
       val startedNs = System.nanoTime()
@@ -208,7 +207,6 @@ class GaiaAudioEngineModule : Module() {
           val output = outBlock[i].toDouble()
           inputEnergy += input * input
           outputEnergy += output * output
-          residual[offset + i] = outBlock[i]
         }
         offset += count
       }
