@@ -128,7 +128,7 @@ function observation(
     providerMetadata?: SpecialistObservation['providerMetadata'];
     cropName?: string | null;
     inferenceReceipt?: string | null;
-    inferenceResult?: Record<string, unknown> | null;
+    inferenceResult?: string | null;
   } = {},
 ): SpecialistObservation {
   return {
@@ -238,7 +238,7 @@ export const cropIdAdapter: FieldSpecialistAdapter = {
       {
         modelProvenance: readModelProvenance(body.model_provenance),
         inferenceReceipt: typeof body.inference_receipt === 'string' ? body.inference_receipt : null,
-        inferenceResult: Object.fromEntries(Object.entries(body).filter(([key]) => key !== 'inference_receipt')),
+        inferenceResult: typeof body.inference_result_canonical === 'string' ? body.inference_result_canonical : null,
         limitations: identified ? [] : [
           'The botanical candidate is not yet a high-confidence canonical crop match.',
           'Confirm the crop identity in the field before using it as farm inventory.',
