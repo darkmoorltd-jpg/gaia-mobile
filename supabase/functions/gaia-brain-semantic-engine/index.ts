@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MODEL_ID = "Supabase/gte-small@supabase-edge-v1";
+const ENGINE_VERSION = "gaia-brain-hybrid-v6";
 const MODEL = new Supabase.ai.Session("gte-small");
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -109,6 +110,28 @@ Deno.serve(async (req: Request) => {
       console.error("hybrid_scientific_search_failed", error.message);
       return json({ error: "scientific_search_failed" }, 500);
     }
+    let calibrationProfile: any = null;
+    if (domain) {
+      const { data: profile, error: profileError } = await supabase.schema("gaia_intelligence")
+        .from("gaia_retrieval_calibration_profiles")
+        .select("id,calibration_bins,method")
+        .eq("domain", domain).eq("engine_version", ENGINE_VERSION)
+        .eq("embedding_model", MODEL_ID).eq("status", "active").maybeSingle();
+      if (profileError) console.error("retrieval_calibration_profile_load_failed", profileError.message);
+      else calibrationProfile = profile;
+    }
+    const calibratedResults = (data ?? []).map((row: any) => {
+      const score = Number(row.semantic_similarity);
+      if (!calibrationProfile || !Number.isFinite(score) || score < 0 || score > 1 || !Array.isArray(calibrationProfile.calibration_bins) || !calibrationProfile.calibration_bins.length) return row;
+      const binIndex = Math.min(9, Math.max(0, Math.floor(score * 10)));
+      let bin = calibrationProfile.calibration_bins.find((x: any) => Number(x.bin_index) === binIndex);
+      if (!bin) bin = calibrationProfile.calibration_bins.reduce((best: any, current: any) =>
+        Math.abs(Number(current.mean_score) - score) < Math.abs(Number(best.mean_score) - score) ? current : best);
+      const probability = Number(bin.calibrated_probability);
+      return Number.isFinite(probability)
+        ? { ...row, calibrated_relevance_probability: Math.min(1, Math.max(0, probability)), calibration_profile_id: calibrationProfile.id }
+        : row;
+    });
     const fingerprint = await sha256(query.toLowerCase().replace(/\s+/g, " ").trim());
     if (Array.isArray(data) && data.length) {
       const events = data.slice(0, 20).map((row: any) => ({
@@ -119,7 +142,7 @@ Deno.serve(async (req: Request) => {
       const { error: traceError } = await supabase.schema("gaia_intelligence").from("gaia_brain_trace_events").insert(events);
       if (traceError) console.error("retrieval_trace_insert_failed", traceError.message);
     }
-    return json({ ok: true, action, model: MODEL_ID, language: "English only", retrieval: "hybrid_rrf", count: data?.length ?? 0, results: data ?? [] });
+    return json({ ok: true, action, model: MODEL_ID, engine_version: ENGINE_VERSION, language: "English only", retrieval: "hybrid_rrf", calibration: calibrationProfile ? { applied: true, profile_id: calibrationProfile.id, method: calibrationProfile.method } : { applied: false }, count: calibratedResults.length, results: calibratedResults });
   } catch (error) {
     console.error("semantic_search_embedding_failed", error instanceof Error ? error.message : "unknown");
     return json({ error: "query_embedding_failed" }, 500);
