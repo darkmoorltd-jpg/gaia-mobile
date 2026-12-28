@@ -327,7 +327,7 @@ function Voice() {
 
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
-    ios: { ...(RecordingPresets.HIGH_QUALITY.ios || {}), isMeteringEnabled: true },
+    isMeteringEnabled: true,
   });
   const activeRef = useRef(false);
   const duplexControllerRef = useRef(new DuplexConversationController());
@@ -852,7 +852,7 @@ function Voice() {
           try {
             const pcm = toByteArray(frame.data);
             if (pcm.byteLength) {
-              const raw = pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength);
+              const raw = new ArrayBuffer(pcm.byteLength);\n              new Uint8Array(raw).set(pcm);
               const normalized = normalizePcm16(raw, Number(frame.sampleRate) || 16000, 16000);
               if (normalized.byteLength) {
                 current.sendPcm(normalized);
