@@ -33,8 +33,8 @@ export default function WarehouseInspectionScreen() {
       if(!alive)return;
       setAllowed(!roleError && roleData===true);
       if(roleData===true){
-        const {data}=await supabase.from('warehouse_companies').select('id,owner_id,company_name,address,head_office_lat,head_office_lon,state').eq('id',companyId).maybeSingle();
-        if(alive)setCompany(data);
+        const {data,error}=await supabase.rpc('warehouse_inspector_get_assigned_company',{p_company_id:companyId});
+        if(alive)setCompany(!error?data:null);
       }
     })();
     return ()=>{alive=false;};
