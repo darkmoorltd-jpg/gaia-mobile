@@ -11,7 +11,8 @@
     "start:go": "expo start --go",
     "start:dev-client": "expo start --dev-client",
     "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts tests/echoCalibrationCli.test.mts",
-    "calibrate:echo": "node scripts/calibrate-echo-probability.mjs"
+    "calibrate:echo": "node scripts/calibrate-echo-probability.mjs",
+    "evaluate:echo": "node scripts/evaluate-echo-calibration.mjs"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
