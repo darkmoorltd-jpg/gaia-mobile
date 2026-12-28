@@ -43,7 +43,15 @@ test('withholds station matching for missing, weak, ambiguous and off-station GP
   assert.ok(plan);
   assert.equal(matchPointToSamplingStation(plan,null).status,'unlocated');
   assert.equal(matchPointToSamplingStation(plan,gps(0.0015,0.0015,22)).status,'weak_gps');
-  assert.equal(matchPointToSamplingStation(plan,gps(0.0045,0.0045,4)).status,'off_station');
+  assert.equal(matchPointToSamplingStation(plan,gps(0.0045,0.0055,4)).status,'off_station');
+});
+
+test('withholds a station match when GPS uncertainty cannot distinguish close stations',()=>{
+  const small={type:'Polygon',coordinates:[[[0,0],[0.0006,0],[0.0006,0.0006],[0,0.0006],[0,0]]]};
+  const plan=createFarmSamplingPlan(small,'verified');
+  assert.ok(plan);
+  const result=matchPointToSamplingStation(plan,gps(0.0001,0.0003,10));
+  assert.equal(result.status,'ambiguous');
 });
 
 test('does not claim comparability after a farm boundary changes',()=>{
