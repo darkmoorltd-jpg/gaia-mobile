@@ -57,6 +57,8 @@ class GaiaAudioEngineModule : Module() {
   private val playbackSamples = AtomicLong(0)
   private val captureClockProbe = HardwareClockRateProbe()
   private val renderClockProbe = HardwareClockRateProbe()
+  private val referenceDriftController = ReferenceDriftController()
+  private val referenceResampler = AdaptivePcm16Resampler()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
@@ -115,12 +117,15 @@ class GaiaAudioEngineModule : Module() {
         renderTs.framePosition, renderTs.nanoTime, playbackSampleRate
       ) else null
       val relativeDriftPpm = if (captureRatePpm != null && renderRatePpm != null) renderRatePpm - captureRatePpm else null
+      val appliedReferencePpm = referenceDriftController.update(relativeDriftPpm)
       mapOf(
         "platform" to "android",
         "captureClockRatePpm" to captureRatePpm,
         "renderClockRatePpm" to renderRatePpm,
         "relativeClockDriftPpm" to relativeDriftPpm,
         "clockRateEstimateValid" to (captureRatePpm != null && renderRatePpm != null),
+        "referenceResamplerAppliedPpm" to appliedReferencePpm,
+        "referenceDriftControllerLocked" to referenceDriftController.isLocked(),
         "captureValid" to captureValid,
         "captureFramePosition" to if (captureValid) captureTs.framePosition else -1L,
         "captureTimeNs" to if (captureValid) captureTs.nanoTime else -1L,
@@ -131,6 +136,58 @@ class GaiaAudioEngineModule : Module() {
         "renderSampleRate" to playbackSampleRate,
         "captureTimestampSource" to "AudioRecord.getTimestamp_MONOTONIC",
         "renderTimestampSource" to "AudioTrack.getTimestamp"
+      )
+    }
+
+    AsyncFunction("getReferenceAlignmentStatus") {
+      mapOf(
+        "controllerLocked" to referenceDriftController.isLocked(),
+        "appliedDriftPpm" to referenceDriftController.currentPpm(),
+        "resampler" to "linear_pcm16_mono_worker_thread",
+        "delayEstimator" to "normalized_cross_correlation_diagnostic_only",
+        "maxResamplerCorrectionPpm" to 1000.0,
+        "maxSlewPpmPerCall" to 5.0
+      )
+    }
+
+    AsyncFunction("resampleReferencePcm") { data: String ->
+      val bytes = Base64.decode(data, Base64.DEFAULT)
+      require(bytes.isNotEmpty() && bytes.size % 2 == 0) { "Expected PCM16LE mono data" }
+      val samples = ShortArray(bytes.size / 2) { i ->
+        (((bytes[i * 2 + 1].toInt() shl 8) or (bytes[i * 2].toInt() and 0xff))).toShort()
+      }
+      val output = referenceResampler.process(samples, referenceDriftController.currentPpm())
+      val outputBytes = ByteArray(output.size * 2)
+      for (i in output.indices) {
+        outputBytes[i * 2] = (output[i].toInt() and 0xff).toByte()
+        outputBytes[i * 2 + 1] = ((output[i].toInt() shr 8) and 0xff).toByte()
+      }
+      mapOf(
+        "data" to Base64.encodeToString(outputBytes, Base64.NO_WRAP),
+        "inputFrames" to samples.size,
+        "outputFrames" to output.size,
+        "appliedDriftPpm" to referenceDriftController.currentPpm()
+      )
+    }
+
+    AsyncFunction("estimateReferenceDelay") { referenceData: String, capturedData: String, sampleRate: Int ->
+      require(sampleRate in 8000..48000) { "Unsupported sample rate" }
+      fun decodePcm(value: String): ShortArray {
+        val bytes = Base64.decode(value, Base64.DEFAULT)
+        require(bytes.size >= 256 && bytes.size % 2 == 0) { "Expected at least 128 PCM16LE samples" }
+        return ShortArray(bytes.size / 2) { i ->
+          (((bytes[i * 2 + 1].toInt() shl 8) or (bytes[i * 2].toInt() and 0xff))).toShort()
+        }
+      }
+      val estimate = AcousticDelayEstimator.estimate(
+        decodePcm(referenceData), decodePcm(capturedData), sampleRate
+      )
+      mapOf(
+        "valid" to estimate.valid,
+        "delaySamples" to estimate.delaySamples,
+        "delayMs" to estimate.delayMs,
+        "correlationPeak" to estimate.peak,
+        "diagnosticOnly" to true
       )
     }
 
