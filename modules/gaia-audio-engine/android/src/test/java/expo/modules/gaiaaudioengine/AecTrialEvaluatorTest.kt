@@ -62,4 +62,22 @@ class AecTrialEvaluatorTest {
     assertFalse(routeChanged.validForErle)
     assertEquals("audio_route_changed", routeChanged.reason)
   }
+  @Test
+  fun rejectsPeriodicStimulusWithAmbiguousCorrelationPeak() {
+    val sampleRate = 16000
+    val reference = ShortArray(4096) { i ->
+      (kotlin.math.sin(2.0 * Math.PI * 1000.0 * i / sampleRate) * 9000).toInt().toShort()
+    }
+    val before = ShortArray(4096) { i ->
+      if (i >= 80) (reference[i - 80] * 0.5).toInt().toShort() else 0
+    }
+    val after = ShortArray(4096) { i ->
+      if (i >= 80) (reference[i - 80] * 0.05).toInt().toShort() else 0
+    }
+    val result = AecTrialEvaluator.evaluate(reference, before, after, sampleRate, 100,
+      true, true, true, true, false, 0)
+    assertFalse(result.validForErle)
+    assertEquals("reference_alignment_peak_is_ambiguous", result.reason)
+  }
+
 }
