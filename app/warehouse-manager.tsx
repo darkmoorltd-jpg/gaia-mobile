@@ -159,7 +159,7 @@ export default function WarehouseManager() {
             <Text style={styles.meta}>Driver entered: {job.quantity_kg}kg</Text>
             <Text style={styles.meta}>Driver: {job.driver_profiles?.user_profiles?.first_name} ({job.driver_profiles?.license_number})</Text>
 
-            <Pressable onPress={() => { setSelectedJob(job); setReceiptIdempotencyKey(`${job.id}:${user?.id}:${Date.now()}`); setFinalWeight(String(job.quantity_kg || '')); setShowModal(true); }} style={[styles.btn, { marginTop: 16 }]}>
+            <Pressable onPress={() => { setSelectedJob(job); setReceiptIdempotencyKey(`${job.id}:${user?.id}:${Date.now()}`); setFinalWeight(String(job.quantity_kg || '')); setVarianceReason(''); setVarianceEvidence(null); setShowModal(true); }} style={[styles.btn, { marginTop: 16 }]}>
               <Text style={styles.btnTxt}>📝 CONFIRM RECEIPT</Text>
             </Pressable>
           </View>
