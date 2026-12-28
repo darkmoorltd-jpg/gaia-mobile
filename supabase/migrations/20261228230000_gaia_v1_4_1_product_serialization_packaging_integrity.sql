@@ -103,8 +103,13 @@ BEGIN
   WHERE packaged_by_partner_id = v_partner.id
     AND packaging_idempotency_key = p_idempotency_key;
   IF FOUND THEN
-    IF v_existing.batch_id <> p_batch_id OR v_existing.unit_code <> trim(p_unit_code)
-       OR v_existing.net_weight_kg <> p_net_weight_kg THEN
+    IF v_existing.batch_id IS DISTINCT FROM p_batch_id
+       OR v_existing.unit_code IS DISTINCT FROM trim(p_unit_code)
+       OR v_existing.product_name IS DISTINCT FROM trim(p_product_name)
+       OR v_existing.sku IS DISTINCT FROM nullif(trim(p_sku), '')
+       OR v_existing.quantity IS DISTINCT FROM p_quantity
+       OR v_existing.unit_of_measure IS DISTINCT FROM trim(p_unit_of_measure)
+       OR v_existing.net_weight_kg IS DISTINCT FROM p_net_weight_kg THEN
       RAISE EXCEPTION 'Idempotency key was already used with a different packaging payload';
     END IF;
     RETURN jsonb_build_object('ok', true, 'idempotent', true,
