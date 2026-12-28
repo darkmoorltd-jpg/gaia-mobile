@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-const ENGINE = "gaia-answer-intake-v12";
+const ENGINE = "gaia-answer-intake-v13";
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
@@ -90,22 +90,35 @@ Deno.serve(async (req: Request) => {
   const { data: releases, error: releaseError } = await admin.schema("gaia_intelligence")
     .from("gaia_brain_knowledge_releases").select("id")
     .eq("farmer_guidance_eligible", true).is("retired_at", null).limit(500);
-  if (!releaseError && releases) eligibleReleaseIds = releases.map((r: any) => r.id);
+  if (releaseError) {
+    console.error("answer_evidence_release_lookup_failed", releaseError.message);
+    return json({ error: "answer_evidence_lookup_unavailable", fail_closed: true }, 503);
+  }
+  if (releases) eligibleReleaseIds = releases.map((r: any) => r.id);
   let eligibleReleaseCount = 0;
   if (eligibleReleaseIds.length && domain !== "general") {
     const { data: chunks, error: chunkError } = await admin.schema("gaia_intelligence")
       .from("gaia_brain_knowledge_chunks").select("knowledge_release_id")
       .eq("farmer_guidance_eligible", true).eq("claim_domain", domain)
       .in("knowledge_release_id", eligibleReleaseIds).limit(1000);
-    if (!chunkError && chunks) eligibleReleaseCount = new Set(chunks.map((x: any) => x.knowledge_release_id)).size;
+    if (chunkError) {
+      console.error("answer_evidence_chunk_lookup_failed", chunkError.message);
+      return json({ error: "answer_evidence_lookup_unavailable", fail_closed: true }, 503);
+    }
+    if (chunks) eligibleReleaseCount = new Set(chunks.map((x: any) => x.knowledge_release_id)).size;
   }
-  const hold = risk === "high" || risk === "critical";
-  const gateAction = hold ? "hold_for_expert_review" : "allow_unverified_draft";
-  const gateReason = hold
+  const expertHold = risk === "high" || risk === "critical";
+  const evidenceHold = risk === "moderate" && eligibleReleaseCount === 0;
+  const gateAction = expertHold ? "hold_for_expert_review"
+    : evidenceHold ? "hold_for_evidence_review"
+    : "allow_unverified_draft";
+  const gateReason = expertHold
     ? "High-risk or critical advice is withheld pending independent expert review; the generated draft is retained only in the restricted intake record."
-    : eligibleReleaseCount > 0
-      ? "The answer may be shown only as unverified information. Eligible knowledge exists in this domain, but no claim-level support check has been performed."
-      : "No active farmer-guidance-eligible knowledge release was found for this domain. The answer is explicitly unverified and must not be presented as evidence-backed guidance.";
+    : evidenceHold
+      ? "Actionable guidance is withheld because no active farmer-guidance-eligible knowledge release was found for the classified domain."
+      : eligibleReleaseCount > 0
+        ? "The answer may be shown only as unverified information. Eligible knowledge exists in this domain, but no claim-level support check has been performed."
+        : "This general-information answer is explicitly unverified; no eligible domain knowledge was identified.";
   const candidates = extractCandidates(answer);
   const sessionId = typeof body.session_id === "string" ? body.session_id.slice(0, 128) : null;
   const messageId = typeof body.message_id === "string" ? body.message_id.slice(0, 128) : null;
@@ -124,6 +137,8 @@ Deno.serve(async (req: Request) => {
     ok: true, intake_id: event.id, created_at: event.created_at, expires_at: event.expires_at,
     domain, risk_level: risk, risk_signals: signals, candidate_claims: candidates,
     eligible_release_count: eligibleReleaseCount, gate_action: gateAction, gate_reason: gateReason,
-    verification_status: "not_verified", processing_version: ENGINE,
+    verification_status: "not_verified",
+    evidence_gate: eligibleReleaseCount > 0 ? "domain_knowledge_available_not_claim_verified" : "no_eligible_domain_knowledge",
+    processing_version: ENGINE,
   });
 });
