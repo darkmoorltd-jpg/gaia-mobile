@@ -52,6 +52,7 @@ export default function VideoScanScreen() {
   const [loadingFarms, setLoadingFarms] = useState(true);
   const [captureConsent, setCaptureConsent] = useState(false);
   const [locationConsent, setLocationConsent] = useState(false);
+  const [captureFocus, setCaptureFocus] = useState<'vegetation' | 'soil_surface'>('vegetation');
   const [scanning, setScanning] = useState(false);
   const [cameraEnabled, setCameraEnabled] = useState(false);
   const [preparing, setPreparing] = useState(false);
@@ -243,6 +244,7 @@ export default function VideoScanScreen() {
               imageUri: frame.value.uri,
               farmId,
               sessionId: created.session_id,
+              focus: captureFocus,
               evidence: {
                 id: evidenceId,
                 modality: 'video_frame',
@@ -342,7 +344,22 @@ export default function VideoScanScreen() {
           <Text style={styles.note}>Camera permission is requested by your device when you start. GPS permission is requested only if you enable the separate location option.</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>3. Capture</Text>
+        <Text style={styles.sectionTitle}>3. Evidence focus</Text>
+        <View style={styles.focusRow}>
+          <Pressable disabled={scanning || preparing} onPress={() => setCaptureFocus('vegetation')}
+            style={[styles.focusButton, captureFocus === 'vegetation' && styles.focusSelected]}>
+            <Text style={styles.focusText}>Crops / weeds / pests</Text>
+          </Pressable>
+          <Pressable disabled={scanning || preparing} onPress={() => setCaptureFocus('soil_surface')}
+            style={[styles.focusButton, captureFocus === 'soil_surface' && styles.focusSelected]}>
+            <Text style={styles.focusText}>Soil surface</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.note}>
+          SoilID runs only on soil-surface frames. Plant frames are routed to CropID, WeedID and PestID. SoilID does not measure laboratory soil properties.
+        </Text>
+
+        <Text style={styles.sectionTitle}>4. Capture</Text>
         {cameraEnabled || cameraPermission?.granted ? (
           <View style={styles.cameraWrap}>
             <CameraView ref={cameraRef} style={styles.camera} facing="back" />
@@ -371,6 +388,11 @@ export default function VideoScanScreen() {
                 <Text style={item.status === 'persisted' ? styles.resultStatus : styles.resultWarning}>
                   {item.status.toUpperCase()}
                 </Text>
+                {!!item.predictions?.length && (
+                  <Text style={styles.resultMessage}>
+                    {item.predictions.map((prediction) => `${prediction.label} (${Math.round(prediction.confidence * 100)}%)`).join(' · ')}
+                  </Text>
+                )}
                 {!!item.message && <Text style={styles.resultMessage}>{item.message}</Text>}
               </View>
             ))}
@@ -424,6 +446,10 @@ function createStyles(p: Palette) {
     stat: { flex: 1, padding: 12, backgroundColor: p.surface, borderRadius: 12, alignItems: 'center' },
     statValue: { color: p.neon, fontSize: 22, fontWeight: '900' },
     quality: { color: p.textMuted, fontSize: 12, lineHeight: 18, marginTop: 10 },
+    focusRow: { flexDirection: 'row', gap: 8 },
+    focusButton: { flex: 1, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
+    focusSelected: { borderColor: p.neon, backgroundColor: p.neonSoft },
+    focusText: { color: p.text, fontSize: 12, fontWeight: '800', textAlign: 'center' },
     resultsCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14, marginTop: 12 },
     resultsTitle: { color: p.neon, fontSize: 11, fontWeight: '900', letterSpacing: 1, marginBottom: 8 },
     resultRow: { borderTopWidth: 1, borderTopColor: p.border, paddingVertical: 8 },
