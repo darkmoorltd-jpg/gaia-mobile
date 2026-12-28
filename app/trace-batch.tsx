@@ -24,6 +24,7 @@ type PublicTrace = {
     quality_grade?: string | null;
     farm_boundary_approved?: boolean;
   };
+  lifecycle?: Array<{ status: string; occurred_at: string }>;
   events?: Array<{
     event_type: string;
     occurred_at: string;
@@ -109,7 +110,7 @@ export default function TraceBatch() {
           <View style={styles.resultBox}>
             <Text style={styles.badge}>PUBLIC TRACE RECORD · NOT AN AUTHENTICITY CERTIFICATE</Text>
             <Text style={styles.batchCode}>{product.product_name || source.crop_name || 'Agricultural product'}</Text>
-            <Text style={styles.cropName}>{product.quantity ?? '—'} {product.unit_of_measure || 'units'} · {product.status || 'status unavailable'}</Text>
+            <Text style={styles.cropName}>{product.quantity ?? '—'} {product.unit_of_measure || 'units'} · {product.status || 'status unavailable'}{product.net_weight_kg != null ? ` · ${Number(product.net_weight_kg).toLocaleString()} kg net` : ''}</Text>
 
             <Text style={styles.sectionLabel}>SOURCE BATCH</Text>
             <Text style={styles.detail}>Batch: {source.batch_code || 'Not recorded'}</Text>
@@ -119,6 +120,17 @@ export default function TraceBatch() {
             <Text style={styles.detail}>Farm boundary: {source.farm_boundary_approved ? 'Ministry-approved record linked' : 'Not verified in the farm register'}</Text>
             {product.packed_at ? <Text style={styles.detail}>Packed: {new Date(product.packed_at).toLocaleString()}</Text> : null}
             {product.sold_at ? <Text style={styles.detail}>Sold: {new Date(product.sold_at).toLocaleString()}</Text> : null}
+
+            <Text style={styles.sectionLabel}>PRODUCT LIFECYCLE</Text>
+            {(result.lifecycle || []).length ? (result.lifecycle || []).map((event, index) => (
+              <View key={`lifecycle-${index}`} style={styles.timelineRow}>
+                <View style={styles.dot} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.eventType}>{String(event.status || 'STATUS').replace(/_/g, ' ').toUpperCase()}</Text>
+                  <Text style={styles.eventDate}>{event.occurred_at ? new Date(event.occurred_at).toLocaleString() : 'Time not recorded'}</Text>
+                </View>
+              </View>
+            )) : <Text style={styles.detail}>No subsequent product lifecycle changes have been recorded.</Text>}
 
             <Text style={styles.sectionLabel}>PUBLIC CUSTODY EVENTS</Text>
             {(result.events || []).length ? (result.events || []).map((event, index) => (
