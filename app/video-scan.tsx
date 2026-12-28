@@ -433,7 +433,7 @@ export default function VideoScanScreen() {
             ].map(([value, label]) => (
               <Pressable key={value} disabled={scanning || preparing}
                 onPress={() => setSelectedGrowthStage(value)}
-                style={[styles.focusButton, selectedGrowthStage === value && styles.focusSelected]}>
+                style={[styles.focusButton, { flex: 0, width: '48%' }, selectedGrowthStage === value && styles.focusSelected]}>
                 <Text style={styles.focusText}>{label}</Text>
               </Pressable>
             ))}
