@@ -242,6 +242,11 @@ export class StreamingOnnxVad {
     if (frame.length !== MODEL.frameSamples) {
       return Promise.reject(new Error('Expected exactly 512 mono float32 samples at 16 kHz'));
     }
+    for (let i = 0; i < frame.length; i++) {
+      if (!Number.isFinite(frame[i]) || frame[i] < -1.001 || frame[i] > 1.001) {
+        return Promise.reject(new Error('VAD frame contains invalid or unnormalized audio samples'));
+      }
+    }
     if (this.queuedFrames >= 2) {
       this.dropped += 1;
       // Insert a state-reset barrier after already accepted frames. This keeps
@@ -280,8 +285,12 @@ export class StreamingOnnxVad {
         const probabilityTensor = output[MODEL.outputs.probability];
         const nextStateTensor = output[MODEL.outputs.nextState];
         if (!probabilityTensor || !nextStateTensor || !(probabilityTensor.data instanceof Float32Array) ||
-            !(nextStateTensor.data instanceof Float32Array) || probabilityTensor.data.length < 1 ||
-            nextStateTensor.data.length !== this.recurrentState.length) {
+            !(nextStateTensor.data instanceof Float32Array) || probabilityTensor.data.length !== 1 ||
+            nextStateTensor.data.length !== this.recurrentState.length ||
+            probabilityTensor.dims.length !== 2 || probabilityTensor.dims[0] !== 1 || probabilityTensor.dims[1] !== 1 ||
+            nextStateTensor.dims.length !== 3 || nextStateTensor.dims[0] !== 2 ||
+            nextStateTensor.dims[1] !== 1 || nextStateTensor.dims[2] !== 128 ||
+            !nextStateTensor.data.every(Number.isFinite)) {
           throw new Error('ONNX VAD returned an invalid output tensor contract');
         }
 
