@@ -33,8 +33,9 @@ test('rotation keeps old artifacts decryptable while new encryption uses the new
 });
 
 test('retiring a key makes its artifact fail closed; retained-key recovery succeeds', async () => {
+  const oldOnly = await loadEncryptionKeyRing(ringConfig('key-a', { 'key-a': keyA }));
+  const artifact = await encryptPayload(bytes('recover-me'), oldOnly);
   const withBoth = await loadEncryptionKeyRing(ringConfig('key-b', { 'key-a': keyA, 'key-b': keyB }));
-  const artifact = await encryptPayload(bytes('recover-me'), withBoth);
   const retired = await loadEncryptionKeyRing(ringConfig('key-b', { 'key-b': keyB }));
   await assert.rejects(decryptPayload(artifact.ciphertext, artifact.iv, artifact.keyId, retired), /encryption_key_id_unknown/);
   assert.equal(text(await decryptPayload(artifact.ciphertext, artifact.iv, artifact.keyId, withBoth)), 'recover-me');
