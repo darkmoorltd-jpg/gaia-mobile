@@ -28,6 +28,19 @@ public class GaiaAudioEngineModule: Module {
        "aecMode": "ios_voice_processing"]
     }
 
+    AsyncFunction("getAudioProcessingStatus") { () -> [String: Any] in
+      let input = self.engine.inputNode
+      return [
+        "platform": "ios",
+        "captureActive": self.isCaptureRunning,
+        "playbackActive": self.isPlaybackRunning,
+        "voiceProcessingEnabled": input.isVoiceProcessingEnabled,
+        "audioSessionCategory": AVAudioSession.sharedInstance().category.rawValue,
+        "audioSessionMode": AVAudioSession.sharedInstance().mode.rawValue,
+        "inputSampleRate": input.outputFormat(forBus: 0).sampleRate
+      ]
+    }
+
     AsyncFunction("getClockSnapshot") { () -> [String: Any] in
       self.timelineLock.lock()
       let captureSampleTime = self.latestCaptureSampleTime
