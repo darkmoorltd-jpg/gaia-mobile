@@ -148,7 +148,7 @@ export async function uploadFieldEvidence(input: FieldEvidenceInput) {
   }
 
   const session = await requireSession();
-  const info = await FileSystem.getInfoAsync(input.uri, { size: true });
+  const info = await FileSystem.getInfoAsync(input.uri);
   if (!info.exists || !info.size || info.size <= 0 || info.size > MAX_EVIDENCE_BYTES) {
     throw new Error('Evidence file is missing, empty, or exceeds the 15 MB limit.');
   }
