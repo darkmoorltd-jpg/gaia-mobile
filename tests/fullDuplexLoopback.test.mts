@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation, StreamingLinearResampler } from '../src/utils/fullDuplexLoopback.ts';
+import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation, StreamingLinearResampler, estimateEchoAlignment, fitEchoProbabilityCalibration, calibratedEchoProbability, echoAlignmentScore } from '../src/utils/fullDuplexLoopback.ts';
 
 test('accepts contiguous monotonic capture events', () => {
   const result = validateLoopbackTimeline([
@@ -47,4 +47,36 @@ test('resampler preserves 16 kHz frame cadence across 48 kHz callback boundaries
   assert.equal(first.length,512);
   assert.equal(second.length,512);
   assert.equal(third.length,512);
+});
+
+
+test('estimates positive acoustic delay and echo transfer gain', () => {
+  const reference=Float32Array.from({length:6000},(_,i)=>Math.sin(i*0.071)+0.35*Math.sin(i*0.193));
+  const delay=347;
+  const microphone=new Float32Array(reference.length+delay+100);
+  for(let i=0;i<reference.length;i++) microphone[i+delay]=reference[i]*0.42;
+  const alignment=estimateEchoAlignment(reference,microphone,16000,1000);
+  assert.ok(Math.abs(alignment.delaySamples-delay)<=2, `delay=${alignment.delaySamples}`);
+  assert.ok(alignment.correlation>0.98);
+  assert.ok(Math.abs(alignment.fittedGain-0.42)<0.03);
+  assert.ok(alignment.residualRatio<0.02);
+  assert.ok(echoAlignmentScore(alignment)>0.95);
+});
+
+test('echo probability calibration requires independent examples from both classes', () => {
+  assert.throws(()=>fitEchoProbabilityCalibration([{score:0.1,label:0},{score:0.9,label:1}],10),/Insufficient/);
+});
+
+test('fits logistic echo calibration and returns bounded probabilities', () => {
+  const records=[
+    ...Array.from({length:20},(_,i)=>({score:0.05+i*0.004,label:0 as const})),
+    ...Array.from({length:20},(_,i)=>({score:0.85+i*0.004,label:1 as const})),
+  ];
+  const model=fitEchoProbabilityCalibration(records,10);
+  const low=calibratedEchoProbability(0.1,model);
+  const high=calibratedEchoProbability(0.9,model);
+  assert.ok(low>=0&&low<=1);
+  assert.ok(high>=0&&high<=1);
+  assert.ok(high>low);
+  assert.equal(model.sampleCount,40);
 });
