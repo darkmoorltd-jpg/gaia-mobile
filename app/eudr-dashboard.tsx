@@ -93,7 +93,7 @@ export default function EUDRDashboard() {
               <View style={styles.cardHeader}>
                 <Text style={styles.batchCode}>{b.batch_code}</Text>
                 <View style={styles.badge}>
-                  <Text style={styles.badgeTxt}>EUDR READY</Text>
+                  <Text style={styles.badgeTxt}>EVIDENCE RECORD</Text>
                 </View>
               </View>
 
