@@ -38,7 +38,14 @@ const FLAG_LABELS: Record<string, string> = {
   bank_account_number: 'Bank account number',
   bank_account_name: 'Bank account name',
   total_capacity_tonnes: 'Storage capacity',
-  references: 'References',
+  references: 'Business references',
+  warehouse_lga: 'Warehouse Local Government Area (LGA)',
+  facility_count: 'Number of warehouse facilities',
+  cold_storage_available: 'Cold-storage availability',
+  refrigeration_capacity_tonnes: 'Refrigeration capacity (tonnes)',
+  loading_facilities: 'Loading and unloading facilities',
+  security_arrangements: 'Warehouse security arrangements',
+  unit_types: 'Warehouse unit types',
   doc_cac_cert: 'CAC Certificate document',
   doc_tin_cert: 'TIN Certificate document',
   doc_director_id: 'Director ID document',
@@ -191,6 +198,11 @@ export default function WarehouseRegisterWizard() {
   );
   const isFlagged = (k: string) => editMode && flagged.has(k);
   const docFlagged = (slotKey: string) => editMode && flagged.has(`doc_${slotKey}`);
+  const requestedCorrections = useMemo(
+    () => (Array.isArray(existing?.needs_info_fields) ? existing.needs_info_fields : [])
+      .map((key: string) => ({ key, label: FLAG_LABELS[key] || key.replace(/_/g, ' ') })),
+    [existing],
+  );
 
   // ---- validation ----
   const validateStep = (): string | null => {
@@ -612,8 +624,13 @@ export default function WarehouseRegisterWizard() {
         {step === 3 && (
           <>
             <Text style={styles.sectionLabel}>REQUIRED DOCUMENTS</Text>
-            {editMode && flagList.some(k => k.startsWith('doc_')) ? (
-              <Text style={styles.editBannerSub}>Fields marked red need to be re-uploaded.</Text>
+            {editMode && requestedCorrections.length > 0 ? (
+              <View style={{ marginBottom: 12 }}>
+                <Text style={styles.editBannerSub}>The review team requested corrections to these exact fields. Update each highlighted field or replace the named document before resubmitting:</Text>
+                {requestedCorrections.map((item: {key:string;label:string}) => (
+                  <Text key={item.key} style={styles.editBannerItem}>• {item.label}</Text>
+                ))}
+              </View>
             ) : null}
             {DOC_SLOTS.map(slot => {
               const newUri = docs[slot.key];
