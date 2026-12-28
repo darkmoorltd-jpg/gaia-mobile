@@ -5,7 +5,7 @@ import {
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useTheme, type Palette } from 'src/theme';
+import { useTheme, type Palette } from '../src/theme/index';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import {
