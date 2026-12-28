@@ -16,12 +16,12 @@ session = ort.InferenceSession(str(MODEL), sess_options=options, providers=["CPU
 
 expected_inputs = {
     "input": ("tensor(float)", [None, None]),
-    "state": ("tensor(float)", [2, 1, 128]),
+    "state": ("tensor(float)", [2, None, 128]),
     "sr": ("tensor(int64)", [1]),
 }
 expected_outputs = {
     "output": ("tensor(float)", [None, 1]),
-    "stateN": ("tensor(float)", [2, 1, 128]),
+    "stateN": ("tensor(float)", [2, None, 128]),
 }
 
 def validate(meta, expected, label):
