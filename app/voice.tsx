@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
-import * as Speech from 'expo-speech';
 import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
@@ -17,7 +16,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { MarkdownOutput } from 'src/components/MarkdownOutput';
-import { LANGUAGES, speakSmart } from 'src/utils/voice';
+import { LANGUAGES, speakSmart, stopSpeaking } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -504,7 +503,7 @@ function Voice() {
     activeRef.current = false;
     setActiveConv(false);
     setVoiceState('idle');
-    try { Speech.stop(); } catch {}
+    try { stopSpeaking(); } catch {}
     try { await recorder.stop(); } catch {}
     try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
   };
