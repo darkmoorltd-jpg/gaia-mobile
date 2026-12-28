@@ -113,8 +113,8 @@ internal object AecTrialEvaluator {
     if (abs(rawGain) < 1e-4) return invalid("no_measurable_reference_correlated_echo")
     val rawExplained = (rawDot * rawDot / refEnergy) / rawEnergy
     val residualExplained = (residualDot * residualDot / refEnergy) / residualEnergy.coerceAtLeast(1.0)
-    // The projection ratio measures attenuation of the reference-correlated
-    // component. It is an ERLE estimate only for controlled far-end-only trials.
+    // ERLE uses paired pre/post microphone energy under the far-end-only gate.
+    // Scalar reference coupling is reported separately as a diagnostic; it is not ERLE.
     val erle = if (residualEnergy > 1.0) 10.0 * kotlin.math.log10(rawEnergy / residualEnergy) else null
     val correlatedAttenuation = if (abs(residualGain) >= 1e-5)
       20.0 * kotlin.math.log10(abs(rawGain) / abs(residualGain)) else null
