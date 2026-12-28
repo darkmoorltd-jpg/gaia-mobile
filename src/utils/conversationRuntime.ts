@@ -58,3 +58,45 @@ export function buildConversationalHistory<T extends { role: string; content: st
     content: item.content.slice(0, 6000),
   }));
 }
+
+
+/** Adaptive metering-based VAD for devices exposing recorder dBFS values. */
+export class AdaptiveVoiceActivityDetector {
+  private samples: number[] = [];
+  private calibrated = false;
+  private active = false;
+  private onsetFrames = 0;
+  private offsetFrames = 0;
+  private thresholdDb = -48;
+  private readonly calibrationMs: number;
+
+  constructor(calibrationMs = 520) { this.calibrationMs = calibrationMs; }
+
+  update(levelDb: number, elapsedMs: number): { speaking: boolean; thresholdDb: number; calibrated: boolean } {
+    if (!Number.isFinite(levelDb) || levelDb > 0 || levelDb < -120) {
+      return { speaking: this.active, thresholdDb: this.thresholdDb, calibrated: this.calibrated };
+    }
+    if (!this.calibrated && elapsedMs <= this.calibrationMs) {
+      this.samples.push(levelDb);
+      if (elapsedMs >= this.calibrationMs || this.samples.length >= 5) {
+        const sorted = [...this.samples].sort((a, b) => a - b);
+        const floor = sorted[Math.floor((sorted.length - 1) * 0.25)] ?? -58;
+        this.thresholdDb = Math.max(-56, Math.min(-34, floor + 12));
+        this.calibrated = true;
+      }
+      return { speaking: this.active, thresholdDb: this.thresholdDb, calibrated: this.calibrated };
+    }
+    if (!this.calibrated) {
+      this.thresholdDb = -48;
+      this.calibrated = true;
+    }
+    if (!this.active) {
+      this.onsetFrames = levelDb >= this.thresholdDb ? this.onsetFrames + 1 : 0;
+      if (this.onsetFrames >= 2) { this.active = true; this.offsetFrames = 0; }
+    } else {
+      this.offsetFrames = levelDb < this.thresholdDb - 4 ? this.offsetFrames + 1 : 0;
+      if (this.offsetFrames >= 3) { this.active = false; this.onsetFrames = 0; }
+    }
+    return { speaking: this.active, thresholdDb: this.thresholdDb, calibrated: this.calibrated };
+  }
+}
