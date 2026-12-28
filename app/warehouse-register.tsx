@@ -76,6 +76,7 @@ export default function WarehouseRegisterWizard() {
   const [contactEmail, setContactEmail] = useState('');
   const [state, setState] = useState('Lagos');
   const [address, setAddress] = useState('');
+  const [warehouseLga, setWarehouseLga] = useState('');
   const [lat, setLat] = useState<number | null>(null);
   const [lon, setLon] = useState<number | null>(null);
   const [locBusy, setLocBusy] = useState(false);
@@ -95,6 +96,10 @@ export default function WarehouseRegisterWizard() {
   const [capacity, setCapacity] = useState('');
   const [facilityCount, setFacilityCount] = useState('1');
   const [unitTypes, setUnitTypes] = useState<string[]>([]);
+  const [coldStorageAvailable, setColdStorageAvailable] = useState(false);
+  const [refrigerationCapacity, setRefrigerationCapacity] = useState('');
+  const [loadingFacilities, setLoadingFacilities] = useState('');
+  const [securityArrangements, setSecurityArrangements] = useState('');
 
   // Refs
   const [ref1Name, setRef1Name] = useState('');
@@ -143,6 +148,7 @@ export default function WarehouseRegisterWizard() {
     setContactEmail(existing.contact_email || '');
     setState(existing.state || 'Lagos');
     setAddress(existing.address || '');
+    setWarehouseLga(existing.warehouse_lga || '');
     setLat(existing.head_office_lat ?? null);
     setLon(existing.head_office_lon ?? null);
     setGpsAccuracy(existing.site_location_accuracy_m ?? null);
@@ -154,6 +160,10 @@ export default function WarehouseRegisterWizard() {
     setCapacity(existing.total_capacity_tonnes != null ? String(existing.total_capacity_tonnes) : '');
     setFacilityCount(existing.facility_count != null ? String(existing.facility_count) : '1');
     setUnitTypes(Array.isArray(existing.unit_types) ? existing.unit_types : []);
+    setColdStorageAvailable(existing.cold_storage_available === true);
+    setRefrigerationCapacity(existing.refrigeration_capacity_tonnes != null ? String(existing.refrigeration_capacity_tonnes) : '');
+    setLoadingFacilities(existing.loading_facilities?.description || '');
+    setSecurityArrangements(existing.security_arrangements?.description || '');
     setRef1Name(existing.reference_1?.name || '');
     setRef1Phone(existing.reference_1?.phone || '');
     setRef2Name(existing.reference_2?.name || '');
@@ -197,6 +207,7 @@ export default function WarehouseRegisterWizard() {
       if (!contactEmail.trim() || !contactEmail.includes('@')) return 'Valid email required';
       if (!state) return 'State required';
       if (!address.trim()) return 'Address required';
+      if (!warehouseLga.trim()) return 'Warehouse LGA required';
       if (lat == null || lon == null) return 'Capture GPS while physically at the registered company address';
       if (gpsAccuracy == null || gpsAccuracy > 50) return 'GPS accuracy must be 50 metres or better. Capture again at the company site.';
     }
@@ -360,7 +371,7 @@ export default function WarehouseRegisterWizard() {
           p_reference_2: ref2,
         });
         if (error) throw error;
-        const { error: evidenceError } = await supabase.from('warehouse_companies').update({ facility_photos: facilityPhotoPaths, site_video_path: videoPath, site_location_accuracy_m: gpsAccuracy, site_location_captured_at: new Date().toISOString() }).eq('id', existing.id);
+        const { error: evidenceError } = await supabase.from('warehouse_companies').update({ facility_photos: facilityPhotoPaths, site_video_path: videoPath, site_location_accuracy_m: gpsAccuracy, site_location_captured_at: new Date().toISOString(), warehouse_lga: warehouseLga.trim(), cold_storage_available: coldStorageAvailable, refrigeration_capacity_tonnes: refrigerationCapacity ? Number(refrigerationCapacity) : null, loading_facilities: { description: loadingFacilities.trim() }, security_arrangements: { description: securityArrangements.trim() } }).eq('id', existing.id);
         if (evidenceError) throw evidenceError;
         Alert.alert(
           'Resubmitted',
@@ -398,6 +409,11 @@ export default function WarehouseRegisterWizard() {
             verification_documents: docPaths,
             facility_photos: facilityPhotoPaths,
             site_video_path: videoPath,
+            warehouse_lga: warehouseLga.trim(),
+            cold_storage_available: coldStorageAvailable,
+            refrigeration_capacity_tonnes: refrigerationCapacity ? Number(refrigerationCapacity) : null,
+            loading_facilities: { description: loadingFacilities.trim() },
+            security_arrangements: { description: securityArrangements.trim() },
             site_location_accuracy_m: gpsAccuracy,
             site_location_captured_at: new Date().toISOString(),
             cac_verified_name: cacVerification?.company?.registered_name || null,
@@ -569,7 +585,9 @@ export default function WarehouseRegisterWizard() {
                 </Pressable>
               ))}
             </ScrollView>
-            <Text style={styles.label}>ADDRESS *</Text>
+            <Text style={styles.label}>WAREHOUSE LGA *</Text>
+            <TextInput value={warehouseLga} onChangeText={setWarehouseLga} style={styles.input} placeholder="Local Government Area" placeholderTextColor={palette.textDim} />
+            <Text style={styles.label}>PHYSICAL WAREHOUSE ADDRESS *</Text>
             <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 70 }, isFlagged('address') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
 
             <Text style={styles.label}>GPS PIN *</Text>
@@ -649,6 +667,13 @@ export default function WarehouseRegisterWizard() {
             <Text style={styles.label}>NUMBER OF FACILITIES</Text>
             <TextInput value={facilityCount} onChangeText={setFacilityCount} keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} />
 
+            <Text style={styles.label}>COLD STORAGE AVAILABLE?</Text>
+            <Pressable onPress={() => setColdStorageAvailable(v => !v)} style={[styles.chip, coldStorageAvailable && styles.chipActive]}><Text style={[styles.chipText,coldStorageAvailable&&{color:'#000'}]}>{coldStorageAvailable?'YES — COLD STORAGE':'NO COLD STORAGE'}</Text></Pressable>
+            {coldStorageAvailable ? <><Text style={styles.label}>REFRIGERATION CAPACITY (TONNES)</Text><TextInput value={refrigerationCapacity} onChangeText={setRefrigerationCapacity} keyboardType="decimal-pad" style={styles.input} placeholder="Refrigeration capacity" placeholderTextColor={palette.textDim}/></> : null}
+            <Text style={styles.label}>LOADING / UNLOADING FACILITIES</Text>
+            <TextInput value={loadingFacilities} onChangeText={setLoadingFacilities} style={styles.input} placeholder="Loading bays, forklifts, ramps, weighing bridge…" placeholderTextColor={palette.textDim}/>
+            <Text style={styles.label}>SECURITY ARRANGEMENTS</Text>
+            <TextInput value={securityArrangements} onChangeText={setSecurityArrangements} style={styles.input} placeholder="Guards, CCTV, access control, perimeter fence…" placeholderTextColor={palette.textDim}/>
             <Text style={styles.label}>UNIT TYPES</Text>
             <View style={styles.row}>
               {['cold', 'dry', 'humidity', 'fumigation'].map(t => {
