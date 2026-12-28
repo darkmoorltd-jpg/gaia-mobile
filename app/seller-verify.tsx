@@ -170,12 +170,12 @@ export default function SellerVerify() {
         ];
         for (const d of replacementDocs) {
           if (!d.changed || !d.file_path) continue;
-          const { data: prior, error: lookupError } = await supabase.from('seller_documents').select('id').eq('verification_id', verificationIdBeforeSubmit).eq('doc_type', d.doc_type).maybeSingle();
-          if (lookupError) throw lookupError;
-          const write = prior?.id
-            ? await supabase.from('seller_documents').update({ file_path: d.file_path }).eq('id', prior.id)
-            : await supabase.from('seller_documents').insert({ user_id: user!.id, verification_id: verificationIdBeforeSubmit, doc_type: d.doc_type, file_path: d.file_path });
-          if (write.error) throw write.error;
+          const { error: replaceError } = await supabase.rpc('seller_replace_verification_document', {
+            p_verification_id: verificationIdBeforeSubmit,
+            p_doc_type: d.doc_type,
+            p_file_path: d.file_path,
+          });
+          if (replaceError) throw replaceError;
         }
       }
 
