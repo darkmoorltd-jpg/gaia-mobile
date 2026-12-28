@@ -10,6 +10,7 @@ import {
 import { useAudioRecorder, useAudioStream, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Clipboard from 'expo-clipboard';
+import * as Sharing from 'expo-sharing';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -28,7 +29,7 @@ import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
 import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
 import { toByteArray } from 'base64-js';
-import { GaiaAudioEngine, GaiaAecMode } from '../modules/gaia-audio-engine';
+import { GaiaAudioEngine, GaiaAecMode, AecPcmTrialRecorder, PcmEvidenceTrial } from '../modules/gaia-audio-engine';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
@@ -296,9 +297,11 @@ function Voice() {
   const [aecStatus, setAecStatus] = useState<Record<string, any> | null>(null);
   const [aecBusy, setAecBusy] = useState(false);
   const [rawCaptureDiagnosticsEnabled, setRawCaptureDiagnosticsEnabled] = useState(false);
-  const [aecTrials, setAecTrials] = useState<Array<{mode: GaiaAecMode; frames: number; startedAt: number; endedAt: number; status: Record<string, any> | null}>>([]);
+  const [aecTrials, setAecTrials] = useState<PcmEvidenceTrial[]>([]);
   const [aecTrialRunning, setAecTrialRunning] = useState(false);
-  const aecTrialRef = useRef<{mode: GaiaAecMode; frames: number; startedAt: number} | null>(null);
+  const [lastAecTrialExport, setLastAecTrialExport] = useState<string | null>(null);
+  const aecPcmRecorderRef = useRef<AecPcmTrialRecorder | null>(null);
+  const aecTrialTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const aecModeRef = useRef<GaiaAecMode>('auto');
 
   const recorder = useAudioRecorder({
@@ -448,19 +451,64 @@ function Voice() {
     }
   };
 
-  const startAecTrial = () => {
-    if (aecTrialRef.current) return;
-    aecTrialRef.current = { mode: aecModeRef.current, frames: 0, startedAt: Date.now() };
-    setAecTrialRunning(true);
-    setTimeout(async () => {
-      const trial = aecTrialRef.current;
-      if (!trial) return;
-      aecTrialRef.current = null;
+  const finishAecPcmTrial = () => {
+    const recorder = aecPcmRecorderRef.current;
+    if (!recorder?.isActive()) return;
+    aecPcmRecorderRef.current = null;
+    if (aecTrialTimerRef.current) clearTimeout(aecTrialTimerRef.current);
+    aecTrialTimerRef.current = null;
+    try {
+      const trial = recorder.stop();
+      setAecTrials(previous => [...previous, trial].slice(-4));
+      console.info('[GAIA AEC] PCM evidence trial finalized', {
+        trialId: trial.trialId, captureFrames: trial.captureFrameCount,
+        renderFrames: trial.renderFrameCount, rejected: trial.rejectionReasons,
+        alignment: trial.alignmentStatus, erleDb: trial.erleDb,
+      });
+    } catch (error) {
+      Alert.alert('Trial finalization failed', String((error as any)?.message || error));
+    } finally {
       setAecTrialRunning(false);
-      let status: Record<string, any> | null = null;
-      try { status = await GaiaAudioEngine.getAudioProcessingStatus(); } catch {}
-      setAecTrials(previous => [...previous, { ...trial, endedAt: Date.now(), status }].slice(-4));
-    }, 20000);
+    }
+  };
+
+  const startAecTrial = () => {
+    if (Platform.OS !== 'android') {
+      Alert.alert('Android only', 'PCM evidence collection is currently supported on Android only.');
+      return;
+    }
+    if (aecPcmRecorderRef.current?.isActive()) return;
+    if (!rawCaptureDiagnosticsEnabled) {
+      Alert.alert('Enable raw capture evidence', 'Turn on RAW CAPTURE EVIDENCE before recording. The trial may contain private speech and remains local until you export it.');
+      return;
+    }
+    try {
+      const recorder = new AecPcmTrialRecorder({ maxDurationMs: 20_000, maxFrames: 2_000, maxBytes: 16 * 1024 * 1024 });
+      recorder.start(aecModeRef.current, 16000);
+      aecPcmRecorderRef.current = recorder;
+      setAecTrialRunning(true);
+      aecTrialTimerRef.current = setTimeout(finishAecPcmTrial, 20_000);
+    } catch (error) {
+      Alert.alert('PCM trial unavailable', String((error as any)?.message || error));
+    }
+  };
+
+  const exportAecPcmTrial = async (trial: PcmEvidenceTrial) => {
+    try {
+      const json = JSON.stringify(trial, null, 2);
+      const base = FileSystem.cacheDirectory;
+      if (!base) throw new Error('App cache directory is unavailable.');
+      const path = `${base}${trial.trialId}.json`;
+      await FileSystem.writeAsStringAsync(path, json, { encoding: FileSystem.EncodingType.UTF8 });
+      setLastAecTrialExport(path);
+      if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: 'Export GAIA AEC PCM evidence' });
+      else {
+        await Clipboard.setStringAsync(json);
+        Alert.alert('Trial copied', 'File sharing is unavailable; the complete trial JSON was copied to the clipboard.');
+      }
+    } catch (error) {
+      Alert.alert('Export failed', String((error as any)?.message || error));
+    }
   };
 
   // ── Persistence ──
@@ -765,11 +813,20 @@ function Voice() {
       return null;
     }
     let nativeFrameSub: { remove: () => void } | null = null;
+    let nativeRenderSub: { remove: () => void } | null = null;
     let nativeCaptureStarted = false;
     try {
       try {
         nativeFrameSub = GaiaAudioEngine.addAudioFrameListener((frame) => {
-          if (aecTrialRef.current) aecTrialRef.current.frames += 1;
+          const evidenceRecorder = aecPcmRecorderRef.current;
+          if (evidenceRecorder?.isActive() && frame?.data && frame.encoding === 'pcm_s16le') {
+            evidenceRecorder.appendCapture({
+              ...frame,
+              aecRuntimeMode: (frame as any).aecRuntimeMode,
+              aecEffectivePath: (frame as any).aecEffectivePath,
+              nativeAecApplied: (frame as any).nativeAecApplied,
+            });
+          }
           const current = liveSessionRef.current;
           if (!current || !frame?.data || frame.encoding !== 'pcm_s16le') return;
           try {
@@ -788,6 +845,12 @@ function Voice() {
               }
             }
           } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
+        });
+        nativeRenderSub = GaiaAudioEngine.addRenderReferenceListener((frame) => {
+          const evidenceRecorder = aecPcmRecorderRef.current;
+          if (evidenceRecorder?.isActive() && frame?.data && frame.encoding === 'pcm_s16le') {
+            evidenceRecorder.appendRender(frame);
+          }
         });
         await GaiaAudioEngine.startCapture(16000);
         nativeCaptureStarted = true;
@@ -808,6 +871,7 @@ function Voice() {
       liveFusionRef.current = null;
       liveFinishRef.current = null;
       try { nativeFrameSub?.remove(); } catch {}
+      try { nativeRenderSub?.remove(); } catch {}
       if (nativeCaptureStarted) { try { await GaiaAudioEngine.stopCapture(); } catch {} }
       else { try { liveAudioStream.stream.stop(); } catch {} }
       session.close();
@@ -1422,12 +1486,18 @@ function Voice() {
               </View>
               <View style={{padding:12,borderRadius:12,borderWidth:1,borderColor:theme.border,marginBottom:14}}>
                 <Text style={{color:theme.ink,fontWeight:'800'}}>SEQUENTIAL RUNTIME OBSERVATION</Text>
-                <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Run a 20-second trial for the selected mode, then switch mode and repeat under the same speaker volume, distance, room and route.</Text>
+                <Text style={{color:theme.muted,fontSize:12,marginTop:4}}>Record 20 seconds of native microphone and render-reference PCM while a native capture session is active. Capture is 16 kHz; render PCM retains its own sample rate. Raw diagnostics must be enabled first.</Text>
                 <Pressable disabled={aecTrialRunning} onPress={startAecTrial} style={{marginTop:9,alignSelf:'flex-start',paddingVertical:9,paddingHorizontal:13,borderRadius:18,backgroundColor:theme.accent,opacity:aecTrialRunning?0.5:1}}>
-                  <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRunning?'TRIAL RUNNING…':'RECORD 20S TRIAL'}</Text>
+                  <Text style={{color:theme.inkInverse,fontWeight:'900',fontSize:12}}>{aecTrialRunning?'RECORDING PCM…':'RECORD 20S PCM TRIAL'}</Text>
                 </Pressable>
-                {aecTrials.slice(-2).map((trial,index)=><Text key={trial.startedAt} style={{color:theme.muted,fontSize:12,marginTop:8}}>Trial {index+1}: {trial.mode.toUpperCase()} · {trial.frames} frames · {String(trial.status?.aecEffectivePath||'unknown')} · {((trial.endedAt-trial.startedAt)/1000).toFixed(1)}s</Text>)}
-                <Text style={{color:theme.muted,fontSize:11,marginTop:7}}>This button records frame-count and active-path evidence only; it does not save PCM or calculate ERLE. The native offline evaluator now accepts explicitly recorded, same-rate pre/post-native-AEC PCM pairs with alignment gates. It is not wired to this button yet. Platform AEC still has no independent pre-platform microphone baseline.</Text>
+                {aecTrialRunning ? <Pressable onPress={finishAecPcmTrial} style={{marginTop:8,alignSelf:'flex-start',paddingVertical:8,paddingHorizontal:12,borderRadius:16,borderWidth:1,borderColor:theme.border}}><Text style={{color:theme.ink,fontWeight:'800',fontSize:11}}>STOP TRIAL</Text></Pressable> : null}
+                {aecTrials.slice(-3).map((trial,index)=><View key={trial.trialId} style={{marginTop:10,paddingTop:8,borderTopWidth:1,borderTopColor:theme.border}}>
+                  <Text style={{color:theme.ink,fontSize:12,fontWeight:'800'}}>PCM trial {index+1} · {trial.mode.toUpperCase()} · {trial.captureFrameCount} mic / {trial.renderFrameCount} render frames</Text>
+                  <Text style={{color:theme.muted,fontSize:11,marginTop:3}}>Capture {trial.captureSampleRate} Hz · render {trial.renderSampleRates.join(', ')||'none'} Hz · {trial.rejectionReasons.length?'REJECTED: '+trial.rejectionReasons.join(', '):'evidence collected; alignment not proven'}</Text>
+                  <Text style={{color:theme.muted,fontSize:11,marginTop:3}}>ERLE: unavailable · alignment: {trial.alignmentStatus} · winner: none</Text>
+                  <Pressable onPress={()=>void exportAecPcmTrial(trial)} style={{marginTop:6,alignSelf:'flex-start',paddingVertical:7,paddingHorizontal:11,borderRadius:14,backgroundColor:theme.surface,borderWidth:1,borderColor:theme.border}}><Text style={{color:theme.accent,fontSize:11,fontWeight:'900'}}>EXPORT JSON EVIDENCE</Text></Pressable>
+                </View>)}
+                <Text style={{color:theme.muted,fontSize:11,marginTop:8}}>PCM contains potentially sensitive speech. Evidence is retained in memory only until export or screen teardown. Hardware timestamp observations do not establish sample-accurate alignment. No ERLE or AEC winner is reported by this recorder.</Text>
               </View>
               <Pressable onPress={()=>setAutoContinue(v=>!v)} style={styles.controlsRow}>
                 <View style={{flex:1}}>
