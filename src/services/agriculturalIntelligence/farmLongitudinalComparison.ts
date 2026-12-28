@@ -5,7 +5,6 @@
  * boundary signature, crop growth stage, specialist identity and exact model
  * version are represented in multiple completed inspections.
  */
-import { supabase } from '../../api/supabase';
 
 export interface LongitudinalCase {
   id: string;
@@ -202,12 +201,12 @@ export function buildComparableStationTrends(
   };
 }
 
-async function fetchObservations(caseIds: string[]): Promise<LongitudinalObservation[]> {
+async function fetchObservations(caseIds: string[], client: any): Promise<LongitudinalObservation[]> {
   const all: LongitudinalObservation[] = [];
   for (let offset = 0; offset < caseIds.length; offset += 100) {
     const batch = caseIds.slice(offset, offset + 100);
     for (let from = 0;; from += 500) {
-      const { data, error } = await supabase.from('gaia_specialist_observations')
+      const { data, error } = await client.from('gaia_specialist_observations')
         .select('id,case_id,domain,specialist_id,specialist_version,model_provenance,status,predictions,evidence_ids,observed_at')
         .in('case_id', batch).order('observed_at', { ascending: true }).range(from, from + 499);
       if (error) throw error;
@@ -218,12 +217,12 @@ async function fetchObservations(caseIds: string[]): Promise<LongitudinalObserva
   }
   return all;
 }
-async function fetchEvidence(evidenceIds: string[]): Promise<LongitudinalEvidence[]> {
+async function fetchEvidence(evidenceIds: string[], client: any): Promise<LongitudinalEvidence[]> {
   const all: LongitudinalEvidence[] = [];
   for (let offset = 0; offset < evidenceIds.length; offset += 100) {
     const batch = evidenceIds.slice(offset, offset + 100);
     for (let from = 0;; from += 500) {
-      const { data, error } = await supabase.from('gaia_field_evidence')
+      const { data, error } = await client.from('gaia_field_evidence')
         .select('id,case_id,captured_at,quality').in('id', batch).range(from, from + 499);
       if (error) throw error;
       const page = (data ?? []) as LongitudinalEvidence[];
@@ -237,6 +236,7 @@ async function fetchEvidence(evidenceIds: string[]): Promise<LongitudinalEvidenc
 /** Uses authenticated RLS-scoped reads; no service-role access or public evidence URLs. */
 export async function getFarmLongitudinalComparisons(farmId: string): Promise<LongitudinalComparisonResult> {
   if (!farmId?.trim()) throw new Error('A registered farm ID is required.');
+  const { supabase } = await import('../../api/supabase');
   const { data: auth, error: authError } = await supabase.auth.getSession();
   if (authError) throw authError;
   if (!auth.session?.user?.id) throw new Error('Sign in to compare farm inspections.');
@@ -252,8 +252,8 @@ export async function getFarmLongitudinalComparisons(farmId: string): Promise<Lo
   }
   if (!cases.length) return buildComparableStationTrends([], [], []);
   const caseIds = cases.map((row) => row.id);
-  const observations = await fetchObservations(caseIds);
+  const observations = await fetchObservations(caseIds, supabase);
   const evidenceIds = [...new Set(observations.flatMap((row) => row.evidence_ids ?? []))];
-  const evidence = evidenceIds.length ? await fetchEvidence(evidenceIds) : [];
+  const evidence = evidenceIds.length ? await fetchEvidence(evidenceIds, supabase) : [];
   return buildComparableStationTrends(cases, observations, evidence);
 }
