@@ -108,6 +108,72 @@ BEGIN
   END IF;
 END $$;
 
+
+-- Negative execution tests under the authenticated database role.
+-- No JWT subject is installed, so auth.uid() must remain NULL and each
+-- authenticated operation must fail closed before reading or mutating rows.
+BEGIN;
+SET LOCAL ROLE authenticated;
+DO $
+DECLARE v_message text;
+BEGIN
+  BEGIN
+    UPDATE public.gaia_consumer_product_units SET product_name='UNAUTHORIZED' WHERE false;
+    RAISE EXCEPTION 'Direct authenticated UPDATE was not rejected';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    DELETE FROM public.gaia_consumer_product_units WHERE false;
+    RAISE EXCEPTION 'Direct authenticated DELETE was not rejected';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    PERFORM public.gaia_processor_release_product_unit(NULL,NULL,NULL);
+    RAISE EXCEPTION 'Unauthenticated processor release was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected processor rejection: %',v_message; END IF;
+  END;
+  BEGIN
+    PERFORM public.gaia_farmer_grant_retailer_access(NULL,NULL,NULL);
+    RAISE EXCEPTION 'Unauthenticated retailer grant was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected farmer grant rejection: %',v_message; END IF;
+  END;
+  BEGIN
+    PERFORM public.gaia_retailer_receive_product_unit(NULL,NULL,NULL);
+    RAISE EXCEPTION 'Unauthenticated retailer receipt was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected retailer receipt rejection: %',v_message; END IF;
+  END;
+  BEGIN
+    PERFORM public.gaia_retailer_record_product_sale(NULL,NULL,NULL);
+    RAISE EXCEPTION 'Unauthenticated retailer sale was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected retailer sale rejection: %',v_message; END IF;
+  END;
+  BEGIN
+    PERFORM public.gaia_admin_recall_batch(NULL,NULL,NULL,NULL);
+    RAISE EXCEPTION 'Unauthenticated recall was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Ministry/compliance administrator authorization required' THEN
+      RAISE EXCEPTION 'Unexpected recall rejection: %',v_message;
+    END IF;
+  END;
+  BEGIN
+    PERFORM public.gaia_list_product_lifecycle_units();
+    RAISE EXCEPTION 'Unauthenticated lifecycle queue access was not rejected';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected queue rejection: %',v_message; END IF;
+  END;
+END $;
+ROLLBACK;
+
 -- Fixture-backed staging acceptance remains mandatory:
 -- verified farmer-owned batch; verified processor and retailer identities;
 -- approved farm origin; serialized unit; authenticated actor sessions;
