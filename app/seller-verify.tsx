@@ -42,6 +42,7 @@ export default function SellerVerify() {
   const [lat, setLat] = useState<number | null>(null);
   const [lon, setLon] = useState<number | null>(null);
   const [locBusy, setLocBusy] = useState(false);
+  const [gpsRecaptured, setGpsRecaptured] = useState(false);
 
   const [selfie, setSelfie] = useState<string | null>(null);
   const [idDoc, setIdDoc] = useState<string | null>(null);
@@ -129,7 +130,7 @@ export default function SellerVerify() {
     if (step === 4) {
       if (!lga.trim()) return 'LGA required';
       if (!address.trim()) return 'Farm address required';
-      if (lat == null || lon == null) return 'Pin farm location (GPS)';
+      if (lat == null || lon == null || (isCorrection && correctionFields.farm_gps && !gpsRecaptured)) return 'Capture a fresh GPS pin as requested by admin';
     }
     if (step === 5) {
       if ((!isCorrection && !selfie) || (isCorrection && correctionFields.selfie_with_id && !selfie)) return 'Upload the requested selfie with ID';
