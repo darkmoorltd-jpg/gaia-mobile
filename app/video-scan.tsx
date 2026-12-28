@@ -410,15 +410,15 @@ export default function VideoScanScreen() {
         <View style={styles.focusRow}>
           <Pressable disabled={scanning || preparing} onPress={() => setCaptureFocus('vegetation')}
             style={[styles.focusButton, captureFocus === 'vegetation' && styles.focusSelected]}>
-            <Text style={styles.focusText}>Crops / weeds / pests</Text>
+            <Text style={styles.focusText}>Crops / weeds</Text>
           </Pressable>
-          <Pressable disabled={scanning || preparing} onPress={() => setCaptureFocus('soil_surface')}
+          <Pressable disabled={true}
             style={[styles.focusButton, captureFocus === 'soil_surface' && styles.focusSelected]}>
-            <Text style={styles.focusText}>Soil surface</Text>
+            <Text style={[styles.focusText, styles.focusDisabled]}>SoilID unavailable</Text>
           </Pressable>
         </View>
         <Text style={styles.note}>
-          SoilID runs only on soil-surface frames. Plant frames are routed to CropID, WeedID and PestID. SoilID does not measure laboratory soil properties.
+          Plant frames are routed to verified CropID and WeedID only. PestID and SoilID are disabled because the current backend does not expose dedicated, verified specialist routes. Soil measurements require laboratory results.
         </Text>
 
         <Text style={styles.sectionTitle}>4. Crop growth stage</Text>
@@ -545,6 +545,7 @@ function createStyles(p: Palette) {
     focusRow: { flexDirection: 'row', gap: 8 },
     focusButton: { flex: 1, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
     focusSelected: { borderColor: p.neon, backgroundColor: p.neonSoft },
+    focusDisabled: { color: p.textMuted, opacity: 0.65 },
     focusText: { color: p.text, fontSize: 12, fontWeight: '800', textAlign: 'center' },
     resultsCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14, marginTop: 12 },
     resultsTitle: { color: p.neon, fontSize: 11, fontWeight: '900', letterSpacing: 1, marginBottom: 8 },
