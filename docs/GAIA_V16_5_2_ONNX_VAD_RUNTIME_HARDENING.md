@@ -6,9 +6,9 @@
 - Preserved the upstream MIT license in `assets/models/SILERO_VAD_LICENSE`.
 - Pinned upstream tag `v6.2.2`, upstream commit `60b7ffa243625ebdc1070275a29f18c87843786a`, and upstream Git blob `80c5592ef1f4c9ede3e357bbd02eb863358a6a9d`.
 - Calculated SHA-256 over the decoded model bytes: `1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3`.
-- Added a bundled-asset loader that hashes the exact local model bytes before ONNX session creation. Hash mismatch fails closed.
+- Added a bundled-asset loader that copies the model to a writable cache path, hashes the exact file passed to ONNX Runtime, and fails closed on mismatch. iOS receives a filesystem path rather than a bundle URI to avoid a known standalone-bundle loading failure mode.
 - Added Metro `.onnx` asset registration and a TypeScript asset declaration.
-- Added PCM16LE-to-float32 framing into contiguous 512-sample, 16 kHz frames.
+- Added PCM16LE-to-float32 framing into contiguous 512-sample, 16 kHz frames, preserving odd-sized byte callback boundaries and incomplete trailing samples.
 - Connected neural VAD frame inference to both native capture and Expo audio-stream capture.
 - Fed the latest neural probability into existing barge-in confidence fusion. If model load/inference fails, the existing adaptive acoustic VAD and STT path continue as fallback.
 - Corrected the Silero sample-rate tensor to int64 shape `[1]` containing 16000.
