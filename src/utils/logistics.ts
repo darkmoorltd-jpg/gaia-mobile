@@ -76,7 +76,7 @@ export async function generateEUDRPdf(batch: EUDRBatchInput): Promise<string | n
 
   <div class="kicker">GAIA TRACEABILITY · EUDR DUE DILIGENCE</div>
   <h1>${esc(batch.crop_name)} — ${esc(batch.batch_code)}</h1>
-  <div class="badge">DEFORESTATION-FREE DECLARATION</div>
+  <div class="badge">TRACEABILITY EVIDENCE REPORT · NOT A REGULATORY DETERMINATION</div>
 
   <h2>Batch</h2>
   <div class="grid">
@@ -104,7 +104,7 @@ export async function generateEUDRPdf(batch: EUDRBatchInput): Promise<string | n
 
   <div class="footer">
     Generated ${new Date().toLocaleString()} · GAIA by Darkmoor Ltd · gaia.ng · NDFR-compatible
-    · This document asserts the batch was harvested after 31 December 2020 in compliance with EUDR Annex II.
+    · This report is supporting evidence only. It does not establish EUDR compliance or replace a statutory due diligence statement.
   </div>
   </body></html>`;
 
