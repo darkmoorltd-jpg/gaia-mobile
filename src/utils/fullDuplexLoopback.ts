@@ -115,13 +115,23 @@ export function estimateEchoAlignment(
   if (!reference.length || !microphone.length) throw new Error('Reference and microphone signals are required');
   if (!Number.isFinite(sampleRate) || sampleRate <= 0 ||
       !Number.isInteger(maxDelaySamples) || maxDelaySamples < 0) throw new Error('Invalid alignment parameters');
-  const stride = 4;
+  // Limit correlation work to the loudest four-second reference window.
+  // This bounds mobile CPU cost even when the fixture is up to 30 seconds.
+  const windowLength=Math.min(reference.length,Math.max(512,Math.floor(sampleRate*4)));
+  const hop=Math.max(1,Math.floor(sampleRate));
+  let analysisStart=0,bestEnergy=-1;
+  for(let start=0;start+windowLength<=reference.length;start+=hop){
+    let energy=0;
+    for(let i=0;i<windowLength;i+=4)energy+=reference[start+i]*reference[start+i];
+    if(energy>bestEnergy){bestEnergy=energy;analysisStart=start;}
+  }
+  const stride=Math.max(4,Math.ceil(windowLength/8192));
   let bestLag = 0, bestCorrelation = 0;
   const evaluate = (lag: number, step: number) => {
     let dot=0, rr=0, mm=0, n=0;
-    const limit=Math.min(reference.length, microphone.length-lag);
+    const limit=Math.min(windowLength,microphone.length-analysisStart-lag);
     for(let i=0;i<limit;i+=step) {
-      const r=reference[i], m=microphone[i+lag];
+      const r=reference[analysisStart+i], m=microphone[analysisStart+i+lag];
       dot+=r*m; rr+=r*r; mm+=m*m; n++;
     }
     if(n<128 || rr<1e-9 || mm<1e-9) return 0;
@@ -138,8 +148,8 @@ export function estimateEchoAlignment(
     if(score>bestCorrelation){bestCorrelation=score;bestLag=lag;}
   }
   let dot=0, rr=0, mm=0;
-  const limit=Math.min(reference.length,microphone.length-bestLag);
-  for(let i=0;i<limit;i++){const r=reference[i],m=microphone[i+bestLag];dot+=r*m;rr+=r*r;mm+=m*m;}
+  const limit=Math.min(windowLength,microphone.length-analysisStart-bestLag);
+  for(let i=0;i<limit;i++){const r=reference[analysisStart+i],m=microphone[analysisStart+i+bestLag];dot+=r*m;rr+=r*r;mm+=m*m;}
   const gain=rr>1e-9?dot/rr:0;
   const residual=Math.max(0,mm-2*gain*dot+gain*gain*rr);
   return {
@@ -222,7 +232,8 @@ export function estimateAdaptiveEchoDelay(
   if(!Number.isInteger(windowSamples)||windowSamples<512||!Number.isInteger(hopSamples)||hopSamples<windowSamples) throw new Error('Invalid delay tracking window');
   const global=estimateEchoAlignment(reference,microphone,sampleRate,maxDelaySamples);
   const delays:number[]=[];
-  const limit=Math.min(reference.length,microphone.length-global.delaySamples);
+  const maxTrackDelay=Math.min(maxDelaySamples,global.delaySamples+160);
+  const limit=Math.min(reference.length,microphone.length-maxTrackDelay);
   const maxDrift=160;
   for(let start=0;start+windowSamples<=limit;start+=hopSamples){
     let best=global.delaySamples,bestScore=0;
