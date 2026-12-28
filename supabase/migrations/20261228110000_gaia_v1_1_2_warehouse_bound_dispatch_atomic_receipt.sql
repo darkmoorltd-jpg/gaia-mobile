@@ -127,7 +127,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$gaia$;
 
 DROP TRIGGER IF EXISTS gaia_guard_movement_arrival ON public.batch_movements;
 CREATE TRIGGER gaia_guard_movement_arrival
