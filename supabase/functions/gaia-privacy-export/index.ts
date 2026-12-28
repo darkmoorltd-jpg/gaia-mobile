@@ -4,6 +4,7 @@ import manifest from "../../../src/privacy/gaia-subject-export.v1.json" with { t
 
 const BUCKET = "gaia-privacy-exports";
 const MAX_ROWS_PER_TABLE = 5000;
+const MAX_EXPORT_BYTES = 20 * 1024 * 1024;
 const EXPORT_TTL_HOURS = 24;
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -182,6 +183,7 @@ Deno.serve(async (req: Request) => {
     const objectPath = safeObjectPath(userId, privacyRequest.id);
     const expiresAt = new Date(Date.now() + EXPORT_TTL_HOURS * 60 * 60 * 1000).toISOString();
     const plaintext = new TextEncoder().encode(JSON.stringify(payload));
+    if (plaintext.byteLength > MAX_EXPORT_BYTES) return json({ error: "export_size_limit_exceeded" }, 413);
     const encrypted = await encryptPayload(plaintext, key);
     const envelope = new TextEncoder().encode(JSON.stringify({
       envelope_version: 1,
@@ -228,14 +230,18 @@ Deno.serve(async (req: Request) => {
 
   if (privacyRequest.status !== "completed") return json({ error: "export_not_ready" }, 409);
   const artifact = (privacyRequest.scope as any)?.export_artifact;
-  if (!artifact || artifact.bucket !== BUCKET || artifact.object_path !== safeObjectPath(userId, privacyRequest.id) ||
-      typeof artifact.iv === "string") {
-    // IV is stored inside the encrypted envelope, not in the request row.
-    if (!artifact || artifact.bucket !== BUCKET || artifact.object_path !== safeObjectPath(userId, privacyRequest.id)) {
-      return json({ error: "export_artifact_unavailable" }, 404);
-    }
+  if (!artifact ||
+      artifact.bucket !== BUCKET ||
+      artifact.object_path !== safeObjectPath(userId, privacyRequest.id) ||
+      artifact.manifest_id !== manifest.manifest_id ||
+      artifact.manifest_version !== manifest.version ||
+      artifact.algorithm !== "AES-256-GCM" ||
+      typeof artifact.expires_at !== "string") {
+    return json({ error: "export_artifact_unavailable" }, 404);
   }
-  if (Date.parse(artifact.expires_at) <= Date.now()) return json({ error: "export_expired" }, 410);
+  const expiresAtMs = Date.parse(artifact.expires_at);
+  if (!Number.isFinite(expiresAtMs)) return json({ error: "export_artifact_unavailable" }, 404);
+  if (expiresAtMs <= Date.now()) return json({ error: "export_expired" }, 410);
 
   const { data: file, error: downloadError } = await admin.storage.from(BUCKET).download(artifact.object_path);
   if (downloadError || !file) {
