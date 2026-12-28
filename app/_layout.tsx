@@ -141,7 +141,7 @@ function RootNavigator() {
 
   if (!ready) {
     return (
-      <View style={styles.splash}>
+      <View style={[styles.splash, { backgroundColor: palette.obsidian }]}>
         <ActivityIndicator color={palette.neon} size="large" />
       </View>
     );
@@ -218,5 +218,5 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  splash: { flex: 1, backgroundColor: palette.obsidian, alignItems: 'center', justifyContent: 'center' },
+  splash: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
