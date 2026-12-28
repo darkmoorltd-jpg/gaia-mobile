@@ -599,7 +599,7 @@ export default function WarehouseRegisterWizard() {
               ))}
             </ScrollView>
             <Text style={styles.label}>WAREHOUSE LGA *</Text>
-            <TextInput value={warehouseLga} onChangeText={setWarehouseLga} style={styles.input} placeholder="Local Government Area" placeholderTextColor={palette.textDim} />
+            <TextInput value={warehouseLga} onChangeText={setWarehouseLga} style={[styles.input, isFlagged('warehouse_lga') && styles.inputFlagged]} placeholder="Local Government Area" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>PHYSICAL WAREHOUSE ADDRESS *</Text>
             <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 70 }, isFlagged('address') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
 
@@ -683,15 +683,15 @@ export default function WarehouseRegisterWizard() {
             <Text style={styles.label}>TOTAL CAPACITY (TONNES) *</Text>
             <TextInput value={capacity} onChangeText={setCapacity} keyboardType="numeric" style={[styles.input, isFlagged('total_capacity_tonnes') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>NUMBER OF FACILITIES</Text>
-            <TextInput value={facilityCount} onChangeText={setFacilityCount} keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={facilityCount} onChangeText={setFacilityCount} keyboardType="number-pad" style={[styles.input, isFlagged('facility_count') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
 
             <Text style={styles.label}>COLD STORAGE AVAILABLE?</Text>
-            <Pressable onPress={() => setColdStorageAvailable(v => !v)} style={[styles.chip, coldStorageAvailable && styles.chipActive]}><Text style={[styles.chipText,coldStorageAvailable&&{color:'#000'}]}>{coldStorageAvailable?'YES — COLD STORAGE':'NO COLD STORAGE'}</Text></Pressable>
-            {coldStorageAvailable ? <><Text style={styles.label}>REFRIGERATION CAPACITY (TONNES)</Text><TextInput value={refrigerationCapacity} onChangeText={setRefrigerationCapacity} keyboardType="decimal-pad" style={styles.input} placeholder="Refrigeration capacity" placeholderTextColor={palette.textDim}/></> : null}
+            <Pressable onPress={() => setColdStorageAvailable(v => !v)} style={[styles.chip, coldStorageAvailable && styles.chipActive, isFlagged('cold_storage_available') && styles.inputFlagged]}><Text style={[styles.chipText,coldStorageAvailable&&{color:'#000'}]}>{coldStorageAvailable?'YES — COLD STORAGE':'NO COLD STORAGE'}</Text></Pressable>
+            {coldStorageAvailable ? <><Text style={styles.label}>REFRIGERATION CAPACITY (TONNES)</Text><TextInput value={refrigerationCapacity} onChangeText={setRefrigerationCapacity} keyboardType="decimal-pad" style={[styles.input, isFlagged('refrigeration_capacity_tonnes') && styles.inputFlagged]} placeholder="Refrigeration capacity" placeholderTextColor={palette.textDim}/></> : null}
             <Text style={styles.label}>LOADING / UNLOADING FACILITIES</Text>
-            <TextInput value={loadingFacilities} onChangeText={setLoadingFacilities} style={styles.input} placeholder="Loading bays, forklifts, ramps, weighing bridge…" placeholderTextColor={palette.textDim}/>
+            <TextInput value={loadingFacilities} onChangeText={setLoadingFacilities} style={[styles.input, isFlagged('loading_facilities') && styles.inputFlagged]} placeholder="Loading bays, forklifts, ramps, weighing bridge…" placeholderTextColor={palette.textDim}/>
             <Text style={styles.label}>SECURITY ARRANGEMENTS</Text>
-            <TextInput value={securityArrangements} onChangeText={setSecurityArrangements} style={styles.input} placeholder="Guards, CCTV, access control, perimeter fence…" placeholderTextColor={palette.textDim}/>
+            <TextInput value={securityArrangements} onChangeText={setSecurityArrangements} style={[styles.input, isFlagged('security_arrangements') && styles.inputFlagged]} placeholder="Guards, CCTV, access control, perimeter fence…" placeholderTextColor={palette.textDim}/>
             <Text style={styles.label}>UNIT TYPES</Text>
             <View style={styles.row}>
               {['cold', 'dry', 'humidity', 'fumigation'].map(t => {
