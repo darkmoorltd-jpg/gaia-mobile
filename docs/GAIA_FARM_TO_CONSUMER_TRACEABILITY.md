@@ -106,3 +106,15 @@ Production migration: `20261228141922_gaia_farmer_authorized_transporter_custody
 - Updated `app/farmer-batch-access.tsx` to expose verified transporters in the custodian picker and show partner category in the access ledger.
 
 Verification: production migration applied; no-fixture SQL contract test passed. No real transporter accounts or farmer batch grants exist in production, so the actual partner authorization workflow remains unproven until real accounts are onboarded.
+
+
+## v1.5.1 — Farmer-Authorized Transporter Custody Access (2026-12-28)
+
+Production migration: `20261228141922_gaia_farmer_authorized_transporter_custody_access_v1_5_1`.
+
+- Added an authenticated directory RPC for verified transporter partners.
+- Extended the farmer batch grant RPC so `custodian` access can be granted to a verified processor or transporter; `operator` remains processor-only.
+- Farmer batch access listings now include partner type so farmers can distinguish transporters from processors.
+- Updated `app/farmer-batch-access.tsx` to expose verified transporters in the custodian picker and show partner category in the access ledger.
+
+Verification: production migration applied; the committed no-fixture SQL contract test passed. No real transporter accounts or farmer batch grants exist in production, so the actual partner authorization workflow remains unproven until real accounts are onboarded.
