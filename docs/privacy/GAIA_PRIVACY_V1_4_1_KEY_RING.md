@@ -45,3 +45,8 @@ Key backup, access review, recovery ownership and rotation approval remain opera
 Source-contract tests were updated, but not executed in this environment. No Deno type-check, cryptographic integration test, staging Edge Function deployment, key rotation, authenticated cross-account test or device test has been run.
 
 Staging project `ceyngigjjkdpejvqeuzq` remains empty (zero public tables and zero recorded migrations). The export manifest remains disabled. No production resources were changed.
+
+
+## v1.4.2 executable verification
+
+See `docs/privacy/GAIA_PRIVACY_V1_4_2_CRYPTO_TEST_HARNESS.md` for executable Web Crypto tests against the shared module used by the Edge Function.
