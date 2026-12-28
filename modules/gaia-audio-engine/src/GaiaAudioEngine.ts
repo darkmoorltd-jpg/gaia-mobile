@@ -13,6 +13,10 @@ export type GaiaAudioFrame = {
   data: string;
   sampleRate: number;
   encoding: 'pcm_s16le';
+  sequence: number;
+  sampleStart: number;
+  frameCount: number;
+  monotonicNs: number;
 };
 
 const Native = requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
