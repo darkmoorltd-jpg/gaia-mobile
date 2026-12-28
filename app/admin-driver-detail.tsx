@@ -411,10 +411,10 @@ export default function AdminDriverDetail() {
             <Text style={styles.sectionLabel}>DECISION</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Pressable onPress={() => setDecision('needs_correction')} style={[styles.decBtn, { borderColor: '#ffb300' }]}><Text style={[styles.decTxt, { color: '#ffb300' }]}>CORRECTION</Text></Pressable>
-              <Pressable onPress={() => setDecision('rejected') style={[styles.decBtn, { borderColor: '#ff3b5c' }]}><Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>
+              <Pressable onPress={() => setDecision('rejected')} style={[styles.decBtn, { borderColor: '#ff3b5c' }]}><Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>
               <Pressable onPress={() => setDecision('suspended')} style={[styles.decBtn, { borderColor: '#3b82f6' }]}><Text style={[styles.decTxt, { color: '#3b82f6' }]}>SUSPEND</Text></Pressable>
-              <Pressable onPress={() => allDone ? setDecision('active') : Alert.alert('Checklist incomplete')} style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: allDone ? palette.neon : 'transparent' }]}>
-                <Text style={[styles.decTxt, { color: allDone ? '#000' : palette.neon }]}>APPROVE</Text>
+              <Pressable onPress={() => setDecision('active')} style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: palette.neon }]}>
+                <Text style={[styles.decTxt, { color: '#000' }]}>APPROVE</Text>
               </Pressable>
             </View>
           </>
