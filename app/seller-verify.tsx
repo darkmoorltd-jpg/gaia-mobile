@@ -241,9 +241,9 @@ export default function SellerVerify() {
             <Text style={styles.label}>LEGAL NAME *</Text>
             <TextInput value={legalName} onChangeText={setLegalName} style={[styles.input, correctionFields.legal_name && styles.inputCorrection]} placeholder="Must match ID" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>DATE OF BIRTH (YYYY-MM-DD) *</Text>
-            <TextInput value={dob} onChangeText={setDob} style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholder="1990-01-01" style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={dob} onChangeText={setDob} style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholder="1990-01-01" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>NIN (11 digits) *</Text>
-            <TextInput value={nin} onChangeText={setNin} style={[styles.input, correctionFields.nin && styles.inputCorrection]} keyboardType="number-pad" maxLength={11} style={[styles.input, correctionFields.nin && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={nin} onChangeText={setNin} style={[styles.input, correctionFields.nin && styles.inputCorrection]} keyboardType="number-pad" maxLength={11} placeholderTextColor={palette.textDim} />
           </>
         )}
 
@@ -262,7 +262,7 @@ export default function SellerVerify() {
             <Text style={styles.label}>BANK NAME *</Text>
             <TextInput value={bankName} onChangeText={setBankName} style={[styles.input, correctionFields.bank_name && styles.inputCorrection]} placeholder="Access Bank" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NUMBER *</Text>
-            <TextInput value={acctNum} onChangeText={setAcctNum} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} keyboardType="number-pad" maxLength={10} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
+            <TextInput value={acctNum} onChangeText={setAcctNum} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} keyboardType="number-pad" maxLength={10} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NAME *</Text>
             <TextInput value={acctName} onChangeText={setAcctName} style={[styles.input, correctionFields.bank_account_name && styles.inputCorrection]} placeholder="Must match CAC name" placeholderTextColor={palette.textDim} />
             <Text style={styles.hint}>Account name must match your CAC registration. Mismatches will be rejected.</Text>
@@ -275,7 +275,7 @@ export default function SellerVerify() {
             <Text style={styles.label}>STATE *</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingRight: 12 }}>
               {NIGERIAN_STATES.map(s => (
-                <Pressable key={s} onPress={() => setState(s)} style={[styles.chip, state === s && styles.chipOn]}>
+                <Pressable key={s} onPress={() => setState(s)} style={[styles.chip, state === s && styles.chipOn, correctionFields.farm_state && styles.inputCorrection]}>
                   <Text style={[styles.chipTxt, state === s && styles.chipTxtOn]}>{s}</Text>
                 </Pressable>
               ))}
@@ -285,7 +285,7 @@ export default function SellerVerify() {
             <Text style={styles.label}>FARM ADDRESS *</Text>
             <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 70 }, correctionFields.farm_address && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>GPS PIN *</Text>
-            <Pressable onPress={captureGPS} disabled={locBusy} style={styles.gpsBtn}>
+            <Pressable onPress={captureGPS} disabled={locBusy} style={[styles.gpsBtn, correctionFields.farm_gps && styles.inputCorrection]}>
               {locBusy ? <ActivityIndicator color={palette.neon} /> :
                 <Text style={styles.gpsBtnTxt}>
                   {lat != null ? `📍 ${lat.toFixed(5)}, ${lon?.toFixed(5)}` : '📍 TAP TO PIN FARM LOCATION'}
@@ -297,9 +297,9 @@ export default function SellerVerify() {
         {step === 5 && (
           <>
             <Text style={styles.sectionLabel}>DOCUMENTS</Text>
-            <DocRow label="Selfie holding ID *" uri={selfie} onPick={() => takeSelfie(setSelfie)} />
-            <DocRow label="Government ID *" uri={idDoc} onPick={() => pick(setIdDoc)} />
-            <DocRow label="CAC certificate *" uri={cacCert} onPick={() => pick(setCacCert)} />
+            <DocRow label="Selfie holding ID *" uri={selfie} highlight={!!correctionFields.selfie_with_id} onPick={() => takeSelfie(setSelfie)} />
+            <DocRow label="Government ID *" uri={idDoc} highlight={!!correctionFields.id_document} onPick={() => pick(setIdDoc)} />
+            <DocRow label="CAC certificate *" uri={cacCert} highlight={!!correctionFields.cac_certificate} onPick={() => pick(setCacCert)} />
             <Text style={styles.hint}>Clear photos. Admin will compare against your typed info.</Text>
           </>
         )}
@@ -322,10 +322,10 @@ export default function SellerVerify() {
   );
 }
 
-function DocRow({ label, uri, onPick }: { label: string; uri: string | null; onPick: () => void }) {
+function DocRow({ label, uri, onPick, highlight }: { label: string; uri: string | null; onPick: () => void; highlight?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: palette.surface, borderRadius: 12, borderWidth: 1, borderColor: palette.border, marginBottom: 8 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: palette.surface, borderRadius: 12, borderWidth: 2, borderColor: highlight ? '#ffb300' : palette.border, marginBottom: 8, backgroundColor: highlight ? 'rgba(255,179,0,0.08)' : palette.surface }}>
       {uri ? <Image source={{ uri }} style={{ width: 48, height: 48, borderRadius: 8 }} /> : null}
       <Text style={{ flex: 1, fontSize: 13, color: palette.text }}>{label}</Text>
       <Pressable onPress={onPick} style={{ paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, borderColor: palette.neon, borderRadius: 8 }}>
