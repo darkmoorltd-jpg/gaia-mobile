@@ -26,5 +26,5 @@ test('cleanup validates deterministic owner/request object paths and expiry', ()
 
 test('cleanup never accepts a caller-provided bucket or object path', () => {
   assert.doesNotMatch(source, /req\.json\(/);
-  assert.match(source, /storage\.from\(BUCKET\)\.remove\(\[path\]\)/);
+  assert.match(source, /storage\.from\(BUCKET\)\.remove\(\[path\]\)/);\n  assert.match(source, /export_artifact_cleanup/);\n  assert.match(source, /delete \(nextScope as Record<string, unknown>\)\.export_artifact/);\n  assert.match(source, /const from = 0/);
 });
