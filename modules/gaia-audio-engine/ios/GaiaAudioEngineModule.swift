@@ -106,9 +106,12 @@ public class GaiaAudioEngineModule: Module {
       // Attach the render node before the shared engine starts. This avoids
       // mutating the running AVAudioEngine graph when playback begins mid-capture.
       if !self.engine.attachedNodes.contains(self.player) {
-        let renderFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 1, interleaved: false)!
         self.engine.attach(self.player)
-        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: renderFormat)
+        // Leave the player-to-mixer connection format unspecified. The mixer
+        // performs format conversion from the scheduled TTS PCM rate (normally
+        // 24 kHz) to the active hardware route; hard-coding 16 kHz here causes
+        // a capture/playback format mismatch during duplex sessions.
+        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: nil)
       }
       if !self.engine.isRunning {
         self.engine.prepare()
@@ -125,7 +128,7 @@ public class GaiaAudioEngineModule: Module {
       let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(sampleRate), channels: 1, interleaved: false)!
       if !self.engine.attachedNodes.contains(self.player) {
         self.engine.attach(self.player)
-        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: format)
+        self.engine.connect(self.player, to: self.engine.mainMixerNode, format: nil)
       }
       self.playbackFormat = format
       self.timelineLock.lock()
