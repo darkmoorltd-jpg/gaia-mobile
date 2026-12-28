@@ -53,3 +53,18 @@ Model event capture around GS1 EPCIS concepts: what object/batch, when, where, w
 - EUDR status never defaults to compliant; missing evidence blocks readiness.
 - All critical handoffs have actor, time, location, quantity and supporting evidence or an explicit reason why a field is unavailable.
 - Tests cover RLS, append-only enforcement, split/merge, idempotency, QR visibility and recall propagation.
+
+
+## v1.4.8 — Farm Origin Privacy & Batch Access Boundaries (2026-12-28)
+
+Production migration: `20261228140635_gaia_farm_consumer_batch_privacy_and_legacy_event_authorization_v1_4_8`.
+
+- Removed the broad public batch read policy. Batch records include farm GPS, polygons, notes, photo references and compliance fields; anonymous clients now use only the deliberately minimised consumer QR RPC.
+- Removed the broad authenticated warehouse batch-update policy and direct client batch UPDATE/DELETE grants.
+- Added a private, security-definer batch access predicate for the farmer, assigned driver, warehouse owner/active receiver and administrator. It is used by batch and legacy event SELECT policies to avoid recursive RLS joins.
+- Removed anonymous direct reads from legacy batch events, supply-chain events, evidence metadata, batch participants and serialized consumer units.
+- Removed direct participant grants/revocation writes and direct consumer-unit DML. Existing authenticated RPC workflows remain the mutation interface.
+- Constrained legacy batch-event insertion to the owning farmer and actor; added a unique harvest-event-per-batch index to prevent duplicate timeline harvest entries on idempotent client retries.
+- Preserved authenticated harvest creation and anonymous public QR lookup through their existing RPCs.
+
+Verification: production catalog/privilege contract passed. Operational data remains empty (0 batches, 0 legacy batch events, 0 movements, 0 supply-chain events, 0 serialized units), so positive farmer/driver/warehouse row-access and QR journey tests still require genuine authenticated accounts and a real batch. This release does not claim a completed physical supply-chain journey.
