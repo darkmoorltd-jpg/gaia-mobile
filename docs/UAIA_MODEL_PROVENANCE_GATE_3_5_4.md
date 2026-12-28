@@ -7,7 +7,7 @@ The mobile client no longer treats route names or mutable model labels as model 
 Each specialist adapter reads the API `model_provenance` envelope. It accepts a provenance claim as verified only when:
 - API status is `verified`.
 - Artifact digest is 64 lowercase hexadecimal characters.
-- Fingerprint matches `sha256:<64 lowercase hexadecimal characters>`.
+- Fingerprint matches `sha256:<64 lowercase hexadecimal characters>` and uses `sha256-canonical-lines-v1`.
 - Provider, model ID and configuration version are present.
 
 Otherwise the observation is persisted with `specialist_version = NULL` and status `unverifiable` in the provenance JSON. A legacy API response with no provenance is also unverifiable.
@@ -22,4 +22,4 @@ Strict farm trends require both a valid SHA-256 fingerprint and a matching `mode
 
 ## Remaining security boundary
 
-The current client-originated insert path does not cryptographically attest that the API issued the metadata. The DB constraints prevent inconsistent fields but cannot prevent a malicious client from fabricating a consistent claim. A server-signed inference receipt and server-mediated trusted write path are still required before describing provenance as tamper-proof.
+The current client-originated insert path does not cryptographically attest that the API issued the metadata. The database recomputes the canonical fingerprint digest and prevents internally inconsistent values, but cannot prove that an operator-supplied artifact digest is genuine or that the API issued the envelope. A malicious client could still invent a self-consistent digest and claim. A server-signed inference receipt and server-mediated trusted write path are still required before describing provenance as tamper-proof. A server-signed inference receipt and server-mediated trusted write path are still required before describing provenance as tamper-proof.
