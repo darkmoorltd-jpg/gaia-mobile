@@ -84,6 +84,10 @@ export default function ResearchCommandCentre() {
   const [synthesisImplications, setSynthesisImplications] = useState('');
   const [synthesisReviewReason, setSynthesisReviewReason] = useState<Record<string,string>>({});
   const [knowledgeReleases, setKnowledgeReleases] = useState<any[]>([]);
+  const [brainSearchQuery, setBrainSearchQuery] = useState('');
+  const [brainSearchResults, setBrainSearchResults] = useState<any[]>([]);
+  const [brainTrace, setBrainTrace] = useState<any[]>([]);
+  const [brainSearchBusy, setBrainSearchBusy] = useState(false);
   const [releaseBoundaries, setReleaseBoundaries] = useState('Applies only to the crop/species, production system, geography, study population and environmental conditions represented in the verified evidence. Validate local conditions before operational use.');
   const [releaseExclusions, setReleaseExclusions] = useState('Do not apply outside the documented crop/species, cultivar, geography, treatment, dosage or environmental conditions without additional evidence.');
   const [releaseUncertainty, setReleaseUncertainty] = useState('Evidence remains limited by the reported study designs, sample sizes, methods and documented limitations. This synthesis is not a guarantee of outcomes.');
@@ -934,6 +938,36 @@ export default function ResearchCommandCentre() {
             ))}
             {synthesisReports.length===0 ? <Text style={styles.empty}>No synthesis reports created yet.</Text> : null}
 
+
+
+            <Text style={styles.sectionTitle}>GAIA Brain Knowledge Ingestion & Scientific Traceability v5</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Search released scientific evidence</Text>
+              <Text style={styles.muted}>Search returns only approved, active internal releases whose claims and source publications remain verified. Results preserve source passages, publication metadata, limitations and applicability boundaries. Search is currently English full-text retrieval; semantic vector retrieval and embeddings are a subsequent worker integration.</Text>
+              <Field label="Scientific question or search terms" value={brainSearchQuery} onChangeText={setBrainSearchQuery} styles={styles}/>
+              <Action label={brainSearchBusy?'SEARCHING…':'SEARCH GAIA BRAIN EVIDENCE'} disabled={brainSearchBusy || brainSearchQuery.trim().length<3} onPress={async()=>{setBrainSearchBusy(true);try{const {data,error:e}=await supabase.rpc('gaia_brain_search_scientific_knowledge',{p_query:brainSearchQuery.trim(),p_limit:12});if(e)throw e;setBrainSearchResults(data||[]);setBrainTrace([]);}catch(e:any){Alert.alert('Scientific search failed',e?.message||'Unable to search released evidence.');}finally{setBrainSearchBusy(false);}}} styles={styles}/>
+            </View>
+            {brainSearchResults.map((item:any)=><View key={item.chunk_id} style={styles.card}>
+              <Text style={styles.cardTitle}>{item.source_title}</Text>
+              <Text style={styles.small}>{item.publisher||'Publisher unavailable'} · {item.doi||'DOI unavailable'} · {item.page_start?('pp. '+item.page_start+(item.page_end&&item.page_end!==item.page_start?'-'+item.page_end:'')):'Page reference unavailable'}</Text>
+              <Text style={styles.body}>{item.content}</Text>
+              {item.exact_supporting_passage?<Text style={styles.muted}>Exact source passage: “{item.exact_supporting_passage}”</Text>:<Text style={styles.warning}>No exact supporting passage was captured for this claim.</Text>}
+              <Text style={styles.small}>Applicability: {item.applicability_boundaries}</Text>
+              <Text style={styles.small}>Excluded: {item.excluded_conditions}</Text>
+              <Text style={styles.small}>Uncertainty: {item.uncertainty_statement}</Text>
+              <Text style={styles.small}>Safety: {pretty(item.safety_class)} · Farmer guidance: disabled · Relevance: {Number(item.rank||0).toFixed(3)}</Text>
+              <Action label="VIEW FULL PROVENANCE TRACE" onPress={async()=>{try{const {data,error:e}=await supabase.rpc('gaia_brain_list_release_trace',{p_release_id:item.knowledge_release_id});if(e)throw e;setBrainTrace(data||[]);}catch(e:any){Alert.alert('Trace unavailable',e?.message||'Unable to retrieve provenance trace.');}}} styles={styles} compact/>
+            </View>)}
+            {brainSearchResults.length===0 && brainSearchQuery.trim().length>=3?<Text style={styles.empty}>No active verified scientific evidence matched this query.</Text>:null}
+            {brainTrace.length>0?<View style={styles.panel}>
+              <Text style={styles.panelTitle}>Scientific provenance trace</Text>
+              {brainTrace.map((trace:any)=><View key={trace.chunk_id} style={{marginBottom:12}}>
+                <Text style={styles.body}>{trace.source_title} · {trace.doi||'DOI unavailable'}</Text>
+                <Text style={styles.small}>Claim {String(trace.claim_id).slice(0,8)} · Source {String(trace.source_id).slice(0,8)} · Pages {trace.page_start||'?'}–{trace.page_end||'?'}</Text>
+                <Text style={styles.small}>SHA-256: {trace.content_sha256}</Text>
+                <Text style={styles.small}>Claim verified: {trace.claim_verified?'YES':'NO'} · Source verified: {trace.source_verified?'YES':'NO'} · Release active: {trace.release_active?'YES':'NO'}</Text>
+              </View>)}
+            </View>:null}
 
             <Text style={styles.sectionTitle}>Scientific Evidence Synthesis & Knowledge Release v4</Text>
             <View style={styles.panel}>
