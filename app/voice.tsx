@@ -19,7 +19,7 @@ import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
-import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector } from 'src/utils/conversationRuntime';
+import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -32,7 +32,6 @@ const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
 const LISTEN_WINDOW_MS = 8000;
 const SPEECH_START_TIMEOUT_MS = 2600;
-const END_OF_SPEECH_SILENCE_MS = 850;
 const MAX_FAILURES = 3;
 
 type Screen = 'welcome' | 'chat' | 'voice' | 'history';
@@ -645,6 +644,10 @@ function Voice() {
       let speechDetected = false;
       let lastSpeechAt = started;
       let meteringAvailable = false;
+      let speechStartedAt: number | null = null;
+      let accumulatedSpeechMs = 0;
+      let pauseCount = 0;
+      let wasSpeaking = false;
       const vad = new AdaptiveVoiceActivityDetector();
       while (activeRef.current && Date.now() - started < LISTEN_WINDOW_MS) {
         const now = Date.now();
@@ -658,13 +661,27 @@ function Voice() {
             if (activity.speaking) {
               speechDetected = true;
               lastSpeechAt = now;
+              if (!wasSpeaking) {
+                if (speechStartedAt !== null) pauseCount += 1;
+                speechStartedAt = now;
+              }
+            } else if (wasSpeaking && speechStartedAt !== null) {
+              accumulatedSpeechMs += Math.max(0, now - speechStartedAt);
+              speechStartedAt = null;
             }
+            wasSpeaking = activity.speaking;
           }
         } catch {
           // Devices without metering retain the bounded recording fallback.
         }
         if (meteringAvailable && !speechDetected && elapsed >= SPEECH_START_TIMEOUT_MS) break;
-        if (speechDetected && now - lastSpeechAt >= END_OF_SPEECH_SILENCE_MS) break;
+        const speechDurationMs = accumulatedSpeechMs + (speechStartedAt === null ? 0 : now - speechStartedAt);
+        const endpointSilenceMs = getAdaptiveEndpointSilenceMs({
+          speechDurationMs,
+          pauseCount,
+          language: voiceLang === 'auto' ? 'auto' : voiceLang,
+        });
+        if (speechDetected && now - lastSpeechAt >= endpointSilenceMs) break;
         if (!meteringAvailable && elapsed >= LISTEN_WINDOW_MS) break;
         await new Promise(r=>setTimeout(r, 100));
       }
