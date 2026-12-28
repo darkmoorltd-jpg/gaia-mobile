@@ -93,6 +93,9 @@ export default function AdminDrivers() {
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Driver Admin</Text>
         <Text style={styles.sub}>Review · approve · monitor</Text>
+        <Pressable onPress={() => router.push('/admin-driver-withdrawals' as any)} style={{ marginTop: 12, alignSelf: 'flex-start', backgroundColor: palette.neon, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 8 }}>
+          <Text style={{ color: '#000', fontSize: 10, fontWeight: '900' }}>DRIVER WITHDRAWALS</Text>
+        </Pressable>
       </View>
 
       <View style={styles.statsRow}>
