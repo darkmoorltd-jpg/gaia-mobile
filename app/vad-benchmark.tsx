@@ -3,7 +3,7 @@ import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, Act
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
-import { toByteArray } from 'base64-js';
+import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
 import { captureLabelledVadRun, LabelledVadFrame, saveVadDeviceRun } from '../src/utils/streamingVadDeviceHarness';
@@ -128,9 +128,7 @@ export default function VadBenchmarkScreen() {
       // 32 ms blocks preserve frame cadence; native write is awaited to avoid unbounded queueing.
       for (let offset = 0; offset + 1024 <= wav.pcm.length; offset += 1024) {
         const block = wav.pcm.slice(offset, offset + 1024);
-        let binary = '';
-        for (let i = 0; i < block.length; i++) binary += String.fromCharCode(block[i]);
-        const base64 = globalThis.btoa(binary);
+        const base64 = fromByteArray(block);
         await GaiaAudioEngine.writePlaybackFrame(base64);
       }
     } catch (e) { Alert.alert('Fixture playback failed', e instanceof Error ? e.message : 'Native playback failed'); }
@@ -143,7 +141,7 @@ export default function VadBenchmarkScreen() {
     try {
       const frames: LabelledVadFrame[] = wav.frames.map((frame, i) => ({ frame, ...labels[i] }));
       const result = await captureLabelledVadRun(vad, frames, {
-        appCommit: 'REPLACE_WITH_TESTED_APP_COMMIT',
+        appCommit: 'unrecorded-device-build',
         runId: `vad-${Date.now()}`,
         repeat: 1,
         fixtureSet: wavName,
