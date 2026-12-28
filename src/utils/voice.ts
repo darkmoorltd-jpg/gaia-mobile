@@ -228,7 +228,7 @@ export async function streamGaiaDraft(
   history: ChatTurn[] = [],
   token: string,
 ): Promise<string> {
-  const payload = { language: resolveLanguage(message), message, history: history.slice(-8) };
+  const payload = { language: language || resolveLanguage(message), message, history: history.slice(-8) };
   try {
     const response = await fetch(API_BASE + '/chat/stream', {
       method: 'POST',
