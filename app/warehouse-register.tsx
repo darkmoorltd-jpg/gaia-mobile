@@ -361,6 +361,8 @@ export default function WarehouseRegisterWizard() {
             facility_count: parseInt(facilityCount) || 1,
             unit_types: unitTypes,
             verification_documents: docPaths,
+            cac_verified_name: cacVerification?.company?.registered_name || null,
+            cac_verified_at: cacVerification?.verified ? new Date().toISOString() : null,
             contact_role: contactRole,
             reference_1: ref1,
             reference_2: ref2,
