@@ -242,6 +242,7 @@ export default function DriverApp() {
 
   // ---- offer actions ----
   const acceptOffer = async () => {
+    if (isOffline) return Alert.alert('Connection required', 'Reconnect before accepting a dispatch offer.');
     if (!pendingOffer) return;
     const offerId = pendingOffer.id;
     setPendingOffer(null);
@@ -267,6 +268,7 @@ export default function DriverApp() {
 
   // ---- trip actions ----
   const startTrip = async () => {
+    if (isOffline) return Alert.alert('Connection required', 'Reconnect before starting a trip.');
     if (!activeJob) return;
     setBusy(true);
     try {
@@ -287,6 +289,7 @@ export default function DriverApp() {
   };
 
   const triggerSOS = () => {
+    if (isOffline) return Alert.alert('Connection required', 'SOS could not be sent because the device is offline. Call local emergency services if you are in immediate danger.');
     if (!activeJob || !user) return;
     Alert.alert('Emergency', 'Send SOS with your GPS?', [
       { text: 'Cancel', style: 'cancel' },
@@ -330,6 +333,7 @@ export default function DriverApp() {
 
   // ---- deliver ----
   const submitDelivery = async () => {
+    if (isOffline) return Alert.alert('Connection required', 'Reconnect before submitting proof of delivery.');
     if (!activeJob) return;
     if (!deliverPhoto) return Alert.alert('Photo required', 'Take a proof-of-delivery photo.');
     const weight = parseFloat(deliverWeight || String(activeJob.quantity_kg));
@@ -362,6 +366,7 @@ export default function DriverApp() {
 
   // ---- expense ----
   const submitExpense = async () => {
+    if (isOffline) return Alert.alert('Connection required', 'Reconnect before recording a trip expense.');
     if (!activeJob || !user) return;
     const amount = parseFloat(expenseAmount);
     if (!amount || amount <= 0) return Alert.alert('Amount required');
@@ -444,7 +449,7 @@ export default function DriverApp() {
       {isOffline && (
         <View style={{ marginHorizontal: 20, marginBottom: 10, padding: 10, borderRadius: 8, backgroundColor: '#5a3210', borderWidth: 1, borderColor: '#b7791f' }}>
           <Text style={{ color: '#ffd28a', fontSize: 12, fontWeight: '700' }}>
-            CONNECTION LOST — trip details remain visible. Dispatch, uploads and financial actions are paused until connectivity returns.
+            CONNECTION LOST — trip details remain visible. Reconnect before accepting dispatch, starting a trip, submitting evidence, logging expenses or sending SOS.
           </Text>
         </View>
       )}
