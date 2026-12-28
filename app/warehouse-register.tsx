@@ -7,6 +7,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import * as WebBrowser from 'expo-web-browser';
+import MapView, { Marker } from 'react-native-maps';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
@@ -78,6 +79,9 @@ export default function WarehouseRegisterWizard() {
   const [lat, setLat] = useState<number | null>(null);
   const [lon, setLon] = useState<number | null>(null);
   const [locBusy, setLocBusy] = useState(false);
+  const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
+  const [sitePhotos, setSitePhotos] = useState<string[]>([]);
+  const [siteVideo, setSiteVideo] = useState<string | null>(null);
 
   // Documents — new uploads
   const [docs, setDocs] = useState<Record<string, string | null>>({});
@@ -141,6 +145,9 @@ export default function WarehouseRegisterWizard() {
     setAddress(existing.address || '');
     setLat(existing.head_office_lat ?? null);
     setLon(existing.head_office_lon ?? null);
+    setGpsAccuracy(existing.site_location_accuracy_m ?? null);
+    setSitePhotos(Array.isArray(existing.facility_photos) ? existing.facility_photos.map((x: any) => x.path).filter(Boolean).map((p: string) => 'stored:' + p) : []);
+    setSiteVideo(existing.site_video_path ? 'stored:' + existing.site_video_path : null);
     setBankName(existing.bank_name || '');
     setAcctNum(existing.bank_account_number || '');
     setAcctName(existing.bank_account_name || '');
@@ -190,9 +197,12 @@ export default function WarehouseRegisterWizard() {
       if (!contactEmail.trim() || !contactEmail.includes('@')) return 'Valid email required';
       if (!state) return 'State required';
       if (!address.trim()) return 'Address required';
-      if (lat == null || lon == null) return 'Tap "Pin my location" to capture GPS';
+      if (lat == null || lon == null) return 'Capture GPS while physically at the registered company address';
+      if (gpsAccuracy == null || gpsAccuracy > 50) return 'GPS accuracy must be 50 metres or better. Capture again at the company site.';
     }
     if (step === 3) {
+      if (sitePhotos.length < 15) return 'Capture at least 15 warehouse photos (' + sitePhotos.length + '/15).';
+      if (!siteVideo) return 'Capture a warehouse walkthrough video (maximum 60 seconds).';
       // For each required slot, must have either new upload OR existing doc
       for (const slot of DOC_SLOTS) {
         if (!slot.required) continue;
@@ -252,12 +262,28 @@ export default function WarehouseRegisterWizard() {
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       setLat(pos.coords.latitude);
       setLon(pos.coords.longitude);
-      Alert.alert('Location captured', `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`);
+      setGpsAccuracy(pos.coords.accuracy ?? null);
+      Alert.alert('Location captured', `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}\nAccuracy: ${Math.round(pos.coords.accuracy ?? 999)}m`);
     } catch (e: any) {
       Alert.alert('Location failed', e.message);
     } finally {
       setLocBusy(false);
     }
+  };
+
+  const captureWarehousePhoto = async () => {
+    if (sitePhotos.length >= 30) { Alert.alert('Photo limit', 'Maximum 30 site photos.'); return; }
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) { Alert.alert('Camera permission required'); return; }
+    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Images, quality: 0.82 });
+    if (!result.canceled && result.assets[0]?.uri) setSitePhotos(items => [...items, result.assets[0].uri]);
+  };
+
+  const captureWarehouseVideo = async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) { Alert.alert('Camera permission required'); return; }
+    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ImagePicker.MediaTypeOptions.Videos, videoMaxDuration: 60, quality: 0.7 });
+    if (!result.canceled && result.assets[0]?.uri) setSiteVideo(result.assets[0].uri);
   };
 
   const pickDoc = async (key: DocKey) => {
@@ -272,7 +298,7 @@ export default function WarehouseRegisterWizard() {
   const uploadDoc = async (key: string, uri: string): Promise<string> => {
     const resp = await fetch(uri);
     const blob = await resp.blob();
-    const ext = uri.split('.').pop() || 'jpg';
+    const ext = uri.split('.').pop()?.split('?')[0] || (key.includes('video') ? 'mp4' : 'jpg');
     const path = `${user!.id}/${key}-${Date.now()}.${ext}`;
     const { error } = await supabase.storage
       .from('warehouse-docs')
@@ -288,6 +314,13 @@ export default function WarehouseRegisterWizard() {
     try {
       // Build merged documents list — new uploads uploaded, unchanged existing reused
       const docPaths: { slot: string; path: string }[] = [];
+      const facilityPhotoPaths: any[] = [];
+      for (let i = 0; i < sitePhotos.length; i++) {
+        const uri = sitePhotos[i];
+        const path = uri.startsWith('stored:') ? uri.slice(7) : await uploadDoc('warehouse-site-photo', uri);
+        facilityPhotoPaths.push({ path, captured_at: new Date().toISOString(), latitude: lat, longitude: lon, capture_method: uri.startsWith('stored:') ? 'previously_submitted' : 'in_app_camera' });
+      }
+      const videoPath = siteVideo ? (siteVideo.startsWith('stored:') ? siteVideo.slice(7) : await uploadDoc('warehouse-site-video', siteVideo)) : null;
       for (const slot of DOC_SLOTS) {
         if (docs[slot.key]) {
           const path = await uploadDoc(slot.key, docs[slot.key]!);
@@ -327,6 +360,8 @@ export default function WarehouseRegisterWizard() {
           p_reference_2: ref2,
         });
         if (error) throw error;
+        const { error: evidenceError } = await supabase.from('warehouse_companies').update({ facility_photos: facilityPhotoPaths, site_video_path: videoPath, site_location_accuracy_m: gpsAccuracy, site_location_captured_at: new Date().toISOString() }).eq('id', existing.id);
+        if (evidenceError) throw evidenceError;
         Alert.alert(
           'Resubmitted',
           'Your updated application is back in the review queue. Admin will re-review within 1-3 business days.',
@@ -361,6 +396,10 @@ export default function WarehouseRegisterWizard() {
             facility_count: parseInt(facilityCount) || 1,
             unit_types: unitTypes,
             verification_documents: docPaths,
+            facility_photos: facilityPhotoPaths,
+            site_video_path: videoPath,
+            site_location_accuracy_m: gpsAccuracy,
+            site_location_captured_at: new Date().toISOString(),
             cac_verified_name: cacVerification?.company?.registered_name || null,
             cac_verified_at: cacVerification?.verified ? new Date().toISOString() : null,
             contact_role: contactRole,
@@ -576,6 +615,13 @@ export default function WarehouseRegisterWizard() {
                 </View>
               );
             })}
+            <Text style={styles.sectionLabel}>ON-SITE WAREHOUSE EVIDENCE — REQUIRED</Text>
+            <Text style={styles.metaSmall}>Capture at least 15 current photos with the camera at the registered site. Include frontage and signage, access road, loading bay, storage zones, floors, roof, ventilation, security, equipment and cold-room systems where applicable. Gallery uploads are not accepted as site evidence.</Text>
+            <Pressable onPress={captureWarehousePhoto} style={styles.locBtn}><Text style={styles.locBtnText}>📷 CAPTURE SITE PHOTO ({sitePhotos.length}/15)</Text></Pressable>
+            <View style={styles.row}>{sitePhotos.slice(-6).map((uri, index) => uri.startsWith('stored:') ? <Text key={index} style={styles.docStatus}>Previously submitted photo</Text> : <Image key={index} source={{ uri }} style={styles.thumb} />)}</View>
+            <Text style={styles.docStatus}>{sitePhotos.length >= 15 ? '✓ Minimum photo count met' : (15 - sitePhotos.length) + ' more photos required'}</Text>
+            <Pressable onPress={captureWarehouseVideo} style={[styles.locBtn, { marginTop: 12 }]}><Text style={styles.locBtnText}>{siteVideo ? '✓ RECAPTURE WALKTHROUGH VIDEO' : '🎥 RECORD WAREHOUSE WALKTHROUGH (≤60s)'}</Text></Pressable>
+            <Text style={styles.docStatus}>{siteVideo ? 'Video attached' : 'Video required'}</Text>
           </>
         )}
 
