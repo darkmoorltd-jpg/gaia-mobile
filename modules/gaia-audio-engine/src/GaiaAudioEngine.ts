@@ -7,6 +7,8 @@ export type NativeGaiaAudioEngine = {
   getAudioProcessingStatus(): Promise<Record<string, unknown>>;
   setAecMode(mode: GaiaAecMode): Promise<Record<string, unknown>>;
   runAecBenchmark(durationMs: number): Promise<Record<string, unknown>>;
+  setRawCaptureDiagnostics(enabled: boolean): Promise<Record<string, unknown>>;
+  createCalibrationStimulus(durationMs: number, sampleRate: number, startHz: number, endHz: number): Promise<Record<string, unknown>>;
   startCapture(sampleRate: number): Promise<Record<string, unknown>>;
   stopCapture(): Promise<{ stopped: boolean }>;
   startPlayback(sampleRate: number): Promise<Record<string, unknown>>;
@@ -45,6 +47,8 @@ export const GaiaAudioEngine = {
   getAudioProcessingStatus: () => Native.getAudioProcessingStatus(),
   setAecMode: (mode: GaiaAecMode) => Native.setAecMode(mode),
   runAecBenchmark: (durationMs = 3000) => Native.runAecBenchmark(durationMs),
+  setRawCaptureDiagnostics: (enabled: boolean) => Native.setRawCaptureDiagnostics(enabled),
+  createCalibrationStimulus: (durationMs = 5000, sampleRate = 24000, startHz = 80, endHz = 10000) => Native.createCalibrationStimulus(durationMs, sampleRate, startHz, endHz),
   startCapture: (sampleRate = 16000) => Native.startCapture(sampleRate),
   stopCapture: () => Native.stopCapture(),
   startPlayback: (sampleRate = 24000) => Native.startPlayback(sampleRate),
