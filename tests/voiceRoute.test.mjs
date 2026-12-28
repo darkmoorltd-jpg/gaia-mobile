@@ -5,7 +5,9 @@ import test from 'node:test';
 
 const root = process.cwd();
 const routePath = 'app/(tabs)/voice.tsx';
+const voiceScreenPath = 'src/screens/VoiceAgronomistScreen.tsx';
 const route = readFileSync(path.join(root, routePath), 'utf8');
+const voiceScreen = readFileSync(path.join(root, voiceScreenPath), 'utf8');
 const home = readFileSync(path.join(root, 'app/(tabs)/index.tsx'), 'utf8');
 const tabs = readFileSync(path.join(root, 'app/(tabs)/_layout.tsx'), 'utf8');
 const rootLayout = readFileSync(path.join(root, 'app/_layout.tsx'), 'utf8');
@@ -50,4 +52,13 @@ test('Voice screen has an error boundary with a visible retry action', () => {
   assert.match(route, /class VoiceErrorBoundary extends React\.Component/);
   assert.match(route, /TRY AGAIN/);
   assert.match(route, /this\.state\.error\.message/);
+});
+
+
+test('Voice route lazy-loads the experience and exposes module-load failures', () => {
+  assert.ok(existsSync(path.join(root, voiceScreenPath)));
+  assert.match(route, /import\(['"]\.\.\/\.\.\/src\/screens\/VoiceAgronomistScreen['"]\)/);
+  assert.match(route, /GAIA Voice could not start/);
+  assert.match(route, /RETRY VOICE/);
+  assert.match(voiceScreen, /export default VoiceWrapped/);
 });
