@@ -128,7 +128,7 @@ export default function FarmTwinScreen() {
             </View>
             <Text style={styles.candidateMeta}>{item.specialist_id} · Station {item.station_id} · {item.inspection_count} comparable inspection{item.inspection_count===1?'':'s'}</Text>
             <Text style={styles.candidateDates}>Crop stage: {titleCase(item.crop_stage)}</Text>
-            <Text style={styles.candidateDates}>Stored model identifier: {item.specialist_version}</Text>
+            <Text style={styles.candidateDates}>Verified model fingerprint: {item.specialist_version}</Text>
             <Text style={styles.candidateDates}>First: {formatDate(item.first_seen_at)}</Text>
             <Text style={styles.candidateDates}>Latest: {formatDate(item.latest_seen_at)}</Text>
             <View style={[styles.statusPill,item.interpretation==='repeated_at_station'?styles.statusGood:styles.statusOther]}>
