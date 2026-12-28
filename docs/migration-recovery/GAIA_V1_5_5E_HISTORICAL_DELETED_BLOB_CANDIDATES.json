@@ -1,0 +1,325 @@
+{
+  "schema": "gaia-historical-deleted-migration-blob-candidates/v1",
+  "captured_at": "2026-12-28",
+  "repository": "darkmoorltd-jpg/gaia-mobile",
+  "scope": "31 removed migration-path blobs recovered from selected deletion commits in the 261-commit GitHub migration-path history index",
+  "counts": {
+    "removed_migration_blobs": 31,
+    "ledger_name_matches": 16,
+    "identical_to_current_main_blob": 16,
+    "no_exact_ledger_name_match": 15
+  },
+  "caveat": "A Git blob establishes repository object bytes, not that those bytes were the SQL deployed to production. This inventory is not an authorization to replay any candidate.",
+  "entries": [
+    {
+      "historical_path": "supabase/migrations/20261228265000_gaia_v1_4_6_recall_authority_scope_hardening.sql",
+      "git_blob_sha": "dde8967d626017bcbbd59d50c858a952c77b54cf",
+      "removal_commit": "a01ccc816003d1a58f66203f622402b893f12c35",
+      "ledger_name_match": true,
+      "ledger_version": "20261228112159",
+      "current_main_blob_sha": "dde8967d626017bcbbd59d50c858a952c77b54cf",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228264000_gaia_v1_4_6_retailer_revocation_enforced_at_sale.sql",
+      "git_blob_sha": "ac7dce4f5dfc022e834f3a0403e1c66cc3aeb99c",
+      "removal_commit": "5452ba9957b746d68e3d46d7a8f58bfe9d666ec5",
+      "ledger_name_match": true,
+      "ledger_version": "20261228111926",
+      "current_main_blob_sha": "ac7dce4f5dfc022e834f3a0403e1c66cc3aeb99c",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228263000_gaia_v1_4_6_private_lifecycle_evidence_enforcement.sql",
+      "git_blob_sha": "f25c961431f1a6d98e5629ed3b33ed746047e780",
+      "removal_commit": "b27b7287cc9c8a6c1b515576c7a92eab628eef2a",
+      "ledger_name_match": true,
+      "ledger_version": "20261228111821",
+      "current_main_blob_sha": "f25c961431f1a6d98e5629ed3b33ed746047e780",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228262000_gaia_v1_4_6_farmer_retailer_access_directory.sql",
+      "git_blob_sha": "63556d57f7c8051e692ead4d718cf80d76103158",
+      "removal_commit": "9685392050e971fceb878c70e4851c380db71ddc",
+      "ledger_name_match": true,
+      "ledger_version": "20261228111530",
+      "current_main_blob_sha": "63556d57f7c8051e692ead4d718cf80d76103158",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228261000_gaia_v1_4_6_product_lifecycle_queue.sql",
+      "git_blob_sha": "7d722280d6cc9c8c81e38ad5432b2c5ef9028e42",
+      "removal_commit": "c555a712e7529319935a0ec7cc334c8dfc88694e",
+      "ledger_name_match": true,
+      "ledger_version": "20261228111511",
+      "current_main_blob_sha": "7d722280d6cc9c8c81e38ad5432b2c5ef9028e42",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228260000_gaia_v1_4_6_product_lifecycle_operations_recall_enforcement.sql",
+      "git_blob_sha": "947dab32c542d89994889a2f30b8479638d82a5f",
+      "removal_commit": "5795b18f783402292fbcfaba87f93d481c0fc087",
+      "ledger_name_match": true,
+      "ledger_version": "20261228111432",
+      "current_main_blob_sha": "947dab32c542d89994889a2f30b8479638d82a5f",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228041500_gaia_contradiction_benchmark_list_domain_scope_fix_v1.sql",
+      "git_blob_sha": "3fc8f23b9e55f19f8a98479e669735336f986087",
+      "removal_commit": "0286ae54330d61d56b3cd799481f7a2934d50ead",
+      "ledger_name_match": true,
+      "ledger_version": "20261228041532",
+      "current_main_blob_sha": "3fc8f23b9e55f19f8a98479e669735336f986087",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228035331_gaia_brain_require_exact_source_passages_v5.sql",
+      "git_blob_sha": "a79d7a08ae88244d8aec5ee5cbab2f360d37e6c0",
+      "removal_commit": "6a07ecafd1aee79b6660698db41972933315aa5a",
+      "ledger_name_match": true,
+      "ledger_version": "20261228035338",
+      "current_main_blob_sha": "a79d7a08ae88244d8aec5ee5cbab2f360d37e6c0",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228035302_gaia_brain_source_url_and_trigger_acl_hardening_v5.sql",
+      "git_blob_sha": "eb38ec20b221de23d4cbbc96b92dcad7a62a7d93",
+      "removal_commit": "ce96113bacbdc4f731d8560738f9b2b94ed1c8f5",
+      "ledger_name_match": true,
+      "ledger_version": "20261228035303",
+      "current_main_blob_sha": "eb38ec20b221de23d4cbbc96b92dcad7a62a7d93",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228035018_gaia_knowledge_release_reviewer_json_revalidation_fix_v1.sql",
+      "git_blob_sha": "f70824412d1a8f43ba184d8bd114761128b7c52b",
+      "removal_commit": "351967be6152942aef77d12dc482252d0342ea79",
+      "ledger_name_match": true,
+      "ledger_version": "20261228034949",
+      "current_main_blob_sha": "f70824412d1a8f43ba184d8bd114761128b7c52b",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228034910_gaia_knowledge_release_reviewer_revalidation_v1.sql",
+      "git_blob_sha": "a8206b5b1205f40cc88b78f8bcc654bd69358072",
+      "removal_commit": "9d93773a0914cc97d14dda2592e6d7c602f2b83b",
+      "ledger_name_match": true,
+      "ledger_version": "20261228034933",
+      "current_main_blob_sha": "a8206b5b1205f40cc88b78f8bcc654bd69358072",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261228033500_gaia_synthesis_report_detail_and_version_guard_v1.sql",
+      "git_blob_sha": "3971cfd3276818e0588fb189e230de08ab153565",
+      "removal_commit": "b53068a83dfa94b574d23ca872908b0daf869fd4",
+      "ledger_name_match": true,
+      "ledger_version": "20261228033423",
+      "current_main_blob_sha": "3971cfd3276818e0588fb189e230de08ab153565",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213945_gaia_adjudication_fk_indexes_v1.sql",
+      "git_blob_sha": "3617f58bc6237677cc7631a98c88ac08ad2db8bc",
+      "removal_commit": "f09986ebb0b81cd0f3adc6ed0a185ac23007a4bb",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213900_gaia_research_snapshot_limit_guard_v1.sql",
+      "git_blob_sha": "0dc6cddea25492671114ebeb48b34be24e119e77",
+      "removal_commit": "c10d507c26668f31e71a9de17d5c4893e5d6228b",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213800_gaia_research_command_centre_completed_reviews_v1.sql",
+      "git_blob_sha": "50b56c0334e0c712529c1ba0cdbad15974ad5598",
+      "removal_commit": "5a219c5eeb3a2ca96c6dcc842cd2cb13ba4d4637",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227214000_gaia_research_command_centre_snapshot_v1.sql",
+      "git_blob_sha": "a149690b98d7fd101d80b44b099fe9b68a82f1c5",
+      "removal_commit": "445e32d11e2f6e9d8abda5081ffc115f5fa1332e",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213600_gaia_adjudication_independence_evidence_hardening_v1.sql",
+      "git_blob_sha": "ae29141df8d4c07aae3d67f238a08a1a7e697547",
+      "removal_commit": "5dc825638bb389b9e985b25cdd3ae8beac4854c4",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213500_gaia_scientific_evidence_adjudication_engine_v1.sql",
+      "git_blob_sha": "79e7d064589f6de2a22a955d12b18f1d622a072e",
+      "removal_commit": "c8f51b6caa384373d9d29431124133b2d70c62da",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227213100_gaia_expert_researcher_workspace_v1.sql",
+      "git_blob_sha": "d47e3a97d3f76d5e1419a9cf1eb6ea38f0d7d427",
+      "removal_commit": "e27e850c13b5e82532c9c47f26351856f9c7c074",
+      "ledger_name_match": true,
+      "ledger_version": "20261227213136",
+      "current_main_blob_sha": "d47e3a97d3f76d5e1419a9cf1eb6ea38f0d7d427",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227212900_gaia_research_dataset_management_centre_v1.sql",
+      "git_blob_sha": "19c6b2bf35bce4f97c4d34183dbe26498906fab9",
+      "removal_commit": "3a303b5ab5c47427add513b0ee93db0124190d1c",
+      "ledger_name_match": true,
+      "ledger_version": "20261227212933",
+      "current_main_blob_sha": "19c6b2bf35bce4f97c4d34183dbe26498906fab9",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227212350_gaia_quality_flags_require_review.sql",
+      "git_blob_sha": "088ebeea43d6a91e4d0a66a36f20dcce67dff79d",
+      "removal_commit": "7c933107310b40cc33abcbd80d29f2eda00d72fc",
+      "ledger_name_match": true,
+      "ledger_version": "20261227212358",
+      "current_main_blob_sha": "088ebeea43d6a91e4d0a66a36f20dcce67dff79d",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227212226_gaia_curation_function_search_path_hardening.sql",
+      "git_blob_sha": "20588799bf8deffeb80b9452c2284f7f773b5029",
+      "removal_commit": "d9a0e77a2c724f3d0127be7f78b3a987b6063743",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227212135_gaia_agricultural_data_quality_curation_v1.sql",
+      "git_blob_sha": "d9f6e6bfa47fc9871c4af060b044c8d735de2a03",
+      "removal_commit": "b2b80c68131469ec5f089cb730453342b52b4e18",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227223000_gaia_curation_function_search_path_hardening.sql",
+      "git_blob_sha": "20588799bf8deffeb80b9452c2284f7f773b5029",
+      "removal_commit": "07f975c2d5c8162786c60ef8825c18bf219877b4",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227222000_gaia_agricultural_data_quality_curation_v1.sql",
+      "git_blob_sha": "d9f6e6bfa47fc9871c4af060b044c8d735de2a03",
+      "removal_commit": "e7485a89951bdf7bd56855fec951335e19f4e46e",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227230000_gaia_agricultural_data_intelligence_foundation_v1.sql",
+      "git_blob_sha": "c9061570b4361a497ca3d7485c9706e4e18fadc9",
+      "removal_commit": "dde69c674779e47ec1ddec0873d31d29b775ba28",
+      "ledger_name_match": true,
+      "ledger_version": "20261227210836",
+      "current_main_blob_sha": "c9061570b4361a497ca3d7485c9706e4e18fadc9",
+      "blob_identical_to_current_main": true,
+      "classification": "same_blob_as_current_exact_candidate"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227195800_marketplace_ship_after_acceptance_fix_v1.sql",
+      "git_blob_sha": "4dbcc460a1d430701a7d1c11f3e462c020d23ea0",
+      "removal_commit": "9cfb16d00c3c7ea520896c002a7543d64675c25e",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227195700_marketplace_order_timeline_lifecycle_events_v1.sql",
+      "git_blob_sha": "c38820c8f3f173216e216fed4dd24afd9442c80d",
+      "removal_commit": "37bd0b34d09283ca8129cdbdb81021cdc4375785",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227195600_marketplace_acceptance_status_semantics_fix_v1.sql",
+      "git_blob_sha": "fc733abb6368ba71c1b2ae820c1485cdd5fb7343",
+      "removal_commit": "f45b1af635f38245415f35f764263234349ebcd2",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227195500_marketplace_seller_operations_order_timeline_v1.sql",
+      "git_blob_sha": "39d6d81c24309b3d24e38a7a94ae9facfc0cebd6",
+      "removal_commit": "e0b020c2622e79d389b4a51a66ba7e7e0bb66975",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    },
+    {
+      "historical_path": "supabase/migrations/20261227195000_marketplace_seller_buyer_realtime_publication_v1.sql",
+      "git_blob_sha": "80291ea47797842532e182113b3d267fa4f72212",
+      "removal_commit": "c7de1cd59b9680e78e048044bb71cba9dc63991b",
+      "ledger_name_match": false,
+      "ledger_version": null,
+      "current_main_blob_sha": null,
+      "blob_identical_to_current_main": null,
+      "classification": "no_exact_ledger_name_match"
+    }
+  ]
+}
