@@ -17,7 +17,7 @@ session = ort.InferenceSession(str(MODEL), sess_options=options, providers=["CPU
 expected_inputs = {
     "input": ("tensor(float)", [None, None]),
     "state": ("tensor(float)", [2, None, 128]),
-    "sr": ("tensor(int64)", [1]),
+    "sr": ("tensor(int64)", []),
 }
 expected_outputs = {
     "output": ("tensor(float)", [None, 1]),
@@ -45,7 +45,7 @@ validate(session.get_outputs(), expected_outputs, "output")
 
 state = np.zeros((2, 1, 128), dtype=np.float32)
 context_frame = np.zeros((1, 576), dtype=np.float32)
-sample_rate = np.array([16000], dtype=np.int64)
+sample_rate = np.array(16000, dtype=np.int64)
 
 # Silence smoke inference validates session creation, input binding, output names,
 # output tensor dimensions, recurrent-state chaining and finite probability range.
