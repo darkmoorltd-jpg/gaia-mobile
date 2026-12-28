@@ -41,7 +41,8 @@ test('separates growth stages and model versions instead of mixing trends',()=>{
  const ev=[evidence('e-o1','c1'),evidence('e-o2','c2'),evidence('e-o3','c2'),evidence('e-o4','c3')];
  const result=buildComparableStationTrends(cases.slice(0,3),rows,ev);
  assert.equal(result.trends.length,3);
- assert.ok(result.trends.every(item=>item.inspection_count===1));
+ assert.equal(result.trends.filter(item=>item.inspection_count===2).length,1);
+ assert.equal(result.trends.filter(item=>item.inspection_count===1).length,2);
 });
 
 test('excludes missing stage, missing model version, unmatched GPS and incomplete cases',()=>{
