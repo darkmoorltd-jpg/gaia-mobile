@@ -20,7 +20,29 @@ public class GaiaAudioEngineModule: Module {
     Events("onAudioFrame", "onAudioStatus")
 
     AsyncFunction("getCapabilities") { () -> [String: Any] in
-      ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true, "voiceProcessingApi": true, "voiceProcessingRequiresCompatibleRoute": true]
+      ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true,
+       "voiceProcessingApi": true, "voiceProcessingRequiresCompatibleRoute": true,
+       "aecMode": "ios_voice_processing"]
+    }
+
+    AsyncFunction("getClockSnapshot") { () -> [String: Any] in
+      var result: [String: Any] = [
+        "platform": "ios",
+        "captureSampleRate": self.activeSampleRate,
+        "renderSampleRate": self.playbackFormat?.sampleRate ?? 0,
+        "captureTimestampSource": "AVAudioTime_from_input_tap",
+        "renderTimestampSource": "AVAudioPlayerNode_lastRenderTime"
+      ]
+      if let renderTime = self.player.lastRenderTime,
+         let playerTime = self.player.playerTime(forNodeTime: renderTime) {
+        result["renderValid"] = true
+        result["renderFramePosition"] = playerTime.sampleTime
+        result["renderHostTimeTicks"] = renderTime.hostTime
+        result["renderHostTimeSeconds"] = AVAudioTime.seconds(forHostTime: renderTime.hostTime)
+      } else {
+        result["renderValid"] = false
+      }
+      return result
     }
 
     AsyncFunction("startCapture") { (sampleRate: Int) throws -> [String: Any] in
@@ -40,7 +62,7 @@ public class GaiaAudioEngineModule: Module {
       self.captureSampleCursor = 0
       self.timelineLock.unlock()
       input.removeTap(onBus: 0)
-      input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+      input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, when in
         guard let self = self, let channel = buffer.floatChannelData?[0] else { return }
         let count = Int(buffer.frameLength)
         var pcm = [Int16](repeating: 0, count: count)
@@ -55,7 +77,10 @@ public class GaiaAudioEngineModule: Module {
         self.sendEvent("onAudioFrame", [
           "data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le",
           "sequence": sequence, "sampleStart": sampleStart, "frameCount": count,
-          "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
+          "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds),
+          "captureSampleTime": when.sampleTime,
+          "captureHostTimeTicks": when.hostTime,
+          "captureHostTimeSeconds": when.isHostTimeValid ? AVAudioTime.seconds(forHostTime: when.hostTime) : -1
         ])
       }
       // Attach the render node before the shared engine starts. This avoids
