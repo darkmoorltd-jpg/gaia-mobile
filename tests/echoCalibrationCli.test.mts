@@ -34,3 +34,25 @@ test('calibration CLI rejects datasets without both labelled classes', () => {
     assert.match(result.stderr,/Need at least 10 independent sessions per class/);
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
+
+
+test('held-out evaluator reports Brier score and confusion metrics', () => {
+  const dir=mkdtempSync(join(tmpdir(),'gaia-echo-eval-'));
+  try {
+    const input=join(dir,'heldout.jsonl'), modelPath=join(dir,'model.json');
+    const rows=[
+      ...Array.from({length:12},()=>({type:'metadata',rawEchoAlignmentScore:0.05,echoLabel:0})),
+      ...Array.from({length:12},()=>({type:'metadata',rawEchoAlignmentScore:0.95,echoLabel:1})),
+    ];
+    writeFileSync(input,rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
+    writeFileSync(modelPath,JSON.stringify({version:1,method:'platt_logistic',intercept:-5,slope:10,sampleCount:40,positiveCount:20,negativeCount:20}));
+    const result=spawnSync(process.execPath,['scripts/evaluate-echo-calibration.mjs',input,modelPath],{encoding:'utf8'});
+    assert.equal(result.status,0,result.stderr);
+    const report=JSON.parse(result.stdout);
+    assert.equal(report.sampleCount,24);
+    assert.ok(report.brierScore>=0&&report.brierScore<=1);
+    assert.equal(report.confusion.tp,12);
+    assert.equal(report.confusion.tn,12);
+    assert.equal(report.reliability.length,10);
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
