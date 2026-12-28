@@ -9,7 +9,8 @@
     "web": "expo start --web",
     "postinstall": "bash ./patches/apply.sh",
     "start:go": "expo start --go",
-    "start:dev-client": "expo start --dev-client"
+    "start:dev-client": "expo start --dev-client",
+    "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
