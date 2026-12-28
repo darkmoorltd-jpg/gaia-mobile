@@ -1,0 +1,10 @@
+DO $$ DECLARE b numeric; BEGIN
+ IF has_function_privilege('anon','public.ledger_post(uuid,uuid,numeric,text,uuid,text)','execute') OR has_function_privilege('authenticated','public.ledger_post(uuid,uuid,numeric,text,uuid,text)','execute') THEN RAISE EXCEPTION 'ledger_post is client callable'; END IF;
+ IF has_function_privilege('anon','public.escrow_release(text,uuid,text,uuid,numeric,text,uuid,text)','execute') OR has_function_privilege('authenticated','public.escrow_release(text,uuid,text,uuid,numeric,text,uuid,text)','execute') THEN RAISE EXCEPTION 'escrow_release is client callable'; END IF;
+ IF has_function_privilege('anon','public.record_payout_transfer(text,uuid,numeric,text,text,text,uuid,uuid)','execute') OR has_function_privilege('authenticated','public.record_payout_transfer(text,uuid,numeric,text,text,text,uuid,uuid)','execute') THEN RAISE EXCEPTION 'record_payout_transfer is client callable'; END IF;
+ IF has_table_privilege('authenticated','public.driver_withdrawals','insert') OR has_table_privilege('authenticated','public.driver_withdrawals','update') THEN RAISE EXCEPTION 'withdrawal table client mutation remains'; END IF;
+ IF NOT has_function_privilege('authenticated','public.request_driver_withdrawal(numeric)','execute') OR NOT has_function_privilege('authenticated','public.gaia_admin_list_driver_withdrawals(text)','execute') OR NOT has_function_privilege('authenticated','public.gaia_admin_review_driver_withdrawal(uuid,text,text,text)','execute') THEN RAISE EXCEPTION 'withdrawal workflow RPC grants missing'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_indexes WHERE schemaname='public' AND indexname='gaia_driver_one_open_withdrawal_per_driver') THEN RAISE EXCEPTION 'one-open-withdrawal index missing'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.gaia_driver_withdrawal_audit'::regclass AND tgname='gaia_driver_withdrawal_audit_immutable') THEN RAISE EXCEPTION 'withdrawal audit immutability missing'; END IF;
+ RAISE NOTICE 'GAIA Driver v1.6.1 static financial contract passed; no withdrawal or bank transfer was created.';
+END $$;
