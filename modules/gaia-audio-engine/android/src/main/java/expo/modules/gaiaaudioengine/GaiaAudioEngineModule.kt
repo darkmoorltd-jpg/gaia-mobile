@@ -5,6 +5,7 @@ import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.AudioTimestamp
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.NoiseSuppressor
@@ -99,6 +100,18 @@ class GaiaAudioEngineModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("GaiaAudioEngine")
     Events("onAudioFrame", "onRenderReferenceFrame", "onAudioStatus")
+
+    AsyncFunction("getCaptureSourceCapabilities") {
+      val manager = appContext.reactContext?.getSystemService(android.content.Context.AUDIO_SERVICE) as? AudioManager
+      val unprocessedProperty = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) manager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) else null
+      val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && unprocessedProperty.equals("true", ignoreCase = true)
+      mapOf("platform" to "android", "voiceCommunicationAvailable" to true,
+        "unprocessedApiAvailable" to (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N),
+        "unprocessedAdvertisedByDevice" to supported,
+        "unprocessedProperty" to unprocessedProperty,
+        "independentConcurrentRawCapture" to false,
+        "note" to "UNPROCESSED is an opt-in sequential capture profile; device advertisement is not proof of a flat hardware path.")
+    }
 
     AsyncFunction("getCapabilities") {
       mapOf(
@@ -368,13 +381,20 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
-    AsyncFunction("startCapture") { sampleRate: Int ->
+    AsyncFunction("startCapture") { sampleRate: Int, captureProfile: String ->
       if (running.get()) return@AsyncFunction mapOf("started" to true, "alreadyRunning" to true)
       require(sampleRate in 8000..48000) { "Unsupported sample rate" }
       val min = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
       require(min > 0) { "AudioRecord configuration unsupported" }
+      val profile = captureProfile.trim().lowercase()
+      require(profile == "voice_communication" || profile == "unprocessed") { "Capture profile must be voice_communication or unprocessed" }
+      val manager = appContext.reactContext?.getSystemService(android.content.Context.AUDIO_SERVICE) as? AudioManager
+      val unprocessedSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
+        manager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED).equals("true", ignoreCase = true)
+      require(profile != "unprocessed" || unprocessedSupported) { "UNPROCESSED capture is not advertised by this Android device; refusing to label a processed stream as raw." }
+      val source = if (profile == "unprocessed") MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.VOICE_COMMUNICATION
       val bufferSize = maxOf(min * 2, sampleRate / 5 * 2)
-      val audioRecord = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
+      val audioRecord = AudioRecord(source, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
       check(audioRecord.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
       recorder = audioRecord
       captureSampleRate = sampleRate
@@ -382,11 +402,11 @@ class GaiaAudioEngineModule : Module() {
       nativeReferenceRing.reset(); captureRenderMapper.reset(); renderSourceToHardwareOffset = 0L; estimatedAcousticDelaySamples = 0
       nativePartitionedAec.reset()
       nativeAecLastMetrics = null
-      aec = if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also {
+      aec = if (profile == "voice_communication" && AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(audioRecord.audioSessionId)?.also {
         it.enabled = nativeAecMode.get() == "auto" || nativeAecMode.get() == "platform"
       } else null
-      ns = if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
-      agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
+      ns = if (profile == "voice_communication" && NoiseSuppressor.isAvailable()) NoiseSuppressor.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
+      agc = if (profile == "voice_communication" && AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       audioRecord.startRecording()
       running.set(true)
       captureSequence.set(0)
@@ -494,7 +514,12 @@ class GaiaAudioEngineModule : Module() {
           else if (count < 0) { sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count)); break }
         }
       }
-      mapOf("started" to true, "sampleRate" to sampleRate, "aecMode" to nativeAecMode.get(), "aecEffectivePath" to effectiveAecPath(), "aecEnabled" to (aec?.enabled == true), "noiseSuppressorEnabled" to (ns?.enabled == true), "agcEnabled" to (agc?.enabled == true))
+      mapOf("started" to true, "sampleRate" to sampleRate, "captureProfile" to profile,
+        "captureSource" to if (profile == "unprocessed") "UNPROCESSED" else "VOICE_COMMUNICATION",
+        "unprocessedAdvertisedByDevice" to unprocessedSupported,
+        "rawCaptureGuarantee" to false,
+        "aecMode" to nativeAecMode.get(), "aecEffectivePath" to effectiveAecPath(),
+        "aecEnabled" to (aec?.enabled == true), "noiseSuppressorEnabled" to (ns?.enabled == true), "agcEnabled" to (agc?.enabled == true))
     }
 
     AsyncFunction("startPlayback") { sampleRate: Int ->
