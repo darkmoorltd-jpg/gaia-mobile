@@ -95,6 +95,16 @@ export async function flushDriverLocationQueue(expectedUserId?: string): Promise
         remaining.push(...queued.slice(i));
         break;
       }
+      // Trajectory assessment is a separate server-side operation. Failure here does not
+      // replay the already-acknowledged location or invent a route result.
+      const { data: assessment, error: assessmentError } = await supabase.rpc('gaia_assess_driver_trajectory', {
+        p_client_event_id: p.clientEventId,
+      });
+      if (assessmentError) {
+        console.warn('[GAIA Driver] Trajectory assessment unavailable:', assessmentError.message);
+      } else if (assessment?.route_deviation || assessment?.implausible_speed) {
+        console.warn('[GAIA Driver] Trajectory anomaly recorded:', assessment);
+      }
       if (data.delayed_evidence) {
         // Historical points are custody evidence only; never use them to declare arrival.
         console.info('[GAIA Driver] Delayed location accepted as historical evidence.');
