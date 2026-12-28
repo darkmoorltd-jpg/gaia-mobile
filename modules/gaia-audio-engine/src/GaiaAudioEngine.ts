@@ -22,6 +22,12 @@ export type GaiaAudioFrame = {
   captureSampleTime?: number;
   captureHostTimeTicks?: number;
   captureHostTimeSeconds?: number;
+  captureHardwareTimestampValid?: boolean;
+  captureHardwareFramePosition?: number;
+  captureHardwareTimeNs?: number;
+  renderHardwareTimestampValid?: boolean;
+  renderHardwareFramePosition?: number;
+  renderHardwareTimeNs?: number;
 };
 
 const Native = requireNativeModule<NativeGaiaAudioEngine>('GaiaAudioEngine');
