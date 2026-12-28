@@ -7,8 +7,9 @@ export interface CapturedFrame<T> {
 
 export interface VideoCaptureControllerOptions<T> {
   capture: () => Promise<T | null | undefined>;
-  onFrame: (frame: CapturedFrame<T>) => Promise<void>;
+  onFrame: (frame: CapturedFrame<T>) => Promise<boolean | void>;
   onError?: (error: unknown) => void;
+  onStopped?: (summary: CaptureSummary) => void | Promise<void>;
   intervalMs?: number;
   maxFrames?: number;
   maxDurationMs?: number;
@@ -25,10 +26,7 @@ export interface CaptureSummary {
   durationMs: number;
 }
 
-/**
- * Sequential, non-overlapping keyframe sampler. It owns its counters and
- * timestamps so React render closures cannot cause stale-frame persistence.
- */
+/** Sequential sampler: one camera capture and one evidence callback at a time. */
 export class VideoCaptureController<T> {
   private running = false;
   private stopReason: CaptureStopReason = 'manual';
@@ -37,6 +35,7 @@ export class VideoCaptureController<T> {
   private startedAtIso = '';
   private attempted = 0;
   private accepted = 0;
+  private activeCapture: Promise<void> | null = null;
   private finishPromise: Promise<CaptureSummary> | null = null;
 
   constructor(private readonly options: VideoCaptureControllerOptions<T>) {}
@@ -54,16 +53,21 @@ export class VideoCaptureController<T> {
     this.attempted = 0;
     this.accepted = 0;
     this.finishPromise = null;
-    void this.captureNext();
+    this.activeCapture = this.captureNext();
   }
 
-  stop(reason: CaptureStopReason = 'manual'): Promise<CaptureSummary> {
+  async stop(reason: CaptureStopReason = 'manual'): Promise<CaptureSummary> {
     if (this.finishPromise) return this.finishPromise;
     this.stopReason = reason;
     this.running = false;
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
-    this.finishPromise = Promise.resolve(this.summary());
+    this.finishPromise = (async () => {
+      if (this.activeCapture) await this.activeCapture;
+      const summary = this.summary();
+      await this.options.onStopped?.(summary);
+      return summary;
+    })();
     return this.finishPromise;
   }
 
@@ -84,11 +88,15 @@ export class VideoCaptureController<T> {
     const maxFrames = this.options.maxFrames ?? 20;
     const maxDuration = this.options.maxDurationMs ?? 45_000;
     if (this.attempted >= maxFrames) {
-      await this.stop('max_frames');
+      this.running = false;
+      this.stopReason = 'max_frames';
+      void this.stop('max_frames');
       return;
     }
     if (Date.now() - this.startedAtMs >= maxDuration) {
-      await this.stop('max_duration');
+      this.running = false;
+      this.stopReason = 'max_duration';
+      void this.stop('max_duration');
       return;
     }
 
@@ -102,8 +110,8 @@ export class VideoCaptureController<T> {
           elapsedMs: Date.now() - this.startedAtMs,
         };
         this.attempted += 1;
-        await this.options.onFrame(frame);
-        this.accepted += 1;
+        const accepted = await this.options.onFrame(frame);
+        if (accepted !== false) this.accepted += 1;
       }
     } catch (error) {
       this.attempted += 1;
@@ -112,13 +120,20 @@ export class VideoCaptureController<T> {
 
     if (!this.running) return;
     if (this.attempted >= maxFrames) {
-      await this.stop('max_frames');
+      this.running = false;
+      this.stopReason = 'max_frames';
+      // The current callback has completed; stop() can now finalize safely.
+      void this.stop('max_frames');
       return;
     }
     if (Date.now() - this.startedAtMs >= maxDuration) {
-      await this.stop('max_duration');
+      this.running = false;
+      this.stopReason = 'max_duration';
+      void this.stop('max_duration');
       return;
     }
-    this.timer = setTimeout(() => { void this.captureNext(); }, this.options.intervalMs ?? 2_000);
+    this.timer = setTimeout(() => {
+      this.activeCapture = this.captureNext();
+    }, this.options.intervalMs ?? 2_000);
   }
 }
