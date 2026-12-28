@@ -125,11 +125,16 @@ export function estimateEchoAlignment(
     for(let i=0;i<windowLength;i+=4)energy+=reference[start+i]*reference[start+i];
     if(energy>bestEnergy){bestEnergy=energy;analysisStart=start;}
   }
-  const stride=Math.max(4,Math.ceil(windowLength/8192));
+  // Decimate the time axis, not the delay axis. Advancing candidate delays by
+  // the same stride can skip a one-sample-wide correlation peak entirely.
+  // A short coarse window keeps the all-delay scan bounded; final refinement
+  // uses the full selected window.
+  const stride=Math.max(1,Math.ceil(windowLength/8192));
+  const coarseWindowLength=Math.min(windowLength,4096);
   let bestLag = 0, bestCorrelation = 0;
-  const evaluate = (lag: number, step: number) => {
+  const evaluate = (lag: number, step: number, requestedLength=windowLength) => {
     let dot=0, rr=0, mm=0, n=0;
-    const limit=Math.min(windowLength,microphone.length-analysisStart-lag);
+    const limit=Math.min(requestedLength,microphone.length-analysisStart-lag);
     for(let i=0;i<limit;i+=step) {
       const r=reference[analysisStart+i], m=microphone[analysisStart+i+lag];
       dot+=r*m; rr+=r*r; mm+=m*m; n++;
@@ -137,12 +142,13 @@ export function estimateEchoAlignment(
     if(n<128 || rr<1e-9 || mm<1e-9) return 0;
     return Math.abs(dot/Math.sqrt(rr*mm));
   };
-  for(let lag=0;lag<=maxDelaySamples;lag+=stride) {
-    const score=evaluate(lag,stride);
+  for(let lag=0;lag<=maxDelaySamples;lag++) {
+    const score=evaluate(lag,stride,coarseWindowLength);
     if(score>bestCorrelation){bestCorrelation=score;bestLag=lag;}
   }
   const coarse=bestLag;
-  const from=Math.max(0,coarse-stride+1), to=Math.min(maxDelaySamples,coarse+stride-1);
+  bestCorrelation=0;
+  const from=Math.max(0,coarse-2), to=Math.min(maxDelaySamples,coarse+2);
   for(let lag=from;lag<=to;lag++) {
     const score=evaluate(lag,1);
     if(score>bestCorrelation){bestCorrelation=score;bestLag=lag;}
