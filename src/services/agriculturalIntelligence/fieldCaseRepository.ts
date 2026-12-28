@@ -235,6 +235,7 @@ export async function recordSpecialistObservation(
     domain: observation.domain,
     specialist_id: observation.specialistId,
     specialist_version: observation.specialistVersion ?? null,
+    model_provenance: observation.modelProvenance ?? {},
     status: observation.status,
     predictions: observation.predictions,
     evidence_ids: observation.evidenceIds,
