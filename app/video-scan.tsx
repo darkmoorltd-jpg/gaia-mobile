@@ -52,6 +52,7 @@ export default function VideoScanScreen() {
   const [captureConsent, setCaptureConsent] = useState(false);
   const [locationConsent, setLocationConsent] = useState(false);
   const [scanning, setScanning] = useState(false);
+  const [cameraEnabled, setCameraEnabled] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [acceptedCount, setAcceptedCount] = useState(0);
   const [rejectedCount, setRejectedCount] = useState(0);
@@ -127,6 +128,12 @@ export default function VideoScanScreen() {
         cameraGranted = permission.granted;
       }
       if (!cameraGranted) throw new Error('Camera permission is required to capture farm evidence.');
+      setCameraEnabled(true);
+      // Wait for React to mount CameraView after the OS permission prompt.
+      for (let attempt = 0; attempt < 20 && !cameraRef.current; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      if (!cameraRef.current) throw new Error('Camera preview did not initialize. Close and reopen the capture screen.');
 
       locationRef.current = null;
       let locationConsentSnapshot: {
@@ -299,7 +306,7 @@ export default function VideoScanScreen() {
         </View>
 
         <Text style={styles.sectionTitle}>3. Capture</Text>
-        {cameraPermission?.granted ? (
+        {cameraEnabled || cameraPermission?.granted ? (
           <View style={styles.cameraWrap}>
             <CameraView ref={cameraRef} style={styles.camera} facing="back" />
             {!scanning ? <View pointerEvents="none" style={styles.cameraOverlay}>
