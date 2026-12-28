@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import manifest from "../../../src/privacy/gaia-subject-export.v1.json" with { type: "json" };
+import manifest from "../_shared/gaia-subject-export.v1.json" with { type: "json" };
 
 const BUCKET = "gaia-privacy-exports";
 const MAX_ROWS_PER_TABLE = 5000;
