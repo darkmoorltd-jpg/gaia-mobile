@@ -14,6 +14,9 @@ public class GaiaAudioEngineModule: Module {
   private var captureSequence: Int64 = 0
   private var captureSampleCursor: Int64 = 0
   private var playbackSampleCursor: Int64 = 0
+  private var latestCaptureSampleTime: Double = -1
+  private var latestCaptureHostTime: UInt64 = 0
+  private var latestCaptureHostTimeValid = false
 
   public func definition() -> ModuleDefinition {
     Name("GaiaAudioEngine")
@@ -30,6 +33,10 @@ public class GaiaAudioEngineModule: Module {
         "platform": "ios",
         "captureSampleRate": self.activeSampleRate,
         "renderSampleRate": self.playbackFormat?.sampleRate ?? 0,
+        "captureValid": self.latestCaptureHostTimeValid,
+        "captureFramePosition": self.latestCaptureSampleTime,
+        "captureHostTimeTicks": self.latestCaptureHostTime,
+        "captureHostTimeSeconds": self.latestCaptureHostTimeValid ? AVAudioTime.seconds(forHostTime: self.latestCaptureHostTime) : -1,
         "captureTimestampSource": "AVAudioTime_from_input_tap",
         "renderTimestampSource": "AVAudioPlayerNode_lastRenderTime"
       ]
@@ -60,6 +67,9 @@ public class GaiaAudioEngineModule: Module {
       self.timelineLock.lock()
       self.captureSequence = 0
       self.captureSampleCursor = 0
+      self.latestCaptureSampleTime = -1
+      self.latestCaptureHostTime = 0
+      self.latestCaptureHostTimeValid = false
       self.timelineLock.unlock()
       input.removeTap(onBus: 0)
       input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, when in
@@ -73,6 +83,9 @@ public class GaiaAudioEngineModule: Module {
         let sampleStart = self.captureSampleCursor
         self.captureSequence += 1
         self.captureSampleCursor += Int64(count)
+        self.latestCaptureSampleTime = when.sampleTime
+        self.latestCaptureHostTime = when.hostTime
+        self.latestCaptureHostTimeValid = when.isHostTimeValid
         self.timelineLock.unlock()
         self.sendEvent("onAudioFrame", [
           "data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le",
