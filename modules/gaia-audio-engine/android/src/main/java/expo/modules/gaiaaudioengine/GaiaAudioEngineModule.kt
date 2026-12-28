@@ -361,6 +361,41 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
+    AsyncFunction("evaluateAecTrial") {
+      referenceData: String, microphoneBeforeAecData: String, microphoneAfterAecData: String,
+      sampleRate: Int, maxDelayMs: Int, farEndOnly: Boolean,
+      captureTimestampValid: Boolean, renderTimestampValid: Boolean,
+      routeStable: Boolean, clipped: Boolean, droppedFrames: Long ->
+      fun decodeTrialPcm(value: String): ShortArray {
+        val bytes = Base64.decode(value, Base64.DEFAULT)
+        require(bytes.size >= 1024 && bytes.size % 2 == 0) { "Expected at least 512 PCM16LE mono samples" }
+        return ShortArray(bytes.size / 2) { i ->
+          (((bytes[i * 2 + 1].toInt() shl 8) or (bytes[i * 2].toInt() and 0xff))).toShort()
+        }
+      }
+      val result = AecTrialEvaluator.evaluate(
+        decodeTrialPcm(referenceData),
+        decodeTrialPcm(microphoneBeforeAecData),
+        decodeTrialPcm(microphoneAfterAecData),
+        sampleRate, maxDelayMs, farEndOnly,
+        captureTimestampValid, renderTimestampValid, routeStable, clipped, droppedFrames
+      )
+      mapOf(
+        "validForErle" to result.validForErle, "reason" to result.reason,
+        "sampleRate" to result.sampleRate, "alignedSamples" to result.alignedSamples,
+        "delaySamples" to result.delaySamples, "delayMs" to result.delayMs,
+        "correlationPeak" to result.correlationPeak,
+        "peakToSidelobeDb" to result.peakToSidelobeDb,
+        "rawEchoGain" to result.rawEchoGain, "residualEchoGain" to result.residualEchoGain,
+        "erleDb" to result.erleDb, "rawRms" to result.rawRms,
+        "residualRms" to result.residualRms,
+        "rawEchoExplainedPower" to result.rawEchoExplainedPower,
+        "residualEchoExplainedPower" to result.residualEchoExplainedPower,
+        "measurement" to "reference_correlated_far_end_only_estimate",
+        "winnerDeclared" to false
+      )
+    }
+
     AsyncFunction("estimateReferenceDelay") { referenceData: String, capturedData: String, sampleRate: Int ->
       require(sampleRate in 8000..48000) { "Unsupported sample rate" }
       fun decodePcm(value: String): ShortArray {
