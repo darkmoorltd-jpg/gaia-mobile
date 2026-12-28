@@ -132,3 +132,11 @@ Production migration: `20261228142925_gaia_distribution_operations_api_and_pre_d
 - Contract test: `supabase/tests/gaia_v1_5_2_distribution_operations_contract.sql`.
 - Verification: migration applied as `20261228142925`; no-fixture SQL contract passed; current production counts remain 0 shipments, 0 shipment items, 0 serialized units, 0 verified transporters and 0 verified retailers.
 - Acceptance limitation: positive authenticated custody progression and physical QR journey remain untested because there are no registered eligible partner accounts or serialized product units. CI/build validation is tracked separately; do not treat this backend contract as a physical delivery acceptance test.
+
+## GAIA v1.5.3 — Custody Role Isolation & Evidence Integrity Contract
+
+- Added `supabase/tests/gaia_v1_5_3_custody_role_isolation_contract.sql`.
+- The no-fixture production contract inspects transporter acceptance, processor dispatch and retailer receipt definitions for role-specific partner type, exact shipment assignment, allowed state, farmer authorization and lifecycle action gating.
+- Verified custody evidence ownership checks bind the evidence object to the authenticated actor, expected private bucket and storage object owner.
+- Verified anonymous execute is denied and authenticated execute is granted for the three custody transition RPCs.
+- Production execution passed. This is a static authorization contract, not a positive multi-account custody journey. No test partners, shipments or product units were created.
