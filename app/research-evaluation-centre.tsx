@@ -162,10 +162,10 @@ export default function ResearchEvaluationCentre() {
     </View>
     <View style={styles.card}>
       <Text style={styles.heading}>Evaluation history</Text>
-      <Text style={styles.muted}>Metrics: Precision@5, Recall@5, Mean Reciprocal Rank, citation precision and citation recall.</Text>
+      <Text style={styles.muted}>Metrics: Precision@5, Recall@5, Mean Reciprocal Rank, and retrieved-source precision/recall. Source coverage is a citation proxy, not an audit of citations in a generated answer.</Text>
       {runs.length===0?<Text style={styles.muted}>No evaluation runs yet. Runs require an active benchmark with at least 10 independently approved cases.</Text>:runs.map((r:any)=><View key={r.id} style={styles.run}><Text style={styles.setName}>Engine {r.engine_version} · {r.case_count} cases</Text><Text style={styles.muted}>P@5 {pct(r.precision_at_5)} · R@5 {pct(r.recall_at_5)} · MRR {pct(r.mrr)}</Text><Text style={styles.muted}>Citation P {pct(r.citation_precision)} · Citation R {pct(r.citation_recall)}</Text></View>)}
     </View>
-    <Text style={styles.foot}>No automatic threshold tuning or farmer-facing release is enabled by this evaluation workspace. Human approval remains mandatory.</Text>
+    <Text style={styles.foot}>No automatic threshold tuning, model training or farmer-facing release is enabled. Retrieved-source coverage is not answer-level citation verification; human scientific approval remains mandatory.</Text>
   </ScrollView>;
 }
 const pct=(n:any)=>n==null?'—':`${(Number(n)*100).toFixed(1)}%`;
