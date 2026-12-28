@@ -8,15 +8,56 @@
   "sample_rate_hz": 16000,
   "frame_samples": 512,
   "context_samples": 64,
-  "state_shape": [2, 1, 128],
+  "state_shape": [
+    2,
+    1,
+    128
+  ],
   "input_tensors": {
-    "input": { "dtype": "float32", "shape": [1, 576], "meaning": "64-sample context + 512-sample frame" },
-    "state": { "dtype": "float32", "shape": [2, 1, 128], "meaning": "carried LSTM state" },
-    "sr": { "dtype": "int64", "shape": [], "value": 16000 }
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        576
+      ],
+      "meaning": "64-sample context + 512-sample frame"
+    },
+    "state": {
+      "dtype": "float32",
+      "shape": [
+        2,
+        1,
+        128
+      ],
+      "meaning": "carried LSTM state"
+    },
+    "sr": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "value": 16000,
+      "meaning": "int64 sample-rate tensor containing [16000]; matches upstream reference implementation"
+    }
   },
   "output_tensors": {
-    "output": { "dtype": "float32", "shape": [1, 1], "meaning": "speech probability [0,1]" },
-    "stateN": { "dtype": "float32", "shape": [2, 1, 128], "meaning": "next LSTM state" }
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "meaning": "speech probability [0,1]"
+    },
+    "stateN": {
+      "dtype": "float32",
+      "shape": [
+        2,
+        1,
+        128
+      ],
+      "meaning": "next LSTM state"
+    }
   },
   "streaming_contract": {
     "frame_duration_ms": 32,
@@ -29,6 +70,7 @@
   "notes": [
     "The official upstream project documents MIT licensing and ONNX use.",
     "Do not activate this model until the exact ONNX artifact is vendored, SHA-256 is calculated from those bytes, and the manifest is updated.",
-    "Tensor names and dimensions must be rechecked against the vendored artifact with ONNX Runtime before enabling."
+    "Tensor names and dimensions must be rechecked against the vendored artifact with ONNX Runtime before enabling.",
+    "The sample-rate tensor is rank-1 with shape [1], matching the upstream C++ reference. Do not use a scalar [] tensor."
   ]
 }
