@@ -589,125 +589,256 @@ Raise a refund request from the app's Support tab, or email legal@darkmoor.com w
 
 export const DRIVER_AGREEMENT: LegalDoc = {
   slug: 'driver-agreement',
-  title: 'Driver Agreement',
-  version: '1.0',
-  updated: '2026-11-16',
-  body: `# GAIA Driver Agreement
+  title: 'GAIA Professional Driver & Carrier Agreement',
+  version: '2.0',
+  updated: '2026-12-28',
+  body: `# GAIA Professional Driver & Carrier Agreement
 
-Last updated: 16 November 2026 · Version 1.0
+**Version 2.0 · Effective 28 December 2026 · Governing law: Federal Republic of Nigeria**
 
-This Driver Agreement is between you ("Driver") and Darkmoor Ltd ("GAIA"). By registering as a driver, you accept it in full.
+This Agreement is between **Darkmoor Ltd**, operator of the GAIA platform ("GAIA" or "Platform"), and the individual or duly authorised business representative accepting it ("Driver", "Carrier" or "you"). It governs access to dispatch opportunities, collection and delivery of agricultural produce and other permitted cargo, custody evidence, platform payments and safety obligations.
 
----
+Submitting an application does not create an employment relationship, guarantee approval, guarantee work or authorise you to carry cargo. You may accept assignments only after GAIA has approved your identity, licence, vehicle, insurance and any additional compliance checks required for the assignment.
 
-## 1. Eligibility
+## 1. Definitions and scope
 
-1.1 You must be at least 21 years old.
+1.1 **Assignment** means a specific transport job accepted by you through GAIA, including its route, cargo, quantity, collection point, delivery point, time window, price and handling instructions.
 
-1.2 You must hold a valid Nigerian driver's license for the vehicle class you operate.
+1.2 **Cargo** means the produce, goods, packaging, equipment or other property identified in an Assignment.
 
-1.3 Your vehicle must be roadworthy, insured, and registered in Nigeria.
+1.3 **Custody event** means a recorded handover, collection, weighing, seal check, transfer, incident, arrival or delivery event, supported by the evidence required by GAIA.
 
-1.4 You must pass background and identity verification.
+1.4 **Verified status** means that the relevant check returned an acceptable result and has been reviewed under GAIA's current controls. Uploading a document, entering a number or receiving an automated response is not itself approval.
 
----
+1.5 This Agreement applies to every Assignment you accept. Assignment-specific terms shown before acceptance form part of that Assignment.
 
-## 2. Independent Contractor
+## 2. Eligibility, identity and due diligence
 
-2.1 You are an independent contractor, not an employee, agent, or partner of GAIA.
+2.1 You must be at least 21 years old and legally entitled to drive the vehicle class used for the Assignment.
 
-2.2 You control when and where you work.
+2.2 You must provide accurate, current and complete information, including your legal name, date of birth, contact details, residential address, NIN, driver's licence details, emergency contact, guarantor details where requested, bank payout details and vehicle particulars.
 
-2.3 You are responsible for your own taxes, pension, and insurance.
+2.3 You authorise GAIA, for the purposes explained in its Privacy Notice and subject to applicable law, to verify submitted information with relevant issuing authorities, licensed verification providers, banks, insurers, vehicle-registration authorities and other lawful sources.
 
-2.4 Nothing in this Agreement creates an employment relationship.
+2.4 Checks may include NIN or identity matching, driver's licence verification, bank-account name matching, duplicate identity and vehicle checks, vehicle-registration and ownership checks, insurance validation, sanctions or adverse-risk screening where lawful and proportionate, document authenticity review and manual due diligence.
 
----
+2.5 You must cooperate with reasonable requests for clarification, original documents, additional photographs, live capture, liveness checks, guarantor confirmation or in-person inspection.
 
-## 3. Platform Role
+2.6 GAIA may place an application or account in **Pending**, **Review**, **Restricted**, **Suspended** or **Rejected** status where information is incomplete, inconsistent, expired, unverifiable or presents a material safety, fraud or compliance concern. A provider's match result is evidence for review, not an automatic guarantee of suitability.
 
-3.1 GAIA provides technology to match you with cargo delivery jobs.
+2.7 You must promptly notify GAIA of any licence suspension, disqualification, accident, vehicle change, insurance cancellation, criminal charge relevant to driving or cargo security, material change in identity or payout details, or other event that may affect eligibility.
 
-3.2 GAIA is not party to the delivery contract between you and the shipper.
+## 3. Driver, vehicle and guarantor warranties
 
-3.3 GAIA does not guarantee job volume.
+3.1 You warrant that the licence you submit belongs to you, is genuine, current and valid for the vehicle class and intended use.
 
----
+3.2 You warrant that you own the vehicle or have lawful authority from its owner to use it commercially for the Assignments you accept. You must disclose any lease, hire-purchase, fleet or third-party ownership arrangement when requested.
 
-## 4. Fees
+3.3 You warrant that the registration, chassis/VIN, plate number, vehicle photographs, roadworthiness certificate and insurance documents are genuine and correspond to the vehicle used.
 
-4.1 GAIA charges commission on each completed delivery, deducted from the delivery fee shown in the app.
+3.4 You must not substitute a vehicle, driver, trailer or material vehicle component without prior approval where GAIA requires it.
 
-4.2 Commission rates are displayed before you accept any job.
+3.5 A guarantor is a due-diligence contact and is not automatically a co-debtor, insurer or guarantor of your liabilities merely because their details are supplied. Any enforceable guarantee requires a separate, clear written instrument signed by that guarantor and accepted by GAIA.
 
-4.3 Payouts are made to your verified bank account.
+3.6 You must not submit another person's identity document, impersonate another driver, lend your account, share credentials or allow an unapproved person to operate an Assignment.
 
-4.4 Payouts are processed after the receiver confirms delivery.
+## 4. Independent contractor relationship
 
----
+4.1 Unless a separate written employment contract says otherwise, you operate as an independent contractor. Nothing in this Agreement creates employment, partnership, agency, joint venture or authority to bind GAIA.
 
-## 5. Conduct
+4.2 You decide whether to accept an available Assignment. Once accepted, you are contractually responsible for performing it in accordance with the Assignment details and this Agreement.
 
-You will:
+4.3 You are responsible for your own taxes, permits, pension arrangements, operating costs, driver welfare and statutory obligations applicable to your business.
 
-5.1 handle cargo with reasonable care;
+4.4 GAIA does not promise a minimum number or value of Assignments, income, working hours or geographic coverage.
 
-5.2 arrive at pickup within the agreed window;
+## 5. Assignment acceptance and service levels
 
-5.3 complete delivery within the agreed window unless prevented by events outside your control;
+5.1 Before accepting an Assignment, review the cargo description, declared quantity/value where supplied, vehicle requirements, route, delivery window, handling conditions, fees and special instructions.
 
-5.4 maintain civil conduct with shippers and receivers;
+5.2 Do not accept an Assignment if your vehicle, licence, insurance, capacity, equipment, health or availability is inadequate for safe completion.
 
-5.5 report incidents (accidents, theft, breakdowns) immediately via the app's SOS feature;
+5.3 You must arrive at the collection point within the stated window, verify the batch or consignment identifiers, inspect visible packaging and record discrepancies before taking custody.
 
-5.6 not carry unauthorized passengers or cargo;
+5.4 You must not load more than the lawful or approved vehicle capacity, mix incompatible cargo, alter seals, tamper with packaging or divert cargo without authorisation.
 
-5.7 not use the Platform while under the influence of alcohol or drugs.
+5.5 You must deliver only to the authorised recipient or approved warehouse receiver identified by GAIA. A phone call or informal instruction does not override an in-app authorisation requirement.
 
----
+5.6 You must not subcontract, delegate, reassign or transfer an Assignment without GAIA's prior written or in-app approval.
 
-## 6. Cargo Loss and Damage
+## 6. Chain of custody, evidence and traceability
 
-6.1 If cargo is lost or damaged in transit due to your negligence, your liability is limited to the declared value of the goods, provided you cooperated fully with GAIA's investigation.
+6.1 You must use GAIA's prescribed workflow to record collection, departure, transit, arrival, handover and delivery events.
 
-6.2 GAIA may withhold payouts to cover verified claims.
+6.2 Evidence may include time-stamped photographs, batch QR/code scans, odometer readings, GPS location, vehicle/driver identity, seal numbers, weight tickets, receiver identity, signatures and incident reports.
 
-6.3 You should maintain your own cargo insurance.
+6.3 You must not falsify, stage, reuse, manipulate or knowingly submit misleading evidence, GPS coordinates, timestamps, signatures, weights or delivery confirmations.
 
----
+6.4 You must not mark cargo as collected, delivered or received before the event has actually occurred.
 
-## 7. Ratings and Suspension
+6.5 Where offline capture is enabled, you must synchronise the event as soon as a reliable connection is available and must not alter the original event time or evidence.
 
-7.1 Shippers may rate you after each delivery.
+6.6 You must preserve cargo integrity and cooperate with independent weighing, sampling, inspection, reconciliation and dispute investigations.
 
-7.2 A sustained average below 3.5 stars may result in review.
+6.7 A digital trace record is an operational evidence record. It is not, by itself, a certificate of product quality, ownership, regulatory compliance or authenticity.
 
-7.3 GAIA may suspend your account for breach of this Agreement, fraud, safety incidents, or legal requirements.
+## 7. Cargo care, loss and damage
 
----
+7.1 From the time you accept custody until authorised handover, you must exercise reasonable professional care appropriate to the cargo, route, weather and handling instructions.
 
-## 8. Termination
+7.2 You must use suitable loading, securing, ventilation, temperature control, sanitation and protective equipment where the cargo requires it.
 
-8.1 You may stop driving at any time by going offline.
+7.3 You must not open, consume, sell, pledge, exchange, abandon, unlawfully detain or otherwise deal with cargo except as expressly authorised.
 
-8.2 You may close your account by contacting support.
+7.4 You must immediately report loss, shortage, contamination, temperature excursion, spoilage, theft, accident, breakdown, seal discrepancy, delay or damage through GAIA and the appropriate emergency or law-enforcement channels.
 
-8.3 GAIA may terminate your access per Section 7.3.
+7.5 You must take reasonable steps to prevent further loss, preserve evidence and follow lawful instructions. Do not admit liability on behalf of GAIA or another party.
 
-8.4 Outstanding payouts owed to you will be released within 60 days of termination.
+7.6 Responsibility for loss or damage will be determined by the facts, applicable law, custody evidence, the Assignment terms and any applicable insurance. Nothing here imposes an automatic penalty or makes you liable for loss you did not cause.
 
----
+## 8. Road safety and legal compliance
 
-## 9. Governing Law
+8.1 You must obey Nigerian traffic, road-safety, vehicle-weight, loading, environmental, customs and other applicable laws.
 
-Nigerian law governs. Disputes follow the same arbitration procedure as the Terms of Service.
+8.2 You must never drive while impaired by alcohol, narcotics, medication that makes driving unsafe, fatigue or illness.
 
----
+8.3 You must not use a handheld phone while driving. Stop in a safe and lawful place before interacting with the app.
 
-## 10. Contact
+8.4 You must wear required safety equipment, secure cargo, maintain a safe speed and use only lawful routes.
 
-Darkmoor Ltd · legal@darkmoor.com
-`
+8.5 You must maintain a valid driver's licence, vehicle registration, roadworthiness certification and insurance required by law and by the Assignment.
+
+8.6 You must not carry prohibited, undeclared or unauthorised passengers or cargo.
+
+## 9. Insurance and vehicle maintenance
+
+9.1 You must maintain all compulsory motor insurance and any additional cargo, goods-in-transit, public-liability or commercial cover required by law, the vehicle class or the Assignment.
+
+9.2 You must provide accurate policy details and promptly disclose cancellation, lapse, non-renewal, material exclusion or claim that may affect cover.
+
+9.3 You must maintain the vehicle in safe operating condition, including tyres, brakes, lights, steering, restraints, refrigeration and safety equipment as applicable.
+
+9.4 GAIA may suspend Assignments where required insurance or roadworthiness evidence is missing, expired, inconsistent or cannot be verified.
+
+9.5 You remain responsible for understanding policy limits, exclusions, deductibles and claim-notification requirements. GAIA does not represent that your policy covers every cargo or incident.
+
+## 10. Fees, commissions and payouts
+
+10.1 The fee, commission, deductions and estimated payout for an Assignment will be displayed before acceptance or otherwise agreed in writing.
+
+10.2 GAIA may deduct only disclosed platform commissions, payment-processing charges, agreed adjustments and amounts lawfully due under the Assignment or applicable law.
+
+10.3 Payouts are made to the bank account verified and approved for your driver profile, subject to successful delivery evidence, receiver confirmation, reconciliation, fraud controls and applicable payment timelines.
+
+10.4 GAIA may temporarily hold a disputed or suspicious payout for a reasonable period while investigating a documented discrepancy, suspected fraud, legal restraint or cargo claim. GAIA will communicate the reason and review status where legally permitted.
+
+10.5 You must not request or accept off-platform payment to bypass the agreed Assignment workflow.
+
+10.6 You must promptly report an incorrect payout, duplicate payment, unauthorised deduction or suspected account compromise.
+
+## 11. Prohibited conduct and anti-fraud controls
+
+You must not:
+
+- forge, alter, borrow or misrepresent identity, licence, vehicle, insurance, ownership or bank documents;
+- manipulate GPS, device time, photographs, QR codes, signatures, weights or custody records;
+- collude with a shipper, receiver, warehouse, inspector or another driver to divert cargo or fabricate a delivery;
+- steal, substitute, conceal, damage or unlawfully retain cargo;
+- solicit bribes, kickbacks or undisclosed payments in connection with an Assignment;
+- harass, threaten, discriminate against or assault any person;
+- use another person's account or allow another person to use yours;
+- interfere with GAIA's systems, verification controls, audit records or other users' accounts.
+
+## 12. Monitoring, audits and investigations
+
+12.1 To operate logistics and protect users, GAIA may record Assignment events, app activity, location during active Assignments, communications sent through the Platform, verification outcomes and evidence submitted through the app, in accordance with its Privacy Notice and applicable law.
+
+12.2 GAIA may conduct proportionate desk reviews, document checks, vehicle inspections, reconciliation checks, incident investigations and periodic re-verification.
+
+12.3 You must cooperate honestly and preserve relevant records. Deliberate obstruction, evidence destruction or retaliation against a reporter may result in restriction or suspension.
+
+12.4 Automated flags are indicators for review, not conclusive findings of misconduct. You may provide an explanation and supporting evidence before a final adverse decision, except where immediate temporary action is reasonably necessary to protect safety, cargo, funds or legal compliance.
+
+## 13. Data protection and privacy
+
+13.1 GAIA processes personal data for account administration, identity and eligibility verification, dispatch, safety, fraud prevention, payments, traceability, support, legal compliance and dispute resolution.
+
+13.2 Data may be shared with verification providers, payment providers, insurers, shippers, authorised warehouses, regulators and law-enforcement authorities where necessary, lawful and proportionate.
+
+13.3 Sensitive identity numbers and financial information must be handled with restricted access, secure transmission, retention limits and appropriate safeguards. GAIA should retain verification outcomes and provider references rather than unnecessary copies of registry data wherever feasible.
+
+13.4 You must use shipper, receiver and farmer information only to perform the Assignment and must not sell, disclose, copy or reuse it for unrelated purposes.
+
+13.5 Your data rights, retention information, contact route and details of processors are described in the GAIA Privacy Notice. Nothing in this Agreement removes rights provided by the Nigeria Data Protection Act 2023.
+
+## 14. Ratings, complaints and service review
+
+14.1 Ratings and complaints may be used as one input in quality and safety reviews. A rating alone does not establish liability or misconduct.
+
+14.2 GAIA may request your response to a complaint and may consider objective evidence, including custody records, GPS, photographs, receiver confirmation and independent inspection.
+
+14.3 You may challenge an inaccurate record through the support or dispute process and provide relevant evidence.
+
+## 15. Suspension, restriction and termination
+
+15.1 GAIA may temporarily restrict access where a licence or insurance has expired, verification is pending, a credible safety concern exists, a serious incident is under investigation, or there is a reasonable indication of fraud or unlawful activity.
+
+15.2 Where practicable, GAIA will notify you of the reason, the evidence category and the steps required to request review. Immediate restrictions may be imposed first where necessary to protect people, cargo, funds or legal obligations.
+
+15.3 GAIA may terminate access for material breach, deliberate fraud, identity impersonation, cargo theft, serious safety violations, repeated unauthorised subcontracting or failure to maintain legal eligibility.
+
+15.4 You may stop accepting new Assignments at any time, but must complete or properly hand over an Assignment already accepted unless GAIA authorises cancellation or an emergency makes performance unsafe or unlawful.
+
+15.5 On termination, outstanding undisputed amounts will be reconciled and paid subject to lawful deductions, unresolved claims and applicable payment rules. Termination does not extinguish accrued rights or liabilities.
+
+## 16. Complaints and dispute resolution
+
+16.1 Raise operational complaints through GAIA support and include the Assignment reference and available evidence.
+
+16.2 The parties will first attempt good-faith negotiation. Where appropriate, they may use mediation before commencing formal proceedings.
+
+16.3 Nothing in this clause prevents either party from seeking urgent interim relief or exercising a statutory right before a competent authority or court.
+
+16.4 This Agreement is governed by the laws of the Federal Republic of Nigeria. Any arbitration agreement, seat, rules and appointment procedure must be separately and clearly agreed in a manner enforceable under the Arbitration and Mediation Act 2023. If no enforceable arbitration agreement exists, disputes may be brought before a court of competent jurisdiction.
+
+## 17. Liability and indemnity
+
+17.1 Each party remains responsible for loss, damage or liability to the extent caused by its own breach, negligence, fraud or unlawful conduct.
+
+17.2 Neither party excludes liability where exclusion is prohibited by law, including liability for fraud or death/personal injury caused by negligence.
+
+17.3 You are responsible for third-party claims to the extent they arise from your negligent driving, unlawful conduct, breach of this Agreement or mishandling of cargo.
+
+17.4 Any limitation of liability must be interpreted consistently with applicable law and the actual insurance and Assignment terms. No blanket clause in this Agreement guarantees that a particular cargo loss is capped at a declared value.
+
+## 18. Changes and notices
+
+18.1 GAIA may update operational procedures and this Agreement where reasonably required for safety, legal compliance or platform operation.
+
+18.2 Material changes will be notified through the app or another recorded channel. Where required by law or where the change materially alters your obligations, GAIA will request fresh acceptance before you accept further Assignments.
+
+18.3 The accepted version, timestamp and signature evidence will be recorded in your driver account.
+
+## 19. Electronic acceptance and acknowledgement
+
+By checking the acceptance box and submitting your typed electronic signature, you confirm that:
+
+- you have read and understood this Agreement and the linked Privacy Notice;
+- the information and documents you submit are true, current and complete;
+- you are authorised to use the vehicle and documents supplied;
+- you consent to the due-diligence checks described in this Agreement and the Privacy Notice, to the extent permitted by law;
+- you understand that submission does not guarantee approval, employment, earnings or assignments;
+- you agree to comply with the Assignment workflow, safety controls and chain-of-custody requirements.
+
+Your electronic acceptance is recorded with the Agreement version and acceptance timestamp. It does not replace any separate consent, guarantor instrument, insurance contract or statutory document required by law.
+
+## 20. Contact
+
+**Darkmoor Ltd — GAIA Logistics**  
+Legal: legal@darkmoor.com  
+Data protection: dpo@darkmoor.com
+
+**Important:** This is a platform contract template and should receive review by a Nigerian transport, employment and data-protection lawyer before production enforcement. `
 };
 
 export const ALL_DOCS = [
