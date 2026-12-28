@@ -21,6 +21,7 @@ export interface QueueItem {
 
 let storageTail: Promise<unknown> = Promise.resolve();
 let activeSync: Promise<void> | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
 function withStorageLock<T>(work: () => Promise<T>): Promise<T> {
   const next = storageTail.then(work, work);
@@ -78,6 +79,17 @@ export async function enqueueRpc(functionName: string, args: Record<string, any>
   return withStorageLock(async () => {
     const userId = await currentUserId();
     const queue = await readQueue(userId);
+    // A caller may retry enqueue after an uncertain network response. Reuse the
+    // existing evidence event when its stable client event ID is identical.
+    const clientEventId = args?.p_client_event_id;
+    if (typeof clientEventId === 'string' && clientEventId.length > 0) {
+      const existing = queue.find(item =>
+        item.action === 'rpc' &&
+        item.table === functionName &&
+        item.payload?.p_client_event_id === clientEventId
+      );
+      if (existing) return existing;
+    }
     if (queue.length >= MAX_QUEUE_ITEMS) throw new Error('Offline queue is full. Connect to the internet and sync before adding more work.');
     const item: QueueItem = {
       id: makeId(), table: functionName, action: 'rpc', payload: args,
@@ -142,6 +154,14 @@ export function syncQueue(): Promise<void> {
         item.lastAttemptAt = now;
         item.lastError = String(error?.message || error || 'Unknown sync error').slice(0, 500);
         remaining.push(item, ...queue.slice(index + 1));
+        // Retry automatically even if the device remains online and emits no
+        // further connectivity event. The failed item stays at the FIFO head.
+        if (!retryTimer) {
+          retryTimer = setTimeout(() => {
+            retryTimer = null;
+            void syncQueue().catch(error => console.warn('[offline] scheduled retry failed:', error));
+          }, RETRY_DELAY_MS);
+        }
         break;
       }
     }
