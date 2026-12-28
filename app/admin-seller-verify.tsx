@@ -363,6 +363,9 @@ export default function AdminSellerVerify() {
 
             {selected?.status === 'submitted' ? (
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 20 }}>
+                <Pressable onPress={() => { setCorrectionReasons({}); setCorrectionModal(true); }} style={[styles.bigBtn, { borderColor: '#ffb300' }]}>
+                  <Text style={[styles.bigBtnTxt, { color: '#ffb300' }]}>REQUEST FIX</Text>
+                </Pressable>
                 <Pressable onPress={() => { setRejectModal(selected); setRejectReason(''); }} style={[styles.bigBtn, { borderColor: '#ff3b5c' }]}>
                   <Text style={[styles.bigBtnTxt, { color: '#ff3b5c' }]}>REJECT</Text>
                 </Pressable>
