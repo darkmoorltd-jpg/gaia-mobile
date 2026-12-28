@@ -1,0 +1,11 @@
+DO $$ BEGIN
+ IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.driver_profiles'::regclass) OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.vehicles'::regclass) OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.driver_shifts'::regclass) THEN RAISE EXCEPTION 'driver table RLS disabled'; END IF;
+ IF has_table_privilege('authenticated','public.driver_profiles','insert') OR has_table_privilege('authenticated','public.driver_profiles','delete')
+  OR has_table_privilege('authenticated','public.vehicles','insert') OR has_table_privilege('authenticated','public.vehicles','update') OR has_table_privilege('authenticated','public.vehicles','delete')
+  OR has_table_privilege('authenticated','public.driver_shifts','insert') OR has_table_privilege('authenticated','public.driver_shifts','delete') THEN RAISE EXCEPTION 'direct protected driver table writes remain'; END IF;
+ IF has_function_privilege('anon','public.register_driver_application(text,text,date,text,text,text,text,date,text,text,text,text,text,text,text,text,text,text,text,numeric,text,text,text,text,text,text,date,text)','execute')
+  OR has_function_privilege('anon','public.driver_sign_agreement(text,text)','execute') OR has_function_privilege('anon','public.driver_start_shift()','execute') OR has_function_privilege('anon','public.driver_end_shift()','execute') THEN RAISE EXCEPTION 'anonymous driver workflow RPC access remains'; END IF;
+ IF NOT has_function_privilege('authenticated','public.register_driver_application(text,text,date,text,text,text,text,date,text,text,text,text,text,text,text,text,text,text,text,numeric,text,text,text,text,text,text,date,text)','execute')
+  OR NOT has_function_privilege('authenticated','public.driver_sign_agreement(text,text)','execute') OR NOT has_function_privilege('authenticated','public.driver_start_shift()','execute') OR NOT has_function_privilege('authenticated','public.driver_end_shift()','execute') THEN RAISE EXCEPTION 'authenticated workflow RPC grants missing'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_indexes WHERE schemaname='public' AND indexname='gaia_driver_one_active_shift_per_user') THEN RAISE EXCEPTION 'active shift unique index missing'; END IF;
+END $$;
