@@ -128,6 +128,19 @@ export default function AdminFarmBoundaryReview() {
               })()}
               <Text style={styles.meta}>Captured: {r.gps_captured_at ? new Date(r.gps_captured_at).toLocaleString() : '—'}</Text>
               <Text style={styles.meta}>Submitted: {r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '—'}{ageHours != null && r.status === 'pending' ? ' · ' + ageHours + 'h waiting' : ''}</Text>
+              <View style={styles.auditBlock}>
+                <Text style={styles.auditTitle}>EVIDENCE AUDIT HISTORY · {(r.event_history || []).length} EVENTS</Text>
+                {(r.event_history || []).length === 0
+                  ? <Text style={styles.meta}>No recorded evidence or review events. A farm is not verified until its submission and Ministry decision are recorded.</Text>
+                  : (r.event_history || []).map((event: any) => (
+                    <View key={event.event_id} style={styles.auditEvent}>
+                      <Text style={styles.auditEventTitle}>{String(event.event_type || 'event').replace(/_/g, ' ').toUpperCase()} · {String(event.status || '').toUpperCase()}</Text>
+                      <Text style={styles.meta}>{event.actor_role || 'unknown actor'} · {event.created_at ? new Date(event.created_at).toLocaleString() : 'time unavailable'}</Text>
+                      {event.gps_accuracy_m != null ? <Text style={styles.meta}>GPS accuracy ±{Number(event.gps_accuracy_m).toFixed(1)} m</Text> : null}
+                      {event.notes ? <Text style={styles.meta}>Rationale: {event.notes}</Text> : null}
+                    </View>
+                  ))}
+              </View>
               {r.boundary_rejection_reason ? <Text style={styles.rejectReason}>Previous rejection: {r.boundary_rejection_reason}</Text> : null}
               {r.status === 'pending' ? (
                 <>
@@ -183,6 +196,10 @@ const createStyles = (p: any) => StyleSheet.create({
   metricValue:{fontSize:13,fontWeight:'900',color:p.text},
   metricLabel:{fontSize:8,color:p.textMuted,marginTop:4,fontWeight:'800'},
   rejectReason:{fontSize:10,color:'#ff526b',marginTop:8},
+  auditBlock:{marginTop:12,padding:10,borderRadius:8,backgroundColor:p.obsidian,borderWidth:1,borderColor:p.border},
+  auditTitle:{fontSize:9,fontWeight:'900',letterSpacing:0.8,color:p.neon,marginBottom:8},
+  auditEvent:{paddingVertical:7,borderTopWidth:1,borderTopColor:p.border},
+  auditEventTitle:{fontSize:10,fontWeight:'900',color:p.text},
   input:{backgroundColor:p.obsidian,color:p.text,borderWidth:1,borderColor:p.border,borderRadius:8,padding:10,minHeight:44,marginTop:12,fontSize:11},
   actions:{flexDirection:'row',gap:8,marginTop:10},
   action:{flex:1,paddingVertical:12,borderRadius:8,alignItems:'center'},
