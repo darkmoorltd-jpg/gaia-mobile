@@ -6,10 +6,13 @@ import {
 import { useRouter, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
+import * as WebBrowser from 'expo-web-browser';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { WAREHOUSE_AGREEMENT } from 'src/legal/content';
+
+const GAIA_API_BASE = 'https://gaia-api-xuly.onrender.com';
 
 const NIGERIAN_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
 
@@ -60,6 +63,8 @@ export default function WarehouseRegisterWizard() {
   // Identity
   const [name, setName] = useState('');
   const [cac, setCac] = useState('');
+  const [cacVerification, setCacVerification] = useState<any>(null);
+  const [cacVerifying, setCacVerifying] = useState(false);
   const [tin, setTin] = useState('');
   const [years, setYears] = useState('');
 
@@ -175,6 +180,7 @@ export default function WarehouseRegisterWizard() {
     if (step === 1) {
       if (!name.trim()) return 'Company name required';
       if (!cac.trim()) return 'CAC registration required';
+      if (!editMode && !cacVerification?.verified) return 'Verify your CAC registration before continuing';
       if (!tin.trim()) return 'TIN required';
     }
     if (step === 2) {
@@ -215,6 +221,24 @@ export default function WarehouseRegisterWizard() {
   const back = () => {
     if (step === 1) { router.back(); return; }
     setStep((step - 1) as Step);
+  };
+
+  const verifyCac = async () => {
+    if (!cac.trim()) { Alert.alert('CAC required', 'Enter your CAC RC number first.'); return; }
+    setCacVerifying(true); setCacVerification(null);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error('Session expired. Sign in again.');
+      const response = await fetch(`${GAIA_API_BASE}/kyb/cac/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ registration_number: cac.trim(), registration_type: 'RC' }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result?.detail || 'CAC verification unavailable');
+      if (!result?.verified || !result?.company) { setCacVerification({ verified: false }); throw new Error('No matching CAC record found. Check your RC number.'); }
+      setCacVerification(result);
+      setName(String(result.company.registered_name || name));
+      Alert.alert('CAC verified', `${result.company.registered_name}\nStatus: ${result.company.registry_status || 'Returned'}`);
+    } catch (e: any) { Alert.alert('CAC verification', e.message || 'Verification failed'); }
+    finally { setCacVerifying(false); }
   };
 
   const captureLocation = async () => {
@@ -347,11 +371,15 @@ export default function WarehouseRegisterWizard() {
           .eq('owner_id', user!.id);
         if (updErr) throw updErr;
 
-        Alert.alert(
-          'Submitted',
-          'Application received. Admin review takes 1-3 business days.',
-          [{ text: 'OK', onPress: () => router.back() }],
-        );
+        const { data: savedCompany, error: companyLookupError } = await supabase.from('warehouse_companies').select('id').eq('owner_id', user!.id).single();
+        if (companyLookupError || !savedCompany?.id) throw new Error('Application saved but its payment record could not be located. Contact support before retrying.');
+        const { data: payment, error: paymentError } = await supabase.functions.invoke('charge-registration-fee', { body: { company_id: savedCompany.id } });
+        if (paymentError || !payment?.ok || !payment?.authorization_url) {
+          Alert.alert('Application saved — payment required', payment?.error || paymentError?.message || 'Payment could not be started. Return to application status to retry.', [{ text: 'OK', onPress: () => router.back() }]);
+          return;
+        }
+        const checkout = await WebBrowser.openAuthSessionAsync(payment.authorization_url, 'gaia://warehouse-pay-fee');
+        Alert.alert('Application submitted', checkout.type === 'success' ? 'Payment submitted for confirmation. Your application awaits admin review.' : 'Your application is saved. Complete the ₦20,000 application payment to enter the review queue.', [{ text: 'OK', onPress: () => router.back() }]);
       }
     } catch (e: any) {
       Alert.alert('Submission failed', e.message);
@@ -384,12 +412,7 @@ export default function WarehouseRegisterWizard() {
               </Text>
             </View>
 
-            {st === 'pending' && (
-              <Text style={styles.hint}>
-                ⏳ Admin is reviewing your application (1-3 business days).
-                {existing.resubmission_count > 0 ? ` · Resubmitted ${existing.resubmission_count} time(s).` : ''}
-              </Text>
-            )}
+            {st === 'pending' && <><Text style={styles.hint}>{paid ? 'Payment received. Your application is awaiting admin review.' : 'Application received. Pay the ₦20,000 application fee to enter the review queue.'}</Text>{!paid && <Pressable onPress={() => router.push(`/warehouse-pay-fee?company_id=${existing.id}` as any)} style={styles.cta}><Text style={styles.ctaText}>PAY ₦20,000 APPLICATION FEE</Text></Pressable>}</>}
             {st === 'rejected' && !existing.allow_resubmit && (
               <>
                 <Text style={styles.hint}>❌ {existing.rejection_reason || 'Application rejected.'}</Text>
@@ -470,6 +493,9 @@ export default function WarehouseRegisterWizard() {
             <TextInput value={cac} onChangeText={setCac} style={[styles.input, isFlagged('cac_registration') && styles.inputFlagged]} placeholder="RC-1234567" placeholderTextColor={palette.textDim} autoCapitalize="characters" />
             <Text style={styles.label}>TIN *</Text>
             <TextInput value={tin} onChangeText={setTin} style={[styles.input, isFlagged('tin') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
+            <Pressable onPress={verifyCac} disabled={cacVerifying || !cac.trim()} style={[styles.locBtn, { marginTop: 14, opacity: cacVerifying || !cac.trim() ? 0.55 : 1 }]}>{cacVerifying ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.locBtnText}>VERIFY CAC AGAINST REGISTRY</Text>}</Pressable>
+            {cacVerification?.verified && <Text style={[styles.docStatus, { color: palette.neon, marginTop: 8 }]}>✓ {cacVerification.company.registered_name} · {cacVerification.company.registry_status}</Text>}
+            {cacVerification && !cacVerification.verified && <Text style={[styles.docStatus, { color: '#ff3b5c', marginTop: 8 }]}>CAC record not found.</Text>}
             <Text style={styles.label}>YEARS IN BUSINESS</Text>
             <TextInput value={years} onChangeText={setYears} keyboardType="number-pad" style={styles.input} placeholderTextColor={palette.textDim} placeholder="e.g. 5" />
           </>
