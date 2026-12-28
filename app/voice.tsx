@@ -16,7 +16,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { MarkdownOutput } from 'src/components/MarkdownOutput';
-import { LANGUAGES, speakSmart, stopSpeaking } from 'src/utils/voice';
+import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -397,18 +397,12 @@ function Voice() {
     if (!draftAnswer) {
       try {
         const history = msgRef.current.slice(-MAX_HISTORY_SENT).map(m => ({ role: m.role, content: m.content }));
-        const response = await fetch(API_BASE + '/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({
-            language: lang || voiceLang || resolveLanguage(question || ''),
-            message: question,
-            history,
-          }),
-        });
-        if (!response.ok) return 'GAIA could not generate a response. Please try again.';
-        const data = await response.json();
-        draftAnswer = String(data.reply || data.answer || '');
+        draftAnswer = await streamGaiaDraft(
+          question,
+          lang || voiceLang || resolveLanguage(question || ''),
+          history,
+          token,
+        );
       } catch {
         return 'GAIA could not reach the answer service. Please try again.';
       }
