@@ -2,14 +2,14 @@
   "schema": "gaia-historical-deleted-migration-blob-candidates/v1",
   "captured_at": "2026-12-28",
   "repository": "darkmoorltd-jpg/gaia-mobile",
-  "scope": "31 removed migration-path blobs recovered from selected deletion commits in the 261-commit GitHub migration-path history index",
+  "scope": "31 removed migration-path blob identities indexed from selected deletion commits in the 261-commit GitHub migration-path history index",
   "counts": {
     "removed_migration_blobs": 31,
     "ledger_name_matches": 16,
     "identical_to_current_main_blob": 16,
     "no_exact_ledger_name_match": 15
   },
-  "caveat": "A Git blob establishes repository object bytes, not that those bytes were the SQL deployed to production. This inventory is not an authorization to replay any candidate.",
+  "caveat": "A Git blob SHA identifies a repository object; the SHA and deletion patch were indexed here, but not every object body was separately fetched. Neither proves that those bytes were the SQL deployed to production. This inventory is not an authorization to replay any candidate.",
   "entries": [
     {
       "historical_path": "supabase/migrations/20261228265000_gaia_v1_4_6_recall_authority_scope_hardening.sql",
