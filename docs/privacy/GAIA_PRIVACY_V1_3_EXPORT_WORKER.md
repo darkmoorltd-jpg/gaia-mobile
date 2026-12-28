@@ -30,7 +30,7 @@ Set these secrets only in the Supabase Edge Function environment:
 - `GAIA_PRIVACY_EXPORT_ENCRYPTION_KEY_B64`: base64 encoding of exactly 32 cryptographically random bytes. Generate outside the app; never commit it or place it in Expo environment variables.
 - Supabase-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 
-Provision a **private** Storage bucket named `gaia-privacy-exports` using `supabase/diagnostics/gaia_privacy_export_bucket_setup.sql`. Do not create public read policies. Only the service role used inside the Edge Function accesses the bucket. The setup SQL is committed but intentionally not executed because staging has not been restored and the privacy tables do not yet exist in staging.
+The bucket is configured with a 32 MiB object limit to accommodate the base64 AES-GCM envelope for a maximum 20 MiB plaintext payload. Provision a **private** Storage bucket named `gaia-privacy-exports` using `supabase/diagnostics/gaia_privacy_export_bucket_setup.sql`. Do not create public read policies. Only the service role used inside the Edge Function accesses the bucket. The setup SQL is committed but intentionally not executed because staging has not been restored and the privacy tables do not yet exist in staging.
 
 ## Mobile integration
 
