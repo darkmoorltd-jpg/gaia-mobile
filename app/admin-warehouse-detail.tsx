@@ -98,7 +98,7 @@ export default function AdminWarehouseDetail() {
       setNotesDirty(false);
 
       // Signed URLs for documents
-      const docs = Array.isArray(co?.documents) ? co!.documents : [];
+      const docs = Array.isArray(co?.verification_documents) ? co!.verification_documents : [];
       if (docs.length > 0) {
         const signed = await Promise.all(
           docs.map(async (d: any) => {
@@ -278,7 +278,7 @@ export default function AdminWarehouseDetail() {
               ? `Bank verified on ${new Date(company.bank_verified_at).toLocaleDateString()}`
               : 'Bank not verified'
           } />
-          <Row ok={signedDocs.length > 0} text={`${signedDocs.length} of ${Array.isArray(company.documents) ? company.documents.length : 0} documents uploaded`} />
+          <Row ok={signedDocs.length > 0} text={`${signedDocs.length} of ${Array.isArray(company.verification_documents) ? company.verification_documents.length : 0} documents uploaded`} />
           <Row ok={!!company.agreement_signed_at} text={
             company.agreement_signed_at
               ? `Agreement signed ${new Date(company.agreement_signed_at).toLocaleDateString()} — "${company.agreement_signature || ''}" (v${company.agreement_version || '?'})`
