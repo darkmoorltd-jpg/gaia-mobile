@@ -75,6 +75,15 @@ export default function ResearchCommandCentre() {
   const [synthesisGeography, setSynthesisGeography] = useState('Nigeria');
   const [synthesisSubject, setSynthesisSubject] = useState('');
   const [creatingSynthesis, setCreatingSynthesis] = useState(false);
+  const [selectedSynthesisReportId, setSelectedSynthesisReportId] = useState('');
+  const [selectedSynthesisClaimId, setSelectedSynthesisClaimId] = useState('');
+  const [synthesisEvidenceRole, setSynthesisEvidenceRole] = useState('supports_conclusion');
+  const [synthesisInterpretation, setSynthesisInterpretation] = useState('');
+  const [synthesisEvidenceSummary, setSynthesisEvidenceSummary] = useState('');
+  const [synthesisUncertainty, setSynthesisUncertainty] = useState('');
+  const [synthesisImplications, setSynthesisImplications] = useState('');
+  const [synthesisReviewReason, setSynthesisReviewReason] = useState<Record<string,string>>({});
+
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -254,7 +263,49 @@ export default function ResearchCommandCentre() {
     setCreatingSynthesis(false);
     if (rpcError) { Alert.alert('Synthesis draft not created', rpcError.message); return; }
     setSynthesisTitle(''); setSynthesisScope(''); setSynthesisSubject('');
+    setSelectedSynthesisReportId(data || '');
     Alert.alert('Synthesis draft created', 'Attach only independently verified claims from at least two distinct publications before submitting it for expert review.');
+    await load();
+  };
+
+  const attachSynthesisClaim = async () => {
+    if (!selectedSynthesisReportId || !selectedSynthesisClaimId || synthesisInterpretation.trim().length < 20) {
+      Alert.alert('Incomplete evidence link', 'Select a draft, select a verified claim and explain its relevance in at least 20 characters.');
+      return;
+    }
+    const { error: rpcError } = await supabase.rpc('gaia_researcher_attach_synthesis_claim', {
+      p_report_id: selectedSynthesisReportId, p_claim_id: selectedSynthesisClaimId,
+      p_evidence_role: synthesisEvidenceRole, p_interpretation: synthesisInterpretation.trim(),
+    });
+    if (rpcError) { Alert.alert('Claim not attached', rpcError.message); return; }
+    setSynthesisInterpretation('');
+    Alert.alert('Evidence linked', 'The verified claim has been linked to the synthesis draft.');
+    await load();
+  };
+
+  const submitSynthesisReport = async (report:any) => {
+    if (synthesisEvidenceSummary.trim().length < 80 || synthesisUncertainty.trim().length < 40 || synthesisImplications.trim().length < 30) {
+      Alert.alert('Synthesis is incomplete', 'Provide an evidence synthesis (80+ characters), uncertainty statement (40+) and practical implications (30+).');
+      return;
+    }
+    const { data, error: rpcError } = await supabase.rpc('gaia_researcher_submit_synthesis_report', {
+      p_report_id: report.id, p_evidence_summary: synthesisEvidenceSummary.trim(),
+      p_uncertainty_statement: synthesisUncertainty.trim(), p_practical_implications: synthesisImplications.trim(),
+    });
+    if (rpcError) { Alert.alert('Synthesis not submitted', rpcError.message); return; }
+    setSynthesisEvidenceSummary(''); setSynthesisUncertainty(''); setSynthesisImplications('');
+    Alert.alert('Synthesis submitted for review', 'The report now awaits independent research administrator review. It is not yet approved for GAIA Brain.');
+    await load();
+  };
+
+  const publishSynthesisReport = async (report:any, decision:'published'|'rejected') => {
+    const reason = (synthesisReviewReason[report.id] || '').trim();
+    if (reason.length < 30) { Alert.alert('Review rationale required', 'Provide at least 30 characters explaining the publication decision.'); return; }
+    const { error: rpcError } = await supabase.rpc('gaia_research_admin_publish_synthesis_report', {
+      p_report_id: report.id, p_decision: decision, p_rationale: reason,
+    });
+    if (rpcError) { Alert.alert('Review decision failed', rpcError.message); return; }
+    Alert.alert('Synthesis review recorded', decision==='published' ? 'The synthesis is now published as an expert-approved report.' : 'The synthesis was rejected with an audit rationale.');
     await load();
   };
 
@@ -577,23 +628,56 @@ export default function ResearchCommandCentre() {
             <Text style={styles.sectionTitle}>Scientific Knowledge Synthesis</Text>
             <View style={styles.panel}>
               <Text style={styles.panelTitle}>Create an evidence synthesis draft</Text>
-              <Text style={styles.muted}>A synthesis is not a vote and does not turn a majority into scientific truth. Record the precise scope and context. Only verified claims can be attached, and publication requires at least two claims from two distinct publications plus explicit uncertainty.</Text>
+              <Text style={styles.muted}>A synthesis is not a vote. Only verified claims can be attached. Publication requires at least two claims from two distinct publications, explicit uncertainty and independent administrator approval.</Text>
               <Field label="Synthesis title" value={synthesisTitle} onChangeText={setSynthesisTitle} styles={styles}/>
-              <Field label="Scope statement (population, intervention/exposure, outcome and study context)" value={synthesisScope} onChangeText={setSynthesisScope} multiline styles={styles}/>
+              <Field label="Scope statement (population, exposure/intervention, outcome and study context)" value={synthesisScope} onChangeText={setSynthesisScope} multiline styles={styles}/>
               <Text style={styles.label}>Research domain</Text>
               <View style={styles.chips}>{DOMAINS.map(x=><Chip key={x} label={pretty(x)} active={synthesisDomain===x} onPress={()=>setSynthesisDomain(x)} styles={styles}/>)}</View>
               <Field label="Geography (e.g. Nigeria, humid tropics)" value={synthesisGeography} onChangeText={setSynthesisGeography} styles={styles}/>
               <Field label="Crop, species or production system" value={synthesisSubject} onChangeText={setSynthesisSubject} styles={styles}/>
               <Action label={creatingSynthesis?'CREATING…':'CREATE SYNTHESIS DRAFT'} disabled={creatingSynthesis} onPress={createSynthesisReport} styles={styles}/>
             </View>
-            {synthesisReports.length===0 ? <Text style={styles.empty}>No synthesis reports created yet.</Text> : synthesisReports.map((report:any)=>(
+            {synthesisReports.map((report:any)=>(
               <View key={report.id} style={styles.card}>
                 <View style={styles.rowBetween}><Text style={styles.cardTitle}>{report.title}</Text><Badge label={report.status} styles={styles}/></View>
                 <Text style={styles.muted}>{pretty(report.domain)} · {report.geography || 'Geography not specified'} · Version {report.version}</Text>
                 <Text style={styles.body}>{report.scope_statement}</Text>
                 <Text style={styles.small}>{report.claim_count} linked claims · {report.source_count} distinct publications</Text>
+                {(report.claims||[]).map((claim:any)=>(
+                  <View key={claim.claim_id} style={{marginTop:10,paddingTop:9,borderTopWidth:1,borderTopColor:p.border}}>
+                    <Text style={styles.body}>{claim.claim_text}</Text>
+                    <Text style={styles.small}>{claim.source_title} · pp. {claim.page_start}-{claim.page_end} · {pretty(claim.evidence_role)}</Text>
+                    <Text style={styles.small}>“{claim.excerpt}”</Text>
+                    <Text style={styles.muted}>{claim.interpretation}</Text>
+                  </View>
+                ))}
+                {report.status==='draft' || report.status==='rejected' ? (
+                  <>
+                    <Text style={styles.label}>Attach a verified scientific claim</Text>
+                    <View style={styles.chips}>{researchClaims.filter((x:any)=>x.review_status==='verified').map((claim:any)=><Chip key={claim.id} label={(claim.claim_text||'').slice(0,48)} active={selectedSynthesisReportId===report.id && selectedSynthesisClaimId===claim.id} onPress={()=>{setSelectedSynthesisReportId(report.id);setSelectedSynthesisClaimId(claim.id);}} styles={styles}/>)}</View>
+                    <Text style={styles.label}>Evidence role</Text>
+                    <View style={styles.chips}>{['supports_conclusion','contradicts_conclusion','contextualizes','background'].map(x=><Chip key={x} label={pretty(x)} active={synthesisEvidenceRole===x} onPress={()=>setSynthesisEvidenceRole(x)} styles={styles}/>)}</View>
+                    <Field label="Why this claim matters in this scope (20+ characters)" value={synthesisInterpretation} onChangeText={setSynthesisInterpretation} multiline styles={styles}/>
+                    <Action label="ATTACH SELECTED VERIFIED CLAIM" onPress={attachSynthesisClaim} styles={styles} secondary/>
+                    <Field label="Evidence synthesis (minimum 80 characters)" value={synthesisEvidenceSummary} onChangeText={setSynthesisEvidenceSummary} multiline styles={styles}/>
+                    <Field label="Uncertainty and limitations (minimum 40 characters)" value={synthesisUncertainty} onChangeText={setSynthesisUncertainty} multiline styles={styles}/>
+                    <Field label="Practical implications and applicability (minimum 30 characters)" value={synthesisImplications} onChangeText={setSynthesisImplications} multiline styles={styles}/>
+                    <Action label="SUBMIT FOR INDEPENDENT REVIEW" onPress={()=>submitSynthesisReport(report)} styles={styles}/>
+                  </>
+                ) : null}
+                {report.status==='under_review' && snapshot?.membership?.professional_role==='research_admin' ? (
+                  <>
+                    <Field label="Administrator review rationale (30+ characters)" value={synthesisReviewReason[report.id]||''} onChangeText={(v:string)=>setSynthesisReviewReason(old=>({...old,[report.id]:v}))} multiline styles={styles}/>
+                    <View style={styles.buttonRow}>
+                      <Action label="PUBLISH" onPress={()=>publishSynthesisReport(report,'published')} styles={styles} compact/>
+                      <Action label="REJECT" onPress={()=>publishSynthesisReport(report,'rejected')} styles={styles} compact danger/>
+                    </View>
+                  </>
+                ) : null}
+                {report.status==='published' ? <Text style={styles.verified}>EXPERT-APPROVED SYNTHESIS · NOT AUTOMATICALLY A FARMER RECOMMENDATION</Text> : null}
               </View>
             ))}
+            {synthesisReports.length===0 ? <Text style={styles.empty}>No synthesis reports created yet.</Text> : null}
 
             <Text style={styles.sectionTitle}>Scientific Claim Extraction & Evidence Mapping</Text>
             <View style={styles.panel}>
