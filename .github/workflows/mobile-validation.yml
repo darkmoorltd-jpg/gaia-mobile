@@ -73,6 +73,8 @@ jobs:
         run: npm run test:spatial-intelligence
       - name: Temporal farm twin intelligence tests
         run: npm run test:farm-twin
+      - name: Repeatable farm sampling tests
+        run: npm run test:repeatable-sampling
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
