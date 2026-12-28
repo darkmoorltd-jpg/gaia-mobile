@@ -18,7 +18,8 @@
     "test:privacy-cleanup": "node --test tests/privacyExportCleanup.test.mjs",
     "test:privacy-crypto": "node --test tests/privacyCrypto.test.mjs",
     "test:voice-route": "node --test tests/voiceRoute.test.mjs",
-    "test:video-capture": "node --experimental-transform-types --test tests/videoCaptureController.test.mts"
+    "test:video-capture": "node --experimental-transform-types --test tests/videoCaptureController.test.mts",
+    "test:spatial-intelligence": "node --experimental-transform-types --test tests/farmSpatialIntelligence.test.mts"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
