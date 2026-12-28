@@ -1,0 +1,25 @@
+# UAIA Gate 3.5.4 — Mobile Provenance Enforcement
+
+The mobile client no longer treats route names or mutable model labels as model versions.
+
+## Runtime contract
+
+Each specialist adapter reads the API `model_provenance` envelope. It accepts a provenance claim as verified only when:
+- API status is `verified`.
+- Artifact digest is 64 lowercase hexadecimal characters.
+- Fingerprint matches `sha256:<64 lowercase hexadecimal characters>`.
+- Provider, model ID and configuration version are present.
+
+Otherwise the observation is persisted with `specialist_version = NULL` and status `unverifiable` in the provenance JSON. A legacy API response with no provenance is also unverifiable.
+
+## Persistence
+
+`gaia_specialist_observations.model_provenance` stores the structured metadata. `specialist_version` is reserved for the immutable fingerprint and is not a route alias.
+
+## Longitudinal rules
+
+Strict farm trends require both a valid SHA-256 fingerprint and a matching `model_provenance.fingerprint` with `status = verified`. Legacy rows, unknown builds and mismatched values are excluded. This prevents silent mixing of route aliases and unverified provider versions.
+
+## Remaining security boundary
+
+The current client-originated insert path does not cryptographically attest that the API issued the metadata. The DB constraints prevent inconsistent fields but cannot prevent a malicious client from fabricating a consistent claim. A server-signed inference receipt and server-mediated trusted write path are still required before describing provenance as tamper-proof.
