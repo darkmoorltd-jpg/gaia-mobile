@@ -118,3 +118,17 @@ Production migration: `20261228141922_gaia_farmer_authorized_transporter_custody
 - Updated `app/farmer-batch-access.tsx` to expose verified transporters in the custodian picker and show partner category in the access ledger.
 
 Verification: production migration applied; the committed no-fixture SQL contract test passed. No real transporter accounts or farmer batch grants exist in production, so the actual partner authorization workflow remains unproven until real accounts are onboarded.
+
+## GAIA v1.5.2 — Distribution Operations UI & Pre-Dispatch Cancellation
+
+Production migration: `20261228142925_gaia_distribution_operations_api_and_pre_dispatch_cancellation_v1_5_2`.
+
+- Added authenticated, batch-scoped distribution candidate RPC. It returns only in-market serialized units not already assigned to an active manifest, plus verified transporter partners with active farmer-granted `custodian` access and verified retailers with active farmer-granted `retailer` access.
+- Added actor-scoped shipment queue RPC for verified processor, transporter and retailer accounts. It returns manifest metadata and unit snapshots but never private evidence object paths.
+- Added processor-only cancellation for `draft` and `accepted` shipments. Cancellation requires a 20+ character reason, actor-owned private evidence and an idempotency key; it deactivates manifest items and appends immutable audit. Dispatch/received/cancelled shipments cannot be cancelled.
+- Added `app/distribution-shipments.tsx`: processor manifest creation, transporter evidence-backed acceptance, processor evidence-backed dispatch, retailer evidence-backed receipt and pre-dispatch cancellation.
+- Product lifecycle UI no longer offers the legacy direct retailer receipt action; it routes users to the distribution custody workflow.
+- Distribution tables remain RPC-only; public/anon execution is revoked. No direct table grants were added.
+- Contract test: `supabase/tests/gaia_v1_5_2_distribution_operations_contract.sql`.
+- Verification: migration applied as `20261228142925`; no-fixture SQL contract passed; current production counts remain 0 shipments, 0 shipment items, 0 serialized units, 0 verified transporters and 0 verified retailers.
+- Acceptance limitation: positive authenticated custody progression and physical QR journey remain untested because there are no registered eligible partner accounts or serialized product units. CI/build validation is tracked separately; do not treat this backend contract as a physical delivery acceptance test.
