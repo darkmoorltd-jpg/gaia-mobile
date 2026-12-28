@@ -146,6 +146,7 @@ function RootNavigator() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.obsidian } }}>
       <Stack.Screen name="index" />
+      <Stack.Screen name="admin-driver-route-geofence" options={{ headerShown: false }} />
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="weedid" options={{ headerShown: false }} />
