@@ -67,6 +67,14 @@ public class GaiaAudioEngineModule: Module {
       ]
     }
 
+    AsyncFunction("setRawCaptureDiagnostics") { (_: Bool) -> [String: Any] in
+      ["enabled": false, "supported": false, "reason": "Android diagnostic capture API is not available on iOS"]
+    }
+
+    AsyncFunction("createCalibrationStimulus") { (_: Int, _: Int, _: Double, _: Double) throws -> [String: Any] in
+      throw self.error(10, "The logarithmic calibration stimulus generator is currently Android-only")
+    }
+
     AsyncFunction("runAecBenchmark") { (_: Int) throws -> [String: Any] in
       throw self.error(9, "The partitioned native AEC benchmark is available on Android only")
     }
