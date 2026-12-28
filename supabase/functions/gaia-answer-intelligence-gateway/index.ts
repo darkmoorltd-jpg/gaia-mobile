@@ -122,20 +122,37 @@ Deno.serve(async (req: Request) => {
   const candidates = extractCandidates(answer);
   const sessionId = typeof body.session_id === "string" ? body.session_id.slice(0, 128) : null;
   const messageId = typeof body.message_id === "string" ? body.message_id.slice(0, 128) : null;
-  const { data: event, error: insertError } = await admin.schema("gaia_intelligence")
-    .from("gaia_answer_intake_events").insert({
-      actor_id: authData.user.id, session_id: sessionId, message_id: messageId, channel, domain,
-      risk_level: risk, risk_signals: signals, question_text: redactContactData(question),
-      original_answer: answer, candidate_claims: candidates, eligible_release_count: eligibleReleaseCount,
-      gate_action: gateAction, gate_reason: gateReason, processing_version: ENGINE,
-    }).select("id,created_at,expires_at").single();
-  if (insertError || !event) {
-    console.error("answer_intake_persist_failed", insertError?.message ?? "unknown");
+
+  // Research intake is strictly opt-in. The gateway reads the authoritative consent row;
+  // a client-supplied boolean is never accepted as proof of consent.
+  const { data: consent, error: consentError } = await admin.from("gaia_data_consent")
+    .select("research_training,voice_research,consent_version")
+    .eq("user_id", authData.user.id).maybeSingle();
+  if (consentError) {
+    console.error("answer_intake_consent_lookup_failed", consentError.message);
     return json({ error: "answer_governance_unavailable", fail_closed: true }, 503);
   }
+  const researchConsent = consent?.research_training === true && consent?.voice_research === true;
+  let event: any = null;
+  if (researchConsent) {
+    const { data, error: insertError } = await admin.schema("gaia_intelligence")
+      .from("gaia_answer_intake_events").insert({
+        actor_id: authData.user.id, session_id: sessionId, message_id: messageId, channel, domain,
+        risk_level: risk, risk_signals: signals, question_text: redactContactData(question),
+        original_answer: answer, candidate_claims: candidates, eligible_release_count: eligibleReleaseCount,
+        gate_action: gateAction, gate_reason: gateReason, processing_version: ENGINE,
+      }).select("id,created_at,expires_at").single();
+    if (insertError || !data) {
+      console.error("answer_intake_persist_failed", insertError?.message ?? "unknown");
+      return json({ error: "answer_governance_unavailable", fail_closed: true }, 503);
+    }
+    event = data;
+  }
   return json({
-    ok: true, intake_id: event.id, created_at: event.created_at, expires_at: event.expires_at,
-    domain, risk_level: risk, risk_signals: signals, candidate_claims: candidates,
+    ok: true, intake_recorded: Boolean(event), consent_required: !researchConsent,
+    intake_id: event?.id ?? null, created_at: event?.created_at ?? null, expires_at: event?.expires_at ?? null,
+    domain, risk_level: risk, risk_signals: signals,
+    candidate_claims: researchConsent ? candidates : [],
     eligible_release_count: eligibleReleaseCount, gate_action: gateAction, gate_reason: gateReason,
     verification_status: "not_verified",
     evidence_gate: eligibleReleaseCount > 0 ? "domain_knowledge_available_not_claim_verified" : "no_eligible_domain_knowledge",
