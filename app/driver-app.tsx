@@ -180,6 +180,15 @@ export default function DriverApp() {
     if (!user) return;
     setBusy(true);
     try {
+      if (!driverProfile || !['approved', 'active'].includes(driverProfile.status)) {
+        throw new Error('Your driver application has not been approved.');
+      }
+      const { data: compliance, error: complianceError } = await supabase.rpc('driver_due_diligence_gate', { p_driver_id: user.id });
+      if (complianceError) throw complianceError;
+      if (!compliance?.eligible) {
+        const missing = Array.isArray(compliance?.missing) ? compliance.missing.join(', ') : 'Required compliance checks are missing or expired';
+        throw new Error('You are not eligible for dispatch: ' + missing);
+      }
       const perm = await Location.requestForegroundPermissionsAsync();
       if (perm.status !== 'granted') {
         Alert.alert('Location required', 'Driver app needs location to dispatch jobs.');
@@ -397,14 +406,14 @@ export default function DriverApp() {
     return <DriverAgreementGate onAccepted={loadProfile} />;
   }
 
-  if (driverProfile.status !== 'active') {
+  if (!['active', 'approved'].includes(driverProfile.status)) {
     return (
       <View style={styles.center}>
         <Text style={styles.title}>Status: {String(driverProfile.status).toUpperCase()}</Text>
         <Text style={styles.muted}>
           {driverProfile.status === 'pending'
-            ? 'Application under review. You will be notified once approved.'
-            : 'Contact support if this is unexpected.'}
+            ? (driverProfile.admin_notes || 'Application under review. You will be notified once approved.')
+            : (driverProfile.rejection_reason || driverProfile.admin_notes || 'Contact support if this is unexpected.')}
         </Text>
       </View>
     );
