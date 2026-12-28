@@ -93,6 +93,9 @@
           "onnxruntime-react-native"
         ]
       }
+    },
+    "autolinking": {
+      "nativeModulesDir": "./modules"
     }
   }
 }
