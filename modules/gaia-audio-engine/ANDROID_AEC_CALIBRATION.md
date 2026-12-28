@@ -29,3 +29,13 @@
 - A/B results across separate sessions are only comparable when the stimulus, acoustic setup, SPL, route, and timing are controlled. A generated sweep without external SPL measurement is not calibrated.
 - The next step for defensible platform ERLE is device-level validation of the advertised UNPROCESSED route, or an external calibrated measurement/loopback. The API path alone is not sufficient evidence. Do not infer raw microphone samples from the `VOICE_COMMUNICATION` stream.
 - Disable raw diagnostics after testing: PCM can contain speech and is sensitive user data.
+
+
+## v16.6.6 PCM evidence recorder
+
+- `src/AecPcmTrialRecorder.ts` provides a bounded in-memory collector for the native `onAudioFrame` and `onRenderReferenceFrame` PCM event payloads. It retains sequence/sample positions, sample rate, hardware timestamp fields, AEC mode/path, pre-native-AEC PCM when present, and render-reference PCM.
+- Defaults: 15-second maximum duration, 1,500 frames, and 12 MiB encoded-payload budget. Any overflow or sequence discontinuity marks the trial invalid; the collector does not silently treat truncated evidence as complete.
+- `stop()` returns a versioned `gaia.aec.pcm-trial.v1` evidence object with rejection reasons. It intentionally sets `sampleAccurateAlignmentEstablished=false`, `erleDb=null`, and `winnerDeclared=false`. Hardware timestamps are retained as clock observations, not converted into a claim that each read buffer's first PCM sample is exactly timestamped.
+- This is a reusable recorder API, not yet wired into the Voice Controls 20-second trial button. The existing UI still records frame-count/runtime-path observations. Do not represent the UI trial as an automated PCM trial until listener integration and export/persistence are completed.
+- The recorder's render/capture streams are collected as separate event sequences. A valid sample alignment still requires a known acoustic loopback marker or independently verified external reference, measured end-to-end delay, and drift validation over the full trial. The presence of both timestamp series is necessary evidence, not sufficient proof.
+- Raw PCM may contain private speech. Keep trials local and short, require explicit operator consent, avoid uploading by default, and clear retained evidence after export/analysis.
