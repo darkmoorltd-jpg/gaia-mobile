@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput, Alert,
   ActivityIndicator, Modal, Image, Share, RefreshControl,
@@ -31,6 +31,9 @@ export default function FarmBatches() {
   const styles = createStyles(palette);
 
   const [batches, setBatches] = useState<any[]>([]);
+  const [farms, setFarms] = useState<any[]>([]);
+  const [sourceFarmId, setSourceFarmId] = useState<string | null>(null);
+  const idempotencyKeyRef = useRef<string | null>(null);
   const [summary, setSummary] = useState({ total_kg: 0, batches: 0, active: 0, storage: 0 });
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -57,13 +60,22 @@ export default function FarmBatches() {
     if (!user) return;
     setBusy(true);
     try {
-      const { data } = await supabase
-        .from('batches')
-        .select('*, batch_events(*), batch_movements(*)')
-        .eq('farmer_id', user.id)
-        .is('archived_at', null)
-        .order('created_at', { ascending: false });
-      const rows = data || [];
+      const [batchResult, farmResult] = await Promise.all([
+        supabase
+          .from('batches')
+          .select('*, batch_events(*), batch_movements(*)')
+          .eq('farmer_id', user.id)
+          .is('archived_at', null)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('farmer_farms')
+          .select('id, name, boundary_status, polygon_area_hectares, centroid_lat, centroid_lon, gps_lat, gps_lon')
+          .eq('farmer_user_id', user.id)
+          .order('created_at', { ascending: false }),
+      ]);
+      if (farmResult.error) console.warn('farm origins load', farmResult.error.message);
+      setFarms(farmResult.data || []);
+      const rows = batchResult.data || [];
       setBatches(rows);
 
       const total_kg = rows.reduce((a: number, r: any) => a + Number(r.quantity_kg || 0), 0);
@@ -165,33 +177,30 @@ export default function FarmBatches() {
   };
 
   const createBatch = async () => {
-    if (!qty || isNaN(Number(qty))) { Alert.alert('Enter a valid quantity'); return; }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(harvestDate)) {
-      Alert.alert('Invalid harvest date', 'Please use YYYY-MM-DD format (e.g. 2026-11-10)');
+    const quantityKg = Number(qty);
+    if (!qty || !Number.isFinite(quantityKg) || quantityKg <= 0) {
+      Alert.alert('Invalid quantity', 'Enter a harvest quantity greater than zero.');
       return;
     }
-    const harvestParsed = new Date(harvestDate);
-    if (isNaN(harvestParsed.getTime())) {
-      Alert.alert('Invalid harvest date', 'That date could not be parsed');
+    if (moisture && (!Number.isFinite(Number(moisture)) || Number(moisture) < 0 || Number(moisture) > 100)) {
+      Alert.alert('Invalid moisture', 'Moisture must be between 0 and 100%.');
       return;
     }
-    if (harvestParsed > new Date()) {
-      Alert.alert('Invalid harvest date', 'Harvest date cannot be in the future');
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(harvestDate)) {
+      Alert.alert('Invalid harvest date', 'Use YYYY-MM-DD format.');
       return;
     }
-    if (harvestParsed < new Date('2020-12-31')) {
-      Alert.alert('EUDR cutoff', 'Batches harvested before 2020-12-31 cannot be EUDR-compliant');
+    const harvestParsed = new Date(harvestDate + 'T00:00:00');
+    if (isNaN(harvestParsed.getTime()) || harvestDate > new Date().toISOString().slice(0, 10)) {
+      Alert.alert('Invalid harvest date', 'Harvest date cannot be in the future.');
       return;
     }
     if (polygon.length > 0 && polygon.length < 3) {
-      Alert.alert(
-        'Incomplete polygon',
-        `You've captured ${polygon.length} corner${polygon.length === 1 ? '' : 's'}. Add ${3 - polygon.length} more, or clear it to save without a polygon.`
-      );
+      Alert.alert('Incomplete polygon', 'Add at least three corners or clear the polygon.');
       return;
     }
     if (polygon.length >= 3 && polygonAreaHa > 1000) {
-      Alert.alert('Polygon too large', 'Area exceeds 1000 hectares. Please re-walk the boundary.');
+      Alert.alert('Polygon too large', 'Area exceeds 1,000 hectares. Please check the captured boundary.');
       return;
     }
     setCreating(true);
@@ -202,44 +211,55 @@ export default function FarmBatches() {
         if (url) photoUrls.push(url);
       }
 
-      const { data: codeData } = await supabase.rpc('generate_batch_code', { crop });
-      const batchCode = codeData || 'GAI-MANUAL-' + Date.now();
+      const { data: codeData, error: codeError } = await supabase.rpc('generate_batch_code', { crop });
+      if (codeError) throw codeError;
+      if (!codeData) throw new Error('Could not generate a unique batch code.');
 
-      const { data, error } = await supabase.from('batches').insert({
-        batch_code: batchCode,
-        farmer_id: user.id,
-        crop_name: crop,
-        quantity_kg: Number(qty),
-        quality_grade: quality,
-        moisture_pct: moisture ? Number(moisture) : null,
-        location: location.trim() || null,
-        notes: notes.trim() || null,
-        photos: photoUrls,
-        gps_lat: coords?.lat || null,
-        gps_lon: coords?.lon || null,
-        farm_polygon: polygon.length >= 3 ? polygon.map(p => ({ lat: p.lat, lon: p.lon })) : null,
-        farm_area_hectares: polygon.length >= 3 ? polygonAreaHa : null,
-        harvest_date: harvestDate,
-        qr_url: eudrPdfUrl(batchCode),
-        status: 'active',
-      }).select().single();
+      // Keep the same key when the user retries after a timeout. The server RPC is atomic.
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current = 'harvest-' + user.id + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+      }
 
+      const { data: batchId, error } = await supabase.rpc('gaia_create_harvest_batch', {
+        p_batch_code: codeData,
+        p_crop_name: crop,
+        p_quantity_kg: quantityKg,
+        p_quality_grade: quality,
+        p_moisture_pct: moisture ? Number(moisture) : null,
+        p_location: location.trim() || null,
+        p_notes: notes.trim() || null,
+        p_photos: photoUrls,
+        p_gps_lat: coords?.lat ?? null,
+        p_gps_lon: coords?.lon ?? null,
+        p_farm_polygon: polygon.length >= 3 ? polygon.map(p => ({ lat: p.lat, lon: p.lon })) : null,
+        p_farm_area_hectares: polygon.length >= 3 ? polygonAreaHa : null,
+        p_harvest_date: harvestDate,
+        p_source_farm_id: sourceFarmId,
+        p_idempotency_key: idempotencyKeyRef.current,
+      });
       if (error) throw error;
+      if (!batchId) throw new Error('The harvest batch was not created.');
 
-      await supabase.from('batch_events').insert({
-        batch_id: data.id,
+      // Keep the legacy timeline populated while all trace screens migrate to the event ledger.
+      const { error: legacyEventError } = await supabase.from('batch_events').insert({
+        batch_id: batchId,
         event_type: 'harvest',
         actor_id: user.id,
-        notes: `Harvested ${qty}kg of ${crop}${location ? ' at ' + location : ''}`,
+        notes: `Harvested ${quantityKg}kg of ${crop}${location ? ' at ' + location : ''}`,
       });
+      if (legacyEventError) console.warn('legacy harvest timeline', legacyEventError.message);
 
+      idempotencyKeyRef.current = null;
       setShowCreate(false);
-      setCrop('Maize'); setQty(''); setQuality('A'); setMoisture(''); setLocation('');
+      setCrop('Maize'); setQty(''); setQuality('A'); setMoisture(''); setLocation(''); setSourceFarmId(null);
       setHarvestDate(new Date().toISOString().split('T')[0]);
       setNotes(''); setPhotos([]); setCoords(null); setPolygon([]);
-      load();
+      await load();
+      Alert.alert('Harvest recorded', sourceFarmId
+        ? 'Batch created and linked to your registered farm. The harvest event is in the traceability ledger.'
+        : 'Batch created. Its farm origin is not linked yet; add a registered farm to strengthen traceability.');
     } catch (e: any) {
-      Alert.alert('Failed', e.message || 'Try again');
+      Alert.alert('Failed to record harvest', e.message || 'Please retry. The same request key will be reused.');
     } finally {
       setCreating(false);
     }
@@ -358,6 +378,39 @@ export default function FarmBatches() {
               <Text style={styles.title}>New Batch</Text>
               <Text style={styles.sub}>Create a digital passport for this harvest.</Text>
 
+              <Text style={styles.label}>SOURCE FARM</Text>
+              <Text style={{ fontSize: 10, color: palette.textDim, marginBottom: 8 }}>
+                Link this harvest to a registered farm. Unlinked batches remain visibly unverified for origin.
+              </Text>
+              {farms.length > 0 ? (
+                <View style={{ gap: 8, marginBottom: 14 }}>
+                  {farms.map((farm) => (
+                    <Pressable key={farm.id} onPress={() => {
+                      setSourceFarmId(farm.id);
+                      if (farm.centroid_lat != null && farm.centroid_lon != null) {
+                        setCoords({ lat: Number(farm.centroid_lat), lon: Number(farm.centroid_lon) });
+                      } else if (farm.gps_lat != null && farm.gps_lon != null) {
+                        setCoords({ lat: Number(farm.gps_lat), lon: Number(farm.gps_lon) });
+                      }
+                    }} style={[styles.chip, sourceFarmId === farm.id && styles.chipActive]}>
+                      <Text style={[styles.chipTxt, sourceFarmId === farm.id && { color: '#000' }]}>
+                        {farm.name} · {String(farm.boundary_status || 'not_submitted').replace(/_/g, ' ').toUpperCase()}
+                      </Text>
+                      {farm.polygon_area_hectares ? <Text style={[styles.chipTxt, { fontSize: 10 }]}> {Number(farm.polygon_area_hectares).toFixed(2)} ha</Text> : null}
+                    </Pressable>
+                  ))}
+                  <Pressable onPress={() => setSourceFarmId(null)} style={styles.photoBtn}>
+                    <Text style={styles.photoBtnTxt}>Clear farm link</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <View style={{ backgroundColor: 'rgba(255,179,0,0.08)', padding: 12, borderRadius: 10, marginBottom: 12 }}>
+                  <Text style={{ color: '#ffb300', fontSize: 12, fontWeight: '700' }}>
+                    No registered farm found. This harvest can be recorded, but its origin will remain unlinked until a farm is registered.
+                  </Text>
+                </View>
+              )}
+
               <Text style={styles.label}>CROP</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
                 {CROPS.map(c => (
@@ -428,9 +481,9 @@ export default function FarmBatches() {
                 </ScrollView>
               ) : null}
 
-              <Text style={styles.label}>FARM POLYGON (EUDR)</Text>
+              <Text style={styles.label}>FARM POLYGON (LOCATION EVIDENCE)</Text>
               <Text style={{ fontSize: 10, color: palette.textDim, marginBottom: 8 }}>
-                Walk to each corner of your farm and tap "Add Corner". 3+ corners = valid polygon for EUDR compliance.
+                Walk the boundary and capture its corners. A polygon is location evidence only; it does not establish EUDR compliance.
               </Text>
 
               {polygon.length > 0 ? (
