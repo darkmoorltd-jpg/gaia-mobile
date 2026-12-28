@@ -18,7 +18,7 @@ Both actions require a valid Supabase Auth user access token in `Authorization: 
 3. It queries only manifest-declared tables, exact field lists and the authenticated subject's declared ownership column.
 4. Any table/query failure aborts the entire export. Partial exports are not marked complete.
 5. Each table is capped at 5,000 rows; exceeding the cap fails rather than silently truncating.
-6. The JSON payload is encrypted with AES-256-GCM using a random 96-bit IV and a 32-byte server-held key.
+6. The JSON payload is limited to 20 MiB and encrypted with AES-256-GCM using a random 96-bit IV and a 32-byte server-held key.
 7. The encrypted envelope is stored in a private Storage bucket under a path derived from authenticated user ID and request ID. No signed URL is created.
 8. The request is marked completed only after upload succeeds. If finalization fails, the worker attempts to remove the orphaned encrypted object.
 9. Download repeats authentication and owner binding, checks expiry and request state, decrypts in memory, and streams the JSON response over HTTPS with no-store headers.
@@ -30,7 +30,11 @@ Set these secrets only in the Supabase Edge Function environment:
 - `GAIA_PRIVACY_EXPORT_ENCRYPTION_KEY_B64`: base64 encoding of exactly 32 cryptographically random bytes. Generate outside the app; never commit it or place it in Expo environment variables.
 - Supabase-provided `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 
-Provision a **private** Storage bucket named `gaia-privacy-exports`. Do not create public read policies. Only the service role used inside the Edge Function accesses the bucket. A bucket setup migration is intentionally not applied in this gate because staging has not been restored and the privacy tables do not yet exist in staging.
+Provision a **private** Storage bucket named `gaia-privacy-exports` using `supabase/diagnostics/gaia_privacy_export_bucket_setup.sql`. Do not create public read policies. Only the service role used inside the Edge Function accesses the bucket. The setup SQL is committed but intentionally not executed because staging has not been restored and the privacy tables do not yet exist in staging.
+
+## Mobile integration
+
+The Privacy Centre now exposes **Prepare encrypted export** when an export request reaches `in_progress`, and **Download my data copy** when the request reaches `completed`. The client invokes the Edge Function with the signed-in user's session. Downloaded bytes are written temporarily to the app cache, passed to the native share sheet, and then removed from the cache. The client never receives the Storage object path as a usable download URL or the encryption key.
 
 ## Current deliberate safety lock
 
@@ -41,6 +45,7 @@ Do not flip this flag until the allowlist is reviewed against a fresh production
 ## Important implementation limits
 
 - The worker does not perform deletion.
+- The current client app flow does not perform the administrator identity review; an authorized administrator must move the request into `in_progress` through the existing reviewed workflow.
 - It does not export Storage objects, shared messages, financial records, identity documents, BVN/NIN, wallet PIN material or tokens.
 - Delivery is an authenticated HTTPS response. The encrypted object is protected at rest; plaintext exists transiently in function memory during authenticated download.
 - The current design uses a server-held AES key, so key rotation and disaster recovery must be operationally managed. Rotating the key without re-encrypting or expiring outstanding artifacts makes old exports undecryptable.
