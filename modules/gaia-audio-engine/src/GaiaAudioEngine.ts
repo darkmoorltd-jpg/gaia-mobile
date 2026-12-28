@@ -5,7 +5,7 @@ export type GaiaAecMode = 'auto' | 'platform' | 'native' | 'off';
 export type AecTrialMeasurement = {
   validForErle: boolean; reason: string; sampleRate: number; alignedSamples: number;
   delaySamples: number; delayMs: number; correlationPeak: number; peakToSidelobeDb: number;
-  rawEchoGain: number | null; residualEchoGain: number | null; erleDb: number | null;
+  rawEchoGain: number | null; residualEchoGain: number | null; erleDb: number | null; correlatedEchoAttenuationDb: number | null;
   rawRms: number; residualRms: number;
   rawEchoExplainedPower: number | null; residualEchoExplainedPower: number | null;
   measurement?: string; winnerDeclared?: false;
