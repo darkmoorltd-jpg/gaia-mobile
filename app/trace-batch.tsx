@@ -12,6 +12,7 @@ type PublicTrace = {
     sku?: string | null;
     unit_code?: string | null;
     quantity?: number | null;
+    net_weight_kg?: number | null;
     unit_of_measure?: string | null;
     status?: string | null;
     packed_at?: string | null;
