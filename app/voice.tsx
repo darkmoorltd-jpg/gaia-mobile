@@ -19,6 +19,7 @@ import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
+import { classifyVoiceCommand, buildConversationalHistory } from 'src/utils/conversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
@@ -407,7 +408,7 @@ function Voice() {
 
     if (!draftAnswer) {
       try {
-        const history = msgRef.current.slice(-MAX_HISTORY_SENT).map(m => ({ role: m.role, content: m.content }));
+        const history = buildConversationalHistory(msgRef.current, MAX_HISTORY_SENT);
         draftAnswer = await streamGaiaDraft(
           question,
           lang || voiceLang || resolveLanguage(question || ''),
@@ -694,13 +695,22 @@ function Voice() {
       const voiceUserMessage = await appendMsg('user', '(voice) ' + text);
       setVoiceMsgCount(c => c + 1);
 
-      if (isStopPhrase(text)) {
+      const voiceCommand = classifyVoiceCommand(text);
+      if (voiceCommand === 'stop') {
         const bye = goodbyeFor(lang);
         await appendMsg('assistant', bye);
         setVoiceMsgCount(c => c + 1);
         setVoiceState('speaking');
         await speak(bye, lang);
         break;
+      }
+      if (voiceCommand === 'repeat') {
+        const previous = [...msgRef.current].reverse().find(message => message.role === 'assistant');
+        const repeatText = previous?.content || (lang.startsWith('ha') ? 'Ban riga na ba da amsa ba.' : lang.startsWith('yo') ? 'Mi ò tíì dáhùn sí ọ.' : 'I have not answered yet.');
+        setVoiceState('speaking');
+        await speak(repeatText, lang);
+        if (!activeRef.current || !autoContinue) break;
+        continue;
       }
 
       const turnController = new AbortController();
