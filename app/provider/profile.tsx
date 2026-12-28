@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, RefreshControl, Pressable, Alert } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -8,8 +8,8 @@ import { categoryLabel } from '../../src/data/input_categories';
 
 export default function ProviderProfile() {
   const router = useRouter();
-  const { palette } = useTheme();
-  const styles = createStyles(palette);
+  const palette = useTheme((s) => s.palette);
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const signOut = useAuth((s: any) => s.signOut);
 
   const [data, setData] = useState<any>(null);
@@ -67,8 +67,8 @@ export default function ProviderProfile() {
           </>
         )}
 
-        <Pressable onPress={() => router.push('/provider/wallet' as any)} style={[styles.logout, { borderColor: '#b388ff', marginTop: 20 }]}>
-          <Text style={[styles.logoutText, { color: '#b388ff' }]}>VIEW WALLET →</Text>
+        <Pressable onPress={() => router.push('/provider/wallet' as any)} style={[styles.logout, { borderColor: palette.livestock, marginTop: 20 }]}>
+          <Text style={[styles.logoutText, { color: palette.livestock }]}>VIEW WALLET →</Text>
         </Pressable>
         <Pressable onPress={logout} style={styles.logout}>
           <Text style={styles.logoutText}>SIGN OUT</Text>
@@ -92,8 +92,8 @@ const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
   scroll: { padding: 20, paddingTop: 60, paddingBottom: 80 },
   title: { fontSize: 28, fontWeight: '900', color: p.text, letterSpacing: -1 },
-  section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: '#b388ff', marginTop: 22, marginBottom: 8 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.05)' },
+  section: { fontSize: 11, fontWeight: '900', letterSpacing: 2, color: p.livestock, marginTop: 22, marginBottom: 8 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.border },
   rowL: { fontSize: 12, color: p.textMuted, flex: 1 },
   rowV: { fontSize: 13, color: p.text, flex: 1.5, textAlign: 'right', fontWeight: '600' },
   logout: { padding: 16, borderRadius: 12, borderWidth: 1.5, borderColor: p.danger, alignItems: 'center', marginTop: 30 },
