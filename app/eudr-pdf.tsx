@@ -130,10 +130,10 @@ export default function EUDRPDF() {
   <div class="section">
     <div class="section-title">DECLARATION</div>
     <p style="font-size: 11px; line-height: 1.6; color: #333;">
-      The information in this document has been independently verified through the GAIA traceability system. 
-      The producer confirms that the commodity described above was produced on the identified plot of land 
-      and that no deforestation has occurred on that plot after December 31, 2020, in accordance with 
-      Regulation (EU) 2023/1115.
+      This document compiles records currently available in GAIA; their accuracy and regulatory sufficiency have not been independently established. 
+      The producer-submitted record states that the commodity was produced on the identified plot of land 
+      No deforestation conclusion has been made by this report. The responsible operator must assess the relevant evidence under 
+      Regulation (EU) 2023/1115. This document is not a statutory Due Diligence Statement and does not constitute regulatory approval.
     </p>
   </div>
 
