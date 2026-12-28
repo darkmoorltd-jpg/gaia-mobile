@@ -7,7 +7,7 @@ import { fromByteArray, toByteArray } from 'base64-js';
 import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
-import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, echoAlignmentScore, calibratedEchoProbability } from '../src/utils/fullDuplexLoopback';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, estimateEchoAlignment, estimateAdaptiveEchoDelay, echoAlignmentScore, calibratedEchoProbability } from '../src/utils/fullDuplexLoopback';
 import type { LoopbackCaptureEvent, EchoProbabilityCalibration } from '../src/utils/fullDuplexLoopback';
 
 type Fixture = { pcm: Uint8Array; name: string };
@@ -121,11 +121,15 @@ export default function VadLoopbackScreen() {
       const maxProbability=probabilities.reduce((a,b)=>Math.max(a,b),0);
       const sorted=[...probabilities].sort((a,b)=>a-b);
       const p95=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))];
-      const alignment=estimateEchoAlignment(pcm16LeToFloat32(fixture.pcm),Float32Array.from(capturedMicSamples),16000,8000);
+      const referenceSamples=pcm16LeToFloat32(fixture.pcm);
+      const microphoneSamples=Float32Array.from(capturedMicSamples);
+      const alignmentBase=estimateEchoAlignment(referenceSamples,microphoneSamples,16000,8000);
+      const delayTrack=estimateAdaptiveEchoDelay(referenceSamples,microphoneSamples,16000,8000);
+      const alignment={...alignmentBase,delaySamples:delayTrack.delaySamples,delayMs:delayTrack.delayMs,delayJitterSamples:delayTrack.jitterP95Samples,stableWindows:delayTrack.stableWindows};
       const rawEchoScore=echoAlignmentScore(alignment);
       const calibratedProbability=calibration?calibratedEchoProbability(rawEchoScore,calibration):null;
       const report=[
-        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,echoAlignment:alignment,rawEchoAlignmentScore:rawEchoScore,calibration:calibration?{...calibration,calibratedEchoProbability:calibratedProbability}:null,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,echoAlignment:alignment,adaptiveDelayTrack:delayTrack,rawEchoAlignmentScore:rawEchoScore,calibration:calibration?{...calibration,calibratedEchoProbability:calibratedProbability}:null,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
         ...playbackTimeline.map((item,index)=>JSON.stringify({type:'playback_reference',blockId:index,...item})),
         ...timeline.map(item=>JSON.stringify({type:'capture_timeline',...item})),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
@@ -135,7 +139,7 @@ export default function VadLoopbackScreen() {
       await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
       setReportUri(uri);
       setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${maxProbability.toFixed(3)} • p95: ${p95.toFixed(3)}`);
-      setAlignmentSummary(`Estimated delay: ${alignment.delayMs.toFixed(1)} ms • correlation: ${alignment.correlation.toFixed(3)} • residual: ${alignment.residualRatio.toFixed(3)} • ${calibratedProbability===null?'No labelled calibration loaded':`calibrated echo probability: ${(calibratedProbability*100).toFixed(1)}%`}`);
+      setAlignmentSummary(`Estimated delay: ${alignment.delayMs.toFixed(1)} ms • jitter p95: ${(alignment.delayJitterSamples*1000/16000).toFixed(1)} ms • correlation: ${alignment.correlation.toFixed(3)} • residual: ${alignment.residualRatio.toFixed(3)} • ${calibratedProbability===null?'No labelled calibration loaded':`calibrated echo probability: ${(calibratedProbability*100).toFixed(1)}%`}`);
       setStatus(`Full-duplex run captured ${checked.samples} mic samples at ${captureRate} Hz. Timeline contiguous. Export metrics for offline analysis.`);
     }catch(e){
       await GaiaAudioEngine.stopPlayback().catch(()=>{});await GaiaAudioEngine.stopCapture().catch(()=>{});
