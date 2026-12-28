@@ -71,7 +71,8 @@ function readModelProvenance(value: unknown): SpecialistModelProvenance {
   const verified = raw.status === 'verified'
     && !!artifact && /^[0-9a-f]{64}$/.test(artifact)
     && !!fingerprint && /^sha256:[0-9a-f]{64}$/.test(fingerprint)
-    && !!configVersion && !!provider && !!modelId;
+    && !!configVersion && !!provider && !!modelId
+    && raw.fingerprint_algorithm === 'sha256-canonical-lines-v1';
   const limitations = Array.isArray(raw.limitations)
     ? raw.limitations.filter((item): item is string => typeof item === 'string')
     : [];
