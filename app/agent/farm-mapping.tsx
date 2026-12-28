@@ -18,7 +18,7 @@ import {
   P, polygonArea, polygonPerimeter, polygonCentroid,
   validatePolygon, toGeoJSON, parseBoundary, haversineDistance,
 } from '../../src/utils/geo';
-import { enqueueRpc } from '../../src/utils/offlineQueue';
+import { enqueueRpc, syncQueue } from '../../src/utils/offlineQueue';
 
 const createEventUuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
   const r = Math.floor(Math.random() * 16);
@@ -135,12 +135,25 @@ export default function FarmMapping() {
 
   // ─── Network ───
   useEffect(() => {
+    let mounted = true;
+    const syncWhenOnline = async (connected: boolean | null) => {
+      if (!connected) {
+        if (mounted) setSyncStatus('pending');
+        return;
+      }
+      try {
+        await syncQueue();
+      } catch (error) {
+        console.warn('[farm-boundary] offline evidence sync deferred:', error);
+      }
+    };
     const unsub = NetInfo.addEventListener(state => {
       const connected = !!state.isConnected;
-      setIsOnline(connected);
-      if (!connected) setSyncStatus('pending');
+      if (mounted) setIsOnline(connected);
+      void syncWhenOnline(state.isConnected);
     });
-    return () => unsub();
+    void NetInfo.fetch().then(state => syncWhenOnline(state.isConnected)).catch(() => {});
+    return () => { mounted = false; unsub(); };
   }, []);
 
   useEffect(() => {
