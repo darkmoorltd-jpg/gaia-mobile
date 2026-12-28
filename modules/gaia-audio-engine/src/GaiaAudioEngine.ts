@@ -22,6 +22,13 @@ export type NativeGaiaAudioEngine = {
 
 export type GaiaAudioFrame = {
   data: string;
+  rawCapturePreserved?: boolean;
+  rawCaptureData?: string | null;
+  rawCaptureStage?: 'after_platform_effect_before_gaia_native_aec' | 'before_gaia_native_aec_platform_effect_disabled';
+  platformAecMayHaveProcessedCapture?: boolean;
+  rawCaptureIsHardwareUnprocessed?: false;
+  captureSource?: 'VOICE_COMMUNICATION';
+  nativeReferenceData?: string | null;
   sampleRate: number;
   encoding: 'pcm_s16le';
   sequence: number;
