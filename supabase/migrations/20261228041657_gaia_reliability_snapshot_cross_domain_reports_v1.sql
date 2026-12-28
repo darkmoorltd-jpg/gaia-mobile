@@ -1,0 +1,23 @@
+-- Extend the Research Reliability Centre snapshot with cross-domain reports and admin review queue.
+create or replace function public.gaia_researcher_scientific_reliability_snapshot()
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid:=auth.uid(); role_name text; ds text[];
+begin
+ if u is null then raise exception 'Authentication required'; end if;
+ select professional_role,domains into role_name,ds from gaia_intelligence.researcher_memberships where auth_user_id=u and active and credential_status='verified';
+ if role_name is null then raise exception 'Verified researcher membership required'; end if;
+ return jsonb_build_object(
+ 'role',role_name,'domains',to_jsonb(ds),
+ 'causal_assessments',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'domain',a.domain,'question',a.causal_question,'judgement',a.causal_judgement,'status',a.status) order by a.created_at desc),'[]'::jsonb) from gaia_intelligence.gaia_causal_evidence_assessments a where a.submitted_by=u or role_name='research_admin'),
+ 'pending_causal',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'domain',a.domain,'question',a.causal_question,'judgement',a.causal_judgement,'rationale',a.rationale,'created_by',a.submitted_by) order by a.created_at),'[]'::jsonb) from gaia_intelligence.gaia_causal_evidence_assessments a where role_name='research_admin' and a.status='pending_review'),
+ 'quality_appraisals',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'domain',a.domain,'claim_id',a.claim_id,'directness',a.directness_score,'internal_validity',a.internal_validity_score,'external_validity',a.external_validity_score,'replication',a.replication_score,'bias_risk',a.bias_risk,'status',a.status) order by a.created_at desc),'[]'::jsonb) from gaia_intelligence.gaia_evidence_quality_appraisals a where a.submitted_by=u or role_name='research_admin'),
+ 'pending_appraisals',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'domain',a.domain,'claim_id',a.claim_id,'bias_risk',a.bias_risk,'created_by',a.submitted_by) order by a.created_at),'[]'::jsonb) from gaia_intelligence.gaia_evidence_quality_appraisals a where role_name='research_admin' and a.status='pending_review'),
+ 'contradiction_sets',(select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'name',s.name,'domain',s.domain,'status',s.status,'approved_cases',(select count(*) from gaia_intelligence.gaia_contradiction_benchmark_cases c where c.set_id=s.id and c.case_status='approved')) order by s.created_at desc),'[]'::jsonb) from gaia_intelligence.gaia_contradiction_benchmark_sets s where s.created_by=u or role_name='research_admin'),
+ 'pending_contradiction_cases',(select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'set_id',c.set_id,'query',c.query_text,'domain',c.domain,'gold_contradictions',cardinality(c.expected_contradictory_chunk_ids),'scope',c.comparison_scope,'created_by',c.created_by) order by c.created_at),'[]'::jsonb) from gaia_intelligence.gaia_contradiction_benchmark_cases c where role_name='research_admin' and c.case_status='pending'),
+ 'contradiction_runs',(select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'domain',s.domain,'cases',r.case_count,'contradiction_recall',r.contradiction_recall,'contradiction_precision',r.contradiction_precision,'support_recall',r.support_recall,'citation_recall',r.citation_recall) order by r.created_at desc),'[]'::jsonb) from gaia_intelligence.gaia_contradiction_evaluation_runs r join gaia_intelligence.gaia_contradiction_benchmark_sets s on s.id=r.benchmark_set_id where r.created_by=u or role_name='research_admin'),
+ 'cross_domain_reports',(select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'title',r.title,'status',r.status,'domain_metrics',r.domain_metrics,'created_by',r.created_by) order by r.created_at desc),'[]'::jsonb) from gaia_intelligence.gaia_cross_domain_reliability_reports r where r.created_by=u or role_name='research_admin'),
+ 'pending_cross_domain_reports',(select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'title',r.title,'domain_metrics',r.domain_metrics,'created_by',r.created_by) order by r.created_at),'[]'::jsonb) from gaia_intelligence.gaia_cross_domain_reliability_reports r where role_name='research_admin' and r.status='draft')
+ );
+end; $$;
+revoke all on function public.gaia_researcher_scientific_reliability_snapshot() from public,anon;
+grant execute on function public.gaia_researcher_scientific_reliability_snapshot() to authenticated;
