@@ -272,10 +272,14 @@ class GaiaAudioEngineModule : Module() {
       captureSamples.set(0)
       worker = thread(name = "GaiaAudioCapture") {
         val bytes = ByteArray(2048)
+        var filledBytes = 0
         while (running.get()) {
-          val count = try { audioRecord.read(bytes, 0, bytes.size) } catch (_: Exception) { -1 }
+          val count = try { audioRecord.read(bytes, filledBytes, bytes.size - filledBytes) } catch (_: Exception) { -1 }
           if (count > 0 && running.get()) {
-            val evenCount = count - (count % 2)
+            filledBytes += count
+            if (filledBytes < bytes.size) continue
+            val evenCount = filledBytes - (filledBytes % 2)
+            filledBytes = 0
             val sequence = captureSequence.getAndIncrement()
             val frameCount = evenCount / 2
             val sampleStart = captureSamples.getAndAdd(frameCount.toLong())
