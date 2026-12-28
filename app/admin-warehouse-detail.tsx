@@ -508,7 +508,7 @@ export default function AdminWarehouseDetail() {
             <Text style={{color:flag.severity==='high'?'#ff3b5c':'#ffb300',fontWeight:'900'}}>{flag.severity.toUpperCase()} · {flag.rule_key}</Text>
             <Text style={styles.checkLabel}>{flag.summary}</Text>
             <Text style={styles.actTime}>Status: {flag.status} · {new Date(flag.generated_at).toLocaleString()}</Text>
-            {flag.status==='open'?<>
+            {['open','confirmed'].includes(flag.status)?<>
               <TextInput value={riskNote} onChangeText={setRiskNote} placeholder="Record evidence-based review note (required)" placeholderTextColor={palette.textMuted} style={styles.notesInput}/>
               <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
                 {(['false_positive','confirmed','resolved'] as const).map(s=><Pressable key={s} onPress={async()=>{try{const {error}=await supabase.rpc('warehouse_review_risk_flag',{p_flag_id:flag.id,p_status:s,p_note:riskNote.trim()});if(error)throw error;setRiskNote('');await load();}catch(e:any){Alert.alert('Risk review failed',e.message);}}} style={[styles.decBtn,{borderColor:s==='confirmed'?'#ff3b5c':palette.neon}]}><Text style={[styles.decTxt,{color:s==='confirmed'?'#ff3b5c':palette.neon}]}>{s.replace('_',' ').toUpperCase()}</Text></Pressable>)}
