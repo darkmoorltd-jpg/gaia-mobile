@@ -71,7 +71,7 @@ export default function MinistryDashboard() {
         <Pressable onPress={() => router.push('/ministry/farmers' as any)} style={styles.cta}>
           <Text style={styles.ctaTxt}>VIEW FARMERS ({stats?.total_farmers || 0})</Text>
         </Pressable>
-        <Pressable onPress={() => router.push('/ministry/map' as any)} style={[styles.cta, { backgroundColor: palette.info || palette.neonDim }]}>
+        <Pressable onPress={() => router.push('/ministry/map' as any)} style={[styles.cta, { backgroundColor: palette.neonDim }]}>
           <Text style={[styles.ctaTxt, { color: palette.obsidian }]}>OPEN MAP</Text>
         </Pressable>
 
