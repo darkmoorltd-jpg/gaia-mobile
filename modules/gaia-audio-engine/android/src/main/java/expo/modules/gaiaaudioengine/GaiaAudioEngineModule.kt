@@ -62,6 +62,8 @@ class GaiaAudioEngineModule : Module() {
   private val nativeReferenceRing = Pcm16SpscRing(96_000)
   private val captureRenderMapper = CaptureRenderPositionMapper()
   @Volatile private var renderSourceToHardwareOffset = 0L
+  @Volatile private var estimatedAcousticDelaySamples = 0
+  private val delayEstimatorCadence = AtomicLong(0)
   private val duplexMetrics = DuplexSignalMetrics()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
