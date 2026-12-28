@@ -299,12 +299,12 @@ function Voice() {
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
-  const liveAudioStream = useAudioStream({ channels: 1, encoding: 'int16', sampleRate: 16000, onBuffer: (buffer) => {
+  const liveAudioStream = useAudioStream(useMemo(() => ({ channels: 1, encoding: 'int16' as const, sampleRate: 16000, onBuffer: (buffer: { data: ArrayBuffer; sampleRate: number }) => {
     const session = liveSessionRef.current;
     if (!session || !buffer.data.byteLength) return;
     const pcm = normalizePcm16(buffer.data, buffer.sampleRate, 16000);
     if (pcm.byteLength) session.sendPcm(pcm);
-  }});
+  }}), []));
 
   useEffect(() => { msgRef.current = messages; }, [messages]);
 
