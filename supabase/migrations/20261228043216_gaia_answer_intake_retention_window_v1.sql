@@ -1,0 +1,2 @@
+alter table gaia_intelligence.gaia_answer_intake_events add column if not exists expires_at timestamptz not null default (now() + interval '90 days');
+create index if not exists gaia_answer_intake_expiry_idx on gaia_intelligence.gaia_answer_intake_events(expires_at);
