@@ -75,6 +75,8 @@ export default function AdminWarehouseDetail() {
   const [payments, setPayments] = useState<any[]>([]);
   const [riskFlags, setRiskFlags] = useState<any[]>([]);
   const [inspections, setInspections] = useState<any[]>([]);
+  const [assignments, setAssignments] = useState<any[]>([]);
+  const [inspectorId, setInspectorId] = useState('');
   const [riskNote, setRiskNote] = useState('');
   const [signedDocs, setSignedDocs] = useState<{ slot: string; url: string; ext: string }[]>([]);
   const [sitePhotoUrls, setSitePhotoUrls] = useState<string[]>([]);
@@ -111,12 +113,13 @@ export default function AdminWarehouseDetail() {
       setActivities(acts || []);
       if (co?.id) {
         await supabase.rpc('gaia_assess_warehouse_risk', { p_company_id: co.id });
-        const [{ data: payRows }, { data: riskRows }, { data: inspectionRows }] = await Promise.all([
+        const [{ data: payRows }, { data: riskRows }, { data: inspectionRows }, { data: assignmentRows }] = await Promise.all([
           supabase.from('warehouse_registration_payments').select('*').eq('company_id', co.id).order('created_at', { ascending: false }),
           supabase.from('warehouse_risk_flags').select('*').eq('company_id', co.id).order('generated_at', { ascending: false }),
           supabase.from('warehouse_inspections').select('*').eq('company_id', co.id).order('created_at', { ascending: false }),
+          supabase.from('warehouse_inspection_assignments').select('*').eq('company_id',co.id).order('created_at',{ascending:false}),
         ]);
-        setPayments(payRows || []); setRiskFlags(riskRows || []); setInspections(inspectionRows || []);
+        setPayments(payRows || []); setRiskFlags(riskRows || []); setInspections(inspectionRows || []); setAssignments(assignmentRows || []);
       }
       if (co?.admin_notes != null) setNotes(co.admin_notes);
       setNotesDirty(false);
@@ -494,7 +497,7 @@ export default function AdminWarehouseDetail() {
         <Text style={styles.sectionLabel}>INDEPENDENT WAREHOUSE INSPECTION ({inspections.length})</Text>
         <View style={styles.block}>
           <Row ok={!company.physical_inspection_required || inspections.some(x=>x.status==='verified')} text={company.physical_inspection_required?'Physical inspection is mandatory':'Physical inspection is configurable'}/>
-          <Pressable onPress={()=>router.push({pathname:'/warehouse-inspection',params:{companyId:company.id}} as any)} style={styles.saveNotesBtn}><Text style={styles.saveNotesTxt}>OPEN INSPECTOR FIELD FORM</Text></Pressable>
+          {assignmentUI}
           {inspections.length===0?<Text style={styles.emptyText}>No independent inspection submitted.</Text>:inspections.map(ins=><View key={ins.id} style={{paddingVertical:10,borderBottomWidth:1,borderColor:palette.border}}>
             <Text style={styles.actAction}>{String(ins.status).toUpperCase()} · {String(ins.recommendation).toUpperCase()}</Text>
             <KV k="Inspector" v={ins.inspector_id}/>
