@@ -56,6 +56,7 @@ function getSections(t: any): Section[] {
     { label: 'Scientific Research Command Centre', route: '/research-command-centre' },
     { label: 'Scientific Retrieval Evaluation', route: '/research-evaluation-centre' },
     { label: 'Scientific Reliability Centre', route: '/research-reliability-centre' },
+    { label: 'Scientific Answer Verification', route: '/research-answer-verification' },
     { label: 'WeedID', route: '/weedid' },
     { label: 'AnimalID', route: '/animalid' },
     { label: 'Veterinary Review Centre', route: '/veterinary-review' },
