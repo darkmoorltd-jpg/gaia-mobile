@@ -125,6 +125,26 @@ async function runItem(item: QueueItem) {
     if (data && typeof data === 'object' && data.ok === false) {
       throw new Error(data.message || data.error || 'Server rejected queued operation.');
     }
+    // Retire the persisted client intent only after the server acknowledges
+    // this exact evidence event. A later user capture can then receive a new ID.
+    if (
+      item.table === 'agent_submit_farm_boundary_evidence' &&
+      typeof item.payload?.p_farm_id === 'string' &&
+      typeof item.payload?.p_client_event_id === 'string'
+    ) {
+      const intentKey = `farm_boundary_evidence_intent_v1:${item.payload.p_farm_id}`;
+      const rawIntent = await AsyncStorage.getItem(intentKey);
+      if (rawIntent) {
+        try {
+          const intent = JSON.parse(rawIntent);
+          if (intent?.p_client_event_id === item.payload.p_client_event_id) {
+            await AsyncStorage.removeItem(intentKey);
+          }
+        } catch {
+          // Leave malformed local evidence intent untouched for manual recovery.
+        }
+      }
+    }
     return;
   }
   if (item.action === 'insert') {
