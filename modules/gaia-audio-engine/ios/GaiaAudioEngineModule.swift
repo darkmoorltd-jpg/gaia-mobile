@@ -23,6 +23,13 @@ public class GaiaAudioEngineModule: Module {
     Name("GaiaAudioEngine")
     Events("onAudioFrame", "onRenderReferenceFrame", "onAudioStatus")
 
+    AsyncFunction("getCaptureSourceCapabilities") { () -> [String: Any] in
+      ["platform": "ios", "voiceCommunicationAvailable": true,
+       "unprocessedApiAvailable": false, "unprocessedAdvertisedByDevice": false,
+       "independentConcurrentRawCapture": false,
+       "note": "Independent unprocessed capture profile is not implemented on iOS."]
+    }
+
     AsyncFunction("getCapabilities") { () -> [String: Any] in
       ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true,
        "voiceProcessingApi": true, "voiceProcessingRequiresCompatibleRoute": true,
@@ -110,7 +117,8 @@ public class GaiaAudioEngineModule: Module {
       return result
     }
 
-    AsyncFunction("startCapture") { (sampleRate: Int) throws -> [String: Any] in
+    AsyncFunction("startCapture") { (sampleRate: Int, captureProfile: String) throws -> [String: Any] in
+      guard captureProfile == "voice_communication" else { throw self.error(11, "Unprocessed independent capture profile is Android-only and unavailable on iOS") }
       if self.isCaptureRunning { return ["started": true, "alreadyRunning": true] }
       guard (8000...48000).contains(sampleRate) else { throw self.error(1, "Unsupported sample rate") }
       let session = AVAudioSession.sharedInstance()
