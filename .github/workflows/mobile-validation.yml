@@ -39,6 +39,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify pinned Silero VAD artifact
+        run: node scripts/verify-vad-model.mjs
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
