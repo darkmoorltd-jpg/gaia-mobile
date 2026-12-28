@@ -7,6 +7,7 @@ public class GaiaAudioEngineModule: Module {
   private var isRunning = false
   private var isCaptureRunning = false
   private var isPlaybackRunning = false
+  private var requestedAecMode = "auto"
   private let captureQueue = DispatchQueue(label: "ai.darkmoor.gaia.audio-capture")
   private var activeSampleRate: Double = 0
   private var playbackFormat: AVAudioFormat?
@@ -25,7 +26,9 @@ public class GaiaAudioEngineModule: Module {
     AsyncFunction("getCapabilities") { () -> [String: Any] in
       ["platform": "ios", "nativeCapture": true, "nativePcmPlayback": true,
        "voiceProcessingApi": true, "voiceProcessingRequiresCompatibleRoute": true,
-       "aecMode": "ios_voice_processing"]
+       "aecMode": self.requestedAecMode,
+       "aecModesSupported": ["auto", "platform", "off"],
+       "nativePartitionedAecAvailable": false]
     }
 
     AsyncFunction("getAudioProcessingStatus") { () -> [String: Any] in
@@ -35,10 +38,37 @@ public class GaiaAudioEngineModule: Module {
         "captureActive": self.isCaptureRunning,
         "playbackActive": self.isPlaybackRunning,
         "voiceProcessingEnabled": input.isVoiceProcessingEnabled,
+        "aecRuntimeMode": self.requestedAecMode,
+        "aecEffectivePath": input.isVoiceProcessingEnabled ? "ios_voice_processing" : "none",
         "audioSessionCategory": AVAudioSession.sharedInstance().category.rawValue,
         "audioSessionMode": AVAudioSession.sharedInstance().mode.rawValue,
         "inputSampleRate": input.outputFormat(forBus: 0).sampleRate
       ]
+    }
+
+    AsyncFunction("setAecMode") { (requestedMode: String) throws -> [String: Any] in
+      let mode = requestedMode.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+      guard ["auto", "platform", "native", "off"].contains(mode) else {
+        throw self.error(7, "AEC mode must be one of: auto, platform, native, off")
+      }
+      guard mode != "native" else {
+        throw self.error(8, "Partitioned native AEC is Android-only; iOS uses AVAudioEngine voice processing")
+      }
+      self.requestedAecMode = mode
+      let enabled = mode != "off"
+      if self.isCaptureRunning {
+        try self.engine.inputNode.setVoiceProcessingEnabled(enabled)
+      }
+      return [
+        "requestedMode": mode,
+        "effectivePath": enabled ? "ios_voice_processing" : "none",
+        "platformAecEnabled": enabled && self.engine.inputNode.isVoiceProcessingEnabled,
+        "nativeAecAvailable": false
+      ]
+    }
+
+    AsyncFunction("runAecBenchmark") { (_: Int) throws -> [String: Any] in
+      throw self.error(9, "The partitioned native AEC benchmark is available on Android only")
     }
 
     AsyncFunction("getClockSnapshot") { () -> [String: Any] in
@@ -79,7 +109,7 @@ public class GaiaAudioEngineModule: Module {
       try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.allowBluetooth, .defaultToSpeaker])
       try session.setActive(true)
       let input = self.engine.inputNode
-      do { try input.setVoiceProcessingEnabled(true) }
+      do { try input.setVoiceProcessingEnabled(self.requestedAecMode != "off") }
       catch { throw self.error(2, "iOS voice processing could not be enabled: \(error.localizedDescription)") }
       let format = input.outputFormat(forBus: 0)
       guard format.channelCount > 0, format.sampleRate > 0 else { throw self.error(3, "No usable microphone format") }
@@ -132,7 +162,7 @@ public class GaiaAudioEngineModule: Module {
         self.isRunning = true
       }
       self.isCaptureRunning = true
-      return ["started": true, "sampleRate": format.sampleRate, "voiceProcessingEnabled": true]
+      return ["started": true, "sampleRate": format.sampleRate, "voiceProcessingEnabled": input.isVoiceProcessingEnabled, "aecMode": self.requestedAecMode]
     }
 
     AsyncFunction("startPlayback") { (sampleRate: Int) throws -> [String: Any] in
