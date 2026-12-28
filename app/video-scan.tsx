@@ -21,6 +21,7 @@ type Farm = {
   id: string;
   name: string | null;
   boundary_status: string | null;
+  polygon_geojson: unknown;
 };
 
 type CameraFrame = { uri: string };
@@ -46,6 +47,7 @@ export default function VideoScanScreen() {
   const controllerRef = useRef<VideoCaptureController<CameraFrame> | null>(null);
   const activeCaseIdRef = useRef<string | null>(null);
   const locationRef = useRef<Location.LocationObject | null>(null);
+  const locationPermissionGrantedRef = useRef(false);
 
   const [farms, setFarms] = useState<Farm[]>([]);
   const [farmId, setFarmId] = useState('');
@@ -62,6 +64,7 @@ export default function VideoScanScreen() {
   const [error, setError] = useState('');
   const [summary, setSummary] = useState<CaptureSummary | null>(null);
   const [specialistResults, setSpecialistResults] = useState<PersistedSpecialistResult[]>([]);
+  const [zoneCounts, setZoneCounts] = useState<Record<string, number>>({});
 
   const selectedFarm = farms.find((farm) => farm.id === farmId) ?? null;
 
@@ -78,7 +81,7 @@ export default function VideoScanScreen() {
       setLoadingFarms(true);
       const { data, error: queryError } = await supabase
         .from('farmer_farms')
-        .select('id,name,boundary_status')
+        .select('id,name,boundary_status,polygon_geojson')
         .eq('farmer_user_id', user.id)
         .order('created_at', { ascending: false });
       if (!mounted) return;
@@ -139,6 +142,7 @@ export default function VideoScanScreen() {
       if (!cameraRef.current) throw new Error('Camera preview did not initialize. Close and reopen the capture screen.');
 
       locationRef.current = null;
+      locationPermissionGrantedRef.current = false;
       let locationConsentSnapshot: {
         granted: boolean;
         latitude?: number;
@@ -151,6 +155,7 @@ export default function VideoScanScreen() {
       if (locationConsent) {
         const permission = await Location.requestForegroundPermissionsAsync();
         if (permission.granted) {
+          locationPermissionGrantedRef.current = true;
           const location = await Location.getCurrentPositionAsync({
             accuracy: Location.Accuracy.Balanced,
           });
@@ -183,6 +188,7 @@ export default function VideoScanScreen() {
       setRejectedCount(0);
       setLastQuality('');
       setSpecialistResults([]);
+      setZoneCounts({});
 
       const controller = new VideoCaptureController<CameraFrame>({
         intervalMs: FRAME_INTERVAL_MS,
@@ -208,7 +214,26 @@ export default function VideoScanScreen() {
             return false;
           }
 
-          const location = locationRef.current;
+          // Obtain a new GPS fix for this frame. A session-start fix is not
+          // reused as if it represented every later observation point.
+          let frameLocation: Location.LocationObject | null = null;
+          if (locationConsent && locationPermissionGrantedRef.current) {
+            try {
+              frameLocation = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+              locationRef.current = frameLocation;
+            } catch {
+              frameLocation = null;
+            }
+          }
+          const spatialAssignment: SpatialAssignment = assignFarmObservationZone(
+            selectedFarm?.polygon_geojson,
+            selectedFarm?.boundary_status,
+            frameLocation ? {
+              latitude: frameLocation.coords.latitude,
+              longitude: frameLocation.coords.longitude,
+              accuracyM: frameLocation.coords.accuracy,
+            } : null,
+          );
           const evidenceId = uuid();
           const uploaded = await uploadFieldEvidence({
             id: evidenceId,
@@ -226,15 +251,19 @@ export default function VideoScanScreen() {
               notes: quality.notes,
               sampledWidth: quality.sampledWidth,
               sampledHeight: quality.sampledHeight,
+              spatialAssignment,
             },
-            location: location ? {
-              latitude: location.coords.latitude,
-              longitude: location.coords.longitude,
-              accuracyM: location.coords.accuracy,
-              capturedAt: new Date(location.timestamp).toISOString(),
+            location: frameLocation ? {
+              latitude: frameLocation.coords.latitude,
+              longitude: frameLocation.coords.longitude,
+              accuracyM: frameLocation.coords.accuracy,
+              capturedAt: new Date(frameLocation.timestamp).toISOString(),
             } : null,
           });
           setAcceptedCount((count) => count + 1);
+          setZoneCounts((current) => spatialAssignment.zoneId
+            ? { ...current, [spatialAssignment.zoneId]: (current[spatialAssignment.zoneId] ?? 0) + 1 }
+            : current);
 
           // Specialist analysis starts only after the private object and ledger
           // row are both committed. Failures never erase the accepted evidence.
@@ -258,10 +287,10 @@ export default function VideoScanScreen() {
                   glareDetected: quality.glareDetected,
                   notes: quality.notes,
                 },
-                location: location ? {
-                  latitude: location.coords.latitude,
-                  longitude: location.coords.longitude,
-                  accuracyM: location.coords.accuracy,
+                location: frameLocation ? {
+                  latitude: frameLocation.coords.latitude,
+                  longitude: frameLocation.coords.longitude,
+                  accuracyM: frameLocation.coords.accuracy,
                 } : null,
               },
             });
@@ -359,7 +388,15 @@ export default function VideoScanScreen() {
           SoilID runs only on soil-surface frames. Plant frames are routed to CropID, WeedID and PestID. SoilID does not measure laboratory soil properties.
         </Text>
 
-        <Text style={styles.sectionTitle}>4. Capture</Text>
+        <Text style={styles.sectionTitle}>4. Spatial sampling</Text>
+        <View style={styles.consentCard}>
+          <Text style={styles.note}>Farm sectors are assigned only when the selected farm has a verified GeoJSON boundary and a fresh GPS fix accurate to 30 m or better. GPS uncertainty touching the boundary is left unassigned.</Text>
+          <Text style={styles.muted}>North-west: {zoneCounts.north_west ?? 0} · North-east: {zoneCounts.north_east ?? 0}</Text>
+          <Text style={styles.muted}>South-west: {zoneCounts.south_west ?? 0} · South-east: {zoneCounts.south_east ?? 0}</Text>
+          <Text style={styles.muted}>Unassigned observations are retained with their reason. Sectors are sampling references, not agronomic management zones.</Text>
+        </View>
+
+        <Text style={styles.sectionTitle}>5. Capture</Text>
         {cameraEnabled || cameraPermission?.granted ? (
           <View style={styles.cameraWrap}>
             <CameraView ref={cameraRef} style={styles.camera} facing="back" />
@@ -408,7 +445,7 @@ export default function VideoScanScreen() {
           {preparing ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>START FIELD CAPTURE</Text>}
         </Pressable>
         {scanning && <Pressable onPress={stopCapture} style={styles.stopButton}><Text style={styles.stopText}>STOP CAPTURE</Text></Pressable>}
-        <Text style={styles.footer}>Keyframes are sampled sequentially every 2 seconds, capped at 20 frames or 60 seconds. Blurry, excessively dark or overexposed frames are rejected before upload.</Text>
+        <Text style={styles.footer}>Frames are sampled sequentially every 2 seconds, capped at 20 frames or 60 seconds. Each accepted frame receives its own GPS fix when location sharing is enabled. Blurry, excessively dark or overexposed frames are rejected before upload.</Text>
       </ScrollView>
     </View>
   );
