@@ -1,0 +1,51 @@
+-- GAIA v1.4.6 static security/contract acceptance checks.
+-- Dynamic lifecycle tests require a staging fixture with a verified farm, batch,
+-- processor, retailer, farmer authorization, admin and serialized product unit.
+DO $$
+DECLARE v_def text;
+BEGIN
+ IF has_table_privilege('authenticated','public.gaia_consumer_product_units','UPDATE')
+    OR has_table_privilege('authenticated','public.gaia_consumer_product_units','DELETE') THEN
+   RAISE EXCEPTION 'Authenticated role must not directly update/delete serialized units';
+ END IF;
+ IF has_table_privilege('anon','public.gaia_consumer_product_units','UPDATE')
+    OR has_table_privilege('anon','public.gaia_consumer_product_units','DELETE') THEN
+   RAISE EXCEPTION 'Anon role must not directly update/delete serialized units';
+ END IF;
+ IF NOT has_function_privilege('authenticated','public.gaia_processor_release_product_unit(uuid,text,text)','EXECUTE')
+    OR has_function_privilege('anon','public.gaia_processor_release_product_unit(uuid,text,text)','EXECUTE') THEN
+   RAISE EXCEPTION 'Processor lifecycle RPC ACL mismatch';
+ END IF;
+ IF NOT has_function_privilege('authenticated','public.gaia_retailer_receive_product_unit(uuid,text,text)','EXECUTE')
+    OR has_function_privilege('anon','public.gaia_retailer_receive_product_unit(uuid,text,text)','EXECUTE') THEN
+   RAISE EXCEPTION 'Retailer receipt RPC ACL mismatch';
+ END IF;
+ IF NOT has_function_privilege('authenticated','public.gaia_retailer_record_product_sale(uuid,text,text)','EXECUTE')
+    OR has_function_privilege('anon','public.gaia_retailer_record_product_sale(uuid,text,text)','EXECUTE') THEN
+   RAISE EXCEPTION 'Retailer sale RPC ACL mismatch';
+ END IF;
+ IF NOT has_function_privilege('authenticated','public.gaia_admin_recall_batch(uuid,text,text,text)','EXECUTE')
+    OR has_function_privilege('anon','public.gaia_admin_recall_batch(uuid,text,text,text)','EXECUTE') THEN
+   RAISE EXCEPTION 'Recall RPC ACL mismatch';
+ END IF;
+ SELECT pg_get_functiondef('public.gaia_guard_consumer_unit_identity()'::regprocedure) INTO v_def;
+ IF position('Serialized product units cannot be deleted' in v_def)=0
+    OR position('Serialized product identity and origin are immutable' in v_def)=0
+    OR position('sold_at can only be assigned once' in v_def)=0 THEN
+   RAISE EXCEPTION 'Product identity/delete/sold timestamp guard is incomplete';
+ END IF;
+ SELECT pg_get_functiondef('gaia_private.gaia_admin_recall_batch(uuid,text,text,text)'::regprocedure) INTO v_def;
+ IF position('public.is_admin()' in v_def)=0 OR position('status=''recalled''' in v_def)=0 THEN
+   RAISE EXCEPTION 'Recall function lacks admin authorization or recall propagation';
+ END IF;
+ IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='gaia_product_recall_immutable' AND NOT tgisinternal) THEN
+   RAISE EXCEPTION 'Recall case immutability trigger missing';
+ END IF;
+ IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='gaia_consumer_unit_lifecycle_audit' AND NOT tgisinternal) THEN
+   RAISE EXCEPTION 'Lifecycle audit trigger missing';
+ END IF;
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.gaia_consumer_product_units'::regclass
+   AND conname='gaia_consumer_product_units_status_check') THEN
+   RAISE EXCEPTION 'Lifecycle status constraint missing';
+ END IF;
+END $$;
