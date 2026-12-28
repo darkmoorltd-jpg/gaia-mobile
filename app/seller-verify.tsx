@@ -217,11 +217,11 @@ export default function SellerVerify() {
           <>
             <Text style={styles.sectionLabel}>IDENTITY</Text>
             <Text style={styles.label}>LEGAL NAME *</Text>
-            <TextInput value={legalName} onChangeText={setLegalName} style={styles.input} placeholder="Must match ID" placeholderTextColor={palette.textDim} />
+            <TextInput value={legalName} onChangeText={setLegalName} style={[styles.input, correctionFields.legal_name && styles.inputCorrection]} placeholder="Must match ID" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>DATE OF BIRTH (YYYY-MM-DD) *</Text>
-            <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-01" style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={dob} onChangeText={setDob} placeholder="1990-01-01" style={[styles.input, correctionFields.date_of_birth && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>NIN (11 digits) *</Text>
-            <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={[styles.input, correctionFields.nin && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
           </>
         )}
 
@@ -229,7 +229,7 @@ export default function SellerVerify() {
           <>
             <Text style={styles.sectionLabel}>BUSINESS</Text>
             <Text style={styles.label}>CAC REGISTRATION *</Text>
-            <TextInput value={cac} onChangeText={setCac} style={styles.input} placeholder="RC-1234567" placeholderTextColor={palette.textDim} autoCapitalize="characters" />
+            <TextInput value={cac} onChangeText={setCac} style={[styles.input, correctionFields.cac_registration && styles.inputCorrection]} placeholder="RC-1234567" placeholderTextColor={palette.textDim} autoCapitalize="characters" />
             <Text style={styles.hint}>Registered company or business name. You'll upload the certificate in step 5.</Text>
           </>
         )}
@@ -238,11 +238,11 @@ export default function SellerVerify() {
           <>
             <Text style={styles.sectionLabel}>PAYOUT BANK</Text>
             <Text style={styles.label}>BANK NAME *</Text>
-            <TextInput value={bankName} onChangeText={setBankName} style={styles.input} placeholder="Access Bank" placeholderTextColor={palette.textDim} />
+            <TextInput value={bankName} onChangeText={setBankName} style={[styles.input, correctionFields.bank_name && styles.inputCorrection]} placeholder="Access Bank" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NUMBER *</Text>
-            <TextInput value={acctNum} onChangeText={setAcctNum} keyboardType="number-pad" maxLength={10} style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={acctNum} onChangeText={setAcctNum} keyboardType="number-pad" maxLength={10} style={[styles.input, correctionFields.bank_account_number && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ACCOUNT NAME *</Text>
-            <TextInput value={acctName} onChangeText={setAcctName} style={styles.input} placeholder="Must match CAC name" placeholderTextColor={palette.textDim} />
+            <TextInput value={acctName} onChangeText={setAcctName} style={[styles.input, correctionFields.bank_account_name && styles.inputCorrection]} placeholder="Must match CAC name" placeholderTextColor={palette.textDim} />
             <Text style={styles.hint}>Account name must match your CAC registration. Mismatches will be rejected.</Text>
           </>
         )}
@@ -259,9 +259,9 @@ export default function SellerVerify() {
               ))}
             </ScrollView>
             <Text style={styles.label}>LGA *</Text>
-            <TextInput value={lga} onChangeText={setLga} style={styles.input} placeholderTextColor={palette.textDim} />
+            <TextInput value={lga} onChangeText={setLga} style={[styles.input, correctionFields.farm_lga && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>FARM ADDRESS *</Text>
-            <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 70 }]} placeholderTextColor={palette.textDim} />
+            <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 70 }, correctionFields.farm_address && styles.inputCorrection]} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>GPS PIN *</Text>
             <Pressable onPress={captureGPS} disabled={locBusy} style={styles.gpsBtn}>
               {locBusy ? <ActivityIndicator color={palette.neon} /> :
@@ -326,6 +326,7 @@ const createStyles = (p: any) => StyleSheet.create({
   sectionLabel: { fontSize: 11, fontWeight: '900', color: p.neon, letterSpacing: 2, marginTop: 24, marginBottom: 8 },
   label: { fontSize: 10, fontWeight: '800', color: p.textMuted, marginTop: 14, marginBottom: 6, letterSpacing: 1 },
   input: { padding: 14, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, color: p.text, fontSize: 15 },
+  inputCorrection: { borderColor: '#ffb300', borderWidth: 2, backgroundColor: 'rgba(255,179,0,0.08)' },
   chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
   chipOn: { borderColor: p.neon, backgroundColor: 'rgba(0,255,136,0.12)' },
   chipTxt: { fontSize: 11, fontWeight: '700', color: p.textDim },
