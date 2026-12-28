@@ -10,6 +10,10 @@ public class GaiaAudioEngineModule: Module {
   private let captureQueue = DispatchQueue(label: "ai.darkmoor.gaia.audio-capture")
   private var activeSampleRate: Double = 0
   private var playbackFormat: AVAudioFormat?
+  private let timelineLock = NSLock()
+  private var captureSequence: Int64 = 0
+  private var captureSampleCursor: Int64 = 0
+  private var playbackSampleCursor: Int64 = 0
 
   public func definition() -> ModuleDefinition {
     Name("GaiaAudioEngine")
@@ -31,6 +35,10 @@ public class GaiaAudioEngineModule: Module {
       let format = input.outputFormat(forBus: 0)
       guard format.channelCount > 0, format.sampleRate > 0 else { throw self.error(3, "No usable microphone format") }
       self.activeSampleRate = format.sampleRate
+      self.timelineLock.lock()
+      self.captureSequence = 0
+      self.captureSampleCursor = 0
+      self.timelineLock.unlock()
       input.removeTap(onBus: 0)
       input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
         guard let self = self, let channel = buffer.floatChannelData?[0] else { return }
@@ -38,7 +46,17 @@ public class GaiaAudioEngineModule: Module {
         var pcm = [Int16](repeating: 0, count: count)
         for i in 0..<count { pcm[i] = Int16(max(-1.0, min(1.0, channel[i])) * Float(Int16.max)) }
         let encoded = Data(bytes: pcm, count: count * MemoryLayout<Int16>.size).base64EncodedString()
-        self.sendEvent("onAudioFrame", ["data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le"])
+        self.timelineLock.lock()
+        let sequence = self.captureSequence
+        let sampleStart = self.captureSampleCursor
+        self.captureSequence += 1
+        self.captureSampleCursor += Int64(count)
+        self.timelineLock.unlock()
+        self.sendEvent("onAudioFrame", [
+          "data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le",
+          "sequence": sequence, "sampleStart": sampleStart, "frameCount": count,
+          "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)
+        ])
       }
       if !self.engine.isRunning {
         self.engine.prepare()
@@ -58,6 +76,9 @@ public class GaiaAudioEngineModule: Module {
         self.engine.connect(self.player, to: self.engine.mainMixerNode, format: format)
       }
       self.playbackFormat = format
+      self.timelineLock.lock()
+      self.playbackSampleCursor = 0
+      self.timelineLock.unlock()
       if !self.engine.isRunning {
         self.engine.prepare()
         try self.engine.start()
@@ -82,8 +103,14 @@ public class GaiaAudioEngineModule: Module {
       if let channel = buffer.floatChannelData?[0] {
         for i in 0..<count { channel[i] = Float(samples[i]) / Float(Int16.max) }
       }
+      self.timelineLock.lock()
+      let sampleStart = self.playbackSampleCursor
+      self.playbackSampleCursor += Int64(count)
+      self.timelineLock.unlock()
       self.player.scheduleBuffer(buffer)
-      return ["writtenFrames": count]
+      return ["writtenFrames": count, "playbackSampleStart": sampleStart,
+        "playbackSampleEnd": sampleStart + Int64(count),
+        "monotonicNs": Int64(DispatchTime.now().uptimeNanoseconds)]
     }
 
     AsyncFunction("stopPlayback") { () -> [String: Bool] in
