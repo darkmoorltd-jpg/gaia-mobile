@@ -51,7 +51,7 @@ export class AdaptiveNlmsEchoCanceller {
     const referenceRms = Math.sqrt(refEnergy / Math.max(1, microphone.length));
     const microphoneRms = Math.sqrt(micEnergy / Math.max(1, microphone.length));
     const doubleTalk = referenceRms > 0.003 &&
-      microphoneRms > Math.max(referenceRms * 0.18, this.adaptationFloor);
+      microphoneRms > Math.max(referenceRms * this.doubleTalkRatio, this.adaptationFloor);
     const adaptationFrozen = doubleTalk || referenceRms < 0.001;
 
     // Causal sample-by-sample NLMS: estimate and adapt before the next sample.
