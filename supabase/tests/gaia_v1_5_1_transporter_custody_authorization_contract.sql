@@ -3,7 +3,7 @@ do $$
 declare d text;
 begin
  select pg_get_functiondef('gaia_private.gaia_farmer_grant_processor_access(uuid,uuid,text,text)'::regprocedure) into d;
- if position('partner_type=''transporter''' in d)=0 or position('p_access_role=''custodian''' in d)=0 then
+ if position('partner_type in (''processor'',''transporter'')' in d)=0 or position('p_access_role=''custodian''' in d)=0 then
   raise exception 'Farmer grant RPC does not authorize transporter custodian grants';
  end if;
  if position('p_access_role=''operator'' and partner_type=''processor''' in d)=0 then
