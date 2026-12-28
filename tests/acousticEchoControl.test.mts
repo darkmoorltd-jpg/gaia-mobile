@@ -20,3 +20,24 @@ test('native clock drift rejects invalid timestamps',()=>{
  const snapshot={captureValid:false,renderValid:true,captureFramePosition:0,renderFramePosition:0,captureTimeSeconds:1,renderTimeSeconds:1,captureSampleRate:48000,renderSampleRate:48000};
  assert.throws(()=>estimateNativeClockDrift(snapshot,{...snapshot,captureValid:true,captureTimeSeconds:2,renderTimeSeconds:2,captureFramePosition:48000,renderFramePosition:48000}));
 });
+
+test('NLMS remains causal when a PCM frame exceeds the filter history',()=>{
+ const n=4096,ref=Float32Array.from({length:n},(_,i)=>0.35*Math.sin(i*0.071)+0.17*Math.sin(i*0.193)),mic=new Float32Array(n);
+ for(let i=3;i<n;i++)mic[i]=0.62*ref[i-3];
+ const aec=new AdaptiveNlmsEchoCanceller(64,0.3);
+ const result=aec.process(ref,mic);
+ const tail=result.output.slice(2048);
+ const inputTail=mic.slice(2048);
+ const residual=tail.reduce((s,v)=>s+v*v,0);
+ const baseline=inputTail.reduce((s,v)=>s+v*v,0);
+ assert.ok(residual<baseline*0.25, `residual=${residual} baseline=${baseline}`);
+});
+test('NLMS reset clears learned filter state',()=>{
+ const ref=Float32Array.from({length:2048},(_,i)=>0.4*Math.sin(i*0.07));
+ const mic=Float32Array.from({length:2048},(_,i)=>0.5*Math.sin((i-2)*0.07));
+ const aec=new AdaptiveNlmsEchoCanceller(64,0.3);
+ aec.process(ref,mic);
+ assert.ok(aec.coefficientEnergy>0);
+ aec.reset();
+ assert.equal(aec.coefficientEnergy,0);
+});
