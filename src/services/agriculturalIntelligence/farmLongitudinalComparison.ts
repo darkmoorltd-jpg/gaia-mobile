@@ -181,7 +181,7 @@ export function buildComparableStationTrends(
       crop_stage: group.cropStage, protocol_version: group.protocolVersion,
       boundary_signature: group.boundarySignature, first_seen_at: dates[0], latest_seen_at: dates[dates.length - 1],
       inspection_count: caseIds.length, case_ids: caseIds,
-      interpretation: caseIds.length > 1 ? 'repeated_at_station' : 'single_station_observation',
+      interpretation: caseIds.length > 1 ? 'repeated_at_station' as const : 'single_station_observation' as const,
       limitations: [
         'Candidate recurrence at a fixed station is not disease incidence, pest density, weed cover, severity, or field-wide prevalence.',
         'Only completed inspections with the same growth stage, sampling protocol, farm boundary signature and exact specialist model version are grouped.',
