@@ -44,6 +44,7 @@ export interface DiagnosisResult {
   top_class_index?: number;
   recommendations?: string | null;
   l5_analysis?: L5Analysis;
+  model_provenance?: Record<string, unknown>;
 }
 
 export class DiagnosisError extends Error {
