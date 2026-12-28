@@ -32,6 +32,7 @@ type PublicTrace = {
     quantity_kg?: number | null;
     location?: { name?: string | null; state?: string | null; lga?: string | null } | null;
   }>;
+  recall?: { recall_code?: string; reason?: string; issued_at?: string } | null;
   notice?: string;
 };
 
@@ -113,6 +114,15 @@ export default function TraceBatch() {
             <Text style={styles.batchCode}>{product.product_name || source.crop_name || 'Agricultural product'}</Text>
             <Text style={styles.cropName}>{product.quantity ?? '—'} {product.unit_of_measure || 'units'} · {product.status || 'status unavailable'}{product.net_weight_kg != null ? ` · ${Number(product.net_weight_kg).toLocaleString()} kg net` : ''}</Text>
 
+            {result.recall ? (
+              <View style={styles.recallAlert}>
+                <Text style={styles.recallTitle}>PRODUCT RECALL NOTICE</Text>
+                <Text style={styles.recallCode}>{result.recall.recall_code || 'Recall issued'}</Text>
+                <Text style={styles.recallReason}>{result.recall.reason || 'This source batch is subject to a recall.'}</Text>
+                {result.recall.issued_at ? <Text style={styles.recallDate}>Issued: {new Date(result.recall.issued_at).toLocaleString()}</Text> : null}
+                <Text style={styles.recallInstruction}>Do not consume or distribute this product. Follow the recall instructions issued by the responsible authority.</Text>
+              </View>
+            ) : null}
             <Text style={styles.sectionLabel}>SOURCE BATCH</Text>
             <Text style={styles.detail}>Batch: {source.batch_code || 'Not recorded'}</Text>
             <Text style={styles.detail}>Crop: {source.crop_name || 'Not recorded'}</Text>
@@ -175,4 +185,10 @@ const createStyles = (p: any) => StyleSheet.create({
   eventNotes: { fontSize: 12, color: p.textMuted, marginTop: 3 },
   eventDate: { fontSize: 10, color: p.textDim, marginTop: 4 },
   notice: { color: p.textDim, fontSize: 11, lineHeight: 16, marginTop: 18 },
+  recallAlert: { backgroundColor: '#431d25', borderColor: '#d94a5b', borderWidth: 1, borderRadius: 12, padding: 14, marginTop: 14 },
+  recallTitle: { color: '#ff9aa5', fontSize: 12, fontWeight: '900', letterSpacing: 1 },
+  recallCode: { color: '#fff', fontSize: 15, fontWeight: '900', marginTop: 7 },
+  recallReason: { color: '#fff', fontSize: 12, lineHeight: 18, marginTop: 6 },
+  recallDate: { color: '#ffc4ca', fontSize: 10, marginTop: 7 },
+  recallInstruction: { color: '#fff', fontSize: 11, lineHeight: 16, fontWeight: '800', marginTop: 9 },
 });
