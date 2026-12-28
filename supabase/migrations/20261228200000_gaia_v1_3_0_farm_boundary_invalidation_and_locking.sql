@@ -175,7 +175,7 @@ BEGIN
       'previous_status', v_farm.boundary_status,
       'previous_verified_at', v_farm.boundary_verified_at,
       'previous_verified_by', v_farm.boundary_verified_by,
-      'previous_polygon_sha256', encode(public.digest(convert_to(v_farm.polygon_geojson::text,'UTF8'),'sha256'),'hex'),
+      'previous_polygon_sha256', encode(extensions.digest(convert_to(v_farm.polygon_geojson::text,'UTF8'),'sha256'),'hex'),
       'reviewed_agent_id', v_agent,
       'invalidation_requires_fresh_gps_and_ministry_review', true
     )
