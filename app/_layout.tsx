@@ -185,6 +185,7 @@ function RootNavigator() {
       <Stack.Screen name="container-tracking" options={{ headerShown: false }} />
       <Stack.Screen name="farm-batches" options={{ headerShown: false }} />
       <Stack.Screen name="trace-batch" options={{ headerShown: false }} />
+      <Stack.Screen name="product-lifecycle" options={{ headerShown: false }} />
       <Stack.Screen name="eudr" options={{ headerShown: false }} />
       <Stack.Screen name="eudr-pdf" options={{ headerShown: false }} />
     </Stack>
