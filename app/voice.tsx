@@ -19,7 +19,7 @@ import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
-import { classifyVoiceCommand, buildConversationalHistory } from 'src/utils/conversationRuntime';
+import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -645,22 +645,29 @@ function Voice() {
       const started = Date.now();
       let speechDetected = false;
       let lastSpeechAt = started;
+      let meteringAvailable = false;
+      const vad = new AdaptiveVoiceActivityDetector();
       while (activeRef.current && Date.now() - started < LISTEN_WINDOW_MS) {
         const now = Date.now();
+        const elapsed = now - started;
         try {
           const status = recorder.getStatus();
           const level = typeof status.metering === 'number' ? status.metering : null;
-          if (level !== null && level > SPEECH_METER_THRESHOLD_DB) {
-            speechDetected = true;
-            lastSpeechAt = now;
+          if (level !== null) {
+            meteringAvailable = true;
+            const activity = vad.update(level, elapsed);
+            if (activity.speaking) {
+              speechDetected = true;
+              lastSpeechAt = now;
+            }
           }
         } catch {
-          // If metering is unavailable on this device, retain the hard time limit.
+          // Devices without metering retain the bounded recording fallback.
         }
-        const elapsed = now - started;
-        if (!speechDetected && elapsed >= SPEECH_START_TIMEOUT_MS) break;
+        if (meteringAvailable && !speechDetected && elapsed >= SPEECH_START_TIMEOUT_MS) break;
         if (speechDetected && now - lastSpeechAt >= END_OF_SPEECH_SILENCE_MS) break;
-        await new Promise(r=>setTimeout(r, 120));
+        if (!meteringAvailable && elapsed >= LISTEN_WINDOW_MS) break;
+        await new Promise(r=>setTimeout(r, 100));
       }
       try { await recorder.stop(); } catch {}
       const uri = recorder.uri || null;
