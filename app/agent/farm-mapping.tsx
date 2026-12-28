@@ -26,6 +26,55 @@ const createEventUuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[x
 });
 
 const DRAFT_KEY = (f: string) => `farm_boundary_draft_${f}`;
+const EVIDENCE_INTENT_KEY = (farmId: string) => `farm_boundary_evidence_intent_v1:${farmId}`;
+
+type FarmEvidenceArgs = {
+  p_farm_id: string;
+  p_gps_lat: number;
+  p_gps_lon: number;
+  p_gps_accuracy_m: number;
+  p_gps_captured_at: string;
+  p_client_event_id: string;
+};
+
+/**
+ * Persist the exact evidence payload before sending it. If the request reaches
+ * the server but its response is lost, a retry must replay the same event ID
+ * and GPS payload rather than manufacturing a second evidence event.
+ */
+async function getOrCreateEvidenceIntent(
+  farmId: string,
+  location: { latitude: number; longitude: number; accuracy: number; timestamp: number },
+): Promise<FarmEvidenceArgs> {
+  const key = EVIDENCE_INTENT_KEY(farmId);
+  const raw = await AsyncStorage.getItem(key);
+  if (raw) {
+    try {
+      const existing = JSON.parse(raw) as FarmEvidenceArgs;
+      if (
+        existing?.p_farm_id === farmId &&
+        typeof existing.p_client_event_id === 'string' &&
+        typeof existing.p_gps_captured_at === 'string'
+      ) return existing;
+    } catch {
+      // Corrupt intent is not silently reused; replace it with a fresh capture.
+    }
+  }
+  const intent: FarmEvidenceArgs = {
+    p_farm_id: farmId,
+    p_gps_lat: location.latitude,
+    p_gps_lon: location.longitude,
+    p_gps_accuracy_m: location.accuracy,
+    p_gps_captured_at: new Date(location.timestamp).toISOString(),
+    p_client_event_id: createEventUuid(),
+  };
+  await AsyncStorage.setItem(key, JSON.stringify(intent));
+  return intent;
+}
+
+async function clearEvidenceIntent(farmId: string) {
+  await AsyncStorage.removeItem(EVIDENCE_INTENT_KEY(farmId));
+}
 type MapType = 'satellite' | 'hybrid' | 'terrain' | 'standard';
 type SyncStatus = 'live' | 'pending' | 'syncing' | 'failed';
 type Mode = 'walk' | 'draw' | 'manual';
@@ -443,14 +492,8 @@ export default function FarmMapping() {
               p_is_primary: false,
             });
             if (liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
-              await enqueueRpc('agent_submit_farm_boundary_evidence', {
-                p_farm_id: params.farmId,
-                p_gps_lat: liveLocation.latitude,
-                p_gps_lon: liveLocation.longitude,
-                p_gps_accuracy_m: liveLocation.accuracy,
-                p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
-                p_client_event_id: createEventUuid(),
-              });
+              const evidenceArgs = await getOrCreateEvidenceIntent(params.farmId, liveLocation);
+              await enqueueRpc('agent_submit_farm_boundary_evidence', evidenceArgs);
             }
           } else {
             await enqueueRpc('update_farm_polygon', {
@@ -475,19 +518,13 @@ export default function FarmMapping() {
       let evidenceQueued = false;
       let evidenceConfirmed = !params.farmId;
       if (params.farmId && liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
-        const evidenceArgs = {
-          p_farm_id: params.farmId,
-          p_gps_lat: liveLocation.latitude,
-          p_gps_lon: liveLocation.longitude,
-          p_gps_accuracy_m: liveLocation.accuracy,
-          p_gps_captured_at: new Date(liveLocation.timestamp).toISOString(),
-          p_client_event_id: createEventUuid(),
-        };
+        const evidenceArgs = await getOrCreateEvidenceIntent(params.farmId, liveLocation);
         try {
           const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', evidenceArgs);
           if (evidenceError) throw evidenceError;
           if (evidence?.ok) {
             evidenceConfirmed = true;
+            await clearEvidenceIntent(params.farmId);
             verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
           } else {
             verificationMessage = 'Boundary saved, but the server did not confirm evidence submission. Retry evidence capture.';
@@ -505,6 +542,9 @@ export default function FarmMapping() {
                 String(queueFailure?.message || queueFailure) + '. Keep this screen open and retry evidence submission when possible.';
             }
           } else {
+            // A definitive server rejection means this payload will not be
+            // accepted on replay. Clear it so the next attempt captures fresh GPS.
+            await clearEvidenceIntent(params.farmId);
             verificationMessage = 'Boundary saved, but GPS evidence was rejected: ' + message + '. Correct the issue and capture fresh GPS.';
           }
         }
