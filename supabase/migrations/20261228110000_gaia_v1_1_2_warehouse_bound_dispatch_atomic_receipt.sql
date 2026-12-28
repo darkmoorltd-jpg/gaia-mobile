@@ -264,7 +264,7 @@ CREATE OR REPLACE FUNCTION public.gaia_receive_warehouse_movement(
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
-AS $$
+AS $receipt$
 DECLARE
   v_m public.batch_movements%ROWTYPE;
   v_wc public.warehouse_companies%ROWTYPE;
