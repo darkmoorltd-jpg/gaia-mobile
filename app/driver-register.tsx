@@ -190,7 +190,45 @@ export default function DriverRegister() {
         p_agreement_signature: sig.trim(),
       });
       if (error) throw error;
-      Alert.alert('Submitted', 'Admin review takes 1-3 business days.', [{ text: 'OK', onPress: () => router.back() }]);
+
+      // Trigger the paid licensing-authority check only after the application is saved.
+      // A provider outage does not erase or roll back the submitted application.
+      let licenceMessage = 'Licence verification is queued for review.';
+      try {
+        const { data: identity } = await supabase.from('user_profiles')
+          .select('first_name,last_name').eq('user_id', user!.id).maybeSingle();
+        const firstName = String(identity?.first_name || '').trim();
+        const lastName = String(identity?.last_name || '').trim();
+        if (firstName && lastName) {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const verifyResponse = await fetch('https://gaia-api-xuly.onrender.com/kyc/driver-license/verify', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${sessionData.session?.access_token || ''}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              license_number: licenseNum.trim().toUpperCase(),
+              first_name: firstName,
+              last_name: lastName,
+              date_of_birth: dob,
+            }),
+          });
+          const verifyResult = await verifyResponse.json().catch(() => ({}));
+          if (verifyResponse.ok && verifyResult?.persisted) {
+            licenceMessage = verifyResult.verified
+              ? 'Driver licence verified. Identity and vehicle documents still require review.'
+              : 'Driver licence submitted for manual verification review.';
+          } else {
+            licenceMessage = 'Application saved. Licence registry check is temporarily unavailable and remains pending.';
+          }
+        } else {
+          licenceMessage = 'Application saved. Add your first and last name to your profile before licence verification can run.';
+        }
+      } catch {
+        licenceMessage = 'Application saved. Licence registry check is temporarily unavailable and remains pending.';
+      }
+      Alert.alert('Application submitted', `${licenceMessage} Admin review takes 1–3 business days.`, [{ text: 'OK', onPress: () => router.back() }]);
     } catch (e: any) {
       Alert.alert('Failed', e.message);
     } finally { setBusy(false); }
