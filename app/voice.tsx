@@ -400,6 +400,7 @@ function Voice() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
           body: JSON.stringify({ question, top_k: 6, language: normalizeDetectedLanguage(lang) || 'en' }),
+          signal,
         });
         if (kr.ok) {
           const kd = await kr.json();
@@ -427,11 +428,13 @@ function Voice() {
     }
     if (!draftAnswer.trim()) return 'GAIA could not produce an answer. Please try again.';
 
+    if (signal?.aborted) throw new Error('GAIA turn interrupted');
     // Fail closed: never display a generated answer if the governance gateway is unavailable.
     const { data: gate, error: gateError } = await supabase.functions.invoke('gaia-answer-intelligence-gateway', {
       body: { question, answer: draftAnswer, channel, session_id: sessionId, message_id: messageId || null },
       headers: { Authorization: 'Bearer ' + token },
     });
+    if (signal?.aborted) throw new Error('GAIA turn interrupted');
     if (gateError || !gate?.ok) {
       console.error('GAIA answer governance unavailable', gateError?.message || gate?.error);
       setLastCitations([]);
@@ -818,7 +821,50 @@ function Voice() {
       const turnController = new AbortController();
       voiceRequestAbortRef.current = turnController;
       const generationStartedAt = Date.now();
-      const reply = await askAI(text, lang, 'voice', voiceUserMessage.msg_id, turnController.signal);
+      // Monitor one live utterance while generation runs; a finalized farmer
+      // transcript aborts the pending turn and is consumed by the next loop.
+      const generation = askAI(text, lang, 'voice', voiceUserMessage.msg_id, turnController.signal)
+        .then(reply => ({ kind: 'answer' as const, reply }))
+        .catch(error => ({ kind: 'generation_error' as const, error }));
+      const reasoningMonitor = interruptEnabled
+        ? recordLiveTurn().then(result => ({ kind: 'monitor' as const, result }))
+            .catch(error => {
+              console.warn('[GAIA reasoning monitor] unavailable', error);
+              return { kind: 'monitor' as const, result: null };
+            })
+        : null;
+      let reply = '';
+      if (reasoningMonitor) {
+        const first = await Promise.race([generation, reasoningMonitor]);
+        if (first.kind === 'monitor' && first.result?.text?.trim()) {
+          turnController.abort();
+          if (voiceRequestAbortRef.current === turnController) voiceRequestAbortRef.current = null;
+          pendingBargeInRef.current = first.result;
+          setLiveTranscript('');
+          console.info('[GAIA reasoning interruption]', { transcript_chars: first.result.text.length, language: first.result.lang });
+          continue;
+        }
+        if (first.kind === 'monitor') {
+          const completed = await generation;
+          if (completed.kind === 'generation_error') {
+            if (activeRef.current && !turnController.signal.aborted) console.warn('[GAIA generation]', completed.error);
+            reply = 'GAIA could not reach the answer service. Please try again.';
+          } else reply = completed.reply;
+        } else if (first.kind === 'generation_error') {
+          if (activeRef.current && !turnController.signal.aborted) console.warn('[GAIA generation]', first.error);
+          reply = 'GAIA could not reach the answer service. Please try again.';
+          liveTurnCancelRef.current?.();
+        } else {
+          reply = first.reply;
+          liveTurnCancelRef.current?.();
+        }
+      } else {
+        const completed = await generation;
+        if (completed.kind === 'generation_error') {
+          if (activeRef.current && !turnController.signal.aborted) console.warn('[GAIA generation]', completed.error);
+          reply = 'GAIA could not reach the answer service. Please try again.';
+        } else reply = completed.reply;
+      }
       if (voiceRequestAbortRef.current === turnController) voiceRequestAbortRef.current = null;
       if (!activeRef.current || turnController.signal.aborted) break;
       console.info('[GAIA voice latency]', { stage: 'answer_governed', duration_ms: Date.now() - generationStartedAt });
