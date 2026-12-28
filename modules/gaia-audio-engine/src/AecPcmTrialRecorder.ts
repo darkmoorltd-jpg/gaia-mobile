@@ -37,6 +37,8 @@ export type PcmEvidenceTrial = {
   startedAtMs: number;
   endedAtMs: number;
   sampleRate: number;
+  captureSampleRate: number;
+  renderSampleRates: number[];
   mode: string;
   captureFrames: PcmEvidenceFrame[];
   renderFrames: PcmEvidenceFrame[];
@@ -74,6 +76,7 @@ export class AecPcmTrialRecorder {
   private lastCaptureSequence: number | null = null;
   private lastRenderStart: number | null = null;
   private sampleRate = 0;
+  private renderSampleRates = new Set<number>();
   private mode = 'unknown';
   private active = false;
   private readonly maxDurationMs: number;
@@ -99,6 +102,7 @@ export class AecPcmTrialRecorder {
     this.lastCaptureSequence = null;
     this.lastRenderStart = null;
     this.sampleRate = sampleRate;
+    this.renderSampleRates.clear();
     this.mode = mode;
     this.active = true;
   }
@@ -118,10 +122,11 @@ export class AecPcmTrialRecorder {
 
   appendRender(frame: PcmEvidenceFrame): void {
     if (!this.active) return;
-    if (frame.sampleRate !== this.sampleRate || frame.encoding !== 'pcm_s16le') {
+    if (!Number.isInteger(frame.sampleRate) || frame.sampleRate < 8000 || frame.sampleRate > 48000 || frame.encoding !== 'pcm_s16le') {
       this.overflow = true;
       return;
     }
+    this.renderSampleRates.add(frame.sampleRate);
     if (this.lastRenderStart !== null && frame.sampleStart !== this.lastRenderStart) {
       this.overflow = true;
     }
@@ -156,7 +161,7 @@ export class AecPcmTrialRecorder {
     if (captureFrames.some(f => !f.captureHardwareTimestampValid)) reasons.push('capture_hardware_timestamps_incomplete');
     if (renderFrames.some(f => f.renderHardwareTimestampValid !== true)) reasons.push('render_hardware_timestamps_incomplete');
     if (!captureFrames.some(f => f.rawCaptureData)) reasons.push('pre_native_aec_pcm_not_preserved');
-    if (!renderFrames.every(f => f.sampleRate === this.sampleRate)) reasons.push('render_sample_rate_mismatch');
+    if (this.renderSampleRates.size > 1) reasons.push('render_sample_rate_changed_during_trial');
 
     const trial: PcmEvidenceTrial = {
       schema: 'gaia.aec.pcm-trial.v1',
@@ -164,6 +169,8 @@ export class AecPcmTrialRecorder {
       startedAtMs: this.startedAt,
       endedAtMs: Date.now(),
       sampleRate: this.sampleRate,
+      captureSampleRate: this.sampleRate,
+      renderSampleRates: [...this.renderSampleRates],
       mode: this.mode,
       captureFrames,
       renderFrames,
@@ -182,6 +189,7 @@ export class AecPcmTrialRecorder {
     };
     this.capture = [];
     this.render = [];
+    this.renderSampleRates.clear();
     return trial;
   }
 
