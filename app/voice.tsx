@@ -25,7 +25,10 @@ import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgr
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
-const LISTEN_WINDOW_MS = 6500;
+const LISTEN_WINDOW_MS = 8000;
+const SPEECH_START_TIMEOUT_MS = 2600;
+const END_OF_SPEECH_SILENCE_MS = 850;
+const SPEECH_METER_THRESHOLD_DB = -48;
 const MAX_FAILURES = 3;
 
 type Screen = 'welcome' | 'chat' | 'voice' | 'history';
@@ -284,7 +287,10 @@ function Voice() {
   const [lastCitations, setLastCitations] = useState<any[]>([]);
   const [voiceSpeed, setVoiceSpeed] = useState<'slow'|'normal'|'fast'>('normal');
 
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorder = useAudioRecorder({
+    ...RecordingPresets.HIGH_QUALITY,
+    ios: { ...RecordingPresets.HIGH_QUALITY.ios, isMeteringEnabled: true },
+  });
   const activeRef = useRef(false);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
@@ -516,8 +522,24 @@ function Voice() {
       await recorder.prepareToRecordAsync();
       recorder.record();
       const started = Date.now();
+      let speechDetected = false;
+      let lastSpeechAt = started;
       while (activeRef.current && Date.now() - started < LISTEN_WINDOW_MS) {
-        await new Promise(r=>setTimeout(r, 200));
+        const now = Date.now();
+        try {
+          const status = recorder.getStatus();
+          const level = typeof status.metering === 'number' ? status.metering : null;
+          if (level !== null && level > SPEECH_METER_THRESHOLD_DB) {
+            speechDetected = true;
+            lastSpeechAt = now;
+          }
+        } catch {
+          // If metering is unavailable on this device, retain the hard time limit.
+        }
+        const elapsed = now - started;
+        if (!speechDetected && elapsed >= SPEECH_START_TIMEOUT_MS) break;
+        if (speechDetected && now - lastSpeechAt >= END_OF_SPEECH_SILENCE_MS) break;
+        await new Promise(r=>setTimeout(r, 120));
       }
       try { await recorder.stop(); } catch {}
       const uri = recorder.uri || null;
