@@ -176,12 +176,33 @@ export default function AdminDriverDetail() {
     finally { setSavingCheck(false); }
   };
 
-  const approveWd = async (w: any) => { try { await supabase.rpc('admin_approve_withdrawal', { p_id: w.id }); await load(); } catch (e: any) { Alert.alert('Failed', e.message); } };
-  const completeWd = async (w: any) => { try { await supabase.rpc('admin_complete_withdrawal', { p_id: w.id }); await load(); } catch (e: any) { Alert.alert('Failed', e.message); } };
+  const approveWd = async (w: any) => {
+    try {
+      const { error } = await supabase.rpc('gaia_admin_review_driver_withdrawal', {
+        p_withdrawal_id: w.id,
+        p_decision: 'approved',
+        p_reason: 'Approved after driver identity and bank details review.',
+        p_paystack_ref: null,
+      });
+      if (error) throw error;
+      await load();
+    } catch (e: any) { Alert.alert('Failed', e.message); }
+  };
+  const completeWd = async (_w: any) => {
+    router.push('/admin-driver-withdrawals' as any);
+  };
   const rejectWd = async () => {
-    if (!wdModal || wdReason.trim().length < 3) return Alert.alert('Reason required');
-    try { await supabase.rpc('admin_reject_withdrawal', { p_id: wdModal.id, p_reason: wdReason.trim() }); setWdModal(null); setWdReason(''); await load(); }
-    catch (e: any) { Alert.alert('Failed', e.message); }
+    if (!wdModal || wdReason.trim().length < 10) return Alert.alert('Reason required', 'Enter at least 10 characters for the audit trail.');
+    try {
+      const { error } = await supabase.rpc('gaia_admin_review_driver_withdrawal', {
+        p_withdrawal_id: wdModal.id,
+        p_decision: 'rejected',
+        p_reason: wdReason.trim(),
+        p_paystack_ref: null,
+      });
+      if (error) throw error;
+      setWdModal(null); setWdReason(''); await load();
+    } catch (e: any) { Alert.alert('Failed', e.message); }
   };
 
   if (!isAdmin) return <View style={styles.blocked}><Text style={styles.blockedText}>Access denied</Text></View>;
