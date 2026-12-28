@@ -313,7 +313,7 @@ function Voice() {
 
   const processNeuralVadPcm = (pcm: ArrayBuffer) => {
     const runtime = neuralVadRef.current;
-    if (!runtime?.diagnostics().ready || !pcm.byteLength) return;
+    if (!runtime?.isReady() || !pcm.byteLength) return;
     const frames = neuralVadFramerRef.current.pushPcm16(pcm);
     for (const frame of frames) {
       void runtime.pushFrame(frame).then(probability => {
