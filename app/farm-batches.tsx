@@ -186,7 +186,7 @@ export default function FarmBatches() {
       Alert.alert('Invalid moisture', 'Moisture must be between 0 and 100%.');
       return;
     }
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(harvestDate)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(harvestDate)) {
       Alert.alert('Invalid harvest date', 'Use YYYY-MM-DD format.');
       return;
     }
@@ -216,9 +216,8 @@ export default function FarmBatches() {
       if (!codeData) throw new Error('Could not generate a unique batch code.');
 
       // Keep the same key when the user retries after a timeout. The server RPC is atomic.
-      if (!idempotencyKeyRef.current) {
-        idempotencyKeyRef.current = 'harvest-' + user.id + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
-      }
+      const requestKey = idempotencyKeyRef.current || ('harvest-' + user.id + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+      idempotencyKeyRef.current = requestKey;
 
       const { data: batchId, error } = await supabase.rpc('gaia_create_harvest_batch', {
         p_batch_code: codeData,
@@ -235,7 +234,7 @@ export default function FarmBatches() {
         p_farm_area_hectares: polygon.length >= 3 ? polygonAreaHa : null,
         p_harvest_date: harvestDate,
         p_source_farm_id: sourceFarmId,
-        p_idempotency_key: idempotencyKeyRef.current,
+        p_idempotency_key: requestKey,
       });
       if (error) throw error;
       if (!batchId) throw new Error('The harvest batch was not created.');
