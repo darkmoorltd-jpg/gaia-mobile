@@ -29,11 +29,25 @@ test('queries use manifest field allowlists and exact owner filter', () => {
   assert.equal(manifest.execution_enabled, false);
 });
 
-test('export encryption is AES-256-GCM with random 96-bit IV', () => {
-  assert.match(source, /crypto\.getRandomValues\(new Uint8Array\(12\)\)/);
-  assert.match(source, /AES-GCM/);
+test('export encryption uses a versioned server-side AES-256-GCM key ring', () => {
+  assert.match(source, /GAIA_PRIVACY_EXPORT_ENCRYPTION_KEYRING_JSON/);
+  assert.match(source, /active_key_id/);
+  assert.match(source, /keys: Map<string, CryptoKey>/);
   assert.match(source, /bytes\.length !== 32/);
+  assert.match(source, /ids\.length > 8/);
+  assert.match(source, /crypto\.getRandomValues\(new Uint8Array\(12\)\)/);
+  assert.match(source, /envelope_version: 2/);
+  assert.match(source, /key_id: encrypted\.keyId/);
+  assert.match(source, /envelope\.key_id !== artifact\.key_id/);
+  assert.match(source, /encryption_key_id_unknown/);
+  assert.match(source, /iv\.length !== 12/);
   assert.match(source, /MAX_EXPORT_BYTES/);
+});
+
+test('legacy single-key configuration and v1 envelopes are rejected', () => {
+  assert.doesNotMatch(source, /GAIA_PRIVACY_EXPORT_ENCRYPTION_KEY_B64/);
+  assert.doesNotMatch(source, /getEncryptionKey/);
+  assert.match(source, /envelope\.envelope_version !== 2/);
 });
 
 test('storage object path is derived only from authenticated owner and request id', () => {
