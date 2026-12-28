@@ -460,6 +460,7 @@ export default function FarmMapping() {
       }
       let verificationMessage = 'Boundary geometry saved. Ministry verification is still required.';
       let evidenceQueued = false;
+      let evidenceConfirmed = !params.farmId;
       if (params.farmId && liveLocation && liveLocation.accuracy > 0 && liveLocation.accuracy <= 20) {
         const evidenceArgs = {
           p_farm_id: params.farmId,
@@ -473,6 +474,7 @@ export default function FarmMapping() {
           const { data: evidence, error: evidenceError } = await supabase.rpc('agent_submit_farm_boundary_evidence', evidenceArgs);
           if (evidenceError) throw evidenceError;
           if (evidence?.ok) {
+            evidenceConfirmed = true;
             verificationMessage = 'Evidence submitted. Farm status: PENDING MINISTRY REVIEW.';
           } else {
             verificationMessage = 'Boundary saved, but the server did not confirm evidence submission. Retry evidence capture.';
@@ -498,9 +500,16 @@ export default function FarmMapping() {
       }
       await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
       setSavedSignature(JSON.stringify(points));
-      setVerifyOpen(false); setSyncStatus(evidenceQueued ? 'pending' : 'live');
-      Alert.alert('Saved', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices\n\n${verificationMessage}`,
-        [{ text: 'OK', onPress: () => router.back() }]);
+      const evidenceComplete = evidenceConfirmed || evidenceQueued || !params.farmId;
+      setVerifyOpen(!evidenceComplete);
+      setSyncStatus(evidenceQueued ? 'pending' : evidenceComplete ? 'live' : 'failed');
+      Alert.alert(
+        evidenceComplete ? 'Boundary saved' : 'GPS evidence still required',
+        `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices\n\n${verificationMessage}`,
+        evidenceComplete
+          ? [{ text: 'OK', onPress: () => router.back() }]
+          : [{ text: 'KEEP WORKING', style: 'cancel' }],
+      );
     } catch (e: any) {
       setSyncStatus('failed'); Alert.alert('Save failed', e.message);
     } finally { setSaving(false); }
