@@ -132,7 +132,7 @@ Deno.serve(async (req: Request) => {
   const privacyRequest = requestRow as ExportRequest;
 
   let keyRing: ImportedKeyRing;
-  try { keyRing = await loadEncryptionKeyRing(); } catch (error) {
+  try { keyRing = await loadEncryptionKeyRing(Deno.env.get("GAIA_PRIVACY_EXPORT_ENCRYPTION_KEYRING_JSON")); } catch (error) {
     console.error("privacy_export_encryption_config_invalid", error instanceof Error ? error.message : "unknown");
     return json({ error: "encrypted_delivery_not_configured" }, 503);
   }
