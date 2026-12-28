@@ -108,7 +108,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY INVOKER
 SET search_path = ''
-AS $
+AS $gaia$
 BEGIN
   IF OLD.status IS DISTINCT FROM 'delivered' AND NEW.status = 'delivered' THEN
     IF NEW.driver_id IS DISTINCT FROM (SELECT auth.uid()) THEN
