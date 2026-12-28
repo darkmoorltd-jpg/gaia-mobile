@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildComparableStationTrends,
+  type LongitudinalCase,
+  type LongitudinalObservation,
+  type LongitudinalEvidence,
+} from '../src/services/agriculturalIntelligence/farmLongitudinalComparison.ts';
+
+const cases: LongitudinalCase[] = [
+  {id:'c1',farm_id:'f1',status:'completed',crop_context:{growthStage:'vegetative'},created_at:'2026-01-01T00:00:00Z'},
+  {id:'c2',farm_id:'f1',status:'completed',crop_context:{growthStage:'vegetative'},created_at:'2026-01-08T00:00:00Z'},
+  {id:'c3',farm_id:'f1',status:'completed',crop_context:{growthStage:'flowering'},created_at:'2026-01-15T00:00:00Z'},
+  {id:'c4',farm_id:'f1',status:'failed',crop_context:{growthStage:'vegetative'},created_at:'2026-01-20T00:00:00Z'},
+];
+const observation=(id:string,caseId:string,version='pests_102class',status='candidate'):LongitudinalObservation=>({
+ id,case_id:caseId,domain:'pest',specialist_id:'PestID',specialist_version:version,status,
+ predictions:[{taxonId:'spodoptera-frugiperda',label:'Fall armyworm',confidence:0.8}],
+ evidence_ids:['e-'+id],observed_at:caseId==='c1'?'2026-01-01T00:01:00Z':'2026-01-08T00:01:00Z',
+});
+const evidence=(id:string,caseId:string,stationId='r1c1',boundary='boundary-a'):LongitudinalEvidence=>({
+ id,case_id:caseId,captured_at:'2026-01-01T00:00:30Z',
+ quality:{repeatableSampling:{status:'matched',stationId,protocolVersion:'uaia-grid-3x3-v1',boundarySignature:boundary,planSignature:'plan-'+boundary}},
+});
+
+test('groups only same station, growth stage, model version and boundary protocol',()=>{
+ const result=buildComparableStationTrends(cases.slice(0,2),[observation('o1','c1'),observation('o2','c2')],[evidence('e-o1','c1'),evidence('e-o2','c2')]);
+ assert.equal(result.trends.length,1);
+ assert.equal(result.trends[0].inspection_count,2);
+ assert.equal(result.trends[0].interpretation,'repeated_at_station');
+ assert.equal(result.trends[0].specialist_version,'pests_102class');
+});
+
+test('separates growth stages and model versions instead of mixing trends',()=>{
+ const rows=[
+  observation('o1','c1','pests_102class'),
+  observation('o2','c2','pests_102class'),
+  observation('o3','c2','pests-v2'),
+  observation('o4','c3','pests_102class'),
+ ];
+ const ev=[evidence('e-o1','c1'),evidence('e-o2','c2'),evidence('e-o3','c2'),evidence('e-o4','c3')];
+ const result=buildComparableStationTrends(cases.slice(0,3),rows,ev);
+ assert.equal(result.trends.length,3);
+ assert.ok(result.trends.every(item=>item.inspection_count===1));
+});
+
+test('excludes missing stage, missing model version, unmatched GPS and incomplete cases',()=>{
+ const rows=[
+  observation('o1','c1','pests_102class'),
+  observation('o2','c2',''),
+  observation('o3','c4','pests_102class'),
+  observation('o4','c1','pests_102class','not_detected'),
+ ];
+ const ev=[
+  evidence('e-o1','c1','r1c1'),
+  evidence('e-o2','c2','r1c1'),
+  evidence('e-o3','c4','r1c1'),
+  evidence('e-o4','c1','r1c1'),
+ ];
+ const result=buildComparableStationTrends([
+  cases[0],{...cases[1],crop_context:{}},cases[3],
+ ],rows,ev);
+ assert.equal(result.excluded.missing_growth_stage,1);
+ assert.equal(result.excluded.missing_model_version,1);
+ assert.equal(result.excluded.incomplete_inspections,1);
+ assert.equal(result.excluded.unsupported_observation_status,1);
+});
+
+test('does not compare observations from changed boundary signatures',()=>{
+ const result=buildComparableStationTrends(cases.slice(0,2),[
+  observation('o1','c1'),observation('o2','c2'),
+ ],[evidence('e-o1','c1','r1c1','boundary-a'),evidence('e-o2','c2','r1c1','boundary-b')]);
+ assert.equal(result.trends.length,2);
+ assert.ok(result.trends.every(item=>item.inspection_count===1));
+});
+
+test('deduplicates multiple frames from one inspection and never computes a health score',()=>{
+ const result=buildComparableStationTrends(cases.slice(0,2),[
+  observation('o1','c1'),observation('o2','c2'),
+ ],[
+  evidence('e-o1','c1'),evidence('e-o1-extra','c1'),evidence('e-o2','c2'),
+ ]);
+ assert.equal(result.trends[0].inspection_count,2);
+ assert.equal('healthScore' in result,false);
+});
