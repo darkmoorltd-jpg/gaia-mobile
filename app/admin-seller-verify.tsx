@@ -11,6 +11,7 @@ import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 
 const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
+const GAIA_API_BASE = 'https://gaia-api-xuly.onrender.com';
 type Tab = 'verifications' | 'inspections';
 
 export default function AdminSellerVerify() {
@@ -30,6 +31,7 @@ export default function AdminSellerVerify() {
   const [precheck, setPrecheck] = useState<any>(null);
   const [tierInfo, setTierInfo] = useState<any>(null);
   const [signedDocs, setSignedDocs] = useState<{ label: string; url: string }[]>([]);
+  const [cacVerifying, setCacVerifying] = useState(false);
 
   const [rejectModal, setRejectModal] = useState<any>(null);
   const [rejectReason, setRejectReason] = useState('');
@@ -109,6 +111,44 @@ export default function AdminSellerVerify() {
       );
       setSignedDocs(signed.filter((s: any) => s.url));
     }
+  };
+
+  const verifySellerCac = async () => {
+    if (!selected?.cac_registration) { Alert.alert('CAC missing', 'This seller has no CAC registration number.'); return; }
+    setCacVerifying(true);
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error('Admin session expired. Sign in again.');
+      const raw = String(selected.cac_registration).trim().toUpperCase();
+      const prefix = raw.match(/^(RC|BN|IT)/)?.[1] || 'RC';
+      const response = await fetch(`${GAIA_API_BASE}/kyb/cac/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ registration_number: raw, registration_type: prefix }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result?.detail || 'CAC verification unavailable');
+      if (!result?.verified || !result?.company) {
+        Alert.alert('CAC not found', 'The CAC registry did not return a matching record. Do not approve this seller based on the submitted certificate alone.');
+        return;
+      }
+      const { error } = await supabase.rpc('admin_record_seller_cac_verification', {
+        p_verification_id: selected.id,
+        p_verified: true,
+        p_registered_name: result.company.registered_name || null,
+        p_provider_reference: result.reference || null,
+        p_registry_status: result.company.registry_status || null,
+      });
+      if (error) throw error;
+      const updated = { ...selected, cac_business_name: result.company.registered_name || null, cac_verified_at: new Date().toISOString(), cac_verified_by: 'Ninja CAC registry', };
+      setSelected(updated);
+      setVerifications(rows => rows.map(row => row.id === updated.id ? updated : row));
+      Alert.alert('CAC verified', `${result.company.registered_name || 'Registered entity'}\nRegistry status: ${result.company.registry_status || 'Not supplied'}`);
+    } catch (e: any) {
+      Alert.alert('CAC verification failed', e.message || 'Unable to verify CAC registration.');
+    } finally { setCacVerifying(false); }
   };
 
   const approveVerification = async (v: any) => {
@@ -329,27 +369,69 @@ export default function AdminSellerVerify() {
               </>
             ) : null}
 
-            <Text style={styles.sectionLbl}>IDENTITY</Text>
+            <Text style={styles.sectionLbl}>APPLICANT & IDENTITY</Text>
             <View style={styles.block}>
+              <KV k="User ID" v={selected?.user_id || '—'} mono />
               <KV k="Legal name" v={selected?.legal_name || '—'} />
-              <KV k="DOB" v={selected?.date_of_birth || '—'} />
+              <KV k="Date of birth" v={selected?.date_of_birth || '—'} />
               <KV k="NIN" v={selected?.nin || '—'} mono />
-              <KV k="CAC" v={selected?.cac_registration || '—'} mono />
+              <KV k="NIN verified" v={selected?.nin_verified_at ? 'VERIFIED' : 'NOT VERIFIED'} />
+              <KV k="NIN verified at" v={selected?.nin_verified_at || '—'} />
+              <KV k="NIN verified by" v={selected?.nin_verified_by || '—'} />
+              <KV k="Phone verified" v={selected?.phone_verified_at || 'NOT VERIFIED'} />
+              <KV k="Email verified" v={selected?.email_verified_at || 'NOT VERIFIED'} />
+              <KV k="Grandfathered" v={selected?.grandfathered ? 'Yes' : 'No'} />
             </View>
 
-            <Text style={styles.sectionLbl}>BANK</Text>
+            <Text style={styles.sectionLbl}>CAC REGISTRY VERIFICATION</Text>
+            <View style={styles.block}>
+              <KV k="CAC number" v={selected?.cac_registration || '—'} mono />
+              <KV k="Registered name" v={selected?.cac_business_name || 'Not returned'} />
+              <KV k="Verification" v={selected?.cac_verified_at ? 'VERIFIED' : 'NOT VERIFIED'} />
+              <KV k="Verified at" v={selected?.cac_verified_at || '—'} />
+              <KV k="Verified by" v={selected?.cac_verified_by || '—'} />
+              <Pressable onPress={verifySellerCac} disabled={cacVerifying || !selected?.cac_registration} style={[styles.approveBtn,{opacity:cacVerifying || !selected?.cac_registration ? 0.55 : 1,backgroundColor:'#00b7ff'}]}>
+                {cacVerifying ? <ActivityIndicator color="#001018" /> : <Text style={styles.approveTxt}>VERIFY CAC AGAINST REGISTRY</Text>}
+              </Pressable>
+              {selected?.cac_verified_at ? <Text style={[styles.hint,{marginTop:8}]}>A registry verification is recorded. Re-run verification if the CAC number or applicant details have changed.</Text> : null}
+            </View>
+
+            <Text style={styles.sectionLbl}>BANK & PAYOUT</Text>
             <View style={styles.block}>
               <KV k="Bank" v={selected?.bank_name || '—'} />
-              <KV k="Account" v={selected?.bank_account_number || '—'} mono />
+              <KV k="Account number" v={selected?.bank_account_number || '—'} mono />
               <KV k="Account name" v={selected?.bank_account_name || '—'} />
+              <KV k="Bank matched" v={selected?.bank_matched ? 'YES' : 'NO / NOT CHECKED'} />
+              <KV k="Bank matched at" v={selected?.bank_matched_at || '—'} />
             </View>
 
-            <Text style={styles.sectionLbl}>FARM</Text>
+            <Text style={styles.sectionLbl}>FARM & GEOLOCATION</Text>
             <View style={styles.block}>
-              <KV k="State/LGA" v={`${selected?.farm_state || '—'} / ${selected?.farm_lga || '—'}`} />
+              <KV k="State" v={selected?.farm_state || '—'} />
+              <KV k="LGA" v={selected?.farm_lga || '—'} />
               <KV k="Address" v={selected?.farm_address || '—'} />
-              <KV k="GPS" v={selected?.farm_gps_lat != null ? `${selected.farm_gps_lat}, ${selected.farm_gps_lon}` : '—'} mono
-                action={selected?.farm_gps_lat != null ? () => Linking.openURL(`https://maps.google.com/?q=${selected.farm_gps_lat},${selected.farm_gps_lon}`) : undefined} actionLabel="Map" />
+              <KV k="Latitude" v={selected?.farm_gps_lat ?? '—'} mono />
+              <KV k="Longitude" v={selected?.farm_gps_lon ?? '—'} mono />
+              <KV k="GPS validated" v={selected?.farm_gps_validated ? 'YES' : 'NO'} />
+              <KV k="GPS validated at" v={selected?.farm_gps_validated_at || '—'} />
+              <KV k="GPS map" v={selected?.farm_gps_lat != null ? 'Open map' : 'No coordinates'} action={selected?.farm_gps_lat != null ? () => Linking.openURL(`https://maps.google.com/?q=${selected.farm_gps_lat},${selected.farm_gps_lon}`) : undefined} actionLabel="Map" />
+            </View>
+
+            <Text style={styles.sectionLbl}>SUBMISSION & APPROVAL AUDIT</Text>
+            <View style={styles.block}>
+              <KV k="Status" v={selected?.status || '—'} />
+              <KV k="Created" v={selected?.created_at || '—'} />
+              <KV k="Updated" v={selected?.updated_at || '—'} />
+              <KV k="Approved at" v={selected?.approved_at || '—'} />
+              <KV k="Approved by" v={selected?.approved_by || '—'} mono />
+              <KV k="Grandfathered" v={selected?.grandfathered ? 'Yes' : 'No'} />
+              <KV k="Rejection / note" v={selected?.rejection_reason || '—'} />
+              <KV k="Correction requested at" v={selected?.correction_requested_at || '—'} />
+              <KV k="Correction requested by" v={selected?.correction_requested_by || '—'} mono />
+              <KV k="Correction fields" v={JSON.stringify(selected?.correction_fields || {})} />
+              <KV k="Profile selfie path" v={selected?.profile_selfie_path || '—'} />
+              <KV k="ID document path" v={selected?.id_document_path || '—'} />
+              <KV k="CAC certificate path" v={selected?.cac_cert_path || '—'} />
             </View>
 
             <Text style={styles.sectionLbl}>DOCUMENTS ({signedDocs.length})</Text>
