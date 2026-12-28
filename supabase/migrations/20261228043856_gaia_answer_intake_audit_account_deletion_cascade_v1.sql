@@ -1,0 +1,4 @@
+alter table gaia_intelligence.gaia_answer_intake_candidate_edits drop constraint if exists gaia_answer_intake_candidate_edits_intake_event_id_fkey;
+alter table gaia_intelligence.gaia_answer_intake_candidate_edits add constraint gaia_answer_intake_candidate_edits_intake_event_id_fkey foreign key(intake_event_id) references gaia_intelligence.gaia_answer_intake_events(id) on delete cascade;
+alter table gaia_intelligence.gaia_answer_intake_candidate_edits drop constraint if exists gaia_answer_intake_candidate_edits_reviewer_id_fkey;
+alter table gaia_intelligence.gaia_answer_intake_candidate_edits add constraint gaia_answer_intake_candidate_edits_reviewer_id_fkey foreign key(reviewer_id) references auth.users(id) on delete cascade;
