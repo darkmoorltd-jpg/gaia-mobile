@@ -361,8 +361,7 @@ class GaiaAudioEngineModule : Module() {
       )
     }
 
-    AsyncFunction("evaluateAecTrial") {
-      referenceData: String, microphoneBeforeAecData: String, microphoneAfterAecData: String,
+    AsyncFunction("evaluateAecTrial") { referenceData: String, microphoneBeforeAecData: String, microphoneAfterAecData: String,
       sampleRate: Int, maxDelayMs: Int, farEndOnly: Boolean,
       captureTimestampValid: Boolean, renderTimestampValid: Boolean,
       routeStable: Boolean, clipped: Boolean, droppedFrames: Long ->
