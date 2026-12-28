@@ -5,13 +5,15 @@ import {
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useTheme, type Palette } from '../src/theme/index';
+import { useTheme, darkPalette } from '../src/theme/index';
+type Palette = typeof darkPalette;
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import {
   closeFieldCase, createFieldCase, uploadFieldEvidence,
 } from 'src/services/agriculturalIntelligence/fieldCaseRepository';
 import { assessFrameQuality } from 'src/services/agriculturalIntelligence/frameQuality';
+import { assignFarmObservationZone, type SpatialAssignment } from '../src/services/agriculturalIntelligence/farmSpatialIntelligence';
 import { analyzeAndPersistFieldEvidence, type PersistedSpecialistResult } from 'src/services/agriculturalIntelligence/analyzeFieldEvidence';
 import {
   VideoCaptureController, type CaptureSummary,
