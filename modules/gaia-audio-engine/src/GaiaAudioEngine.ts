@@ -8,6 +8,9 @@ type NativeGaiaAudioEngine = {
   startPlayback(sampleRate: number): Promise<Record<string, unknown>>;
   writePlaybackFrame(data: string): Promise<Record<string, unknown>>;
   getClockSnapshot(): Promise<Record<string, unknown>>;
+  getReferenceAlignmentStatus(): Promise<Record<string, unknown>>;
+  resampleReferencePcm(data: string): Promise<Record<string, unknown>>;
+  estimateReferenceDelay(referenceData: string, capturedData: string, sampleRate: number): Promise<Record<string, unknown>>;
   stopPlayback(): Promise<{ stopped: boolean }>;
 };
 
@@ -41,6 +44,10 @@ export const GaiaAudioEngine = {
   startPlayback: (sampleRate = 24000) => Native.startPlayback(sampleRate),
   writePlaybackFrame: (pcm16Base64: string) => Native.writePlaybackFrame(pcm16Base64),
   getClockSnapshot: () => Native.getClockSnapshot(),
+  getReferenceAlignmentStatus: () => Native.getReferenceAlignmentStatus(),
+  resampleReferencePcm: (pcm16Base64: string) => Native.resampleReferencePcm(pcm16Base64),
+  estimateReferenceDelay: (referencePcm16Base64: string, capturedPcm16Base64: string, sampleRate: number) =>
+    Native.estimateReferenceDelay(referencePcm16Base64, capturedPcm16Base64, sampleRate),
   stopPlayback: () => Native.stopPlayback(),
   addAudioFrameListener: (listener: (frame: GaiaAudioFrame) => void) =>
     emitter.addListener('onAudioFrame', listener),
