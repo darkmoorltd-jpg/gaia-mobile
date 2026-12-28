@@ -46,7 +46,7 @@ export default function TraceBatch() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<PublicTrace | null>(null);
 
-  const trace = useCallback(async (value = token) => {
+  const trace = useCallback(async (value: string) => {
     const normalized = value.trim();
     if (!UUID_RE.test(normalized)) {
       Alert.alert('Invalid QR token', 'Enter the complete GAIA product QR token.');
@@ -71,7 +71,7 @@ export default function TraceBatch() {
     } finally {
       setBusy(false);
     }
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     if (routeToken && UUID_RE.test(routeToken)) {
@@ -100,7 +100,7 @@ export default function TraceBatch() {
             autoCapitalize="none"
             autoCorrect={false}
           />
-          <Pressable onPress={() => void trace()} disabled={busy} style={styles.btn}>
+          <Pressable onPress={() => void trace(token)} disabled={busy} style={styles.btn}>
             {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnTxt}>TRACE</Text>}
           </Pressable>
         </View>
