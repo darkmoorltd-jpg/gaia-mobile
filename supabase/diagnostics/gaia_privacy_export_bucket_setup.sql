@@ -6,7 +6,7 @@ values (
   'gaia-privacy-exports',
   'gaia-privacy-exports',
   false,
-  20971520,
+  33554432,
   array['application/vnd.gaia.encrypted-export+json']
 )
 on conflict (id) do update
