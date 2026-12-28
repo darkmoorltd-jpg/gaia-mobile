@@ -247,6 +247,7 @@ export default function AdminSellerVerify() {
   if (!isAdmin) return <View style={styles.blocked}><Text style={styles.blockedTxt}>Access denied</Text></View>;
 
   const pendingVerifs = verifications.filter(v => v.status === 'submitted');
+  const needsFixVerifs = verifications.filter(v => v.status === 'needs_fix');
   const approvedVerifs = verifications.filter(v => v.status === 'approved');
   const pendingIns = inspections.filter(i => i.status === 'submitted');
 
@@ -289,6 +290,14 @@ export default function AdminSellerVerify() {
               </Pressable>
             ))}
 
+            <Text style={[styles.sectionLbl, { marginTop: 20 }]}>NEEDS FIX ({needsFixVerifs.length})</Text>
+            {needsFixVerifs.map(v => (
+              <Pressable key={v.id} onPress={() => openDetail(v)} style={[styles.card,{borderColor:'#ffb300'}]}>
+                <Text style={styles.cardTitle}>{v.legal_name}</Text>
+                <Text style={styles.cardMeta}>{v.cac_registration} · Corrections awaiting seller</Text>
+                <Text style={styles.cardMeta}>Updated {new Date(v.updated_at || v.created_at).toLocaleDateString()}</Text>
+              </Pressable>
+            ))}
             <Text style={[styles.sectionLbl, { marginTop: 20 }]}>APPROVED ({approvedVerifs.length})</Text>
             {approvedVerifs.map(v => (
               <View key={v.id} style={[styles.card, { opacity: 0.85 }]}>
@@ -390,6 +399,8 @@ export default function AdminSellerVerify() {
               <KV k="Verification" v={selected?.cac_verified_at ? 'VERIFIED' : 'NOT VERIFIED'} />
               <KV k="Verified at" v={selected?.cac_verified_at || '—'} />
               <KV k="Verified by" v={selected?.cac_verified_by || '—'} />
+              <KV k="Registry status" v={selected?.cac_registry_status || '—'} />
+              <KV k="Provider reference" v={selected?.cac_provider_reference || '—'} mono />
               <Pressable onPress={verifySellerCac} disabled={cacVerifying || !selected?.cac_registration} style={[styles.approveBtn,{opacity:cacVerifying || !selected?.cac_registration ? 0.55 : 1,backgroundColor:'#00b7ff'}]}>
                 {cacVerifying ? <ActivityIndicator color="#001018" /> : <Text style={styles.approveTxt}>VERIFY CAC AGAINST REGISTRY</Text>}
               </Pressable>
