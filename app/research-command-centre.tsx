@@ -951,7 +951,7 @@ export default function ResearchCommandCentre() {
               <Text style={styles.cardTitle}>{item.source_title}</Text>
               <Text style={styles.small}>{item.publisher||'Publisher unavailable'} · {item.doi||'DOI unavailable'} · {item.page_start?('pp. '+item.page_start+(item.page_end&&item.page_end!==item.page_start?'-'+item.page_end:'')):'Page reference unavailable'}</Text>
               <Text style={styles.body}>{item.content}</Text>
-              {item.exact_supporting_passage?<Text style={styles.muted}>Exact source passage: “{item.exact_supporting_passage}”</Text>:<Text style={styles.warning}>No exact supporting passage was captured for this claim.</Text>}
+              {item.exact_supporting_passage?<Text style={styles.muted}>Exact source passage: “{item.exact_supporting_passage}”</Text>:<Text style={styles.muted}>No exact supporting passage was captured for this claim.</Text>}
               <Text style={styles.small}>Applicability: {item.applicability_boundaries}</Text>
               <Text style={styles.small}>Excluded: {item.excluded_conditions}</Text>
               <Text style={styles.small}>Uncertainty: {item.uncertainty_statement}</Text>
