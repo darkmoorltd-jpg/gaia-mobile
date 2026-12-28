@@ -22,6 +22,8 @@ on:
     paths:
       - "app/**"
       - "src/**"
+      - "modules/**"
+      - "tests/**"
       - "package.json"
       - "package-lock.json"
       - "app.json"
@@ -59,7 +61,7 @@ jobs:
         run: node scripts/verify-vad-model.mjs
       - name: Verify ONNX tensor contract and run CPU smoke inference
         run: python scripts/verify_vad_onnx_runtime.py
-      - name: PCM integrity tests
+      - name: PCM and full-duplex loopback integrity tests
         run: npm run test:vad-pcm
       - name: VAD labelled accuracy evaluator tests
         run: python tests/test_vad_accuracy_eval.py
