@@ -35,7 +35,7 @@ export type SpecialistRunResult =
     }
   | {
       domain: AgriculturalDomain;
-      specialistId: null;
+      specialistId: string | null;
       status: 'unsupported';
       reason: string;
     };
