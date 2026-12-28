@@ -3,7 +3,6 @@ import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Platform } from 'react-native';
 import vadModelAsset from '../../assets/models/silero_vad.onnx';
-import { StreamingVadPcmFramer } from './streamingVadPcmFramer';
 
 export interface StreamingVadManifest {
   modelId: string;
