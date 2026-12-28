@@ -104,6 +104,7 @@ export async function analyzeAndPersistFieldEvidence(
     evidence: input.evidence,
     farmId: input.farmId,
     sessionId: input.sessionId,
+    caseId: input.caseId,
     regionCode: input.regionCode ?? null,
     growthStage: input.growthStage ?? null,
   };
