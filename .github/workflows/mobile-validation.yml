@@ -42,6 +42,8 @@ jobs:
         run: npm ci
       - name: Verify pinned Silero VAD artifact
         run: node scripts/verify-vad-model.mjs
+      - name: PCM integrity tests
+        run: npm run test:vad-pcm
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
