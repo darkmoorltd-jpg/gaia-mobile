@@ -1,0 +1,54 @@
+# GAIA Farm-to-Market-to-Consumer Traceability
+
+## Engineering objective
+Create a verifiable digital record of the physical journey of agricultural goods: farm/plot → harvest lot → aggregation → grading/testing → storage → processing/packing → transport → wholesale/marketplace → retailer → consumer, with export and regulatory evidence as parallel branches.
+
+## Existing foundation to preserve
+The app and Supabase project already contain operational modules and tables including `farms`, `farmer_farms`, `batches`, `batch_events`, `batch_movements`, `warehouse_companies`, `warehouse_units`, `warehouse_bookings`, `driver_profiles`, `driver_locations`, `exporter_profiles`, `containers`, `container_batches`, `marketplace_listings`, `marketplace_orders` and `marketplace_order_events`. Extend these; do not create parallel replacements.
+
+## New additive traceability foundation
+- `gaia_supply_chain_partners`: verified actor identity and partner category.
+- `gaia_supply_chain_locations`: typed geospatial supply-chain locations.
+- `gaia_supply_chain_events`: common event ledger with actor, time, place, quantity, conditions, provenance, idempotency and SHA-256 row fingerprint. Events are append-only; corrections are new events.
+- `gaia_batch_lineage`: split/merge/process/repack genealogy, preserving parent-to-child quantity relationships.
+- `gaia_batch_evidence`: evidence metadata, storage path, checksum and verification state.
+- `gaia_consumer_product_units`: serialized QR-verifiable retail units linked to source batches.
+- `gaia_product_recalls`: batch-linked recall/withdrawal workflow.
+
+## Interoperability model
+Model event capture around GS1 EPCIS concepts: what object/batch, when, where, why/business step and how/condition. Keep internal IDs stable and add GS1 identifiers (GTIN, GLN, SSCC) as optional external identifiers when licensed/available. Do not claim GS1 certification or conformance until a formal EPCIS mapping and conformance tests exist.
+
+## Non-negotiable data rules
+1. Never label a batch, farm or shipment "verified" solely because data was entered. Track source, evidence, reviewer, timestamp and verification status separately.
+2. Do not treat a QR code as proof of authenticity by itself. Use an unguessable public token, signed/controlled public response, duplicate-scan anomaly detection and revocation.
+3. Never mark EUDR compliant from GPS capture or PDF generation. Store due-diligence evidence and assessment status separately; only authorised operators submit the statutory due diligence statement.
+4. Record quantity at every custody handoff. Reconcile dispatched, received, processed, lost, rejected and sold quantities. Never silently overwrite discrepancies.
+5. Batch splits, merges and transformations must create explicit parent-child lineage. One batch can feed many orders/shipments; a shipment can contain many batches.
+6. Capture occurred_at separately from recorded_at; preserve offline capture provenance and idempotency keys.
+7. Store private farmer identity separately from consumer-visible traceability data. Public QR views must disclose only approved, minimised fields.
+8. Keep event history append-only for normal application roles. Corrections are compensating events with reason and actor; privileged database operators remain an explicit trust boundary.
+9. Evidence files live in private Storage buckets. Database rows contain metadata, checksums and storage references, not public file URLs.
+10. Offline clients queue events locally and retry with stable idempotency keys; the server must deduplicate retries.
+
+## Delivery sequence
+1. Foundation: additive schema, RLS, event hashing, lineage and evidence.
+2. Farm-to-batch binding: source farm/plot IDs, crop season, harvest records and verified geolocation.
+3. Custody operations: collection, aggregation, weighing, grading, warehouse intake/outtake and driver handoffs.
+4. Commerce: connect batches to marketplace listings, order lines, invoices, payments, delivery and retailer receipts.
+5. Processing and packaging: transformation yields, packaging lots, product serialization, QR verification.
+6. Export: exporter orders, container aggregation, port/customs milestones, shipment integrations.
+7. Compliance: evidence completeness, risk assessment, EUDR workflows and versioned document packages.
+8. Consumer trust and safety: public trace pages, authenticity scan analytics, complaint/feedback, recall and withdrawal.
+9. Interoperability: GS1 identifiers, EPCIS 2.0 capture/query mapping, partner APIs and audit exports.
+
+## Release gates
+- No public PII leak in anonymous QR access.
+- No event mutation through authenticated client roles.
+- Idempotent offline retries produce one event.
+- Batch genealogy quantity conservation is validated, including tolerances and recorded losses.
+- Warehouse stock and movement quantities reconcile.
+- Marketplace order line quantities map to allocated batch quantities.
+- Container contents reconcile to loaded batch quantities.
+- EUDR status never defaults to compliant; missing evidence blocks readiness.
+- All critical handoffs have actor, time, location, quantity and supporting evidence or an explicit reason why a field is unavailable.
+- Tests cover RLS, append-only enforcement, split/merge, idempotency, QR visibility and recall propagation.
