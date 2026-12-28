@@ -31,6 +31,10 @@ internal class NativePartitionedAec(
   private val hReal = DoubleArray(partitionCount * fftSize)
   private val hImag = DoubleArray(partitionCount * fftSize)
   private val previousReference = DoubleArray(blockSize)
+  private val referenceTimeline = DoubleArray(2048)
+  private val maxDelaySamples = 640
+  private var totalReferenceSamples = 0L
+  private var doubleTalkHangoverBlocks = 0
   private val xTime = DoubleArray(spectrumSize)
   private val xReal = DoubleArray(fftSize)
   private val xImag = DoubleArray(fftSize)
@@ -100,8 +104,10 @@ internal class NativePartitionedAec(
       }
       val refRms = sqrt(refEnergy / count)
       val micRms = sqrt(micEnergy / count)
-      val coherence = if (refEnergy > 1.0 && micEnergy > 1.0) abs(cross) / sqrt(refEnergy * micEnergy) else 0.0
-      smoothedCoherence = smoothedCoherence * 0.85 + coherence * 0.15
+      for (i in 0 until count) referenceTimeline[((totalReferenceSamples + i) % referenceTimeline.size).toInt()] = reference[offset + i].toDouble()
+      val coherence = estimateLagAwareCoherence(microphone, offset, count, micEnergy)
+      totalReferenceSamples += count
+      smoothedCoherence = smoothedCoherence * 0.75 + coherence * 0.25
       val farEndActive = refRms >= minimumReferenceRms
 
       fftReal(xTime, xReal, xImag)
@@ -142,7 +148,9 @@ internal class NativePartitionedAec(
 
       // Conservative adaptation gate. A low reference/mic correlation freezes
       // adaptation during likely near-end speech; filtering remains active.
-      val adapting = farEndActive && smoothedCoherence >= doubleTalkThreshold
+      if (smoothedCoherence < doubleTalkThreshold) doubleTalkHangoverBlocks = 4
+      else if (doubleTalkHangoverBlocks > 0) doubleTalkHangoverBlocks--
+      val adapting = farEndActive && smoothedCoherence >= doubleTalkThreshold && doubleTalkHangoverBlocks == 0
       if (adapting) {
         // Per-bin power normalization across all reference partitions.
         for (k in 0 until fftSize) {
@@ -210,7 +218,7 @@ internal class NativePartitionedAec(
     val refRms = sqrt(refEnergyTotal / length)
     val micRms = sqrt(micEnergyTotal / length)
     val residualRms = sqrt(residualEnergyTotal / length)
-    val erle = if (refRms >= minimumReferenceRms && residualEnergyTotal > 1.0 && micEnergyTotal > 1.0)
+    val erle = if (adaptingAny && coherenceWeighted / length >= doubleTalkThreshold && residualEnergyTotal > 1.0 && micEnergyTotal > 1.0)
       10.0 * log10(micEnergyTotal / residualEnergyTotal) else null
     last = Metrics(
       active = refRms >= minimumReferenceRms,
@@ -230,10 +238,46 @@ internal class NativePartitionedAec(
   @Synchronized fun metrics(): Metrics = last
 
   @Synchronized fun reset() {
-    xHistory.fill(0.0); hReal.fill(0.0); hImag.fill(0.0); previousReference.fill(0.0)
-    historyHead = -1; adaptationCursor = 0; smoothedCoherence = 0.0
+    xHistory.fill(0.0); hReal.fill(0.0); hImag.fill(0.0); previousReference.fill(0.0); referenceTimeline.fill(0.0)
+    historyHead = -1; adaptationCursor = 0; smoothedCoherence = 0.0; totalReferenceSamples = 0L; doubleTalkHangoverBlocks = 0
     consecutiveDivergence = 0
     last = Metrics(false, false, 0.0, 0.0, 0.0, null, 0.0, filterLength, false, 0)
+  }
+
+
+  /**
+   * Lag-aware normalized correlation detector. It searches the recent render
+   * history up to 40 ms so ordinary acoustic propagation delay does not look
+   * like double-talk. Sampling every second frame bounds detector cost.
+   */
+  private fun estimateLagAwareCoherence(microphone: ShortArray, offset: Int, count: Int, micEnergy: Double): Double {
+    if (micEnergy <= 1.0 || totalReferenceSamples < count) return 0.0
+    val availableLag = minOf(maxDelaySamples.toLong(), totalReferenceSamples).toInt()
+    var best = 0.0
+    var lag = 0
+    while (lag <= availableLag) {
+      var cross = 0.0
+      var refEnergy = 0.0
+      var sampledMicEnergy = 0.0
+      var i = 0
+      while (i < count) {
+        val absolute = totalReferenceSamples + i - lag
+        if (absolute >= 0L) {
+          val ref = referenceTimeline[(absolute % referenceTimeline.size).toInt()]
+          val mic = microphone[offset + i].toDouble()
+          cross += ref * mic
+          refEnergy += ref * ref
+          sampledMicEnergy += mic * mic
+        }
+        i += 2
+      }
+      if (refEnergy > 1.0 && sampledMicEnergy > 1.0) {
+        val value = abs(cross) / sqrt(refEnergy * sampledMicEnergy)
+        if (value > best) best = value
+      }
+      lag += 2
+    }
+    return best.coerceIn(0.0, 1.0)
   }
 
   private fun clearFilter() {
