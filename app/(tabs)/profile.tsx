@@ -55,6 +55,7 @@ function getSections(t: any): Section[] {
   { title: t('profile.sections.scansAi'), icon: 'AI', items: [
     { label: 'Scientific Research Command Centre', route: '/research-command-centre' },
     { label: 'Scientific Retrieval Evaluation', route: '/research-evaluation-centre' },
+    { label: 'Scientific Reliability Centre', route: '/research-reliability-centre' },
     { label: 'WeedID', route: '/weedid' },
     { label: 'AnimalID', route: '/animalid' },
     { label: 'Veterinary Review Centre', route: '/veterinary-review' },
