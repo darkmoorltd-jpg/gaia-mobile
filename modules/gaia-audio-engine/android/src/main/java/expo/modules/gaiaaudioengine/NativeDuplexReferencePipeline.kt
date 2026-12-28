@@ -113,3 +113,26 @@ internal class DuplexSignalMetrics {
     return Snapshot(erle, rr, cr, er, dropped)
   }
 }
+/** Fixed-size window SRC: produces exactly outputFrames with bounded clock correction. */
+internal object FixedWindowPcm16Resampler {
+  fun process(input: ShortArray, outputFrames: Int, correctionPpm: Double): ShortArray {
+    require(outputFrames >= 0)
+    if (outputFrames == 0) return ShortArray(0)
+    if (input.isEmpty()) return ShortArray(outputFrames)
+    val ppm = if (correctionPpm.isFinite()) correctionPpm.coerceIn(-1_000.0, 1_000.0) else 0.0
+    val ratio = 1.0 + ppm / 1_000_000.0
+    val output = ShortArray(outputFrames)
+    val center = (input.size - 1).toDouble() / 2.0
+    val outputCenter = (outputFrames - 1).toDouble() / 2.0
+    for (i in 0 until outputFrames) {
+      val sourcePosition = (i - outputCenter) / ratio + center
+      val bounded = sourcePosition.coerceIn(0.0, (input.size - 1).toDouble())
+      val left = bounded.toInt()
+      val right = minOf(left + 1, input.lastIndex)
+      val fraction = bounded - left
+      val value = input[left] * (1.0 - fraction) + input[right] * fraction
+      output[i] = value.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+    }
+    return output
+  }
+}
