@@ -217,7 +217,8 @@ class GaiaAudioEngineModule : Module() {
       mapOf(
         "benchmark" to "deterministic_synthetic_echo_path",
         "sampleRate" to sampleRate,
-        "durationMs" to durationMs,
+        "requestedDurationMs" to durationMs,
+        "actualDurationMs" to (totalSamples * 1000.0 / sampleRate),
         "samplesProcessed" to totalSamples,
         "echoPath" to listOf(mapOf("delaySamples" to 96, "gain" to 0.62), mapOf("delaySamples" to 137, "gain" to 0.21), mapOf("delaySamples" to 211, "gain" to -0.11)),
         "filterTaps" to 4096,
