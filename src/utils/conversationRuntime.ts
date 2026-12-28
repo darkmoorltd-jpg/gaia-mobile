@@ -135,3 +135,39 @@ export function getAdaptiveEndpointSilenceMs(input: AdaptiveEndpointInput): numb
   if (['ha', 'yo', 'ig', 'pcm'].includes(language)) windowMs += 70;
   return Math.max(550, Math.min(1300, windowMs));
 }
+
+
+/** Fuses PCM acoustic activity with the live STT final-utterance signal. */
+export class LiveAcousticTranscriptFusion {
+  private readonly vad = new AdaptiveVoiceActivityDetector(400);
+  private startedAt = Date.now();
+  private lastSpeechAt = 0;
+  private finalSignalAt: number | null = null;
+  private frames = 0;
+
+  updatePcm16(data: ArrayBuffer, now = Date.now()): { speaking: boolean; dbfs: number } {
+    if (!data.byteLength || data.byteLength % 2) return { speaking: false, dbfs: -120 };
+    const samples = new Int16Array(data);
+    let sum = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const value = samples[i] / 32768;
+      sum += value * value;
+    }
+    const rms = Math.sqrt(sum / Math.max(1, samples.length));
+    const dbfs = rms > 0 ? 20 * Math.log10(rms) : -120;
+    const activity = this.vad.update(dbfs, now - this.startedAt);
+    this.frames += 1;
+    if (activity.speaking) this.lastSpeechAt = now;
+    return { speaking: activity.speaking, dbfs };
+  }
+
+  markTranscriptFinal(now = Date.now()): void {
+    if (this.finalSignalAt === null) this.finalSignalAt = now;
+  }
+
+  shouldFinalize(now = Date.now()): boolean {
+    if (this.finalSignalAt === null || this.frames < 3) return false;
+    const acousticSilence = this.lastSpeechAt === 0 || now - this.lastSpeechAt >= 180;
+    return acousticSilence || now - this.finalSignalAt >= 900;
+  }
+}
