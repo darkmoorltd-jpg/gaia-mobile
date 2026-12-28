@@ -1,4 +1,7 @@
 import * as ort from 'onnxruntime-react-native';
+import { Asset } from 'expo-asset';
+import * as FileSystem from 'expo-file-system/legacy';
+import vadModelAsset from '../../assets/models/silero_vad.onnx';
 
 export interface StreamingVadManifest {
   modelId: string;
@@ -27,14 +30,84 @@ const MODEL: StreamingVadManifest = {
   modelId: 'silero-vad-v6.2.2-16khz-streaming',
   source: 'https://github.com/snakers4/silero-vad/tree/v6.2.2',
   license: 'MIT',
-  // Deliberately null until the exact upstream ONNX bytes are vendored and hashed.
-  sha256: null,
+  sha256: '1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3',
   sampleRate: 16000,
   frameSamples: 512,
   contextSamples: 64,
   inputs: { audio: 'input', state: 'state', sampleRate: 'sr' },
   outputs: { probability: 'output', nextState: 'stateN' },
 };
+
+
+const SHA256_K = [
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+];
+
+function decodeBase64(value: string): Uint8Array {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const lookup = new Int16Array(128);
+  lookup.fill(-1);
+  for (let i = 0; i < alphabet.length; i++) lookup[alphabet.charCodeAt(i)] = i;
+  const output = new Uint8Array(Math.floor(value.length * 3 / 4) -
+    (value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0));
+  let offset = 0, accumulator = 0, bits = 0;
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code === 61) break;
+    const digit = code < 128 ? lookup[code] : -1;
+    if (digit < 0) continue;
+    accumulator = (accumulator << 6) | digit;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      output[offset++] = (accumulator >>> bits) & 255;
+    }
+  }
+  return output.subarray(0, offset);
+}
+
+function sha256HexFromBase64(base64: string): string {
+  const bytes = decodeBase64(base64);
+  const bitLength = bytes.length * 8;
+  const paddedLength = Math.ceil((bytes.length + 9) / 64) * 64;
+  const padded = new Uint8Array(paddedLength);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(paddedLength - 8, Math.floor(bitLength / 0x100000000), false);
+  view.setUint32(paddedLength - 4, bitLength >>> 0, false);
+  const rotateRight = (x: number, n: number) => (x >>> n) | (x << (32 - n));
+  let state = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  for (let block = 0; block < paddedLength; block += 64) {
+    const words = new Uint32Array(64);
+    for (let i = 0; i < 16; i++) words[i] = view.getUint32(block + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const x = words[i - 15], y = words[i - 2];
+      const s0 = rotateRight(x, 7) ^ rotateRight(x, 18) ^ (x >>> 3);
+      const s1 = rotateRight(y, 17) ^ rotateRight(y, 19) ^ (y >>> 10);
+      words[i] = (words[i - 16] + s0 + words[i - 7] + s1) >>> 0;
+    }
+    let [a,b,c,d,e,f,g,h] = state;
+    for (let i = 0; i < 64; i++) {
+      const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
+      const choose = (e & f) ^ (~e & g);
+      const t1 = (h + sum1 + choose + SHA256_K[i] + words[i]) >>> 0;
+      const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
+      const majority = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (sum0 + majority) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    state = state.map((value, index) => (value + [a,b,c,d,e,f,g,h][index]) >>> 0);
+  }
+  return state.map(value => value.toString(16).padStart(8, '0')).join('');
+}
 
 export class StreamingOnnxVad {
   private session: ort.InferenceSession | null = null;
@@ -49,6 +122,20 @@ export class StreamingOnnxVad {
   private unavailableReason: string | null = 'Model artifact SHA-256 is not pinned';
 
   static readonly manifest = MODEL;
+
+  /** Model input contract: sr is an int64 rank-1 tensor [1] containing 16000. */
+
+  /** Load the statically bundled model and verify its exact bytes before ONNX admission. */
+  async initializeBundled(): Promise<void> {
+    const asset = Asset.fromModule(vadModelAsset);
+    await asset.downloadAsync();
+    if (!asset.localUri) throw new Error('Bundled Silero VAD asset has no local file URI');
+    const base64 = await FileSystem.readAsStringAsync(asset.localUri, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+    const actualSha256 = sha256HexFromBase64(base64);
+    await this.initialize(asset.localUri, actualSha256);
+  }
 
   /**
    * modelUri must point to the exact locally bundled ONNX artifact.
