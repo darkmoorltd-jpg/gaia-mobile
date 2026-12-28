@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, Modal, TextInput,
   Alert, useColorScheme,
@@ -102,7 +102,7 @@ export default function Settings() {
     </Pressable>
   );
 
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  const Section = ({ title, children }: { title: string; children: ReactNode }) => (
     <View style={styles.sectionBlock}>
       <Text style={styles.section}>{title.toUpperCase()}</Text>
       {children}
