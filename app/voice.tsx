@@ -572,6 +572,13 @@ function Voice() {
     const finish = (value: {text:string; lang:string}|null) => {
       if (settled) return;
       settled = true;
+      // Keep per-turn acoustic telemetry out of farmer-facing UI and persisted chat.
+      const acousticMetrics = acousticFusion.getMetrics();
+      console.info('[GAIA v16.3] live-turn acoustic benchmark', {
+        ...acousticMetrics,
+        transcriptPresent: Boolean(value?.text?.trim()),
+        outcome: value ? 'completed' : 'cancelled',
+      });
       liveFusionRef.current = null;
       liveFinalTextRef.current = '';
       liveFinishRef.current = null;
