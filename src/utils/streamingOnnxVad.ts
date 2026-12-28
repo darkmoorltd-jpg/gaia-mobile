@@ -198,7 +198,7 @@ export class StreamingOnnxVad {
       throw new Error(this.unavailableReason);
     }
     this.session = session;
-    this.resetStream();
+    await this.resetStream();
     this.unavailableReason = null;
   }
 
@@ -219,7 +219,7 @@ export class StreamingOnnxVad {
       // recurrent state aligned with the real audio timeline when a VAD frame
       // is dropped, without delaying the independent STT PCM path.
       this.tail = this.tail.then(() => {
-        this.resetStream();
+        this.resetStateNow();
       }).catch(error => {
         this.unavailableReason = error instanceof Error ? error.message : 'ONNX VAD queue failed';
       });
@@ -283,16 +283,26 @@ export class StreamingOnnxVad {
     return result;
   }
 
-  resetStream(): void {
+  private resetStateNow(): void {
     this.recurrentState.fill(0);
     this.context.fill(0);
+  }
+
+  /** Queue a stream reset after all earlier frames, preserving frame order. */
+  resetStream(): Promise<void> {
+    this.tail = this.tail.then(() => {
+      this.resetStateNow();
+    }).catch(error => {
+      this.unavailableReason = error instanceof Error ? error.message : 'ONNX VAD reset failed';
+    });
+    return this.tail;
   }
 
   async close(): Promise<void> {
     await this.tail;
     if (this.session) await this.session.release();
     this.session = null;
-    this.resetStream();
+    this.resetStateNow();
   }
 
   diagnostics(): StreamingVadDiagnostics {
