@@ -87,6 +87,23 @@ export default function ResearchEvaluationCentre() {
     await load();
   };
 
+  const reviewCalibration = async (profileId: string, decision: 'approve' | 'reject') => {
+    if (adminRationale.trim().length < 40) return Alert.alert('Review rationale required', 'Enter at least 40 characters describing the independent calibration review.');
+    setBusy(true);
+    const { error } = await supabase.rpc('gaia_research_admin_review_retrieval_calibration', { p_profile_id: profileId, p_decision: decision, p_rationale: adminRationale.trim() });
+    setBusy(false);
+    if (error) return Alert.alert('Calibration review failed', error.message);
+    await load();
+  };
+  const activateCalibration = async (profileId: string) => {
+    if (adminRationale.trim().length < 40) return Alert.alert('Activation rationale required', 'Enter at least 40 characters describing why this calibrated profile is safe to activate.');
+    setBusy(true);
+    const { error } = await supabase.rpc('gaia_research_admin_activate_retrieval_calibration', { p_profile_id: profileId, p_rationale: adminRationale.trim() });
+    setBusy(false);
+    if (error) return Alert.alert('Calibration activation failed', error.message);
+    await load();
+  };
+
   const runEvaluation = async () => {
     if (!selected || selected.status !== 'active') return Alert.alert('Benchmark inactive','A research administrator must activate this benchmark after at least 10 independent case approvals.');
     setBusy(true);
@@ -105,7 +122,8 @@ export default function ResearchEvaluationCentre() {
         results.push({
           case_id:item.case_id,
           retrieved_chunk_ids:searchData.results.map((x:any)=>x.chunk_id),
-          cited_source_ids:[...new Set(searchData.results.map((x:any)=>x.source_id).filter(Boolean))]
+          cited_source_ids:[...new Set(searchData.results.map((x:any)=>x.source_id).filter(Boolean))],
+          semantic_scores:searchData.results.map((x:any)=>Number(x.semantic_similarity))
         });
       }
       const {data:runId,error:runError}=await supabase.rpc('gaia_researcher_submit_retrieval_evaluation',{
@@ -115,8 +133,19 @@ export default function ResearchEvaluationCentre() {
         p_results:results
       });
       if(runError) throw runError;
+      const {error:scoreError}=await supabase.rpc('gaia_researcher_attach_retrieval_score_observations',{
+        p_run_id:runId,
+        p_observations:results.map((x:any)=>({case_id:x.case_id,retrieved_chunk_ids:x.retrieved_chunk_ids,semantic_scores:x.semantic_scores}))
+      });
+      if(scoreError) throw scoreError;
+      let calibrationMessage=' Score observations saved. At least 40 approved cases are recommended before calibration.';
+      if(results.length>=40){
+        const {data:profileId,error:calibrationError}=await supabase.rpc('gaia_researcher_build_retrieval_calibration',{p_run_id:runId});
+        if(calibrationError) throw calibrationError;
+        calibrationMessage=' Calibration candidate '+profileId+' awaits independent administrator review.';
+      }
       await load();
-      Alert.alert('Evaluation complete','Run '+runId+' completed across '+results.length+' approved benchmark cases.');
+      Alert.alert('Evaluation complete','Run '+runId+' completed across '+results.length+' approved benchmark cases.'+calibrationMessage);
     } catch(e:any) {
       Alert.alert('Evaluation failed',e?.message||'Could not complete retrieval evaluation.');
     } finally { setBusy(false); }
@@ -126,7 +155,7 @@ export default function ResearchEvaluationCentre() {
   const sets=snapshot?.benchmark_sets||[], runs=snapshot?.recent_runs||[];
   const selected=sets.find((x:any)=>x.id===selectedSet);
   return <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-    <Text style={styles.eyebrow}>GAIA BRAIN · V7</Text>
+    <Text style={styles.eyebrow}>GAIA BRAIN · V8</Text>
     <Text style={styles.title}>Scientific Retrieval Evaluation</Text>
     <Text style={styles.copy}>Measure whether the retrieval engine finds independently adjudicated evidence and preserves correct source citations. Similarity scores are not scientific truth.</Text>
     {snapshot?.role==='research_admin'&&<View style={styles.card}>
