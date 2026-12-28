@@ -12,7 +12,8 @@ import { useSettings } from 'src/store/settings';
 import { syncAllOfflineQueues } from 'src/utils/offlineSync';
 import NetInfo from '@react-native-community/netinfo';
 import { useLocation } from 'src/store/location';
-import { palette } from 'src/theme';
+import { useTheme, useSyncTheme } from 'src/theme';
+import { useThemeMode } from 'src/store/themeMode';
 
 import NotificationSetup from 'src/components/NotificationSetup';
 const queryClient = new QueryClient({
@@ -20,6 +21,8 @@ const queryClient = new QueryClient({
 });
 
 function RootNavigator() {
+  useSyncTheme();
+  const palette = useTheme((s) => s.palette);
   const router = useRouter();
   const segments = useSegments();
 
@@ -41,6 +44,7 @@ function RootNavigator() {
     let mounted = true;
     (async () => {
       try {
+        try { await useThemeMode.getState().load(); } catch {}
         try { await useSettings.getState().load(); } catch {}
         const { data } = await supabase.auth.getSession();
         if (mounted) {
@@ -199,10 +203,12 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const palette = useTheme((s) => s.palette);
+  const mode = useTheme((s) => s.mode);
   return (
     <View style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
-      <StatusBar style="light" />
+      <StatusBar style={mode === "dark" ? "light" : "dark"} />
       <RootNavigator />
     </QueryClientProvider>
       <NotificationSetup />
