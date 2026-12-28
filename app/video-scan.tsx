@@ -5,7 +5,7 @@ import {
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
-import { useTheme } from 'src/theme';
+import { useTheme, type Palette } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import {
@@ -341,7 +341,7 @@ export default function VideoScanScreen() {
   );
 }
 
-function createStyles(p: ReturnType<typeof useTheme>['palette']) {
+function createStyles(p: Palette) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: p.abyss },
     header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 18, backgroundColor: p.obsidian, borderBottomWidth: 1, borderColor: p.border },
