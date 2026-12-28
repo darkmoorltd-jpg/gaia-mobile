@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, ActivityIndicator } from 'react-native';
+import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, ActivityIndicator, Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
@@ -102,16 +102,17 @@ export default function VadLoopbackScreen() {
       if(!checked.valid)throw new Error(`Invalid microphone timeline: ${checked.errors.slice(0,5).join(', ')}`);
       if(!probabilities.length)throw new Error('No live microphone frames reached ONNX');
       const mean=probabilities.reduce((a,b)=>a+b,0)/probabilities.length;
+      const maxProbability=probabilities.reduce((a,b)=>Math.max(a,b),0);
       const sorted=[...probabilities].sort((a,b)=>a-b);
       const p95=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))];
       const report=[
-        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:require('react-native').Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:Math.max(...probabilities),p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
       ].join('\n')+'\n';
       const uri=`${FileSystem.cacheDirectory}gaia-loopback-${Date.now()}.jsonl`;
       await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
       setReportUri(uri);
-      setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${Math.max(...probabilities).toFixed(3)} • p95: ${p95.toFixed(3)}`);
+      setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${maxProbability.toFixed(3)} • p95: ${p95.toFixed(3)}`);
       setStatus(`Full-duplex run captured ${checked.samples} mic samples at ${captureRate} Hz. Timeline contiguous. Export metrics for offline analysis.`);
     }catch(e){
       await GaiaAudioEngine.stopPlayback().catch(()=>{});await GaiaAudioEngine.stopCapture().catch(()=>{});
