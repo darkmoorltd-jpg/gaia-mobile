@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+const root = process.cwd();
+const routePath = 'app/(tabs)/voice.tsx';
+const route = readFileSync(path.join(root, routePath), 'utf8');
+const home = readFileSync(path.join(root, 'app/(tabs)/index.tsx'), 'utf8');
+const tabs = readFileSync(path.join(root, 'app/(tabs)/_layout.tsx'), 'utf8');
+const rootLayout = readFileSync(path.join(root, 'app/_layout.tsx'), 'utf8');
+const nativeBridge = readFileSync(path.join(root, 'modules/gaia-audio-engine/src/GaiaAudioEngine.ts'), 'utf8');
+
+function resolvesLocalImport(fromFile, specifier) {
+  let base;
+  if (specifier.startsWith('src/')) base = path.join(root, specifier);
+  else if (specifier.startsWith('@/')) base = path.join(root, 'src', specifier.slice(2));
+  else if (specifier.startsWith('.')) base = path.resolve(root, path.dirname(fromFile), specifier);
+  else return true;
+  return [
+    base, base + '.ts', base + '.tsx', base + '.js', base + '.jsx',
+    base + '.json', path.join(base, 'index.ts'), path.join(base, 'index.tsx'),
+    path.join(base, 'index.js'),
+  ].some(candidate => existsSync(candidate));
+}
+
+test('Voice Agronomist route and every direct local import resolve', () => {
+  assert.ok(existsSync(path.join(root, routePath)));
+  const imports = [...route.matchAll(/(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s+)?['"]([^'"]+)['"]/g)]
+    .map(match => match[1]);
+  const unresolved = imports.filter(specifier => !resolvesLocalImport(routePath, specifier));
+  assert.deepEqual(unresolved, [], 'Unresolved Voice screen imports: ' + unresolved.join(', '));
+});
+
+test('Home Agronomist tile, tab registration and root tabs navigator point to the same route', () => {
+  assert.match(home, /router\\.push\\(['"]\\/\\(tabs\\)\\/voice['"]/);
+  assert.match(tabs, /<Tabs\\.Screen[\\s\\S]*?name="voice"/);
+  assert.match(rootLayout, /<Stack\\.Screen name="\\(tabs\\)"/);
+});
+
+test('Missing custom native audio module cannot throw during module import', () => {
+  assert.match(nativeBridge, /try\\s*\\{[\\s\\S]*?requireNativeModule<NativeGaiaAudioEngine>\\(['"]GaiaAudioEngine['"]\\)/);
+  assert.match(nativeBridge, /Native audio module unavailable/);
+  assert.match(nativeBridge, /new Proxy/);
+  assert.match(nativeBridge, /addListener: \\(\\) => \\(/);
+  assert.match(nativeBridge, /export function getGaiaAudioEngineAvailability/);
+});
+
+test('Voice screen has an error boundary with a visible retry action', () => {
+  assert.match(route, /class VoiceErrorBoundary extends React\\.Component/);
+  assert.match(route, /TRY AGAIN/);
+  assert.match(route, /this\\.state\\.error\\.message/);
+});
