@@ -20,6 +20,7 @@
     "test:voice-route": "node --test tests/voiceRoute.test.mjs",
     "test:video-capture": "node --experimental-transform-types --test tests/videoCaptureController.test.mts",
     "test:spatial-intelligence": "node --experimental-transform-types --test tests/farmSpatialIntelligence.test.mts",
+    "test:repeatable-sampling": "node --experimental-transform-types --test tests/repeatableSpatialSampling.test.mts",
     "test:farm-twin": "node --experimental-transform-types --test tests/farmTemporalIntelligence.test.mts"
   },
   "dependencies": {
