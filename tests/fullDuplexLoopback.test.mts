@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation } from '../src/utils/fullDuplexLoopback.ts';
+import { validateLoopbackTimeline, pcm16LeToFloat32, normalizedCrossCorrelation, StreamingLinearResampler } from '../src/utils/fullDuplexLoopback.ts';
 
 test('accepts contiguous monotonic capture events', () => {
   const result = validateLoopbackTimeline([
@@ -36,4 +36,15 @@ test('correlation is high for identical signals and low for unrelated signals', 
   const c = Float32Array.from({length:128}, (_,i) => Math.cos(i * 0.31));
   assert.ok(normalizedCrossCorrelation(a,b,16) > 0.99);
   assert.ok(normalizedCrossCorrelation(a,c,16) < 0.8);
+});
+
+test('resampler preserves 16 kHz frame cadence across 48 kHz callback boundaries', () => {
+  const resampler = new StreamingLinearResampler(48000, 16000);
+  const input = Float32Array.from({length:1536}, (_,i)=>Math.sin(i*0.01));
+  const first = resampler.process(input);
+  const second = resampler.process(input);
+  const third = resampler.process(input);
+  assert.equal(first.length,512);
+  assert.equal(second.length,512);
+  assert.equal(third.length,512);
 });
