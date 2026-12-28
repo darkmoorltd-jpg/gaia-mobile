@@ -83,6 +83,7 @@ class GaiaAudioEngineModule : Module() {
   @Volatile private var nativeAecLastMetrics: NativePartitionedAec.Metrics? = null
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
+  @Volatile private var activeCaptureSource = "VOICE_COMMUNICATION"
   private var recorder: AudioRecord? = null
   private var worker: Thread? = null
   private var playback: AudioTrack? = null
@@ -189,7 +190,7 @@ class GaiaAudioEngineModule : Module() {
 
     AsyncFunction("setRawCaptureDiagnostics") { enabled: Boolean ->
       rawCaptureDiagnostics.set(enabled)
-      mapOf("enabled" to rawCaptureDiagnostics.get(), "captureSource" to "VOICE_COMMUNICATION",
+      mapOf("enabled" to rawCaptureDiagnostics.get(), "captureSource" to activeCaptureSource,
         "rawGuarantee" to false, "warning" to "OEM DSP or platform AEC may process AudioRecord PCM before GAIA receives it.")
     }
 
@@ -393,6 +394,7 @@ class GaiaAudioEngineModule : Module() {
         manager?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED).equals("true", ignoreCase = true)
       require(profile != "unprocessed" || unprocessedSupported) { "UNPROCESSED capture is not advertised by this Android device; refusing to label a processed stream as raw." }
       val source = if (profile == "unprocessed") MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.VOICE_COMMUNICATION
+      activeCaptureSource = if (profile == "unprocessed") "UNPROCESSED" else "VOICE_COMMUNICATION"
       val bufferSize = maxOf(min * 2, sampleRate / 5 * 2)
       val audioRecord = AudioRecord(source, sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bufferSize)
       check(audioRecord.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
