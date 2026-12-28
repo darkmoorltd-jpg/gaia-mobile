@@ -17,6 +17,7 @@ export interface AnalyzeEvidenceInput {
   sessionId: string;
   regionCode?: string | null;
   growthStage?: string | null;
+  focus: 'vegetation' | 'soil_surface';
 }
 
 export interface PersistedSpecialistResult {
@@ -25,6 +26,7 @@ export interface PersistedSpecialistResult {
   status: 'persisted' | 'failed' | 'unsupported';
   message?: string;
   observationId?: string;
+  predictions?: Array<{ label: string; confidence: number }>;
 }
 
 function verifiedCropKey(result: SpecialistRunResult | undefined): string | null {
@@ -68,6 +70,7 @@ async function persistResults(
         specialistId: result.specialistId,
         status: 'persisted',
         observationId: saved.id,
+        predictions: result.observation.predictions.slice(0, 3).map((item) => ({ label: item.label, confidence: item.confidence })),
       });
     } catch (error: any) {
       output.push({
@@ -104,6 +107,11 @@ export async function analyzeAndPersistFieldEvidence(
     growthStage: input.growthStage ?? null,
   };
 
+  if (input.focus === 'soil_surface') {
+    const soilResult = await runFieldIntelligence({ ...base, domains: ['soil'] });
+    return persistResults(input.caseId, soilResult.results);
+  }
+
   const cropResult = await runFieldIntelligence({
     ...base,
     domains: ['crop'],
@@ -114,7 +122,7 @@ export async function analyzeAndPersistFieldEvidence(
   const otherResults = await runFieldIntelligence({
     ...base,
     cropKey,
-    domains: ['weed', 'pest', 'soil'],
+    domains: ['weed', 'pest'],
   });
 
   // WeedID's crop-conditioned API is deliberately not called without verified
