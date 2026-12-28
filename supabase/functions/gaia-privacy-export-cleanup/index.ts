@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
 
   // Bounded, repeatable sweep. Never accepts a bucket or object path from the caller.
   for (let page = 0; page < MAX_PAGES_PER_RUN; page++) {
-    const from = page * PAGE_SIZE;
+    const from = 0; // Process the oldest remaining candidates; successful audit marking removes them from the next page-zero sweep.
     const { data, error } = await admin.from("gaia_privacy_requests")
       .select("id,user_id,status,request_type,scope")
       .eq("request_type", "data_export")
