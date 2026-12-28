@@ -538,7 +538,7 @@ function Voice() {
     try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
   };
 
-  const recordLiveTurn = async (): Promise<{text:string; lang:string}|null> => {
+  const recordLiveTurn = async (onCaptureReady?: () => void): Promise<{text:string; lang:string}|null> => {
     const selected = (voiceLang || 'auto').toLowerCase().split('-')[0];
     // Automatic detection, Igbo and Pidgin deliberately retain the upload STT path.
     if (!['en','ha','yo','fr','sw'].includes(selected)) return null;
@@ -601,9 +601,11 @@ function Voice() {
         });
         await GaiaAudioEngine.startCapture(16000);
         nativeCaptureStarted = true;
+        onCaptureReady?.();
       } catch (nativeError) {
         console.warn('[GAIA native audio] capture unavailable; using Expo capture', nativeError);
         await liveAudioStream.stream.start();
+        onCaptureReady?.();
       }
       timer = setTimeout(() => {
         const text = (finalText || interimText).trim();
@@ -701,40 +703,53 @@ function Voice() {
         await speakSmart(text, language);
         return null;
       }
-      // Start a second authenticated live-STT turn while native TTS is playing.
-      // Native AEC/voice processing is responsible for suppressing the speaker reference.
+
+      // Establish voice-processed capture before starting the render engine.
+      // On iOS this ordering matters because voice processing must be configured
+      // before AVAudioEngine starts rendering.
+      let readyResolve!: () => void;
+      const captureReady = new Promise<void>(resolve => { readyResolve = resolve; });
+      const monitor = recordLiveTurn(readyResolve).then(
+        value => ({ type: 'input' as const, value }),
+        error => ({ type: 'monitor_error' as const, error }),
+      );
+      const first = await Promise.race([
+        captureReady.then(() => ({ type: 'capture_ready' as const })),
+        monitor,
+      ]);
+      if (first.type === 'input' && first.value?.text) {
+        interrupted = first.value;
+        duplexControllerRef.current.interruptSpeaking();
+        setVoiceState('listening');
+        return interrupted;
+      }
+
       const playback = speakSmart(text, language).then(
         () => ({ type: 'playback' as const }),
         error => ({ type: 'playback_error' as const, error }),
       );
-      const monitor = recordLiveTurn().then(
-        value => ({ type: 'input' as const, value }),
-        error => ({ type: 'monitor_error' as const, error }),
-      );
-      const first = await Promise.race([playback, monitor]);
-      if (first.type === 'input' && first.value?.text) {
-        if (!playbackEchoMatch(first.value.text, text)) {
-          interrupted = first.value;
+      const next = first.type === 'capture_ready' ? await Promise.race([playback, monitor]) : await playback;
+      if (next.type === 'input' && next.value?.text) {
+        if (!playbackEchoMatch(next.value.text, text)) {
+          interrupted = next.value;
           duplexControllerRef.current.interruptSpeaking();
           setVoiceState('listening');
           try { stopSpeaking(); } catch {}
         } else {
           console.info('[GAIA barge-in] ignored transcript matching active playback');
         }
-      } else if (first.type === 'playback_error') {
-        console.warn('[voice] speech playback failed', first.error);
-      } else if (first.type === 'monitor_error') {
-        console.warn('[GAIA barge-in] input monitor unavailable', first.error);
+      } else if (next.type === 'playback_error') {
+        console.warn('[voice] speech playback failed', next.error);
+      } else if (next.type === 'monitor_error') {
+        console.warn('[GAIA barge-in] input monitor unavailable', next.error);
       }
       if (interrupted) await playback;
-      else if (first.type !== 'playback') await playback;
+      else if (next.type !== 'playback') await playback;
       return interrupted;
     } catch (error) {
       console.warn('[voice] speech playback failed', error);
       return interrupted;
     } finally {
-      // Resolve/cancel the monitor if playback ended first; its finally block
-      // removes the native frame listener and closes the live STT socket.
       liveTurnCancelRef.current?.();
       duplexControllerRef.current.finishSpeaking(speechTurn);
     }
