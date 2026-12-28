@@ -227,11 +227,13 @@ export async function streamGaiaDraft(
   language: string,
   history: ChatTurn[] = [],
   token: string,
+  signal?: AbortSignal,
 ): Promise<string> {
   const payload = { language: language || resolveLanguage(message), message, history: history.slice(-8) };
   try {
     const response = await fetch(API_BASE + '/chat/stream', {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify(payload),
     });
@@ -261,7 +263,8 @@ export async function streamGaiaDraft(
     }
     if (!draft.trim() || !finished) throw new Error('incomplete stream');
     return draft.trim();
-  } catch {
+  } catch (error) {
+    if (signal?.aborted) throw error;
     const fallback = await fetch(API_BASE + '/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
