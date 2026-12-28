@@ -19,3 +19,28 @@ export class AdaptiveNlmsEchoCanceller{private weights:Float32Array;private hist
  for(let i=microphone.length-1;i>=0;i--){const error=microphone[i]-echoEstimate[i];output[i]=error;residualEnergy+=error*error;if(!frozen){let norm=this.adaptationFloor;for(let k=0;k<this.filterLength;k++){const v=this.history[(read-k+this.filterLength)%this.filterLength];norm+=v*v;}const mu=this.stepSize*error/norm;for(let k=0;k<this.filterLength;k++){const idx=(read-k+this.filterLength)%this.filterLength;this.weights[k]=(1-this.leakage)*this.weights[k]+mu*this.history[idx];}}read=(read-1+this.filterLength)%this.filterLength;}
  return {output,echoEstimate,erleDb:10*Math.log10((micEnergy+1e-12)/(residualEnergy+1e-12)),doubleTalk,adaptationFrozen:frozen,referenceRms:refRms,microphoneRms:micRms};}
  reset(){this.weights.fill(0);this.history.fill(0);this.cursor=0;}get coefficientEnergy(){let s=0;for(const w of this.weights)s+=w*w;return s;}}
+export type NativeAudioClockSnapshot = {
+  captureValid:boolean; renderValid:boolean;
+  captureFramePosition:number; renderFramePosition:number;
+  captureTimeSeconds:number; renderTimeSeconds:number;
+  captureSampleRate:number; renderSampleRate:number;
+};
+
+/** Computes relative hardware-clock drift from paired snapshots sharing a monotonic timebase. */
+export function estimateNativeClockDrift(previous:NativeAudioClockSnapshot,current:NativeAudioClockSnapshot) {
+  const values=[previous.captureFramePosition,previous.renderFramePosition,previous.captureTimeSeconds,previous.renderTimeSeconds,
+    current.captureFramePosition,current.renderFramePosition,current.captureTimeSeconds,current.renderTimeSeconds,
+    previous.captureSampleRate,previous.renderSampleRate,current.captureSampleRate,current.renderSampleRate];
+  if(!previous.captureValid||!previous.renderValid||!current.captureValid||!current.renderValid||
+    !values.every(Number.isFinite)||current.captureTimeSeconds<=previous.captureTimeSeconds||
+    current.renderTimeSeconds<=previous.renderTimeSeconds) throw new Error('Invalid or discontinuous native clock snapshots');
+  const captureElapsed=current.captureTimeSeconds-previous.captureTimeSeconds;
+  const renderElapsed=current.renderTimeSeconds-previous.renderTimeSeconds;
+  const captureRate=(current.captureFramePosition-previous.captureFramePosition)/captureElapsed;
+  const renderRate=(current.renderFramePosition-previous.renderFramePosition)/renderElapsed;
+  if(captureRate<=0||renderRate<=0)throw new Error('Native audio clock did not advance');
+  const captureNormalized=captureRate/current.captureSampleRate;
+  const renderNormalized=renderRate/current.renderSampleRate;
+  return {driftPpm:(captureNormalized/renderNormalized-1)*1e6,captureRateHz:captureRate,
+    renderRateHz:renderRate,captureElapsedSeconds:captureElapsed,renderElapsedSeconds:renderElapsed};
+}
