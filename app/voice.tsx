@@ -473,7 +473,7 @@ function Voice() {
     if (!lastUser) return;
     setBusy(true);
     try {
-      const reply = await askAI(lastUser.content, detectLanguage(lastUser.content));
+      const reply = await askAI(lastUser.content, detectLanguage(lastUser.content, voiceLang === 'auto' ? 'en' : voiceLang));
       if (reply) {
         const next = [...messages];
         const lastIdx = next.map((m,i)=>({m,i})).filter(x=>x.m.role==='assistant').pop()?.i;
@@ -624,7 +624,7 @@ function Voice() {
 
   // ── FIX 2: interrupt stops TTS ──
   const handleInterrupt = async () => {
-    try { await Speech.stop(); } catch {}
+    try { stopSpeaking(); } catch {}
     setMuted(false);
     setVoiceState('listening');
   };
@@ -695,7 +695,7 @@ function Voice() {
             messages.map((m,i)=>(
               <MessageBubble key={m.msg_id} item={m} theme={theme}
                 onCopy={async()=>{ try { await Clipboard.setStringAsync(m.content); } catch {} }}
-                onSpeak={()=>speak(m.content.replace(/\*\*/g,''), detectLanguage(m.content))}
+                onSpeak={()=>speak(m.content.replace(/\*\*/g,''), detectLanguage(m.content, voiceLang === 'auto' ? 'en' : voiceLang))}
                 onRegenerate={i === messages.length-1 ? regenerate : undefined}
                 onDelete={()=>deleteMessage(i)}
               />
@@ -822,7 +822,7 @@ function Voice() {
             style={[styles.voiceLangBar,{backgroundColor:theme.surface,borderColor:theme.border}]}>
             <Ionicons name="globe-outline" size={14} color={theme.accent} />
             <Text style={[styles.voiceLangBarTxt,{color:theme.ink}]}>
-              {LANGUAGES.find((l: any)=>l.code===voiceLang)?.label || 'English (NG-NG)'}
+              {voiceLang === 'auto' ? 'Automatic language detection' : (LANGUAGES.find((l: any)=>l.code===voiceLang)?.label || 'English')}
             </Text>
           </Pressable>
 
@@ -914,7 +914,7 @@ function Voice() {
               <Pressable onPress={()=>{ setShowVoiceControls(false); setShowLanguages(true); }} style={styles.controlsRow}>
                 <View style={{flex:1}}>
                   <Text style={[styles.controlsLabel,{color:theme.ink}]}>Language</Text>
-                  <Text style={[styles.controlsSub,{color:theme.muted}]}>{voiceLang}</Text>
+                  <Text style={[styles.controlsSub,{color:theme.muted}]} >{voiceLang === 'auto' ? 'Detect automatically' : nativeLanguageLabel(voiceLang)}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={theme.muted} />
               </Pressable>
