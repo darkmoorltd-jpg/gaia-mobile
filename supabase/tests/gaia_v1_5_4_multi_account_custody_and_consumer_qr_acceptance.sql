@@ -29,7 +29,7 @@ begin
   end if;
 
   foreach v_table in array array[
-    'public.gaia_create_product_distribution_shipment(uuid,uuid,uuid,uuid[],text,text)',
+    'public.gaia_create_product_distribution_shipment(uuid,uuid,uuid,uuid[],text)',
     'public.gaia_transporter_accept_distribution_shipment(uuid,text,text)',
     'public.gaia_processor_dispatch_distribution_shipment(uuid,text,text)',
     'public.gaia_retailer_receive_distribution_shipment(uuid,text,text)',
