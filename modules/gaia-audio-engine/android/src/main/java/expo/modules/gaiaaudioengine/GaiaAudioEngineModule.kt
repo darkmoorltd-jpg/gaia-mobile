@@ -75,8 +75,8 @@ class GaiaAudioEngineModule : Module() {
   @Volatile private var estimatedAcousticDelaySamples = 0
   private val delayEstimatorCadence = AtomicLong(0)
   private val duplexMetrics = DuplexSignalMetrics()
-  private val nativeNlmsAec = NativeNlmsAec(filterTaps = 256)
-  @Volatile private var nativeAecLastMetrics: NativeNlmsAec.Metrics? = null
+  private val nativeNlmsAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
+  @Volatile private var nativeAecLastMetrics: NativePartitionedAec.Metrics? = null
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
@@ -99,8 +99,8 @@ class GaiaAudioEngineModule : Module() {
         "automaticGainControlAvailable" to AutomaticGainControl.isAvailable(),
         "clockTimestampApiAvailable" to true,
         "aecMode" to "android_platform_effect_when_available",
-        "nativeNlmsAecEngineAvailable" to true,
-        "nativeNlmsAecMode" to "fallback_only_when_platform_aec_is_not_enabled"
+        "nativePartitionedAecEngineAvailable" to true,
+        "nativePartitionedAecMode" to "fallback_only_when_platform_aec_is_not_enabled"
       )
     }
 
@@ -126,7 +126,7 @@ class GaiaAudioEngineModule : Module() {
           "adapting" to (nativeAecLastMetrics?.adapting == true),
           "erleDb" to nativeAecLastMetrics?.erleDb,
           "coherence" to nativeAecLastMetrics?.coherence,
-          "filterTaps" to 256,
+          "filterTaps" to 4096,
           "policy" to "fallback_only_when_platform_aec_is_not_enabled"
         )
       )
@@ -182,7 +182,7 @@ class GaiaAudioEngineModule : Module() {
         "erleAvailable" to (nativeAecLastMetrics?.erleDb != null),
         "erleStatus" to if (nativeAecLastMetrics?.erleDb != null) "measured_from_native_nlms_residual" else "unavailable_without_valid_reference_or_active_far_end",
         "nativeAec" to mapOf(
-          "engine" to "NLMS",
+          "engine" to "partitioned_frequency_domain_MDF",
           "active" to (nativeAecLastMetrics?.active == true),
           "adapting" to (nativeAecLastMetrics?.adapting == true),
           "erleDb" to nativeAecLastMetrics?.erleDb,
@@ -191,14 +191,14 @@ class GaiaAudioEngineModule : Module() {
           "residualRms" to nativeAecLastMetrics?.residualRms,
           "coherence" to nativeAecLastMetrics?.coherence,
           "divergenceDetected" to (nativeAecLastMetrics?.divergenceDetected == true),
-          "filterTaps" to 256,
+          "filterTaps" to 4096,
           "policy" to "fallback_only_when_platform_aec_is_not_enabled"
         ),
         "estimatedAcousticDelaySamples" to estimatedAcousticDelaySamples,
         "estimatedAcousticDelayMs" to if (playbackSampleRate > 0) estimatedAcousticDelaySamples * 1000.0 / playbackSampleRate else 0.0,
         "controllerLocked" to referenceDriftController.isLocked(),
         "appliedDriftPpm" to referenceDriftController.currentPpm(),
-        "resampler" to "linear_pcm16_mono_worker_thread",
+        "resampler" to "linear_pcm16_mono_worker_thread",\n        "nativeAecAlgorithm" to "uniform_partitioned_frequency_domain_MDF",\n        "nativeAecBlockSize" to 128,\n        "nativeAecPartitions" to 32,\n        "nativeAecFilterLengthSamples" to 4096,\n        "nativeAecFilterLengthMsAt16k" to 256.0,
         "delayEstimator" to "normalized_cross_correlation_diagnostic_only",
         "maxResamplerCorrectionPpm" to 1000.0,
         "maxSlewPpmPerCall" to 5.0
@@ -338,7 +338,7 @@ class GaiaAudioEngineModule : Module() {
               "nativeAecAdapting" to (nativeAecMetrics?.adapting == true),
               "nativeAecErleDb" to nativeAecMetrics?.erleDb,
               "nativeAecCoherence" to nativeAecMetrics?.coherence,
-              "nativeAecDivergenceDetected" to (nativeAecMetrics?.divergenceDetected == true),
+              "nativeAecDivergenceDetected" to (nativeAecMetrics?.divergenceDetected == true),\n              "nativeAecFilterTaps" to (nativeAecMetrics?.filterTaps ?: 4096),\n              "nativeAecProcessedBlocks" to (nativeAecMetrics?.processedBlocks ?: 0),
               "sampleRate" to sampleRate, "encoding" to "pcm_s16le",
               "sequence" to sequence, "sampleStart" to sampleStart,
               "frameCount" to frameCount,
