@@ -14,6 +14,7 @@ import {
 } from 'src/services/agriculturalIntelligence/fieldCaseRepository';
 import { assessFrameQuality } from 'src/services/agriculturalIntelligence/frameQuality';
 import { assignFarmObservationZone, type SpatialAssignment } from '../src/services/agriculturalIntelligence/farmSpatialIntelligence';
+import { createFarmSamplingPlan, matchPointToSamplingStation, type StationMatch } from '../src/services/agriculturalIntelligence/repeatableSpatialSampling';
 import { analyzeAndPersistFieldEvidence, type PersistedSpecialistResult } from 'src/services/agriculturalIntelligence/analyzeFieldEvidence';
 import {
   VideoCaptureController, type CaptureSummary,
@@ -67,8 +68,11 @@ export default function VideoScanScreen() {
   const [summary, setSummary] = useState<CaptureSummary | null>(null);
   const [specialistResults, setSpecialistResults] = useState<PersistedSpecialistResult[]>([]);
   const [zoneCounts, setZoneCounts] = useState<Record<string, number>>({});
+  const [stationCounts, setStationCounts] = useState<Record<string, number>>({});
+  const [unmatchedStationCount, setUnmatchedStationCount] = useState(0);
 
   const selectedFarm = farms.find((farm) => farm.id === farmId) ?? null;
+  const samplingPlan = createFarmSamplingPlan(selectedFarm?.polygon_geojson, selectedFarm?.boundary_status);
 
   useEffect(() => {
     let mounted = true;
@@ -191,6 +195,8 @@ export default function VideoScanScreen() {
       setLastQuality('');
       setSpecialistResults([]);
       setZoneCounts({});
+      setStationCounts({});
+      setUnmatchedStationCount(0);
 
       const controller = new VideoCaptureController<CameraFrame>({
         intervalMs: FRAME_INTERVAL_MS,
@@ -236,6 +242,11 @@ export default function VideoScanScreen() {
               accuracyM: frameLocation.coords.accuracy,
             } : null,
           );
+          const stationMatch: StationMatch = matchPointToSamplingStation(samplingPlan, frameLocation ? {
+            latitude: frameLocation.coords.latitude,
+            longitude: frameLocation.coords.longitude,
+            accuracyM: frameLocation.coords.accuracy,
+          } : null);
           const evidenceId = uuid();
           const uploaded = await uploadFieldEvidence({
             id: evidenceId,
@@ -254,6 +265,7 @@ export default function VideoScanScreen() {
               sampledWidth: quality.sampledWidth,
               sampledHeight: quality.sampledHeight,
               spatialAssignment,
+              repeatableSampling: stationMatch,
             },
             location: frameLocation ? {
               latitude: frameLocation.coords.latitude,
@@ -266,6 +278,11 @@ export default function VideoScanScreen() {
           setZoneCounts((current) => spatialAssignment.zoneId
             ? { ...current, [spatialAssignment.zoneId]: (current[spatialAssignment.zoneId] ?? 0) + 1 }
             : current);
+          if (stationMatch.status === 'matched' && stationMatch.stationId) {
+            setStationCounts((current) => ({ ...current, [stationMatch.stationId!]: (current[stationMatch.stationId!] ?? 0) + 1 }));
+          } else {
+            setUnmatchedStationCount((count) => count + 1);
+          }
 
           // Specialist analysis starts only after the private object and ledger
           // row are both committed. Failures never erase the accepted evidence.
@@ -406,6 +423,12 @@ export default function VideoScanScreen() {
           <Text style={styles.muted}>North-west: {zoneCounts.north_west ?? 0} · North-east: {zoneCounts.north_east ?? 0}</Text>
           <Text style={styles.muted}>South-west: {zoneCounts.south_west ?? 0} · South-east: {zoneCounts.south_east ?? 0}</Text>
           <Text style={styles.muted}>Unassigned observations are retained with their reason. Sectors are sampling references, not agronomic management zones.</Text>
+        </View>
+
+          <Text style={styles.note}>Repeatable protocol: {samplingPlan?.protocolVersion ?? 'Unavailable — verified boundary required'}</Text>
+          <Text style={styles.muted}>Matched stations: {Object.keys(stationCounts).length}/{samplingPlan?.stations.length ?? 0} · Unmatched frames: {unmatchedStationCount}</Text>
+          <Text style={styles.muted}>{samplingPlan ? samplingPlan.stations.map((station) => `${station.id}: ${stationCounts[station.id] ?? 0}`).join(' · ') : 'No repeatable stations can be generated from this farm boundary.'}</Text>
+          <Text style={styles.note}>Station IDs are stable only while the verified boundary geometry and protocol remain unchanged. A GPS frame is matched only within 25 m with accuracy of 15 m or better. Unmatched evidence is retained but excluded from station-to-station comparisons.</Text>
         </View>
 
         <Text style={styles.sectionTitle}>5. Capture</Text>
