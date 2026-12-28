@@ -24,6 +24,7 @@ export default function ResearchEvaluationCentre() {
   const [sourceIds,setSourceIds] = useState('');
   const [contextTerms,setContextTerms] = useState('');
   const [rationale,setRationale] = useState('');
+  const [adminRationale,setAdminRationale] = useState('');
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -53,7 +54,7 @@ export default function ResearchEvaluationCentre() {
   };
 
   const addCase = async () => {
-    const chunks=parseIds(chunkIds), sources=parseIds(sourceIds);
+    const chunks=[...new Set(parseIds(chunkIds))], sources=[...new Set(parseIds(sourceIds))];
     if(!selectedSet || query.trim().length<8 || chunks.length===0 || rationale.trim().length<20) return Alert.alert('Incomplete benchmark case','Provide a benchmark set, question, at least one gold chunk UUID and an adjudication note of 20+ characters.');
     const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     if([...chunks,...sources].some(x=>!uuid.test(x))) return Alert.alert('Invalid UUID','Gold chunk and source identifiers must be valid UUIDs.');
@@ -70,17 +71,17 @@ export default function ResearchEvaluationCentre() {
   };
 
   const reviewCase = async (caseId:string, decision:'approve'|'reject') => {
-    const rationale='Independent administrator reviewed the query, gold evidence provenance, domain fit and adjudication rationale.';
+    if(adminRationale.trim().length<30) return Alert.alert('Review rationale required','Enter at least 30 characters explaining the independent review decision.');
     setBusy(true);
-    const {error}=await supabase.rpc('gaia_research_admin_review_retrieval_benchmark_case',{p_case_id:caseId,p_decision:decision,p_rationale:rationale});
+    const {error}=await supabase.rpc('gaia_research_admin_review_retrieval_benchmark_case',{p_case_id:caseId,p_decision:decision,p_rationale:adminRationale.trim()});
     setBusy(false);
     if(error) return Alert.alert('Review failed',error.message);
     await load();
   };
   const activateSet = async (setId:string) => {
-    const rationale='Benchmark activation approved after independent review of at least ten gold-standard retrieval cases and source provenance.';
+    if(adminRationale.trim().length<40) return Alert.alert('Activation rationale required','Enter at least 40 characters confirming benchmark independence and evidence quality.');
     setBusy(true);
-    const {error}=await supabase.rpc('gaia_research_admin_activate_retrieval_benchmark_set',{p_set_id:setId,p_rationale:rationale});
+    const {error}=await supabase.rpc('gaia_research_admin_activate_retrieval_benchmark_set',{p_set_id:setId,p_rationale:adminRationale.trim()});
     setBusy(false);
     if(error) return Alert.alert('Activation failed',error.message);
     await load();
@@ -130,6 +131,7 @@ export default function ResearchEvaluationCentre() {
     <Text style={styles.copy}>Measure whether the retrieval engine finds independently adjudicated evidence and preserves correct source citations. Similarity scores are not scientific truth.</Text>
     {snapshot?.role==='research_admin'&&<View style={styles.card}>
       <Text style={styles.heading}>Independent benchmark review queue</Text>
+      <TextInput value={adminRationale} onChangeText={setAdminRationale} placeholder="Independent review / activation rationale (30+ characters)" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
       {(snapshot?.pending_cases||[]).length===0?<Text style={styles.muted}>No pending gold-standard cases.</Text>:(snapshot.pending_cases||[]).map((item:any)=><View key={item.id} style={styles.run}>
         <Text style={styles.setName}>{item.set_name} · {item.domain}</Text><Text style={styles.copy}>{item.query}</Text>
         <Text style={styles.muted}>Gold chunks: {item.gold_chunks?.length||0} · Gold sources: {item.gold_sources?.length||0}</Text>
