@@ -542,7 +542,8 @@ function Voice() {
       const d = JSON.parse(res.body || '{}');
       const text = (d.text || '').trim();
       const recognized = normalizeDetectedLanguage(d.language || d.language_code || d.lang);
-      const lang = voiceLang !== 'auto' ? voiceLang : (recognized || detectLanguage(text, 'en'));
+      const textDetected = detectNativeLanguage(text, 'en');
+      const lang = voiceLang !== 'auto' ? voiceLang : (textDetected !== 'en' ? textDetected : (recognized || textDetected));
       return { text, lang };
     } catch { return { text:'', lang:'en-NG' }; }
   };
