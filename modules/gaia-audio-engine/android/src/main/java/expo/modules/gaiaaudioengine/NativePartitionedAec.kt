@@ -76,6 +76,7 @@ internal class NativePartitionedAec(
   @Synchronized
   fun processInto(reference: ShortArray, microphone: ShortArray, output: ShortArray, length: Int = microphone.size): Metrics {
     require(length >= 0 && length <= reference.size && length <= microphone.size && length <= output.size)
+    require(length % blockSize == 0) { "Streaming MDF input must contain complete 128/256-sample blocks" }
     if (length == 0) return last
 
     var refEnergyTotal = 0.0
@@ -281,7 +282,7 @@ internal class NativePartitionedAec(
   }
 
   private fun clearFilter() {
-    hReal.fill(0.0); hImag.fill(0.0); previousReference.fill(0.0)
+    xHistory.fill(0.0); hReal.fill(0.0); hImag.fill(0.0); previousReference.fill(0.0)
     historyHead = -1; adaptationCursor = 0
   }
 
