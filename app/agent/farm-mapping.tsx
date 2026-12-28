@@ -609,6 +609,7 @@ export default function FarmMapping() {
       const evidenceComplete = evidenceConfirmed || evidenceQueued || !params.farmId;
       setVerifyOpen(!evidenceComplete);
       setSyncStatus(evidenceQueued ? 'pending' : evidenceComplete ? 'live' : 'failed');
+      await reconcileFarmEvidence();
       Alert.alert(
         evidenceComplete ? 'Boundary saved' : 'GPS evidence still required',
         `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices\n\n${verificationMessage}`,
