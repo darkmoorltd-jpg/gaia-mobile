@@ -58,7 +58,7 @@ class GaiaAudioEngineModule : Module() {
   private val captureClockProbe = HardwareClockRateProbe()
   private val renderClockProbe = HardwareClockRateProbe()
   private val referenceDriftController = ReferenceDriftController()
-  private val referenceResampler = AdaptivePcm16Resampler()
+  private val referenceResampler = AdaptivePcm16Resampler()\n  private val nativeReferenceRing = Pcm16SpscRing(96_000)\n  private val captureRenderMapper = CaptureRenderPositionMapper()\n  @Volatile private var renderSourceToHardwareOffset = 0L\n  private val duplexMetrics = DuplexSignalMetrics()
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
   private var recorder: AudioRecord? = null
