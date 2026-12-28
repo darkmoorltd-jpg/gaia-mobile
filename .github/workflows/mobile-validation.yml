@@ -69,6 +69,8 @@ jobs:
         run: npm run test:voice-route
       - name: Video capture controller tests
         run: npm run test:video-capture
+      - name: Farm spatial intelligence tests
+        run: npm run test:spatial-intelligence
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Expo Android bundle export
