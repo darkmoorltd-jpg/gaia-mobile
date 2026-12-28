@@ -5,14 +5,13 @@ import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
 
-const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
 type Tab = 'pending' | 'approved' | 'rejected' | 'all';
 
 export default function AdminFarmBoundaryReview() {
   const router = useRouter();
   const { palette } = useTheme();
-  const user = useAuth((s: any) => s.user);
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL;
+  const role = useAuth((s: any) => s.role);
+  const isAdmin = role === 'admin';
   const styles = useMemo(() => createStyles(palette), [palette]);
   const [tab, setTab] = useState<Tab>('pending');
   const [rows, setRows] = useState<any[]>([]);
@@ -46,14 +45,14 @@ export default function AdminFarmBoundaryReview() {
 
   const review = async (farmId: string, decision: 'approve' | 'reject') => {
     const note = (notes[farmId] || '').trim();
-    if (decision === 'reject' && note.length < 8) {
-      Alert.alert('Reason required', 'Enter at least 8 characters explaining what the field agent must correct.');
+    if (note.length < 10) {
+      Alert.alert('Review rationale required', 'Enter at least 10 characters explaining the evidence supporting this decision.');
       return;
     }
     Alert.alert(decision === 'approve' ? 'Approve farm boundary?' : 'Reject farm boundary?',
       decision === 'approve'
-        ? 'This makes the boundary eligible for verified geospatial reporting.'
-        : 'The agent will need to correct the evidence and resubmit.',
+        ? 'This approves the submitted farm boundary after review. Your written rationale will be recorded in the audit event.'
+        : 'The agent will need to correct the evidence and resubmit. Your written rationale will be recorded in the audit event.',
       [
         { text: 'Cancel', style: 'cancel' },
         { text: decision === 'approve' ? 'APPROVE' : 'REJECT', style: decision === 'reject' ? 'destructive' : 'default',
@@ -117,7 +116,7 @@ export default function AdminFarmBoundaryReview() {
               {r.status === 'pending' ? (
                 <>
                   <TextInput value={notes[r.farm_id] || ''} onChangeText={v => setNotes(prev => ({...prev,[r.farm_id]:v}))}
-                    placeholder="Rejection reason (required only when rejecting)" placeholderTextColor="#777"
+                    placeholder="Reviewer rationale (minimum 10 characters, required for every decision)" placeholderTextColor="#777"
                     multiline style={styles.input} />
                   <View style={styles.actions}>
                     <Pressable disabled={acting === r.farm_id} onPress={() => review(r.farm_id,'approve')} style={[styles.action,styles.approve]}>
