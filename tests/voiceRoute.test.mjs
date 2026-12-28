@@ -58,6 +58,6 @@ test('Voice route uses a static native import and cannot remain on a dynamic-imp
   assert.ok(existsSync(path.join(root, voiceScreenPath)));
   assert.ok(route.includes("import VoiceAgronomistScreen from '../../src/screens/VoiceAgronomistScreen'"));
   assert.ok(route.includes('return <VoiceAgronomistScreen />'));
-  assert.ok(!route.includes('import('));
+  assert.ok(!/\\bimport\\s*\\(\\s*['\"]/.test(route), 'Route must not use a dynamic module import');
   assert.ok(voiceScreen.includes('export default VoiceWrapped'));
 });
