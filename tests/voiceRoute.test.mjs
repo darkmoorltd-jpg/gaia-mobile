@@ -49,15 +49,15 @@ test('Missing custom native audio module cannot throw during module import', () 
 });
 
 test('Voice screen has an error boundary with a visible retry action', () => {
-  assert.match(voiceScreen, /class VoiceErrorBoundary extends React\\.Component/);
-  assert.match(voiceScreen, /TRY AGAIN/);
-  assert.match(voiceScreen, /this\\.state\\.error\\.message/);
+  assert.ok(voiceScreen.includes('class VoiceErrorBoundary extends React.Component'));
+  assert.ok(voiceScreen.includes('TRY AGAIN'));
+  assert.ok(voiceScreen.includes('this.state.error.message'));
 });
 
 test('Voice route uses a static native import and cannot remain on a dynamic-import spinner', () => {
   assert.ok(existsSync(path.join(root, voiceScreenPath)));
-  assert.match(route, /import VoiceAgronomistScreen from ['"]\\.\\.\\/\\.\\.\\/src\\/screens\\/VoiceAgronomistScreen['"]/);
-  assert.match(route, /return <VoiceAgronomistScreen \/>/);
-  assert.doesNotMatch(route, /import\\(['"]/);
-  assert.match(voiceScreen, /export default VoiceWrapped/);
+  assert.ok(route.includes("import VoiceAgronomistScreen from '../../src/screens/VoiceAgronomistScreen'"));
+  assert.ok(route.includes('return <VoiceAgronomistScreen />'));
+  assert.ok(!route.includes('import('));
+  assert.ok(voiceScreen.includes('export default VoiceWrapped'));
 });
