@@ -14,7 +14,7 @@ public class GaiaAudioEngineModule: Module {
   private var captureSequence: Int64 = 0
   private var captureSampleCursor: Int64 = 0
   private var playbackSampleCursor: Int64 = 0
-  private var latestCaptureSampleTime: Double = -1
+  private var latestCaptureSampleTime: Int64 = -1
   private var latestCaptureHostTime: UInt64 = 0
   private var latestCaptureHostTimeValid = false
 
@@ -92,7 +92,7 @@ public class GaiaAudioEngineModule: Module {
         self.captureSampleCursor += Int64(count)
         self.latestCaptureSampleTime = when.sampleTime
         self.latestCaptureHostTime = when.hostTime
-        self.latestCaptureHostTimeValid = when.isHostTimeValid
+        self.latestCaptureHostTimeValid = when.isHostTimeValid && when.isSampleTimeValid
         self.timelineLock.unlock()
         self.sendEvent("onAudioFrame", [
           "data": encoded, "sampleRate": self.activeSampleRate, "encoding": "pcm_s16le",
