@@ -38,6 +38,13 @@ internal class Pcm16SpscRing(capacityFrames: Int) {
       return false
     }
     for (i in 0 until length) destination[i] = data[((sequence + i) % capacity).toInt()]
+    // Detect producer wrap during the copy before publishing a valid window.
+    if (sequence < maxOf(0L, writeSequence - capacity)) {
+      destination.fill(0, 0, length)
+      underrunCount++
+      return false
+    }
+    readSequence = maxOf(readSequence, sequence + length)
     return true
   }
 
