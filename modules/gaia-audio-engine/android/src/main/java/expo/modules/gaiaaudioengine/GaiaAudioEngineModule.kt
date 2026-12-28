@@ -291,7 +291,7 @@ class GaiaAudioEngineModule : Module() {
           "coherence" to nativeAecLastMetrics?.coherence,
           "divergenceDetected" to (nativeAecLastMetrics?.divergenceDetected == true),
           "filterTaps" to 4096,
-          "policy" to "fallback_only_when_platform_aec_is_not_enabled"
+          "policy" to "runtime_selectable"
         ),
         "estimatedAcousticDelaySamples" to estimatedAcousticDelaySamples,
         "estimatedAcousticDelayMs" to if (playbackSampleRate > 0) estimatedAcousticDelaySamples * 1000.0 / playbackSampleRate else 0.0,
