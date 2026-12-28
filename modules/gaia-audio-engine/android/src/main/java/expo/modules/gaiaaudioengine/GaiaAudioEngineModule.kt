@@ -1,13 +1,3 @@
-
-private fun ShortArray.toPcm16LeBytes(): ByteArray {
-  val output = ByteArray(size * 2)
-  for (i in indices) {
-    output[i * 2] = (this[i].toInt() and 0xff).toByte()
-    output[i * 2 + 1] = ((this[i].toInt() shr 8) and 0xff).toByte()
-  }
-  return output
-}
-
 package expo.modules.gaiaaudioengine
 
 import android.media.AudioFormat
@@ -26,6 +16,16 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
+
+private fun ShortArray.toPcm16LeBytes(): ByteArray {
+  val output = ByteArray(size * 2)
+  for (i in indices) {
+    output[i * 2] = (this[i].toInt() and 0xff).toByte()
+    output[i * 2 + 1] = ((this[i].toInt() shr 8) and 0xff).toByte()
+  }
+  return output
+}
+
 
 private class HardwareClockRateProbe {
   private var previousFrame = -1L
