@@ -35,7 +35,9 @@ function decodeBase64(value: string): Uint8Array {
     throw new Error("invalid_base64");
   }
   const binary = atob(value);
-  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  if (encodeBase64(bytes) !== value) throw new Error("noncanonical_base64");
+  return bytes;
 }
 function encodeBase64(value: Uint8Array): string {
   let binary = "";
