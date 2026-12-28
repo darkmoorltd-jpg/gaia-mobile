@@ -1,0 +1,161 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, ActivityIndicator } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
+import { fromByteArray, toByteArray } from 'base64-js';
+import { GaiaAudioEngine, GaiaAudioFrame } from '../modules/gaia-audio-engine';
+import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
+import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, LoopbackCaptureEvent } from '../src/utils/fullDuplexLoopback';
+
+type Fixture = { pcm: Uint8Array; name: string };
+function parseWav(bytes: Uint8Array): Fixture {
+  if (bytes.length < 44) throw new Error('WAV is too short');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const str = (o:number,n:number) => String.fromCharCode(...bytes.slice(o,o+n));
+  if (str(0,4)!=='RIFF'||str(8,4)!=='WAVE') throw new Error('Expected RIFF/WAVE');
+  let offset=12, format=0, channels=0, rate=0, bits=0, data=-1, size=0;
+  while(offset+8<=bytes.length) {
+    const id=str(offset,4), length=view.getUint32(offset+4,true), body=offset+8;
+    if(body+length>bytes.length) throw new Error('WAV chunk exceeds file');
+    if(id==='fmt '&&length>=16){format=view.getUint16(body,true);channels=view.getUint16(body+2,true);rate=view.getUint32(body+4,true);bits=view.getUint16(body+14,true);}
+    if(id==='data'){data=body;size=length;}
+    offset=body+length+(length%2);
+  }
+  if(format!==1||channels!==1||rate!==16000||bits!==16||data<0||size<1024||size%2) throw new Error('Use mono PCM16LE 16 kHz WAV');
+  return {pcm:bytes.slice(data,data+size),name:''};
+}
+const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+
+export default function VadLoopbackScreen() {
+  const vad=useRef(new StreamingOnnxVad()).current;
+  const [fixture,setFixture]=useState<Fixture|null>(null);
+  const [condition,setCondition]=useState('echo_only');
+  const [busy,setBusy]=useState(false);
+  const [status,setStatus]=useState('Choose a 16 kHz mono PCM WAV fixture.');
+  const [reportUri,setReportUri]=useState<string|null>(null);
+  const [summary,setSummary]=useState('');
+  const alive=useRef(true);
+  useEffect(()=>()=>{alive.current=false;void GaiaAudioEngine.stopPlayback().catch(()=>{});void GaiaAudioEngine.stopCapture().catch(()=>{});void vad.close().catch(()=>{});},[vad]);
+
+  async function pickFixture(){
+    const picked=await DocumentPicker.getDocumentAsync({type:['audio/wav','audio/x-wav','audio/wave'],copyToCacheDirectory:true});
+    if(picked.canceled)return;
+    setBusy(true);
+    try{
+      const file=picked.assets[0];
+      const b64=await FileSystem.readAsStringAsync(file.uri,{encoding:FileSystem.EncodingType.Base64});
+      const parsed=parseWav(toByteArray(b64)); parsed.name=file.name; setFixture(parsed); setReportUri(null);
+      setStatus(`Loaded ${file.name}; ${(parsed.pcm.length/32000).toFixed(1)} seconds.`);
+    }catch(e){Alert.alert('Fixture rejected',e instanceof Error?e.message:'Invalid WAV');}
+    finally{setBusy(false);}
+  }
+
+  async function runLoopback(){
+    if(!fixture||busy)return;
+    setBusy(true);setSummary('');setReportUri(null);
+    const timeline:LoopbackCaptureEvent[]=[];
+    const probabilities:number[]=[];
+    const pcmBuffer:number[]=[];
+    let resampler:StreamingLinearResampler|null=null;
+    let inferenceTail=Promise.resolve();
+    let captureRate=0;
+    let frameId=0;
+    let captureError:string|null=null;
+    const subscription=GaiaAudioEngine.addAudioFrameListener((event:GaiaAudioFrame)=>{
+      try{
+        if(!Number.isFinite(event.sampleRate)||event.sampleRate<=0)throw new Error('Invalid native microphone sample rate');
+        if(!resampler){captureRate=event.sampleRate;resampler=new StreamingLinearResampler(captureRate,16000);}
+        if(event.sampleRate!==captureRate)throw new Error('Microphone sample rate changed during the loopback run');
+        timeline.push({sequence:event.sequence,sampleStart:event.sampleStart,frameCount:event.frameCount,monotonicNs:event.monotonicNs});
+        const input=pcm16LeToFloat32(toByteArray(event.data));
+        const normalized=resampler.process(input);
+        for(let i=0;i<normalized.length;i++)pcmBuffer.push(normalized[i]);
+        while(pcmBuffer.length>=512){
+          const frame=Float32Array.from(pcmBuffer.splice(0,512));
+          const id=frameId++;
+          inferenceTail=inferenceTail.then(async()=>{
+            const probability=await vad.pushFrame(frame);
+            if(probability===null)throw new Error(`ONNX dropped microphone frame ${id}`);
+            probabilities.push(probability);
+          });
+        }
+      }catch(e){captureError=e instanceof Error?e.message:'Capture processing failed';}
+    });
+    try{
+      await vad.initializeBundled();
+      await vad.resetStream();
+      const started=await GaiaAudioEngine.startCapture(16000);
+      const rate=Number(started.sampleRate||16000);
+      setStatus(`Live microphone active at ${rate} Hz. Starting speaker fixture without stopping capture…`);
+      await GaiaAudioEngine.startPlayback(16000);
+      for(let offset=0;offset+1024<=fixture.pcm.length;offset+=1024){
+        await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
+      }
+      await wait(500);
+      await GaiaAudioEngine.stopPlayback();
+      await wait(150);
+      await GaiaAudioEngine.stopCapture();
+      await inferenceTail;
+      if(captureError)throw new Error(captureError);
+      const checked=validateLoopbackTimeline(timeline);
+      if(!checked.valid)throw new Error(`Invalid microphone timeline: ${checked.errors.slice(0,5).join(', ')}`);
+      if(!probabilities.length)throw new Error('No live microphone frames reached ONNX');
+      const mean=probabilities.reduce((a,b)=>a+b,0)/probabilities.length;
+      const sorted=[...probabilities].sort((a,b)=>a-b);
+      const p95=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))];
+      const report=[
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:require('react-native').Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:Math.max(...probabilities),p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
+      ].join('\n')+'\n';
+      const uri=`${FileSystem.cacheDirectory}gaia-loopback-${Date.now()}.jsonl`;
+      await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
+      setReportUri(uri);
+      setSummary(`Mic frames: ${probabilities.length} • mean VAD: ${mean.toFixed(3)} • max: ${Math.max(...probabilities).toFixed(3)} • p95: ${p95.toFixed(3)}`);
+      setStatus(`Full-duplex run captured ${checked.samples} mic samples at ${captureRate} Hz. Timeline contiguous. Export metrics for offline analysis.`);
+    }catch(e){
+      await GaiaAudioEngine.stopPlayback().catch(()=>{});await GaiaAudioEngine.stopCapture().catch(()=>{});
+      setStatus(e instanceof Error?e.message:'Full-duplex loopback failed');
+    }finally{subscription.remove();if(alive.current)setBusy(false);}
+  }
+
+  async function exportReport(){
+    if(!reportUri)return;
+    if(await Sharing.isAvailableAsync())await Sharing.shareAsync(reportUri,{mimeType:'application/x-ndjson',dialogTitle:'Export GAIA full-duplex loopback metrics'});
+    else Alert.alert('Sharing unavailable','The report remains in app cache.');
+  }
+
+  return <SafeAreaView style={styles.root}><ScrollView contentContainerStyle={styles.content}>
+    <Text style={styles.eyebrow}>DARKMOORAI • ENGINEERING</Text>
+    <Text style={styles.title}>Full-Duplex Loopback Lab</Text>
+    <Text style={styles.sub}>Live microphone PCM → ONNX while WAV playback remains active</Text>
+    <View style={styles.card}>
+      <Text style={styles.label}>1. Playback reference</Text>
+      <Text style={styles.meta}>{fixture?.name||'No WAV selected'}</Text>
+      <Button label="SELECT 16 kHz WAV" onPress={pickFixture} disabled={busy}/>
+    </View>
+    <View style={styles.card}>
+      <Text style={styles.label}>2. Trial condition</Text>
+      <TextInput value={condition} onChangeText={setCondition} style={styles.input} autoCapitalize="none" placeholder="echo_only / speech_over_playback"/>
+      <Text style={styles.meta}>For echo_only, keep the room silent while the fixture plays. Label ground truth independently; this tool does not infer labels.</Text>
+      <Button label="START LIVE MIC + SPEAKER TEST" onPress={runLoopback} disabled={busy||!fixture}/>
+      <Button label="EXPORT METRICS JSONL" onPress={exportReport} disabled={busy||!reportUri}/>
+    </View>
+    {!!summary&&<View style={styles.card}><Text style={styles.summary}>{summary}</Text></View>}
+    <Text style={styles.status}>{status}</Text>
+    <Text style={styles.warning}>The reported value is ONNX speech probability on captured microphone PCM. During an echo-only trial it estimates false speech response under playback; it is not an acoustic echo probability or proof of AEC effectiveness. Raw microphone PCM is not saved.</Text>
+    {busy&&<ActivityIndicator color="#00ff88" style={{marginTop:16}}/>}
+  </ScrollView></SafeAreaView>;
+}
+function Button({label,onPress,disabled}:{label:string;onPress:()=>void;disabled:boolean}){return <Pressable onPress={onPress} disabled={disabled} style={[styles.button,disabled&&{opacity:0.35}]}><Text style={styles.buttonText}>{label}</Text></Pressable>;}
+const styles=StyleSheet.create({
+  root:{flex:1,backgroundColor:'#050b16'},content:{padding:20,paddingBottom:48},
+  eyebrow:{color:'#00ff88',fontSize:11,fontWeight:'900',letterSpacing:2,marginTop:12},
+  title:{color:'#f5f8fc',fontSize:28,fontWeight:'900',marginTop:8},sub:{color:'#8c9bad',fontSize:13,marginTop:6,marginBottom:20},
+  card:{backgroundColor:'#0d1726',borderWidth:1,borderColor:'#1d3446',borderRadius:16,padding:16,marginBottom:14},
+  label:{color:'#eaf4f8',fontSize:15,fontWeight:'800',marginBottom:8},meta:{color:'#a5b3c2',fontSize:12,lineHeight:18,marginTop:6},
+  input:{backgroundColor:'#07111d',borderWidth:1,borderColor:'#294357',borderRadius:9,padding:12,color:'#eaf4f8',marginTop:8},
+  button:{backgroundColor:'#00ff88',borderRadius:10,padding:13,alignItems:'center',marginTop:10},buttonText:{color:'#04110b',fontSize:11,fontWeight:'900'},
+  status:{backgroundColor:'#101d2d',padding:14,borderRadius:12,color:'#d8e6ee',fontSize:12,lineHeight:18},
+  summary:{color:'#00ff88',fontSize:14,fontWeight:'800'},warning:{color:'#d4a85b',fontSize:11,lineHeight:17,marginTop:16}
+});
