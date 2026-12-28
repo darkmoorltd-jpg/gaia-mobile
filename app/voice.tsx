@@ -293,7 +293,7 @@ function Voice() {
   useEffect(() => { msgRef.current = messages; }, [messages]);
 
   // Persist voiceLang
-  useEffect(() => { (async()=>{ try { const s=await AsyncStorage.getItem('gaia_voice_lang'); if(s) setVoiceLang(s); } catch {} })(); }, [user]);
+  useEffect(() => { (async()=>{ try { const s=await AsyncStorage.getItem('gaia_voice_lang'); if(s) setVoiceLang(normalizeDetectedLanguage(s) || 'auto'); } catch {} })(); }, [user]);
   useEffect(() => { AsyncStorage.setItem('gaia_voice_lang', voiceLang).catch(()=>{}); }, [voiceLang]);
 
   // ── Persistence ──
@@ -377,7 +377,7 @@ function Voice() {
         const kr = await fetch(API_BASE + '/knowledge/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ question, top_k: 6 }),
+          body: JSON.stringify({ question, top_k: 6, language: normalizeDetectedLanguage(lang) || 'en' }),
         });
         if (kr.ok) {
           const kd = await kr.json();
