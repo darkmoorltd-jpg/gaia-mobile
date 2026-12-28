@@ -490,9 +490,9 @@ export default function WarehouseRegisterWizard() {
           <>
             <Text style={styles.sectionLabel}>COMPANY IDENTITY</Text>
             <Text style={styles.label}>COMPANY NAME *</Text>
-            <TextInput value={name} onChangeText={setName} style={[styles.input, isFlagged('company_name') && styles.inputFlagged]} placeholder="Must match CAC exactly" placeholderTextColor={palette.textDim} />
+            <TextInput value={name} onChangeText={setName} editable={!cacVerification?.verified} style={[styles.input, isFlagged('company_name') && styles.inputFlagged]} placeholder="Must match CAC exactly" placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>CAC REGISTRATION NUMBER *</Text>
-            <TextInput value={cac} onChangeText={setCac} style={[styles.input, isFlagged('cac_registration') && styles.inputFlagged]} placeholder="RC-1234567" placeholderTextColor={palette.textDim} autoCapitalize="characters" />
+            <TextInput value={cac} onChangeText={(value) => { setCac(value); setCacVerification(null); }} style={[styles.input, isFlagged('cac_registration') && styles.inputFlagged]} placeholder="RC-1234567" placeholderTextColor={palette.textDim} autoCapitalize="characters" />
             <Text style={styles.label}>TIN *</Text>
             <TextInput value={tin} onChangeText={setTin} style={[styles.input, isFlagged('tin') && styles.inputFlagged]} placeholderTextColor={palette.textDim} />
             <Pressable onPress={verifyCac} disabled={cacVerifying || !cac.trim()} style={[styles.locBtn, { marginTop: 14, opacity: cacVerifying || !cac.trim() ? 0.55 : 1 }]}>{cacVerifying ? <ActivityIndicator color={palette.neon} /> : <Text style={styles.locBtnText}>VERIFY CAC AGAINST REGISTRY</Text>}</Pressable>
