@@ -53,3 +53,37 @@ export function normalizedCrossCorrelation(a: Float32Array,b: Float32Array,maxLa
   }
   return best;
 }
+
+
+/** Stateful linear resampler for continuous mono PCM streams; preserves phase across callbacks. */
+export class StreamingLinearResampler {
+  private previous: number | null = null;
+  private position = 0;
+  constructor(private readonly sourceRate: number, private readonly targetRate = 16000) {
+    if (!Number.isFinite(sourceRate) || !Number.isFinite(targetRate) ||
+        sourceRate < targetRate || targetRate <= 0) {
+      throw new Error('Resampler requires sourceRate >= targetRate > 0');
+    }
+  }
+  process(input: Float32Array): Float32Array {
+    if (!input.length) return new Float32Array(0);
+    if (this.sourceRate === this.targetRate) return new Float32Array(input);
+    const data = new Float32Array((this.previous === null ? 0 : 1) + input.length);
+    let start = 0;
+    if (this.previous !== null) { data[0] = this.previous; start = 1; }
+    data.set(input, start);
+    if (data.length < 2) { this.previous = data[data.length - 1]; return new Float32Array(0); }
+    const step = this.sourceRate / this.targetRate;
+    const out: number[] = [];
+    let p = this.position;
+    while (p < data.length - 1) {
+      const i = Math.floor(p), fraction = p - i;
+      out.push(data[i] * (1 - fraction) + data[i + 1] * fraction);
+      p += step;
+    }
+    this.position = p - (data.length - 1);
+    this.previous = data[data.length - 1];
+    return Float32Array.from(out);
+  }
+  reset() { this.previous = null; this.position = 0; }
+}
