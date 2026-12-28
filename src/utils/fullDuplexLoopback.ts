@@ -181,7 +181,7 @@ export function fitEchoProbabilityCalibration(
   const positives=records.filter(r=>r.label===1).length;
   const negatives=records.filter(r=>r.label===0).length;
   if(positives<minimumPerClass||negatives<minimumPerClass) throw new Error('Insufficient independently labelled examples in both classes');
-  if(records.some(r=>!Number.isFinite(r.score)||(r.label!==0&&r.label!==1))) throw new Error('Invalid calibration record');
+  if(records.some(r=>!Number.isFinite(r.score)||r.score<0||r.score>1||(r.label!==0&&r.label!==1))) throw new Error('Invalid calibration record; score must be within 0..1 and label must be binary');
   let intercept=0, slope=1;
   const sigmoid=(x:number)=>1/(1+Math.exp(-Math.max(-30,Math.min(30,x))));
   for(let iteration=0;iteration<4000;iteration++){
