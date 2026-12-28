@@ -309,3 +309,41 @@
 - This audit compares migration ledger metadata and Git tree paths; it does not compare migration SQL hashes or prove schema parity.
 - GitHub's recursive tree response was not truncated.
 - The audit is inventory evidence, not a green release gate.
+
+
+## Historical source recovery — Phase 1 (2026-12-28)
+
+The repository recovery pass inspected all currently visible refs:
+
+- **11 branches**: `main` plus 10 feature/fix branches.
+- **3 tags**: `models-v1`, `models-v2`, and `models-v2-plant`.
+- All 14 recursive Git tree responses reported `truncated=false`.
+- The remote migration ledger still contains **275** versions.
+- Across all inspected refs, **149 distinct migration version prefixes** were present. No remote-ledger version absent from `main` was recovered from another inspected branch or tag. The inspected refs therefore yielded **zero additional exact historical migration files** for the 170 remote versions missing from `main`.
+
+Targeted searches for `gaia_veterinary_aquaculture_foundation_v1`, `gaia_universal_taxonomy_identity_registry`, and the diagnostic validation framework returned no code-search results. Path-specific commit history for the two representative files below returned empty arrays:
+
+- `supabase/migrations/20261226102205_gaia_veterinary_aquaculture_foundation_v1.sql`
+- `supabase/migrations/20261227062216_gaia_universal_taxonomy_identity_registry.sql`
+
+### Recovery disposition
+
+| Evidence source | Result | Disposition |
+|---|---|---|
+| Current `main` tree | Already inventoried | No new source recovered |
+| 10 other branches | Inspected recursively; no missing remote versions absent from main found | No new source recovered |
+| 3 tags | Inspected recursively | No new source recovered |
+| Targeted GitHub code search | No results for the representative migration identifiers | Not recovered through indexed code search |
+| Path-specific commit history | Empty for the two representative paths | No path history available for those samples |
+| GitHub commit search | Recent commit listing only; no matching historical SQL source established | Not evidence of recovery |
+| Supabase deployment artifacts / developer workstations | Not accessible through the connected repository interface | Not inspected; external recovery remains open |
+
+**Important boundary:** this is not proof that the SQL never existed or that no external copy exists. It establishes only that the currently visible GitHub branches, tags, indexed code search, and two sampled path histories did not yield the missing source. No SQL was reconstructed or fabricated, no migration ledger entry was modified, and no production database operation was run.
+
+### Next recovery stage
+
+1. Search Supabase CLI/deployment logs and CI artifacts for archived migration bundles or command output.
+2. Search developer workstations and backups for the exact versioned SQL files; preserve original bytes and hashes before importing.
+3. If exact source cannot be recovered, create per-migration reconstruction dossiers from schema snapshots, function definitions, triggers, policies, grants, storage state, and application dependencies. Label them as reconstructions, not historical originals.
+4. Prioritize high-risk migration families first: identity/consent/BioID, veterinary/aquaculture diagnostics, scientific evidence/review, and marketplace financial integrity.
+5. Do not apply, mark-as-applied, rename, squash, or reset anything in production during recovery.
