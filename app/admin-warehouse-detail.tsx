@@ -112,7 +112,7 @@ export default function AdminWarehouseDetail() {
       setCompany(co);
       setActivities(acts || []);
       if (co?.id) {
-        await supabase.rpc('gaia_assess_warehouse_risk', { p_company_id: co.id });
+        await supabase.rpc('gaia_assess_warehouse_risk_extended', { p_company_id: co.id });
         const [{ data: payRows }, { data: riskRows }, { data: inspectionRows }, { data: assignmentRows }] = await Promise.all([
           supabase.from('warehouse_registration_payments').select('*').eq('company_id', co.id).order('created_at', { ascending: false }),
           supabase.from('warehouse_risk_flags').select('*').eq('company_id', co.id).order('generated_at', { ascending: false }),
@@ -312,6 +312,20 @@ export default function AdminWarehouseDetail() {
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={palette.neon} />}
       >
+        <Text style={styles.sectionLabel}>APPLICATION OVERVIEW</Text>
+        <View style={styles.block}>
+          <KV k="Application ID" v={'WH-'+String(company.id).slice(0,8).toUpperCase()} mono/>
+          <KV k="Company" v={company.company_name||'—'}/>
+          <KV k="CAC number" v={company.cac_registration||'—'} mono/>
+          <KV k="Application date" v={new Date(company.created_at).toLocaleString()}/>
+          <KV k="Application status" v={String(company.verification_status||'pending').toUpperCase()}/>
+          <KV k="Payment status" v={paymentVerified?'PAYMENT VERIFIED':latestPayment?String(latestPayment.status).toUpperCase():'NOT INITIATED'}/>
+          <KV k="CAC status" v={company.cac_verified_at?'VERIFIED':'NOT VERIFIED'}/>
+          <KV k="Review officer" v={company.reviewed_by||'Unassigned'}/>
+          <KV k="Last reviewed" v={company.reviewed_at?new Date(company.reviewed_at).toLocaleString():'Not reviewed'}/>
+          <KV k="Application age" v={sla==null?'Reviewed':sla+' hours'}/>
+        </View>
+
         {/* VERIFICATION STATUS */}
         <Text style={styles.sectionLabel}>VERIFICATION STATUS</Text>
         <View style={styles.block}>
@@ -389,8 +403,11 @@ export default function AdminWarehouseDetail() {
         {/* LOCATION */}
         <Text style={styles.sectionLabel}>LOCATION</Text>
         <View style={styles.block}>
-          <KV k="State" v={company.state || '—'} />
-          <KV k="Address" v={company.address || '—'} />
+          <KV k="State" v={company.state || company.head_office_state || '—'} />
+          <KV k="LGA" v={company.warehouse_lga || 'Not supplied'} />
+          <KV k="Address" v={company.address || company.head_office_address || '—'} />
+          <KV k="GPS accuracy" v={company.site_location_accuracy_m==null?'Not captured':'±'+company.site_location_accuracy_m+'m'} />
+          <KV k="GPS captured" v={company.site_location_captured_at?new Date(company.site_location_captured_at).toLocaleString():'—'} />
           {company.head_office_lat != null && company.head_office_lon != null ? (
             <KV
               k="GPS"
@@ -455,6 +472,10 @@ export default function AdminWarehouseDetail() {
           <KV k="Total tonnes" v={company.total_capacity_tonnes != null ? String(company.total_capacity_tonnes) : '—'} />
           <KV k="Facilities" v={String(company.facility_count ?? 0)} />
           <KV k="Unit types" v={Array.isArray(company.unit_types) && company.unit_types.length ? company.unit_types.map((t: string) => t.toUpperCase()).join(', ') : '—'} />
+          <KV k="Cold storage" v={company.cold_storage_available==null?'Not declared':company.cold_storage_available?'Available':'Not available'} />
+          <KV k="Refrigeration capacity" v={company.refrigeration_capacity_tonnes==null?'—':company.refrigeration_capacity_tonnes+' tonnes'} />
+          <KV k="Loading facilities" v={company.loading_facilities?JSON.stringify(company.loading_facilities):'Not declared'} />
+          <KV k="Security arrangements" v={company.security_arrangements?JSON.stringify(company.security_arrangements):'Not declared'} />
         </View>
 
         {/* REFERENCES */}
