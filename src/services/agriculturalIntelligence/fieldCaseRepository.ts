@@ -213,8 +213,6 @@ export async function recordSpecialistObservation(
   const supported: Record<string, string> = {
     crop: 'CropID',
     weed: 'WeedID',
-    pest: 'PestID',
-    soil: 'SoilID',
   };
   if (supported[observation.domain] !== observation.specialistId) {
     throw new Error('This specialist/domain pair is not enabled for field-case persistence.');
