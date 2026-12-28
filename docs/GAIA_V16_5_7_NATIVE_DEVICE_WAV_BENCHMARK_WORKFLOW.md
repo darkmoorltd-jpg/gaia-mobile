@@ -39,7 +39,7 @@ python scripts/evaluate_vad_accuracy.py exported-run.jsonl --threshold 0.5 --max
 
 The screen currently evaluates the selected WAV samples directly through ONNX and separately exercises native speaker playback. It does **not** simultaneously capture the microphone during playback, estimate acoustic echo, or certify AEC performance. Playback-echo accuracy requires a dedicated full-duplex capture run with time-aligned ground-truth microphone labels. Do not interpret WAV playback success as an echo-cancellation pass.
 
-The screen uses a placeholder app-build identifier `unrecorded-device-build`; replace it with the exact tested commit/build identifier in the exported report before submitting results for release review.
+The screen requires the operator to enter the exact tested Git commit SHA (7–40 hexadecimal characters) before a benchmark can run. This prevents a report from silently carrying an invented or placeholder build identifier.
 
 ## CI queue remediation
 
