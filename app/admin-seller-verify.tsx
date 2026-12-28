@@ -33,6 +33,26 @@ export default function AdminSellerVerify() {
 
   const [rejectModal, setRejectModal] = useState<any>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [correctionModal, setCorrectionModal] = useState(false);
+  const [correctionReasons, setCorrectionReasons] = useState<Record<string,string>>({});
+  const correctionOptions = [
+    ['legal_name','Legal name'],['date_of_birth','Date of birth'],['nin','NIN'],['cac_registration','CAC registration'],
+    ['bank_name','Bank name'],['bank_account_number','Bank account number'],['bank_account_name','Bank account name'],
+    ['farm_state','Farm state'],['farm_lga','Farm LGA'],['farm_address','Farm address'],['farm_gps','Farm GPS location'],
+    ['selfie_with_id','Selfie holding ID'],['id_document','Government ID document'],['cac_certificate','CAC certificate'],
+  ];
+  const requestCorrections = async () => {
+    if (!selected) return;
+    const payload = Object.fromEntries(Object.entries(correctionReasons).filter(([,reason]) => reason.trim().length >= 3));
+    if (!Object.keys(payload).length) { Alert.alert('Select corrections', 'Enter a reason of at least 3 characters for each field.'); return; }
+    try {
+      const { error } = await supabase.rpc('admin_request_seller_corrections', { p_verification_id: selected.id, p_fields: payload });
+      if (error) throw error;
+      setCorrectionModal(false); setSelected(null); setCorrectionReasons({});
+      Alert.alert('Corrections sent', 'The seller can now update the requested fields and resubmit.');
+      await load();
+    } catch (e:any) { Alert.alert('Failed', e.message); }
+  };
   const [inspectionForm, setInspectionForm] = useState<any>(null);
   const [insForm, setInsForm] = useState({
     date: new Date().toISOString().slice(0, 10),
@@ -371,6 +391,28 @@ export default function AdminSellerVerify() {
               </Pressable>
             </View>
           </View>
+        </View>
+      </Modal>
+
+
+      <Modal visible={correctionModal} transparent animationType="slide" onRequestClose={() => setCorrectionModal(false)}>
+        <View style={styles.modalBgCenter}>
+          <ScrollView style={[styles.modalCard,{maxHeight:'85%'}]}>
+            <Text style={styles.modalTitle}>Request exact corrections</Text>
+            <Text style={styles.hint}>Only fields with a written reason will be sent to the seller.</Text>
+            {correctionOptions.map(([key,label]) => (
+              <View key={key} style={{ marginBottom: 10 }}>
+                <Text style={styles.label}>{label.toUpperCase()}</Text>
+                <TextInput value={correctionReasons[key] || ''} onChangeText={v => setCorrectionReasons(s => ({...s,[key]:v}))}
+                  placeholder="Reason / exact action required (leave blank if not needed)"
+                  placeholderTextColor={palette.textMuted} multiline style={styles.notesInput}/>
+              </View>
+            ))}
+            <View style={{flexDirection:'row',gap:8,marginTop:12}}>
+              <Pressable onPress={() => setCorrectionModal(false)} style={[styles.bigBtn,{borderColor:palette.border}]}><Text style={[styles.bigBtnTxt,{color:palette.text}]}>CANCEL</Text></Pressable>
+              <Pressable onPress={requestCorrections} style={[styles.bigBtn,{borderColor:'#ffb300',backgroundColor:'#ffb300'}]}><Text style={[styles.bigBtnTxt,{color:'#000'}]}>SEND CORRECTIONS</Text></Pressable>
+            </View>
+          </ScrollView>
         </View>
       </Modal>
 
