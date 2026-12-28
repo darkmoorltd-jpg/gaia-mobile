@@ -78,6 +78,7 @@ export default function AdminWarehouseDetail() {
   const [inspections, setInspections] = useState<any[]>([]);
   const [assignments, setAssignments] = useState<any[]>([]);
   const [inspectorId, setInspectorId] = useState('');
+  const [inspectorNote, setInspectorNote] = useState('');
   const [riskNote, setRiskNote] = useState('');
   const [signedDocs, setSignedDocs] = useState<{ slot: string; url: string; ext: string }[]>([]);
   const [sitePhotoUrls, setSitePhotoUrls] = useState<string[]>([]);
