@@ -69,13 +69,34 @@ export default function DriverRegister() {
   };
 
   const upload = async (uri: string, key: string): Promise<string> => {
-    const resp = await fetch(uri);
-    const blob = await resp.blob();
-    const ext = uri.split('.').pop() || 'jpg';
-    const path = `${user!.id}/${key}-${Date.now()}.${ext}`;
-    const { error } = await supabase.storage.from('driver-docs').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: true });
-    if (error) throw error;
-    return path;
+    const evidenceTypes: Record<string, string> = {
+      license_front: 'license_front',
+      license_back: 'license_back',
+      nin_slip: 'nin_slip',
+      vehicle_reg: 'vehicle_registration',
+      vehicle_insurance: 'insurance_certificate',
+      vehicle_road: 'roadworthiness_certificate',
+      vehicle_front: 'other',
+      vehicle_rear: 'other',
+    };
+    const evidenceType = evidenceTypes[key];
+    if (!evidenceType) throw new Error('Unsupported driver evidence type: ' + key);
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData.session?.access_token) throw new Error('Your session expired. Sign in again.');
+    const ext = (uri.split('?')[0].split('.').pop() || 'jpg').toLowerCase();
+    const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+    const form = new FormData();
+    form.append('file', { uri, name: `${key}-${Date.now()}.${ext}`, type: mime } as any);
+    const response = await fetch(`https://gaia-api-xuly.onrender.com/kyc/driver-evidence?evidence_type=${encodeURIComponent(evidenceType)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
+      body: form,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result?.ok || !result?.object_path) {
+      throw new Error(result?.detail || result?.message || 'Secure document upload failed');
+    }
+    return result.object_path as string;
   };
 
   const validate = (): string | null => {
