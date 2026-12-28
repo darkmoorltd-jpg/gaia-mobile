@@ -206,7 +206,7 @@ export default function ResearchCommandCentre() {
   };
 
   const claimTask = async (task: any) => {
-    const { error: rpcError } = await supabase.rpc('gaia_researcher_claim_review_task', { p_task_id: task.task_id });
+    const { data, error: rpcError } = await supabase.rpc('gaia_researcher_claim_review_task', { p_task_id: task.task_id });
     if (rpcError) { Alert.alert('Unable to claim task', rpcError.message); return; }
     if (data !== true) { Alert.alert('Task unavailable', 'Another researcher may have claimed this task. Refresh the queue.'); await load(); return; }
     Alert.alert('Task claimed', 'This review is now assigned to your researcher account.');
@@ -219,7 +219,7 @@ export default function ResearchCommandCentre() {
       Alert.alert('Rationale required', 'Provide at least 10 characters explaining the scientific basis for this decision.');
       return;
     }
-    const { error: rpcError } = await supabase.rpc('gaia_researcher_decide_review_task', {
+    const { data, error: rpcError } = await supabase.rpc('gaia_researcher_decide_review_task', {
       p_task_id: task.task_id, p_decision: decision, p_reason: reason, p_evidence: {},
     });
     if (rpcError) { Alert.alert('Review not saved', rpcError.message); return; }
