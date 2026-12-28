@@ -25,6 +25,8 @@ import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
 import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
+import { toByteArray } from 'base64-js';
+import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const MAX_HISTORY_SENT = 20;
@@ -579,8 +581,24 @@ function Voice() {
       if (!settled) finish(null);
     });
     liveSessionRef.current = session;
+    let nativeFrameSub: { remove: () => void } | null = null;
+    let nativeCaptureStarted = false;
     try {
-      await liveAudioStream.stream.start();
+      try {
+        await GaiaAudioEngine.startCapture(16000);
+        nativeCaptureStarted = true;
+        nativeFrameSub = GaiaAudioEngine.addAudioFrameListener((frame) => {
+          const current = liveSessionRef.current;
+          if (!current || !frame?.data || frame.encoding !== 'pcm_s16le') return;
+          try {
+            const pcm = toByteArray(frame.data);
+            if (pcm.byteLength) current.sendPcm(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength));
+          } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
+        });
+      } catch (nativeError) {
+        console.warn('[GAIA native audio] capture unavailable; using Expo capture', nativeError);
+        await liveAudioStream.stream.start();
+      }
       timer = setTimeout(() => {
         const text = (finalText || interimText).trim();
         finish(text ? { text, lang: detectNativeLanguage(text, selected) } : null);
@@ -589,7 +607,9 @@ function Voice() {
     } finally {
       if (timer) clearTimeout(timer);
       if (liveTurnCancelRef.current) liveTurnCancelRef.current = null;
-      try { liveAudioStream.stream.stop(); } catch {}
+      try { nativeFrameSub?.remove(); } catch {}
+      if (nativeCaptureStarted) { try { await GaiaAudioEngine.stopCapture(); } catch {} }
+      else { try { liveAudioStream.stream.stop(); } catch {} }
       session.close();
       if (liveSessionRef.current === session) liveSessionRef.current = null;
       try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
