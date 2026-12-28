@@ -86,7 +86,8 @@ async function persistResults(
 
 /**
  * CropID is evaluated first. WeedID is called only when CropID supplies a
- * high-confidence canonical crop key; PestID and SoilID can run independently.
+ * high-confidence canonical crop key. PestID and SoilID remain unavailable until
+ * dedicated, verified backend routes exist.
  * All persisted observations cite the exact uploaded evidence UUID.
  */
 export async function analyzeAndPersistFieldEvidence(
@@ -122,7 +123,7 @@ export async function analyzeAndPersistFieldEvidence(
   const otherResults = await runFieldIntelligence({
     ...base,
     cropKey,
-    domains: ['weed', 'pest'],
+    domains: ['weed'],
   });
 
   // WeedID's crop-conditioned API is deliberately not called without verified
