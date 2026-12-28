@@ -43,6 +43,7 @@ export const LANGUAGES: LangOption[] = [
 
 let cachedVoices: Speech.Voice[] | null = null;
 let activeServerPlayer: any = null;
+let activeServerFinish: (() => void) | null = null;
 
 export async function getVoicesOnce(): Promise<Speech.Voice[]> {
   if (cachedVoices) return cachedVoices;
@@ -70,11 +71,12 @@ export async function pickVoiceFor(ttsCode: string): Promise<string | null> {
 // Server TTS via Edge Neural voices on the backend
 // ============================================================
 async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
+  let requestTimeout: ReturnType<typeof setTimeout> | undefined;
   try {
     const s = await supabase.auth.getSession();
     const token = s.data.session?.access_token;
     const controller = new AbortController();
-    const requestTimeout = setTimeout(() => controller.abort(), 8000);
+    requestTimeout = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(API_BASE + '/tts', {
       method: 'POST',
       signal: controller.signal,
@@ -84,7 +86,7 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
       },
       body: JSON.stringify({ text: text.slice(0, 1500), language: langCode }),
     });
-    clearTimeout(requestTimeout);
+    if (requestTimeout) clearTimeout(requestTimeout);
     if (!res.ok) return false;
     const buf = await res.arrayBuffer();
     if (!buf || buf.byteLength < 500) return false;
@@ -106,10 +108,12 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
       const finish = () => {
         if (done) return;
         done = true;
+        if (activeServerFinish === finish) activeServerFinish = null;
         try { if (activeServerPlayer === player) activeServerPlayer = null; player.remove(); } catch {}
         try { FileSystem.deleteAsync(path, { idempotent: true }); } catch {}
         resolve();
       };
+      activeServerFinish = finish;
       try {
         const sub = (player as any).addListener('playbackStatusUpdate', (st: any) => {
           if (st && st.didJustFinish) { sub.remove(); finish(); }
@@ -120,6 +124,7 @@ async function tryServerTTS(text: string, langCode: string): Promise<boolean> {
     });
     return true;
   } catch (e) {
+    if (requestTimeout) clearTimeout(requestTimeout);
     return false;
   }
 }
@@ -160,7 +165,9 @@ export function speak(text: string, langCode: string, onDone?: () => void): Prom
 
 export function stopSpeaking() {
   try { Speech.stop(); } catch {}
+  try { activeServerFinish?.(); } catch {}
   try { activeServerPlayer?.stop(); activeServerPlayer?.remove(); } catch {}
+  activeServerFinish = null;
   activeServerPlayer = null;
 }
 export async function isSpeaking(): Promise<boolean> { return Speech.isSpeakingAsync(); }
