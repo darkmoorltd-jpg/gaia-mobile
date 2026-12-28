@@ -134,12 +134,12 @@ export default function FarmTwinScreen() {
             <View style={[styles.statusPill,item.interpretation==='repeated_at_station'?styles.statusGood:styles.statusOther]}>
               <Text style={styles.statusText}>{item.interpretation==='repeated_at_station'?'Repeated at same station':'Single comparable observation'}</Text>
             </View>
-            <Text style={styles.notice}>Same protocol and verified boundary signature. This is candidate recurrence, not prevalence, severity or proof of resolution.</Text>
+            <Text style={styles.notice}>Same protocol and verified boundary signature. This is candidate recurrence, not prevalence, severity or proof of resolution. Stored model identifiers are not yet immutable model-weight hashes.</Text>
           </View>
         )) : (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>No comparable station trends yet</Text>
-            <Text style={styles.muted}>GAIA requires completed inspections with a matched station, the same crop growth stage, the same verified boundary and the exact same specialist model version.</Text>
+            <Text style={styles.muted}>GAIA requires completed inspections with a matched station, the same crop growth stage, the same verified boundary and the exact same stored specialist model identifier (soil observations do not require crop stage).</Text>
             {comparisons ? <Text style={styles.muted}>Excluded records — missing stage: {comparisons.excluded.missing_growth_stage}; missing model version: {comparisons.excluded.missing_model_version}; unmatched station: {comparisons.excluded.unmatched_station_evidence}; incomplete inspection: {comparisons.excluded.incomplete_inspections}.</Text> : null}
           </View>
         )}
