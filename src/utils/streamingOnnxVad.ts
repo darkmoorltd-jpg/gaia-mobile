@@ -17,6 +17,8 @@ export interface StreamingVadManifest {
 }
 
 export interface StreamingVadBenchmark {
+  platform: string;
+  warmupFrames: number;
   framesRequested: number;
   framesCompleted: number;
   elapsedMs: number;
@@ -318,8 +320,19 @@ export class StreamingOnnxVad {
    * Run a sequential inference benchmark against caller-supplied 32 ms frames.
    * This measures runtime throughput only; it does not measure speech accuracy.
    */
-  async benchmarkFrames(frames: Float32Array[]): Promise<StreamingVadBenchmark> {
+  async benchmarkFrames(frames: Float32Array[], warmupFrames = 5): Promise<StreamingVadBenchmark> {
     if (!this.session) throw new Error(this.unavailableReason || 'VAD model is not ready');
+    if (!frames.length) throw new Error('At least one benchmark frame is required');
+    if (!Number.isInteger(warmupFrames) || warmupFrames < 0 || warmupFrames > 100) {
+      throw new Error('Warmup frame count must be an integer between 0 and 100');
+    }
+    await this.resetStream();
+    const warmupFrame = frames[0];
+    for (let index = 0; index < warmupFrames; index++) {
+      const result = await this.pushFrame(warmupFrame);
+      if (result === null) throw new Error('Neural VAD warmup frame was dropped');
+    }
+    await this.resetStream();
     const started = Date.now();
     const completedLatencies: number[] = [];
     let completed = 0;
@@ -337,6 +350,8 @@ export class StreamingOnnxVad {
       ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * fraction) - 1)]
       : null;
     return {
+      platform: Platform.OS,
+      warmupFrames,
       framesRequested: frames.length,
       framesCompleted: completed,
       elapsedMs,
