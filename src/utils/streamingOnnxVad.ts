@@ -150,11 +150,9 @@ export class StreamingOnnxVad {
   private dropped = 0;
   private latencies: number[] = [];
   private lastLatency: number | null = null;
-  private unavailableReason: string | null = 'Model artifact SHA-256 is not pinned';
+  private unavailableReason: string | null = 'Model has not been initialized';
 
   static readonly manifest = MODEL;
-
-  /** Model input contract: sr is an int64 rank-1 tensor [1] containing 16000. */
 
   /** Load the statically bundled model and verify its exact bytes before ONNX admission. */
   async initializeBundled(): Promise<void> {
@@ -170,8 +168,7 @@ export class StreamingOnnxVad {
 
   /**
    * modelUri must point to the exact locally bundled ONNX artifact.
-   * artifactSha256 must be calculated by the packaging/build pipeline over
-   * those exact bytes. This runtime fails closed until the manifest is pinned.
+   * artifactSha256 must be calculated from those exact bytes and match the pinned manifest.
    */
   async initialize(modelUri: string, artifactSha256: string): Promise<void> {
     const expected = MODEL.sha256;
@@ -303,6 +300,10 @@ export class StreamingOnnxVad {
     if (this.session) await this.session.release();
     this.session = null;
     this.resetStateNow();
+  }
+
+  isReady(): boolean {
+    return this.session !== null;
   }
 
   diagnostics(): StreamingVadDiagnostics {
