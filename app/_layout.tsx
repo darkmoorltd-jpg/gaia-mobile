@@ -185,6 +185,7 @@ function RootNavigator() {
       <Stack.Screen name="container-tracking" options={{ headerShown: false }} />
       <Stack.Screen name="farm-batches" options={{ headerShown: false }} />
       <Stack.Screen name="trace-batch" options={{ headerShown: false }} />
+      {/* Consumer QR lookup is public; product lifecycle operations remain behind auth. */}
       <Stack.Screen name="product-lifecycle" options={{ headerShown: false }} />
       <Stack.Screen name="processor-packaging" options={{ headerShown: false }} />
       <Stack.Screen name="farmer-batch-access" options={{ headerShown: false }} />
