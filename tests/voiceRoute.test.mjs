@@ -26,28 +26,28 @@ function resolvesLocalImport(fromFile, specifier) {
 
 test('Voice Agronomist route and every direct local import resolve', () => {
   assert.ok(existsSync(path.join(root, routePath)));
-  const imports = [...route.matchAll(/(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s+)?['"]([^'"]+)['"]/g)]
+  const imports = [...route.matchAll(/(?:import|export)\s+(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g)]
     .map(match => match[1]);
   const unresolved = imports.filter(specifier => !resolvesLocalImport(routePath, specifier));
   assert.deepEqual(unresolved, [], 'Unresolved Voice screen imports: ' + unresolved.join(', '));
 });
 
 test('Home Agronomist tile, tab registration and root tabs navigator point to the same route', () => {
-  assert.match(home, /router\\.push\\(['"]\\/\\(tabs\\)\\/voice['"]/);
-  assert.match(tabs, /<Tabs\\.Screen[\\s\\S]*?name="voice"/);
-  assert.match(rootLayout, /<Stack\\.Screen name="\\(tabs\\)"/);
+  assert.match(home, /router\.push\(['"]\/\(tabs\)\/voice['"]/);
+  assert.match(tabs, /<Tabs\.Screen[\s\S]*?name="voice"/);
+  assert.match(rootLayout, /<Stack\.Screen name="\(tabs\)"/);
 });
 
 test('Missing custom native audio module cannot throw during module import', () => {
-  assert.match(nativeBridge, /try\\s*\\{[\\s\\S]*?requireNativeModule<NativeGaiaAudioEngine>\\(['"]GaiaAudioEngine['"]\\)/);
+  assert.match(nativeBridge, /try\s*\{[\s\S]*?requireNativeModule<NativeGaiaAudioEngine>\(['"]GaiaAudioEngine['"]\)/);
   assert.match(nativeBridge, /Native audio module unavailable/);
   assert.match(nativeBridge, /new Proxy/);
-  assert.match(nativeBridge, /addListener: \\(\\) => \\(/);
+  assert.match(nativeBridge, /addListener: \(\) => \(/);
   assert.match(nativeBridge, /export function getGaiaAudioEngineAvailability/);
 });
 
 test('Voice screen has an error boundary with a visible retry action', () => {
-  assert.match(route, /class VoiceErrorBoundary extends React\\.Component/);
+  assert.match(route, /class VoiceErrorBoundary extends React\.Component/);
   assert.match(route, /TRY AGAIN/);
-  assert.match(route, /this\\.state\\.error\\.message/);
+  assert.match(route, /this\.state\.error\.message/);
 });
