@@ -138,18 +138,19 @@ export default function ResearchEvaluationCentre() {
       </View>)}
     </View>}
 
-    <View style={styles.card}>
+    {snapshot?.role!=='research_admin'&&<View style={styles.card}>
       <Text style={styles.heading}>Create benchmark set</Text>
       <TextInput value={setName} onChangeText={setSetName} placeholder="Benchmark name" placeholderTextColor={palette.textMuted} style={styles.input}/>
       <TextInput value={setDescription} onChangeText={setSetDescription} placeholder="Purpose, scope and inclusion criteria (20+ chars)" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
       <Text style={styles.label}>Domain</Text>
       <View style={styles.chips}>{DOMAINS.filter(d=>snapshot?.domains?.includes(d)).map(d=><Pressable key={d} onPress={()=>setDomain(d)} style={[styles.chip,domain===d&&styles.chipActive]}><Text style={styles.chipText}>{d}</Text></Pressable>)}</View>
       <Pressable disabled={busy} onPress={createSet} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Create draft benchmark</Text>}</Pressable>
-    </View>
+    </View>}
     <View style={styles.card}>
       <Text style={styles.heading}>Gold-standard cases</Text>
       {sets.length===0?<Text style={styles.muted}>No benchmark sets yet. Create one above. Gold cases require verified, released scientific chunks.</Text>:sets.map((s:any)=><Pressable key={s.id} onPress={()=>{setSelectedSet(s.id);setDomain(s.domain);}} style={[styles.setRow,selectedSet===s.id&&styles.selected]}><View style={{flex:1}}><Text style={styles.setName}>{s.name}</Text><Text style={styles.muted}>{s.domain} · {s.approved_cases} approved · {s.status}</Text></View><Text style={styles.muted}>{selectedSet===s.id?'SELECTED':'OPEN'}</Text></Pressable>)}
-      {snapshot?.role==='research_admin'&&selected?.status==='draft'&&selected.approved_cases>=10&&<Pressable disabled={busy} onPress={()=>activateSet(selected.id)} style={styles.button}><Text style={styles.buttonText}>Activate independently reviewed benchmark</Text></Pressable>}\n      {selected?.status==='active'&&<Pressable disabled={busy} onPress={runEvaluation} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Run live retrieval evaluation ({selected.approved_cases} approved cases)</Text>}</Pressable>}
+      {snapshot?.role==='research_admin'&&selected?.status==='draft'&&selected.approved_cases>=10&&<Pressable disabled={busy} onPress={()=>activateSet(selected.id)} style={styles.button}><Text style={styles.buttonText}>Activate independently reviewed benchmark</Text></Pressable>}
+      {selected?.status==='active'&&<Pressable disabled={busy} onPress={runEvaluation} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Run live retrieval evaluation ({selected.approved_cases} approved cases)</Text>}</Pressable>}
       {snapshot?.role!=='research_admin'&&selected&&<><Text style={styles.label}>Add case to {selected.name}</Text>
         <TextInput value={query} onChangeText={setQuery} placeholder="Scientific question / query" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
         <TextInput value={contextTerms} onChangeText={setContextTerms} placeholder="Context terms (comma separated)" placeholderTextColor={palette.textMuted} style={styles.input}/>
