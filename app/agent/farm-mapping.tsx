@@ -128,6 +128,7 @@ export default function FarmMapping() {
   const [mode, setMode] = useState<Mode>('manual');
   const [walkRunning, setWalkRunning] = useState(false);
   const [boundaryLocked, setBoundaryLocked] = useState(false);
+  const [serverBoundaryStatus, setServerBoundaryStatus] = useState<string>('not_submitted');
   const [boundaryVisible, setBoundaryVisible] = useState(true);
   const [removeMode, setRemoveMode] = useState(false);
   const lastWalkRef = useRef<P | null>(null);
@@ -178,6 +179,9 @@ export default function FarmMapping() {
       const latest = Array.isArray(events) ? events[0] : null;
       let intent: FarmEvidenceArgs | null = null;
       if (rawIntent) { try { intent = JSON.parse(rawIntent) as FarmEvidenceArgs; } catch { /* preserve malformed intent */ } }
+      setServerBoundaryStatus(farm.boundary_status || 'not_submitted');
+      if (farm.boundary_status === 'approved') setBoundaryLocked(true);
+      else if (serverBoundaryStatus === 'approved') setBoundaryLocked(false);
       const polygonSaved = !!farm.polygon_geojson;
       let label = 'Boundary not submitted';
       let detail = polygonSaved ? 'Polygon is saved, but no server-accepted GPS evidence event is visible.' : 'No saved polygon or accepted GPS evidence is visible.';
@@ -204,7 +208,7 @@ export default function FarmMapping() {
     } catch (error: any) {
       setEvidenceReconciliation({ loading: false, label: 'Evidence state unavailable', detail: String(error?.message || error || 'Could not reconcile farm evidence.'), checkedAt: new Date().toISOString() });
     }
-  }, [params.farmId, user?.id]);
+  }, [params.farmId, user?.id, serverBoundaryStatus]);
 
   // ─── UI state ───
   const [satOpen, setSatOpen] = useState(false);
@@ -277,11 +281,17 @@ export default function FarmMapping() {
       try {
         if (params.farmId) {
           const { data } = await supabase.from('farmer_farms')
-            .select('polygon_geojson').eq('id', params.farmId).maybeSingle();
-          if (data?.polygon_geojson) {
+            .select('polygon_geojson,boundary_status').eq('id', params.farmId).maybeSingle();
+          if (data) {
+            setServerBoundaryStatus(data.boundary_status || 'not_submitted');
+            if (data.boundary_status === 'approved') setBoundaryLocked(true);
             const parsed = parseBoundary(data.polygon_geojson);
             if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
           }
+          /* if (data?.polygon_geojson) {
+            const parsed = parseBoundary(data.polygon_geojson);
+            if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
+          } */
         } else {
           const { data } = await supabase.rpc('get_farm_polygon', { p_farmer_id: params.farmerId });
           if (data?.geojson) {
@@ -499,6 +509,10 @@ export default function FarmMapping() {
 
   const doSave = async () => {
     if (!params.farmerId) return;
+    if (serverBoundaryStatus === 'approved') {
+      Alert.alert('Approved boundary locked', 'Only Ministry administrators can invalidate an approved boundary before geometry changes.');
+      return;
+    }
     setSaving(true); setSyncStatus('syncing');
     try {
       const geojson = toGeoJSON(points);
@@ -903,7 +917,7 @@ export default function FarmMapping() {
                   <ActionBtn icon="🔗" label="Close boundary" onPress={closePolygon} disabled={points.length < 3 || boundaryLocked} styles={styles} />
                   <ActionBtn icon="🗑️" label="Clear boundary" onPress={clearAll} disabled={!points.length || boundaryLocked} styles={styles} danger />
                   <ActionBtn icon="💾" label="Save draft" onPress={saveDraft} disabled={!points.length} styles={styles} />
-                  <ActionBtn icon={boundaryLocked ? '🔓' : '🔒'} label={boundaryLocked ? 'Unlock' : 'Lock'} onPress={() => setBoundaryLocked(l => !l)} active={boundaryLocked} styles={styles} />
+                  <ActionBtn icon={boundaryLocked ? '🔓' : '🔒'} label={boundaryLocked ? 'Unlock' : 'Lock'} onPress={() => setBoundaryLocked(l => !l)} active={boundaryLocked} disabled={serverBoundaryStatus === 'approved'} styles={styles} />
                 </View>
               ) : null}
               {sheetTab === 'gps' ? (
@@ -961,11 +975,11 @@ export default function FarmMapping() {
             if (r.errors.length > 0) return Alert.alert('Cannot save', r.errors.join('\n'));
             setVerifyOpen(true);
           }}
-          disabled={saving || points.length < 3 || boundaryLocked}
-          style={[styles.saveCta, (saving || points.length < 3 || boundaryLocked) && { opacity: 0.5 }]}>
+          disabled={saving || points.length < 3 || boundaryLocked || serverBoundaryStatus === 'approved'}
+          style={[styles.saveCta, (saving || points.length < 3 || boundaryLocked || serverBoundaryStatus === 'approved') && { opacity: 0.5 }]}>
           {saving ? <ActivityIndicator color="#000" /> :
             <Text style={styles.saveCtaTxt}>
-              {boundaryLocked ? '🔒 BOUNDARY LOCKED' :
+              {serverBoundaryStatus === 'approved' || boundaryLocked ? '🔒 BOUNDARY LOCKED' :
                points.length < 3 ? `ADD ${3 - points.length} MORE POINT${3 - points.length > 1 ? 'S' : ''}` :
                `SAVE FARM BOUNDARY (${area.toFixed(2)} ha)`}
             </Text>}
