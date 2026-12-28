@@ -56,6 +56,7 @@ export default function VadLoopbackScreen() {
     if(!fixture||busy)return;
     setBusy(true);setSummary('');setReportUri(null);
     const timeline:LoopbackCaptureEvent[]=[];
+    const playbackTimeline:Array<{sampleStart:number;sampleEnd:number;monotonicNs:number}> = [];
     const probabilities:number[]=[];
     const pcmBuffer:number[]=[];
     let resampler:StreamingLinearResampler|null=null;
@@ -87,12 +88,18 @@ export default function VadLoopbackScreen() {
     try{
       await vad.initializeBundled();
       await vad.resetStream();
+      const capabilities=await GaiaAudioEngine.getCapabilities();
       const started=await GaiaAudioEngine.startCapture(16000);
       const rate=Number(started.sampleRate||16000);
       setStatus(`Live microphone active at ${rate} Hz. Starting speaker fixture without stopping capture…`);
       await GaiaAudioEngine.startPlayback(16000);
       for(let offset=0;offset+1024<=fixture.pcm.length;offset+=1024){
-        await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
+        const playbackAck=await GaiaAudioEngine.writePlaybackFrame(fromByteArray(fixture.pcm.slice(offset,offset+1024)));
+        const sampleStart=Number(playbackAck.playbackSampleStart);
+        const sampleEnd=Number(playbackAck.playbackSampleEnd);
+        const monotonicNs=Number(playbackAck.monotonicNs);
+        if(![sampleStart,sampleEnd,monotonicNs].every(Number.isFinite)||sampleEnd<=sampleStart)throw new Error('Invalid native playback reference timeline');
+        playbackTimeline.push({sampleStart,sampleEnd,monotonicNs});
         // AVAudioPlayerNode scheduling is asynchronous; pace iOS writes to fixture time.
         if(Platform.OS==='ios')await wait(32);
       }
@@ -110,7 +117,9 @@ export default function VadLoopbackScreen() {
       const sorted=[...probabilities].sort((a,b)=>a-b);
       const p95=sorted[Math.min(sorted.length-1,Math.floor(sorted.length*0.95))];
       const report=[
-        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,playbackReferenceBlocks:playbackTimeline.length,playbackReferenceSamples:playbackTimeline.reduce((sum,item)=>sum+(item.sampleEnd-item.sampleStart),0),captureStartMetadata:started,audioCapabilities:capabilities,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
+        ...playbackTimeline.map((item,index)=>JSON.stringify({type:'playback_reference',blockId:index,...item})),
+        ...timeline.map(item=>JSON.stringify({type:'capture_timeline',...item})),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
       ].join('\n')+'\n';
       if(!FileSystem.cacheDirectory)throw new Error('Device cache directory unavailable');
