@@ -1,0 +1,2368 @@
+{
+  "schema": "gaia-migration-provenance-manifest/v1",
+  "captured_at": "2026-12-28",
+  "repository": "darkmoorltd-jpg/gaia-mobile",
+  "branch": "main",
+  "production_project_ref": "pxvtvuwlpzwlkdoxjrep",
+  "production_ledger_entries": 294,
+  "main_sql_files": 175,
+  "counts": {
+    "no_name_match_in_main": 143,
+    "name_match_version_mismatch_in_main": 40,
+    "exact_version_and_name_in_main": 111
+  },
+  "entries": [
+    {
+      "ledger_version": "20261226102205",
+      "ledger_name": "gaia_veterinary_aquaculture_foundation_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226102336",
+      "ledger_name": "gaia_vet_aqua_enable_rls_all_tables",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226103632",
+      "ledger_name": "gaia_ddx_v2_core_water_alerts_history",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104031",
+      "ledger_name": "gaia_diagnostic_validation_framework_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104054",
+      "ledger_name": "gaia_ddx_validation_unit_and_metrics_fix",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104349",
+      "ledger_name": "gaia_scientific_knowledge_seed_core_pending_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104409",
+      "ledger_name": "gaia_scientific_evidence_links_pathogens_tests_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104824",
+      "ledger_name": "gaia_ddx_input_normalization_and_escalation_v31",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104856",
+      "ledger_name": "gaia_fix_diagnostic_normalizer_null_and_units",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104925",
+      "ledger_name": "gaia_aquaculture_water_quality_source_reconciliation_v2",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226104947",
+      "ledger_name": "gaia_diagnostic_contract_tests_and_risk_flags_v31",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105005",
+      "ledger_name": "gaia_diagnostic_conflict_normalization_and_contract_fix",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105014",
+      "ledger_name": "gaia_fix_input_conflict_normalizer_aliases",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105041",
+      "ledger_name": "gaia_isolated_vet_aqua_reasoning_smoke_test",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105051",
+      "ledger_name": "gaia_fix_veterinary_differential_v3_array_operator_bug",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105110",
+      "ledger_name": "gaia_reportable_aquatic_disease_escalation_v32",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105119",
+      "ledger_name": "gaia_expand_isolated_tests_to_reportable_escalation",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105131",
+      "ledger_name": "gaia_tighten_veterinary_reportable_status_logic",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105140",
+      "ledger_name": "gaia_water_quality_evidence_source_linking",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105157",
+      "ledger_name": "gaia_water_screen_life_stage_and_reference_conflicts",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105216",
+      "ledger_name": "gaia_fix_water_screen_decimal_measurements",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105232",
+      "ledger_name": "gaia_seed_source_backed_clinical_benchmark_proposals",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105236",
+      "ledger_name": "gaia_update_contract_suite_engine_version",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105254",
+      "ledger_name": "gaia_lock_internal_diagnostic_rpc_permissions",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105624",
+      "ledger_name": "gaia_scientific_review_validation_workflow",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105630",
+      "ledger_name": "gaia_scientific_reviewer_onboarding",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105641",
+      "ledger_name": "gaia_review_submission_target_and_auth_fix",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226105653",
+      "ledger_name": "gaia_review_secure_rpc_and_benchmark_adjudication",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261226114153",
+      "ledger_name": "gaia_domain_vision_storage",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227062216",
+      "ledger_name": "gaia_universal_taxonomy_identity_registry",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227062224",
+      "ledger_name": "seed_gaia_weed_taxa_registry",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227062609",
+      "ledger_name": "gaia_universal_identity_stage1_architecture",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227062922",
+      "ledger_name": "gaia_animalid_breed_ingestion_pipeline",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227063717",
+      "ledger_name": "gaia_animalid_stage5_veterinary_knowledge_schema",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227064346",
+      "ledger_name": "gaia_vet_stage7_verified_review_workflow",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227085820",
+      "ledger_name": "farmer_identity_uniqueness_and_verified_nin",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227085835",
+      "ledger_name": "farmer_nin_server_verification_proofs",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227090600",
+      "ledger_name": "require_bvn_for_farmer_registration",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227092156",
+      "ledger_name": "sync_farmer_verification_farm_data",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227092225",
+      "ledger_name": "fix_farmer_farm_data_array_casts",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227092925",
+      "ledger_name": "farmer_consent_bvn_and_storage_security",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093133",
+      "ledger_name": "hash_and_enforce_full_consent_documents",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093302",
+      "ledger_name": "sensitive_data_consent_and_identity_audit",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093325",
+      "ledger_name": "separate_primary_and_sensitive_consent_audit",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093352",
+      "ledger_name": "enforce_cross_table_farmer_identity_uniqueness",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093444",
+      "ledger_name": "normalize_ng_phone_identity_claims",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093456",
+      "ledger_name": "farmer_consent_withdrawal_and_audit_status",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093617",
+      "ledger_name": "record_farmer_self_withdrawal_actor",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093755",
+      "ledger_name": "restrict_farmer_and_admin_rpc_execution",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093822",
+      "ledger_name": "remove_anon_access_to_admin_agent_rpc_and_pii_views",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093856",
+      "ledger_name": "consume_bvn_proof_after_registry_insert",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227093915",
+      "ledger_name": "consume_nin_proof_after_registry_insert",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227094016",
+      "ledger_name": "separate_notice_acknowledgement_from_explicit_consent",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227094347",
+      "ledger_name": "close_anon_farmer_data_rpc_access",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227094359",
+      "ledger_name": "mask_ministry_farmer_identity_and_bank_details",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227094603",
+      "ledger_name": "restrict_farm_polygon_history_access",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227094815",
+      "ledger_name": "restrict_staged_farmer_preview_to_authenticated_agents",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227095455",
+      "ledger_name": "erase_optional_sensitive_fields_on_consent_withdrawal",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227095739",
+      "ledger_name": "revoke_direct_execution_of_agent_wallet_trigger",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227095801",
+      "ledger_name": "count_privacy_notice_acknowledgements_in_ndfr_metrics",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227095913",
+      "ledger_name": "restrict_admin_stats_rpc_to_authenticated_users",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227103251",
+      "ledger_name": "mask_nin_bvn_in_admin_farmer_review",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227121009",
+      "ledger_name": "darkmoorai_bioid_secure_foundation",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227121524",
+      "ledger_name": "bioid_liveness_session_protocol",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227121708",
+      "ledger_name": "bioid_liveness_create_rpc",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227121851",
+      "ledger_name": "bioid_liveness_session_access",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227122953",
+      "ledger_name": "bioid_atomic_attempts_and_session_throttle",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227123206",
+      "ledger_name": "bioid_consume_capture_attempt",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227123610",
+      "ledger_name": "bioid_capture_digest_replay_guard",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227125738",
+      "ledger_name": "bioid_live_frame_receipts",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227131957",
+      "ledger_name": "bioid_encrypted_temporal_observations",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227132143",
+      "ledger_name": "bioid_observation_retention_purge",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227134310",
+      "ledger_name": "bioid_temporal_challenge_completion",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227134416",
+      "ledger_name": "bioid_temporal_finalize_challenge_binding",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227135634",
+      "ledger_name": "bioid_android_play_integrity_attestation",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227135738",
+      "ledger_name": "bioid_android_attestation_strict_licensing",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227141116",
+      "ledger_name": "gaia_farm_boundary_overlap_guard",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261227193000_gaia_farm_boundary_overlap_guard.sql",
+      "candidate_git_blob_sha": "3883d2a53061242089e5a484417662bb474f1b98",
+      "candidate_filename_version": "20261227193000"
+    },
+    {
+      "ledger_version": "20261227141249",
+      "ledger_name": "gaia_farm_boundary_guard_all_write_paths",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261227194000_gaia_farm_boundary_guard_all_write_paths.sql",
+      "candidate_git_blob_sha": "e8fa7e3ba41f1557cc40212f44345d50ec035689",
+      "candidate_filename_version": "20261227194000"
+    },
+    {
+      "ledger_version": "20261227142454",
+      "ledger_name": "agent_dashboard_realtime",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261227200000_agent_dashboard_realtime.sql",
+      "candidate_git_blob_sha": "4dc86100f3610b71e43796869a672d2bddfde976",
+      "candidate_filename_version": "20261227200000"
+    },
+    {
+      "ledger_version": "20261227142630",
+      "ledger_name": "agent_dashboard_wallet_realtime",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227142745",
+      "ledger_name": "20261227201000_wallet_transactions_realtime",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227142822",
+      "ledger_name": "20261227202000_agent_dashboard_realtime_security",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227143250",
+      "ledger_name": "20261227203000_agent_wallet_refund_canonical",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227150644",
+      "ledger_name": "dr_vinc_family_invite_hardening_20261227",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227150655",
+      "ledger_name": "fix_family_link_attempt_tracking_20261227",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227150731",
+      "ledger_name": "family_link_rate_limit_concurrency_hardening_20261227",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227150811",
+      "ledger_name": "handle_family_code_collision_20261227",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227153108",
+      "ledger_name": "dr_vinc_clinical_safety_escalation_engine",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227153158",
+      "ledger_name": "dr_vinc_clinician_patient_scope",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227153220",
+      "ledger_name": "dr_vinc_threshold_two_person_approval_audit",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227154907",
+      "ledger_name": "dr_vinc_staff_access_management_audit",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227160145",
+      "ledger_name": "dr_vinc_clinical_care_plan_workflow",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227161422",
+      "ledger_name": "dr_vinc_patient_adherence_engine",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227161528",
+      "ledger_name": "dr_vinc_adherence_atomic_audit",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227161612",
+      "ledger_name": "dr_vinc_stop_adherence_on_plan_close",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227161729",
+      "ledger_name": "dr_vinc_bound_recurring_adherence_tasks",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227170530",
+      "ledger_name": "agent_farm_map_points",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227180805",
+      "ledger_name": "marketplace_checkout_financial_integrity_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227180916",
+      "ledger_name": "marketplace_financial_integrity_edge_fixes_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227181048",
+      "ledger_name": "marketplace_commerce_rpc_execute_hardening_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227181215",
+      "ledger_name": "marketplace_multi_seller_delivery_pricing_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227181256",
+      "ledger_name": "marketplace_seller_tier_commission_and_escrow_balance_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227181546",
+      "ledger_name": "marketplace_shipping_id_and_rpc_acl_hardening_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227182149",
+      "ledger_name": "organic_market_disputes_and_atomic_escrow_payout_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227182210",
+      "ledger_name": "marketplace_bigint_dispute_id_and_domain_separation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227182210_marketplace_bigint_dispute_id_and_domain_separation_v1.sql",
+      "candidate_git_blob_sha": "593a30fb233dd4f7e7c8f11df34392a0b6511a24",
+      "candidate_filename_version": "20261227182210"
+    },
+    {
+      "ledger_version": "20261227183551",
+      "ledger_name": "marketplace_dispute_resolution_double_entry_wallet_safe_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227183551_marketplace_dispute_resolution_double_entry_wallet_safe_v1.sql",
+      "candidate_git_blob_sha": "5ca93c50b03ce3fc05cfe16abc4b6ab4c8c6892a",
+      "candidate_filename_version": "20261227183551"
+    },
+    {
+      "ledger_version": "20261227183650",
+      "ledger_name": "marketplace_dispute_required_legacy_columns_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227183650_marketplace_dispute_required_legacy_columns_fix_v1.sql",
+      "candidate_git_blob_sha": "593a30fb233dd4f7e7c8f11df34392a0b6511a24",
+      "candidate_filename_version": "20261227183650"
+    },
+    {
+      "ledger_version": "20261227185033",
+      "ledger_name": "20261227195000_marketplace_seller_buyer_realtime_publication_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227185405",
+      "ledger_name": "20261227195500_marketplace_seller_operations_order_timeline_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227185414",
+      "ledger_name": "20261227195600_marketplace_acceptance_status_semantics_fix_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227185440",
+      "ledger_name": "20261227195700_marketplace_order_timeline_lifecycle_events_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227185510",
+      "ledger_name": "20261227195800_marketplace_ship_after_acceptance_fix_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227185620",
+      "ledger_name": "marketplace_seller_acceptance_buyer_notification_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227185620_marketplace_seller_acceptance_buyer_notification_v1.sql",
+      "candidate_git_blob_sha": "a7c2773927e558f90d96497702ca7960b5550605",
+      "candidate_filename_version": "20261227185620"
+    },
+    {
+      "ledger_version": "20261227185703",
+      "ledger_name": "marketplace_delivery_proof_private_storage_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227185703_marketplace_delivery_proof_private_storage_v1.sql",
+      "candidate_git_blob_sha": "a43d45fd5d6ae72e759d43299210779c5ad48346",
+      "candidate_filename_version": "20261227185703"
+    },
+    {
+      "ledger_version": "20261227185719",
+      "ledger_name": "marketplace_delivery_proof_storage_policy_cast_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227185719_marketplace_delivery_proof_storage_policy_cast_guard_v1.sql",
+      "candidate_git_blob_sha": "f93d265552fca71da94709d24f1d9e2528d00bcc",
+      "candidate_filename_version": "20261227185719"
+    },
+    {
+      "ledger_version": "20261227190216",
+      "ledger_name": "marketplace_seller_intelligence_verified_reviews_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190216_marketplace_seller_intelligence_verified_reviews_v1.sql",
+      "candidate_git_blob_sha": "4c37726e5077feb3650ea67212b97604014b9423",
+      "candidate_filename_version": "20261227190216"
+    },
+    {
+      "ledger_version": "20261227190324",
+      "ledger_name": "marketplace_seller_intelligence_empty_sample_rate_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190324_marketplace_seller_intelligence_empty_sample_rate_fix_v1.sql",
+      "candidate_git_blob_sha": "dee13607d3ee0561a9ac34eb8559867d072d8dd3",
+      "candidate_filename_version": "20261227190324"
+    },
+    {
+      "ledger_version": "20261227190457",
+      "ledger_name": "marketplace_seller_rejection_refund_and_late_escalation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190457_marketplace_seller_rejection_refund_and_late_escalation_v1.sql",
+      "candidate_git_blob_sha": "920b5d6dc97c3f7f82cb9037422f280cee9fdd3d",
+      "candidate_filename_version": "20261227190457"
+    },
+    {
+      "ledger_version": "20261227190542",
+      "ledger_name": "marketplace_overdue_shipment_escalation_cron_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190542_marketplace_overdue_shipment_escalation_cron_v1.sql",
+      "candidate_git_blob_sha": "8a2520023deef740d4732153636ba3a6b37b7bd7",
+      "candidate_filename_version": "20261227190542"
+    },
+    {
+      "ledger_version": "20261227190755",
+      "ledger_name": "marketplace_ministry_command_centre_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190755_marketplace_ministry_command_centre_v1.sql",
+      "candidate_git_blob_sha": "484af44e359693dd1d8fc6509bc9478756a63eac",
+      "candidate_filename_version": "20261227190755"
+    },
+    {
+      "ledger_version": "20261227190903",
+      "ledger_name": "marketplace_ministry_intelligence_accuracy_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190903_marketplace_ministry_intelligence_accuracy_fix_v1.sql",
+      "candidate_git_blob_sha": "25568914c0fc85ac96a650cd9aa23f955fe27b06",
+      "candidate_filename_version": "20261227190903"
+    },
+    {
+      "ledger_version": "20261227190917",
+      "ledger_name": "marketplace_ministry_realtime_sources_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227190917_marketplace_ministry_realtime_sources_v1.sql",
+      "candidate_git_blob_sha": "b96288bcb9f0fff691adc6305d0a1a4d60488953",
+      "candidate_filename_version": "20261227190917"
+    },
+    {
+      "ledger_version": "20261227191010",
+      "ledger_name": "marketplace_ministry_platform_fee_reporting_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227191010_marketplace_ministry_platform_fee_reporting_fix_v1.sql",
+      "candidate_git_blob_sha": "261d7b9c79186ec7f927909cf39c46b76e69f909",
+      "candidate_filename_version": "20261227191010"
+    },
+    {
+      "ledger_version": "20261227193204",
+      "ledger_name": "marketplace_national_geospatial_intelligence_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227193204_marketplace_national_geospatial_intelligence_v1.sql",
+      "candidate_git_blob_sha": "ad296347519a61fbb2ffc811193a9a6616f9ca75",
+      "candidate_filename_version": "20261227193204"
+    },
+    {
+      "ledger_version": "20261227193333",
+      "ledger_name": "marketplace_national_geospatial_invoker_hardening_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227193333_marketplace_national_geospatial_invoker_hardening_v1.sql",
+      "candidate_git_blob_sha": "fae499ee51c649832b571b7c85ddf5e8f6ab8895",
+      "candidate_filename_version": "20261227193333"
+    },
+    {
+      "ledger_version": "20261227193814",
+      "ledger_name": "gaia_agent_ministry_farm_boundary_verification_pipeline_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227193814_gaia_agent_ministry_farm_boundary_verification_pipeline_v1.sql",
+      "candidate_git_blob_sha": "8408e9ec491378c12b247bb253a408d16a929e19",
+      "candidate_filename_version": "20261227193814"
+    },
+    {
+      "ledger_version": "20261227193903",
+      "ledger_name": "gaia_farm_boundary_pipeline_postgis_and_state_guard_fix",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227193903_gaia_farm_boundary_pipeline_postgis_and_state_guard_fix.sql",
+      "candidate_git_blob_sha": "7570a74d212bf4896549a0be97fb488948765218",
+      "candidate_filename_version": "20261227193903"
+    },
+    {
+      "ledger_version": "20261227194134",
+      "ledger_name": "gaia_ministry_farm_boundary_review_queue_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194134_gaia_ministry_farm_boundary_review_queue_v1.sql",
+      "candidate_git_blob_sha": "199d5c6aec8554bd42f7638e88e48f395c061645",
+      "candidate_filename_version": "20261227194134"
+    },
+    {
+      "ledger_version": "20261227194248",
+      "ledger_name": "marketplace_geo_map_all_approved_farms_realtime_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194248_marketplace_geo_map_all_approved_farms_realtime_v1.sql",
+      "candidate_git_blob_sha": "41a71be7ebba09e09ba06ce8ed1e50f0ba442b01",
+      "candidate_filename_version": "20261227194248"
+    },
+    {
+      "ledger_version": "20261227194439",
+      "ledger_name": "gaia_farm_boundary_rpc_private_definer_wrappers_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194439_gaia_farm_boundary_rpc_private_definer_wrappers_v1.sql",
+      "candidate_git_blob_sha": "c6b9ec4bd05bbbe527497ae0f25ab904fed7ac06",
+      "candidate_filename_version": "20261227194439"
+    },
+    {
+      "ledger_version": "20261227194540",
+      "ledger_name": "gaia_invalidate_approved_boundary_on_geometry_change_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194540_gaia_invalidate_approved_boundary_on_geometry_change_v1.sql",
+      "candidate_git_blob_sha": "3a5ad65bc1615aedc040f1768553e0aedb7dec63",
+      "candidate_filename_version": "20261227194540"
+    },
+    {
+      "ledger_version": "20261227194616",
+      "ledger_name": "gaia_boundary_geometry_change_force_resubmission_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194616_gaia_boundary_geometry_change_force_resubmission_v1.sql",
+      "candidate_git_blob_sha": "9c28024b7359f8be7113b861cda26c9ce00f66c0",
+      "candidate_filename_version": "20261227194616"
+    },
+    {
+      "ledger_version": "20261227194654",
+      "ledger_name": "agent_farm_boundary_review_status_visibility_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227194654_agent_farm_boundary_review_status_visibility_v1.sql",
+      "candidate_git_blob_sha": "566b52d1e721971b72812a386219328a7888a2f1",
+      "candidate_filename_version": "20261227194654"
+    },
+    {
+      "ledger_version": "20261227201149",
+      "ledger_name": "marketplace_checkout_concurrent_idempotency_guard",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227201149_marketplace_checkout_concurrent_idempotency_guard.sql",
+      "candidate_git_blob_sha": "bad6edd4201f409c138fc672b2704771538d3957",
+      "candidate_filename_version": "20261227201149"
+    },
+    {
+      "ledger_version": "20261227210836",
+      "ledger_name": "gaia_agricultural_data_intelligence_foundation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227210836_gaia_agricultural_data_intelligence_foundation_v1.sql",
+      "candidate_git_blob_sha": "c9061570b4361a497ca3d7485c9706e4e18fadc9",
+      "candidate_filename_version": "20261227210836"
+    },
+    {
+      "ledger_version": "20261227212135",
+      "ledger_name": "20261227222000_gaia_agricultural_data_quality_curation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227212135_20261227222000_gaia_agricultural_data_quality_curation_v1.sql",
+      "candidate_git_blob_sha": "d9f6e6bfa47fc9871c4af060b044c8d735de2a03",
+      "candidate_filename_version": "20261227212135"
+    },
+    {
+      "ledger_version": "20261227212226",
+      "ledger_name": "20261227223000_gaia_curation_function_search_path_hardening",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227212226_20261227223000_gaia_curation_function_search_path_hardening.sql",
+      "candidate_git_blob_sha": "20588799bf8deffeb80b9452c2284f7f773b5029",
+      "candidate_filename_version": "20261227212226"
+    },
+    {
+      "ledger_version": "20261227212358",
+      "ledger_name": "gaia_quality_flags_require_review",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227212358_gaia_quality_flags_require_review.sql",
+      "candidate_git_blob_sha": "088ebeea43d6a91e4d0a66a36f20dcce67dff79d",
+      "candidate_filename_version": "20261227212358"
+    },
+    {
+      "ledger_version": "20261227212639",
+      "ledger_name": "gaia_curation_worker_rpc_gateway",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227212639_gaia_curation_worker_rpc_gateway.sql",
+      "candidate_git_blob_sha": "b336de6155eeb130fe39c00f87b6a2705078871a",
+      "candidate_filename_version": "20261227212639"
+    },
+    {
+      "ledger_version": "20261227212933",
+      "ledger_name": "gaia_research_dataset_management_centre_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227212933_gaia_research_dataset_management_centre_v1.sql",
+      "candidate_git_blob_sha": "19c6b2bf35bce4f97c4d34183dbe26498906fab9",
+      "candidate_filename_version": "20261227212933"
+    },
+    {
+      "ledger_version": "20261227213136",
+      "ledger_name": "gaia_expert_researcher_workspace_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227213136_gaia_expert_researcher_workspace_v1.sql",
+      "candidate_git_blob_sha": "d47e3a97d3f76d5e1419a9cf1eb6ea38f0d7d427",
+      "candidate_filename_version": "20261227213136"
+    },
+    {
+      "ledger_version": "20261227213337",
+      "ledger_name": "20261227213500_gaia_scientific_evidence_adjudication_engine_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227213419",
+      "ledger_name": "20261227213600_gaia_adjudication_independence_evidence_hardening_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227213559",
+      "ledger_name": "20261227214000_gaia_research_command_centre_snapshot_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227213739",
+      "ledger_name": "20261227213800_gaia_research_command_centre_completed_reviews_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227213824",
+      "ledger_name": "20261227213900_gaia_research_snapshot_limit_guard_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227213915",
+      "ledger_name": "20261227213945_gaia_adjudication_fk_indexes_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227214120",
+      "ledger_name": "20261227214100_gaia_research_evidence_vault_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261227214405",
+      "ledger_name": "gaia_research_claim_extraction_evidence_mapping_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227214405_gaia_research_claim_extraction_evidence_mapping_v1.sql",
+      "candidate_git_blob_sha": "c028f9c4c2336bbdb0ead6d8e5b9b528503f754c",
+      "candidate_filename_version": "20261227214405"
+    },
+    {
+      "ledger_version": "20261227214454",
+      "ledger_name": "gaia_claim_provenance_review_hardening_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227214454_gaia_claim_provenance_review_hardening_v1.sql",
+      "candidate_git_blob_sha": "dfd040cdf734cc5c8aa0b955ff50727cf49e0804",
+      "candidate_filename_version": "20261227214454"
+    },
+    {
+      "ledger_version": "20261227214628",
+      "ledger_name": "gaia_literature_extraction_jobs_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227214628_gaia_literature_extraction_jobs_v1.sql",
+      "candidate_git_blob_sha": "ceb7daa9d3d5cf4bb122dfe35c7dd939bde0312a",
+      "candidate_filename_version": "20261227214628"
+    },
+    {
+      "ledger_version": "20261227214723",
+      "ledger_name": "gaia_literature_worker_source_lease_hardening_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227214723_gaia_literature_worker_source_lease_hardening_v1.sql",
+      "candidate_git_blob_sha": "037276c56168f183ef4fb675eeaf6df15637bc5e",
+      "candidate_filename_version": "20261227214723"
+    },
+    {
+      "ledger_version": "20261227214729",
+      "ledger_name": "gaia_literature_worker_queue_cancellation_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261227214729_gaia_literature_worker_queue_cancellation_guard_v1.sql",
+      "candidate_git_blob_sha": "14b04e7533e15df44e8a2a8508636b3aa592b85f",
+      "candidate_filename_version": "20261227214729"
+    },
+    {
+      "ledger_version": "20261228033327",
+      "ledger_name": "gaia_scientific_knowledge_synthesis_engine_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228033327_gaia_scientific_knowledge_synthesis_engine_v1.sql",
+      "candidate_git_blob_sha": "85a763f96b5b7caeff7f76f831b44b1a7c7ff7c0",
+      "candidate_filename_version": "20261228033327"
+    },
+    {
+      "ledger_version": "20261228033423",
+      "ledger_name": "gaia_synthesis_report_detail_and_version_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228033423_gaia_synthesis_report_detail_and_version_guard_v1.sql",
+      "candidate_git_blob_sha": "3971cfd3276818e0588fb189e230de08ab153565",
+      "candidate_filename_version": "20261228033423"
+    },
+    {
+      "ledger_version": "20261228033625",
+      "ledger_name": "gaia_evidence_intelligence_comparison_candidates_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228033625_gaia_evidence_intelligence_comparison_candidates_v1.sql",
+      "candidate_git_blob_sha": "7268d2736b1cb1fd1873d085b59755d6fb2a26a4",
+      "candidate_filename_version": "20261228033625"
+    },
+    {
+      "ledger_version": "20261228033712",
+      "ledger_name": "gaia_comparison_candidate_trigram_index_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228033712_gaia_comparison_candidate_trigram_index_v1.sql",
+      "candidate_git_blob_sha": "5638be0359a9541695ca997335d081b3837447be",
+      "candidate_filename_version": "20261228033712"
+    },
+    {
+      "ledger_version": "20261228033923",
+      "ledger_name": "gaia_semantic_evidence_reasoning_engine_v2",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228033923_gaia_semantic_evidence_reasoning_engine_v2.sql",
+      "candidate_git_blob_sha": "139c82e41a7c1015fa004ab37f264c5b88c56230",
+      "candidate_filename_version": "20261228033923"
+    },
+    {
+      "ledger_version": "20261228034139",
+      "ledger_name": "gaia_semantic_candidate_provenance_revalidation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034139_gaia_semantic_candidate_provenance_revalidation_v1.sql",
+      "candidate_git_blob_sha": "68d921ddafcfc789c1485778033896bcb65200d8",
+      "candidate_filename_version": "20261228034139"
+    },
+    {
+      "ledger_version": "20261228034204",
+      "ledger_name": "gaia_semantic_worker_claim_read_scope_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034204_gaia_semantic_worker_claim_read_scope_v1.sql",
+      "candidate_git_blob_sha": "755539073e7e3175d62492cdd382bf3554b43d6a",
+      "candidate_filename_version": "20261228034204"
+    },
+    {
+      "ledger_version": "20261228034434",
+      "ledger_name": "gaia_scientific_context_multi_expert_reasoning_v3",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034434_gaia_scientific_context_multi_expert_reasoning_v3.sql",
+      "candidate_git_blob_sha": "b06b2f59194d2ff827087f3aeb6b3e20d6cd11b4",
+      "candidate_filename_version": "20261228034434"
+    },
+    {
+      "ledger_version": "20261228034542",
+      "ledger_name": "gaia_context_profile_aware_panel_comparison_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034542_gaia_context_profile_aware_panel_comparison_v1.sql",
+      "candidate_git_blob_sha": "36e6626b26ba033243076bb133115e681197073e",
+      "candidate_filename_version": "20261228034542"
+    },
+    {
+      "ledger_version": "20261228034759",
+      "ledger_name": "gaia_scientific_evidence_synthesis_knowledge_release_v4",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034759_gaia_scientific_evidence_synthesis_knowledge_release_v4.sql",
+      "candidate_git_blob_sha": "3fee720c9e4c9d1bf418063fd8f11c619d322813",
+      "candidate_filename_version": "20261228034759"
+    },
+    {
+      "ledger_version": "20261228034933",
+      "ledger_name": "gaia_knowledge_release_reviewer_revalidation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034933_gaia_knowledge_release_reviewer_revalidation_v1.sql",
+      "candidate_git_blob_sha": "a8206b5b1205f40cc88b78f8bcc654bd69358072",
+      "candidate_filename_version": "20261228034933"
+    },
+    {
+      "ledger_version": "20261228034949",
+      "ledger_name": "gaia_knowledge_release_reviewer_json_revalidation_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228034949_gaia_knowledge_release_reviewer_json_revalidation_fix_v1.sql",
+      "candidate_git_blob_sha": "f70824412d1a8f43ba184d8bd114761128b7c52b",
+      "candidate_filename_version": "20261228034949"
+    },
+    {
+      "ledger_version": "20261228035039",
+      "ledger_name": "gaia_knowledge_release_source_passage_provenance_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035039_gaia_knowledge_release_source_passage_provenance_v1.sql",
+      "candidate_git_blob_sha": "f27f5815411ca64d09994a3494379be4eb65b633",
+      "candidate_filename_version": "20261228035039"
+    },
+    {
+      "ledger_version": "20261228035224",
+      "ledger_name": "gaia_brain_knowledge_ingestion_traceability_v5",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035224_gaia_brain_knowledge_ingestion_traceability_v5.sql",
+      "candidate_git_blob_sha": "94f3fc27725f1abecb85bf98cd7a49bbdeaf5634",
+      "candidate_filename_version": "20261228035224"
+    },
+    {
+      "ledger_version": "20261228035303",
+      "ledger_name": "gaia_brain_source_url_and_trigger_acl_hardening_v5",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035303_gaia_brain_source_url_and_trigger_acl_hardening_v5.sql",
+      "candidate_git_blob_sha": "eb38ec20b221de23d4cbbc96b92dcad7a62a7d93",
+      "candidate_filename_version": "20261228035303"
+    },
+    {
+      "ledger_version": "20261228035338",
+      "ledger_name": "gaia_brain_require_exact_source_passages_v5",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035338_gaia_brain_require_exact_source_passages_v5.sql",
+      "candidate_git_blob_sha": "a79d7a08ae88244d8aec5ee5cbab2f360d37e6c0",
+      "candidate_filename_version": "20261228035338"
+    },
+    {
+      "ledger_version": "20261228035517",
+      "ledger_name": "gaia_brain_semantic_hybrid_retrieval_v6",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035517_gaia_brain_semantic_hybrid_retrieval_v6.sql",
+      "candidate_git_blob_sha": "cffea530952efce3e58ea9fd2990200e98c2f3c5",
+      "candidate_filename_version": "20261228035517"
+    },
+    {
+      "ledger_version": "20261228035715",
+      "ledger_name": "gaia_brain_embedding_fingerprint_and_batch_safety_v6",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035715_gaia_brain_embedding_fingerprint_and_batch_safety_v6.sql",
+      "candidate_git_blob_sha": "2070b7b773186b947809e29d96c27d2b28c94cea",
+      "candidate_filename_version": "20261228035715"
+    },
+    {
+      "ledger_version": "20261228035759",
+      "ledger_name": "gaia_brain_retire_legacy_unscoped_search_v6",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228035759_gaia_brain_retire_legacy_unscoped_search_v6.sql",
+      "candidate_git_blob_sha": "a608ad1b1f65e516449321e14be0d672d74d1d13",
+      "candidate_filename_version": "20261228035759"
+    },
+    {
+      "ledger_version": "20261228040016",
+      "ledger_name": "gaia_scientific_retrieval_evaluation_calibration_engine_v7",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040016_gaia_scientific_retrieval_evaluation_calibration_engine_v7.sql",
+      "candidate_git_blob_sha": "f5602d5ccd24ded135cce54863c3898f99595c06",
+      "candidate_filename_version": "20261228040016"
+    },
+    {
+      "ledger_version": "20261228040124",
+      "ledger_name": "gaia_retrieval_benchmark_null_decision_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040124_gaia_retrieval_benchmark_null_decision_guard_v1.sql",
+      "candidate_git_blob_sha": "ce83e11725743130beba2d188ec2108ffd21150b",
+      "candidate_filename_version": "20261228040124"
+    },
+    {
+      "ledger_version": "20261228040158",
+      "ledger_name": "gaia_retrieval_evaluation_case_runner_rpc_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040158_gaia_retrieval_evaluation_case_runner_rpc_v1.sql",
+      "candidate_git_blob_sha": "d8ace4cab7b79fadd47d48b289daa189d487ec8d",
+      "candidate_filename_version": "20261228040158"
+    },
+    {
+      "ledger_version": "20261228040220",
+      "ledger_name": "gaia_retrieval_benchmark_review_state_constraints_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040220_gaia_retrieval_benchmark_review_state_constraints_v1.sql",
+      "candidate_git_blob_sha": "7499243c3c2ea6d6e891ba85ac4c78fec8d996c2",
+      "candidate_filename_version": "20261228040220"
+    },
+    {
+      "ledger_version": "20261228040241",
+      "ledger_name": "gaia_retrieval_admin_review_queue_snapshot_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040241_gaia_retrieval_admin_review_queue_snapshot_v1.sql",
+      "candidate_git_blob_sha": "d0c014cc31507299537323552b4e30d1114daed6",
+      "candidate_filename_version": "20261228040241"
+    },
+    {
+      "ledger_version": "20261228040610",
+      "ledger_name": "gaia_retrieval_calibration_scientific_reliability_v8",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040610_gaia_retrieval_calibration_scientific_reliability_v8.sql",
+      "candidate_git_blob_sha": "43c4c33377c757916467d6b410cc7852cddc768e",
+      "candidate_filename_version": "20261228040610"
+    },
+    {
+      "ledger_version": "20261228040617",
+      "ledger_name": "gaia_retrieval_calibration_profile_lifecycle_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040617_gaia_retrieval_calibration_profile_lifecycle_guard_v1.sql",
+      "candidate_git_blob_sha": "fa4a6b50e5f3f7c62470bb59458311b012b84c2d",
+      "candidate_filename_version": "20261228040617"
+    },
+    {
+      "ledger_version": "20261228040818",
+      "ledger_name": "gaia_retrieval_calibration_score_range_and_immutability_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040818_gaia_retrieval_calibration_score_range_and_immutability_v1.sql",
+      "candidate_git_blob_sha": "25aa3faa1fa6dafce75a127edf0ada8ac5c9465a",
+      "candidate_filename_version": "20261228040818"
+    },
+    {
+      "ledger_version": "20261228040931",
+      "ledger_name": "gaia_retrieval_calibration_empty_results_and_snapshot_repair_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228040931_gaia_retrieval_calibration_empty_results_and_snapshot_repair_v1.sql",
+      "candidate_git_blob_sha": "3bb3b02786a6fa0fede3b33e633cdfb7dd69159b",
+      "candidate_filename_version": "20261228040931"
+    },
+    {
+      "ledger_version": "20261228041333",
+      "ledger_name": "gaia_scientific_contradiction_causal_cross_domain_reliability_engine_v9",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228041356",
+      "ledger_name": "gaia_contradiction_precision_metric_correction_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041356_gaia_contradiction_precision_metric_correction_v1.sql",
+      "candidate_git_blob_sha": "0a639dcf0731cd5c8e0d1610a52527e4f37c2839",
+      "candidate_filename_version": "20261228041356"
+    },
+    {
+      "ledger_version": "20261228041413",
+      "ledger_name": "gaia_cross_domain_reliability_report_governance_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041413_gaia_cross_domain_reliability_report_governance_v1.sql",
+      "candidate_git_blob_sha": "472d277e50819f047adf5a406dff534655d94bf3",
+      "candidate_filename_version": "20261228041413"
+    },
+    {
+      "ledger_version": "20261228041429",
+      "ledger_name": "gaia_contradiction_benchmark_case_runner_read_scope_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041429_gaia_contradiction_benchmark_case_runner_read_scope_v1.sql",
+      "candidate_git_blob_sha": "a16759736042513b6789862089a5667d45c5bd70",
+      "candidate_filename_version": "20261228041429"
+    },
+    {
+      "ledger_version": "20261228041532",
+      "ledger_name": "gaia_contradiction_benchmark_list_domain_scope_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041532_gaia_contradiction_benchmark_list_domain_scope_fix_v1.sql",
+      "candidate_git_blob_sha": "3fc8f23b9e55f19f8a98479e669735336f986087",
+      "candidate_filename_version": "20261228041532"
+    },
+    {
+      "ledger_version": "20261228041657",
+      "ledger_name": "gaia_reliability_snapshot_cross_domain_reports_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041657_gaia_reliability_snapshot_cross_domain_reports_v1.sql",
+      "candidate_git_blob_sha": "90f4a74cd3f53d541d09ad5f640551cdd6036e4d",
+      "candidate_filename_version": "20261228041657"
+    },
+    {
+      "ledger_version": "20261228041759",
+      "ledger_name": "gaia_contradiction_evaluation_result_provenance_guard_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228041759_gaia_contradiction_evaluation_result_provenance_guard_v1.sql",
+      "candidate_git_blob_sha": "e7b8cabe2885f630b8f766003f2f60102564060e",
+      "candidate_filename_version": "20261228041759"
+    },
+    {
+      "ledger_version": "20261228042101",
+      "ledger_name": "gaia_scientific_answer_verification_causal_reasoning_engine_v10",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042101_gaia_scientific_answer_verification_causal_reasoning_engine_v10.sql",
+      "candidate_git_blob_sha": "37674e0338b848b74dada3727553fe0fbad7e738",
+      "candidate_filename_version": "20261228042101"
+    },
+    {
+      "ledger_version": "20261228042226",
+      "ledger_name": "gaia_answer_verification_reviewer_evidence_snapshot_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042226_gaia_answer_verification_reviewer_evidence_snapshot_v1.sql",
+      "candidate_git_blob_sha": "2bc453b6305ce00107bdd16dc687668b69562233",
+      "candidate_filename_version": "20261228042226"
+    },
+    {
+      "ledger_version": "20261228042302",
+      "ledger_name": "gaia_answer_verification_abstention_path_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042302_gaia_answer_verification_abstention_path_v1.sql",
+      "candidate_git_blob_sha": "1efdaa75eabf69afa67e0809286116b232822435",
+      "candidate_filename_version": "20261228042302"
+    },
+    {
+      "ledger_version": "20261228042353",
+      "ledger_name": "gaia_answer_verification_immutability_and_reviewer_revalidation_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042353_gaia_answer_verification_immutability_and_reviewer_revalidation_v1.sql",
+      "candidate_git_blob_sha": "ae1ddbf067cb8122404b8d9df8cc196a7cb84a35",
+      "candidate_filename_version": "20261228042353"
+    },
+    {
+      "ledger_version": "20261228042416",
+      "ledger_name": "gaia_answer_citation_draft_guard_record_scope_fix_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042416_gaia_answer_citation_draft_guard_record_scope_fix_v1.sql",
+      "candidate_git_blob_sha": "2178303ad34f929b13754f62bf12273054c0a722",
+      "candidate_filename_version": "20261228042416"
+    },
+    {
+      "ledger_version": "20261228042755",
+      "ledger_name": "gaia_answer_applicability_risk_governance_v11",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042755_gaia_answer_applicability_risk_governance_v11.sql",
+      "candidate_git_blob_sha": "cea98c70d3a7d40dc6cbc8868b6f602eb292b369",
+      "candidate_filename_version": "20261228042755"
+    },
+    {
+      "ledger_version": "20261228042851",
+      "ledger_name": "gaia_answer_review_vote_audit_semantics_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042851_gaia_answer_review_vote_audit_semantics_v1.sql",
+      "candidate_git_blob_sha": "bdcc95b6e1be817a798ae3f64a266def5103e38c",
+      "candidate_filename_version": "20261228042851"
+    },
+    {
+      "ledger_version": "20261228042927",
+      "ledger_name": "gaia_answer_review_snapshot_risk_profile_votes_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228042927_gaia_answer_review_snapshot_risk_profile_votes_v1.sql",
+      "candidate_git_blob_sha": "ae12527b9a3bd51bbaac711c7ed01d9443c5b7c5",
+      "candidate_filename_version": "20261228042927"
+    },
+    {
+      "ledger_version": "20261228043208",
+      "ledger_name": "gaia_answer_intelligence_intake_gateway_v12",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043208_gaia_answer_intelligence_intake_gateway_v12.sql",
+      "candidate_git_blob_sha": "59ec56e1dd1ccdcf6106f1b467e44ebb80f42090",
+      "candidate_filename_version": "20261228043208"
+    },
+    {
+      "ledger_version": "20261228043216",
+      "ledger_name": "gaia_answer_intake_retention_window_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043216_gaia_answer_intake_retention_window_v1.sql",
+      "candidate_git_blob_sha": "a09df25f879eb26420d3f8a197c7ea1600deb197",
+      "candidate_filename_version": "20261228043216"
+    },
+    {
+      "ledger_version": "20261228043335",
+      "ledger_name": "gaia_answer_intake_admin_curation_v12",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043335_gaia_answer_intake_admin_curation_v12.sql",
+      "candidate_git_blob_sha": "26eccac554dc9252963bcdb4db79af73b8711130",
+      "candidate_filename_version": "20261228043335"
+    },
+    {
+      "ledger_version": "20261228043343",
+      "ledger_name": "gaia_answer_intake_admin_queue_limit_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043343_gaia_answer_intake_admin_queue_limit_v1.sql",
+      "candidate_git_blob_sha": "b45c521bf02b45139f10c4d36e4cb4563465ec74",
+      "candidate_filename_version": "20261228043343"
+    },
+    {
+      "ledger_version": "20261228043518",
+      "ledger_name": "gaia_answer_evidence_availability_gate_v13",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043518_gaia_answer_evidence_availability_gate_v13.sql",
+      "candidate_git_blob_sha": "85b16ea3aa75868c0e123dfec8dba3d0d8701afb",
+      "candidate_filename_version": "20261228043518"
+    },
+    {
+      "ledger_version": "20261228043827",
+      "ledger_name": "gaia_answer_intake_consent_withdrawal_and_retention_purge_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043827_gaia_answer_intake_consent_withdrawal_and_retention_purge_v1.sql",
+      "candidate_git_blob_sha": "128cba0a2a681539ea57f35364c02a382a30533f",
+      "candidate_filename_version": "20261228043827"
+    },
+    {
+      "ledger_version": "20261228043856",
+      "ledger_name": "gaia_answer_intake_audit_account_deletion_cascade_v1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228043856_gaia_answer_intake_audit_account_deletion_cascade_v1.sql",
+      "candidate_git_blob_sha": "557d9a06aa79c3fb3e5af5a4f264c39921789edc",
+      "candidate_filename_version": "20261228043856"
+    },
+    {
+      "ledger_version": "20261228080742",
+      "ledger_name": "gaia_farm_to_consumer_traceability_foundation_v1",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228080000_gaia_farm_to_consumer_traceability_foundation_v1.sql",
+      "candidate_git_blob_sha": "91adfddc9e1c37a24c7a2e1944eaba8853d01f0e",
+      "candidate_filename_version": "20261228080000"
+    },
+    {
+      "ledger_version": "20261228080852",
+      "ledger_name": "gaia_batch_partner_access_v2",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228082000_gaia_batch_partner_access_v2.sql",
+      "candidate_git_blob_sha": "68ffa6b9c1a5db8159b0709f11eed25a65d2e941",
+      "candidate_filename_version": "20261228082000"
+    },
+    {
+      "ledger_version": "20261228082020",
+      "ledger_name": "gaia_v1_1_1_verified_warehouse_identity_and_receiver_memberships",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228100000_gaia_v1_1_1_verified_warehouse_identity_and_receiver_memberships.sql",
+      "candidate_git_blob_sha": "a2943c7722154d35535aa7428719e7a352853938",
+      "candidate_filename_version": "20261228100000"
+    },
+    {
+      "ledger_version": "20261228082041",
+      "ledger_name": "gaia_guard_warehouse_self_verification",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228100500_gaia_guard_warehouse_self_verification.sql",
+      "candidate_git_blob_sha": "06683c942f8cb3d3dffbbd2d9b40ffc0f7736e30",
+      "candidate_filename_version": "20261228100500"
+    },
+    {
+      "ledger_version": "20261228082742",
+      "ledger_name": "gaia_v1_1_3_pre_departure_warehouse_assignment_lock",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228082824",
+      "ledger_name": "gaia_v1_1_3_driver_departure_and_delivery_lifecycle",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228083350",
+      "ledger_name": "gaia_warehouse_verified_onboarding_activation_v1",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228140000_gaia_warehouse_verified_onboarding_activation_v1.sql",
+      "candidate_git_blob_sha": "60fa62542ac173cd28f59e98fe9c02cbc352158f",
+      "candidate_filename_version": "20261228140000"
+    },
+    {
+      "ledger_version": "20261228083412",
+      "ledger_name": "gaia_remove_legacy_warehouse_review_overload",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228083957",
+      "ledger_name": "warehouse_require_paid_application_and_live_cac_verification",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228150000_warehouse_require_paid_application_and_live_cac_verification.sql",
+      "candidate_git_blob_sha": "e0b3ac8d71c7d6861bccd876ac901df35df8def2",
+      "candidate_filename_version": "20261228150000"
+    },
+    {
+      "ledger_version": "20261228084643",
+      "ledger_name": "warehouse_registration_payment_reconciliation_and_admin_gate",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228170000_warehouse_registration_payment_reconciliation_and_admin_gate.sql",
+      "candidate_git_blob_sha": "286f21c39e42e994273f0d2ac4afdb872b33f65f",
+      "candidate_filename_version": "20261228170000"
+    },
+    {
+      "ledger_version": "20261228085605",
+      "ledger_name": "warehouse_physical_due_diligence_evidence_v1",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228190000_warehouse_physical_due_diligence_evidence_v1.sql",
+      "candidate_git_blob_sha": "7a2c639bf13de0c96b5b7389943548e018a567e6",
+      "candidate_filename_version": "20261228190000"
+    },
+    {
+      "ledger_version": "20261228090210",
+      "ledger_name": "gaia_warehouse_independent_inspection_geospatial_risk_v1_1_5",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090218",
+      "ledger_name": "warehouse_risk_flag_disposition_audit_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090222",
+      "ledger_name": "warehouse_approval_inspection_and_risk_gate_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090255",
+      "ledger_name": "warehouse_registration_payments_admin_read_policy",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090342",
+      "ledger_name": "warehouse_inspector_assignment_and_data_minimisation_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090402",
+      "ledger_name": "warehouse_final_payment_and_inspection_approval_invariants_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090446",
+      "ledger_name": "warehouse_admin_rpc_only_and_final_approval_guard_v2",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090452",
+      "ledger_name": "warehouse_extended_company_and_payment_risk_signals",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090532",
+      "ledger_name": "warehouse_inspection_geofence_capacity_and_site_checks",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090549",
+      "ledger_name": "warehouse_append_only_compliance_audit_events_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090631",
+      "ledger_name": "warehouse_latest_inspection_and_review_note_guard",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090638",
+      "ledger_name": "warehouse_inspector_role_grant_and_revocation_controls",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090652",
+      "ledger_name": "warehouse_assign_inspector_target_role_validation_fix",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090655",
+      "ledger_name": "warehouse_inspector_role_reactivation_fix",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228090903",
+      "ledger_name": "warehouse_gps_and_capacity_database_constraints",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228091744",
+      "ledger_name": "seller_verification_field_corrections_v1",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228193000_seller_verification_field_corrections_v1.sql",
+      "candidate_git_blob_sha": "2721fd5bc80fe81aeacf20ec0a813dd032978e33",
+      "candidate_filename_version": "20261228193000"
+    },
+    {
+      "ledger_version": "20261228091857",
+      "ledger_name": "seller_verification_corrections_null_guard_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228091903",
+      "ledger_name": "seller_document_correction_rpc_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228093738",
+      "ledger_name": "driver_due_diligence_engine_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228093803",
+      "ledger_name": "driver_due_diligence_admin_review_rpc_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094028",
+      "ledger_name": "make_driver_documents_private_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094044",
+      "ledger_name": "enforce_driver_due_diligence_dispatch_gate_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094150",
+      "ledger_name": "admin_driver_due_diligence_check_review_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094346",
+      "ledger_name": "notify_driver_of_due_diligence_decisions_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094454",
+      "ledger_name": "enforce_driver_minimum_age_in_due_diligence_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094530",
+      "ledger_name": "driver_review_status_compat_and_legacy_lockdown_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228094605",
+      "ledger_name": "driver_registration_agreement_version_2_0_v1",
+      "source_status": "no_name_match_in_main",
+      "candidate_path": null,
+      "candidate_git_blob_sha": null,
+      "candidate_filename_version": null
+    },
+    {
+      "ledger_version": "20261228095906",
+      "ledger_name": "gaia_v1_1_5_custody_integrity_reconciliation",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228113000_gaia_v1_1_5_custody_integrity_reconciliation.sql",
+      "candidate_git_blob_sha": "f8a07700e2af462f1bd7a02552b4b8cbc3b61c4c",
+      "candidate_filename_version": "20261228113000"
+    },
+    {
+      "ledger_version": "20261228095927",
+      "ledger_name": "gaia_v1_1_5_delivery_guard_order_fix",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228114500_gaia_v1_1_5_delivery_guard_order_fix.sql",
+      "candidate_git_blob_sha": "a85a7e6bdcb797c9d664776071b37bb727dddc27",
+      "candidate_filename_version": "20261228114500"
+    },
+    {
+      "ledger_version": "20261228100036",
+      "ledger_name": "gaia_v1_1_6_reconciliation_evidence_and_review",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228120000_gaia_v1_1_6_reconciliation_evidence_and_review.sql",
+      "candidate_git_blob_sha": "7a2899d40d94c1ee29c3d69099cbf40a60da09c1",
+      "candidate_filename_version": "20261228120000"
+    },
+    {
+      "ledger_version": "20261228100104",
+      "ledger_name": "gaia_v1_1_6_review_status_semantics_fix",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228121500_gaia_v1_1_6_review_status_semantics_fix.sql",
+      "candidate_git_blob_sha": "04b3d40d514285849c7c9b35fcc93b93fa3e974b",
+      "candidate_filename_version": "20261228121500"
+    },
+    {
+      "ledger_version": "20261228100112",
+      "ledger_name": "gaia_v1_1_6_admin_reconciliation_queue_rpc",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228123000_gaia_v1_1_6_admin_reconciliation_queue_rpc.sql",
+      "candidate_git_blob_sha": "be599da7ccc8f8b2f8c2325ff1582040eb200176",
+      "candidate_filename_version": "20261228123000"
+    },
+    {
+      "ledger_version": "20261228100130",
+      "ledger_name": "gaia_v1_1_6_variance_json_expression_fix",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228124500_gaia_v1_1_6_variance_json_expression_fix.sql",
+      "candidate_git_blob_sha": "cc46a79b68799cab0ba844091c302090f1b54d3a",
+      "candidate_filename_version": "20261228124500"
+    },
+    {
+      "ledger_version": "20261228100218",
+      "ledger_name": "gaia_v1_1_7_private_custody_evidence_storage",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228130000_gaia_v1_1_7_private_custody_evidence_storage.sql",
+      "candidate_git_blob_sha": "5785e3d7bb9438e2c40cc8fb470d82b3ebb512c7",
+      "candidate_filename_version": "20261228130000"
+    },
+    {
+      "ledger_version": "20261228100506",
+      "ledger_name": "gaia_v1_1_8_shipment_acceptance_preflight",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228140000_gaia_v1_1_8_shipment_acceptance_preflight.sql",
+      "candidate_git_blob_sha": "a4dd5491d6b8c24bfe30ebeab2887e81f1a6bc10",
+      "candidate_filename_version": "20261228140000"
+    },
+    {
+      "ledger_version": "20261228100742",
+      "ledger_name": "gaia_v1_1_9_traceability_data_governance",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228150000_gaia_v1_1_9_traceability_data_governance.sql",
+      "candidate_git_blob_sha": "232f1ec2e45022592f33f3f20b06d67730ad390a",
+      "candidate_filename_version": "20261228150000"
+    },
+    {
+      "ledger_version": "20261228100747",
+      "ledger_name": "gaia_v1_1_9_restore_full_shipment_preflight",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228151500_gaia_v1_1_9_restore_full_shipment_preflight.sql",
+      "candidate_git_blob_sha": "e1aaa5743a50c3c3a0ba3ec6beca92099a5e773f",
+      "candidate_filename_version": "20261228151500"
+    },
+    {
+      "ledger_version": "20261228100809",
+      "ledger_name": "gaia_v1_1_9_enforce_origin_through_movement",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228153000_gaia_v1_1_9_enforce_origin_through_movement.sql",
+      "candidate_git_blob_sha": "1ce5021e7384fa26a764ea42e87648770cb8d508",
+      "candidate_filename_version": "20261228153000"
+    },
+    {
+      "ledger_version": "20261228101048",
+      "ledger_name": "gaia_v1_2_0_align_farm_origin_approval_state",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228160000_gaia_v1_2_0_align_farm_origin_approval_state.sql",
+      "candidate_git_blob_sha": "0247d289362874f33af5fb66fb9b0aa0ba80ce99",
+      "candidate_filename_version": "20261228160000"
+    },
+    {
+      "ledger_version": "20261228101215",
+      "ledger_name": "gaia_v1_2_1_auditable_farm_boundary_review",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228170000_gaia_v1_2_1_auditable_farm_boundary_review.sql",
+      "candidate_git_blob_sha": "b2e849e2c98142637956e48c236180010d52b419",
+      "candidate_filename_version": "20261228170000"
+    },
+    {
+      "ledger_version": "20261228101831",
+      "ledger_name": "gaia_v1_2_5_server_side_evidence_idempotency",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228180000_gaia_v1_2_5_server_side_evidence_idempotency.sql",
+      "candidate_git_blob_sha": "800753efb0cee1ab3a232deb3bc90252dbc4ce91",
+      "candidate_filename_version": "20261228180000"
+    },
+    {
+      "ledger_version": "20261228101951",
+      "ledger_name": "gaia_v1_2_6_farm_evidence_audit_timeline",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228190000_gaia_v1_2_6_farm_evidence_audit_timeline.sql",
+      "candidate_git_blob_sha": "298c4b6a6aeb6d3e2a4f5ec158caa76120702165",
+      "candidate_filename_version": "20261228190000"
+    },
+    {
+      "ledger_version": "20261228102541",
+      "ledger_name": "gaia_v1_3_0_farm_boundary_invalidation_and_locking",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228200000_gaia_v1_3_0_farm_boundary_invalidation_and_locking.sql",
+      "candidate_git_blob_sha": "beebd9664104e8401180462b4874ed824c82ec95",
+      "candidate_filename_version": "20261228200000"
+    },
+    {
+      "ledger_version": "20261228105335",
+      "ledger_name": "gaia_v1_4_0_public_consumer_qr_trace",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228220000_gaia_v1_4_0_public_consumer_qr_trace.sql",
+      "candidate_git_blob_sha": "d7d289f85986d2814489622bc110599c473a6f2f",
+      "candidate_filename_version": "20261228220000"
+    },
+    {
+      "ledger_version": "20261228105406",
+      "ledger_name": "gaia_v1_4_0_consumer_qr_status_gate",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228221000_gaia_v1_4_0_consumer_qr_status_gate.sql",
+      "candidate_git_blob_sha": "c503e063d96c55846d6de148aaeb0882cc95f197",
+      "candidate_filename_version": "20261228221000"
+    },
+    {
+      "ledger_version": "20261228105531",
+      "ledger_name": "gaia_v1_4_1_product_serialization_packaging_integrity",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228230000_gaia_v1_4_1_product_serialization_packaging_integrity.sql",
+      "candidate_git_blob_sha": "6f654d7dc7e077dea2e9894f9706889049c4993c",
+      "candidate_filename_version": "20261228230000"
+    },
+    {
+      "ledger_version": "20261228105543",
+      "ledger_name": "gaia_v1_4_1_processor_packaging_batch_queue",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228231000_gaia_v1_4_1_processor_packaging_batch_queue.sql",
+      "candidate_git_blob_sha": "11f8dc23cc6e7bd0559d4b32777812bea449f8f3",
+      "candidate_filename_version": "20261228231000"
+    },
+    {
+      "ledger_version": "20261228105611",
+      "ledger_name": "gaia_v1_4_1_packaging_idempotency_payload_binding",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228232000_gaia_v1_4_1_packaging_idempotency_payload_binding.sql",
+      "candidate_git_blob_sha": "7da2cf3ef40c7444c549b51b6f2826949bec8057",
+      "candidate_filename_version": "20261228232000"
+    },
+    {
+      "ledger_version": "20261228105641",
+      "ledger_name": "gaia_v1_4_1_enforce_batch_packaging_grant",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228233000_gaia_v1_4_1_enforce_batch_packaging_grant.sql",
+      "candidate_git_blob_sha": "6f5078f747aed7ba5d68c0ed115b5c700b1c4862",
+      "candidate_filename_version": "20261228233000"
+    },
+    {
+      "ledger_version": "20261228110532",
+      "ledger_name": "gaia_v1_4_2_farmer_processor_access_governance",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228240000_gaia_v1_4_2_farmer_processor_access_governance.sql",
+      "candidate_git_blob_sha": "ec7a3af04d0260112a7a32077b2ef686b77c5d5f",
+      "candidate_filename_version": "20261228240000"
+    },
+    {
+      "ledger_version": "20261228110917",
+      "ledger_name": "gaia_v1_4_4_packaging_concurrency_and_dml_lockdown",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228240000_gaia_v1_4_4_packaging_concurrency_and_dml_lockdown.sql",
+      "candidate_git_blob_sha": "2b1ffdb3d39138605ce244a8284eab996f2d1c7f",
+      "candidate_filename_version": "20261228240000"
+    },
+    {
+      "ledger_version": "20261228111026",
+      "ledger_name": "gaia_v1_4_5_immutable_product_serialization_consumer_traceability",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228230000_gaia_v1_4_5_immutable_product_serialization_consumer_traceability.sql",
+      "candidate_git_blob_sha": "c2317dbf88fe95da9f4165f475428b9d8c551f95",
+      "candidate_filename_version": "20261228230000"
+    },
+    {
+      "ledger_version": "20261228111032",
+      "ledger_name": "gaia_v1_4_5_traceability_guard_correction",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228250000_gaia_v1_4_5_traceability_guard_correction.sql",
+      "candidate_git_blob_sha": "84a4ebbe5f381130b363a1dd6493740e95ea0a24",
+      "candidate_filename_version": "20261228250000"
+    },
+    {
+      "ledger_version": "20261228111059",
+      "ledger_name": "gaia_v1_4_5_terminal_product_visibility",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228251000_gaia_v1_4_5_terminal_product_visibility.sql",
+      "candidate_git_blob_sha": "80d37913337e446f321058f1812d7b5730fc3772",
+      "candidate_filename_version": "20261228251000"
+    },
+    {
+      "ledger_version": "20261228111432",
+      "ledger_name": "gaia_v1_4_6_product_lifecycle_operations_recall_enforcement",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111432_gaia_v1_4_6_product_lifecycle_operations_recall_enforcement.sql",
+      "candidate_git_blob_sha": "947dab32c542d89994889a2f30b8479638d82a5f",
+      "candidate_filename_version": "20261228111432"
+    },
+    {
+      "ledger_version": "20261228111511",
+      "ledger_name": "gaia_v1_4_6_product_lifecycle_queue",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111511_gaia_v1_4_6_product_lifecycle_queue.sql",
+      "candidate_git_blob_sha": "7d722280d6cc9c8c81e38ad5432b2c5ef9028e42",
+      "candidate_filename_version": "20261228111511"
+    },
+    {
+      "ledger_version": "20261228111530",
+      "ledger_name": "gaia_v1_4_6_farmer_retailer_access_directory",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111530_gaia_v1_4_6_farmer_retailer_access_directory.sql",
+      "candidate_git_blob_sha": "63556d57f7c8051e692ead4d718cf80d76103158",
+      "candidate_filename_version": "20261228111530"
+    },
+    {
+      "ledger_version": "20261228111538",
+      "ledger_name": "gaia_v1_4_6_admin_lifecycle_queue_visibility",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111538_gaia_v1_4_6_admin_lifecycle_queue_visibility.sql",
+      "candidate_git_blob_sha": "86cc249fb1f04969f3811c39f27e4fd0999a9122",
+      "candidate_filename_version": "20261228111538"
+    },
+    {
+      "ledger_version": "20261228111821",
+      "ledger_name": "gaia_v1_4_6_private_lifecycle_evidence_enforcement",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111821_gaia_v1_4_6_private_lifecycle_evidence_enforcement.sql",
+      "candidate_git_blob_sha": "f25c961431f1a6d98e5629ed3b33ed746047e780",
+      "candidate_filename_version": "20261228111821"
+    },
+    {
+      "ledger_version": "20261228111926",
+      "ledger_name": "gaia_v1_4_6_retailer_revocation_enforced_at_sale",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228111926_gaia_v1_4_6_retailer_revocation_enforced_at_sale.sql",
+      "candidate_git_blob_sha": "ac7dce4f5dfc022e834f3a0403e1c66cc3aeb99c",
+      "candidate_filename_version": "20261228111926"
+    },
+    {
+      "ledger_version": "20261228112159",
+      "ledger_name": "gaia_v1_4_6_recall_authority_scope_hardening",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228112159_gaia_v1_4_6_recall_authority_scope_hardening.sql",
+      "candidate_git_blob_sha": "dde8967d626017bcbbd59d50c858a952c77b54cf",
+      "candidate_filename_version": "20261228112159"
+    },
+    {
+      "ledger_version": "20261228123014",
+      "ledger_name": "gaia_driver_location_privacy_and_authenticated_ingestion_v1_5_2",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228123014_gaia_driver_location_privacy_and_authenticated_ingestion_v1_5_2.sql",
+      "candidate_git_blob_sha": "3b0e7097922053cd7dc4051eb5af17b4fae19d74",
+      "candidate_filename_version": "20261228123014"
+    },
+    {
+      "ledger_version": "20261228124409",
+      "ledger_name": "gaia_driver_offline_journey_recovery_route_geofence_v1_5_3",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228124409_gaia_driver_offline_journey_recovery_route_geofence_v1_5_3.sql",
+      "candidate_git_blob_sha": "17b5b45e98e39818eec354ae84ecce60cd3228f4",
+      "candidate_filename_version": "20261228124409"
+    },
+    {
+      "ledger_version": "20261228124722",
+      "ledger_name": "gaia_driver_trajectory_anomaly_route_deviation_geofence_acceptance_v1_5_4",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228124722_gaia_driver_trajectory_anomaly_route_deviation_geofence_acceptance_v1_5_4.sql",
+      "candidate_git_blob_sha": "773d93845a81eecf6d3ed652f738bc8b99b9a67c",
+      "candidate_filename_version": "20261228124722"
+    },
+    {
+      "ledger_version": "20261228124807",
+      "ledger_name": "gaia_driver_v1_5_4_remove_redundant_location_index",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228124807_gaia_driver_v1_5_4_remove_redundant_location_index.sql",
+      "candidate_git_blob_sha": "9928e726ac99031184d38908d04a97271a94db57",
+      "candidate_filename_version": "20261228124807"
+    },
+    {
+      "ledger_version": "20261228125029",
+      "ledger_name": "gaia_driver_route_and_warehouse_geofence_administration_v1_5_5",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228125029_gaia_driver_route_and_warehouse_geofence_administration_v1_5_5.sql",
+      "candidate_git_blob_sha": "32754da374bfeebb417cf4c8ed1e86e38b2f52ad",
+      "candidate_filename_version": "20261228125029"
+    },
+    {
+      "ledger_version": "20261228125037",
+      "ledger_name": "gaia_driver_v1_5_5_remove_unaudited_route_rpc_overload",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228125037_gaia_driver_v1_5_5_remove_unaudited_route_rpc_overload.sql",
+      "candidate_git_blob_sha": "97cf0d345644fef76c9f93bdbe35a4296e786c91",
+      "candidate_filename_version": "20261228125037"
+    },
+    {
+      "ledger_version": "20261228134831",
+      "ledger_name": "gaia_driver_dispatch_marketplace_access_control_v1_5_8",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228134831_gaia_driver_dispatch_marketplace_access_control_v1_5_8.sql",
+      "candidate_git_blob_sha": "73466755056d03403f8698ff51ce172761fa052f",
+      "candidate_filename_version": "20261228134831"
+    },
+    {
+      "ledger_version": "20261228134944",
+      "ledger_name": "gaia_driver_journey_state_and_private_delivery_evidence_v1_5_9",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228134944_gaia_driver_journey_state_and_private_delivery_evidence_v1_5_9.sql",
+      "candidate_git_blob_sha": "3d1ebefc9c2159fa10a8b6af199390b848d0ef53",
+      "candidate_filename_version": "20261228134944"
+    },
+    {
+      "ledger_version": "20261228135052",
+      "ledger_name": "gaia_driver_warehouse_handover_quantity_reconciliation_v1_6_0",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228135052_gaia_driver_warehouse_handover_quantity_reconciliation_v1_6_0.sql",
+      "candidate_git_blob_sha": "e5f2610fdd318a68ca2157f5ce783d43baf997f5",
+      "candidate_filename_version": "20261228135052"
+    },
+    {
+      "ledger_version": "20261228135255",
+      "ledger_name": "gaia_driver_wallet_withdrawal_authorization_financial_reconciliation_v1_6_1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228135255_gaia_driver_wallet_withdrawal_authorization_financial_reconciliation_v1_6_1.sql",
+      "candidate_git_blob_sha": "a7bba3a7b04962ab4ae4c7591a0184313a0b1d83",
+      "candidate_filename_version": "20261228135255"
+    },
+    {
+      "ledger_version": "20261228135511",
+      "ledger_name": "gaia_driver_gps_integrity_offline_sequence_and_event_idempotency_v1_6_2",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228135511_gaia_driver_gps_integrity_offline_sequence_and_event_idempotency_v1_6_2.sql",
+      "candidate_git_blob_sha": "dce8b8d22c1d1708a7f5ab28cf46aca7f041ed1a",
+      "candidate_filename_version": "20261228135511"
+    },
+    {
+      "ledger_version": "20261228135749",
+      "ledger_name": "gaia_driver_profile_vehicle_shift_authorization_v1_6_3",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228135749_gaia_driver_profile_vehicle_shift_authorization_v1_6_3.sql",
+      "candidate_git_blob_sha": "bdca44e5b3ce9a26f830fdc8a17620a3a144de98",
+      "candidate_filename_version": "20261228135749"
+    },
+    {
+      "ledger_version": "20261228135905",
+      "ledger_name": "gaia_driver_retire_legacy_withdrawal_rpcs_v1_6_4",
+      "source_status": "name_match_version_mismatch_in_main",
+      "candidate_path": "supabase/migrations/20261228135831_gaia_driver_retire_legacy_withdrawal_rpcs_v1_6_4.sql",
+      "candidate_git_blob_sha": "6b5a721a8eb05ebda5185e14013aebf775583aea",
+      "candidate_filename_version": "20261228135831"
+    },
+    {
+      "ledger_version": "20261228140101",
+      "ledger_name": "gaia_driver_legacy_rpc_and_financial_entrypoint_containment_v1_6_5",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228140101_gaia_driver_legacy_rpc_and_financial_entrypoint_containment_v1_6_5.sql",
+      "candidate_git_blob_sha": "e8d325a6f5f227eac0bccd7dae895d66ef1a7284",
+      "candidate_filename_version": "20261228140101"
+    },
+    {
+      "ledger_version": "20261228140635",
+      "ledger_name": "gaia_farm_consumer_batch_privacy_and_legacy_event_authorization_v1_4_8",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228140635_gaia_farm_consumer_batch_privacy_and_legacy_event_authorization_v1_4_8.sql",
+      "candidate_git_blob_sha": "cdd9e547a450616c560558b45815d97a8b48f9e4",
+      "candidate_filename_version": "20261228140635"
+    },
+    {
+      "ledger_version": "20261228141144",
+      "ledger_name": "gaia_lifecycle_evidence_ownership_enforcement_v1_4_9",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228141144_gaia_lifecycle_evidence_ownership_enforcement_v1_4_9.sql",
+      "candidate_git_blob_sha": "dd04653371f519165abf4d3e97d3bdb4be8a1221",
+      "candidate_filename_version": "20261228141144"
+    },
+    {
+      "ledger_version": "20261228141648",
+      "ledger_name": "gaia_verified_distribution_transporter_custody_v1_5_0",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228141648_gaia_verified_distribution_transporter_custody_v1_5_0.sql",
+      "candidate_git_blob_sha": "c79a316e650a68bf9ddb77c4f2ee7692c382e922",
+      "candidate_filename_version": "20261228141648"
+    },
+    {
+      "ledger_version": "20261228141922",
+      "ledger_name": "gaia_farmer_authorized_transporter_custody_access_v1_5_1",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228141922_gaia_farmer_authorized_transporter_custody_access_v1_5_1.sql",
+      "candidate_git_blob_sha": "5ff7939667df7257663d32ba51d441cc6ba31061",
+      "candidate_filename_version": "20261228141922"
+    },
+    {
+      "ledger_version": "20261228142925",
+      "ledger_name": "gaia_distribution_operations_api_and_pre_dispatch_cancellation_v1_5_2",
+      "source_status": "exact_version_and_name_in_main",
+      "candidate_path": "supabase/migrations/20261228142925_gaia_distribution_operations_api_and_pre_dispatch_cancellation_v1_5_2.sql",
+      "candidate_git_blob_sha": "4a7ebc3bf7cb8047b49cddc684a3a8ed7e03bdc2",
+      "candidate_filename_version": "20261228142925"
+    }
+  ]
+}
