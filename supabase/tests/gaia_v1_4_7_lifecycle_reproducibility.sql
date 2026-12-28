@@ -114,7 +114,7 @@ END $$;
 -- authenticated operation must fail closed before reading or mutating rows.
 BEGIN;
 SET LOCAL ROLE authenticated;
-DO $
+DO $negative$
 DECLARE v_message text;
 BEGIN
   BEGIN
@@ -171,7 +171,7 @@ BEGIN
     GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
     IF v_message <> 'Authentication required' THEN RAISE EXCEPTION 'Unexpected queue rejection: %',v_message; END IF;
   END;
-END $;
+END $negative$;
 ROLLBACK;
 
 -- Fixture-backed staging acceptance remains mandatory:
