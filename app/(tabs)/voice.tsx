@@ -72,7 +72,8 @@ class VoiceErrorBoundary extends React.Component<{children: React.ReactNode},{er
     if(this.state.error) return (
       <View style={{flex:1,padding:24,backgroundColor:'#060B18',justifyContent:'center'}}>
         <Text style={{color:'#ff3b5c',fontSize:20,fontWeight:'900',marginBottom:12}}>Something went wrong</Text>
-        <Text style={{color:'#8899a6',fontSize:13,marginBottom:24}}>Please close and reopen the app.</Text>
+        <Text style={{color:'#8899a6',fontSize:13,marginBottom:10}}>The Voice screen failed while rendering. You can retry without restarting the whole app.</Text>
+        <Text selectable style={{color:'#667785',fontSize:11,marginBottom:24}}>{this.state.error.message}</Text>
         <Pressable onPress={()=>this.setState({error:null})} style={{padding:14,borderRadius:10,borderWidth:1,borderColor:'#00ff88',alignItems:'center'}}>
           <Text style={{color:'#00ff88',fontWeight:'900'}}>TRY AGAIN</Text>
         </Pressable>
