@@ -89,7 +89,7 @@ export default function DriverApp() {
   const loadJobs = useCallback(async () => {
     if (!user) return;
     const { data } = await supabase.from('batch_movements')
-      .select('*, batches(batch_code, crop_name, quality_grade)')
+      .select('*, batches(batch_code, crop_name, quality_grade), warehouse_companies(company_name), warehouse_units(unit_name)')
       .eq('driver_id', user.id)
       .order('created_at', { ascending: false });
     if (!data) return;
@@ -470,10 +470,10 @@ export default function DriverApp() {
               {activeJob.status === 'assigned' && (
                 <>
                   <Text style={styles.jobLine}>
-                    🏬 Warehouse: {activeJob.warehouse_company_id ? activeJob.warehouse_company_id.slice(0, 8) : 'Awaiting farmer assignment'}
+                    🏬 Warehouse: {activeJob.warehouse_company_id ? activeJob.warehouse_companies?.company_name || 'Awaiting farmer assignment'}
                   </Text>
                   <Text style={styles.jobLine}>
-                    📦 Unit: {activeJob.warehouse_unit_id ? activeJob.warehouse_unit_id.slice(0, 8) : 'Not assigned'}
+                    📦 Unit: {activeJob.warehouse_unit_id ? activeJob.warehouse_units?.unit_name || 'Not assigned'}
                   </Text>
                   <Pressable
                     onPress={startTrip}
