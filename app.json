@@ -18,9 +18,9 @@
       "bundleIdentifier": "com.darkmoor.gaia",
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "GAIA uses your camera to diagnose crop diseases.",
+        "NSCameraUsageDescription": "GAIA uses the camera to capture farm photographs and sampled video frames for the field assessment you request.",
         "NSPhotoLibraryUsageDescription": "GAIA accesses your photos to analyze crops.",
-        "NSLocationWhenInUseUsageDescription": "GAIA uses location for weather-based advice.",
+        "NSLocationWhenInUseUsageDescription": "GAIA uses your foreground location only when you opt in, to attach geographic context to a farm assessment.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "GAIA tracks your farm perimeter.",
         "NSMicrophoneUsageDescription": "GAIA needs microphone access to record voice questions for your agronomist.",
         "UIBackgroundModes": [
@@ -65,7 +65,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "GAIA needs camera access."
+          "cameraPermission": "GAIA uses the camera to capture farm evidence for your requested field assessment."
         }
       ],
       [
@@ -77,7 +77,8 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "GAIA tracks your farm perimeter."
+          "locationAlwaysAndWhenInUsePermission": "GAIA tracks your farm perimeter.",
+          "locationWhenInUsePermission": "GAIA uses foreground location only when you opt in to add GPS context to a farm assessment."
         }
       ],
       [
