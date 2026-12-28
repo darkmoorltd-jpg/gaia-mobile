@@ -7,7 +7,7 @@ import {
   Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet,
   Text, TextInput, View,
 } from 'react-native';
-import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
+import { useAudioRecorder, useAudioStream, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -18,6 +18,7 @@ import { supabase } from 'src/api/supabase';
 import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
+import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
 import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
@@ -278,6 +279,7 @@ function Voice() {
   const [activeConv, setActiveConv] = useState(false);
   const [voiceStart, setVoiceStart] = useState<number>(0);
   const [voiceMsgCount, setVoiceMsgCount] = useState<number>(0);
+  const [liveTranscript, setLiveTranscript] = useState('');
 
   const [showTranscript, setShowTranscript] = useState(true);
   const [muted, setMuted] = useState(false);
@@ -292,9 +294,16 @@ function Voice() {
     ios: { ...(RecordingPresets.HIGH_QUALITY.ios || {}), isMeteringEnabled: true },
   });
   const activeRef = useRef(false);
+  const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
+  const liveAudioStream = useAudioStream({ channels: 1, encoding: 'int16', sampleRate: 16000, onBuffer: (buffer) => {
+    const session = liveSessionRef.current;
+    if (!session || !buffer.data.byteLength) return;
+    const pcm = normalizePcm16(buffer.data, buffer.sampleRate, 16000);
+    if (pcm.byteLength) session.sendPcm(pcm);
+  }});
 
   useEffect(() => { msgRef.current = messages; }, [messages]);
 
@@ -508,8 +517,71 @@ function Voice() {
     setActiveConv(false);
     setVoiceState('idle');
     try { stopSpeaking(); } catch {}
+    try { liveAudioStream.stream.stop(); } catch {}
+    liveSessionRef.current?.close();
+    liveSessionRef.current = null;
+    setLiveTranscript('');
     try { await recorder.stop(); } catch {}
     try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
+  };
+
+  const recordLiveTurn = async (): Promise<{text:string; lang:string}|null> => {
+    const selected = (voiceLang || 'auto').toLowerCase().split('-')[0];
+    // Automatic detection, Igbo and Pidgin deliberately retain the upload STT path.
+    if (!['en','ha','yo','fr','sw'].includes(selected)) return null;
+    const permission = await AudioModule.requestRecordingPermissionsAsync();
+    if (!permission.granted) throw new Error('Microphone permission required');
+    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+    setLiveTranscript('');
+    let finalText = '';
+    let interimText = '';
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let resolveTurn!: (value: {text:string; lang:string}|null) => void;
+    let rejectTurn!: (error: Error) => void;
+    const result = new Promise<{text:string; lang:string}|null>((resolve,reject) => { resolveTurn=resolve; rejectTurn=reject; });
+    const finish = (value: {text:string; lang:string}|null) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      resolveTurn(value);
+    };
+    const session = await connectLiveTranscription(selected, (event) => {
+      if (event.type === 'transcript') {
+        if (event.is_final && event.text.trim()) {
+          finalText = (finalText + ' ' + event.text.trim()).trim();
+          interimText = '';
+        } else {
+          interimText = event.text.trim();
+        }
+        setLiveTranscript((finalText + ' ' + interimText).trim());
+        if (event.speech_final) {
+          const text = (finalText || interimText).trim();
+          if (text) finish({ text, lang: detectNativeLanguage(text, selected) });
+        }
+      } else if (event.type === 'error' || event.type === 'unsupported_language') {
+        rejectTurn(new Error(event.type === 'error' ? event.code : 'unsupported_language'));
+      }
+    }, () => {
+      if (!settled) finish(finalText.trim()
+        ? { text: finalText.trim(), lang: detectNativeLanguage(finalText, selected) }
+        : null);
+    });
+    liveSessionRef.current = session;
+    try {
+      await liveAudioStream.stream.start();
+      timer = setTimeout(() => {
+        const text = (finalText || interimText).trim();
+        finish(text ? { text, lang: detectNativeLanguage(text, selected) } : null);
+      }, 15000);
+      return await result;
+    } finally {
+      if (timer) clearTimeout(timer);
+      try { liveAudioStream.stream.stop(); } catch {}
+      session.close();
+      if (liveSessionRef.current === session) liveSessionRef.current = null;
+      try { await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }); } catch {}
+    }
   };
 
   const recordTurn = async (): Promise<string|null> => {
@@ -584,14 +656,31 @@ function Voice() {
     let completedTurns = 0;
     while (activeRef.current && failures < MAX_FAILURES) {
       setVoiceState('listening');
-      const uri = await recordTurn();
+      let liveResult: {text:string; lang:string}|null = null;
+      try { liveResult = await recordLiveTurn(); } catch (error) {
+        console.warn('[GAIA live STT] falling back to recorded-turn transcription', error);
+      }
       if (!activeRef.current) break;
-      if (!uri) { failures++; continue; }
-
+      let text = liveResult?.text || '';
+      let lang = liveResult?.lang || 'en-NG';
+      if (!liveResult) {
+        const uri = await recordTurn();
+        if (!activeRef.current) break;
+        if (!uri) { failures++; continue; }
+        setVoiceState('thinking');
+        const sttStartedAt = Date.now();
+        const transcribed = await transcribeTurn(uri);
+        text = transcribed.text;
+        lang = transcribed.lang;
+        console.info('[GAIA voice latency]', { stage: 'stt_complete', duration_ms: Date.now() - sttStartedAt });
+      } else {
+        console.info('[GAIA voice latency]', { stage: 'live_stt_complete' });
+      }
+      setLiveTranscript('');
+      if (!activeRef.current) break;
+      if (!text) { failures++; continue; }
+      failures = 0;
       setVoiceState('thinking');
-      const sttStartedAt = Date.now();
-      const { text, lang } = await transcribeTurn(uri);
-      console.info('[GAIA voice latency]', { stage: 'stt_complete', duration_ms: Date.now() - sttStartedAt });
       if (!activeRef.current) break;
       if (!text) { failures++; continue; }
       failures = 0;
@@ -818,13 +907,13 @@ function Voice() {
               </View>
             ) : null}
 
-            {voiceState==='listening' && showTranscript && lastUser ? (
+            {voiceState==='listening' && showTranscript && (liveTranscript || lastUser) ? (
               <View style={[styles.saidBox,{backgroundColor:theme.surface,borderColor:theme.border}]}>
                 <View style={styles.saidBoxHead}>
                   <Ionicons name="mic" size={14} color={theme.accent} />
-                  <Text style={[styles.saidBoxLbl,{color:theme.accent}]}>You said:</Text>
+                  <Text style={[styles.saidBoxLbl,{color:theme.accent}]}>{liveTranscript ? 'Live transcript · provisional:' : 'You said:'}</Text>
                 </View>
-                <Text style={[styles.saidBoxTxt,{color:theme.ink}]}>{lastUser}</Text>
+                <Text style={[styles.saidBoxTxt,{color:theme.ink}]}>{liveTranscript || lastUser}</Text>
               </View>
             ) : null}
           </ScrollView>
