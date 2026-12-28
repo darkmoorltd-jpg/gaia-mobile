@@ -369,50 +369,72 @@ function Voice() {
   };
   const newChat = () => { setMessages([]); setSessionId(newSessionId()); setShowComplete(false); setScreen('chat'); };
 
-  // ── FIX 1: askAI respects lang argument ──
-  const askAI = async (question: string, lang: string): Promise<string> => {
+  // Every text and voice answer crosses the same governance gateway before display.
+  const askAI = async (question: string, lang: string, channel: 'text'|'voice' = 'text', messageId?: string): Promise<string> => {
     const { data: { session } } = await supabase.auth.getSession();
-    const t = session?.access_token;
-    if (!t) return '';
-    try {
-      // ── If knowledge mode is on, try RAG first ──
-      if (knowledgeEnabled) {
-        try {
-          const kr = await fetch(API_BASE + '/knowledge/ask', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-            body: JSON.stringify({ question, top_k: 6 }),
-          });
-          if (kr.ok) {
-            const kd = await kr.json();
-            if (kd.found > 0 && kd.answer) {
-              setLastCitations(kd.citations || []);
-              return kd.answer + (kd.citations?.length
-                ? '\n\n_Sources: ' + kd.citations.map((c: any) => `[${c.id}] ${c.document_title}${c.page ? ' p.' + c.page : ''}`).join(' · ') + '_'
-                : '');
-            }
+    const token = session?.access_token;
+    if (!token) return 'Please sign in again. GAIA could not verify your session.';
+
+    let draftAnswer = '';
+    let citations: any[] = [];
+    if (knowledgeEnabled) {
+      try {
+        const kr = await fetch(API_BASE + '/knowledge/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ question, top_k: 6 }),
+        });
+        if (kr.ok) {
+          const kd = await kr.json();
+          if (kd.found > 0 && kd.answer) {
+            draftAnswer = String(kd.answer);
+            citations = Array.isArray(kd.citations) ? kd.citations : [];
           }
-        } catch (ke) { console.log('knowledge lookup failed', ke); }
-        // Fall through to normal chat if RAG found nothing
+        }
+      } catch (e) { console.log('knowledge lookup failed', e); }
+    }
+
+    if (!draftAnswer) {
+      try {
+        const history = msgRef.current.slice(-MAX_HISTORY_SENT).map(m => ({ role: m.role, content: m.content }));
+        const response = await fetch(API_BASE + '/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({
+            language: lang || voiceLang || resolveLanguage(question || ''),
+            message: question,
+            history,
+          }),
+        });
+        if (!response.ok) return 'GAIA could not generate a response. Please try again.';
+        const data = await response.json();
+        draftAnswer = String(data.reply || data.answer || '');
+      } catch {
+        return 'GAIA could not reach the answer service. Please try again.';
       }
+    }
+    if (!draftAnswer.trim()) return 'GAIA could not produce an answer. Please try again.';
 
+    // Fail closed: never display a generated answer if the governance gateway is unavailable.
+    const { data: gate, error: gateError } = await supabase.functions.invoke('gaia-answer-intelligence-gateway', {
+      body: { question, answer: draftAnswer, channel, session_id: sessionId, message_id: messageId || null },
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    if (gateError || !gate?.ok) {
+      console.error('GAIA answer governance unavailable', gateError?.message || gate?.error);
       setLastCitations([]);
-      const history = msgRef.current.slice(-MAX_HISTORY_SENT).map(m=>({ role: m.role, content: m.content }));
-      const r = await fetch(API_BASE + '/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-        body: JSON.stringify({
-          language: lang || voiceLang || resolveLanguage(question || ''),
-          message: question,
-          history,
-        }),
-      });
-      if (!r.ok) return '';
-      const d = await r.json();
-      return d.reply || d.answer || '';
-    } catch { return ''; }
+      return 'GAIA has temporarily withheld this response because its evidence and safety checks are unavailable. Please try again later or contact an agricultural extension professional.';
+    }
+    if (gate.gate_action === 'hold_for_expert_review') {
+      setLastCitations([]);
+      return '⚠️ GAIA has withheld this response pending independent expert review. This question may involve high-risk agricultural, veterinary, chemical, or food-safety advice. Do not act on an unreviewed recommendation. Please contact a qualified extension officer or veterinary professional.';
+    }
+    setLastCitations(citations);
+    const sourceNote = citations.length
+      ? '\\n\\n_Sources retrieved: ' + citations.map((item: any) => `[${item.id}] ${item.document_title || 'Knowledge source'}${item.page ? ' p.' + item.page : ''}`).join(' · ') + '_'
+      : '';
+    return draftAnswer + sourceNote + '\\n\\n_Evidence status: NOT INDEPENDENTLY VERIFIED. Retrieved knowledge availability does not establish that every claim is supported. Confirm important decisions with a qualified agricultural or veterinary professional._';
   };
-
   // ── Send text ──
   const sendText = async () => {
     if (!input.trim() || busy) return;
@@ -421,7 +443,7 @@ function Voice() {
     try {
       const userMessage = await appendMsg('user', q);
       const lang = detectLanguage(q);
-      const reply = await askAI(q, lang);
+      const reply = await askAI(q, lang, 'text', userMessage.msg_id);
       const answer = reply || 'Sorry, I could not reach the server.';
       await appendMsg('assistant', answer);
       if (reply) {
@@ -559,7 +581,7 @@ function Voice() {
         break;
       }
 
-      const reply = await askAI(text, lang);
+      const reply = await askAI(text, lang, 'voice', voiceUserMessage.msg_id);
       const finalReply = reply || 'Sorry, I did not catch that. Please say it again.';
       await appendMsg('assistant', finalReply);
       if (reply) {
