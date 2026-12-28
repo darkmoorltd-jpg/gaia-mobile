@@ -11,7 +11,6 @@ type Partner={partner_id:string;legal_name:string};
 type Unit={product_unit_id:string;unit_code:string;product_name:string;quantity:number;unit_of_measure:string;net_weight_kg:number};
 type Shipment={shipment_id:string;shipment_code:string;status:string;batch_code:string;processor_name:string;transporter_name:string;retailer_name:string;unit_count:number;quantity_total:number;net_weight_kg_total:number;created_at:string;accepted_at?:string;dispatched_at?:string;received_at?:string;units:Unit[]};
 
-const key=(id:string,action:string)=>'gaia_distribution_v152:'+id+':'+action+':'+Date.now();
 const newKey=()=> 'gaia-distribution-'+Date.now()+'-'+Math.random().toString(36).slice(2,14);
 
 export default function DistributionShipments(){
