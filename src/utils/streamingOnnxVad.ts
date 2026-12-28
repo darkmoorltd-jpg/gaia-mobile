@@ -42,6 +42,7 @@ export class StreamingOnnxVad {
   private context = new Float32Array(MODEL.contextSamples);
   private tail: Promise<void> = Promise.resolve();
   private queuedFrames = 0;
+  private resetAfterGap = false;
   private processed = 0;
   private dropped = 0;
   private latencies: number[] = [];
@@ -97,6 +98,9 @@ export class StreamingOnnxVad {
     }
     if (this.queuedFrames >= 2) {
       this.dropped += 1;
+      // A skipped frame breaks recurrent-state continuity. Reset before the
+      // next accepted frame, after already-queued frames finish in order.
+      this.resetAfterGap = true;
       return Promise.resolve(null);
     }
 
@@ -110,6 +114,10 @@ export class StreamingOnnxVad {
 
     this.tail = this.tail.then(async () => {
       try {
+        if (this.resetAfterGap) {
+          this.resetStream();
+          this.resetAfterGap = false;
+        }
         const started = Date.now();
         const audio = new Float32Array(MODEL.contextSamples + MODEL.frameSamples);
         audio.set(this.context, 0);
@@ -141,6 +149,7 @@ export class StreamingOnnxVad {
         this.processed += 1;
         resolveResult(probability);
       } catch (error) {
+        this.unavailableReason = error instanceof Error ? error.message : 'ONNX inference failed';
         rejectResult(error);
       } finally {
         this.queuedFrames = Math.max(0, this.queuedFrames - 1);
