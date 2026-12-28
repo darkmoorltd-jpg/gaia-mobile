@@ -33,7 +33,6 @@ const MAX_HISTORY_SENT = 20;
 const LISTEN_WINDOW_MS = 8000;
 const SPEECH_START_TIMEOUT_MS = 2600;
 const END_OF_SPEECH_SILENCE_MS = 850;
-const SPEECH_METER_THRESHOLD_DB = -48;
 const MAX_FAILURES = 3;
 
 type Screen = 'welcome' | 'chat' | 'voice' | 'history';
