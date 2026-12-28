@@ -19,7 +19,7 @@ import { MarkdownOutput } from 'src/components/MarkdownOutput';
 import { LANGUAGES, speakSmart, stopSpeaking, streamGaiaDraft } from 'src/utils/voice';
 import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } from 'src/utils/nativeLanguage';
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
-import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs } from 'src/utils/conversationRuntime';
+import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -297,7 +297,7 @@ function Voice() {
   });
   const activeRef = useRef(false);
   const duplexControllerRef = useRef(new DuplexConversationController());
-  const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
+  const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);\n  const liveFusionRef = useRef<LiveAcousticTranscriptFusion | null>(null);\n  const liveFinalTextRef = useRef('');\n  const liveFinishRef = useRef<((text: string) => void) | null>(null);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
   const pendingBargeInRef = useRef<{text:string; lang:string}|null>(null);
