@@ -1,4 +1,4 @@
-# GAIA Driver v1.6.5 — Full Driver-to-Warehouse End-to-End Acceptance
+# GAIA Driver v1.6.6 — Full Driver-to-Warehouse End-to-End Acceptance
 
 ## Purpose
 
