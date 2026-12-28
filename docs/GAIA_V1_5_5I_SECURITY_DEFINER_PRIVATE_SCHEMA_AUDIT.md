@@ -5,13 +5,11 @@
 
 ## Executive result
 
-No direct client route into the audited private GAIA schemas was demonstrated through schema USAGE. The important distinction is that PostgreSQL reports function EXECUTE privilege separately from schema USAGE. A client can have EXECUTE on a function and still be unable to resolve/call it when it lacks USAGE on the containing schema.
+The audit found an important exception to the initial isolation assumption: **authenticated has USAGE on gaia_private**, and 23 SECURITY DEFINER functions in that schema have explicit EXECUTE grants to authenticated. This is a latent privileged API surface. Whether it is currently callable through PostgREST also depends on whether gaia_private is included in the project's exposed Data API schemas; that setting was not verified in this gate.
 
-Do not misclassify those redundant function EXECUTE grants as reachable API endpoints. Equally, do not ignore them: they are latent grants if schema USAGE is ever granted later.
+Do not grant schema USAGE to any additional GAIA private schema. Do not assume that a schema name containing "private" makes it private.
 
 ## SECURITY DEFINER inventory
-
-Catalog inventory across GAIA-prefixed schemas:
 
 | Schema | SECURITY DEFINER functions | anon EXECUTE | authenticated EXECUTE | Missing fixed search_path |
 |---|---:|---:|---:|---:|
@@ -21,46 +19,64 @@ Catalog inventory across GAIA-prefixed schemas:
 | gaia_validation | 7 | 0 | 3 | 0 |
 | **Total** | **57** | **1** | **27** | **0** |
 
-Other GAIA-prefixed schemas returned no SECURITY DEFINER functions in this inventory.
+All 57 GAIA-prefixed SECURITY DEFINER functions have a function-level search_path setting. This is necessary, not sufficient.
 
-## Schema isolation
+## Schema USAGE results
 
-The following schemas have no USAGE privilege for anon or authenticated:
-- gaia_intelligence
-- gaia_knowledge
-- gaia_aqua
-- gaia_casework
-- gaia_vet
+| Schema | anon USAGE | authenticated USAGE |
+|---|---:|---:|
+| gaia_aqua | No | No |
+| gaia_casework | No | No |
+| gaia_intelligence | No | No |
+| gaia_knowledge | No | No |
+| gaia_private | No | **YES** |
+| gaia_validation | No | No |
+| gaia_vet | No | No |
 
-The catalog query also confirmed no client USAGE for gaia_private and gaia_validation.
+### High-priority finding: gaia_private
 
-### Latent grants requiring cleanup consideration
+23 SECURITY DEFINER functions have explicit authenticated EXECUTE grants, including:
+- farm-boundary evidence submission and admin review;
+- farmer-to-processor/retailer access grants;
+- distribution manifest creation, acceptance, dispatch, receipt and cancellation;
+- product serialization, release and sale;
+- batch recall and lifecycle listing operations.
 
-- gaia_knowledge.normalize_diagnostic_input_raw(text,jsonb): EXECUTE is inherited by anon and authenticated through the default function ACL (PUBLIC), but the schema itself has no client USAGE. The function is SECURITY DEFINER, uses an empty search_path, fully qualifies its cross-schema references, and normalizes caller-supplied JSON against approved veterinary/aquaculture symptom and parameter dictionaries. It does not appear to return user-owned rows. Treat as a deliberately designed internal normalization function only if its caller architecture is documented; otherwise revoke PUBLIC EXECUTE and grant only to the intended server role in a separately reviewed migration.
-- gaia_private: 23 functions have explicit authenticated EXECUTE grants, but schema USAGE is absent. This includes farm-boundary, distribution custody, product serialization, recall, and admin review routines. These are latent privileges and must not become reachable by granting schema USAGE wholesale.
-- gaia_validation: 3 SECURITY DEFINER functions have authenticated EXECUTE grants while schema USAGE is absent. Reviewer registration and review-submission operations require an explicit caller/role model before any schema exposure.
+The schema USAGE grant plus function EXECUTE grants means PostgreSQL-level access is present for authenticated sessions. Confirm whether gaia_private is included in the Supabase Data API exposed-schema configuration. If it is exposed, treat these functions as reachable RPC endpoints and perform a function-by-function authorization review immediately. If it is not exposed, the grants remain latent and must not be made reachable by a future schema configuration change.
 
-## SECURITY DEFINER code observations
+Do not revoke the 23 grants in bulk: the mobile application may currently depend on private RPCs through an API gateway or another controlled path. First establish actual API exposure and call paths, then prepare a compatibility-tested migration.
 
-- All 57 GAIA-prefixed SECURITY DEFINER functions have a function-level search_path setting.
-- gaia_intelligence has 10 SECURITY DEFINER functions and zero anon/authenticated EXECUTE grants.
-- The inspected gaia_intelligence functions are principally internal trigger/guard/ingestion/purge routines and a service-role embedding batch function. The embedding batch function is explicitly granted to service_role, not public client roles.
-- A fixed search_path is necessary but not sufficient. Continue checking fully qualified object references, dynamic SQL, caller identity, role membership, and whether the function returns private information or permits state transitions.
+### gaia_knowledge.normalize_diagnostic_input_raw(text,jsonb)
 
-## Important limitation
+EXECUTE is inherited by anon and authenticated through the default function ACL (PUBLIC), but gaia_knowledge has no client USAGE. The function is SECURITY DEFINER, uses an empty search_path, fully qualifies its cross-schema references, and normalizes caller-supplied JSON against approved veterinary/aquaculture symptom and parameter dictionaries. It does not appear to return user-owned rows. Confirm intended caller architecture; if not deliberately public, revoke PUBLIC EXECUTE and grant only to the intended server role in a separately reviewed migration.
 
-This was a catalog-level privilege and metadata audit, not a complete semantic review of all 57 function bodies. In particular, function bodies should be reviewed in focused batches for:
+### gaia_validation
+
+Three SECURITY DEFINER functions have authenticated EXECUTE grants, while schema USAGE is currently absent. Reviewer registration and review-submission operations require an explicit caller/role model before any schema exposure.
+
+## gaia_intelligence
+
+- 10 SECURITY DEFINER functions.
+- Zero anon/authenticated EXECUTE grants.
+- Includes internal trigger/guard/ingestion/purge routines and a service-role embedding batch function.
+- The embedding batch function is explicitly granted to service_role, not public client roles.
+
+## Important limitations
+
+This was a catalog-level privilege and metadata audit, not a complete semantic review of all 57 function bodies. It did not verify the Data API exposed-schema allowlist or enumerate every application call path.
+
+Function bodies still require focused review for:
 - auth.uid() and explicit server-role checks;
-- use of user-editable JWT metadata;
+- user-editable JWT metadata used in authorization;
 - dynamic SQL and identifier/value quoting;
 - row ownership and tenant/partner authorization;
-- data returned from SECURITY DEFINER queries;
+- sensitive data returned from SECURITY DEFINER queries;
 - trigger-only functions accidentally granted to API roles;
-- idempotency, locking, and state-transition validation.
+- idempotency, locking and state-transition validation.
 
 ## Contract test
 
-Added `supabase/tests/gaia_v1_5_5i_security_definer_isolation_contract.sql`. It asserts no client USAGE on the audited private schemas, a fixed search_path for the current 57 GAIA SECURITY DEFINER functions, and no client EXECUTE grants on gaia_intelligence SECURITY DEFINER functions. It is intentionally read-only and fails closed if the inventory changes.
+The committed read-only contract intentionally asserts that authenticated has no USAGE on gaia_private. It is expected to fail against the current production catalog until the exposure decision is resolved. The first run did fail at gaia_private, which correctly exposed the gap. This is not a passing security gate.
 
 ## Gate status
 
@@ -69,9 +85,12 @@ Added `supabase/tests/gaia_v1_5_5i_security_definer_isolation_contract.sql`. It 
 | SECURITY DEFINER inventory | 57 functions inventoried |
 | Missing fixed search_path | 0 |
 | gaia_intelligence client EXECUTE | 0 |
-| Client schema USAGE on audited private schemas | 0 |
-| Latent EXECUTE grants behind private schemas | IDENTIFIED |
-| Full semantic review of all function bodies | PENDING |
+| gaia_private authenticated schema USAGE | **FAIL — PRESENT** |
+| gaia_private authenticated EXECUTE grants | 23 |
+| Data API exposed-schema allowlist | NOT VERIFIED |
+| gaia_knowledge default PUBLIC EXECUTE | IDENTIFIED; schema USAGE absent |
+| gaia_validation latent authenticated EXECUTE | 3; schema USAGE absent |
+| Full semantic review of function bodies | PENDING |
 | Production remediation | NONE |
 | Staging schema restore/parity | STILL BLOCKED |
 
