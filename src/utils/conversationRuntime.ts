@@ -137,13 +137,33 @@ export function getAdaptiveEndpointSilenceMs(input: AdaptiveEndpointInput): numb
 }
 
 
-/** Fuses PCM acoustic activity with the live STT final-utterance signal. */
+/** Per-turn acoustic metrics used for endpoint gating and device benchmarks. */
+export interface LiveAcousticMetrics {
+  frames: number;
+  voicedFrames: number;
+  speechDurationMs: number;
+  lastSpeechAgeMs: number | null;
+  peakDbfs: number;
+  meanDbfs: number;
+  finalSignalAgeMs: number | null;
+  calibrated: boolean;
+}
+
+/**
+ * Fuses PCM activity with STT final events. Short isolated energy bursts are
+ * rejected; a final transcript needs repeated acoustic evidence before it can
+ * close a turn. Metrics are diagnostic only and do not imply model accuracy.
+ */
 export class LiveAcousticTranscriptFusion {
   private readonly vad = new AdaptiveVoiceActivityDetector(400);
-  private startedAt = Date.now();
+  private readonly startedAt = Date.now();
   private lastSpeechAt = 0;
+  private firstSpeechAt = 0;
   private finalSignalAt: number | null = null;
   private frames = 0;
+  private voicedFrames = 0;
+  private peakDbfs = -120;
+  private dbfsTotal = 0;
 
   updatePcm16(data: ArrayBuffer, now = Date.now()): { speaking: boolean; dbfs: number } {
     if (!data.byteLength || data.byteLength % 2) return { speaking: false, dbfs: -120 };
@@ -157,7 +177,13 @@ export class LiveAcousticTranscriptFusion {
     const dbfs = rms > 0 ? 20 * Math.log10(rms) : -120;
     const activity = this.vad.update(dbfs, now - this.startedAt);
     this.frames += 1;
-    if (activity.speaking) this.lastSpeechAt = now;
+    this.dbfsTotal += dbfs;
+    this.peakDbfs = Math.max(this.peakDbfs, dbfs);
+    if (activity.speaking) {
+      this.voicedFrames += 1;
+      if (!this.firstSpeechAt) this.firstSpeechAt = now;
+      this.lastSpeechAt = now;
+    }
     return { speaking: activity.speaking, dbfs };
   }
 
@@ -165,9 +191,32 @@ export class LiveAcousticTranscriptFusion {
     if (this.finalSignalAt === null) this.finalSignalAt = now;
   }
 
+  /** Rejects one/two-frame clicks, knocks and isolated farm-equipment transients. */
+  hasReliableSpeechEvidence(): boolean {
+    return this.voicedFrames >= 3 && this.firstSpeechAt > 0 &&
+      this.lastSpeechAt - this.firstSpeechAt >= 100;
+  }
+
   shouldFinalize(now = Date.now()): boolean {
     if (this.finalSignalAt === null || this.frames < 3) return false;
-    const acousticSilence = this.lastSpeechAt === 0 || now - this.lastSpeechAt >= 180;
+    // Require sustained evidence, but retain a bounded STT-final fallback for
+    // quiet voices whose energy is below the adaptive threshold.
+    const evidence = this.hasReliableSpeechEvidence() || this.voicedFrames >= 2;
+    if (!evidence) return false;
+    const acousticSilence = this.lastSpeechAt > 0 && now - this.lastSpeechAt >= 220;
     return acousticSilence || now - this.finalSignalAt >= 900;
+  }
+
+  getMetrics(now = Date.now()): LiveAcousticMetrics {
+    return {
+      frames: this.frames,
+      voicedFrames: this.voicedFrames,
+      speechDurationMs: this.firstSpeechAt && this.lastSpeechAt ? Math.max(0, this.lastSpeechAt - this.firstSpeechAt) : 0,
+      lastSpeechAgeMs: this.lastSpeechAt ? Math.max(0, now - this.lastSpeechAt) : null,
+      peakDbfs: this.peakDbfs,
+      meanDbfs: this.frames ? this.dbfsTotal / this.frames : -120,
+      finalSignalAgeMs: this.finalSignalAt === null ? null : Math.max(0, now - this.finalSignalAt),
+      calibrated: this.frames > 0,
+    };
   }
 }
