@@ -422,7 +422,7 @@ export default function VideoScanScreen() {
         <Text style={styles.sectionTitle}>4. Crop growth stage</Text>
         <View style={styles.consentCard}>
           <Text style={styles.note}>Record the dominant crop growth stage for this inspection. This is farmer-reported context, not an AI-verified phenology measurement. Select Unknown when the stage is mixed or uncertain.</Text>
-          <View style={styles.focusRow}>
+          <View style={[styles.focusRow, { flexWrap: 'wrap' }]}>
             {[
               ['unknown', 'Unknown'],
               ['seedling', 'Seedling'],
