@@ -42,7 +42,6 @@ export class StreamingOnnxVad {
   private context = new Float32Array(MODEL.contextSamples);
   private tail: Promise<void> = Promise.resolve();
   private queuedFrames = 0;
-  private resetAfterGap = false;
   private processed = 0;
   private dropped = 0;
   private latencies: number[] = [];
@@ -98,9 +97,14 @@ export class StreamingOnnxVad {
     }
     if (this.queuedFrames >= 2) {
       this.dropped += 1;
-      // A skipped frame breaks recurrent-state continuity. Reset before the
-      // next accepted frame, after already-queued frames finish in order.
-      this.resetAfterGap = true;
+      // Insert a state-reset barrier after already accepted frames. This keeps
+      // recurrent state aligned with the real audio timeline when a VAD frame
+      // is dropped, without delaying the independent STT PCM path.
+      this.tail = this.tail.then(() => {
+        this.resetStream();
+      }).catch(error => {
+        this.unavailableReason = error instanceof Error ? error.message : 'ONNX VAD queue failed';
+      });
       return Promise.resolve(null);
     }
 
@@ -114,10 +118,7 @@ export class StreamingOnnxVad {
 
     this.tail = this.tail.then(async () => {
       try {
-        if (this.resetAfterGap) {
-          this.resetStream();
-          this.resetAfterGap = false;
-        }
+        if (!this.session) throw new Error(this.unavailableReason || 'ONNX VAD session is unavailable');
         const started = Date.now();
         const audio = new Float32Array(MODEL.contextSamples + MODEL.frameSamples);
         audio.set(this.context, 0);
@@ -126,7 +127,7 @@ export class StreamingOnnxVad {
         const feeds: Record<string, ort.Tensor> = {
           [MODEL.inputs.audio]: new ort.Tensor('float32', audio, [1, audio.length]),
           [MODEL.inputs.state]: new ort.Tensor('float32', this.recurrentState, [2, 1, 128]),
-          [MODEL.inputs.sampleRate]: new ort.Tensor('int64', BigInt64Array.from([16000n]), []),
+          [MODEL.inputs.sampleRate]: new ort.Tensor('int64', BigInt64Array.from([16000n]), [1]),
         };
         const output = await this.session!.run(feeds);
         const probabilityTensor = output[MODEL.outputs.probability];
@@ -150,6 +151,9 @@ export class StreamingOnnxVad {
         resolveResult(probability);
       } catch (error) {
         this.unavailableReason = error instanceof Error ? error.message : 'ONNX inference failed';
+        const failedSession = this.session;
+        this.session = null;
+        try { await failedSession?.release(); } catch {}
         rejectResult(error);
       } finally {
         this.queuedFrames = Math.max(0, this.queuedFrames - 1);
