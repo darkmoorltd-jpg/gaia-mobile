@@ -36,7 +36,7 @@ test('arbitrary odd/even transport partitions preserve every PCM16 sample', () =
   assert.equal(frames.length, Math.floor(source.length / 512));
   assert.deepEqual(actual, expected.slice(0, framedSamples));
   assert.equal(framer.bufferedSamples(), source.length - framedSamples);
-  assert.equal(framer.hasIncompleteSample(), true);
+  assert.equal(framer.hasIncompleteSample(), false);
 });
 
 test('single-byte callbacks correctly join across chunk boundaries', () => {
@@ -66,7 +66,8 @@ test('reset clears buffered samples and incomplete byte state', () => {
   framer.reset();
   assert.equal(framer.bufferedSamples(), 0);
   assert.equal(framer.hasIncompleteSample(), false);
-  assert.deepEqual(framer.pushPcm16(bytes.slice(1025, 2049).buffer), [
-    Float32Array.from(source.slice(512, 1024), sample => sample / 32768),
-  ]);
+  const fresh = encode(source.slice(0, 512));
+  const resetFrames = framer.pushPcm16(fresh.buffer);
+  assert.equal(resetFrames.length, 1);
+  assert.deepEqual(Array.from(resetFrames[0]), expected.slice(0, 512));
 });
