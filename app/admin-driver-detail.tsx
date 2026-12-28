@@ -90,7 +90,7 @@ export default function AdminDriverDetail() {
       ];
 
       const signOne = async (path: string) => {
-        const clean = String(path).replace(/^driver-docs\\//, '').replace(/^\\/+/, '');
+        const clean = String(path).replace(/^driver-docs\//, '').replace(/^\/+/, '');
         const { data: s } = await supabase.storage.from('driver-docs').createSignedUrl(clean, 60 * 60 * 24);
         return s?.signedUrl || '';
       };
