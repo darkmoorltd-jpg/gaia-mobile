@@ -248,11 +248,11 @@ export async function streamGaiaDraft(
       const chunk = await reader.read();
       if (chunk.done) break;
       buffer += decoder.decode(chunk.value, { stream: true });
-      const events = buffer.split(/\\r?\\n\\r?\\n/);
+      const events = buffer.split(/\r?\n\r?\n/);
       buffer = events.pop() || '';
       for (const eventText of events) {
-        const eventName = eventText.match(/^event:\\s*(.+)$/m)?.[1]?.trim();
-        const dataLine = eventText.split(/\\r?\\n/).find(line => line.startsWith('data:'));
+        const eventName = eventText.match(/^event:\s*(.+)$/m)?.[1]?.trim();
+        const dataLine = eventText.split(/\r?\n/).find(line => line.startsWith('data:'));
         if (!dataLine) continue;
         let data: any;
         try { data = JSON.parse(dataLine.slice(5).trim()); } catch { continue; }
