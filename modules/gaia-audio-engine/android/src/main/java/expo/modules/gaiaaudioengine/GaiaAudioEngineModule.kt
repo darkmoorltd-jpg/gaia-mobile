@@ -54,7 +54,7 @@ class GaiaAudioEngineModule : Module() {
       val captureTs = AudioTimestamp()
       val renderTs = AudioTimestamp()
       val captureValid = capture != null && capture.getTimestamp(captureTs, AudioTimestamp.TIMEBASE_MONOTONIC) == AudioRecord.SUCCESS
-      val renderValid = render != null && render.getTimestamp(renderTs) == AudioTrack.SUCCESS
+      val renderValid = render != null && render.getTimestamp(renderTs)
       mapOf(
         "platform" to "android",
         "captureValid" to captureValid,
