@@ -29,14 +29,21 @@ public class GaiaAudioEngineModule: Module {
     }
 
     AsyncFunction("getClockSnapshot") { () -> [String: Any] in
+      self.timelineLock.lock()
+      let captureSampleTime = self.latestCaptureSampleTime
+      let captureHostTime = self.latestCaptureHostTime
+      let captureValid = self.latestCaptureHostTimeValid
+      let captureRate = self.activeSampleRate
+      let renderRate = self.playbackFormat?.sampleRate ?? 0
+      self.timelineLock.unlock()
       var result: [String: Any] = [
         "platform": "ios",
-        "captureSampleRate": self.activeSampleRate,
-        "renderSampleRate": self.playbackFormat?.sampleRate ?? 0,
-        "captureValid": self.latestCaptureHostTimeValid,
-        "captureFramePosition": self.latestCaptureSampleTime,
-        "captureHostTimeTicks": self.latestCaptureHostTime,
-        "captureHostTimeSeconds": self.latestCaptureHostTimeValid ? AVAudioTime.seconds(forHostTime: self.latestCaptureHostTime) : -1,
+        "captureSampleRate": captureRate,
+        "renderSampleRate": renderRate,
+        "captureValid": captureValid,
+        "captureFramePosition": captureSampleTime,
+        "captureHostTimeTicks": captureHostTime,
+        "captureHostTimeSeconds": captureValid ? AVAudioTime.seconds(forHostTime: captureHostTime) : -1,
         "captureTimestampSource": "AVAudioTime_from_input_tap",
         "renderTimestampSource": "AVAudioPlayerNode_lastRenderTime"
       ]
