@@ -83,6 +83,14 @@ export default function ResearchCommandCentre() {
   const [synthesisUncertainty, setSynthesisUncertainty] = useState('');
   const [synthesisImplications, setSynthesisImplications] = useState('');
   const [synthesisReviewReason, setSynthesisReviewReason] = useState<Record<string,string>>({});
+  const [knowledgeReleases, setKnowledgeReleases] = useState<any[]>([]);
+  const [releaseBoundaries, setReleaseBoundaries] = useState('Applies only to the crop/species, production system, geography, study population and environmental conditions represented in the verified evidence. Validate local conditions before operational use.');
+  const [releaseExclusions, setReleaseExclusions] = useState('Do not apply outside the documented crop/species, cultivar, geography, treatment, dosage or environmental conditions without additional evidence.');
+  const [releaseUncertainty, setReleaseUncertainty] = useState('Evidence remains limited by the reported study designs, sample sizes, methods and documented limitations. This synthesis is not a guarantee of outcomes.');
+  const [releaseSafetyClass, setReleaseSafetyClass] = useState('research_only');
+  const [releaseChannel, setReleaseChannel] = useState('gaia_brain_internal');
+  const [releaseRationales, setReleaseRationales] = useState<Record<string,string>>({});
+
   const [comparisonCandidates, setComparisonCandidates] = useState<any[]>([]);
   const [comparisonThreshold, setComparisonThreshold] = useState('0.18');
   const [comparisonScanning, setComparisonScanning] = useState(false);
@@ -140,14 +148,16 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }, { data: semantic, error: semanticError }, { data: panels, error: panelsError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }, { data: semantic, error: semanticError }, { data: panels, error: panelsError }, { data: releases, error: releasesError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
         supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
         supabase.rpc('gaia_researcher_list_synthesis_reports', { p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_comparison_candidates', { p_status: 'pending_comparison', p_limit: 40 }),
-        supabase.rpc('gaia_researcher_list_semantic_candidates', { p_status: 'pending_expert_assessment', p_limit: 40 }),\n        supabase.rpc('gaia_researcher_list_multi_expert_context_panels', { p_limit: 30 }),
+        supabase.rpc('gaia_researcher_list_semantic_candidates', { p_status: 'pending_expert_assessment', p_limit: 40 }),
+        supabase.rpc('gaia_researcher_list_multi_expert_context_panels', { p_limit: 30 }),
+        supabase.rpc('gaia_researcher_list_knowledge_release_candidates', { p_limit: 40 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
@@ -155,14 +165,18 @@ export default function ResearchCommandCentre() {
       if (jobsError) setError(jobsError.message);
       if (synthesesError) setError(synthesesError.message);
       if (candidatesError) setError(candidatesError.message);
-      if (semanticError) setError(semanticError.message);\n      if (panelsError) setError(panelsError.message);
+      if (semanticError) setError(semanticError.message);
+      if (panelsError) setError(panelsError.message);
+      if (releasesError) setError(releasesError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
       setLiteratureJobs(jobs || []);
       setSynthesisReports(syntheses || []);
       setComparisonCandidates(candidates || []);
-      setSemanticCandidates(semantic || []);\n      setContextPanels(panels || []);
+      setSemanticCandidates(semantic || []);
+      setContextPanels(panels || []);
+      setKnowledgeReleases(releases || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
@@ -170,7 +184,9 @@ export default function ResearchCommandCentre() {
       setLiteratureJobs([]);
       setSynthesisReports([]);
       setComparisonCandidates([]);
-      setSemanticCandidates([]);\n      setContextPanels([]);
+      setSemanticCandidates([]);
+      setContextPanels([]);
+      setKnowledgeReleases([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -917,6 +933,42 @@ export default function ResearchCommandCentre() {
               </View>
             ))}
             {synthesisReports.length===0 ? <Text style={styles.empty}>No synthesis reports created yet.</Text> : null}
+
+
+            <Text style={styles.sectionTitle}>Scientific Evidence Synthesis & Knowledge Release v4</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Prepare a governed knowledge release</Text>
+              <Text style={styles.muted}>Only a published synthesis with at least two currently verified claims from distinct publications and a completed independent expert panel covering claims in that synthesis can enter this workflow. Approval creates a versioned internal knowledge record. It does not train a model, publish farmer advice or authorize treatment recommendations.</Text>
+              <Field label="Applicability boundaries (minimum 80 characters)" value={releaseBoundaries} onChangeText={setReleaseBoundaries} multiline styles={styles}/>
+              <Field label="Excluded conditions (minimum 40 characters)" value={releaseExclusions} onChangeText={setReleaseExclusions} multiline styles={styles}/>
+              <Field label="Uncertainty statement (minimum 40 characters)" value={releaseUncertainty} onChangeText={setReleaseUncertainty} multiline styles={styles}/>
+              <Text style={styles.label}>Safety classification</Text>
+              <View style={styles.chips}>{['research_only','decision_support_candidate','restricted_high_impact'].map(x=><Chip key={x} label={pretty(x)} active={releaseSafetyClass===x} onPress={()=>setReleaseSafetyClass(x)} styles={styles}/>)}</View>
+              <Text style={styles.label}>Release channel</Text>
+              <View style={styles.chips}>{['gaia_brain_internal','research_reference'].map(x=><Chip key={x} label={pretty(x)} active={releaseChannel===x} onPress={()=>setReleaseChannel(x)} styles={styles}/>)}</View>
+              {synthesisReports.filter((r:any)=>r.status==='published').map((report:any)=><View key={report.id} style={{marginTop:10}}>
+                <Text style={styles.body}>{report.title} · v{report.version} · {report.claim_count} claims / {report.source_count} publications</Text>
+                <Action label="CREATE RELEASE CANDIDATE" onPress={async()=>{try{const {data,error:e}=await supabase.rpc('gaia_researcher_create_knowledge_release_candidate',{p_report_id:report.id,p_applicability_boundaries:releaseBoundaries,p_excluded_conditions:releaseExclusions,p_uncertainty_snapshot:releaseUncertainty,p_safety_class:releaseSafetyClass,p_release_channel:releaseChannel});if(e)throw e;Alert.alert('Release candidate created',String(data||'Candidate saved.'));await load();}catch(e:any){Alert.alert('Release candidate blocked',e?.message||'Eligibility requirements were not met.');}}} styles={styles} compact/>
+              </View>)}
+            </View>
+            {knowledgeReleases.map((release:any)=><View key={release.release_id} style={styles.card}>
+              <View style={styles.rowBetween}><Text style={styles.cardTitle}>Knowledge release · {String(release.release_id).slice(0,8)}</Text><Badge label={release.status} styles={styles}/></View>
+              <Text style={styles.small}>Report {String(release.report_id).slice(0,8)} · v{release.report_version} · {pretty(release.release_channel)} · {pretty(release.safety_class)}</Text>
+              <Text style={styles.body}>Applicability: {release.applicability_boundaries}</Text>
+              <Text style={styles.small}>Excluded: {release.excluded_conditions}</Text>
+              <Text style={styles.small}>Uncertainty: {release.uncertainty_snapshot}</Text>
+              <Text style={styles.small}>{(release.evidence_snapshot||[]).length} evidence claims · {(release.expert_review_snapshot||[]).length} independent expert panels</Text>
+              {release.status==='draft'?<Action label="SUBMIT RELEASE FOR ADMIN REVIEW" onPress={async()=>{try{const {error:e}=await supabase.rpc('gaia_researcher_submit_knowledge_release_candidate',{p_release_id:release.release_id,p_rationale:'Submitting this versioned evidence package for independent research governance review.'});if(e)throw e;Alert.alert('Submitted','The release is now awaiting an independent research administrator.');await load();}catch(e:any){Alert.alert('Submission blocked',e?.message||'Unable to submit.');}}} styles={styles}/>:null}
+              {release.status==='submitted' && snapshot?.membership?.professional_role==='research_admin'?<>
+                <Field label="Independent admin decision rationale (minimum 50 characters)" value={releaseRationales[release.release_id]||''} onChangeText={(v:string)=>setReleaseRationales(old=>({...old,[release.release_id]:v}))} multiline styles={styles}/>
+                <View style={styles.buttonRow}>
+                  <Action label="APPROVE INTERNAL RELEASE" onPress={async()=>{try{const {error:e}=await supabase.rpc('gaia_research_admin_decide_knowledge_release',{p_release_id:release.release_id,p_decision:'approve',p_rationale:releaseRationales[release.release_id]});if(e)throw e;Alert.alert('Approved','Versioned internal knowledge record created. Farmer guidance remains disabled.');await load();}catch(e:any){Alert.alert('Approval blocked',e?.message||'Unable to approve.');}}} styles={styles} compact/>
+                  <Action label="REJECT" onPress={async()=>{try{const {error:e}=await supabase.rpc('gaia_research_admin_decide_knowledge_release',{p_release_id:release.release_id,p_decision:'reject',p_rationale:releaseRationales[release.release_id]});if(e)throw e;Alert.alert('Rejected','Decision and rationale were audited.');await load();}catch(e:any){Alert.alert('Decision blocked',e?.message||'Unable to reject.');}}} styles={styles} compact danger/>
+                </View>
+              </>:null}
+              {release.status==='approved'?<Text style={styles.verified}>APPROVED INTERNAL KNOWLEDGE · FARMER GUIDANCE DISABLED</Text>:null}
+            </View>)}
+            {knowledgeReleases.length===0?<Text style={styles.empty}>No knowledge release candidates yet.</Text>:null}
 
             <Text style={styles.sectionTitle}>Scientific Claim Extraction & Evidence Mapping</Text>
             <View style={styles.panel}>
