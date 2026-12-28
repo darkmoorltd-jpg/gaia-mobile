@@ -30,7 +30,7 @@ export async function connectLiveTranscription(
   const token = session?.access_token;
   if (!token) throw new Error('Not authenticated');
 
-  const normalized = (language || 'auto').toLowerCase().slice(0, 3);
+  const normalized = (language || 'auto').toLowerCase().split('-')[0];
   const url = API_BASE.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:') +
     '/stt/live?language=' + encodeURIComponent(normalized);
 
@@ -83,4 +83,25 @@ export async function connectLiveTranscription(
       } catch {}
     },
   };
+}
+
+
+/** Convert Expo PCM int16 buffers to the 16 kHz mono format expected by GAIA's STT proxy. */
+export function normalizePcm16(input: ArrayBuffer, sourceRate: number, targetRate = 16000): ArrayBuffer {
+  if (!input.byteLength || input.byteLength % 2 !== 0) return new ArrayBuffer(0);
+  const source = new Int16Array(input);
+  if (!Number.isFinite(sourceRate) || sourceRate <= 0) return new ArrayBuffer(0);
+  if (sourceRate === targetRate) return input;
+  const outputLength = Math.max(1, Math.floor(source.length * targetRate / sourceRate));
+  const output = new Int16Array(outputLength);
+  const ratio = sourceRate / targetRate;
+  for (let i = 0; i < outputLength; i++) {
+    const position = i * ratio;
+    const left = Math.min(source.length - 1, Math.floor(position));
+    const right = Math.min(source.length - 1, left + 1);
+    const fraction = position - left;
+    const value = source[left] * (1 - fraction) + source[right] * fraction;
+    output[i] = Math.max(-32768, Math.min(32767, Math.round(value)));
+  }
+  return output.buffer;
 }
