@@ -88,6 +88,11 @@ export default function ResearchCommandCentre() {
   const [brainSearchResults, setBrainSearchResults] = useState<any[]>([]);
   const [brainTrace, setBrainTrace] = useState<any[]>([]);
   const [brainSearchBusy, setBrainSearchBusy] = useState(false);
+  const [brainSearchDomain, setBrainSearchDomain] = useState('');
+  const [brainContextTerms, setBrainContextTerms] = useState('');
+  const [brainEmbeddingBusy, setBrainEmbeddingBusy] = useState(false);
+  const [brainEmbeddingOffset, setBrainEmbeddingOffset] = useState(0);
+  const [brainEmbeddingStatus, setBrainEmbeddingStatus] = useState('');
   const [releaseBoundaries, setReleaseBoundaries] = useState('Applies only to the crop/species, production system, geography, study population and environmental conditions represented in the verified evidence. Validate local conditions before operational use.');
   const [releaseExclusions, setReleaseExclusions] = useState('Do not apply outside the documented crop/species, cultivar, geography, treatment, dosage or environmental conditions without additional evidence.');
   const [releaseUncertainty, setReleaseUncertainty] = useState('Evidence remains limited by the reported study designs, sample sizes, methods and documented limitations. This synthesis is not a guarantee of outcomes.');
