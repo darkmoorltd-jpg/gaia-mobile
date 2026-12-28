@@ -10,7 +10,7 @@
     "postinstall": "bash ./patches/apply.sh",
     "start:go": "expo start --go",
     "start:dev-client": "expo start --dev-client",
-    "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts tests/echoCalibrationCli.test.mts tests/acousticEchoControl.test.mts",
+    "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts tests/echoCalibrationCli.test.mts tests/acousticEchoControl.test.mts tests/aecPcmTrialRecorder.test.mts",
     "calibrate:echo": "node scripts/calibrate-echo-probability.mjs",
     "evaluate:echo": "node scripts/evaluate-echo-calibration.mjs"
   },
