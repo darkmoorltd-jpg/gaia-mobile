@@ -22,6 +22,7 @@ internal object AecTrialEvaluator {
     val rawEchoGain: Double?,
     val residualEchoGain: Double?,
     val erleDb: Double?,
+    val correlatedEchoAttenuationDb: Double?,
     val rawRms: Double,
     val residualRms: Double,
     val rawEchoExplainedPower: Double?,
@@ -42,7 +43,7 @@ internal object AecTrialEvaluator {
     droppedFrames: Long
   ): Result {
     fun invalid(reason: String) = Result(false, reason, sampleRate, 0, 0, 0.0, 0.0, 0.0,
-      null, null, null, 0.0, 0.0, null, null)
+      null, null, null, null, 0.0, 0.0, null, null)
 
     if (sampleRate !in 8_000..48_000) return invalid("unsupported_sample_rate")
     if (maxDelayMs !in 1..250) return invalid("invalid_max_delay")
@@ -114,11 +115,12 @@ internal object AecTrialEvaluator {
     val residualExplained = (residualDot * residualDot / refEnergy) / residualEnergy.coerceAtLeast(1.0)
     // The projection ratio measures attenuation of the reference-correlated
     // component. It is an ERLE estimate only for controlled far-end-only trials.
-    val erle = if (abs(residualGain) >= 1e-5)
+    val erle = if (residualEnergy > 1.0) 10.0 * kotlin.math.log10(rawEnergy / residualEnergy) else null
+    val correlatedAttenuation = if (abs(residualGain) >= 1e-5)
       20.0 * kotlin.math.log10(abs(rawGain) / abs(residualGain)) else null
     return Result(
       validForErle = erle != null && bestScore >= 0.55,
-      reason = if (erle != null) "valid_far_end_only_reference_correlated_estimate" else "residual_echo_below_numeric_floor",
+      reason = if (erle != null) "valid_far_end_only_energy_ratio_with_reference_alignment" else "residual_below_numeric_floor",
       sampleRate = sampleRate,
       alignedSamples = count,
       delaySamples = bestLag,
@@ -128,6 +130,7 @@ internal object AecTrialEvaluator {
       rawEchoGain = rawGain,
       residualEchoGain = residualGain,
       erleDb = erle,
+      correlatedEchoAttenuationDb = correlatedAttenuation,
       rawRms = sqrt(rawEnergy / count),
       residualRms = sqrt(residualEnergy / count),
       rawEchoExplainedPower = rawExplained,
