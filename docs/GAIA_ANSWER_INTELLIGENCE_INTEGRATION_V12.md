@@ -36,6 +36,10 @@ The Scientific Answer Verification workspace now includes a restricted live-inta
 - Intake records receive a 90-day `expires_at` timestamp. This is an expiry marker and query exclusion, not proof that automatic physical deletion has been scheduled.
 
 ## Security
+- Research intake requires an authoritative consent row: research_training=true, voice_research=true, consented_at present and withdrawn_at null. A client-supplied consent flag is not trusted.
+- No intake event or candidate claims are stored when the required opt-in is absent.
+- Consent withdrawal/deletion purges the user's intake content and edit history; account deletion cascades.
+- A daily pg_cron retention job removes expired intake and candidate-edit records after 90 days.
 - Intake and edit tables have RLS enabled.
 - Direct anon/authenticated table privileges are revoked.
 - Service-role access is used only by the authenticated Edge Function.
@@ -52,7 +56,7 @@ The Scientific Answer Verification workspace now includes a restricted live-inta
 5. The gateway does not automatically create V10 packets, citations, causal assessments, or approvals. A research administrator must curate and submit them.
 6. Low/moderate answers remain unverified and are explicitly labelled. No claim-level entailment or contradiction model is wired into the runtime.
 7. High/critical answers are withheld, but this is not a substitute for emergency response or qualified professional assessment.
-8. The intake record stores the original answer. A 90-day expiry timestamp is present, but automatic purge scheduling still needs to be configured and verified.
+8. Original question/answer intake is stored only when the authenticated user has explicitly enabled both research_training and voice_research consent, with a non-null consented_at and no withdrawal timestamp. Consent lookup failure is fail-closed. Withdrawing either scope or deleting the consent row purges the user's intake events and candidate-edit audit. Account deletion cascades through these records. A daily 03:15 UTC pg_cron job physically purges expired records after the 90-day retention window.
 9. No live authenticated text/voice transaction, real admin curation transaction, or mobile build has yet been demonstrated.
 
 ## Applied migrations
@@ -63,3 +67,6 @@ The Scientific Answer Verification workspace now includes a restricted live-inta
 
 ## Next gate
 Build claim-level semantic support/contradiction assessment and evidence-scope checks. Then run authenticated end-to-end tests across a real researcher/admin pair, a high-risk withheld case, a normal low/moderate case, RAG and non-RAG responses, and voice playback.
+
+## Consent and retention hardening
+The deployed gateway now verifies the authoritative `gaia_data_consent` row before persisting any original answer or candidate claim. It requires both `research_training` and `voice_research`, a recorded consent timestamp, and no withdrawal timestamp. When consent is absent, the gateway still performs runtime safety/evidence gating but returns no intake record and stores no conversation content. Consent withdrawal or deletion purges the user's retained intake and edits. The daily retention purge is scheduled for 03:15 UTC.
