@@ -32,7 +32,10 @@ export default function ResearchEvaluationCentre() {
     if (error) Alert.alert('Evaluation workspace', error.message);
     else {
       setSnapshot(data);
-      if (!selectedSet && data?.benchmark_sets?.length) setSelectedSet(data.benchmark_sets.find((x:any)=>x.status==='draft')?.id || data.benchmark_sets[0].id);
+      if (!selectedSet && data?.benchmark_sets?.length) {
+        const initial=data.benchmark_sets.find((x:any)=>x.status==='draft') || data.benchmark_sets[0];
+        setSelectedSet(initial.id); setDomain(initial.domain);
+      }
     }
     setLoading(false);
   },[user,selectedSet]);
@@ -63,6 +66,23 @@ export default function ResearchEvaluationCentre() {
     if(error) return Alert.alert('Could not add benchmark case',error.message);
     setQuery('');setChunkIds('');setSourceIds('');setContextTerms('');setRationale('');
     Alert.alert('Case submitted','Case is pending independent research-admin review.');
+    await load();
+  };
+
+  const reviewCase = async (caseId:string, decision:'approve'|'reject') => {
+    const rationale='Independent administrator reviewed the query, gold evidence provenance, domain fit and adjudication rationale.';
+    setBusy(true);
+    const {error}=await supabase.rpc('gaia_research_admin_review_retrieval_benchmark_case',{p_case_id:caseId,p_decision:decision,p_rationale:rationale});
+    setBusy(false);
+    if(error) return Alert.alert('Review failed',error.message);
+    await load();
+  };
+  const activateSet = async (setId:string) => {
+    const rationale='Benchmark activation approved after independent review of at least ten gold-standard retrieval cases and source provenance.';
+    setBusy(true);
+    const {error}=await supabase.rpc('gaia_research_admin_activate_retrieval_benchmark_set',{p_set_id:setId,p_rationale:rationale});
+    setBusy(false);
+    if(error) return Alert.alert('Activation failed',error.message);
     await load();
   };
 
@@ -108,6 +128,16 @@ export default function ResearchEvaluationCentre() {
     <Text style={styles.eyebrow}>GAIA BRAIN · V7</Text>
     <Text style={styles.title}>Scientific Retrieval Evaluation</Text>
     <Text style={styles.copy}>Measure whether the retrieval engine finds independently adjudicated evidence and preserves correct source citations. Similarity scores are not scientific truth.</Text>
+    {snapshot?.role==='research_admin'&&<View style={styles.card}>
+      <Text style={styles.heading}>Independent benchmark review queue</Text>
+      {(snapshot?.pending_cases||[]).length===0?<Text style={styles.muted}>No pending gold-standard cases.</Text>:(snapshot.pending_cases||[]).map((item:any)=><View key={item.id} style={styles.run}>
+        <Text style={styles.setName}>{item.set_name} · {item.domain}</Text><Text style={styles.copy}>{item.query}</Text>
+        <Text style={styles.muted}>Gold chunks: {item.gold_chunks?.length||0} · Gold sources: {item.gold_sources?.length||0}</Text>
+        <Text style={styles.muted}>{item.rationale}</Text>
+        <View style={styles.chips}><Pressable disabled={busy} onPress={()=>reviewCase(item.id,'approve')} style={styles.button}><Text style={styles.buttonText}>Approve</Text></Pressable><Pressable disabled={busy} onPress={()=>reviewCase(item.id,'reject')} style={[styles.button,{backgroundColor:palette.danger}]}><Text style={styles.buttonText}>Reject</Text></Pressable></View>
+      </View>)}
+    </View>}
+
     <View style={styles.card}>
       <Text style={styles.heading}>Create benchmark set</Text>
       <TextInput value={setName} onChangeText={setSetName} placeholder="Benchmark name" placeholderTextColor={palette.textMuted} style={styles.input}/>
@@ -119,8 +149,8 @@ export default function ResearchEvaluationCentre() {
     <View style={styles.card}>
       <Text style={styles.heading}>Gold-standard cases</Text>
       {sets.length===0?<Text style={styles.muted}>No benchmark sets yet. Create one above. Gold cases require verified, released scientific chunks.</Text>:sets.map((s:any)=><Pressable key={s.id} onPress={()=>{setSelectedSet(s.id);setDomain(s.domain);}} style={[styles.setRow,selectedSet===s.id&&styles.selected]}><View style={{flex:1}}><Text style={styles.setName}>{s.name}</Text><Text style={styles.muted}>{s.domain} · {s.approved_cases} approved · {s.status}</Text></View><Text style={styles.muted}>{selectedSet===s.id?'SELECTED':'OPEN'}</Text></Pressable>)}
-      {selected?.status==='active'&&<Pressable disabled={busy} onPress={runEvaluation} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Run live retrieval evaluation ({selected.approved_cases} approved cases)</Text>}</Pressable>}
-      {selected&&<><Text style={styles.label}>Add case to {selected.name}</Text>
+      {snapshot?.role==='research_admin'&&selected?.status==='draft'&&selected.approved_cases>=10&&<Pressable disabled={busy} onPress={()=>activateSet(selected.id)} style={styles.button}><Text style={styles.buttonText}>Activate independently reviewed benchmark</Text></Pressable>}\n      {selected?.status==='active'&&<Pressable disabled={busy} onPress={runEvaluation} style={styles.button}>{busy?<ActivityIndicator color="#07110b"/>:<Text style={styles.buttonText}>Run live retrieval evaluation ({selected.approved_cases} approved cases)</Text>}</Pressable>}
+      {snapshot?.role!=='research_admin'&&selected&&<><Text style={styles.label}>Add case to {selected.name}</Text>
         <TextInput value={query} onChangeText={setQuery} placeholder="Scientific question / query" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
         <TextInput value={contextTerms} onChangeText={setContextTerms} placeholder="Context terms (comma separated)" placeholderTextColor={palette.textMuted} style={styles.input}/>
         <TextInput value={chunkIds} onChangeText={setChunkIds} placeholder="Expected relevant chunk UUIDs (comma separated)" placeholderTextColor={palette.textMuted} multiline style={[styles.input,styles.multiline]}/>
