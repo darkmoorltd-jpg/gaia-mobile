@@ -423,8 +423,6 @@ export default function VideoScanScreen() {
           <Text style={styles.muted}>North-west: {zoneCounts.north_west ?? 0} · North-east: {zoneCounts.north_east ?? 0}</Text>
           <Text style={styles.muted}>South-west: {zoneCounts.south_west ?? 0} · South-east: {zoneCounts.south_east ?? 0}</Text>
           <Text style={styles.muted}>Unassigned observations are retained with their reason. Sectors are sampling references, not agronomic management zones.</Text>
-        </View>
-
           <Text style={styles.note}>Repeatable protocol: {samplingPlan?.protocolVersion ?? 'Unavailable — verified boundary required'}</Text>
           <Text style={styles.muted}>Matched stations: {Object.keys(stationCounts).length}/{samplingPlan?.stations.length ?? 0} · Unmatched frames: {unmatchedStationCount}</Text>
           <Text style={styles.muted}>{samplingPlan ? samplingPlan.stations.map((station) => `${station.id}: ${stationCounts[station.id] ?? 0}`).join(' · ') : 'No repeatable stations can be generated from this farm boundary.'}</Text>
