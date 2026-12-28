@@ -468,9 +468,25 @@ export default function DriverApp() {
               </Text>
 
               {activeJob.status === 'assigned' && (
-                <Pressable onPress={startTrip} disabled={busy} style={styles.btn}>
-                  {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnText}>▶ START TRIP</Text>}
-                </Pressable>
+                <>
+                  <Text style={styles.jobLine}>
+                    🏬 Warehouse: {activeJob.warehouse_company_id ? activeJob.warehouse_company_id.slice(0, 8) : 'Awaiting farmer assignment'}
+                  </Text>
+                  <Text style={styles.jobLine}>
+                    📦 Unit: {activeJob.warehouse_unit_id ? activeJob.warehouse_unit_id.slice(0, 8) : 'Not assigned'}
+                  </Text>
+                  <Pressable
+                    onPress={startTrip}
+                    disabled={busy || !activeJob.warehouse_company_id || !activeJob.warehouse_unit_id || !activeJob.assigned_receiver_id}
+                    style={[styles.btn, (!activeJob.warehouse_company_id || !activeJob.warehouse_unit_id || !activeJob.assigned_receiver_id) && { opacity: 0.45 }]}
+                  >
+                    {busy ? <ActivityIndicator color="#000" /> : <Text style={styles.btnText}>
+                      {activeJob.warehouse_company_id && activeJob.warehouse_unit_id && activeJob.assigned_receiver_id
+                        ? '▶ START TRIP'
+                        : 'WAITING FOR VERIFIED WAREHOUSE'}
+                    </Text>}
+                  </Pressable>
+                </>
               )}
 
               {activeJob.status === 'in_transit' && (
