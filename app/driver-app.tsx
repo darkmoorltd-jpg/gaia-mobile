@@ -223,6 +223,10 @@ export default function DriverApp() {
 
   const goOffline = async () => {
     if (!user) return;
+    if (activeJob && ['assigned', 'in_transit'].includes(activeJob.status)) {
+      Alert.alert('Active dispatch', 'You cannot end your driver shift while an accepted shipment is awaiting dispatch or in transit. Contact dispatch if you cannot continue.');
+      return;
+    }
     setBusy(true);
     try {
       await stopBackgroundTracking();
@@ -319,8 +323,9 @@ export default function DriverApp() {
     const path = `${user!.id}/${Date.now()}.jpg`;
     const { error } = await supabase.storage.from(bucket).upload(path, blob, { contentType: 'image/jpeg' });
     if (error) throw error;
-    const { data } = await supabase.storage.from(bucket).createSignedUrl(path, 60 * 60 * 24 * 7);
-    return data?.signedUrl || '';
+    // Persist the private object path, never a time-limited signed URL.
+    // Signed URLs expire; custody evidence must remain resolvable for audits.
+    return path;
   };
 
   // ---- deliver ----
@@ -364,7 +369,7 @@ export default function DriverApp() {
     try {
       let receiptUrl: string | null = null;
       if (expensePhoto) receiptUrl = await uploadPhoto(expensePhoto, 'expense-receipts');
-      await supabase.from('trip_expenses').insert({
+      const { error } = await supabase.from('trip_expenses').insert({
         movement_id: activeJob.id,
         driver_id: user.id,
         expense_type: expenseType,
@@ -372,6 +377,7 @@ export default function DriverApp() {
         receipt_url: receiptUrl,
         client_reference: `exp-${activeJob.id}-${Date.now()}`,
       });
+      if (error) throw error;
       setShowExpense(false);
       setExpenseAmount('');
       setExpensePhoto(null);
@@ -384,14 +390,7 @@ export default function DriverApp() {
   };
 
   // ---- gates ----
-  if (isOffline) {
-    return (
-      <View style={styles.center}>
-        <Text style={styles.muted}>No internet — reconnect to continue.</Text>
-      </View>
-    );
-  }
-  if (!driverProfile) {
+   if (!driverProfile) {
     return (
       <View style={styles.center}>
         <Text style={styles.title}>Not a driver yet</Text>
@@ -441,6 +440,14 @@ export default function DriverApp() {
           )}
         </Pressable>
       </View>
+
+      {isOffline && (
+        <View style={{ marginHorizontal: 20, marginBottom: 10, padding: 10, borderRadius: 8, backgroundColor: '#5a3210', borderWidth: 1, borderColor: '#b7791f' }}>
+          <Text style={{ color: '#ffd28a', fontSize: 12, fontWeight: '700' }}>
+            CONNECTION LOST — trip details remain visible. Dispatch, uploads and financial actions are paused until connectivity returns.
+          </Text>
+        </View>
+      )}
 
       <View style={styles.tabBar}>
         {(['home', 'wallet', 'profile'] as Tab[]).map(t => (
