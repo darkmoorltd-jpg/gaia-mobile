@@ -34,7 +34,7 @@ class GaiaAudioEngineModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("GaiaAudioEngine")
-    Events("onAudioFrame", "onAudioStatus")
+    Events("onAudioFrame", "onRenderReferenceFrame", "onAudioStatus")
 
     AsyncFunction("getCapabilities") {
       mapOf(
@@ -138,6 +138,12 @@ class GaiaAudioEngineModule : Module() {
         offset += written
       }
       val sampleStart = playbackSamples.getAndAdd((bytes.size / 2).toLong())
+      sendEvent("onRenderReferenceFrame", mapOf(
+        "data" to Base64.encodeToString(bytes, Base64.NO_WRAP),
+        "sampleRate" to playbackSampleRate, "encoding" to "pcm_s16le",
+        "sequence" to sampleStart, "sampleStart" to sampleStart,
+        "frameCount" to (bytes.size / 2), "monotonicNs" to System.nanoTime()
+      ))
       mapOf("writtenBytes" to bytes.size, "playbackSampleStart" to sampleStart,
         "playbackSampleEnd" to sampleStart + (bytes.size / 2).toLong(),
         "monotonicNs" to System.nanoTime())
