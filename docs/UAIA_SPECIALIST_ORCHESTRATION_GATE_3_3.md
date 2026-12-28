@@ -9,7 +9,7 @@ After an accepted frame has been uploaded to the private evidence bucket and its
 ### Vegetation focus
 1. CropID runs first.
 2. WeedID runs only if CropID returns an `identified` observation with a canonical crop key.
-3. PestID runs independently.
+3. PestID is not called: the current `/diagnose` endpoint is a crop-contextual L4/L5 differential pipeline, not a dedicated pest classifier.
 4. Specialist failures remain failures; they are not converted into negative detections.
 
 ### Soil-surface focus
@@ -31,7 +31,7 @@ Each successful specialist observation is persisted through `recordSpecialistObs
 - limitations,
 - evidence UUID linkage.
 
-Only CropID, WeedID, PestID and SoilID are enabled. DiseaseID, AnimalID, AquacultureID and ClimateID remain unavailable until their frame-level contracts are verified.
+Only CropID and WeedID are registered as verified video-frame adapters. PestID, SoilID, DiseaseID, AnimalID, AquacultureID and ClimateID remain unavailable until their dedicated frame-level contracts are verified.
 
 ## UI
 
@@ -51,7 +51,7 @@ It shows persisted specialist candidates and their confidence values. A persiste
 
 ## Important limits
 
-- No disease specialist is called: the current backend has no verified dedicated DiseaseID frame endpoint.
+- No disease specialist is called: the current backend has no verified dedicated DiseaseID frame endpoint.\n- The previous PestID/SoilID adapter assumption was withdrawn after source inspection showed `/diagnose` does not select dedicated pest or soil models.
 - No farm-wide counts, coverage percentages or health score are computed.
 - Each captured frame can result in multiple remote requests. Sequential keyframe capture waits for analysis before the next capture, limiting concurrency but increasing time per frame.
 - API outputs and thresholds still require field validation against labeled datasets, device/network conditions and agronomist review.
