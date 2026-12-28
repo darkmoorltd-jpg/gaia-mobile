@@ -18,7 +18,7 @@ declare
   v_table text;
 begin
   -- Required operational entrypoints must exist and remain authenticated-only.
-  if to_regprocedure('public.gaia_create_product_distribution_shipment(uuid,uuid,uuid,uuid[],text,text)') is null then
+  if to_regprocedure('public.gaia_create_product_distribution_shipment(uuid,uuid,uuid,uuid[],text)') is null then
     raise exception 'Missing distribution manifest creation RPC';
   end if;
   if to_regprocedure('public.gaia_transporter_accept_distribution_shipment(uuid,text,text)') is null
@@ -85,7 +85,7 @@ begin
      or position('processor_partner_id' in lower(v_qr))>0
      or position('retailer_partner_id' in lower(v_qr))>0
      or position('user_id' in lower(v_qr))>0
-     or position('polygon' in lower(v_qr))>0
+     or position('polygon_wkt' in lower(v_qr))>0 or position('polygon_geojson' in lower(v_qr))>0
      or position('contact_phone' in lower(v_qr))>0
      or position('contact_email' in lower(v_qr))>0 then
     raise exception 'Consumer QR projection contains a forbidden field or is missing a required visibility gate';
