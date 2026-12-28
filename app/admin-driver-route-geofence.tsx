@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { supabase } from 'src/api/supabase';
@@ -111,16 +111,16 @@ export default function AdminDriverRouteGeofence() {
   const styles = StyleSheet.create({
     page: { flex: 1, backgroundColor: palette.obsidian, padding: 18 },
     title: { color: palette.text, fontSize: 23, fontWeight: '800', marginBottom: 6 },
-    sub: { color: palette.muted, fontSize: 13, lineHeight: 19, marginBottom: 16 },
-    card: { backgroundColor: palette.card, borderColor: palette.border, borderWidth: 1, borderRadius: 14, padding: 14, marginBottom: 14 },
+    sub: { color: palette.textMuted, fontSize: 13, lineHeight: 19, marginBottom: 16 },
+    card: { backgroundColor: palette.surface, borderColor: palette.border, borderWidth: 1, borderRadius: 14, padding: 14, marginBottom: 14 },
     heading: { color: palette.text, fontSize: 17, fontWeight: '800', marginBottom: 8 },
-    label: { color: palette.muted, fontSize: 12, marginTop: 10, marginBottom: 5 },
+    label: { color: palette.textMuted, fontSize: 12, marginTop: 10, marginBottom: 5 },
     input: { color: palette.text, borderColor: palette.border, borderWidth: 1, borderRadius: 9, padding: 11, minHeight: 44 },
     multiline: { minHeight: 110, textAlignVertical: 'top' },
     item: { padding: 11, borderWidth: 1, borderColor: palette.border, borderRadius: 9, marginTop: 7 },
     selected: { borderColor: palette.neon, backgroundColor: palette.surface },
     itemText: { color: palette.text, fontSize: 13 },
-    muted: { color: palette.muted, fontSize: 12, marginTop: 4 },
+    muted: { color: palette.textMuted, fontSize: 12, marginTop: 4 },
     button: { backgroundColor: palette.neon, padding: 13, borderRadius: 10, alignItems: 'center', marginTop: 14 },
     buttonText: { color: '#06110B', fontWeight: '800' },
     danger: { borderColor: '#E05A5A', borderWidth: 1, padding: 12, borderRadius: 10, alignItems: 'center', marginTop: 9 },
@@ -146,11 +146,11 @@ export default function AdminDriverRouteGeofence() {
         {(['dispatcher_verified', 'verified_provider'] as const).map(v => <Pressable key={v} style={[styles.item, { flex: 1 }, routeSource === v && styles.selected]} onPress={() => setRouteSource(v)}><Text style={styles.itemText}>{v === 'dispatcher_verified' ? 'Dispatcher verified' : 'Verified provider'}</Text></Pressable>)}
       </View>
       <Text style={styles.label}>Ordered waypoint JSON</Text>
-      <TextInput value={waypoints} onChangeText={setWaypoints} multiline placeholder={'[{"lat": ..., "lon": ...}, {"lat": ..., "lon": ...}]'} placeholderTextColor={palette.muted} style={[styles.input, styles.multiline]} autoCapitalize="none" />
+      <TextInput value={waypoints} onChangeText={setWaypoints} multiline placeholder={'[{"lat": ..., "lon": ...}, {"lat": ..., "lon": ...}]'} placeholderTextColor={palette.textMuted} style={[styles.input, styles.multiline]} autoCapitalize="none" />
       <Text style={styles.label}>Source reference (route URL, ticket or evidence ID)</Text>
-      <TextInput value={routeReference} onChangeText={setRouteReference} style={styles.input} placeholder="Verified source reference" placeholderTextColor={palette.muted} />
+      <TextInput value={routeReference} onChangeText={setRouteReference} style={styles.input} placeholder="Verified source reference" placeholderTextColor={palette.textMuted} />
       <Text style={styles.label}>Administrative rationale</Text>
-      <TextInput value={routeRationale} onChangeText={setRouteRationale} style={styles.input} placeholder="Why this route is approved" placeholderTextColor={palette.muted} />
+      <TextInput value={routeRationale} onChangeText={setRouteRationale} style={styles.input} placeholder="Why this route is approved" placeholderTextColor={palette.textMuted} />
       <Pressable disabled={saving} onPress={saveRoute} style={[styles.button, saving && { opacity: 0.5 }]}><Text style={styles.buttonText}>{saving ? 'Saving…' : 'Save audited route baseline'}</Text></Pressable>
     </View>
     <View style={styles.card}>
@@ -161,13 +161,13 @@ export default function AdminDriverRouteGeofence() {
         <Text style={styles.muted}>{w.warehouse_companies?.verification_status || 'verification unknown'} · {w.geofence_lat == null ? 'Not configured' : `${w.geofence_lat}, ${w.geofence_lon} · ${w.geofence_radius_m}m`}</Text>
       </Pressable>)}
       {selectedUnit && !verified ? <Text style={styles.warning}>This warehouse company is not formally verified. The database will reject geofence provisioning.</Text> : null}
-      <Text style={styles.label}>Latitude</Text><TextInput value={lat} onChangeText={setLat} keyboardType="decimal-pad" style={styles.input} placeholder="Verified site latitude" placeholderTextColor={palette.muted} />
-      <Text style={styles.label}>Longitude</Text><TextInput value={lon} onChangeText={setLon} keyboardType="decimal-pad" style={styles.input} placeholder="Verified site longitude" placeholderTextColor={palette.muted} />
+      <Text style={styles.label}>Latitude</Text><TextInput value={lat} onChangeText={setLat} keyboardType="decimal-pad" style={styles.input} placeholder="Verified site latitude" placeholderTextColor={palette.textMuted} />
+      <Text style={styles.label}>Longitude</Text><TextInput value={lon} onChangeText={setLon} keyboardType="decimal-pad" style={styles.input} placeholder="Verified site longitude" placeholderTextColor={palette.textMuted} />
       <Text style={styles.label}>Radius in metres (25–1000)</Text><TextInput value={radius} onChangeText={setRadius} keyboardType="number-pad" style={styles.input} />
       <Text style={styles.label}>Coordinate provenance</Text>
       {(['physical_site_survey', 'verified_site_gps', 'government_registry'] as const).map(v => <Pressable key={v} style={[styles.item, locationSource === v && styles.selected]} onPress={() => setLocationSource(v)}><Text style={styles.itemText}>{v.replaceAll('_', ' ')}</Text></Pressable>)}
-      <Text style={styles.label}>Evidence reference</Text><TextInput value={geofenceEvidence} onChangeText={setGeofenceEvidence} style={styles.input} placeholder="Survey report / evidence record ID" placeholderTextColor={palette.muted} />
-      <Text style={styles.label}>Administrative rationale</Text><TextInput value={geofenceRationale} onChangeText={setGeofenceRationale} style={styles.input} placeholder="Reason for provisioning or disabling" placeholderTextColor={palette.muted} />
+      <Text style={styles.label}>Evidence reference</Text><TextInput value={geofenceEvidence} onChangeText={setGeofenceEvidence} style={styles.input} placeholder="Survey report / evidence record ID" placeholderTextColor={palette.textMuted} />
+      <Text style={styles.label}>Administrative rationale</Text><TextInput value={geofenceRationale} onChangeText={setGeofenceRationale} style={styles.input} placeholder="Reason for provisioning or disabling" placeholderTextColor={palette.textMuted} />
       <Pressable disabled={saving || !verified} onPress={saveGeofence} style={[styles.button, (saving || !verified) && { opacity: 0.45 }]}><Text style={styles.buttonText}>Provision / update geofence</Text></Pressable>
       <Pressable disabled={saving || !selectedUnit || selectedUnit.geofence_lat == null} onPress={disableGeofence} style={[styles.danger, (saving || !selectedUnit || selectedUnit.geofence_lat == null) && { opacity: 0.45 }]}><Text style={styles.dangerText}>Disable selected geofence</Text></Pressable>
     </View>
