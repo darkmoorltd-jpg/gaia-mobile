@@ -590,7 +590,11 @@ function Voice() {
           if (!current || !frame?.data || frame.encoding !== 'pcm_s16le') return;
           try {
             const pcm = toByteArray(frame.data);
-            if (pcm.byteLength) current.sendPcm(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength));
+            if (pcm.byteLength) {
+              const raw = pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength);
+              const normalized = normalizePcm16(raw, Number(frame.sampleRate) || 16000, 16000);
+              if (normalized.byteLength) current.sendPcm(normalized);
+            }
           } catch (error) { console.warn('[GAIA native audio] invalid PCM frame', error); }
         });
         await GaiaAudioEngine.startCapture(16000);
