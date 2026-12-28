@@ -39,3 +39,13 @@
 - This is a reusable recorder API, not yet wired into the Voice Controls 20-second trial button. The existing UI still records frame-count/runtime-path observations. Do not represent the UI trial as an automated PCM trial until listener integration and export/persistence are completed.
 - The recorder's render/capture streams are collected as separate event sequences. A valid sample alignment still requires a known acoustic loopback marker or independently verified external reference, measured end-to-end delay, and drift validation over the full trial. The presence of both timestamp series is necessary evidence, not sufficient proof.
 - Raw PCM may contain private speech. Keep trials local and short, require explicit operator consent, avoid uploading by default, and clear retained evidence after export/analysis.
+
+
+## v16.6.7 Voice Controls integration
+
+- Voice Controls now instantiates `AecPcmTrialRecorder` for a 20-second trial, requires Android and explicit raw-capture diagnostics opt-in, and subscribes to the microphone event stream during native capture.
+- A component-lifetime render-reference subscription records native AudioTrack submitted PCM even when playback occurs outside the microphone-listening turn. Capture and render event streams are collected independently; they may not overlap in time.
+- The recorder preserves capture rate (16 kHz in the current Voice Controls path) separately from render sample rate (typically the TTS playback rate). A change in render sample rate during a trial invalidates it.
+- Completed trials are retained in component memory (latest four) and can be exported as JSON through the native share sheet. On unmount, an active trial is stopped and its in-memory buffers are discarded. Exported JSON contains PCM and must be handled as sensitive audio data.
+- The Voice Controls display reports frame counts, sample rates, rejection reasons, and the explicit status that alignment and ERLE remain unavailable. It does not call the numerical evaluator or declare an AEC winner.
+- This wiring is evidence collection, not a valid acoustic A/B experiment: current voice turn lifecycle may stop microphone capture before TTS playback, so capture and render buffers can be sequential. Simultaneous full-duplex capture, verified acoustic loopback, sample alignment, and physical-device repeated-trial validation remain required before calculating ERLE.
