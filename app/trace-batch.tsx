@@ -21,7 +21,7 @@ export default function TraceBatch() {
     // 1. Fetch batch
     const { data: batch, error } = await supabase
       .from('batches')
-      .select('*, batch_events(*)')
+      .select('*, batch_events(*), gaia_supply_chain_events(*)')
       .eq('batch_code', code.trim().toUpperCase())
       .maybeSingle();
 
@@ -31,21 +31,24 @@ export default function TraceBatch() {
       return;
     }
 
-    // 2. Fetch farmer profile
-    const { data: profile } = await supabase
-      .from('user_profiles')
-      .select('first_name, last_name, state, lga')
-      .eq('user_id', batch.farmer_id)
-      .maybeSingle();
+    // Fetch the registered farm origin without exposing farmer identity on the trace screen.
+    let sourceFarm = null;
+    if (batch.source_farm_id) {
+      const { data: farm } = await supabase
+        .from('farmer_farms')
+        .select('name, boundary_status, polygon_area_hectares')
+        .eq('id', batch.source_farm_id)
+        .maybeSingle();
+      sourceFarm = farm;
+    }
 
-    // Fetch movements too
     const { data: movements } = await supabase
       .from('batch_movements')
-      .select('*')
+      .select('id, from_location, to_location, origin_location, destination_location, quantity_kg, receiver_weight_kg, loss_kg, status, dispatched_at, arrived_at, received_at')
       .eq('batch_id', batch.id)
       .order('dispatched_at', { ascending: false });
 
-    setResult({ ...batch, farmer: profile, movements: movements || [] });
+    setResult({ ...batch, sourceFarm, movements: movements || [] });
     setBusy(false);
   };
 
@@ -72,22 +75,28 @@ export default function TraceBatch() {
 
         {result ? (
           <View style={styles.resultBox}>
-            <Text style={styles.badge}>✅ VERIFIED ORIGIN</Text>
+            <Text style={styles.badge}>TRACEABILITY RECORD · NOT AN AUTHENTICITY CERTIFICATE</Text>
             <Text style={styles.batchCode}>{result.batch_code}</Text>
             <Text style={styles.cropName}>{result.quantity_kg}kg of {result.crop_name}</Text>
             
-            <Text style={styles.sectionLabel}>FARMER</Text>
-            <Text style={styles.detail}>{result.farmer?.first_name} {result.farmer?.last_name}</Text>
-            <Text style={styles.detail}>{result.farmer?.lga}, {result.farmer?.state}</Text>
+            <Text style={styles.sectionLabel}>ORIGIN RECORD</Text>
+            <Text style={styles.detail}>{result.sourceFarm?.name || 'No registered farm linked to this batch'}</Text>
+            <Text style={styles.detail}>Origin link: {result.source_farm_id ? 'Registered farm record linked' : 'Unlinked — origin not established'}</Text>
+            {result.sourceFarm?.boundary_status ? <Text style={styles.detail}>Farm boundary review: {String(result.sourceFarm.boundary_status).replace(/_/g, ' ')}</Text> : null}
+            {result.sourceFarm?.polygon_area_hectares ? <Text style={styles.detail}>Recorded area: {Number(result.sourceFarm.polygon_area_hectares).toFixed(2)} ha</Text> : null}
 
-            <Text style={styles.sectionLabel}>CHAIN OF CUSTODY</Text>
-            {result.batch_events?.map((e: any, i: number) => (
+            <Text style={styles.sectionLabel}>SUPPLY-CHAIN EVENT LEDGER</Text>
+            {[...(result.gaia_supply_chain_events || []), ...(result.batch_events || [])]
+              .sort((a: any, b: any) => new Date(a.occurred_at || a.created_at).getTime() - new Date(b.occurred_at || b.created_at).getTime())
+              .map((e: any, i: number) => (
               <View key={i} style={styles.timelineRow}>
                 <View style={styles.dot} />
                 <View>
                   <Text style={styles.eventType}>{e.event_type.toUpperCase()}</Text>
-                  <Text style={styles.eventNotes}>{e.notes}</Text>
-                  <Text style={styles.eventDate}>{new Date(e.created_at).toLocaleString()}</Text>
+                  <Text style={styles.eventNotes}>{e.notes || e.metadata?.crop_name || 'Recorded supply-chain event'}</Text>
+                  <Text style={styles.eventDate}>{new Date(e.occurred_at || e.created_at).toLocaleString()}</Text>
+                  {e.quantity_kg != null ? <Text style={styles.eventDate}>Quantity: {Number(e.quantity_kg).toLocaleString()} kg</Text> : null}
+                  {e.event_hash ? <Text style={styles.eventDate}>Record fingerprint: {String(e.event_hash).slice(0, 16)}…</Text> : null}
                 </View>
               </View>
             ))}
