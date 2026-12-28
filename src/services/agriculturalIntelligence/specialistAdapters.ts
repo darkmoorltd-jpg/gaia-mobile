@@ -268,7 +268,7 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
         endpoint: '/weed/diagnose',
         scanId: body.scan_id || null,
         identificationStatus: body.identification_status || 'unknown',
-        threat: body.threat || null,
+        threat: body.threat ? JSON.stringify(body.threat) : null,
         processingMs: body.processing_ms ?? null,
       },
     });
