@@ -13,11 +13,15 @@ import android.util.Base64
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
 
 class GaiaAudioEngineModule : Module() {
   private val running = AtomicBoolean(false)
   private val playbackRunning = AtomicBoolean(false)
+  private val captureSequence = AtomicLong(0)
+  private val captureSamples = AtomicLong(0)
+  private val playbackSamples = AtomicLong(0)
   private var recorder: AudioRecord? = null
   private var worker: Thread? = null
   private var playback: AudioTrack? = null
@@ -53,11 +57,24 @@ class GaiaAudioEngineModule : Module() {
       agc = if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(audioRecord.audioSessionId)?.also { it.enabled = true } else null
       audioRecord.startRecording()
       running.set(true)
+      captureSequence.set(0)
+      captureSamples.set(0)
       worker = thread(name = "GaiaAudioCapture") {
         val bytes = ByteArray(2048)
         while (running.get()) {
           val count = try { audioRecord.read(bytes, 0, bytes.size) } catch (_: Exception) { -1 }
-          if (count > 0 && running.get()) sendEvent("onAudioFrame", mapOf("data" to Base64.encodeToString(bytes.copyOf(count), Base64.NO_WRAP), "sampleRate" to sampleRate, "encoding" to "pcm_s16le"))
+          if (count > 0 && running.get()) {
+            val evenCount = count - (count % 2)
+            val sequence = captureSequence.getAndIncrement()
+            val sampleStart = captureSamples.getAndAdd((evenCount / 2).toLong())
+            sendEvent("onAudioFrame", mapOf(
+              "data" to Base64.encodeToString(bytes.copyOf(evenCount), Base64.NO_WRAP),
+              "sampleRate" to sampleRate, "encoding" to "pcm_s16le",
+              "sequence" to sequence, "sampleStart" to sampleStart,
+              "frameCount" to (evenCount / 2),
+              "monotonicNs" to System.nanoTime()
+            ))
+          }
           else if (count < 0) { sendEvent("onAudioStatus", mapOf("state" to "capture_error", "code" to count)); break }
         }
       }
@@ -74,6 +91,7 @@ class GaiaAudioEngineModule : Module() {
       val track = AudioTrack.Builder().setAudioAttributes(attributes).setAudioFormat(format).setTransferMode(AudioTrack.MODE_STREAM).setBufferSizeInBytes(maxOf(min * 2, sampleRate / 5 * 2)).build()
       check(track.state == AudioTrack.STATE_INITIALIZED) { "AudioTrack initialization failed" }
       playback = track
+      playbackSamples.set(0)
       track.play()
       playbackRunning.set(true)
       mapOf("started" to true, "sampleRate" to sampleRate, "usage" to "voice_communication")
@@ -90,7 +108,10 @@ class GaiaAudioEngineModule : Module() {
         check(written > 0) { "AudioTrack write failed: $written" }
         offset += written
       }
-      mapOf("writtenBytes" to bytes.size)
+      val sampleStart = playbackSamples.getAndAdd((bytes.size / 2).toLong())
+      mapOf("writtenBytes" to bytes.size, "playbackSampleStart" to sampleStart,
+        "playbackSampleEnd" to sampleStart + (bytes.size / 2).toLong(),
+        "monotonicNs" to System.nanoTime())
     }
 
     AsyncFunction("stopPlayback") {
