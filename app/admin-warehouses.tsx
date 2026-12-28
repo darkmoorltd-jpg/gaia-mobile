@@ -8,30 +8,38 @@ import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 
-const ADMIN_EMAIL = 'darkmoorltd@gmail.com';
-type Tab = 'pending' | 'needs_info' | 'approved' | 'rejected' | 'all';
+type Tab = 'pending' | 'needs_info' | 'payment_reconciliation' | 'awaiting_payment' | 'approved' | 'rejected' | 'all';
 
 export default function AdminWarehouses() {
   const router = useRouter();
   const { palette } = useTheme();
   const user = useAuth((s: any) => s.user);
-  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL;
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [tab, setTab] = useState<Tab>('pending');
   const [rows, setRows] = useState<any[]>([]);
+  const [paymentRows, setPaymentRows] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
 
+  useEffect(() => {
+    let alive = true;
+    if (!user?.id) { setIsAdmin(false); return; }
+    supabase.rpc('is_admin').then(({ data, error }) => { if (alive) setIsAdmin(!error && data === true); });
+    return () => { alive = false; };
+  }, [user?.id]);
+
   const load = useCallback(async () => {
-    if (!isAdmin) return;
+    if (isAdmin !== true) return;
     setBusy(true);
-    const { data } = await supabase
-      .from('warehouse_companies')
-      .select('id, company_name, cac_registration, state, verification_status, created_at, viewed_at, reviewed_at, checklist, auto_flags, registration_fee_paid_at, verification_documents, bank_verified_at, reference_1, reference_2, agreement_signed_at')
-      .order('created_at', { ascending: true });
+    const [{ data }, { data: payments }] = await Promise.all([
+      supabase.from('warehouse_companies').select('id, company_name, cac_registration, state, verification_status, created_at, viewed_at, reviewed_at, checklist, auto_flags, registration_fee_paid_at, verification_documents, bank_verified_at, reference_1, reference_2, agreement_signed_at').order('created_at', { ascending: true }),
+      supabase.from('warehouse_registration_payments').select('id,company_id,reference,amount_kobo,currency,status,paystack_transaction_id,paid_at,created_at').order('created_at', { ascending: false }),
+    ]);
     if (data) setRows(data);
+    setPaymentRows(payments || []);
     setBusy(false);
   }, [isAdmin]);
 
@@ -58,13 +66,18 @@ export default function AdminWarehouses() {
       needs_info: cnt('needs_info'),
       approved: cnt('approved'),
       rejected: cnt('rejected'),
-      revenue: rows.filter(r => r.registration_fee_paid_at).length * 20000,
+      paymentPending: paymentRows.filter(p => p.status === 'pending').length,
+      paymentExceptions: paymentRows.filter(p => p.status === 'failed' || (p.status === 'completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN'))).length,
+      paymentCompleted: paymentRows.filter(p => p.status === 'completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN').length,
+      revenue: paymentRows.filter(p => p.status === 'completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN').reduce((sum,p)=>sum+Number(p.amount_kobo)/100,0),
     };
-  }, [rows]);
+  }, [rows, paymentRows]);
 
   const filtered = useMemo(() => {
     let r = rows;
-    if (tab !== 'all') r = r.filter(x => x.verification_status === tab);
+    if (tab === 'payment_reconciliation') r = r.filter(x => paymentRows.some(p => p.company_id===x.id && (p.status==='failed' || (p.status==='completed' && (!p.paystack_transaction_id || Number(p.amount_kobo)!==2000000 || p.currency!=='NGN')))));
+    else if (tab === 'awaiting_payment') r = r.filter(x => !paymentRows.some(p => p.company_id===x.id && p.status==='completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN'));
+    else if (tab !== 'all') r = r.filter(x => x.verification_status === tab);
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       r = r.filter(x =>
@@ -73,7 +86,7 @@ export default function AdminWarehouses() {
       );
     }
     return r;
-  }, [rows, tab, search]);
+  }, [rows, paymentRows, tab, search]);
 
   const slaOf = (row: any) => {
     if (row.reviewed_at) return { color: '#888', hours: null, label: 'reviewed' };
@@ -83,6 +96,7 @@ export default function AdminWarehouses() {
     return { color, hours, label: `${hours}h` };
   };
 
+  if (isAdmin === null) return <View style={styles.blocked}><ActivityIndicator color={palette.neon}/></View>;
   if (!isAdmin) {
     return (
       <View style={styles.blocked}>
@@ -96,7 +110,7 @@ export default function AdminWarehouses() {
       <View style={styles.header}>
         <Pressable onPress={() => router.back()}><Text style={styles.back}>BACK</Text></Pressable>
         <Text style={styles.title}>Warehouse Admin</Text>
-        <Text style={styles.sub}>Review · approve · track revenue</Text>
+        <Text style={styles.sub}>Warehouse compliance · payment control · inspection · risk</Text>
       </View>
 
       <View style={styles.statsRow}>
@@ -107,15 +121,21 @@ export default function AdminWarehouses() {
         <View style={styles.stat}><Text style={styles.statVal}>₦{(stats.revenue / 1000).toFixed(0)}k</Text><Text style={styles.statLbl}>FEES</Text></View>
       </View>
 
+      <View style={styles.statsRow}>
+        <View style={styles.stat}><Text style={[styles.statVal,{color:'#ffb300'}]}>{stats.paymentPending}</Text><Text style={styles.statLbl}>PAYMENT PENDING</Text></View>
+        <View style={styles.stat}><Text style={[styles.statVal,{color:'#ff3b5c'}]}>{stats.paymentExceptions}</Text><Text style={styles.statLbl}>EXCEPTIONS</Text></View>
+        <View style={styles.stat}><Text style={[styles.statVal,{color:palette.neon}]}>{stats.paymentCompleted}</Text><Text style={styles.statLbl}>VERIFIED PAYMENTS</Text></View>
+      </View>
+
       <View style={styles.tabRow}>
-        {(['pending','needs_info','approved','rejected','all'] as Tab[]).map(t => (
+        {(['pending','needs_info','payment_reconciliation','awaiting_payment','approved','rejected','all'] as Tab[]).map(t => (
           <Pressable
             key={t}
             onPress={() => setTab(t)}
             style={[styles.tabBtn, tab === t && styles.tabActive]}
           >
             <Text style={[styles.tabTxt, tab === t && { color: '#000' }]}>
-              {t === 'needs_info' ? 'INFO' : t.toUpperCase()}
+              {t === 'needs_info' ? 'INFO' : t === 'payment_reconciliation' ? 'PAY EXCEPTIONS' : t === 'awaiting_payment' ? 'UNPAID' : t.toUpperCase()}
             </Text>
           </Pressable>
         ))}
@@ -144,6 +164,9 @@ export default function AdminWarehouses() {
         {filtered.map(row => {
           const sla = slaOf(row);
           const docCount = Array.isArray(row.verification_documents) ? row.verification_documents.length : 0;
+          const companyPayments = paymentRows.filter(p=>p.company_id===row.id);
+          const latestPayment = companyPayments[0];
+          const verifiedPayment = companyPayments.some(p=>p.status==='completed' && !!p.paystack_transaction_id && Number(p.amount_kobo)===2000000 && p.currency==='NGN');
           const checklist = row.checklist || {};
           const doneCount = ['docs_match_cac','bank_matches_cac','has_real_photo','spoke_to_contact','called_ref_1','called_ref_2']
             .filter(k => checklist[k]?.done === true).length;
@@ -183,7 +206,7 @@ export default function AdminWarehouses() {
                   </Text>
                 </View>
                 <Text style={styles.miniMeta}>
-                  {docCount} docs · {row.bank_verified_at ? 'bank ✓' : 'bank pending'} · {doneCount}/6 checks
+                  {docCount} docs · {row.bank_verified_at ? 'bank ✓' : 'bank pending'} · {doneCount}/9 checks
                 </Text>
               </View>
 
@@ -195,9 +218,7 @@ export default function AdminWarehouses() {
                 </View>
               ) : null}
 
-              {row.registration_fee_paid_at ? (
-                <Text style={styles.paidHint}>💵 Registration fee paid</Text>
-              ) : null}
+              <Text style={[styles.paidHint,{color:verifiedPayment?palette.neon:'#ffb300'}]}>{verifiedPayment?'✓ PAYMENT VERIFIED':latestPayment?`PAYMENT ${String(latestPayment.status).toUpperCase()}`:'PAYMENT NOT INITIATED'} · {companyPayments.length} attempt(s)</Text>
             </Pressable>
           );
         })}
