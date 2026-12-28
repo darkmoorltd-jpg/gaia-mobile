@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View, ActivityIndicator, Platform } from 'react-native';
+import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, ActivityIndicator, Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { fromByteArray, toByteArray } from 'base64-js';
-import { GaiaAudioEngine, GaiaAudioFrame } from '../modules/gaia-audio-engine';
+import { GaiaAudioEngine } from '../modules/gaia-audio-engine';
+import type { GaiaAudioFrame } from '../modules/gaia-audio-engine';
 import { StreamingOnnxVad } from '../src/utils/streamingOnnxVad';
 import { pcm16LeToFloat32, StreamingLinearResampler, validateLoopbackTimeline, LoopbackCaptureEvent } from '../src/utils/fullDuplexLoopback';
 
@@ -112,6 +113,7 @@ export default function VadLoopbackScreen() {
         JSON.stringify({type:'metadata',schemaVersion:1,condition,fixture:fixture.name,platform:Platform.OS,captureSampleRate:captureRate,onnxSampleRate:16000,frames:probabilities.length,captureEvents:timeline.length,capturedSamples:checked.samples,monotonicTimelineValid:checked.valid,meanSpeechProbability:mean,maxSpeechProbability:maxProbability,p95SpeechProbability:p95,interpretation:condition==='echo_only'?'speech probability during playback-only trial; NOT an acoustic echo probability':'live microphone speech probability during playback; ground truth must be independently annotated'}),
         ...probabilities.map((probability,index)=>JSON.stringify({type:'mic_frame',frameId:index,condition,probability}))
       ].join('\n')+'\n';
+      if(!FileSystem.cacheDirectory)throw new Error('Device cache directory unavailable');
       const uri=`${FileSystem.cacheDirectory}gaia-loopback-${Date.now()}.jsonl`;
       await FileSystem.writeAsStringAsync(uri,report,{encoding:FileSystem.EncodingType.UTF8});
       setReportUri(uri);
