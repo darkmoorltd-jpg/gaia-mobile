@@ -69,6 +69,26 @@ Deno.serve(async (req: Request) => {
         console.error("privacy_export_cleanup_remove_failed", removeError.message);
       } else {
         deleted++;
+        const nextScope = {
+          ...((row.scope as Record<string, unknown> | null) ?? {}),
+          export_artifact_cleanup: {
+            bucket: BUCKET,
+            object_path: path,
+            expired_at: artifact.expires_at,
+            cleaned_at: new Date().toISOString(),
+          },
+        };
+        delete (nextScope as Record<string, unknown>).export_artifact;
+        const { error: auditUpdateError } = await admin.from("gaia_privacy_requests")
+          .update({ scope: nextScope })
+          .eq("id", row.id)
+          .eq("user_id", row.user_id)
+          .eq("status", "completed")
+          .eq("request_type", "data_export");
+        if (auditUpdateError) {
+          failures++;
+          console.error("privacy_export_cleanup_audit_update_failed", auditUpdateError.message);
+        }
       }
     }
     if (rows.length < PAGE_SIZE) break;
