@@ -948,9 +948,15 @@ export default function ResearchCommandCentre() {
             <Text style={styles.sectionTitle}>GAIA Brain Knowledge Ingestion & Scientific Traceability v5</Text>
             <View style={styles.panel}>
               <Text style={styles.panelTitle}>Search released scientific evidence</Text>
-              <Text style={styles.muted}>Search returns only approved, active internal releases whose claims and source publications remain verified. Results preserve source passages, publication metadata, limitations and applicability boundaries. Search is currently English full-text retrieval; semantic vector retrieval and embeddings are a subsequent worker integration.</Text>
-              <Field label="Scientific question or search terms" value={brainSearchQuery} onChangeText={setBrainSearchQuery} styles={styles}/>
-              <Action label={brainSearchBusy?'SEARCHING…':'SEARCH GAIA BRAIN EVIDENCE'} disabled={brainSearchBusy || brainSearchQuery.trim().length<3} onPress={async()=>{setBrainSearchBusy(true);try{const {data,error:e}=await supabase.rpc('gaia_brain_search_scientific_knowledge',{p_query:brainSearchQuery.trim(),p_limit:12});if(e)throw e;setBrainSearchResults(data||[]);setBrainTrace([]);}catch(e:any){Alert.alert('Scientific search failed',e?.message||'Unable to search released evidence.');}finally{setBrainSearchBusy(false);}}} styles={styles}/>
+              <Text style={styles.muted}>Hybrid retrieval combines English full-text matching with 384-dimensional semantic similarity using reciprocal-rank fusion. Results are restricted to active approved releases with currently verified claims and publications. Similarity measures relevance, not scientific agreement or truth.</Text>
+              <Field label="Scientific question" value={brainSearchQuery} onChangeText={setBrainSearchQuery} styles={styles}/>
+              <Field label="Optional research domain filter" value={brainSearchDomain} onChangeText={setBrainSearchDomain} styles={styles}/>
+              <Field label="Context terms (comma-separated: crop, pathogen, region, soil, treatment)" value={brainContextTerms} onChangeText={setBrainContextTerms} styles={styles}/>
+              <Action label={brainSearchBusy?"SEARCHING…":"RUN HYBRID SCIENTIFIC SEARCH"} disabled={brainSearchBusy || brainSearchQuery.trim().length<3} onPress={async()=>{setBrainSearchBusy(true);try{const {data,error:e}=await supabase.functions.invoke("gaia-brain-semantic-engine",{body:{action:"search",query:brainSearchQuery.trim(),domain:brainSearchDomain.trim()||undefined,context_terms:brainContextTerms.split(",").map((x)=>x.trim()).filter(Boolean),limit:12}});if(e)throw e;if(!data?.ok)throw new Error(data?.error||"Semantic retrieval failed");setBrainSearchResults(data.results||[]);setBrainTrace([]);}catch(e){Alert.alert("Scientific search failed",e?.message||"Unable to search released evidence.");}finally{setBrainSearchBusy(false);}}} styles={styles}/>
+              <View style={styles.buttonRow}>
+                <Action label={brainEmbeddingBusy?"EMBEDDING…":"GENERATE KNOWLEDGE EMBEDDINGS"} disabled={brainEmbeddingBusy} onPress={async()=>{setBrainEmbeddingBusy(true);try{const {data,error:e}=await supabase.functions.invoke("gaia-brain-semantic-engine",{body:{action:"embed",batch_size:20,offset:brainEmbeddingOffset}});if(e)throw e;if(!data?.ok)throw new Error(data?.error||"Embedding worker failed");setBrainEmbeddingOffset(data.next_offset||0);setBrainEmbeddingStatus("Scanned "+data.scanned+" · Embedded "+data.embedded+" · Failed "+data.failed+" · "+(data.has_more?"More batches remain":"No more eligible chunks in this batch"));}catch(e){Alert.alert("Embedding worker failed",e?.message||"Unable to generate embeddings.");}finally{setBrainEmbeddingBusy(false);}}} styles={styles} compact/>
+              </View>
+              {brainEmbeddingStatus?<Text style={styles.small}>{brainEmbeddingStatus}</Text>:null}>
             </View>
             {brainSearchResults.map((item:any)=><View key={item.chunk_id} style={styles.card}>
               <Text style={styles.cardTitle}>{item.source_title}</Text>
@@ -960,7 +966,7 @@ export default function ResearchCommandCentre() {
               <Text style={styles.small}>Applicability: {item.applicability_boundaries}</Text>
               <Text style={styles.small}>Excluded: {item.excluded_conditions}</Text>
               <Text style={styles.small}>Uncertainty: {item.uncertainty_statement}</Text>
-              <Text style={styles.small}>Safety: {pretty(item.safety_class)} · Farmer guidance: disabled · Relevance: {Number(item.rank||0).toFixed(3)}</Text>
+              <Text style={styles.small}>Safety: {pretty(item.safety_class)} · Farmer guidance: disabled · Hybrid: {Number(item.hybrid_score||0).toFixed(4)} · Semantic: {Number(item.semantic_similarity||0).toFixed(3)} · Keyword: {Number(item.keyword_score||0).toFixed(3)}</Text>
               <Action label="VIEW FULL PROVENANCE TRACE" onPress={async()=>{try{const {data,error:e}=await supabase.rpc('gaia_brain_list_release_trace',{p_release_id:item.knowledge_release_id});if(e)throw e;setBrainTrace(data||[]);}catch(e:any){Alert.alert('Trace unavailable',e?.message||'Unable to retrieve provenance trace.');}}} styles={styles} compact/>
             </View>)}
             {brainSearchResults.length===0 && brainSearchQuery.trim().length>=3?<Text style={styles.empty}>No active verified scientific evidence matched this query.</Text>:null}
