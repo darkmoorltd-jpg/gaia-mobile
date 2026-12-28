@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, TextInput,
   ActivityIndicator, Alert, Image,
@@ -21,6 +21,9 @@ export default function SellerVerify() {
   const styles = createStyles(palette);
 
   const [step, setStep] = useState<Step>(1);
+  const [correctionFields, setCorrectionFields] = useState<Record<string,string>>({});
+  const [existingDocs, setExistingDocs] = useState<Record<string,string>>({});
+  const [isCorrection, setIsCorrection] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const [legalName, setLegalName] = useState('');
@@ -43,6 +46,24 @@ export default function SellerVerify() {
   const [selfie, setSelfie] = useState<string | null>(null);
   const [idDoc, setIdDoc] = useState<string | null>(null);
   const [cacCert, setCacCert] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      const { data: v } = await supabase.from('seller_verifications').select('*').eq('user_id', user.id).maybeSingle();
+      if (!v || v.status !== 'needs_fix') return;
+      setIsCorrection(true);
+      setCorrectionFields(v.correction_fields || {});
+      setLegalName(v.legal_name || ''); setDob(v.date_of_birth || ''); setNin(v.nin || '');
+      setCac(v.cac_registration || ''); setBankName(v.bank_name || '');
+      setAcctNum(v.bank_account_number || ''); setAcctName(v.bank_account_name || '');
+      setState(v.farm_state || 'Lagos'); setLga(v.farm_lga || ''); setAddress(v.farm_address || '');
+      setLat(v.farm_gps_lat ?? null); setLon(v.farm_gps_lon ?? null);
+      const { data: docs } = await supabase.from('seller_documents').select('doc_type,file_path').eq('verification_id', v.id);
+      const map: Record<string,string> = {}; (docs || []).forEach((d:any) => { map[d.doc_type] = d.file_path; });
+      setExistingDocs(map);
+    })();
+  }, [user]);
 
   const pick = async (setter: (s: string | null) => void) => {
     const r = await ImagePicker.launchImageLibraryAsync({
@@ -184,7 +205,7 @@ export default function SellerVerify() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Pressable onPress={back}><Text style={styles.back}>BACK</Text></Pressable>
-        <Text style={styles.title}>Become a Seller</Text>
+        <Text style={styles.title}>{isCorrection ? 'Fix verification details' : 'Become a Seller'}</Text>\n        {isCorrection ? <View style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#ffb300', backgroundColor: 'rgba(255,179,0,0.10)', marginTop: 12 }}><Text style={{ color: '#ffb300', fontWeight: '900', marginBottom: 6 }}>ADMIN REQUESTED CORRECTIONS</Text>{Object.entries(correctionFields).map(([k,reason]) => <Text key={k} style={{ color: palette.text, fontSize: 12, marginTop: 3 }}>• {k.replace(/_/g,' ')}: {reason}</Text>)}</View> : null}
         <View style={styles.progress}>
           {[1,2,3,4,5].map(s => <View key={s} style={[styles.dot, step >= s && styles.dotActive]} />)}
         </View>
