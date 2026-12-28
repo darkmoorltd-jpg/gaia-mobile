@@ -202,7 +202,7 @@ export default function WarehouseDashboard() {
               <View style={styles.unitHeader}>
                 <Text style={styles.unitName}>{u.unit_name}</Text>
                 <View style={[styles.badge, { borderColor: isListed ? palette.neon : palette.textDim }]}>
-                  <Text style={[styles.badgeText, { color: isListed ? palette.neon : p.textDim }]}>
+                  <Text style={[styles.badgeText, { color: isListed ? palette.neon : palette.textDim }]}>
                     {isListed ? 'LIVE' : 'HIDDEN'}
                   </Text>
                 </View>
