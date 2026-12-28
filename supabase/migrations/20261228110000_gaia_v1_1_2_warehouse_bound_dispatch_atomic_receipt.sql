@@ -100,6 +100,42 @@ CREATE POLICY gaia_movements_select_participants ON public.batch_movements
     OR public.is_admin()
   );
 
+
+-- Existing deliver_trip() remains the driver's delivery endpoint. This guard makes
+-- its transition evidence-backed and enforces warehouse assignment before arrival.
+CREATE OR REPLACE FUNCTION public.gaia_guard_movement_arrival()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = ''
+AS $
+BEGIN
+  IF OLD.status IS DISTINCT FROM 'delivered' AND NEW.status = 'delivered' THEN
+    IF NEW.driver_id IS DISTINCT FROM (SELECT auth.uid()) THEN
+      RAISE EXCEPTION 'only the assigned driver can report delivery'
+        USING ERRCODE = '42501';
+    END IF;
+    IF NEW.warehouse_company_id IS NULL OR NEW.warehouse_unit_id IS NULL
+       OR NEW.assigned_receiver_id IS NULL THEN
+      RAISE EXCEPTION 'cargo must be assigned to a verified warehouse and receiver before arrival';
+    END IF;
+    IF NEW.pod_url IS NULL OR length(trim(NEW.pod_url)) < 8 THEN
+      RAISE EXCEPTION 'proof-of-delivery evidence is required';
+    END IF;
+    NEW.arrived_at := COALESCE(NEW.arrived_at, now());
+    NEW.arrival_evidence_url := COALESCE(NEW.arrival_evidence_url, NEW.pod_url);
+  END IF;
+  RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS gaia_guard_movement_arrival ON public.batch_movements;
+CREATE TRIGGER gaia_guard_movement_arrival
+BEFORE UPDATE OF status ON public.batch_movements
+FOR EACH ROW EXECUTE FUNCTION public.gaia_guard_movement_arrival();
+
+REVOKE ALL ON FUNCTION public.gaia_guard_movement_arrival() FROM PUBLIC, anon, authenticated;
+
 -- Dispatch assignment: only the batch owner or platform admin may bind cargo.
 CREATE OR REPLACE FUNCTION public.gaia_assign_movement_to_warehouse(
   p_movement_id uuid,
@@ -129,7 +165,7 @@ BEGIN
     RAISE EXCEPTION 'only the batch owner or platform admin can assign destination'
       USING ERRCODE = '42501';
   END IF;
-  IF v_m.status IS DISTINCT FROM 'in_transit' OR v_m.received_at IS NOT NULL THEN
+  IF v_m.status NOT IN ('assigned','in_transit') OR v_m.received_at IS NOT NULL THEN
     RAISE EXCEPTION 'only an unreceived in-transit movement can be assigned';
   END IF;
 
