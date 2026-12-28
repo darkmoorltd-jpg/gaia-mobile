@@ -12,7 +12,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
-import { startBackgroundTracking, stopBackgroundTracking } from 'src/utils/backgroundLocation';
+import { startBackgroundTracking, stopBackgroundTracking, flushDriverLocationQueue } from 'src/utils/backgroundLocation';
 import { DRIVER_AGREEMENT } from 'src/legal/content';
 
 type Tab = 'home' | 'wallet' | 'profile';
@@ -47,9 +47,21 @@ export default function DriverApp() {
 
   // ---- network ----
   useEffect(() => {
-    const unsub = NetInfo.addEventListener(s => setIsOffline(!s.isConnected));
+    const unsub = NetInfo.addEventListener(s => {
+      setIsOffline(!s.isConnected);
+      if (s.isConnected && user?.id) {
+        void flushDriverLocationQueue(user.id).catch(error =>
+          console.warn('[GAIA Driver] Location queue recovery deferred:', error?.message || error)
+        );
+      }
+    });
+    if (user?.id) {
+      void flushDriverLocationQueue(user.id).catch(error =>
+        console.warn('[GAIA Driver] Location queue recovery deferred:', error?.message || error)
+      );
+    }
     return () => unsub();
-  }, []);
+  }, [user?.id]);
 
   // ---- push notifications ----
   useEffect(() => {
