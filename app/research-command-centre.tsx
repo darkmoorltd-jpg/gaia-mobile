@@ -87,6 +87,11 @@ export default function ResearchCommandCentre() {
   const [comparisonThreshold, setComparisonThreshold] = useState('0.18');
   const [comparisonScanning, setComparisonScanning] = useState(false);
   const [comparisonReviewReasons, setComparisonReviewReasons] = useState<Record<string,string>>({});
+  const [semanticCandidates, setSemanticCandidates] = useState<any[]>([]);
+  const [semanticThreshold, setSemanticThreshold] = useState('0.68');
+  const [semanticWorkerBusy, setSemanticWorkerBusy] = useState(false);
+  const [semanticReviewReasons, setSemanticReviewReasons] = useState<Record<string,string>>({});
+
 
 
   const [busy, setBusy] = useState(true);
@@ -129,13 +134,14 @@ export default function ResearchCommandCentre() {
     const next = data as Snapshot;
     setSnapshot(next);
     if (next?.is_verified) {
-      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }] = await Promise.all([
+      const [{ data: queue, error: queueError }, { data: evidence, error: evidenceError }, { data: claims, error: claimsError }, { data: jobs, error: jobsError }, { data: syntheses, error: synthesesError }, { data: candidates, error: candidatesError }, { data: semantic, error: semanticError }] = await Promise.all([
         supabase.rpc('gaia_researcher_my_review_queue', { p_status: 'all', p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_evidence', { p_limit: 80 }),
         supabase.rpc('gaia_researcher_list_claims', { p_limit: 100 }),
         supabase.rpc('gaia_researcher_list_literature_jobs', { p_limit: 30 }),
         supabase.rpc('gaia_researcher_list_synthesis_reports', { p_limit: 40 }),
         supabase.rpc('gaia_researcher_list_comparison_candidates', { p_status: 'pending_comparison', p_limit: 40 }),
+        supabase.rpc('gaia_researcher_list_semantic_candidates', { p_status: 'pending_expert_assessment', p_limit: 40 }),
       ]);
       if (queueError) setError(queueError.message);
       if (evidenceError) setError(evidenceError.message);
@@ -143,12 +149,14 @@ export default function ResearchCommandCentre() {
       if (jobsError) setError(jobsError.message);
       if (synthesesError) setError(synthesesError.message);
       if (candidatesError) setError(candidatesError.message);
+      if (semanticError) setError(semanticError.message);
       setTasks(queue || []);
       setEvidenceSources(evidence || []);
       setResearchClaims(claims || []);
       setLiteratureJobs(jobs || []);
       setSynthesisReports(syntheses || []);
       setComparisonCandidates(candidates || []);
+      setSemanticCandidates(semantic || []);
     } else {
       setTasks([]);
       setEvidenceSources([]);
@@ -156,6 +164,7 @@ export default function ResearchCommandCentre() {
       setLiteratureJobs([]);
       setSynthesisReports([]);
       setComparisonCandidates([]);
+      setSemanticCandidates([]);
     }
     setBusy(false);
     setRefreshing(false);
@@ -279,6 +288,65 @@ export default function ResearchCommandCentre() {
     });
     if (rpcError) { Alert.alert('Candidate review failed', rpcError.message); return; }
     Alert.alert('Candidate review recorded', decision==='reviewed_related' ? 'Marked as related evidence; no support/contradiction conclusion was made.' : decision==='reviewed_not_relevant' ? 'Marked as not relevant to the comparison queue.' : 'Flagged for adjudication follow-up. No adjudication case was automatically created.');
+    await load();
+  };
+
+  const runSemanticEvidenceEngine = async () => {
+    const threshold = Number(semanticThreshold);
+    if (!Number.isFinite(threshold) || threshold < 0.35 || threshold > 0.95) {
+      Alert.alert('Invalid semantic threshold', 'Use a cosine similarity threshold between 0.35 and 0.95.');
+      return;
+    }
+    Alert.alert(
+      'English-only embedding model',
+      'This worker uses Supabase gte-small, which supports English text and truncates inputs beyond 512 tokens. Confirm that the claims in this batch are English. Similarity retrieves related claims; it does not decide scientific agreement or contradiction.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'CONFIRM & RUN', onPress: async () => {
+          setSemanticWorkerBusy(true);
+          const { data: worker, error: workerError } = await supabase.functions.invoke('gaia-semantic-embedding-worker', {
+            body: { confirm_english_only: true, batch_size: 20 },
+          });
+          if (workerError || worker?.error) {
+            setSemanticWorkerBusy(false);
+            Alert.alert('Embedding worker failed', workerError?.message || worker?.error || 'Unknown worker error.');
+            return;
+          }
+          const { data: discovery, error: discoveryError } = await supabase.rpc('gaia_researcher_generate_semantic_candidates', {
+            p_similarity_threshold: threshold, p_limit: 250,
+          });
+          setSemanticWorkerBusy(false);
+          if (discoveryError) {
+            Alert.alert('Semantic retrieval failed', discoveryError.message);
+            await load();
+            return;
+          }
+          Alert.alert(
+            'Semantic retrieval completed',
+            (worker?.embedded || 0) + ' claims embedded; ' + (discovery?.new_candidates_created || 0) +
+            ' new semantic candidates created.' +
+            ((worker?.pending_changed || 0) > 0 ? ' More changed claims remain; run the next batch again.' : '') +
+            ' No scientific conclusion was generated.'
+          );
+          await load();
+        }},
+      ]
+    );
+  };
+
+  const assessSemanticCandidate = async (candidate:any, assessment:'supports'|'contradicts'|'context_dependent'|'inconclusive'|'not_comparable'|'referred_to_adjudication') => {
+    const reason = (semanticReviewReasons[candidate.id] || '').trim();
+    if (reason.length < 60) {
+      Alert.alert('Scientific rationale required', 'Provide at least 60 characters explaining the comparison, including context and methodological limitations.');
+      return;
+    }
+    const { error: rpcError } = await supabase.rpc('gaia_research_admin_assess_semantic_candidate', {
+      p_candidate_id: candidate.id, p_assessment: assessment, p_rationale: reason,
+    });
+    if (rpcError) { Alert.alert('Assessment not saved', rpcError.message); return; }
+    Alert.alert('Independent assessment recorded', assessment==='referred_to_adjudication'
+      ? 'Referred for adjudication follow-up. No case was automatically created.'
+      : 'Recorded as one independent expert assessment, not a consensus finding or farmer recommendation.');
     await load();
   };
 
@@ -696,6 +764,53 @@ export default function ResearchCommandCentre() {
                   </>
                 ) : null}
                 {candidate.review_rationale ? <Text style={styles.muted}>Review: {candidate.review_rationale}</Text> : null}
+              </View>
+            ))}
+
+            <Text style={styles.sectionTitle}>Semantic Evidence Reasoning Engine v2</Text>
+            <View style={styles.panel}>
+              <Text style={styles.panelTitle}>Versioned scientific claim embeddings</Text>
+              <Text style={styles.muted}>GAIA generates 384-dimensional embeddings with Supabase gte-small. This model is English-only and truncates long inputs at 512 tokens. The worker only processes independently verified claims from verified publications. It records model identity and an input SHA-256 fingerprint so changed claims can be re-embedded.</Text>
+              <Text style={styles.small}>Semantic similarity is not a contradiction probability, evidence grade, causal conclusion or measure of study quality. Claims must be compared in their actual scientific context.</Text>
+              <Field label="Cosine similarity threshold (0.35–0.95)" value={semanticThreshold} onChangeText={setSemanticThreshold} styles={styles}/>
+              <Action label={semanticWorkerBusy?'GENERATING EMBEDDINGS…':'GENERATE EMBEDDINGS & DISCOVER SEMANTIC CANDIDATES'} disabled={semanticWorkerBusy} onPress={runSemanticEvidenceEngine} styles={styles}/>
+              <Text style={styles.small}>Each run processes up to 20 changed claims from a scan of the first 500 verified claims in your approved domains. Repeat to process further batches. No third-party embedding API is used.</Text>
+            </View>
+            {semanticCandidates.length===0 ? <Text style={styles.empty}>No pending semantic candidates. Generate embeddings after verified research claims have been registered.</Text> : semanticCandidates.map((candidate:any)=>(
+              <View key={candidate.id} style={styles.card}>
+                <View style={styles.rowBetween}><Text style={styles.cardTitle}>Semantic evidence candidate</Text><Badge label={candidate.status} styles={styles}/></View>
+                <Text style={styles.small}>Cosine similarity: {(Number(candidate.cosine_similarity)*100).toFixed(1)}% · {candidate.model_id}</Text>
+                <Text style={styles.muted}>This score measures embedding proximity only. It does not mean the claims agree or contradict each other.</Text>
+                {[candidate.claim_a,candidate.claim_b].map((claim:any,index:number)=>(
+                  <View key={claim.id} style={{marginTop:12,paddingTop:10,borderTopWidth:1,borderTopColor:p.border}}>
+                    <Text style={styles.label}>Study {index+1}: {claim.source_title}</Text>
+                    <Text style={styles.body}>{claim.claim_text}</Text>
+                    <Text style={styles.small}>{claim.publisher || 'Publisher not recorded'} · {pretty(claim.domain)} · {pretty(claim.claim_type)} · {pretty(claim.study_design || 'study design not recorded')}</Text>
+                    <Text style={styles.small}>Sample: {claim.sample_size || 'Not recorded'} · pp. {claim.page_start ?? '—'}–{claim.page_end ?? '—'} · DOI: {claim.doi || 'Not recorded'}</Text>
+                    {claim.excerpt ? <Text style={styles.muted}>“{claim.excerpt}”</Text> : null}
+                    {claim.methods_summary ? <Text style={styles.small}>Methods: {claim.methods_summary}</Text> : null}
+                    {claim.limitations ? <Text style={styles.small}>Limitations: {claim.limitations}</Text> : null}
+                  </View>
+                ))}
+                <Text style={styles.small}>Context flags: study design differs — {candidate.context_snapshot?.study_design_differs ? 'yes' : 'no / not recorded'}; methods differ — {candidate.context_snapshot?.methods_differ ? 'yes' : 'no / not recorded'}.</Text>
+                {snapshot?.membership?.professional_role==='research_admin' && candidate.status==='pending_expert_assessment' ? (
+                  <>
+                    <Field label="Independent scientific rationale (60+ characters)" value={semanticReviewReasons[candidate.id]||''} onChangeText={(v:string)=>setSemanticReviewReasons(old=>({...old,[candidate.id]:v}))} multiline styles={styles}/>
+                    <View style={styles.buttonRow}>
+                      <Action label="SUPPORTS" onPress={()=>assessSemanticCandidate(candidate,'supports')} styles={styles} compact/>
+                      <Action label="CONTRADICTS" onPress={()=>assessSemanticCandidate(candidate,'contradicts')} styles={styles} compact danger/>
+                    </View>
+                    <View style={styles.buttonRow}>
+                      <Action label="CONTEXT DEPENDENT" onPress={()=>assessSemanticCandidate(candidate,'context_dependent')} styles={styles} compact/>
+                      <Action label="INCONCLUSIVE" onPress={()=>assessSemanticCandidate(candidate,'inconclusive')} styles={styles} compact/>
+                    </View>
+                    <View style={styles.buttonRow}>
+                      <Action label="NOT COMPARABLE" onPress={()=>assessSemanticCandidate(candidate,'not_comparable')} styles={styles} compact/>
+                      <Action label="REFER TO ADJUDICATION" onPress={()=>assessSemanticCandidate(candidate,'referred_to_adjudication')} styles={styles} compact/>
+                    </View>
+                  </>
+                ) : null}
+                {candidate.assessment ? <Text style={styles.muted}>Independent assessment: {pretty(candidate.assessment)} · {candidate.review_rationale}</Text> : null}
               </View>
             ))}
 
