@@ -4,6 +4,9 @@ type NativeGaiaAudioEngine = {
   getCapabilities(): Promise<Record<string, unknown>>;
   startCapture(sampleRate: number): Promise<Record<string, unknown>>;
   stopCapture(): Promise<{ stopped: boolean }>;
+  startPlayback(sampleRate: number): Promise<Record<string, unknown>>;
+  writePlaybackFrame(data: string): Promise<Record<string, unknown>>;
+  stopPlayback(): Promise<{ stopped: boolean }>;
 };
 
 export type GaiaAudioFrame = {
@@ -19,6 +22,9 @@ export const GaiaAudioEngine = {
   getCapabilities: () => Native.getCapabilities(),
   startCapture: (sampleRate = 16000) => Native.startCapture(sampleRate),
   stopCapture: () => Native.stopCapture(),
+  startPlayback: (sampleRate = 24000) => Native.startPlayback(sampleRate),
+  writePlaybackFrame: (pcm16Base64: string) => Native.writePlaybackFrame(pcm16Base64),
+  stopPlayback: () => Native.stopPlayback(),
   addAudioFrameListener: (listener: (frame: GaiaAudioFrame) => void) =>
     emitter.addListener('onAudioFrame', listener),
   addStatusListener: (listener: (status: Record<string, unknown>) => void) =>
