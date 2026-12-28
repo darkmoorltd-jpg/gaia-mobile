@@ -33,6 +33,13 @@ export default function AdminDriverDetail() {
   const [profile, setProfile] = useState<any>(null);
   const [withdrawals, setWithdrawals] = useState<any[]>([]);
   const [trips, setTrips] = useState<any[]>([]);
+  const [dueChecks, setDueChecks] = useState<any[]>([]);
+  const [dueEvidence, setDueEvidence] = useState<any[]>([]);
+  const [reviewHistory, setReviewHistory] = useState<any[]>([]);
+  const [checkModal, setCheckModal] = useState<{ type: string; status: 'verified' | 'review' | 'rejected' } | null>(null);
+  const [checkReason, setCheckReason] = useState('');
+  const [checkExpiry, setCheckExpiry] = useState('');
+  const [savingCheck, setSavingCheck] = useState(false);
   const [signed, setSigned] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(true);
 
@@ -40,7 +47,7 @@ export default function AdminDriverDetail() {
   const [notesDirty, setNotesDirty] = useState(false);
   const [docModal, setDocModal] = useState<{ url: string; label: string } | null>(null);
 
-  const [decision, setDecision] = useState<null | 'active' | 'suspended' | 'rejected'>(null);
+  const [decision, setDecision] = useState<null | 'active' | 'suspended' | 'rejected' | 'needs_correction'>(null);
   const [reason, setReason] = useState('');
   const [deciding, setDeciding] = useState(false);
 
@@ -51,15 +58,20 @@ export default function AdminDriverDetail() {
     if (!isAdmin || !id) return;
     setBusy(true);
     try {
-      const [{ data: drv }, { data: veh }, { data: prof }, { data: wds }, { data: tps }] = await Promise.all([
+      const [{ data: drv }, { data: veh }, { data: prof }, { data: wds }, { data: tps },
+        { data: checks }, { data: evidence }, { data: decisions }] = await Promise.all([
         supabase.from('driver_profiles').select('*').eq('user_id', id).maybeSingle(),
         supabase.from('vehicles').select('*').eq('driver_id', id).maybeSingle(),
         supabase.from('user_profiles').select('first_name, last_name, phone, email, state, lga').eq('user_id', id).maybeSingle(),
         supabase.from('driver_withdrawals').select('*').eq('driver_id', id).order('created_at', { ascending: false }).limit(20),
         supabase.from('batch_movements').select('id, status, quantity_kg, delivery_fee, created_at, batches(batch_code, crop_name)').eq('driver_id', id).order('created_at', { ascending: false }).limit(10),
+        supabase.from('driver_due_diligence_checks').select('*').eq('driver_id', id).order('checked_at', { ascending: false }),
+        supabase.from('driver_due_diligence_evidence').select('id,evidence_type,storage_bucket,object_path,sha256,content_type,created_at,expires_at').eq('driver_id', id).order('created_at', { ascending: false }),
+        supabase.from('driver_review_decisions').select('*').eq('driver_id', id).order('decided_at', { ascending: false }),
       ]);
       setDriver(drv); setVehicle(veh); setProfile(prof);
       setWithdrawals(wds || []); setTrips(tps || []);
+      setDueChecks(checks || []); setDueEvidence(evidence || []); setReviewHistory(decisions || []);
       if (drv?.admin_notes) setNotes(drv.admin_notes);
       setNotesDirty(false);
 
@@ -128,18 +140,40 @@ export default function AdminDriverDetail() {
 
   const submitDecision = async () => {
     if (!driver || !decision) return;
-    if (decision !== 'active' && reason.trim().length < 3) return Alert.alert('Reason required');
-    if (decision === 'active' && !allDone) return Alert.alert('Checklist incomplete', 'Complete all 5 mandatory items.');
+    if (decision !== 'active' && reason.trim().length < 5) return Alert.alert('Reason required', 'Enter at least five characters.');
     setDeciding(true);
     try {
-      const { error } = await supabase.rpc('admin_review_driver', {
-        p_user_id: driver.user_id, p_action: decision, p_reason: decision === 'active' ? null : reason.trim(),
+      const mapped = decision === 'active' ? 'approved' : decision;
+      const { error } = await supabase.rpc('admin_record_driver_review', {
+        p_driver_id: driver.user_id, p_decision: mapped,
+        p_reason: decision === 'active' ? 'Approved after due-diligence review.' : reason.trim(),
       });
       if (error) throw error;
       setDecision(null); setReason(''); await load();
-      Alert.alert('Updated');
-    } catch (e: any) { Alert.alert('Failed', e.message); }
+      Alert.alert('Review decision recorded');
+    } catch (e: any) { Alert.alert('Review blocked', e.message); }
     finally { setDeciding(false); }
+  };
+
+  const recordDueCheck = async () => {
+    if (!driver || !checkModal) return;
+    if (checkReason.trim().length < 5) return Alert.alert('Reason required', 'Enter at least five characters.');
+    setSavingCheck(true);
+    try {
+      const { error } = await supabase.rpc('admin_record_driver_check', {
+        p_driver_id: driver.user_id,
+        p_check_type: checkModal.type,
+        p_status: checkModal.status,
+        p_reason: checkReason.trim(),
+        p_expires_at: checkExpiry.trim() ? new Date(checkExpiry + 'T23:59:59Z').toISOString() : null,
+        p_score: null,
+      });
+      if (error) throw error;
+      setCheckModal(null); setCheckReason(''); setCheckExpiry('');
+      await load();
+      Alert.alert('Verification history updated');
+    } catch (e: any) { Alert.alert('Unable to record check', e.message); }
+    finally { setSavingCheck(false); }
   };
 
   const approveWd = async (w: any) => { try { await supabase.rpc('admin_approve_withdrawal', { p_id: w.id }); await load(); } catch (e: any) { Alert.alert('Failed', e.message); } };
@@ -154,7 +188,7 @@ export default function AdminDriverDetail() {
   if (busy && !driver) return <View style={styles.blocked}><ActivityIndicator color={palette.neon} /></View>;
   if (!driver) return <View style={styles.blocked}><Text style={styles.blockedText}>Not found</Text></View>;
 
-  const statusColor = driver.status === 'active' ? palette.neon : driver.status === 'pending' ? '#ffb300' : driver.status === 'suspended' ? '#3b82f6' : '#ff3b5c';
+  const statusColor = driver.status === 'active' || driver.status === 'approved' ? palette.neon : driver.status === 'pending' ? '#ffb300' : driver.status === 'suspended' ? '#3b82f6' : '#ff3b5c';
 
   const expiryWarn = (date: string | null | undefined) => {
     if (!date) return null;
@@ -288,6 +322,42 @@ export default function AdminDriverDetail() {
           <KV k="Guarantor record" v={JSON.stringify(driver.guarantor || {})} />
         </View>
 
+        <Text style={styles.sectionLabel}>DUE DILIGENCE HISTORY</Text>
+        <View style={styles.block}>
+          {['driver_license','identity','vehicle_registration','insurance','roadworthiness'].map(type => {
+            const latest = dueChecks.find(x => x.check_type === type);
+            const statusColor = latest?.status === 'verified' ? palette.neon : latest?.status === 'rejected' || latest?.status === 'expired' ? '#ff3b5c' : '#ffb300';
+            return (
+              <View key={type} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: palette.border }}>
+                <Text style={{ color: palette.text, fontSize: 12, fontWeight: '800' }}>{type.replace(/_/g, ' ').toUpperCase()}</Text>
+                <Text style={{ color: statusColor, fontSize: 11, marginTop: 3 }}>
+                  {latest ? latest.status.toUpperCase() + ' · ' + new Date(latest.checked_at).toLocaleString() : 'NOT RECORDED'}
+                  {latest?.expires_at ? ' · expires ' + new Date(latest.expires_at).toLocaleDateString() : ''}
+                </Text>
+                {latest?.result_summary?.review_reason ? <Text style={styles.hint}>{latest.result_summary.review_reason}</Text> : null}
+                <View style={{ flexDirection: 'row', gap: 6, marginTop: 7 }}>
+                  <Pressable onPress={() => { setCheckModal({ type, status: 'verified' }); setCheckReason(''); setCheckExpiry(type === 'driver_license' ? driver.license_expiry || '' : type === 'insurance' ? vehicle?.insurance_expiry || '' : ''); }} style={[styles.mini, { borderColor: palette.neon }]}><Text style={[styles.miniTxt, { color: palette.neon }]}>VERIFY</Text></Pressable>
+                  <Pressable onPress={() => { setCheckModal({ type, status: 'review' }); setCheckReason(''); setCheckExpiry(''); }} style={[styles.mini, { borderColor: '#ffb300' }]}><Text style={[styles.miniTxt, { color: '#ffb300' }]}>NEEDS REVIEW</Text></Pressable>
+                  <Pressable onPress={() => { setCheckModal({ type, status: 'rejected' }); setCheckReason(''); setCheckExpiry(''); }} style={[styles.mini, { borderColor: '#ff3b5c' }]}><Text style={[styles.miniTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>
+                </View>
+              </View>
+            );
+          })}
+          <Text style={[styles.hint, { marginTop: 10 }]}>Evidence references: {dueEvidence.length}</Text>
+          {dueEvidence.map(e => <Text key={e.id} style={styles.hint}>{e.evidence_type} · {new Date(e.created_at).toLocaleString()} · SHA-256 {String(e.sha256 || '').slice(0, 12)}…</Text>)}
+        </View>
+
+        <Text style={styles.sectionLabel}>REVIEW DECISION HISTORY</Text>
+        <View style={styles.block}>
+          {reviewHistory.length ? reviewHistory.map(d => (
+            <View key={d.id} style={{ paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: palette.border }}>
+              <Text style={{ color: palette.text, fontWeight: '900', fontSize: 12 }}>{String(d.decision).toUpperCase()}</Text>
+              <Text style={styles.hint}>{new Date(d.decided_at).toLocaleString()} · {d.reviewer_id}</Text>
+              <Text style={styles.hint}>{d.reason}</Text>
+            </View>
+          )) : <Text style={styles.hint}>No review decisions recorded.</Text>}
+        </View>
+
         <Text style={styles.sectionLabel}>CHECKLIST ({doneCount}/5)</Text>
         <View style={styles.block}>
           {CHECK_ITEMS.map(k => (
@@ -336,11 +406,12 @@ export default function AdminDriverDetail() {
           </View>
         ))}
 
-        {driver.status !== 'active' ? (
+        {!['active', 'approved'].includes(driver.status) ? (
           <>
             <Text style={styles.sectionLabel}>DECISION</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Pressable onPress={() => setDecision('rejected')} style={[styles.decBtn, { borderColor: '#ff3b5c' }]}><Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>
+              <Pressable onPress={() => setDecision('needs_correction')} style={[styles.decBtn, { borderColor: '#ffb300' }]}><Text style={[styles.decTxt, { color: '#ffb300' }]}>CORRECTION</Text></Pressable>
+              <Pressable onPress={() => setDecision('rejected') style={[styles.decBtn, { borderColor: '#ff3b5c' }]}><Text style={[styles.decTxt, { color: '#ff3b5c' }]}>REJECT</Text></Pressable>
               <Pressable onPress={() => setDecision('suspended')} style={[styles.decBtn, { borderColor: '#3b82f6' }]}><Text style={[styles.decTxt, { color: '#3b82f6' }]}>SUSPEND</Text></Pressable>
               <Pressable onPress={() => allDone ? setDecision('active') : Alert.alert('Checklist incomplete')} style={[styles.decBtn, { borderColor: palette.neon, backgroundColor: allDone ? palette.neon : 'transparent' }]}>
                 <Text style={[styles.decTxt, { color: allDone ? '#000' : palette.neon }]}>APPROVE</Text>
@@ -372,7 +443,7 @@ export default function AdminDriverDetail() {
       <Modal visible={!!decision} transparent animationType="slide">
         <View style={styles.modalBgCenter}>
           <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>{decision === 'active' ? 'Approve driver?' : decision === 'suspended' ? 'Suspend driver' : 'Reject application'}</Text>
+            <Text style={styles.modalTitle}>{decision === 'active' ? 'Approve driver?' : decision === 'suspended' ? 'Suspend driver' : decision === 'needs_correction' ? 'Request corrections' : 'Reject application'}</Text>
             {decision !== 'active' ? (
               <>
                 <Text style={styles.hint}>Reason:</Text>
@@ -383,6 +454,24 @@ export default function AdminDriverDetail() {
               <Pressable onPress={() => { setDecision(null); setReason(''); }} style={[styles.decBtn, { borderColor: palette.border }]}><Text style={[styles.decTxt, { color: palette.text }]}>CANCEL</Text></Pressable>
               <Pressable onPress={submitDecision} disabled={deciding} style={[styles.decBtn, { borderColor: decision === 'active' ? palette.neon : '#ff3b5c', backgroundColor: decision === 'active' ? palette.neon : 'transparent' }]}>
                 {deciding ? <ActivityIndicator /> : <Text style={[styles.decTxt, { color: decision === 'active' ? '#000' : '#ff3b5c' }]}>CONFIRM</Text>}
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={!!checkModal} transparent animationType="slide">
+        <View style={styles.modalBgCenter}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>{checkModal?.type.replace(/_/g, ' ').toUpperCase()} — {checkModal?.status.toUpperCase()}</Text>
+            <Text style={styles.hint}>Review reason (required)</Text>
+            <TextInput value={checkReason} onChangeText={setCheckReason} multiline placeholder="What evidence did you inspect and what did you conclude?" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
+            <Text style={styles.hint}>Expiry date (YYYY-MM-DD, if applicable)</Text>
+            <TextInput value={checkExpiry} onChangeText={setCheckExpiry} placeholder="2027-12-31" placeholderTextColor={palette.textMuted} style={styles.notesInput} />
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 16 }}>
+              <Pressable onPress={() => setCheckModal(null)} style={[styles.decBtn, { borderColor: palette.border }]}><Text style={[styles.decTxt, { color: palette.text }]}>CANCEL</Text></Pressable>
+              <Pressable onPress={recordDueCheck} disabled={savingCheck} style={[styles.decBtn, { borderColor: palette.neon }]}>
+                {savingCheck ? <ActivityIndicator /> : <Text style={[styles.decTxt, { color: palette.neon }]}>RECORD CHECK</Text>}
               </Pressable>
             </View>
           </View>
