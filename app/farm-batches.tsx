@@ -234,6 +234,7 @@ export default function FarmBatches() {
         p_farm_area_hectares: polygon.length >= 3 ? polygonAreaHa : null,
         p_harvest_date: harvestDate,
         p_source_farm_id: sourceFarmId,
+        p_qr_url: eudrPdfUrl(codeData),
         p_idempotency_key: requestKey,
       });
       if (error) throw error;
