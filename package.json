@@ -10,7 +10,8 @@
     "postinstall": "bash ./patches/apply.sh",
     "start:go": "expo start --go",
     "start:dev-client": "expo start --dev-client",
-    "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts"
+    "test:vad-pcm": "node --experimental-strip-types --test tests/streamingVadPcmFramer.test.mts tests/fullDuplexLoopback.test.mts",
+    "calibrate:echo": "node scripts/calibrate-echo-probability.mjs"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
