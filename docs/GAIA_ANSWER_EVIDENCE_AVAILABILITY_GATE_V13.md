@@ -35,3 +35,7 @@
 
 ## Additional fail-closed correction
 The evidence gate now applies to every classified agricultural, veterinary, aquaculture, climate, agronomy or agricultural-economics answer when no eligible release exists. It no longer relies on the risk classifier first labelling the request as moderate. General informational questions outside those domains can still be shown with an explicit unverified label. The deployed Edge Function is version 4.
+
+
+## Consent and retention hardening
+The deployed gateway now verifies the authoritative `gaia_data_consent` row before persisting any original answer or candidate claim. It requires both `research_training` and `voice_research`, a recorded consent timestamp, and no withdrawal timestamp. When consent is absent, the gateway still performs runtime safety/evidence gating but returns no intake record and stores no conversation content. Consent withdrawal or deletion purges the user's retained intake and edits. The daily retention purge is scheduled for 03:15 UTC.
