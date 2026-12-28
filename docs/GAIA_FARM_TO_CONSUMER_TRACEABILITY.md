@@ -140,3 +140,12 @@ Production migration: `20261228142925_gaia_distribution_operations_api_and_pre_d
 - Verified custody evidence ownership checks bind the evidence object to the authenticated actor, expected private bucket and storage object owner.
 - Verified anonymous execute is denied and authenticated execute is granted for the three custody transition RPCs.
 - Production execution passed. This is a static authorization contract, not a positive multi-account custody journey. No test partners, shipments or product units were created.
+
+## GAIA v1.5.4 — Multi-Account Custody Simulation Readiness & Consumer QR Acceptance
+
+- Added `supabase/tests/gaia_v1_5_4_multi_account_custody_and_consumer_qr_acceptance.sql`.
+- The production-safe contract verifies required distribution RPCs and their authenticated-only execution grants; transporter, processor and retailer role/manifest/state binding; farmer-grant checks; public QR visibility gates; absence of private evidence references, partner IDs and contact details from the QR projection; RLS and direct-table grant containment; and active manifest item quantity/net-weight snapshot consistency.
+- Executed the committed SQL contract against production successfully. It performs no fixture creation, impersonation, inserts, updates, deletes or storage writes.
+- Production inventory at verification: 0 serialized product units, 0 distribution shipments, 0 shipment items, 0 verified processors, 0 verified transporters and 0 verified retailers.
+- Environment discovery found one Supabase project and no Supabase development branches. Therefore an actual multi-account positive journey and adversarial actor test cannot safely run in the current environment. The v1.5.4 contract is a structural and production-data acceptance gate, not proof that independently authenticated actors completed the journey.
+- Remaining acceptance blocker: provision an isolated Supabase staging project with separate authenticated processor, transporter, retailer and unrelated adversarial accounts, plus disposable batch/product fixtures and private evidence objects. Then execute create → transporter accept → processor dispatch → retailer receive → consumer QR scan, and assert cross-role denial, unrelated-account denial, quantity conservation and QR redaction. No production test identities or fabricated supply-chain history were created.
