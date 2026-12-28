@@ -302,6 +302,7 @@ function Voice() {
   const liveSessionRef = useRef<LiveTranscriptionSession | null>(null);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
   const voiceRequestAbortRef = useRef<AbortController | null>(null);
+  const pendingBargeInRef = useRef<{text:string; lang:string}|null>(null);
   const msgRef = useRef<ChatMsg[]>([]);
   const scrollRef = useRef<any>(null);
   const liveAudioStream = useAudioStream(useMemo(() => ({ channels: 1, encoding: 'int16' as const, sampleRate: 16000, onBuffer: (buffer: { data: ArrayBuffer; sampleRate: number }) => {
@@ -529,6 +530,7 @@ function Voice() {
     try { liveAudioStream.stream.stop(); } catch {}
     liveTurnCancelRef.current?.();
     liveTurnCancelRef.current = null;
+    pendingBargeInRef.current = null;
     liveSessionRef.current?.close();
     liveSessionRef.current = null;
     setLiveTranscript('');
@@ -677,14 +679,63 @@ function Voice() {
 
   // Prefer GAIA's configured native neural voice; the shared utility falls
   // back to the device voice if the server TTS provider is unavailable.
-  const speak = async (text: string, lang: string): Promise<void> => {
-    if (muted || !text.trim()) return;
+  const playbackEchoMatch = (heard: string, spoken: string): boolean => {
+    const tokens = (value: string) => value.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').split(/\\s+/).filter(Boolean);
+    const h = tokens(heard);
+    const s = tokens(spoken);
+    if (h.length < 4 || s.length < 4) return false;
+    const set = new Set(s);
+    const overlap = h.filter(token => set.has(token)).length / h.length;
+    const lengthRatio = Math.min(h.length, s.length) / Math.max(h.length, s.length);
+    return overlap >= 0.78 && lengthRatio >= 0.62;
+  };
+
+  const speak = async (text: string, lang: string): Promise<{text:string; lang:string}|null> => {
+    if (muted || !text.trim()) return null;
     const speechTurn = duplexControllerRef.current.beginSpeaking();
+    const language = normalizeDetectedLanguage(lang) || 'en';
+    const canMonitor = interruptEnabled && ['en','ha','yo','fr','sw'].includes(language.toLowerCase().split('-')[0]);
+    let interrupted: {text:string; lang:string}|null = null;
     try {
-      await speakSmart(text, normalizeDetectedLanguage(lang) || 'en');
+      if (!canMonitor) {
+        await speakSmart(text, language);
+        return null;
+      }
+      // Start a second authenticated live-STT turn while native TTS is playing.
+      // Native AEC/voice processing is responsible for suppressing the speaker reference.
+      const playback = speakSmart(text, language).then(
+        () => ({ type: 'playback' as const }),
+        error => ({ type: 'playback_error' as const, error }),
+      );
+      const monitor = recordLiveTurn().then(
+        value => ({ type: 'input' as const, value }),
+        error => ({ type: 'monitor_error' as const, error }),
+      );
+      const first = await Promise.race([playback, monitor]);
+      if (first.type === 'input' && first.value?.text) {
+        if (!playbackEchoMatch(first.value.text, text)) {
+          interrupted = first.value;
+          duplexControllerRef.current.interruptSpeaking();
+          setVoiceState('listening');
+          try { stopSpeaking(); } catch {}
+        } else {
+          console.info('[GAIA barge-in] ignored transcript matching active playback');
+        }
+      } else if (first.type === 'playback_error') {
+        console.warn('[voice] speech playback failed', first.error);
+      } else if (first.type === 'monitor_error') {
+        console.warn('[GAIA barge-in] input monitor unavailable', first.error);
+      }
+      if (interrupted) await playback;
+      else if (first.type !== 'playback') await playback;
+      return interrupted;
     } catch (error) {
       console.warn('[voice] speech playback failed', error);
+      return interrupted;
     } finally {
+      // Resolve/cancel the monitor if playback ended first; its finally block
+      // removes the native frame listener and closes the live STT socket.
+      liveTurnCancelRef.current?.();
       duplexControllerRef.current.finishSpeaking(speechTurn);
     }
   };
@@ -696,8 +747,9 @@ function Voice() {
     while (activeRef.current && failures < MAX_FAILURES) {
       duplexControllerRef.current.beginListening();
       setVoiceState('listening');
-      let liveResult: {text:string; lang:string}|null = null;
-      try { liveResult = await recordLiveTurn(); } catch (error) {
+      let liveResult: {text:string; lang:string}|null = pendingBargeInRef.current;
+      pendingBargeInRef.current = null;
+      try { if (!liveResult) liveResult = await recordLiveTurn(); } catch (error) {
         console.warn('[GAIA live STT] falling back to recorded-turn transcription', error);
       }
       if (!activeRef.current) break;
@@ -742,7 +794,8 @@ function Voice() {
         const previous = [...msgRef.current].reverse().find(message => message.role === 'assistant');
         const repeatText = previous?.content || (lang.startsWith('ha') ? 'Ban riga na ba da amsa ba.' : lang.startsWith('yo') ? 'Mi ò tíì dáhùn sí ọ.' : 'I have not answered yet.');
         setVoiceState('speaking');
-        await speak(repeatText, lang);
+        const interrupted = await speak(repeatText, lang);
+        if (interrupted && activeRef.current) { pendingBargeInRef.current = interrupted; continue; }
         if (!activeRef.current || !autoContinue) break;
         continue;
       }
@@ -778,7 +831,8 @@ function Voice() {
       completedTurns++;
 
       setVoiceState('speaking');
-      await speak(finalReply, lang);
+      const interrupted = await speak(finalReply, lang);
+      if (interrupted && activeRef.current) { pendingBargeInRef.current = interrupted; continue; }
       if (!activeRef.current || !autoContinue) break;
     }
     activeRef.current = false;
