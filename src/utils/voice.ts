@@ -216,6 +216,63 @@ export async function askGaia(message: string, language: string, history: ChatTu
   return (d.reply || '').trim();
 }
 
+
+/**
+ * Collects a streamed model draft. The caller MUST run the completed draft
+ * through gaia-answer-intelligence-gateway before displaying or speaking it.
+ * Falls back to the compatible JSON endpoint when streaming is unavailable.
+ */
+export async function streamGaiaDraft(
+  message: string,
+  language: string,
+  history: ChatTurn[] = [],
+  token: string,
+): Promise<string> {
+  const payload = { language: resolveLanguage(message), message, history: history.slice(-8) };
+  try {
+    const response = await fetch(API_BASE + '/chat/stream', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error('stream unavailable');
+    const reader = (response.body as any)?.getReader?.();
+    if (!reader) throw new Error('ReadableStream unavailable');
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let draft = '';
+    let finished = false;
+    while (!finished) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      buffer += decoder.decode(chunk.value, { stream: true });
+      const events = buffer.split(/\\r?\\n\\r?\\n/);
+      buffer = events.pop() || '';
+      for (const eventText of events) {
+        const eventName = eventText.match(/^event:\\s*(.+)$/m)?.[1]?.trim();
+        const dataLine = eventText.split(/\\r?\\n/).find(line => line.startsWith('data:'));
+        if (!dataLine) continue;
+        let data: any;
+        try { data = JSON.parse(dataLine.slice(5).trim()); } catch { continue; }
+        if (eventName === 'token') draft += String(data.text || '');
+        if (eventName === 'error') throw new Error('stream provider error');
+        if (eventName === 'done') { finished = true; break; }
+      }
+    }
+    if (!draft.trim() || !finished) throw new Error('incomplete stream');
+    return draft.trim();
+  } catch {
+    const fallback = await fetch(API_BASE + '/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify(payload),
+    });
+    if (!fallback.ok) throw new Error('Chat failed: ' + fallback.status);
+    const data = await fallback.json();
+    return String(data.reply || data.answer || '').trim();
+  }
+}
+
 export async function prepareAudioMode() {
   const p = await AudioModule.requestRecordingPermissionsAsync();
   if (!p.granted) throw new Error('Microphone permission denied');
