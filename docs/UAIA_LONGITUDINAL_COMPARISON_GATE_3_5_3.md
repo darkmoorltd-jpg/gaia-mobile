@@ -16,7 +16,7 @@ A candidate trend is grouped only when all of the following match:
 - Same specialist domain and specialist ID.
 - Same candidate identity (taxon ID, scientific name or normalized label).
 - Same farmer-reported crop growth stage for crop, weed and pest observations.
-- Same exact specialist model/version string.
+- Same exact stored specialist model identifier string.
 - Completed field inspections only.
 - Evidence rows whose `quality.repeatableSampling.status` is `matched`.
 
@@ -67,7 +67,7 @@ The engine tracks records excluded because of:
 
 A non-detection or failed inference is not interpreted as biological resolution. Multiple frames from one inspection are deduplicated to one distinct inspection in the trend count.
 
-## Scientific and operational limits
+## Model provenance limitation\n\nThe mobile comparison engine separates observations by the exact `specialist_version` value stored in the ledger. This is only as strong as the API contract supplying that value. Current adapter values include endpoint aliases and model labels; they are not guaranteed immutable artifact hashes. Thus this gate is model-identifier-aware, but not yet fully model-build-aware. Do not describe its comparisons as immune to silent model updates. The next backend hardening must expose an immutable build/revision or artifact digest per specialist inference and persist it in `specialist_version`.\n\n## Scientific and operational limits
 
 - Repeated candidate observations at a fixed station are not disease incidence, pest density, weed cover, severity, yield, or farm-wide prevalence.
 - Matching station, stage and model version reduces some confounding; it does not control cultivar, management, weather, camera distance/angle, observer behaviour or all biological variation.
@@ -87,6 +87,6 @@ Coverage includes exact-match grouping, stage separation, model-version separati
 
 - Confirm CI is green for the latest `main` commit.
 - Validate Android/iOS crop-stage controls and Digital Farm Twin rendering.
-- Confirm real specialist responses consistently persist non-empty, stable model-version identifiers.
+- Confirm real specialist responses consistently persist non-empty model identifiers. The current CropID/WeedID adapter values and PestID/SoilID model labels are identifiers, not guaranteed immutable weight/build digests. A silent backend/model-weight change under the same identifier can therefore still be mixed. A future API contract must return immutable model build or artifact digests before GAIA can claim strict model-version comparability.
 - Test field GPS matching at actual stations under canopy and weak-signal conditions.
 - Review the station protocol statistically before presenting any farm-wide prevalence estimate.
