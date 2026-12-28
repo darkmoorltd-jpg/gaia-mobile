@@ -78,6 +78,7 @@ class GaiaAudioEngineModule : Module() {
   private val duplexMetrics = DuplexSignalMetrics()
   private val nativePartitionedAec = NativePartitionedAec(blockSize = 128, partitionCount = 32)
   private val nativeAecMode = AtomicReference("auto")
+  private val rawCaptureDiagnostics = AtomicBoolean(false)
   @Volatile private var nativeAecLastMetrics: NativePartitionedAec.Metrics? = null
   @Volatile private var captureSampleRate = 0
   @Volatile private var playbackSampleRate = 0
@@ -171,6 +172,22 @@ class GaiaAudioEngineModule : Module() {
         "platformAecEnabled" to (platformEffect?.enabled == true),
         "nativeAecAvailable" to true
       )
+    }
+
+    AsyncFunction("setRawCaptureDiagnostics") { enabled: Boolean ->
+      rawCaptureDiagnostics.set(enabled)
+      mapOf("enabled" to rawCaptureDiagnostics.get(), "captureSource" to "VOICE_COMMUNICATION",
+        "rawGuarantee" to false, "warning" to "OEM DSP or platform AEC may process AudioRecord PCM before GAIA receives it.")
+    }
+
+    AsyncFunction("createCalibrationStimulus") { durationMs: Int, sampleRate: Int, startHz: Double, endHz: Double ->
+      val samples = AcousticCalibration.createLogSweep(durationMs, sampleRate, startHz, endHz)
+      mapOf("data" to Base64.encodeToString(samples.toPcm16LeBytes(), Base64.NO_WRAP),
+        "sampleRate" to sampleRate, "durationMs" to (samples.size * 1000.0 / sampleRate),
+        "frames" to samples.size, "encoding" to "pcm_s16le", "stimulus" to "logarithmic_sine_sweep",
+        "startHz" to startHz, "endHz" to endHz, "peakAmplitude" to 0.25,
+        "splCalibrated" to false,
+        "warning" to "Digital sweep only; acoustic SPL calibration requires an external calibrated microphone or meter.")
     }
 
     AsyncFunction("runAecBenchmark") { durationMs: Int ->
@@ -449,7 +466,12 @@ class GaiaAudioEngineModule : Module() {
               "nativeReferenceData" to alignedReferenceBase64,
               "nativeReferenceAppliedPpm" to appliedReferencePpm,
               "data" to Base64.encodeToString(processedPcm.toPcm16LeBytes(), Base64.NO_WRAP),
-              "rawCapturePreserved" to false,
+              "rawCapturePreserved" to rawCaptureDiagnostics.get(),
+              "rawCaptureData" to if (rawCaptureDiagnostics.get()) Base64.encodeToString(capturedPcm.toPcm16LeBytes(), Base64.NO_WRAP) else null,
+              "rawCaptureStage" to if (aec?.enabled == true) "after_platform_effect_before_gaia_native_aec" else "before_gaia_native_aec_platform_effect_disabled",
+              "platformAecMayHaveProcessedCapture" to (aec?.enabled == true),
+              "rawCaptureIsHardwareUnprocessed" to false,
+              "captureSource" to "VOICE_COMMUNICATION",
               "nativeAecApplied" to (nativeAecMetrics != null),
               "aecRuntimeMode" to nativeAecMode.get(),
               "aecEffectivePath" to if (nativeAecMetrics != null) "native_partitioned" else effectiveAecPath(),
