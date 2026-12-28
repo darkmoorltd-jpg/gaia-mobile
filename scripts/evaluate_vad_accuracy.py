@@ -47,6 +47,8 @@ def load_jsonl(path):
             continue
         try:
             item = json.loads(line)
+            if item.get("type") == "metadata":
+                continue
             label = item["label"]
             probability = item["probability"]
             condition = item["condition"]
