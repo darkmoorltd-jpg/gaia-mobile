@@ -57,12 +57,12 @@ serve(async (req) => {
         .eq("reference", reference).maybeSingle();
       if (intentError) throw intentError;
       if (!intent) return new Response("unknown payment intent", { status: 404 });
-      if (intent.status === "paid") return new Response("ok", { status: 200 });
-      if (intent.status !== "pending") return new Response("payment intent is not pending", { status: 409 });
-      if (intent.expires_at && new Date(intent.expires_at).getTime() < Date.now()) return new Response("payment intent expired", { status: 409 });
       if (intent.purpose !== purpose || intent.resource_id !== resourceId || intent.amount_kobo !== amount || intent.currency_code !== currency) {
         return new Response("payment intent mismatch", { status: 400 });
       }
+      if (intent.status === "paid") return new Response("ok", { status: 200 });
+      if (intent.status !== "pending") return new Response("payment intent is not pending", { status: 409 });
+      if (intent.expires_at && new Date(intent.expires_at).getTime() < Date.now()) return new Response("payment intent expired", { status: 409 });
       if (isBooking) {
         const { data: booking, error } = await admin.from("warehouse_bookings")
           .select("id, farmer_id, total_cost, payment_status, currency_code").eq("id", resourceId).maybeSingle();
