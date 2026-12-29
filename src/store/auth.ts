@@ -133,7 +133,7 @@ export const useAuth = create<AuthState>((set, get) => ({
     try {
       const email = (identifier || '').trim();
       if (!email.includes('@')) {
-        return 'Use phone OTP sign-in for phone numbers. Email and password are required here.';
+        return 'Use your email address to sign in. Phone numbers are verification contacts, not login identifiers.';
       }
 
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
