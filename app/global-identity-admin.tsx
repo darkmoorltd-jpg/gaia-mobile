@@ -275,7 +275,7 @@ export default function GlobalIdentityAdmin() {
           <Text style={styles.fieldLabel}>VERIFICATION METHODS</Text><TextInput value={verificationMethods} onChangeText={setVerificationMethods} style={styles.input} />
           <Pressable onPress={() => setManualReview(v => v === null ? true : v === true ? false : null)} style={styles.toggle}><Text style={styles.rowMeta}>Manual review permitted</Text>{badge(manualReview === null ? 'UNASSESSED' : manualReview ? 'YES' : 'NO', manualReview === null ? '#f5b942' : manualReview ? p.neon : '#ff9b71')}</Pressable>
           <Pressable onPress={() => setDataResidency(v => v === null ? true : v === true ? false : null)} style={styles.toggle}><Text style={styles.rowMeta}>Data residency required</Text>{badge(dataResidency === null ? 'UNASSESSED' : dataResidency ? 'YES' : 'NO', dataResidency === null ? '#f5b942' : dataResidency ? p.neon : '#ff9b71')}</Pressable>
-          <Text style={styles.helper}>Policy requirement clauses are intentionally not auto-generated. They must be sourced, mapped to legal evidence and added through the reviewed policy workflow before activation.</Text>
+          <Text style={styles.helper}>Policy requirement clauses are intentionally not auto-generated. They must be sourced, mapped to legal evidence and added through the reviewed policy workflow before activation. Unknown values remain unassessed; cycle each legal boolean control through Yes, No and Unassessed.</Text>
           <Pressable disabled={busy} onPress={submit} style={[styles.primary, busy && { opacity: .5 }]}><Text style={styles.primaryText}>{busy ? 'SUBMITTING…' : 'SUBMIT FOR PLATFORM REVIEW'}</Text></Pressable>
         </View>
       </>}
