@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
-  Alert, RefreshControl, Dimensions,
+  Alert, RefreshControl, Dimensions, TextInput,
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import MapView, { UrlTile, Polygon, Marker } from 'react-native-maps';
@@ -55,7 +55,12 @@ export default function SatelliteIntelligence() {
   const [tab, setTab] = useState<Tab>('overview');
   const [indexType, setIndexType] = useState('NDVI');
   const [rangeDays, setRangeDays] = useState(30);
-  const [tileYear, setTileYear] = useState(2024);
+  const [tileYear, setTileYear] = useState(2026);
+  const [imageryLayer, setImageryLayer] = useState<'TRUE_COLOR' | 'NDVI'>('TRUE_COLOR');
+  const [imageryFrom, setImageryFrom] = useState('2026-01-01');
+  const [imageryTo, setImageryTo] = useState('2026-12-29');
+  const [imageryMeta, setImageryMeta] = useState<any>(null);
+  const [imageryMetaLoading, setImageryMetaLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [computing, setComputing] = useState(false);
@@ -132,6 +137,31 @@ export default function SatelliteIntelligence() {
       setLoading(false);
     }
   }, [params.farmId, plotId]);
+  useEffect(() => {
+    if (!focusPoint) return;
+    let cancelled = false;
+    const loadImageryMetadata = async () => {
+      setImageryMetaLoading(true);
+      try {
+        const query = new URLSearchParams({ lat: String(focusPoint.latitude), lon: String(focusPoint.longitude), date_from: imageryFrom, date_to: imageryTo, max_cloud: '80' });
+        const response = await fetch(`https://gaia-api-xuly.onrender.com/satellite/imagery-metadata?${query.toString()}`);
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload?.detail || 'Could not retrieve Sentinel-2 scene metadata.');
+        if (!cancelled) setImageryMeta(payload);
+      } catch (error: any) {
+        if (!cancelled) setImageryMeta({ ok: false, message: error?.message || 'Imagery metadata unavailable.' });
+      } finally { if (!cancelled) setImageryMetaLoading(false); }
+    };
+    loadImageryMetadata();
+    return () => { cancelled = true; };
+  }, [focusPoint?.latitude, focusPoint?.longitude, imageryFrom, imageryTo]);
+
+  const chooseImageryYear = (year: number) => {
+    setTileYear(year);
+    setImageryFrom(`${year}-01-01`);
+    setImageryTo(year === 2026 ? '2026-12-29' : `${year}-12-31`);
+  };
+
   const computeFresh = async () => {
     const parentFarmId = resolvedFarmId || farm?.id;
     if (!parentFarmId) return;
@@ -429,8 +459,10 @@ export default function SatelliteIntelligence() {
               mapType="none"
             >
               <UrlTile
-                urlTemplate={`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${tileYear}_3857/default/g/{z}/{y}/{x}.jpg`}
-                maximumZ={15}
+                urlTemplate={`https://gaia-api-xuly.onrender.com/satellite/imagery-tile/{z}/{x}/{y}?layer=${imageryLayer}&date_from=${imageryFrom}&date_to=${imageryTo}&max_cloud=80`}
+                maximumZ={17}
+                tileSize={256}
+                shouldReplaceMapContent={true}
               />
               {polygon.length >= 3 ? (
                 <Polygon coordinates={polygon} strokeColor={selectedIndexHealth.color} fillColor={selectedIndexHealth.color + '22'} strokeWidth={3} />
@@ -455,11 +487,14 @@ export default function SatelliteIntelligence() {
               {indexType} farm-wide mean: {selectedIndexValue == null ? 'NO DATA' : Number(selectedIndexValue).toFixed(2)} · {selectedIndexHealth.label}
             </Text>
             <Text style={styles.legendNote}>
-              Sentinel-2 cloudless natural-colour mosaic ({tileYear}) by EOX. This is a year-composite basemap, not a scene captured on the statistics date and not an NDVI heatmap.
+              Copernicus Sentinel-2 L2A {imageryLayer === 'TRUE_COLOR' ? 'true-colour' : 'NDVI heatmap'} · {imageryFrom} to {imageryTo}
             </Text>
             <Text style={styles.legendNote}>
-              Contains modified Copernicus Sentinel data {tileYear}. Sentinel-2 cloudless — EOX IT Services GmbH · s2maps.eu
+              {imageryMetaLoading ? 'Checking scene availability and cloud cover…' :
+                imageryMeta?.scene_count > 0 ? `${imageryMeta.scene_count} scenes · latest ${String(imageryMeta.latest_scene?.date || '').slice(0, 10)} · cloud ${imageryMeta.latest_scene?.cloud_pct == null ? 'unknown' : Number(imageryMeta.latest_scene.cloud_pct).toFixed(1) + '%'}` :
+                imageryMeta?.message || 'No recent cloud-free imagery metadata is available for this date range.'}
             </Text>
+            <Text style={styles.legendNote}>Cloud threshold: 80%. Imagery tiles use the least-cloudy available scene in the selected date range.</Text>
             <Pressable
               onPress={computeFresh}
               disabled={computing}
@@ -470,12 +505,25 @@ export default function SatelliteIntelligence() {
           </View>
 
           <View style={styles.mapYearBar}>
-            {[2020, 2021, 2022, 2023, 2024].map(y => (
-              <Pressable key={y} onPress={() => setTileYear(y)}
-                style={[styles.yearBtn, tileYear === y && styles.yearBtnActive]}>
-                <Text style={[styles.yearTxt, tileYear === y && { color: '#000' }]}>{y}</Text>
-              </Pressable>
-            ))}
+            <View style={{ flexDirection: 'row', gap: 6, marginBottom: 8 }}>
+              {['TRUE_COLOR', 'NDVI'].map(layer => (
+                <Pressable key={layer} onPress={() => setImageryLayer(layer as any)} style={[styles.yearBtn, imageryLayer === layer && styles.yearBtnActive]}>
+                  <Text style={[styles.yearTxt, imageryLayer === layer && { color: '#000' }]}>{layer === 'TRUE_COLOR' ? 'TRUE COLOUR' : 'NDVI HEATMAP'}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <View style={{ flexDirection: 'row', gap: 6, marginBottom: 8 }}>
+              {[2024, 2025, 2026].map(year => (
+                <Pressable key={year} onPress={() => chooseImageryYear(year)} style={[styles.yearBtn, tileYear === year && styles.yearBtnActive]}>
+                  <Text style={[styles.yearTxt, tileYear === year && { color: '#000' }]}>{year}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+              <TextInput value={imageryFrom} onChangeText={setImageryFrom} placeholder="YYYY-MM-DD" autoCapitalize="none" style={[styles.yearBtn, { minWidth: 110, color: palette.text }]} />
+              <Text style={{ color: palette.muted }}>TO</Text>
+              <TextInput value={imageryTo} onChangeText={setImageryTo} placeholder="YYYY-MM-DD" autoCapitalize="none" style={[styles.yearBtn, { minWidth: 110, color: palette.text }]} />
+            </View>
           </View>
         </View>
       ) : null}
