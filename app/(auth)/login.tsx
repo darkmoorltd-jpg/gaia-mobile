@@ -14,7 +14,6 @@ import { useLocale, countryFlag } from '../../src/store/locale';
 import { ALL_COUNTRIES } from '../../src/data/countries';
 import Dropdown from '../../src/components/Dropdown';
 import { supabase } from '../../src/api/supabase';
-import { normalizePhoneNumber } from '../../src/utils/phone';
 import {
   checkBiometricSupport, enableBiometric, isBiometricEnabled,
   promptBiometric, getBiometricEmail,
