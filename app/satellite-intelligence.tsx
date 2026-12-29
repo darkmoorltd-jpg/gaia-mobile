@@ -428,7 +428,10 @@ export default function SatelliteIntelligence() {
               {indexType} farm-wide mean: {selectedIndexValue == null ? 'NO DATA' : Number(selectedIndexValue).toFixed(2)} · {selectedIndexHealth.label}
             </Text>
             <Text style={styles.legendNote}>
-              Satellite basemap with farm boundary overlay. This is a parcel-level statistic, not a pixel-level heatmap.
+              Sentinel-2 cloudless natural-colour mosaic ({tileYear}) by EOX. This is a year-composite basemap, not a scene captured on the statistics date and not an NDVI heatmap.
+            </Text>
+            <Text style={styles.legendNote}>
+              Contains modified Copernicus Sentinel data {tileYear}. Sentinel-2 cloudless — EOX IT Services GmbH · s2maps.eu
             </Text>
             <Pressable
               onPress={computeFresh}
