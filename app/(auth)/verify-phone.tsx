@@ -93,10 +93,47 @@ export default function VerifyPhoneScreen() {
         router.replace('/(auth)/login' as any);
         return;
       }
-      const target = String(user.user_metadata?.phone_e164 || '');
-      const country = String(user.user_metadata?.phone_country_iso || user.user_metadata?.country_code || '').toUpperCase();
+      let target = String(user.user_metadata?.phone_e164 || '').trim();
+      let country = String(user.user_metadata?.phone_country_iso || user.user_metadata?.country_code || '').toUpperCase();
+
+      // Older accounts may not have phone fields in Auth user_metadata.
+      // Recover the contact from the user's own profile and normalize it
+      // with the country calling code from the canonical countries table.
       if (!/^\+[1-9][0-9]{6,14}$/.test(target) || !/^[A-Z]{2}$/.test(country)) {
-        setError('Your signup phone details are incomplete. Sign out and contact support to correct your account details.');
+        const { data: profile, error: profileError } = await supabase
+          .from('user_profiles')
+          .select('phone,country_code')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (!active) return;
+        if (profileError) {
+          setError('We could not load your saved phone details. Please retry or contact support.');
+          setBusy(false);
+          return;
+        }
+        const profileCountry = String(profile?.country_code || '').toUpperCase();
+        const rawPhone = String(profile?.phone || '').trim();
+        const { data: countryRow, error: countryError } = await supabase
+          .from('countries')
+          .select('phone_prefix')
+          .eq('code', profileCountry)
+          .eq('enabled', true)
+          .maybeSingle();
+        if (!active) return;
+        const prefix = String(countryRow?.phone_prefix || '').replace(/\D/g, '');
+        const digits = rawPhone.replace(/\D/g, '');
+        if (countryError || !/^[A-Z]{2}$/.test(profileCountry) || !prefix || !digits) {
+          setError('Your saved phone number or country is incomplete. Update your profile or contact support before verification.');
+          setBusy(false);
+          return;
+        }
+        country = profileCountry;
+        if (rawPhone.startsWith('+')) target = '+' + digits;
+        else if (digits.startsWith(prefix)) target = '+' + digits;
+        else target = '+' + prefix + digits.replace(/^0+/, '');
+      }
+      if (!/^\+[1-9][0-9]{6,14}$/.test(target) || !/^[A-Z]{2}$/.test(country)) {
+        setError('Your saved phone number is invalid. Update your profile before verification.');
         setBusy(false);
         return;
       }
@@ -105,6 +142,7 @@ export default function VerifyPhoneScreen() {
         .select('phone_e164')
         .eq('user_id', user.id)
         .eq('phone_e164', target)
+        .not('verified_at', 'is', null)
         .maybeSingle();
       if (!active) return;
       if (!lookupError && existing) {
