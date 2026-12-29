@@ -33,6 +33,7 @@ const SECTIONS: Section[] = [
       { label: 'BOA Staff Access', route: '/admin-boa-staff' },
       { label: 'Verifications',       route: '/admin-verifications' },
       { label: 'KYC Queue',             route: '/admin-kyc-queue' },
+      { label: 'Global Identity Admin Console', route: '/admin-identity-review' },
       { label: 'Farmer Database',     route: '/admin-farmers' },
       { label: 'State Sync',          route: '/admin-state-sync' },
       { label: 'Regional Filter',      route: '/admin-farmer-filter' },
