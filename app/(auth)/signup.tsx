@@ -302,11 +302,6 @@ export default function Signup() {
     // If session exists (email confirm OFF) → write to user_profiles NOW
     if (signupData.session && signupData.user) {
       try {
-        // Normalize phone to E.164 (234...)
-        let normalizedPhone = (phone || '').replace(/[^0-9]/g, '');
-        if (normalizedPhone.startsWith('0')) normalizedPhone = '234' + normalizedPhone.slice(1);
-        else if (!normalizedPhone.startsWith('234') && normalizedPhone.length === 10) normalizedPhone = '234' + normalizedPhone;
-
         await supabase.from('user_profiles').upsert({
           user_id: signupData.user.id,
           email: signupData.user.email!.toLowerCase(),
