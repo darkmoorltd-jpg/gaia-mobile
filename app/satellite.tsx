@@ -32,11 +32,26 @@ export default function SatellitePicker() {
     if (!user) { setFarms([]); setLoading(false); return; }
     setLoading(true);
     try {
-      const { data, error } = await supabase.rpc('list_my_farms');
-      if (error) throw error;
-      const rows = Array.isArray(data) ? data : [];
+      const [{ data: plotData, error: plotError }, { data: legacyData, error: legacyError }] = await Promise.all([
+        supabase.rpc('gaia_list_accessible_farm_plots'),
+        supabase.from('farms').select('id,user_id,name,crop,polygon,boundary,area_hectares,centroid_lat,centroid_lng,state,lga,community,created_at')
+          .eq('user_id', user.id).order('created_at', { ascending: false }),
+      ]);
+      if (plotError) throw plotError;
+      if (legacyError) throw legacyError;
+      const plots = (Array.isArray(plotData) ? plotData : []).map((plot: any) => ({
+        ...plot,
+        id: plot.plot_id,
+        name: plot.plot_name || plot.farm_name || 'Farm plot',
+        is_plot: true,
+      }));
+      const representedFarmIds = new Set(plots.map((plot: any) => String(plot.farm_id)));
+      const legacy = (legacyData || [])
+        .filter((farm: any) => !representedFarmIds.has(String(farm.id)))
+        .map((farm: any) => ({ ...farm, farm_id: farm.id, is_legacy_farm: true }));
+      const rows = [...plots, ...legacy];
       setFarms(rows);
-      setSelectedId(current => current && rows.some((f: any) => String(f.id) === current)
+      setSelectedId(current => current && rows.some((farm: any) => String(farm.id) === current)
         ? current : (rows[0]?.id ? String(rows[0].id) : null));
     } catch (error) {
       console.warn('Satellite farms load failed:', error);
@@ -80,8 +95,8 @@ export default function SatellitePicker() {
     if (!farm) return;
     const hasBoundary = getFarmPoints(farm).length >= 3;
     router.push(hasBoundary
-      ? ({ pathname: '/satellite-intelligence', params: { farmId: farm.farm_id || farm.id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}) } } as any)
-      : ({ pathname: '/farm-mapping', params: { farmerId: user?.id, ...(farm.id ? { plotId: farm.plot_id || farm.id } : {}) } } as any));
+      ? ({ pathname: '/satellite-intelligence', params: { farmId: farm.farm_id || farm.id, ...(farm.is_plot ? { plotId: farm.plot_id || farm.id } : {}) } } as any)
+      : ({ pathname: '/farm-mapping', params: { farmerId: user?.id, ...(farm.is_plot ? { plotId: farm.plot_id || farm.id } : {}) } } as any));
   };
 
   const startMapping = () => router.push('/farm-mapping' as any);
