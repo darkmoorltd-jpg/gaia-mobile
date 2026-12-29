@@ -202,6 +202,7 @@ serve(async (req) => {
       const capturedDate = String(intervalEnd).slice(0, 10);
       const row = {
         farm_id: farmId,
+        plot_id: plotId || null,
         captured_date: capturedDate,
         index_type: indexType,
         mean_value: Number(stats.mean),
@@ -221,7 +222,7 @@ serve(async (req) => {
         raw_response: item,
       };
       const { error: writeError } = await admin.from("farm_satellite_snapshots")
-        .upsert(row, { onConflict: "farm_id,captured_date,index_type" });
+        .upsert(row, { onConflict: "farm_id,plot_scope_id,captured_date,index_type" });
       if (writeError) throw new Error(`Could not persist satellite observation: ${writeError.message}`);
       rows.push({ captured_date: capturedDate, mean_value: row.mean_value, pixel_count: row.pixel_count });
     }
