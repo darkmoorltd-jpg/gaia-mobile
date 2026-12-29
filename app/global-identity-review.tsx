@@ -107,7 +107,8 @@ export default function GlobalIdentityReview() {
 
   const perform = async (path: string, payload: any, success: string) => {
     if (!selected) return;
-    const reasonCode = path.includes('evidence-requests') ? evidenceReason : path.includes('recommendations') ? recommendationReason : escalationReason;\n    if (!reasonCode.trim()) return Alert.alert('Reason required', 'Enter a reason code before submitting this action.');
+    const reasonCode = path.includes('evidence-requests') ? evidenceReason : path.includes('recommendations') ? recommendationReason : escalationReason;
+    if (!reasonCode.trim()) return Alert.alert('Reason required', 'Enter a reason code before submitting this action.');
     setBusy(true);
     try {
       await request(path, { method: 'POST', body: JSON.stringify({ case_id: selected, reason_code: reasonCode.trim().toUpperCase(), ...payload }) });
