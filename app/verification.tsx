@@ -200,7 +200,8 @@ export default function Verification() {
     if (!phone.trim() || phone.replace(/\D/g, '').length < 10) return 'Valid phone required';
     if (!stateVal) return 'State required';
     if (!lga) return 'LGA required';
-    if (nin && nin.replace(/\D/g, '').length !== 11) return 'NIN must be 11 digits';
+    if (!/^\d{11}$/.test(nin.replace(/\D/g, ''))) return 'A valid 11-digit NIN is required';
+    if (!ninVerified) return 'Verify the farmer’s NIN before continuing';
     if (bvn && bvn.replace(/\D/g, '').length !== 11) return 'BVN must be 11 digits';
     if (!portraitImage) return 'Farmer portrait required';
     if (!idImage) return 'Government ID photo required';
@@ -425,8 +426,13 @@ export default function Verification() {
             <TextInput value={address} onChangeText={setAddress} multiline style={[styles.input, { minHeight: 60 }]} placeholderTextColor={palette.textDim} />
 
             <Text style={styles.section}>IDENTITY VERIFICATION</Text>
-            <Text style={styles.label}>NIN (11 DIGITS)</Text>
-            <TextInput value={nin} onChangeText={setNin} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
+            <Text style={styles.label}>NIN (11 DIGITS) *</Text>
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
+              <TextInput value={nin} onChangeText={(v) => { setNin(v.replace(/\D/g, '').slice(0, 11)); setNinVerified(false); }} keyboardType="number-pad" maxLength={11} style={[styles.input, { flex: 1 }]} placeholderTextColor={palette.textDim} />
+              <Pressable onPress={verifyNIN} disabled={verifyingNin || ninVerified} style={{ paddingHorizontal: 14, justifyContent: 'center', borderRadius: 12, borderWidth: 1, borderColor: palette.neon, backgroundColor: ninVerified ? 'rgba(0,255,136,0.12)' : palette.surface }}>
+                {verifyingNin ? <ActivityIndicator color={palette.neon} /> : <Text style={{ color: palette.neon, fontWeight: '900', fontSize: 11 }}>{ninVerified ? 'VERIFIED ✓' : 'VERIFY NIN'}</Text>}
+              </Pressable>
+            </View>
             <Text style={styles.label}>BVN (11 DIGITS)</Text>
             <TextInput value={bvn} onChangeText={setBvn} keyboardType="number-pad" maxLength={11} style={styles.input} placeholderTextColor={palette.textDim} />
             <Text style={styles.label}>ID TYPE</Text>
@@ -439,7 +445,12 @@ export default function Verification() {
             </ScrollView>
             <Text style={styles.label}>ID NUMBER</Text>
             <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
-            <Text style={styles.section}>PHOTOS & DOCUMENTS</Text>\n            <Text style={styles.label}>FARMER PORTRAIT *</Text>\n            <Pressable onPress={() => pickImage(setPortraitImage)} style={styles.photoBtn}>\n              {portraitImage ? <Image source={{ uri: portraitImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE / UPLOAD FARMER PORTRAIT</Text>}\n            </Pressable>\n            <Text style={styles.label}>GOVERNMENT ID PHOTO *</Text>
+            <Text style={styles.section}>PHOTOS & DOCUMENTS</Text>
+            <Text style={styles.label}>FARMER PORTRAIT *</Text>
+            <Pressable onPress={() => pickImage(setPortraitImage)} style={styles.photoBtn}>
+              {portraitImage ? <Image source={{ uri: portraitImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE / UPLOAD FARMER PORTRAIT</Text>}
+            </Pressable>
+            <Text style={styles.label}>GOVERNMENT ID PHOTO *</Text>
             <Pressable onPress={() => pickImage(setIdImage)} style={styles.photoBtn}>
               {idImage ? <Image source={{ uri: idImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
             </Pressable>
@@ -448,7 +459,16 @@ export default function Verification() {
               {selfie ? <Image source={{ uri: selfie }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE SELFIE</Text>}
             </Pressable>
 
-            <View style={{ marginTop: 16, marginBottom: 18, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.surface }}>\n              <Text style={[styles.label, { marginTop: 0 }]}>NDPA 2023 CONSENT *</Text>\n              <Pressable onPress={() => setNdpaConsent(v => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>\n                <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: ndpaConsent ? palette.neon : palette.textMuted, backgroundColor: ndpaConsent ? palette.neon : 'transparent', alignItems: 'center', justifyContent: 'center' }}>\n                  {ndpaConsent ? <Text style={{ color: '#000', fontWeight: '900' }}>✓</Text> : null}\n                </View>\n                <Text style={{ flex: 1, color: palette.text, fontSize: 12, lineHeight: 18 }}>I consent to GAIA collecting and processing my identity, contact, banking (if provided), and farm information for farmer registration and verification, in accordance with the NDPA 2023 and the stated purposes.</Text>\n              </Pressable>\n            </View>\n            <Pressable onPress={next} style={styles.cta}>
+            <View style={{ marginTop: 16, marginBottom: 18, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.surface }}>
+              <Text style={[styles.label, { marginTop: 0 }]}>NDPA 2023 CONSENT *</Text>
+              <Pressable onPress={() => setNdpaConsent(v => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: ndpaConsent ? palette.neon : palette.textMuted, backgroundColor: ndpaConsent ? palette.neon : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                  {ndpaConsent ? <Text style={{ color: '#000', fontWeight: '900' }}>✓</Text> : null}
+                </View>
+                <Text style={{ flex: 1, color: palette.text, fontSize: 12, lineHeight: 18 }}>I consent to GAIA collecting and processing my identity, contact, banking (if provided), and farm information for farmer registration and verification, in accordance with the NDPA 2023 and the stated purposes.</Text>
+              </Pressable>
+            </View>
+            <Pressable onPress={next} style={styles.cta}>
               <Text style={styles.ctaTxt}>NEXT: FARM DETAILS</Text>
             </Pressable>
           </>
