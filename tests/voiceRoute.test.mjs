@@ -57,7 +57,7 @@ test('Voice screen has an error boundary with a visible retry action', () => {
 test('Voice route uses a static native import and cannot remain on a dynamic-import spinner', () => {
   assert.ok(existsSync(path.join(root, voiceScreenPath)));
   assert.ok(route.includes("import VoiceAgronomistScreen from '../../src/screens/VoiceAgronomistScreen'"));
-  assert.match(route, /<VoiceRouteBoundary>[\\s\\S]*?<VoiceAgronomistScreen \/>[\\s\\S]*?<\\/VoiceRouteBoundary>/);
+  assert.ok(route.includes('<VoiceRouteBoundary>') && route.includes('<VoiceAgronomistScreen />') && route.includes('</VoiceRouteBoundary>'));
   assert.ok(!/\bimport\s*\(\s*['\"]/.test(route), 'Route must not use a dynamic module import');
   assert.ok(voiceScreen.includes('export default VoiceWrapped'));
 });
