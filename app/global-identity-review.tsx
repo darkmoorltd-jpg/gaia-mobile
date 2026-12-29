@@ -195,7 +195,7 @@ export default function GlobalIdentityReview() {
   const field = (value: string, setter: (v: string) => void, placeholder: string, multiline = false) => (
     <TextInput value={value} onChangeText={setter} placeholder={placeholder}
       placeholderTextColor={p.textMuted} multiline={multiline}
-      autoCapitalize="characters" style={[styles.input, multiline && styles.multiline]} />
+      autoCapitalize={multiline ? 'sentences' : 'characters'} style={[styles.input, multiline && styles.multiline]} />
   );
   const button = (label: string, onPress: () => void, disabled = false, danger = false) => (
     <Pressable onPress={onPress} disabled={disabled || busy}
