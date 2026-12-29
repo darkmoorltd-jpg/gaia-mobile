@@ -36,6 +36,7 @@ const SECTIONS: Section[] = [
       { label: 'Global Identity Admin Console', route: '/global-identity-admin' },
       { label: 'Identity Casework · Review & Decisions', route: '/global-identity-review' },
       { label: 'Farmer Database',     route: '/admin-farmers' },
+      { label: 'Farmer Onboarding · 2-Phase Command Centre', route: '/admin-farmer-onboarding' },
       { label: 'State Sync',          route: '/admin-state-sync' },
       { label: 'Regional Filter',      route: '/admin-farmer-filter' },
       { label: 'Scan History',        route: '/admin-scans' },
