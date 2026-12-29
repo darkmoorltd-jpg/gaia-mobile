@@ -1,27 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { supabase } from '../../src/api/supabase';
 import { useAuth } from '../../src/store/auth';
 
 const RESEND_SECONDS = 60;
 
+type Channel = 'sms' | 'whatsapp';
+
 export default function VerifyPhoneScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ mode?: string; phone?: string }>();
-  const mode = params.mode === 'signin' ? 'signin' : 'phone_change';
   const { palette } = useTheme();
-  const [phone, setPhone] = useState(String(params.phone || ''));
+  const [phone, setPhone] = useState('');
+  const [countryCode, setCountryCode] = useState('');
+  const [channel, setChannel] = useState<Channel>('sms');
+  const [challengeId, setChallengeId] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(true);
   const [sending, setSending] = useState(false);
-  const [cooldown, setCooldown] = useState(RESEND_SECONDS);
+  const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [recovered, setRecovered] = useState(false);
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const started = useRef(false);
 
   const styles = useMemo(() => StyleSheet.create({
@@ -30,64 +30,83 @@ export default function VerifyPhoneScreen() {
     brand: { color: palette.neon, fontSize: 13, fontWeight: '900', letterSpacing: 3, marginBottom: 18 },
     title: { color: palette.text, fontSize: 27, fontWeight: '800', marginBottom: 10 },
     body: { color: palette.textMuted, fontSize: 14, lineHeight: 21, marginBottom: 20 },
-    phone: { color: palette.text, fontWeight: '800' },
     input: { color: palette.text, backgroundColor: palette.surfaceHi, borderColor: palette.borderHi, borderWidth: 1, borderRadius: 14, padding: 16, fontSize: 23, letterSpacing: 8, textAlign: 'center' },
     button: { marginTop: 16, backgroundColor: palette.neon, padding: 16, borderRadius: 14, alignItems: 'center' },
     buttonText: { color: palette.obsidian, fontWeight: '900', fontSize: 15 },
-    secondary: { color: palette.neon, textAlign: 'center', marginTop: 20, fontWeight: '700' },
+    secondary: { color: palette.neon, textAlign: 'center', marginTop: 18, fontWeight: '700' },
     muted: { color: palette.textDim, textAlign: 'center', marginTop: 20 },
     error: { color: palette.danger, marginTop: 14, lineHeight: 19 },
     notice: { color: palette.neon, marginTop: 14, lineHeight: 19 },
+    channelRow: { flexDirection: 'row', gap: 10, marginBottom: 18 },
+    channel: { flex: 1, borderWidth: 1, borderColor: palette.borderHi, borderRadius: 12, padding: 12, alignItems: 'center' },
+    channelActive: { borderColor: palette.neon, backgroundColor: palette.surfaceHi },
+    channelText: { color: palette.text, fontWeight: '800' },
   }), [palette]);
+
+  const startChallenge = async (selected: Channel, resend = false) => {
+    if (sending || (resend && cooldown > 0)) return;
+    setSending(true); setError(''); setNotice('');
+    const { data, error: invokeError } = await supabase.functions.invoke('gaia-phone-verification', {
+      body: {
+        action: resend ? 'resend' : 'start',
+        phone_e164: phone,
+        country_code: countryCode,
+        channel: selected,
+      },
+    });
+    if (invokeError || data?.error) {
+      const reason = data?.error || invokeError?.message || 'Could not start phone verification.';
+      const friendly: Record<string, string> = {
+        phone_verification_temporarily_unavailable: 'Phone verification is not configured yet. Please try again later.',
+        channel_not_available_in_country: 'This delivery channel is not enabled for your country yet. Try the other channel.',
+        delivery_failed: 'The message could not be delivered. You can switch channels and try again.',
+        resend_cooldown: 'Please wait before requesting another code.',
+        rate_limited: 'Too many verification attempts. Try again later.',
+      };
+      setError(friendly[reason] || reason.replaceAll('_', ' '));
+      setSending(false);
+      return;
+    }
+    setChallengeId(String(data.challenge_id));
+    setChannel(selected);
+    setCooldown(Number(data.cooldown_seconds || RESEND_SECONDS));
+    setNotice(`A verification code was sent by ${selected === 'sms' ? 'SMS' : 'WhatsApp'} to ${phone}.`);
+    setSending(false);
+  };
 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
     let active = true;
     (async () => {
-      if (mode === 'signin') {
-        if (!/^\+[1-9][0-9]{6,14}$/.test(phone)) {
-          setError('The phone number is invalid. Return to login and enter it in international format.');
-        } else {
-          setNotice('Enter the 6-digit code sent to your phone.');
-        }
-        setBusy(false);
-        return;
-      }
-
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (!active) return;
       if (userError || !user) {
         router.replace('/(auth)/login' as any);
         return;
       }
-      const target = String(user.user_metadata?.phone_e164 || user.phone || '');
-      if (!/^\+[1-9][0-9]{6,14}$/.test(target)) {
-        setError('No valid pending phone number was found on this account. Return to signup or update your phone details.');
+      const target = String(user.user_metadata?.phone_e164 || '');
+      const country = String(user.user_metadata?.phone_country_iso || user.user_metadata?.country_code || '').toUpperCase();
+      if (!/^\\+[1-9][0-9]{6,14}$/.test(target) || !/^[A-Z]{2}$/.test(country)) {
+        setError('Your signup phone details are incomplete. Sign out and contact support to correct your account details.');
         setBusy(false);
+        return;
+      }
+      const { data: existing, error: lookupError } = await supabase
+        .from('user_phone_numbers')
+        .select('phone_e164')
+        .eq('user_id', user.id)
+        .eq('phone_e164', target)
+        .maybeSingle();
+      if (!active) return;
+      if (!lookupError && existing) {
+        router.replace('/(tabs)' as any);
         return;
       }
       setPhone(target);
-      if (user.phone_confirmed_at && user.phone === target) {
-        const { data, error: registryError } = await supabase.rpc('gaia_register_verified_my_phone');
-        if (!registryError && data?.verified === true) {
-          router.replace('/(tabs)' as any);
-          return;
-        }
-        setError(registryError?.message || 'This phone number is already linked to another account.');
-        setBusy(false);
-        return;
-      }
-      const { error: sendError } = await supabase.auth.updateUser({ phone: target });
-      if (!active) return;
-      if (sendError) {
-        setCooldown(0);
-        setError(sendError.message + ' Confirm that Phone Auth, phone confirmations, and an SMS provider are enabled in Supabase.');
-      } else {
-        setNotice('A 6-digit verification code has been sent by SMS.');
-        setCooldown(RESEND_SECONDS);
-      }
+      setCountryCode(country);
       setBusy(false);
+      await startChallenge('sms');
     })();
     return () => { active = false; };
   }, []);
@@ -99,70 +118,35 @@ export default function VerifyPhoneScreen() {
   }, [cooldown]);
 
   const verify = async () => {
-    const token = code.replace(/\D/g, '').slice(0, 6);
-    if (token.length !== 6) { setError('Enter the complete 6-digit code.'); return; }
+    const token = code.replace(/\\D/g, '').slice(0, 8);
+    if (!challengeId) { setError('Request a verification code first.'); return; }
+    if (token.length < 4) { setError('Enter the verification code.'); return; }
     setSending(true); setError(''); setNotice('');
-    const { data, error: verifyError } = await supabase.auth.verifyOtp({
-      phone, token, type: mode === 'signin' ? 'sms' : 'phone_change',
+    const { data, error: invokeError } = await supabase.functions.invoke('gaia-phone-verification', {
+      body: { action: 'verify', challenge_id: challengeId, code: token },
     });
-    if (verifyError) { setError(verifyError.message); setSending(false); return; }
-    if (!data.user?.phone_confirmed_at || data.user.phone !== phone) {
-      setError('Supabase did not confirm this phone number. Please try again.');
-      setSending(false); return;
-    }
-
-    const { data: registry, error: registryError } = await supabase.rpc('gaia_register_verified_my_phone');
-    if (registryError) {
-      setError('Phone confirmed, but GAIA could not safely register the verified identity. Retry or contact support. ' + registryError.message);
-      setSending(false); return;
-    }
-    if (registry?.verified !== true) {
-      setError('This number is already linked to another GAIA account. Contact support; do not create another account.');
-      setSending(false); return;
-    }
-    if (data.session) {
-      useAuth.getState().setAuth(data.user, data.session);
-      await useAuth.getState().refreshScans();
-      await useAuth.getState().refreshRole();
-    }
-    if (mode === 'signin') {
-      setRecovered(true);
-      setNotice('Your account has been recovered through verified phone ownership.');
-    } else {
-      router.replace('/(tabs)' as any);
-    }
-    setSending(false);
-  };
-
-  const saveNewPassword = async () => {
-    if (newPassword.length < 8) {
-      setError('Use at least 8 characters for your new password.');
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError('The passwords do not match.');
-      return;
-    }
-    setSending(true);
-    setError('');
-    const { error: passwordError } = await supabase.auth.updateUser({ password: newPassword });
-    if (passwordError) {
-      setError(passwordError.message);
+    if (invokeError || data?.error || data?.verified !== true) {
+      const reason = data?.error || invokeError?.message || 'Verification failed.';
+      const friendly: Record<string, string> = {
+        invalid_code: 'That code is incorrect. Check it and try again.',
+        code_expired: 'This code has expired. Request a new one.',
+        phone_already_claimed: 'This number is already linked to another GAIA account.',
+        challenge_not_pending: 'This code can no longer be used. Request a new one.',
+      };
+      setError(friendly[reason] || reason.replaceAll('_', ' '));
       setSending(false);
       return;
     }
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (!user || userError) {
+      setError('Phone verified, but your email session could not be confirmed. Sign in again.');
+      setSending(false);
+      return;
+    }
+    useAuth.getState().setUser(user);
+    await useAuth.getState().refreshScans();
+    await useAuth.getState().refreshRole();
     router.replace('/(tabs)' as any);
-    setSending(false);
-  };
-
-  const resend = async () => {
-    if (cooldown > 0 || sending || !phone) return;
-    setSending(true); setError(''); setNotice('');
-    const result = mode === 'signin'
-      ? await supabase.auth.signInWithOtp({ phone, options: { shouldCreateUser: false } })
-      : await supabase.auth.resend({ type: 'phone_change', phone });
-    if (result.error) setError(result.error.message);
-    else { setNotice('A new verification code has been sent.'); setCooldown(RESEND_SECONDS); }
     setSending(false);
   };
 
@@ -170,35 +154,30 @@ export default function VerifyPhoneScreen() {
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.card}>
         <Text style={styles.brand}>DARKMOORAI · GAIA</Text>
-        <Text style={styles.title}>{recovered ? 'Account recovered' : mode === 'signin' ? 'Sign in with your phone' : 'Verify your phone'}</Text>
+        <Text style={styles.title}>Verify your phone</Text>
         <Text style={styles.body}>
-          {recovered
-            ? 'Your phone number is verified and you are signed in. You can set a new password now or continue without changing it.'
-            : `Enter the 6-digit code sent to ${phone || 'your registered number'}. Your number is not trusted by GAIA until Supabase confirms ownership.`}
+          Confirm ownership of {phone || 'your phone number'}. Email remains your GAIA sign-in and account-recovery method. Phone verification does not create a login session.
         </Text>
-        {!recovered ? (
-          <>
-            <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={6} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
-            <Pressable style={styles.button} onPress={verify} disabled={busy || sending}>
-              {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY CODE</Text>}
-            </Pressable>
-          </>
-        ) : (
-          <>
-            <TextInput value={newPassword} onChangeText={setNewPassword} secureTextEntry placeholder="New password (8+ characters)" placeholderTextColor={palette.textDim} style={[styles.input, { fontSize: 16, letterSpacing: 0, textAlign: 'left', marginBottom: 12 }]} editable={!sending} />
-            <TextInput value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry placeholder="Confirm new password" placeholderTextColor={palette.textDim} style={[styles.input, { fontSize: 16, letterSpacing: 0, textAlign: 'left' }]} editable={!sending} />
-            <Pressable style={styles.button} onPress={saveNewPassword} disabled={sending}>
-              {sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>SET NEW PASSWORD</Text>}
-            </Pressable>
-            <Pressable onPress={() => router.replace('/(tabs)' as any)}><Text style={styles.secondary}>CONTINUE WITHOUT CHANGING PASSWORD</Text></Pressable>
-          </>
-        )}
+        <View style={styles.channelRow}>
+          <Pressable style={[styles.channel, channel === 'sms' && styles.channelActive]} onPress={() => setChannel('sms')} disabled={sending}>
+            <Text style={styles.channelText}>SMS</Text>
+          </Pressable>
+          <Pressable style={[styles.channel, channel === 'whatsapp' && styles.channelActive]} onPress={() => setChannel('whatsapp')} disabled={sending}>
+            <Text style={styles.channelText}>WhatsApp</Text>
+          </Pressable>
+        </View>
+        <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\\D/g, '').slice(0, 8))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={8} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
+        <Pressable style={styles.button} onPress={verify} disabled={busy || sending || !challengeId}>
+          {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY PHONE</Text>}
+        </Pressable>
+        <Pressable onPress={() => startChallenge(channel, true)} disabled={busy || sending || cooldown > 0}>
+          <Text style={[styles.secondary, (busy || sending || cooldown > 0) && { color: palette.textDim }]}>
+            {challengeId ? (cooldown > 0 ? `Resend in ${cooldown}s · ${channel.toUpperCase()}` : `Resend via ${channel.toUpperCase()}`) : 'Send verification code'}
+          </Text>
+        </Pressable>
         {!!error && <Text style={styles.error}>{error}</Text>}
         {!!notice && <Text style={styles.notice}>{notice}</Text>}
-        {!recovered && <Pressable onPress={resend} disabled={busy || sending || cooldown > 0}>
-          <Text style={[styles.secondary, (busy || sending || cooldown > 0) && { color: palette.textDim }]}>{cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend verification code'}</Text>
-        </Pressable>}
-        {!recovered && <Pressable onPress={() => router.back()}><Text style={styles.muted}>Back</Text></Pressable>}
+        <Pressable onPress={() => router.back()}><Text style={styles.muted}>Back</Text></Pressable>
       </View>
     </KeyboardAvoidingView>
   );
