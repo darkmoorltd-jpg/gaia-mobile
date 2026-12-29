@@ -243,6 +243,11 @@ export default function SatelliteIntelligence() {
   const validPct = ndvi?.valid_pct != null ? Number(ndvi.valid_pct) : null;
   const capturedDate = ndvi?.captured_date || null;
   const currentHealth = healthOf(ndvi?.mean_value ?? null, 'NDVI');
+  const selectedIndexValue = summary?.[indexType.toLowerCase()]?.mean_value ?? null;
+  const selectedIndexHealth = healthOf(
+    selectedIndexValue == null ? null : Number(selectedIndexValue),
+    indexType,
+  );
   const centroidLat = farm.centroid_lat;
   const centroidLon = farm.centroid_lng ?? farm.centroid_lon;
   const focusPoint = polygon.length > 0 ? polygon[0] : centroidLat != null ? { latitude: centroidLat, longitude: centroidLon } : null;
@@ -402,7 +407,7 @@ export default function SatelliteIntelligence() {
                 maximumZ={15}
               />
               {polygon.length >= 3 ? (
-                <Polygon coordinates={polygon} strokeColor={currentHealth.color} fillColor={currentHealth.color + '22'} strokeWidth={3} />
+                <Polygon coordinates={polygon} strokeColor={selectedIndexHealth.color} fillColor={selectedIndexHealth.color + '22'} strokeWidth={3} />
               ) : null}
               {focusPoint ? <Marker coordinate={focusPoint} /> : null}
             </MapView>
@@ -420,10 +425,19 @@ export default function SatelliteIntelligence() {
           </View>
 
           <View style={styles.mapLegend}>
-            <View style={[styles.legendDot, { backgroundColor: '#00ff88' }]} /><Text style={styles.legendTxt}>Healthy</Text>
-            <View style={[styles.legendDot, { backgroundColor: '#ffb300' }]} /><Text style={styles.legendTxt}>Moderate</Text>
-            <View style={[styles.legendDot, { backgroundColor: '#ff6b35' }]} /><Text style={styles.legendTxt}>Stressed</Text>
-            <View style={[styles.legendDot, { backgroundColor: '#ff3b5c' }]} /><Text style={styles.legendTxt}>Bare</Text>
+            <Text style={styles.legendTxt}>
+              {indexType} farm-wide mean: {selectedIndexValue == null ? 'NO DATA' : Number(selectedIndexValue).toFixed(2)} · {selectedIndexHealth.label}
+            </Text>
+            <Text style={styles.legendNote}>
+              Satellite basemap with farm boundary overlay. This is a parcel-level statistic, not a pixel-level heatmap.
+            </Text>
+            <Pressable
+              onPress={computeFresh}
+              disabled={computing}
+              style={{ marginTop: 8, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 8, backgroundColor: palette.neon, alignItems: 'center', opacity: computing ? 0.6 : 1 }}
+            >
+              {computing ? <ActivityIndicator color="#000" /> : <Text style={{ color: '#000', fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>ANALYZE {indexType} · {rangeDays}D</Text>}
+            </Pressable>
           </View>
 
           <View style={styles.mapYearBar}>
@@ -610,9 +624,9 @@ const createStyles = (p: any) => StyleSheet.create({
   mapOverlayTop: { position: 'absolute', top: 12, left: 0, right: 0 },
   layerChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'rgba(0,0,0,0.7)' },
   layerTxt: { fontSize: 11, fontWeight: '900', color: '#fff', letterSpacing: 0.5 },
-  mapLegend: { position: 'absolute', bottom: 90, left: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.75)' },
-  legendDot: { width: 10, height: 10, borderRadius: 5 },
-  legendTxt: { fontSize: 10, color: '#fff', marginRight: 10 },
+  mapLegend: { position: 'absolute', bottom: 90, left: 16, right: 16, flexDirection: 'column', alignItems: 'stretch', gap: 5, padding: 10, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.78)' },
+  legendTxt: { fontSize: 10, color: '#fff', fontWeight: '800' },
+  legendNote: { fontSize: 9, color: '#d0d7de', lineHeight: 13 },
   mapYearBar: { position: 'absolute', bottom: 30, left: 16, right: 16, flexDirection: 'row', gap: 4, padding: 4, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.78)' },
   yearBtn: { flex: 1, paddingVertical: 8, borderRadius: 18, alignItems: 'center' },
   yearBtnActive: { backgroundColor: p.neon },
