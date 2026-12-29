@@ -417,8 +417,8 @@ export default function SatelliteObservationsScreen() {
           <View style={styles.chartCard}>
             <View style={styles.chartTopBadgeRow}>
               <Text style={styles.caption}>
-                SCALE {num(Math.min(...selectedRows.map((r) => Number(r.mean_value)), 2))} –{' '}
-                {num(Math.max(...selectedRows.map((r) => Number(r.mean_value)), 2))}
+                SCALE {num(Math.min(...selectedRows.map((r) => Number(r.mean_value))), 2)} –{' '}
+                {num(Math.max(...selectedRows.map((r) => Number(r.mean_value))), 2)}
               </Text>
               <View style={[styles.statusPill, { borderColor: `${trendHealth.color}66`, backgroundColor: `${trendHealth.color}1A` }]}>
                 <Text style={[styles.statusPillText, { color: trendHealth.color }]}>
