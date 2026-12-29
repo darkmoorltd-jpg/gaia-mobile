@@ -67,7 +67,7 @@ comment on table public.country_admin_divisions is
 create table if not exists public.user_phone_numbers (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  phone_e164 text not null check (phone_e164 ~ '^\\+[1-9][0-9]{1,14}$'),
+  phone_e164 text not null check (phone_e164 ~ '^[+][1-9][0-9]{1,14}$'),
   country_code text references public.countries(code) on update cascade on delete set null,
   label text not null default 'mobile',
   is_primary boolean not null default false,
