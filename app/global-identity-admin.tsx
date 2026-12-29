@@ -35,7 +35,7 @@ export default function GlobalIdentityAdmin() {
   const [jurisdictionClass, setJurisdictionClass] = useState('');
   const [manualReview, setManualReview] = useState<boolean | null>(null);
   const [dataResidency, setDataResidency] = useState<boolean | null>(null);
-  const [targetUserId, setTargetUserId] = useState('');
+  const [targetEmail, setTargetEmail] = useState('');
   const [reason, setReason] = useState('COUNTRY_ADMIN_ASSIGNMENT');
   const [busy, setBusy] = useState(false);
 
@@ -189,13 +189,14 @@ export default function GlobalIdentityAdmin() {
   };
 
   const grant = async () => {
-    if (!/^[0-9a-f-]{36}$/i.test(targetUserId)) return Alert.alert('Invalid user ID', 'Enter the exact Supabase Auth UUID for the Country Admin.');
+    const normalizedEmail = targetEmail.trim().toLowerCase();
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) return Alert.alert('Invalid email', 'Enter the email address of an existing GAIA account.');
     setBusy(true);
     try {
-      await request('/identity/admin/assignments', { method: 'POST', body: JSON.stringify({ admin_user_id: targetUserId, country_code: countryCode, reason_code: reason, notes: 'Granted from Global Identity Admin.' }) });
-      setTargetUserId('');
+      await request('/identity/admin/assignments', { method: 'POST', body: JSON.stringify({ admin_email: normalizedEmail, country_code: countryCode, reason_code: reason, notes: 'Granted from Global Identity Admin.' }) });
+      setTargetEmail('');
       await load(true);
-      Alert.alert('Assignment created', 'Country Admin assignment recorded and audited.');
+      Alert.alert('Assignment created', 'Country Admin assignment recorded and audited for ' + normalizedEmail + '. The account must already exist.');
     } catch (e: any) { Alert.alert('Assignment blocked', e.message); }
     finally { setBusy(false); }
   };
@@ -286,9 +287,9 @@ export default function GlobalIdentityAdmin() {
         <Text style={styles.section}>COUNTRY ADMIN ASSIGNMENTS</Text>
         <View style={styles.card}>
           <Text style={styles.fieldLabel}>COUNTRY CODE</Text><TextInput value={countryCode} onChangeText={v => setCountryCode(v.toUpperCase())} maxLength={2} style={styles.input} />
-          <Text style={styles.fieldLabel}>SUPABASE AUTH USER UUID</Text><TextInput value={targetUserId} onChangeText={setTargetUserId} autoCapitalize="none" style={styles.input} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" placeholderTextColor={p.textMuted} />
+          <Text style={styles.fieldLabel}>EXISTING GAIA ACCOUNT EMAIL</Text><TextInput value={targetEmail} onChangeText={setTargetEmail} autoCapitalize="none" autoCorrect={false} keyboardType="email-address" style={styles.input} placeholder="admin@example.com" placeholderTextColor={p.textMuted} />
           <Text style={styles.fieldLabel}>REASON CODE</Text><TextInput value={reason} onChangeText={setReason} style={styles.input} />
-          <Pressable onPress={grant} disabled={busy} style={styles.primary}><Text style={styles.primaryText}>GRANT COUNTRY ADMIN</Text></Pressable>
+          <Pressable onPress={grant} disabled={busy} style={styles.primary}><Text style={styles.primaryText}>GRANT COUNTRY ADMIN BY EMAIL</Text></Pressable>
         </View>
         {assignments.map((a,i) => <View key={a.id || i} style={styles.row}><View style={{flex:1}}><Text style={styles.rowTitle}>{a.country_code} · {a.admin_user_id}</Text><Text style={styles.rowMeta}>{a.status || 'active'} · {a.created_at || ''}</Text></View><Pressable onPress={() => revoke(a)}><Text style={styles.danger}>REVOKE</Text></Pressable></View>)}
       </>}
