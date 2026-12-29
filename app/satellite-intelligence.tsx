@@ -48,7 +48,8 @@ const MAP_LAYERS = [
 export default function SatelliteIntelligence() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
-  const farmId = params.farmId || params.plotId;
+  const plotId = params.plotId || null;
+  const [resolvedFarmId, setResolvedFarmId] = useState<string | null>(params.farmId || null);
   const plotId = params.plotId;
   const { palette } = useTheme();
   const styles = createStyles(palette);
@@ -67,63 +68,88 @@ export default function SatelliteIntelligence() {
   const [aiText, setAiText] = useState<string>('');
 
   const load = useCallback(async () => {
-    if (!farmId) {
+    if (!params.farmId && !plotId) {
       setLoading(false);
+      setFarm(null);
       return;
     }
     setLoading(true);
     try {
       let farmData: any = null;
+      let parentFarmId = params.farmId || null;
+
       if (plotId) {
-        // Multi-plot mode: load from farm_plots (has soil data inline)
-        const { data } = await supabase
+        const { data: plot, error: plotError } = await supabase
           .from('farm_plots')
-          .select('id, plot_name, crop, area_hectares, polygon, centroid_lat, centroid_lon, soil_quality_score, soil_ph, soil_texture_class, soil_organic_carbon, soil_nitrogen')
+          .select('id, farm_id, farmer_id, plot_name, crop, polygon, area_hectares, perimeter_m, centroid_lat, centroid_lon, soil_quality_score, soil_ph, soil_texture_class, soil_organic_carbon, soil_nitrogen')
           .eq('id', plotId)
           .maybeSingle();
-        if (data) {
-          farmData = {
-            id: data.id,
-            name: data.plot_name || 'Plot',
-            crop: data.crop,
-            area_hectares: data.area_hectares,
-            polygon: data.polygon,
-            centroid_lat: data.centroid_lat,
-            centroid_lon: data.centroid_lon,
-            soil_quality_score: data.soil_quality_score,
-            soil_ph: data.soil_ph,
-            soil_texture_class: data.soil_texture_class,
-            soil_organic_carbon: data.soil_organic_carbon,
-            soil_nitrogen: data.soil_nitrogen,
-            is_plot: true,
-          };
-        }
-      } else {
-        // Legacy single-polygon mode
-        const { data } = await supabase
+        if (plotError) throw plotError;
+        if (!plot) throw new Error('Farm plot not found or you do not have access to it.');
+        parentFarmId = plot.farm_id;
+
+        const { data: parent, error: parentError } = await supabase
           .from('farms')
-          .select('id, name, crop, area_hectares, polygon, centroid_lat, centroid_lng, centroid_lon')
-          .eq('id', farmId)
+          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community')
+          .eq('id', plot.farm_id)
           .maybeSingle();
+        if (parentError) throw parentError;
+        farmData = {
+          ...(parent || {}),
+          id: plot.farm_id,
+          name: plot.plot_name || parent?.name || 'Farm plot',
+          crop: plot.crop || parent?.crop,
+          area_hectares: plot.area_hectares,
+          polygon: plot.polygon,
+          centroid_lat: plot.centroid_lat ?? parent?.centroid_lat,
+          centroid_lng: plot.centroid_lon ?? parent?.centroid_lng,
+          soil_quality_score: plot.soil_quality_score,
+          soil_ph: plot.soil_ph,
+          soil_texture_class: plot.soil_texture_class,
+          soil_organic_carbon: plot.soil_organic_carbon,
+          soil_nitrogen: plot.soil_nitrogen,
+          plot_id: plot.id,
+          farmer_id: plot.farmer_id,
+          is_plot: true,
+        };
+      } else if (parentFarmId) {
+        const { data, error } = await supabase
+          .from('farms')
+          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community')
+          .eq('id', parentFarmId)
+          .maybeSingle();
+        if (error) throw error;
         farmData = data;
+        if (farmData?.boundary && !farmData?.polygon) farmData.polygon = farmData.boundary;
       }
-      const { data: summaryData } = await supabase.rpc('get_farm_satellite_summary', { p_farm_id: farmId });
+
+      if (!parentFarmId) throw new Error('The mapped plot is not linked to a parent farm.');
+      setResolvedFarmId(parentFarmId);
+
+      const { data: summaryData, error: summaryError } = await supabase.rpc(
+        'get_farm_satellite_summary',
+        { p_farm_id: parentFarmId },
+      );
+      if (summaryError) throw summaryError;
       setFarm(farmData);
-      if (farmData?.polygon) setPolygon(parseBoundary(farmData.polygon));
+      setPolygon(parseBoundary(farmData?.polygon || farmData?.boundary));
       setSummary(summaryData);
     } catch (e: any) {
-      console.warn('load error:', e?.message);
+      console.warn('Satellite intelligence load error:', e?.message);
+      setFarm(null);
+      setSummary(null);
+      Alert.alert('Could not load farm intelligence', e?.message || 'Please try again.');
     } finally {
       setLoading(false);
     }
-  }, [farmId]);
-
+  }, [params.farmId, plotId]);
   const computeFresh = async () => {
-    if (!farmId) return;
+    const parentFarmId = resolvedFarmId || farm?.id;
+    if (!parentFarmId) return;
     setComputing(true);
     try {
       const { data, error } = await supabase.functions.invoke('satellite-stats', {
-        body: { farm_id: farmId, index_type: indexType, days_back: rangeDays },
+        body: { farm_id: parentFarmId, plot_id: plotId || farm?.plot_id, index_type: indexType, days_back: rangeDays },
       });
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || 'Compute failed');
