@@ -18,6 +18,7 @@ export default function IdentityEvidenceResponse() {
   const params = useLocalSearchParams<{ caseId?: string }>();
   const caseId = String(params.caseId || '');
   const [actions, setActions] = useState<EvidenceAction[]>([]);
+  const [documents, setDocuments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyType, setBusyType] = useState('');
   const [error, setError] = useState('');
@@ -42,8 +43,12 @@ export default function IdentityEvidenceResponse() {
     if (!caseId) { setError('No identity case was supplied.'); setLoading(false); return; }
     setLoading(true); setError('');
     try {
-      const result = await request('/identity/onboarding/cases/' + caseId + '/evidence-requests');
+      const [result, documentResult] = await Promise.all([
+        request('/identity/onboarding/cases/' + caseId + '/evidence-requests'),
+        request('/identity/onboarding/cases/' + caseId + '/documents'),
+      ]);
       setActions(result.evidence_requests || []);
+      setDocuments(documentResult.documents || []);
     } catch (e: any) { setError(e.message || 'Could not load your evidence requests.'); }
     finally { setLoading(false); }
   }, [caseId, request]);
@@ -54,6 +59,13 @@ export default function IdentityEvidenceResponse() {
   const responses = actions.filter(x => x.action_type === 'evidence_response_submitted');
   const requestedTypes = [...new Set(requests.flatMap(x => x.requested_document_types || []))];
   const submittedTypes = new Set(responses.flatMap(x => x.requested_document_types || []));
+  const latestDocumentByType = new Map<string, any>();
+  documents.forEach(doc => {
+    const previous = latestDocumentByType.get(doc.document_type);
+    if (!previous || new Date(doc.created_at).getTime() > new Date(previous.created_at).getTime()) {
+      latestDocumentByType.set(doc.document_type, doc);
+    }
+  });
   const upload = async (documentType: string) => {
     setBusyType(documentType);
     try {
@@ -110,7 +122,9 @@ export default function IdentityEvidenceResponse() {
         {(item.requested_document_types || []).map(type => <View key={item.id + type} style={styles.docRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.docType}>{type.replaceAll('_', ' ').toUpperCase()}</Text>
-            <Text style={styles.muted}>{submittedTypes.has(type) ? 'Upload submitted — awaiting reviewer/scanner clearance' : 'Not yet submitted'}</Text>
+            <Text style={styles.muted}>{latestDocumentByType.has(type)
+              ? 'Latest upload: ' + String(latestDocumentByType.get(type).status || 'received').replaceAll('_', ' ').toUpperCase()
+              : submittedTypes.has(type) ? 'Upload submitted — document status pending' : 'Not yet submitted'}</Text>
           </View>
           <Pressable disabled={!!busyType} onPress={() => upload(type)} style={[styles.button, !!busyType && { opacity: 0.5 }]}>
             {busyType === type ? <ActivityIndicator color="#06120c" /> : <Text style={styles.buttonText}>UPLOAD</Text>}
