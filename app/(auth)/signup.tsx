@@ -289,7 +289,7 @@ export default function Signup() {
     const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
       password,
-      options: { data: { ...countryMeta, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
+      options: { data: { ...countryMeta, phone: normalizedPhone.digits, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
     });
 
     if (signupError) {
