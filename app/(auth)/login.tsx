@@ -169,6 +169,37 @@ export default function Login() {
     }
 
     const err = await signIn(identifier, password);
+    // Require phone ownership verification for accounts that registered a phone.
+    // Supabase Auth remains the authority: user metadata alone is never trusted.
+    if (!err) {
+      const { data: { user: me } } = await supabase.auth.getUser();
+      const pendingPhone = String(me?.user_metadata?.phone_e164 || '');
+      if (me && pendingPhone && (!me.phone_confirmed_at || me.phone !== pendingPhone)) {
+        const { error: phoneError } = await supabase.auth.updateUser({ phone: pendingPhone });
+        if (phoneError) {
+          setError('Phone verification could not start. Check that Supabase Phone Auth and the SMS provider are configured. ' + phoneError.message);
+          setBusy(false);
+          return;
+        }
+        setBusy(false);
+        router.replace('/(auth)/verify-phone' as any);
+        return;
+      }
+      if (me?.phone_confirmed_at) {
+        const { data: phoneResult, error: phoneRegistryError } = await supabase.rpc('gaia_register_verified_my_phone');
+        if (phoneRegistryError) {
+          setError('Your phone is confirmed, but GAIA could not register the verified identity. Please retry. ' + phoneRegistryError.message);
+          setBusy(false);
+          return;
+        }
+        if (phoneResult?.verified === false) {
+          setError('This phone number is already linked to another GAIA account. Contact support to resolve ownership.');
+          setBusy(false);
+          return;
+        }
+      }
+    }
+
     // Sync country from metadata → user_profiles (handles email-confirm case)
     if (!err) {
       try {
