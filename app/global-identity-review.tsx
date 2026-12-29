@@ -47,6 +47,7 @@ export default function GlobalIdentityReview() {
   const [escalationMessage, setEscalationMessage] = useState('');
   const [requestedTypes, setRequestedTypes] = useState<string[]>([]);
   const [recommendation, setRecommendation] = useState<'recommend_approval' | 'recommend_rejection'>('recommend_approval');
+  const [selectedEvidenceIds, setSelectedEvidenceIds] = useState<string[]>([]);
   const [decision, setDecision] = useState<'approved' | 'rejected'>('approved');
 
   const request = useCallback(async (path: string, init: RequestInit = {}) => {
@@ -113,7 +114,7 @@ export default function GlobalIdentityReview() {
     try {
       await request(path, { method: 'POST', body: JSON.stringify({ case_id: selected, reason_code: reasonCode.trim().toUpperCase(), ...payload }) });
       Alert.alert('Recorded', success);
-      setEvidenceReason('MISSING_EVIDENCE'); setRecommendationReason('REVIEW_COMPLETED'); setEscalationReason('ADMIN_REVIEW_REQUIRED'); setEvidenceMessage(''); setEscalationMessage(''); setRecommendationNotes('');
+      setEvidenceReason('MISSING_EVIDENCE'); setRecommendationReason('REVIEW_COMPLETED'); setEscalationReason('ADMIN_REVIEW_REQUIRED'); setEvidenceMessage(''); setEscalationMessage(''); setRecommendationNotes(''); setSelectedEvidenceIds([]);
       await loadDetail(selected, true);
       await loadQueue(true);
     } catch (e: any) { Alert.alert('Action blocked', e.message); }
@@ -132,7 +133,7 @@ export default function GlobalIdentityReview() {
   const submitRecommendation = () => {
     if (!recommendationNotes.trim()) return Alert.alert('Review notes required', 'Explain the evidence supporting your recommendation.');
     perform('/identity/review/recommendations', {
-      recommendation, notes: recommendationNotes.trim(), evidence_document_ids: [],
+      recommendation, notes: recommendationNotes.trim(), evidence_document_ids: selectedEvidenceIds,
     }, 'Your recommendation was submitted. Only a Country Admin can make the final decision.');
   };
 
@@ -321,6 +322,14 @@ export default function GlobalIdentityReview() {
 
           <Text style={styles.section}>REVIEWER RECOMMENDATION</Text>
           <View style={styles.card}>
+            <Text style={styles.muted}>Select the exact cleared documents that support your recommendation. Unscanned or quarantined files cannot be attached.</Text>
+            {(detail?.documents || []).filter((doc: any) => ['scan_clean', 'accepted'].includes(doc.status)).map((doc: any) => {
+              const active = selectedEvidenceIds.includes(doc.id);
+              return <Pressable key={doc.id} onPress={() => setSelectedEvidenceIds(old => active ? old.filter(id => id !== doc.id) : [...old, doc.id])}
+                style={[styles.evidenceChoice, active && styles.evidenceChoiceActive]}>
+                <Text style={[styles.chipText, active && { color: p.neon }]}>{active ? '✓ ' : '+ '}{doc.document_type} · {doc.original_filename || doc.id.slice(0, 8)}</Text>
+              </Pressable>;
+            })}
             <View style={styles.chipRow}>
               <Pressable onPress={() => setRecommendation('recommend_approval')} style={[styles.chip, recommendation === 'recommend_approval' && styles.chipActive]}>
                 <Text style={[styles.chipText, recommendation === 'recommend_approval' && { color: p.neon }]}>RECOMMEND APPROVAL</Text>
@@ -396,6 +405,8 @@ const makeStyles = (p: any) => StyleSheet.create({
   history: { borderLeftWidth: 2, borderLeftColor: p.neon, paddingLeft: 10, paddingVertical: 7, marginBottom: 6 },
   auditLine: { color: p.textMuted, fontSize: 10, paddingVertical: 5, borderBottomWidth: 1, borderBottomColor: p.border },
   typeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  evidenceChoice: { borderWidth: 1, borderColor: p.border, borderRadius: 8, padding: 9, marginTop: 5 },
+  evidenceChoiceActive: { borderColor: p.neon, backgroundColor: p.neon + '12' },
   input: { backgroundColor: p.obsidian, borderColor: p.border, borderWidth: 1, borderRadius: 10, padding: 12, color: p.text, fontSize: 12 },
   multiline: { minHeight: 82, textAlignVertical: 'top' },
   button: { backgroundColor: p.neon, borderRadius: 10, paddingVertical: 13, paddingHorizontal: 14, alignItems: 'center', marginTop: 5 },
