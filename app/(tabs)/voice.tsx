@@ -1,18 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-let VoiceAgronomistScreen: React.ComponentType | null = null;
-let voiceModuleLoadError: Error | null = null;
-
-// Keep module evaluation inside a guarded require. A native-module/import-time
-// exception occurs before a child ErrorBoundary can mount when using a static
-// import, which otherwise leaves the route with no recoverable UI.
-try {
-  VoiceAgronomistScreen = require('../../src/screens/VoiceAgronomistScreen').default;
-  if (!VoiceAgronomistScreen) throw new Error('VoiceAgronomistScreen has no default export');
-} catch (error) {
-  voiceModuleLoadError = error instanceof Error ? error : new Error(String(error));
-  console.error('[GAIA Voice route] module initialization failed', voiceModuleLoadError);
-}
+import VoiceAgronomistScreen from '../../src/screens/VoiceAgronomistScreen';
 
 type BoundaryState = { error: Error | null };
 
@@ -45,33 +33,9 @@ class VoiceRouteBoundary extends React.Component<React.PropsWithChildren, Bounda
 }
 
 export default function VoiceRoute() {
-  const [, setRetryVersion] = React.useState(0);
-  if (voiceModuleLoadError || !VoiceAgronomistScreen) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.title}>GAIA Voice could not initialize</Text>
-        <Text style={styles.body}>The Voice module failed during startup. The rest of GAIA remains available.</Text>
-        <Text selectable style={styles.error}>{voiceModuleLoadError?.message || 'Voice screen module unavailable'}</Text>
-        <Pressable onPress={() => {
-          voiceModuleLoadError = null;
-          try {
-            VoiceAgronomistScreen = require('../../src/screens/VoiceAgronomistScreen').default;
-            if (!VoiceAgronomistScreen) throw new Error('VoiceAgronomistScreen has no default export');
-          } catch (error) {
-            voiceModuleLoadError = error instanceof Error ? error : new Error(String(error));
-          }
-          setRetryVersion(version => version + 1);
-        }} style={styles.button}>
-          <Text style={styles.buttonText}>RETRY GAIA VOICE</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
-  const Screen = VoiceAgronomistScreen;
   return (
     <VoiceRouteBoundary>
-      <Screen />
+      <VoiceAgronomistScreen />
     </VoiceRouteBoundary>
   );
 }
