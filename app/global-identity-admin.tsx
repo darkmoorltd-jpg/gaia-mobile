@@ -209,7 +209,7 @@ export default function GlobalIdentityAdmin() {
       <Text style={styles.eyebrow}>DARKMOORAI · GLOBAL CONTROL PLANE</Text>
       <Text style={styles.title}>Global Identity</Text>
       <Text style={styles.subtitle}>Jurisdiction readiness, evidence governance and identity operations.</Text>
-      <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('CONFIGURED', rows.filter(r => statusFor(r).label === 'CONFIGURED').length)}{metric('SUBMISSIONS', submissions.length)}</View>
+      <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('CONFIGURED', rows.filter(r => statusFor(r).label === 'OPERATIONAL').length)}{metric('SUBMISSIONS', submissions.length)}</View>
       <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>A directory entry is not an operational identity service. Each jurisdiction needs verified legal policy, accepted documents, a tested provider adapter and country-authorised governance. No status is upgraded by assumption.</Text></View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{nav('audit','Audit')}</ScrollView>
       {error ? <Text style={styles.error}>{error}</Text> : null}
