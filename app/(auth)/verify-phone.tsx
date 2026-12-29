@@ -43,14 +43,14 @@ export default function VerifyPhoneScreen() {
     channelText: { color: palette.text, fontWeight: '800' },
   }), [palette]);
 
-  const startChallenge = async (selected: Channel, resend = false) => {
+  const startChallenge = async (selected: Channel, resend = false, phoneOverride?: string, countryOverride?: string) => {
     if (sending || (resend && cooldown > 0)) return;
     setSending(true); setError(''); setNotice('');
     const { data, error: invokeError } = await supabase.functions.invoke('gaia-phone-verification', {
       body: {
         action: resend ? 'resend' : 'start',
-        phone_e164: phone,
-        country_code: countryCode,
+        phone_e164: phoneOverride || phone,
+        country_code: countryOverride || countryCode,
         channel: selected,
       },
     });
@@ -106,7 +106,7 @@ export default function VerifyPhoneScreen() {
       setPhone(target);
       setCountryCode(country);
       setBusy(false);
-      await startChallenge('sms');
+      await startChallenge('sms', false, target, country);
     })();
     return () => { active = false; };
   }, []);
