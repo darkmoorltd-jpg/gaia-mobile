@@ -67,11 +67,9 @@ export default function GlobalIdentityAdmin() {
       const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));
       const platformByCode = new Map((platformReadiness.jurisdictions || []).map((x: any) => [x.country_code, x]));
       setPlatformReadyCount(Number(platformReadiness.platform_ready_jurisdictions || 0));
-      const codes = Array.from(new Set([
-        ...caps.map((x: any) => x.country_code),
-        ...(readiness.countries || []).map((x: any) => x.country_code),
-        ...(platformReadiness.jurisdictions || []).map((x: any) => x.country_code),
-      ])).sort();
+      // The authorised platform-readiness RPC is the scope source. Do not let
+      // the public capability projection expand a Country Admin's directory.
+      const codes = (platformReadiness.jurisdictions || []).map((x: any) => x.country_code).sort();
       const merged = codes.map((code: string) => {
         const readinessRow: any = readinessByCode.get(code) || {};
         const platformRow: any = platformByCode.get(code) || {};
