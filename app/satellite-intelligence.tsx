@@ -52,6 +52,7 @@ export default function SatelliteIntelligence() {
   const [farm, setFarm] = useState<any>(null);
   const [polygon, setPolygon] = useState<P[]>([]);
   const [summary, setSummary] = useState<any>(null);
+  const [observations, setObservations] = useState<any[]>([]);
   const [tab, setTab] = useState<Tab>('overview');
   const [indexType, setIndexType] = useState('NDVI');
   const [rangeDays, setRangeDays] = useState(30);
@@ -128,6 +129,22 @@ export default function SatelliteIntelligence() {
       setFarm(farmData);
       setPolygon(parseBoundary(farmData?.polygon || farmData?.boundary));
       setSummary(summaryData);
+      try {
+        let observationQuery = supabase.from('farm_satellite_snapshots')
+          .select('id,captured_date,index_type,mean_value,min_value,max_value,p10,p50,p90,std_dev,pixel_count,cloud_pct,healthy_pct,moderate_pct,stressed_pct,bare_pct,water_pct,source,plot_id')
+          .eq('farm_id', parentFarmId)
+          .order('captured_date', { ascending: false })
+          .order('index_type', { ascending: true })
+          .limit(100);
+        const scopePlotId = plotId || farmData?.plot_id || null;
+        observationQuery = scopePlotId ? observationQuery.eq('plot_id', scopePlotId) : observationQuery.is('plot_id', null);
+        const { data: observationRows, error: observationError } = await observationQuery;
+        if (observationError) throw observationError;
+        setObservations(Array.isArray(observationRows) ? observationRows : []);
+      } catch (observationError) {
+        console.warn('Satellite observation history unavailable:', observationError);
+        setObservations([]);
+      }
     } catch (e: any) {
       console.warn('Satellite intelligence load error:', e?.message);
       setFarm(null);
@@ -431,6 +448,32 @@ export default function SatelliteIntelligence() {
                 </Pressable>
               );
             })}
+          </View>
+
+          <View style={{ marginTop: 20, marginBottom: 12 }}>
+            <Text style={styles.sectionLbl}>OBSERVATION LOG · {observations.length} RECORDS</Text>
+            <Text style={{ color: palette.textMuted, fontSize: 10, marginTop: -5, marginBottom: 10 }}>
+              Every saved satellite measurement for this farm and boundary.
+            </Text>
+            {observations.length ? observations.map((row: any) => {
+              const index = INDEXES.find((item) => item.id === row.index_type);
+              const health = healthOf(row.mean_value == null ? null : Number(row.mean_value), row.index_type);
+              return (
+                <View key={row.id} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.border, borderRadius: 11, padding: 11, marginBottom: 7 }}>
+                  <View style={{ width: 7, height: 34, borderRadius: 5, backgroundColor: index?.color || palette.neon, marginRight: 10 }} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: palette.text, fontSize: 11, fontWeight: '900' }}>{row.index_type}  ·  {index?.desc || 'Satellite index'}</Text>
+                    <Text style={{ color: palette.textMuted, fontSize: 9, marginTop: 3 }}>{row.captured_date}  ·  {row.pixel_count != null ? `${Number(row.pixel_count).toLocaleString()} pixels` : 'Pixel count unavailable'}  ·  {row.cloud_pct != null ? `${Number(row.cloud_pct).toFixed(0)}% cloud` : 'Cloud n/a'}</Text>
+                  </View>
+                  <View style={{ alignItems: 'flex-end' }}>
+                    <Text style={{ color: health.color, fontSize: 17, fontWeight: '900' }}>{row.mean_value != null ? Number(row.mean_value).toFixed(3) : '—'}</Text>
+                    <Text style={{ color: health.color, fontSize: 8, fontWeight: '800' }}>{health.label}</Text>
+                  </View>
+                </View>
+              );
+            }) : (
+              <Text style={styles.empty}>No individual observations are available for this farm and boundary yet.</Text>
+            )}
           </View>
 
           <Text style={styles.sectionLbl}>VEGETATION DISTRIBUTION</Text>
