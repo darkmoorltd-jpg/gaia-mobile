@@ -117,7 +117,7 @@ export default function SatelliteIntelligence() {
 
       const { data: summaryData, error: summaryError } = await supabase.rpc(
         'get_farm_satellite_summary',
-        { p_farm_id: parentFarmId },
+        { p_farm_id: parentFarmId, p_plot_id: plotId || farmData?.plot_id || null },
       );
       if (summaryError) throw summaryError;
       setFarm(farmData);
