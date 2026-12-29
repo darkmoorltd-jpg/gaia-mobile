@@ -238,8 +238,10 @@ export default function Signup() {
   const handleSubmit = async () => {
     if (!country) { setShowPicker(true); return; }
     if (!email || !password) { setError('Email and password are required.'); return; }
-    const normalizedPhone = normalizePhoneNumber(phone, phoneCountryCode, phoneCountryIso);
-    if (!normalizedPhone.ok) { setError(normalizedPhone.error); return; }
+    const normalizedPhone = phone.trim()
+      ? normalizePhoneNumber(phone, phoneCountryCode, phoneCountryIso)
+      : null;
+    if (normalizedPhone && !normalizedPhone.ok) { setError(normalizedPhone.error); return; }
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     if (password !== confirm) { setError('Passwords do not match.'); return; }
     setBusy(true); setError('');
@@ -268,14 +270,17 @@ export default function Signup() {
     // ============================================================
     // Normalize phone (country code + local number → E.164)
     // ============================================================
-    const phoneE164 = normalizedPhone.e164;
+    const phoneE164 = normalizedPhone?.ok ? normalizedPhone.e164 : null;
 
     // ============================================================
     // Sign up with country stored in user_metadata (survives email-confirm flow)
     const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
       password,
-      options: { data: { ...countryMeta, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
+      options: { data: {
+        ...countryMeta,
+        ...(phoneE164 ? { phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } : {}),
+      } },
     });
 
     if (signupError) {
@@ -301,13 +306,16 @@ export default function Signup() {
       if (profileError) console.warn('[signup] profile write failed:', profileError.message);
 
       setBusy(false);
-      router.replace('/(auth)/verify-phone' as any);
+      if (phoneE164) router.replace('/(auth)/verify-phone' as any);
+      else router.replace('/(tabs)' as any);
       return;
     } else {
       // No session (email confirmation ON): do not claim phone is verified.
-      console.log('[signup] email confirmation required; phone verification will start after first login');
+      console.log('[signup] email confirmation required; optional phone verification will be available after login');
       setBusy(false);
-      setError('Account created. Confirm your email, then log in to verify your phone number.');
+      setError(phoneE164
+        ? 'Account created. Confirm your email, then log in to verify your phone number.'
+        : 'Account created. Confirm your email, then log in. You can add a phone number later.');
       return;
     }
 
@@ -379,7 +387,7 @@ export default function Signup() {
             />
           </View>
 
-          <Text style={styles.label}>PHONE NUMBER *</Text>
+          <Text style={styles.label}>PHONE NUMBER (OPTIONAL)</Text>
         <Text style={{ fontSize: 11, color: "#64748B", marginBottom: 8 }}>Your phone country may differ from your country of residence.</Text>
         <Dropdown
           label="PHONE COUNTRY CODE"
