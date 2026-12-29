@@ -1,7 +1,7 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState, useRef } from 'react';
 import {
   ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView,
-  StyleSheet, Text, TextInput, View, useRef,
+  StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
