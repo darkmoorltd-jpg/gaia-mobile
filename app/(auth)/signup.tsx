@@ -85,7 +85,7 @@ export default function Signup() {
     const countryMeta = {
       country_name: picked?.name || country,
       country_code: picked?.code || country,
-      payment_provider: picked?.payment_provider || 'paystack',
+      payment_provider: country === 'NG' ? (picked?.payment_provider || 'paystack') : null,
       preferred_language: picked?.default_language || 'en',
     };
 
