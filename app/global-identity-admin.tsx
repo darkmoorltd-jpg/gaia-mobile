@@ -221,6 +221,9 @@ export default function GlobalIdentityAdmin() {
       <Text style={styles.subtitle}>Jurisdiction readiness, evidence governance and identity operations.</Text>
       <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('PLATFORM READY', platformReadyCount)}{metric('SUBMISSIONS', submissions.length)}</View>
       <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>Platform-ready means GAIA administration and identity workflows are available for the jurisdiction. Legal requirements remain unassessed until supported evidence is reviewed. Government-provider verification is deliberately deferred and is never implied by platform readiness.</Text></View>
+      <Pressable onPress={() => router.push('/global-identity-review' as any)} style={{ backgroundColor: p.neon, borderRadius: 11, padding: 14, marginBottom: 16, alignItems: 'center' }}>
+        <Text style={{ color: '#06120c', fontSize: 11, fontWeight: '900', letterSpacing: 0.7 }}>OPEN IDENTITY CASEWORK →</Text>
+      </Pressable>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{nav('audit','Audit')}</ScrollView>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {loading ? <ActivityIndicator color={p.neon} style={{ marginTop: 30 }} /> : null}
