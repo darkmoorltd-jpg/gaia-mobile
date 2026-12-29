@@ -4,291 +4,240 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-// Deterministic hash → seed for synthetic data
-function hashString(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  }
-  return Math.abs(h);
-}
+type IndexType = "NDVI" | "NDMI" | "NDWI" | "SAVI" | "EVI";
 
-// Synthetic but deterministic NDVI-like value (0.05 - 0.92)
-// Uses day-of-year to create seasonal variation
-function syntheticIndex(farmId: string, indexType: string, dateStr: string): number {
-  const seed = hashString(farmId + '|' + indexType);
-  const d = new Date(dateStr);
-  const dayOfYear = Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
-  const seasonal = Math.sin((dayOfYear / 365) * Math.PI * 2) * 0.15;
-  const base = (seed % 1000) / 1000 * 0.5 + 0.25;
-  const noise = ((seed >> 8) % 100) / 1000;
-  return Math.max(0.05, Math.min(0.92, base + seasonal + noise));
-}
-
-function distribution(mean: number) {
-  // Rough pixel distribution: how % of pixels fall in each band given mean
-  const healthy  = Math.max(0, Math.min(100, (mean - 0.55) * 250));
-  const bare     = Math.max(0, Math.min(100 - healthy, (0.15 - mean) * 300));
-  const stressed = Math.max(0, Math.min(100 - healthy - bare, (0.30 - mean) * 150));
-  const moderate = Math.max(0, 100 - healthy - bare - stressed);
-  return { healthy, moderate, stressed, bare };
-}
-
-interface Reading {
-  mean: number;
-  min: number;
-  max: number;
-  stdev: number;
-  dist: { healthy: number; moderate: number; stressed: number; bare: number };
-}
-
-function computeSyntheticReading(farmId: string, indexType: string, dateStr: string): Reading {
-  const mean = syntheticIndex(farmId, indexType, dateStr);
-  const seed = hashString(farmId + '|' + indexType + '|' + dateStr);
-  const spread = 0.1 + (seed % 100) / 500;
+function evalscriptFor(indexType: IndexType): string {
+  const expression: Record<IndexType, string> = {
+    NDVI: "(s.B08 - s.B04) / (s.B08 + s.B04)",
+    NDMI: "(s.B08 - s.B11) / (s.B08 + s.B11)",
+    NDWI: "(s.B03 - s.B08) / (s.B03 + s.B08)",
+    SAVI: "1.5 * (s.B08 - s.B04) / (s.B08 + s.B04 + 0.5)",
+    EVI: "2.5 * (s.B08 - s.B04) / (s.B08 + 6.0 * s.B04 - 7.5 * s.B02 + 1.0)",
+  };
+  return `//VERSION=3
+function setup() {
   return {
-    mean,
-    min: Math.max(0, mean - spread),
-    max: Math.min(1, mean + spread),
-    stdev: spread / 2,
-    dist: distribution(mean),
+    input: [{ bands: ["B02", "B03", "B04", "B08", "B11", "SCL", "dataMask"] }],
+    output: [
+      { id: "index", bands: 1, sampleType: "FLOAT32" },
+      { id: "dataMask", bands: 1 }
+    ]
   };
 }
+function evaluatePixel(s) {
+  const cloudOrShadow = [3, 8, 9, 10, 11].includes(s.SCL);
+  const valid = s.dataMask * (cloudOrShadow ? 0 : 1);
+  const value = ${expression[indexType]};
+  return {
+    index: [valid ? value : 0],
+    dataMask: [valid]
+  };
+}`;
+}
 
-// Real Copernicus integration — only called if credentials present
-async function computeRealReading(
-  polygon: any,
-  indexType: string,
-  dateStr: string,
-  clientId: string,
-  clientSecret: string,
-): Promise<Reading | null> {
-  try {
-    // Get OAuth token
-    const tokenRes = await fetch(
-      "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          grant_type: "client_credentials",
-          client_id: clientId,
-          client_secret: clientSecret,
-        }),
-      },
-    );
-    if (!tokenRes.ok) return null;
-    const tokenJson = await tokenRes.json();
-    const token = tokenJson.access_token;
-    if (!token) return null;
-
-    // Build Statistical API request
-    const evalScript = indexType === 'NDVI'
-      ? "return [(B08-B04)/(B08+B04)];"
-      : indexType === 'NDMI'
-      ? "return [(B08-B11)/(B08+B11)];"
-      : indexType === 'NDWI'
-      ? "return [(B03-B08)/(B03+B08)];"
-      : "return [1.5*((B08-B04)/(B08+B04+0.5))];";
-
-    const body = {
-      input: {
-        bounds: { geometry: polygon },
-        data: [{
-          type: "sentinel-2-l2a",
-          dataFilter: {
-            timeRange: { from: dateStr + "T00:00:00Z", to: dateStr + "T23:59:59Z" },
-            maxCloudCoverage: 30,
-          },
-        }],
-      },
-      aggregation: {
-        timeRange: { from: dateStr + "T00:00:00Z", to: dateStr + "T23:59:59Z" },
-        aggregationInterval: { of: "P1D" },
-        evalscript: evalScript,
-        resx: 10,
-        resy: 10,
-      },
-      calculations: {
-        default: { statistics: { default: { percentiles: { k: [10, 25, 50, 75, 90] } } } },
-      },
-    };
-
-    const statRes = await fetch(
-      "https://sh.dataspace.copernicus.eu/api/v1/statistics",
-      {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + token,
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-        body: JSON.stringify(body),
-      },
-    );
-    if (!statRes.ok) return null;
-    const statJson = await statRes.json();
-    const interval = statJson?.data?.[0]?.outputs?.default?.bands?.B0?.stats;
-    if (!interval) return null;
-
-    const mean = interval.mean ?? 0;
-    const stdev = interval.stDev ?? 0;
-    const p10 = interval.percentiles?.["10"] ?? mean - stdev;
-    const p90 = interval.percentiles?.["90"] ?? mean + stdev;
-
-    return {
-      mean,
-      min: p10,
-      max: p90,
-      stdev,
-      dist: distribution(mean),
-    };
-  } catch {
-    return null;
-  }
+async function getCopernicusToken(clientId: string, clientSecret: string): Promise<string> {
+  const response = await fetch(
+    "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "client_credentials",
+        client_id: clientId,
+        client_secret: clientSecret,
+      }),
+    },
+  );
+  if (!response.ok) throw new Error(`Copernicus authentication failed (${response.status})`);
+  const payload = await response.json();
+  if (!payload.access_token) throw new Error("Copernicus did not return an access token");
+  return payload.access_token;
 }
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ ok: false, error: "POST required" }), {
+      status: 405, headers: { ...cors, "Content-Type": "application/json" },
+    });
+  }
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
-      { global: { headers: { Authorization: authHeader } } },
-    );
-    const admin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
+    const url = Deno.env.get("SUPABASE_URL");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !anonKey || !serviceKey) throw new Error("Satellite service is not configured");
 
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("not authenticated");
+    const userClient = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } } });
+    const admin = createClient(url, serviceKey);
+    const { data: authData, error: authError } = await userClient.auth.getUser();
+    const user = authData?.user;
+    if (authError || !user) {
+      return new Response(JSON.stringify({ ok: false, error: "Authentication required" }), {
+        status: 401, headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
 
     const body = await req.json();
-    const { farm_id, index_type = "NDVI", days_back = 30 } = body;
-    if (!farm_id) throw new Error("farm_id required");
-    if (!["NDVI", "NDMI", "NDWI", "SAVI"].includes(index_type)) {
-      throw new Error("invalid index_type");
+    const farmId = body.farm_id as string | undefined;
+    const plotId = body.plot_id as string | undefined;
+    const indexType = (body.index_type || "NDVI") as IndexType;
+    const daysBack = Math.min(90, Math.max(5, Number(body.days_back || 30)));
+    if (!farmId) throw new Error("farm_id is required");
+    if (!["NDVI", "NDMI", "NDWI", "SAVI", "EVI"].includes(indexType)) {
+      throw new Error("Unsupported satellite index");
     }
 
-    // Authorize: farmer, their agent, or admin/ministry
-    const { data: farm } = await admin
-      .from("farmer_registry")
-      .select("user_id, registered_by_agent, farm_polygon_geojson")
-      .eq("user_id", farm_id)
+    const { data: farm, error: farmError } = await admin
+      .from("farms")
+      .select("id,user_id,boundary")
+      .eq("id", farmId)
       .maybeSingle();
-    if (!farm) throw new Error("farm not found");
+    if (farmError || !farm) throw new Error("Farm not found");
 
-    const authorized =
-      user.id === farm.user_id ||
-      user.id === farm.registered_by_agent;
-    if (!authorized) {
-      const [{ data: adminFlag }, { data: ministryFlag }] = await Promise.all([
-        supabase.rpc("is_admin"),
-        supabase.rpc("is_ministry"),
-      ]);
-      if (!adminFlag && !ministryFlag) throw new Error("not authorized");
+    let assignedAgent: string | null = null;
+    if (farm.user_id) {
+      const { data: registry } = await admin
+        .from("farmer_registry")
+        .select("registered_by_agent")
+        .eq("user_id", farm.user_id)
+        .maybeSingle();
+      assignedAgent = registry?.registered_by_agent || null;
+    }
+    const { data: adminFlag } = await userClient.rpc("is_admin");
+    const { data: ministryFlag } = await userClient.rpc("is_ministry");
+    let activeAgent = false;
+    if (assignedAgent === user.id) {
+      const { data: agent } = await admin.from("agents").select("user_id")
+        .eq("user_id", user.id).eq("status", "active").maybeSingle();
+      activeAgent = !!agent;
+    }
+    if (farm.user_id !== user.id && !activeAgent && !adminFlag && !ministryFlag) {
+      return new Response(JSON.stringify({ ok: false, error: "Not authorised for this farm" }), {
+        status: 403, headers: { ...cors, "Content-Type": "application/json" },
+      });
     }
 
-    // Determine date range
-    const today = new Date();
-    const dates: string[] = [];
-    for (let i = 0; i < days_back; i += 5) {
-      const d = new Date(today.getTime() - i * 86400000);
-      dates.push(d.toISOString().slice(0, 10));
+    let polygon: any = farm.boundary || null;
+    if (plotId) {
+      const { data: plot, error: plotError } = await admin.from("farm_plots")
+        .select("id,farm_id,farmer_id,polygon")
+        .eq("id", plotId).eq("farm_id", farmId).maybeSingle();
+      if (plotError || !plot) throw new Error("Plot not found for this farm");
+      if (plot.farmer_id && plot.farmer_id !== farm.user_id && !adminFlag && !ministryFlag) {
+        throw new Error("Plot ownership does not match the parent farm");
+      }
+      polygon = plot.polygon;
+    }
+    if (!polygon || polygon.type !== "Polygon") {
+      throw new Error("A saved GeoJSON farm polygon is required before satellite analysis");
     }
 
-    const polygon = farm.farm_polygon_geojson;
     const clientId = Deno.env.get("COPERNICUS_CLIENT_ID");
     const clientSecret = Deno.env.get("COPERNICUS_CLIENT_SECRET");
-    const useReal = !!(clientId && clientSecret && polygon);
-
-    const rows: any[] = [];
-    for (const dateStr of dates) {
-      // Cache check
-      const { data: existing } = await admin
-        .from("farm_satellite_readings")
-        .select("mean_value, min_value, max_value, stdev, healthy_pct, moderate_pct, stressed_pct, bare_pct")
-        .eq("farm_id", farm_id)
-        .eq("index_type", index_type)
-        .eq("reading_date", dateStr)
-        .maybeSingle();
-
-      if (existing) {
-        rows.push({ ...existing, reading_date: dateStr });
-        continue;
-      }
-
-      let reading: Reading | null = null;
-      let source = "synthetic";
-
-      if (useReal) {
-        reading = await computeRealReading(polygon, index_type, dateStr, clientId!, clientSecret!);
-        if (reading) source = "copernicus";
-      }
-      if (!reading) {
-        reading = computeSyntheticReading(farm_id, index_type, dateStr);
-      }
-
-      await admin.from("farm_satellite_readings").upsert({
-        farm_id,
-        index_type,
-        reading_date: dateStr,
-        mean_value: reading.mean,
-        min_value: reading.min,
-        max_value: reading.max,
-        stdev: reading.stdev,
-        healthy_pct: reading.dist.healthy,
-        moderate_pct: reading.dist.moderate,
-        stressed_pct: reading.dist.stressed,
-        bare_pct: reading.dist.bare,
-        source,
-      }, { onConflict: "farm_id,index_type,reading_date" });
-
-      rows.push({ mean_value: reading.mean, reading_date: dateStr });
+    if (!clientId || !clientSecret) {
+      return new Response(JSON.stringify({
+        ok: false,
+        error: "Real satellite processing is not configured. Copernicus credentials are required; no synthetic readings will be generated.",
+      }), { status: 503, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
-    // Generate alerts based on readings
-    const recent = rows.filter(r => {
-      const ageDays = (Date.now() - new Date(r.reading_date).getTime()) / 86400000;
-      return ageDays <= 7;
+    const token = await getCopernicusToken(clientId, clientSecret);
+    const to = new Date();
+    const from = new Date(to.getTime() - daysBack * 86400000);
+    const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+    const fromDay = isoDay(from);
+    const toDay = isoDay(to);
+
+    const requestBody = {
+      input: {
+        bounds: {
+          geometry: polygon,
+          properties: { crs: "http://www.opengis.net/def/crs/EPSG/0/4326" },
+        },
+        data: [{
+          type: "sentinel-2-l2a",
+          dataFilter: { maxCloudCoverage: 80, mosaickingOrder: "leastCC" },
+        }],
+      },
+      aggregation: {
+        timeRange: { from: `${fromDay}T00:00:00Z`, to: `${toDay}T23:59:59Z` },
+        aggregationInterval: { of: "P5D" },
+        evalscript: evalscriptFor(indexType),
+        resx: 10,
+        resy: 10,
+      },
+      calculations: {
+        index: { statistics: { default: { percentiles: { k: [10, 50, 90] } } } },
+      },
+    };
+
+    const statsResponse = await fetch("https://sh.dataspace.copernicus.eu/api/v1/statistics", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(requestBody),
     });
-
-    if (recent.length > 0) {
-      const lowest = recent.reduce((a, b) => (a.mean_value < b.mean_value ? a : b));
-      if (lowest.mean_value < 0.25) {
-        await admin.from("farm_alerts").insert({
-          farm_id,
-          alert_type: "low_vegetation",
-          severity: "critical",
-          title: "Critical vegetation stress detected",
-          body: `NDVI dropped to ${Number(lowest.mean_value).toFixed(2)} on ${lowest.reading_date}. Immediate inspection recommended.`,
-          metadata: { mean_value: lowest.mean_value, date: lowest.reading_date },
-        });
-      } else if (lowest.mean_value < 0.4) {
-        await admin.from("farm_alerts").insert({
-          farm_id,
-          alert_type: "moderate_stress",
-          severity: "warning",
-          title: "Moderate vegetation stress",
-          body: `NDVI at ${Number(lowest.mean_value).toFixed(2)} on ${lowest.reading_date}. Monitor closely.`,
-          metadata: { mean_value: lowest.mean_value, date: lowest.reading_date },
-        });
-      }
+    if (!statsResponse.ok) {
+      const detail = (await statsResponse.text()).slice(0, 1200);
+      throw new Error(`Copernicus Statistics API failed (${statsResponse.status}): ${detail}`);
     }
 
-    return new Response(
-      JSON.stringify({ ok: true, rows_written: rows.length, source: useReal ? "copernicus" : "synthetic" }),
-      { headers: { ...cors, "Content-Type": "application/json" } },
-    );
-  } catch (e: any) {
-    return new Response(
-      JSON.stringify({ ok: false, error: e.message }),
-      { status: 400, headers: { ...cors, "Content-Type": "application/json" } },
-    );
+    const statsPayload = await statsResponse.json();
+    const intervals = Array.isArray(statsPayload?.data) ? statsPayload.data : [];
+    const rows = [];
+    for (const item of intervals) {
+      const stats = item?.outputs?.index?.bands?.B0?.stats;
+      if (!stats || !Number.isFinite(Number(stats.mean)) || Number(stats.sampleCount || 0) <= 0) continue;
+      const intervalEnd = item?.interval?.to || item?.interval?.from;
+      if (!intervalEnd) continue;
+      const capturedDate = String(intervalEnd).slice(0, 10);
+      const row = {
+        farm_id: farmId,
+        captured_date: capturedDate,
+        index_type: indexType,
+        mean_value: Number(stats.mean),
+        min_value: Number(stats.min),
+        max_value: Number(stats.max),
+        p10: stats.percentiles?.["10"] == null ? null : Number(stats.percentiles["10"]),
+        p50: stats.percentiles?.["50"] == null ? null : Number(stats.percentiles["50"]),
+        p90: stats.percentiles?.["90"] == null ? null : Number(stats.percentiles["90"]),
+        std_dev: stats.stDev == null ? null : Number(stats.stDev),
+        pixel_count: Number(stats.sampleCount),
+        cloud_pct: null,
+        healthy_pct: null,
+        moderate_pct: null,
+        stressed_pct: null,
+        bare_pct: null,
+        source: "copernicus-sentinel-2-l2a-statistics",
+        raw_response: item,
+      };
+      const { error: writeError } = await admin.from("farm_satellite_snapshots")
+        .upsert(row, { onConflict: "farm_id,captured_date,index_type" });
+      if (writeError) throw new Error(`Could not persist satellite observation: ${writeError.message}`);
+      rows.push({ captured_date: capturedDate, mean_value: row.mean_value, pixel_count: row.pixel_count });
+    }
+
+    return new Response(JSON.stringify({
+      ok: true,
+      farm_id: farmId,
+      plot_id: plotId || null,
+      index_type: indexType,
+      source: "copernicus-sentinel-2-l2a",
+      rows_written: rows.length,
+      observations: rows,
+      message: rows.length ? "Real Sentinel-2 observations stored." : "No usable Sentinel-2 observations were returned for this period. Try a wider date range.",
+    }), { headers: { ...cors, "Content-Type": "application/json" } });
+  } catch (error: any) {
+    return new Response(JSON.stringify({ ok: false, error: error?.message || "Satellite analysis failed" }), {
+      status: 400, headers: { ...cors, "Content-Type": "application/json" },
+    });
   }
 });
