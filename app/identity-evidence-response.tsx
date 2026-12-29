@@ -66,11 +66,16 @@ export default function IdentityEvidenceResponse() {
       if (asset.size && asset.size > 10 * 1024 * 1024) {
         throw new Error('The selected file exceeds the 10 MB limit.');
       }
+      const fileName = asset.name || (documentType + '.pdf');
+      const extension = fileName.split('.').pop()?.toLowerCase();
+      const inferredMime = extension === 'png' ? 'image/png'
+        : extension === 'jpg' || extension === 'jpeg' ? 'image/jpeg'
+        : extension === 'webp' ? 'image/webp' : 'application/pdf';
       const form = new FormData();
       form.append('document_type', documentType);
       form.append('file', {
-        uri: asset.uri, name: asset.name || (documentType + '.pdf'),
-        type: asset.mimeType || 'application/octet-stream',
+        uri: asset.uri, name: fileName,
+        type: asset.mimeType || inferredMime,
       } as any);
       const result = await request('/identity/onboarding/cases/' + caseId + '/documents', {
         method: 'POST', body: form,
