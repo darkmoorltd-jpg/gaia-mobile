@@ -53,19 +53,25 @@ export default function GlobalIdentityAdmin() {
     setError('');
     try {
       // Registry data is read-only here; privileged mutations stay behind API/RPC authorization.
-      const [profiles, capabilities, configs] = await Promise.all([
-        supabase.from('country_jurisdiction_profiles').select('country_code,jurisdiction_class,review_status,privacy_regime,data_residency_required,identity_rules_status,legal_evidence_reference,metadata').order('country_code'),
-        supabase.from('country_operational_capabilities').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at'),
+      const [capabilities, configs] = await Promise.all([
+        // This is the explicitly safe-read projection; the underlying jurisdiction
+        // table is intentionally denied to mobile clients by RLS.
+        supabase.from('country_operational_capabilities_public').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at').order('country_code'),
         request('/identity/country-config/submissions'),
       ]);
-      if (profiles.error) throw new Error('Jurisdiction directory unavailable: ' + profiles.error.message);
-      if (capabilities.error) throw new Error('Capability status unavailable: ' + capabilities.error.message);
+      if (capabilities.error) throw new Error('Public jurisdiction readiness projection unavailable: ' + capabilities.error.message);
       const caps = capabilities.data || [];
       const configsList = configs.submissions || [];
-      const merged = (profiles.data || []).map((profile: any) => ({
-        ...profile,
-        capabilities: caps.filter((c: any) => c.country_code === profile.country_code),
-        submissions: configsList.filter((s: any) => s.country_code === profile.country_code),
+      const codes = Array.from(new Set(caps.map((c: any) => c.country_code))).sort();
+      const merged = codes.map((code: string) => ({
+        country_code: code,
+        // Readiness is computed from live public capability state and reviewed
+        // configuration submissions; never infer policy approval from registry presence.
+        jurisdiction_class: 'See legal evidence review',
+        review_status: 'not_exposed_to_client',
+        identity_rules_status: caps.some((c: any) => c.country_code === code && c.capability_key === 'personal_identity' && c.status === 'verified') ? 'verified' : 'not_configured',
+        capabilities: caps.filter((c: any) => c.country_code === code),
+        submissions: configsList.filter((s: any) => s.country_code === code),
       }));
       setRows(merged);
       setSubmissions(configsList);
