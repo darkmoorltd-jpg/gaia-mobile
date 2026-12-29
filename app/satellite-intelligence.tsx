@@ -522,7 +522,7 @@ export default function SatelliteIntelligence() {
             </View>
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
               <TextInput value={imageryFrom} onChangeText={setImageryFrom} placeholder="YYYY-MM-DD" autoCapitalize="none" style={[styles.yearBtn, { minWidth: 110, color: palette.text }]} />
-              <Text style={{ color: palette.muted }}>TO</Text>
+              <Text style={{ color: palette.textMuted }}>TO</Text>
               <TextInput value={imageryTo} onChangeText={setImageryTo} placeholder="YYYY-MM-DD" autoCapitalize="none" style={[styles.yearBtn, { minWidth: 110, color: palette.text }]} />
             </View>
           </View>
