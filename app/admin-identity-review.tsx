@@ -172,13 +172,13 @@ export default function AdminIdentityReview() {
         {assignmentRows.map((a, i) => <View key={a.id || i} style={styles.card}>
           <Text style={styles.cardTitle}>{a.country_code} · {a.admin_user_id}</Text>
           <Text style={styles.muted}>{a.active ? 'ACTIVE' : 'REVOKED'} · Assigned {new Date(a.created_at).toLocaleString()}</Text>
-          {a.active ? <Pressable disabled={busy} onPress={() => Alert.prompt ? Alert.prompt('Revoke country Admin','Enter a mandatory reason code',async value => {
-            if (!value || !/^[A-Z0-9_.-]{3,64}$/.test(value.trim())) { Alert.alert('Reason required','Use a valid reason code.'); return; }
+          {a.active ? <Pressable disabled={busy} onPress={async () => {
+            if (!/^[A-Z0-9_.-]{3,64}$/.test(assignmentReason.trim())) { Alert.alert('Reason required','Enter a valid reason code in the form above.'); return; }
             setBusy(true);
-            try { await request('/identity/admin/assignments/revoke',{method:'POST',body:JSON.stringify({assignment_id:a.id,reason_code:value.trim(),notes:null})}); await loadAssignments(); Alert.alert('Assignment revoked','Revocation is recorded in the append-only history.'); }
+            try { await request('/identity/admin/assignments/revoke',{method:'POST',body:JSON.stringify({assignment_id:a.id,reason_code:assignmentReason.trim(),notes:assignmentNotes.trim() || null})}); await loadAssignments(); Alert.alert('Assignment revoked','Revocation is recorded in the append-only history.'); }
             catch(e:any){Alert.alert('Revocation denied',e.message);}
             finally{setBusy(false);}
-          }) : Alert.alert('Revoke assignment','Use the reason field above, then retry from a supported prompt interface.')} style={styles.action}><Text style={styles.link}>REVOKE ACCESS</Text></Pressable> : null}
+          }} style={styles.action}><Text style={styles.link}>REVOKE ACCESS</Text></Pressable> : null}
         </View>)}
         <Text style={styles.section}>Immutable assignment history</Text>
         {assignmentEvents.map((e:any) => <View key={e.id} style={styles.timeline}><Text style={styles.cardTitle}>{e.action.toUpperCase()} · {e.country_code}</Text><Text style={styles.muted}>Target: {e.admin_user_id} · Actor: {e.actor_user_id}</Text><Text style={styles.muted}>{e.reason_code} · {new Date(e.created_at).toLocaleString()}</Text><Text style={styles.body}>{e.notes || ''}</Text></View>)}
