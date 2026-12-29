@@ -18,7 +18,8 @@ export default function GlobalIdentityAdmin() {
   const [rows, setRows] = useState<Jurisdiction[]>([]);
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [assignments, setAssignments] = useState<any[]>([]);
-  const [audit, setAudit] = useState<any[]>([]);\n  const [platformReadyCount, setPlatformReadyCount] = useState(0);
+  const [audit, setAudit] = useState<any[]>([]);
+  const [platformReadyCount, setPlatformReadyCount] = useState(0);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
