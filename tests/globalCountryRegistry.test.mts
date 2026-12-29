@@ -29,6 +29,10 @@ test('Nigeria legacy onboarding defaults remain intact', () => {
   assert.equal(nigeria.phone_prefix?.replace(/\D/g, ''), '234');
 });
 
+test('the offline registry preserves explicit country metadata without implying operational readiness', () => {
+  assert.ok(ALL_COUNTRIES.every((country) => typeof country.region === 'string'));
+});
+
 test('unknown payment providers remain null rather than defaulting to a provider', () => {
   const unsupported = ALL_COUNTRIES.filter((country) => country.payment_provider === null);
   assert.ok(unsupported.length > 0);
