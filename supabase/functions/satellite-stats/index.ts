@@ -196,10 +196,18 @@ serve(async (req) => {
     const rows = [];
     for (const item of intervals) {
       const stats = item?.outputs?.index?.bands?.B0?.stats;
-      if (!stats || !Number.isFinite(Number(stats.mean)) || Number(stats.sampleCount || 0) <= 0) continue;
-      const intervalEnd = item?.interval?.to || item?.interval?.from;
-      if (!intervalEnd) continue;
-      const capturedDate = String(intervalEnd).slice(0, 10);
+      const sampleCount = Number(stats?.sampleCount ?? 0);
+      const noDataCount = Number(stats?.noDataCount ?? 0);
+      const validPixelCount = Math.max(0, sampleCount - noDataCount);
+      if (!stats || !Number.isFinite(Number(stats.mean)) || validPixelCount <= 0) continue;
+      const intervalStart = item?.interval?.from || item?.interval?.to;
+      if (!intervalStart) continue;
+      const capturedDate = String(intervalStart).slice(0, 10);
+      const percentile = (key: string) => {
+        const values = stats.percentiles || {};
+        const match = Object.keys(values).find((candidate) => Number(candidate) === Number(key));
+        return match == null ? null : Number(values[match]);
+      };
       const row = {
         farm_id: farmId,
         plot_id: plotId || null,
@@ -208,11 +216,11 @@ serve(async (req) => {
         mean_value: Number(stats.mean),
         min_value: Number(stats.min),
         max_value: Number(stats.max),
-        p10: stats.percentiles?.["10"] == null ? null : Number(stats.percentiles["10"]),
-        p50: stats.percentiles?.["50"] == null ? null : Number(stats.percentiles["50"]),
-        p90: stats.percentiles?.["90"] == null ? null : Number(stats.percentiles["90"]),
+        p10: percentile("10"),
+        p50: percentile("50"),
+        p90: percentile("90"),
         std_dev: stats.stDev == null ? null : Number(stats.stDev),
-        pixel_count: Number(stats.sampleCount),
+        pixel_count: validPixelCount,
         cloud_pct: null,
         healthy_pct: null,
         moderate_pct: null,
