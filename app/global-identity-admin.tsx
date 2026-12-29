@@ -201,11 +201,11 @@ export default function GlobalIdentityAdmin() {
         <Text style={styles.section}>{filtered.length} OF {rows.length} JURISDICTIONS</Text>
         {filtered.map(r => {
           const s = statusFor(r);
-          const providers = (r.capabilities || []).filter(c => c.capability_key?.includes('identity') || c.capability_key?.includes('verification'));
+          const providers = (r.capabilities || []).filter(c => Boolean(c.provider_key));
           const verifiedProviders = providers.filter(c => c.status === 'verified').length;
           return <Pressable key={r.country_code} onPress={() => { setSelected(r); setCountryCode(r.country_code); setTab('submissions'); }} style={styles.row}>
             <View style={styles.code}><Text style={styles.codeText}>{r.country_code}</Text></View>
-            <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Providers verified: {verifiedProviders}/{providers.length}</Text></View>
+            <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Provider integrations verified: {verifiedProviders}/{providers.length || 0}{providers.length === 0 ? ' · none registered' : ''}</Text></View>
             {badge(s.label, s.color)}
           </Pressable>;
         })}
