@@ -169,12 +169,12 @@ export default function ChatRoom() {
 
       // 1:1 MODE (existing)
       if (!uid) return;
-      const { data: prof } = await supabase
-        .from('user_profiles').select('email,first_name,last_name,avatar_url')
-        .eq('user_id', uid).maybeSingle();
+      const { data: profiles, error: profileError } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: [uid] });
+      if (profileError) throw profileError;
+      const prof = profiles?.[0] ?? null;
       if (prof) {
         const n = ((prof.first_name || '') + ' ' + (prof.last_name || '')).trim();
-        setOtherName(n || (prof.email ? prof.email.split('@')[0] : 'Chat'));
+        setOtherName(n || 'Chat');
         setOtherAvatar(prof.avatar_url || null);
       }
 
@@ -568,7 +568,8 @@ export default function ChatRoom() {
     const mine = (fships || []).filter((r: any) => r.sender_id === user.id || r.receiver_id === user.id);
     const ids = mine.map((r: any) => r.sender_id === user.id ? r.receiver_id : r.sender_id);
     if (ids.length === 0) { Alert.alert('No friends', 'Add a friend first.'); return; }
-    const { data: profiles } = await supabase.from('user_profiles').select('user_id,email,first_name,last_name,avatar_url').in('user_id', ids);
+    const { data: profiles, error } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: ids });
+    if (error) { Alert.alert('Could not load friends', error.message); return; }
     setForwardList(profiles || []);
     setForwardFor(m);
   };
