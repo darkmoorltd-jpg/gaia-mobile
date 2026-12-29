@@ -63,10 +63,13 @@ export default function GlobalIdentityAdmin() {
       if (capabilities.error) throw new Error('Public jurisdiction capability projection unavailable: ' + capabilities.error.message);
       const caps = capabilities.data || [];
       const configsList = configs.submissions || [];
-      const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));\n      const platformByCode = new Map((platformReadiness.jurisdictions || []).map((x: any) => [x.country_code, x]));\n      setPlatformReadyCount(Number(platformReadiness.platform_ready_jurisdictions || 0));
+      const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));
+      const platformByCode = new Map((platformReadiness.jurisdictions || []).map((x: any) => [x.country_code, x]));
+      setPlatformReadyCount(Number(platformReadiness.platform_ready_jurisdictions || 0));
       const codes = Array.from(new Set([
         ...caps.map((x: any) => x.country_code),
-        ...(readiness.countries || []).map((x: any) => x.country_code),\n        ...(platformReadiness.jurisdictions || []).map((x: any) => x.country_code),
+        ...(readiness.countries || []).map((x: any) => x.country_code),
+        ...(platformReadiness.jurisdictions || []).map((x: any) => x.country_code),
       ])).sort();
       const merged = codes.map((code: string) => {
         const readinessRow: any = readinessByCode.get(code) || {};
