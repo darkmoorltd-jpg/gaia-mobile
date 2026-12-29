@@ -149,8 +149,7 @@ export default function Profile() {
   const [kycStatus, setKycStatus] = useState<string>('pending');
   const [kycVerifiedAt, setKycVerifiedAt] = useState<string | null>(null);
   const [kyc, setKyc] = useState<any>(null);
-
-
+  const [phase1Identity, setPhase1Identity] = useState<any>(null);
 
   const [f, setF] = useState<Record<string, any>>({});
   const originalRef = useRef<Record<string, any>>({});
@@ -209,6 +208,13 @@ export default function Profile() {
         }
       }
       const verif = verifRes.status === 'fulfilled' ? verifRes.value.data : null;
+      const identityResult = await supabase.rpc('identity_farmer_profile_summary');
+      if (identityResult.error) {
+        console.warn('[profile] approved farmer identity summary unavailable:', identityResult.error.message);
+        setPhase1Identity(null);
+      } else {
+        setPhase1Identity(identityResult.data || null);
+      }
 
       setKyc(verif || null);
       setKycStatus((verif?.status || prof.verification_status || 'pending').toLowerCase());
@@ -716,6 +722,72 @@ export default function Profile() {
             {kycVerifiedAt ? <Row styles={styles} label='Verified' value={fmtDate(kycVerifiedAt)} /> : null}
           </View>
         ) : null}
+
+        {phase1Identity ? (() => {
+          const identity = phase1Identity;
+          const approvedPayload = identity.found ? (identity.payload || {}) : {};
+          const pickIdentity = (...keys: string[]) => {
+            for (const key of keys) {
+              const value = approvedPayload[key];
+              if (value !== undefined && value !== null && String(value).trim() !== '') return String(value);
+            }
+            return '—';
+          };
+          const registrationStatus = String(identity.registration_status || (identity.found ? 'approved' : 'not_started')).toLowerCase();
+          const identityVerified = identity.found === true;
+          const identityRejected = registrationStatus.includes('reject');
+          const identityPending = ['pending', 'submitted', 'under_review', 'review'].some(s => registrationStatus.includes(s));
+          const identityColor = identityVerified ? palette.neon : identityRejected ? palette.danger : palette.warning;
+          const identityLabel = identityVerified ? 'VERIFIED' : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
+          const documents = Array.isArray(identity.documents) ? identity.documents : [];
+          return (
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>PHASE 1 · FARMER IDENTITY REGISTRATION</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: identityColor }} />
+                <Text style={{ color: identityColor, fontWeight: '900', fontSize: 11, letterSpacing: 1 }}>{identityLabel}</Text>
+              </View>
+              {identityVerified ? (
+                <>
+                  <Row styles={styles} label="Full name" value={pickIdentity('full_name','legal_name','name')} />
+                  <Row styles={styles} label="Date of birth" value={pickIdentity('date_of_birth','dob','birth_date')} />
+                  <Row styles={styles} label="Gender" value={pickIdentity('gender','sex')} />
+                  <Row styles={styles} label="Nationality" value={pickIdentity('nationality','country','nationality_country')} />
+                  <Row styles={styles} label="Country code" value={identity.nationality_country_code || '—'} />
+                  <Row styles={styles} label="Phone" value={pickIdentity('phone','phone_number','mobile_number')} />
+                  <Row styles={styles} label="Address" value={pickIdentity('address','street_address','residential_address')} />
+                  <Row styles={styles} label="Region / State" value={pickIdentity('state','region','province','administrative_area')} />
+                  <Row styles={styles} label="District / LGA" value={pickIdentity('lga','district','county','local_administrative_area')} />
+                  <Row styles={styles} label="Approved" value={fmtDate(identity.decision_at)} />
+                  <Text style={[styles.hint, { marginTop: 8 }]}>These details come from your latest approved Phase 1 registration. Your editable profile information does not change this approved identity record.</Text>
+                  {documents.length ? (
+                    <>
+                      <Text style={[styles.label, { marginTop: 14 }]}>IDENTITY EVIDENCE</Text>
+                      {documents.map((doc: any, index: number) => (
+                        <Row key={String(doc.document_type || index)} styles={styles} label={String(doc.document_type || 'Document').replace(/_/g, ' ')} value={String(doc.status || 'recorded').replace(/_/g, ' ').toUpperCase()} />
+                      ))}
+                    </>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <Row styles={styles} label="Registration status" value={identityLabel} valueColor={identityColor} />
+                  {identity.decision_reason_code ? <Row styles={styles} label="Decision reason" value={String(identity.decision_reason_code).replace(/_/g, ' ')} /> : null}
+                  <Text style={styles.hint}>Your Phase 1 identity details will appear here after an authorised Admin approves your registration.</Text>
+                  <Pressable onPress={() => router.push('/verification' as any)} style={[styles.verifyBtn, { borderColor: identityColor, alignSelf: 'flex-start', marginTop: 10 }]}>
+                    <Text style={[styles.verifyBtnTxt, { color: identityColor }]}>{identityRejected ? 'CORRECT REGISTRATION' : identityPending ? 'VIEW REGISTRATION' : 'START REGISTRATION'}</Text>
+                  </Pressable>
+                </>
+              )}
+              <View style={{ marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: palette.border }}>
+                <Text style={styles.label}>PHASE 2 · FARM VERIFICATION</Text>
+                <Text style={{ color: kycStatus === 'approved' ? palette.neon : palette.textMuted, fontSize: 11, fontWeight: '800' }}>
+                  {kycStatus === 'approved' ? 'FARM VERIFICATION APPROVED' : 'SEPARATE WORKFLOW · ' + kycStatus.replace(/_/g, ' ').toUpperCase()}
+                </Text>
+              </View>
+            </View>
+          );
+        })() : null}
 
         {editMode ? (
           <>
