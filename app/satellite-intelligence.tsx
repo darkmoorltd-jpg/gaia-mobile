@@ -476,6 +476,17 @@ export default function SatelliteIntelligence() {
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: palette.text, fontSize: 11, fontWeight: '900' }}>{row.index_type}  ·  {index?.desc || 'Satellite index'}</Text>
                     <Text style={{ color: palette.textMuted, fontSize: 9, marginTop: 3 }}>{row.captured_date}  ·  {row.pixel_count != null ? `${Number(row.pixel_count).toLocaleString()} pixels` : 'Pixel count unavailable'}  ·  {row.cloud_pct != null ? `${Number(row.cloud_pct).toFixed(0)}% cloud` : 'Cloud n/a'}</Text>
+                    <Text style={{ color: palette.textMuted, fontSize: 8, marginTop: 5 }}>
+                      MIN {row.min_value == null ? '—' : Number(row.min_value).toFixed(3)}  ·  MAX {row.max_value == null ? '—' : Number(row.max_value).toFixed(3)}  ·  SD {row.std_dev == null ? '—' : Number(row.std_dev).toFixed(3)}
+                    </Text>
+                    <Text style={{ color: palette.textMuted, fontSize: 8, marginTop: 3 }}>
+                      P10 {row.p10 == null ? '—' : Number(row.p10).toFixed(3)}  ·  P50 {row.p50 == null ? '—' : Number(row.p50).toFixed(3)}  ·  P90 {row.p90 == null ? '—' : Number(row.p90).toFixed(3)}
+                    </Text>
+                    <Text style={{ color: palette.textMuted, fontSize: 8, marginTop: 3 }}>
+                      HEALTHY {row.healthy_pct == null ? '—' : Number(row.healthy_pct).toFixed(0) + '%'}  ·  MODERATE {row.moderate_pct == null ? '—' : Number(row.moderate_pct).toFixed(0) + '%'}  ·  STRESSED {row.stressed_pct == null ? '—' : Number(row.stressed_pct).toFixed(0) + '%'}  ·  BARE {row.bare_pct == null ? '—' : Number(row.bare_pct).toFixed(0) + '%'}
+                    </Text>
+                    {row.water_pct != null ? <Text style={{ color: palette.textMuted, fontSize: 8, marginTop: 3 }}>WATER {Number(row.water_pct).toFixed(0)}%</Text> : null}
+                    {row.source ? <Text style={{ color: palette.textMuted, fontSize: 8, marginTop: 3 }}>SOURCE {String(row.source)}</Text> : null}
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
                     <Text style={{ color: health.color, fontSize: 17, fontWeight: '900' }}>{row.mean_value != null ? Number(row.mean_value).toFixed(3) : '—'}</Text>
