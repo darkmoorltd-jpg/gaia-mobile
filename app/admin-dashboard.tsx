@@ -135,6 +135,7 @@ export default function AdminDashboard() {
             { label: 'Users', route: '/admin-users', icon: '👥' },
             { label: 'Scans', route: '/admin-scans', icon: '📸' },
             { label: 'Audit', route: '/admin-audit', icon: '📋' },
+            { label: 'Global Identity', route: '/global-identity-admin', icon: '🌐' },
           ].map(q => (
             <Pressable key={q.route} onPress={() => router.push(q.route as any)} style={styles.quickTile}>
               <Text style={styles.quickIcon}>{q.icon}</Text>
