@@ -28,7 +28,7 @@ export default function AdminIdentityReview() {
   const [assignmentEvents, setAssignmentEvents] = useState<any[]>([]);
   const [targetAdminId, setTargetAdminId] = useState('');
   const [assignmentCountry, setAssignmentCountry] = useState('NG');
-  const [assignmentReason, setAssignmentReason] = useState('ADMIN_APPOINTMENT');
+  const [assignmentReason, setAssignmentReason] = useState('');
   const [assignmentNotes, setAssignmentNotes] = useState('');
 
   const request = useCallback(async (path: string, init: RequestInit = {}) => {
