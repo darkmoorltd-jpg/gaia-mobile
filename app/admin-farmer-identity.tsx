@@ -24,7 +24,7 @@ export default function AdminFarmerIdentity(){
     p_case_id:detail.case.id,
     p_field_keys:correctionFields,
     p_document_types:correctionDocs,
-    p_field_instructions:fieldInstructions,
+    p_field_instructions:Object.fromEntries(correctionFields.filter(k=>fieldInstructions[k]?.trim()).map(k=>[k,fieldInstructions[k].trim()])),
     p_message:correctionMessage.trim()||null,
     p_reason_code:'CORRECTION_REQUIRED'
    });
@@ -55,7 +55,7 @@ export default function AdminFarmerIdentity(){
   </View>;
  })}
  <Text style={styles.section}>EVIDENCE METADATA · SELECT FILES TO REPLACE</Text>
- <View style={styles.card}>{(detail.case.configuration_snapshot?.registration_form?.required_documents||[]).map((doc:any)=>{
+ <View style={styles.card}>{Array.from(new Map([...(detail.case.configuration_snapshot?.registration_form?.required_documents||[]),...(detail.documents||[]).map((d:any)=>({type:d.document_type,label:d.document_type}))].map((doc:any)=>[String(doc.type||''),doc])).values()).map((doc:any)=>{
   const type=String(doc.type||'');const selected=correctionDocs.includes(type);const latest=(detail.documents||[]).filter((d:any)=>d.document_type===type).sort((a:any,b:any)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime())[0];
   return <Pressable key={type} onPress={()=>toggleValue(correctionDocs,type,setCorrectionDocs)} style={[styles.row,{paddingVertical:9}]}>
    <View style={{flex:1}}><Text style={styles.name}>{selected?'☑':'☐'} {doc.label||type}</Text><Text style={styles.copy}>Current file: {latest?.original_filename||'Not uploaded'} · {latest?.status||'Missing'}</Text></View>
