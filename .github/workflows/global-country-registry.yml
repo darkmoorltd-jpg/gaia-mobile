@@ -1,0 +1,25 @@
+name: GAIA global country registry tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/countries.ts"
+      - "src/store/locale.ts"
+      - "tests/globalCountryRegistry.test.mts"
+      - ".github/workflows/global-country-registry.yml"
+  pull_request:
+    paths:
+      - "src/data/countries.ts"
+      - "src/store/locale.ts"
+      - "tests/globalCountryRegistry.test.mts"
+      - ".github/workflows/global-country-registry.yml"
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test ISO registry
+        run: node --experimental-transform-types --test tests/globalCountryRegistry.test.mts
