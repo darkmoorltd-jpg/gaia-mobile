@@ -381,17 +381,18 @@ export default function Login() {
 
           {tab === 'password' && (
             <View style={styles.form}>
-              <Text style={styles.label}>EMAIL · PHONE · USERNAME</Text>
+              <Text style={styles.label}>EMAIL OR PHONE</Text>
               <View style={styles.inputWrap}>
                 <Text style={styles.inputIcon}>📧</Text>
                 <TextInput
                   value={email} onChangeText={setEmail}
                   placeholder="you@example.com" placeholderTextColor={palette.textDim}
-                  style={styles.input} autoCapitalize="none" keyboardType="email-address"
+                  style={styles.input} autoCapitalize="none" keyboardType={email.includes('@') ? 'email-address' : 'phone-pad'}
                   editable={!busy}
                 />
               </View>
 
+              {email.includes('@') ? <>
               <Text style={styles.label}>PASSWORD</Text>
               <View style={styles.inputWrap}>
                 <Text style={styles.inputIcon}>🔒</Text>
@@ -408,6 +409,7 @@ export default function Login() {
               <Pressable onPress={() => router.push('/(auth)/forgot-password' as any)} style={styles.forgotBtn}>
                 <Text style={styles.forgotText}>Forgot password?</Text>
               </Pressable>
+              </> : <Text style={{ color: palette.textMuted, fontSize: 12, marginBottom: 18 }}>We will send a one-time verification code to this number. No password is required.</Text>}
 
               {error ? (
                 <View style={styles.errorBox}>
@@ -416,15 +418,15 @@ export default function Login() {
                 </View>
               ) : null}
 
-              <Pressable onPress={handleLogin} disabled={busy || !email || !password}>
+              <Pressable onPress={handleLogin} disabled={busy || !email || (email.includes('@') && !password)}>
                 <LinearGradient
-                  colors={(busy || !email || !password) ? ['#E2E8F0', '#E2E8F0'] : ['#10B981', '#059669']}
+                  colors={(busy || !email || (email.includes('@') && !password)) ? ['#E2E8F0', '#E2E8F0'] : ['#10B981', '#059669']}
                   start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                   style={styles.cta}
                 >
                   {busy ? <ActivityIndicator color="#060B18" /> : (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                      <Text style={styles.ctaText}>SIGN IN</Text>
+                      <Text style={styles.ctaText}>{email.includes('@') ? 'SIGN IN' : 'SEND PHONE CODE'}</Text>
                       <Text style={styles.ctaArrow}>→</Text>
                     </View>
                   )}
