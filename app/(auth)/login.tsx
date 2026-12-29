@@ -335,7 +335,7 @@ export default function Login() {
                 style={[styles.tabBtn, tab === tk && styles.tabBtnOn]}
               >
                 <Text style={[styles.tabText, tab === tk && styles.tabTextOn]}>
-                  {tk === 'password' ? 'Password' : tk === 'agent' ? 'Agent' : 'Google'}
+                  {tk === 'password' ? 'Email & Password' : tk === 'agent' ? 'Agent' : 'Google'}
                 </Text>
               </Pressable>
             ))}
