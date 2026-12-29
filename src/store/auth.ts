@@ -153,12 +153,11 @@ export const useAuth = create<AuthState>((set, get) => ({
     }
   },
 
-  signUp: async (email, password, phone) => {
+  signUp: async (email, password, _phone) => {
     try {
-      let normalized = (phone || '').replace(/\s/g, '').replace(/[^0-9]/g, '');
-      if (normalized.startsWith('0')) normalized = '234' + normalized.slice(1);
-      else if (normalized && !normalized.startsWith('234')) normalized = '234' + normalized;
-
+      // This legacy helper creates email credentials only. Phone values are
+      // never copied into user_profiles until Supabase Auth confirms ownership
+      // through the dedicated OTP verification flow.
       const { data, error } = await supabase.auth.signUp({ email, password });
       if (error) return error.message;
 
@@ -175,7 +174,6 @@ export const useAuth = create<AuthState>((set, get) => ({
           await supabase.from('user_profiles').upsert({
             user_id: data.user.id,
             email: email.toLowerCase(),
-            phone: normalized || null,
           }, { onConflict: 'user_id' });
         } catch {}
 
