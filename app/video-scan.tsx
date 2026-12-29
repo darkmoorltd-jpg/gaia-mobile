@@ -19,6 +19,7 @@ import { analyzeAndPersistFieldEvidence, type PersistedSpecialistResult } from '
 import {
   VideoCaptureController, type CaptureSummary,
 } from 'src/services/agriculturalIntelligence/videoCaptureController';
+import { VIDEO_DETECTION_CAPABILITIES, VIDEO_DETECTION_PRINCIPLES } from '../src/services/agriculturalIntelligence/videoDetectionCapabilities';
 
 type Farm = {
   id: string;
@@ -421,7 +422,28 @@ export default function VideoScanScreen() {
           Plant frames are routed to verified CropID and WeedID only. PestID and SoilID are disabled because the current backend does not expose dedicated, verified specialist routes. Soil measurements require laboratory results.
         </Text>
 
-        <Text style={styles.sectionTitle}>4. Crop growth stage</Text>
+        <Text style={styles.sectionTitle}>4. What GAIA Video Agronomist is designed to detect</Text>
+        <View style={styles.consentCard}>
+          <Text style={styles.note}>The capability map separates live, verified analysis from planned specialist domains. Planned capabilities are not yet running on your video.</Text>
+          {VIDEO_DETECTION_CAPABILITIES.map((capability) => (
+            <View key={capability.id} style={styles.capabilityRow}>
+              <View style={styles.capabilityHeading}>
+                <Text style={styles.capabilityTitle}>{capability.title}</Text>
+                <Text style={capability.status === 'active' ? styles.resultStatus : styles.capabilityPlanned}>
+                  {capability.status === 'active' ? 'ACTIVE' : capability.status === 'sensor_or_lab_required' ? 'SENSOR / LAB' : 'PLANNED'}
+                </Text>
+              </View>
+              <Text style={styles.capabilityBody}>{capability.detects.join(' · ')}</Text>
+              <Text style={styles.capabilityLimit}>Limits: {capability.cannotConclude.join(' · ')}</Text>
+            </View>
+          ))}
+          <Text style={styles.note}>Detection safeguards</Text>
+          {VIDEO_DETECTION_PRINCIPLES.map((principle) => (
+            <Text key={principle} style={styles.capabilityPrinciple}>• {principle}</Text>
+          ))}
+        </View>
+
+        <Text style={styles.sectionTitle}>5. Crop growth stage</Text>
         <View style={styles.consentCard}>
           <Text style={styles.note}>Record the dominant crop growth stage for this inspection. This is farmer-reported context, not an AI-verified phenology measurement. Select Unknown when the stage is mixed or uncertain.</Text>
           <View style={[styles.focusRow, { flexWrap: 'wrap' }]}>
@@ -443,7 +465,7 @@ export default function VideoScanScreen() {
           <Text style={styles.note}>Unknown-stage inspections remain available for diagnosis but are excluded from stage-controlled longitudinal comparisons.</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>5. Spatial sampling</Text>
+        <Text style={styles.sectionTitle}>6. Spatial sampling</Text>
         <View style={styles.consentCard}>
           <Text style={styles.note}>Farm sectors are assigned only when the selected farm has a verified GeoJSON boundary and a fresh GPS fix accurate to 30 m or better. GPS uncertainty touching the boundary is left unassigned.</Text>
           <Text style={styles.muted}>North-west: {zoneCounts.north_west ?? 0} · North-east: {zoneCounts.north_east ?? 0}</Text>
@@ -455,7 +477,7 @@ export default function VideoScanScreen() {
           <Text style={styles.note}>Station IDs are stable only while the verified boundary geometry and protocol remain unchanged. A GPS frame is matched only within 25 m with accuracy of 15 m or better. Unmatched evidence is retained but excluded from station-to-station comparisons.</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>6. Capture</Text>
+        <Text style={styles.sectionTitle}>7. Capture</Text>
         {cameraEnabled || cameraPermission?.granted ? (
           <View style={styles.cameraWrap}>
             <CameraView ref={cameraRef} style={styles.camera} facing="back" />
@@ -547,6 +569,13 @@ function createStyles(p: Palette) {
     focusSelected: { borderColor: p.neon, backgroundColor: p.neonSoft },
     focusDisabled: { color: p.textMuted, opacity: 0.65 },
     focusText: { color: p.text, fontSize: 12, fontWeight: '800', textAlign: 'center' },
+    capabilityRow: { borderTopWidth: 1, borderTopColor: p.border, paddingVertical: 10 },
+    capabilityHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    capabilityTitle: { color: p.text, fontSize: 12, fontWeight: '800', flex: 1 },
+    capabilityPlanned: { color: p.warning, fontSize: 10, fontWeight: '900' },
+    capabilityBody: { color: p.text, fontSize: 11, lineHeight: 17, marginTop: 5 },
+    capabilityLimit: { color: p.textMuted, fontSize: 10, lineHeight: 15, marginTop: 4 },
+    capabilityPrinciple: { color: p.textMuted, fontSize: 11, lineHeight: 16, marginTop: 5 },
     resultsCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 14, padding: 14, marginTop: 12 },
     resultsTitle: { color: p.neon, fontSize: 11, fontWeight: '900', letterSpacing: 1, marginBottom: 8 },
     resultRow: { borderTopWidth: 1, borderTopColor: p.border, paddingVertical: 8 },
