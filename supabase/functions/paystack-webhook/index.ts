@@ -66,6 +66,38 @@ serve(async (req) => {
       });
       if (error) throw error;
       await admin.from("pending_payments").update({ status: "completed" }).eq("reference", reference);
+    } else if (metadata?.type === "input_order") {
+      if (currency !== "NGN" || status !== "success" || !metadata.order_id || !Number.isInteger(amount) || amount <= 0) {
+        return new Response("invalid input order payment payload", { status: 400 });
+      }
+
+      // Match the signed Paystack event to the exact order and server-created
+      // reference. Never trust metadata alone to identify a payable order.
+      const { data: order, error: orderError } = await admin
+        .from("input_orders")
+        .select("id, total_ngn, payment_status, payment_reference, currency_code")
+        .eq("id", metadata.order_id)
+        .maybeSingle();
+      if (orderError) throw orderError;
+      if (!order) return new Response("input order not found", { status: 404 });
+      if (order.payment_reference !== reference) return new Response("input order reference mismatch", { status: 400 });
+      if ((order.currency_code || "NGN") !== currency) return new Response("input order currency mismatch", { status: 400 });
+      if (Math.round(Number(order.total_ngn) * 100) !== amount) return new Response("input order amount mismatch", { status: 400 });
+      if (order.payment_status === "paid") return new Response("ok", { status: 200 });
+      if (order.payment_status !== "pending") return new Response("input order is not payable", { status: 409 });
+
+      const { data: settled, error: settleError } = await admin.rpc("mark_input_order_paid", {
+        p_order_id: order.id,
+        p_reference: reference,
+        p_amount: amount / 100,
+      });
+      if (settleError) throw settleError;
+      if (settled !== true) {
+        const { data: refreshed, error: refreshError } = await admin
+          .from("input_orders").select("payment_status").eq("id", order.id).single();
+        if (refreshError) throw refreshError;
+        if (refreshed.payment_status !== "paid") throw new Error("input order settlement did not complete");
+      }
     } else if (metadata?.type === "organic_order" || metadata?.type === "diaspora_gift") {
       await admin.from("pending_payments").update({ status: "completed" }).eq("reference", reference).eq("status", "pending");
     } else {
