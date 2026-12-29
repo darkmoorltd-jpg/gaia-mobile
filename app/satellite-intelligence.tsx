@@ -34,6 +34,18 @@ const THRESHOLDS: Record<string, { healthy: number; moderate: number; stressed: 
 function healthOf(v: number | null, idx: string) {
   if (v == null) return { color: '#666', label: 'NO DATA' };
   const t = THRESHOLDS[idx] || THRESHOLDS.NDVI;
+  if (idx === 'NDWI') {
+    if (v >= t.healthy) return { color: '#2563eb', label: 'WATER SIGNAL' };
+    if (v >= t.moderate) return { color: '#06b6d4', label: 'MODERATE WATER' };
+    if (v >= t.stressed) return { color: '#eab308', label: 'LOW WATER' };
+    return { color: '#f97316', label: 'NO WATER SIGNAL' };
+  }
+  if (idx === 'NDMI') {
+    if (v >= t.healthy) return { color: '#2563eb', label: 'MOIST' };
+    if (v >= t.moderate) return { color: '#06b6d4', label: 'MODERATE MOISTURE' };
+    if (v >= t.stressed) return { color: '#eab308', label: 'DRYING' };
+    return { color: '#ef4444', label: 'DRY' };
+  }
   if (v >= t.healthy) return { color: '#00ff88', label: 'HEALTHY' };
   if (v >= t.moderate) return { color: '#ffb300', label: 'MODERATE' };
   if (v >= t.stressed) return { color: '#ff6b35', label: 'STRESSED' };
