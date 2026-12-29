@@ -174,7 +174,7 @@ export default function VerifyPhoneScreen() {
         <Text style={styles.body}>
           {recovered
             ? 'Your phone number is verified and you are signed in. You can set a new password now or continue without changing it.'
-            : <>Enter the 6-digit code sent to <Text style={styles.phone}>{phone || 'your registered number'}</Text>. Your number is not trusted by GAIA until Supabase confirms ownership.</>}
+            : `Enter the 6-digit code sent to ${phone || 'your registered number'}. Your number is not trusted by GAIA until Supabase confirms ownership.`}
         </Text>
         {!recovered ? (
           <>
