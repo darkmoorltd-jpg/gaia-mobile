@@ -15,6 +15,7 @@ export default function VerifyPhoneScreen() {
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('');
   const [channel, setChannel] = useState<Channel>('sms');
+  const [availableChannels, setAvailableChannels] = useState<Channel[]>([]);
   const [challengeId, setChallengeId] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(true);
@@ -105,8 +106,27 @@ export default function VerifyPhoneScreen() {
       }
       setPhone(target);
       setCountryCode(country);
+      const { data: capabilityData, error: capabilityError } = await supabase.functions.invoke('gaia-phone-verification', {
+        body: { action: 'capabilities', country_code: country },
+      });
+      if (!active) return;
+      if (capabilityError || capabilityData?.error) {
+        setError('Could not load phone delivery options. You can continue with email and verify your phone later.');
+        setBusy(false);
+        return;
+      }
+      const channels: Channel[] = [];
+      if (capabilityData?.channels?.sms === true) channels.push('sms');
+      if (capabilityData?.channels?.whatsapp === true) channels.push('whatsapp');
+      setAvailableChannels(channels);
       setBusy(false);
-      await startChallenge('sms', false, target, country);
+      if (channels.length === 0) {
+        setError('Phone verification is not yet enabled for this country. Continue with email and add your phone later.');
+        return;
+      }
+      const preferred: Channel = channels.includes('sms') ? 'sms' : 'whatsapp';
+      setChannel(preferred);
+      await startChallenge(preferred, false, target, country);
     })();
     return () => { active = false; };
   }, []);
@@ -158,14 +178,20 @@ export default function VerifyPhoneScreen() {
         <Text style={styles.body}>
           Confirm ownership of {phone || 'your phone number'}. Email remains your GAIA sign-in and account-recovery method. Phone verification does not create a login session.
         </Text>
-        <View style={styles.channelRow}>
-          <Pressable style={[styles.channel, channel === 'sms' && styles.channelActive]} onPress={() => setChannel('sms')} disabled={sending}>
-            <Text style={styles.channelText}>SMS</Text>
-          </Pressable>
-          <Pressable style={[styles.channel, channel === 'whatsapp' && styles.channelActive]} onPress={() => setChannel('whatsapp')} disabled={sending}>
-            <Text style={styles.channelText}>WhatsApp</Text>
-          </Pressable>
-        </View>
+        {availableChannels.length > 0 && (
+          <View style={styles.channelRow}>
+            {availableChannels.includes('sms') && (
+              <Pressable style={[styles.channel, channel === 'sms' && styles.channelActive]} onPress={() => { setChannel('sms'); setCode(''); }} disabled={sending || cooldown > 0}>
+                <Text style={styles.channelText}>SMS</Text>
+              </Pressable>
+            )}
+            {availableChannels.includes('whatsapp') && (
+              <Pressable style={[styles.channel, channel === 'whatsapp' && styles.channelActive]} onPress={() => { setChannel('whatsapp'); setCode(''); }} disabled={sending || cooldown > 0}>
+                <Text style={styles.channelText}>WhatsApp</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
         <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 8))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={8} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
         <Pressable style={styles.button} onPress={verify} disabled={busy || sending || !challengeId}>
           {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY PHONE</Text>}
