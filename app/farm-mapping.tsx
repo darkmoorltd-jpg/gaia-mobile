@@ -308,7 +308,8 @@ export default function FarmMapping() {
           const { data, error } = await supabase.from('farm_plots')
             .select('id, polygon, plot_name').eq('id', plotId).maybeSingle();
           if (error) throw error;
-          savedBoundary = data?.polygon;\n            if (data?.plot_name) setPlotName(data.plot_name);
+          savedBoundary = data?.polygon;
+          if (data?.plot_name) setPlotName(data.plot_name);
         } else {
           const { data, error } = await supabase.rpc('get_farm_polygon', { p_farmer_id: farmerId });
           if (error) throw error;
