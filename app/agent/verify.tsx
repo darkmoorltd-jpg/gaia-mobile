@@ -77,9 +77,9 @@ type Farm = {
 export default function Verify() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmerId?: string; selfService?: string }>();
-  const selfService = params.selfService === '1' && !!user?.id && params.farmerId === user.id;
   const { palette } = useTheme();
   const user = useAuth((s: any) => s.user);
+  const selfService = params.selfService === '1' && !!user?.id && params.farmerId === user.id;
   const styles = useMemo(() => createStyles(palette), [palette]);
 
   const [farmers, setFarmers] = useState<any[]>([]);
