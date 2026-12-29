@@ -14,6 +14,7 @@ import { useLocale, countryFlag } from '../../src/store/locale';
 import { ALL_COUNTRIES } from '../../src/data/countries';
 import Dropdown from '../../src/components/Dropdown';
 import { supabase } from '../../src/api/supabase';
+import { normalizePhoneNumber } from '../../src/utils/phone';
 import {
   checkBiometricSupport, enableBiometric, isBiometricEnabled,
   promptBiometric, getBiometricEmail,
@@ -123,21 +124,45 @@ export default function Login() {
     setBusy(true); setError('');
     let identifier = email.trim();
 
-    // If it looks like a phone number, resolve to the registered email
+    // Resolve phone login without assuming every user has a Nigerian number.
+    // Explicit international input is matched as entered; national input uses
+    // the selected country registry's calling prefix.
     if (identifier && !identifier.includes('@')) {
       try {
-        const digits = identifier.replace(/\D/g, '');
-        const normalized = digits.startsWith('0') ? '234' + digits.slice(1) : digits;
-        const { data } = await supabase
+        const raw = identifier.trim();
+        const isInternational = raw.startsWith('+') || raw.startsWith('00');
+        let phoneDigits = '';
+        if (isInternational) {
+          phoneDigits = raw.replace(/[^0-9]/g, '');
+          if (raw.startsWith('00')) phoneDigits = phoneDigits.slice(2);
+          if (phoneDigits.length < 7 || phoneDigits.length > 15 || phoneDigits.startsWith('0')) {
+            throw new Error('Enter a valid international phone number.');
+          }
+        } else {
+          const { data: countryRow, error: countryError } = await supabase
+            .from('countries')
+            .select('phone_prefix')
+            .eq('code', localCountry.toUpperCase())
+            .maybeSingle();
+          if (countryError || !countryRow?.phone_prefix) {
+            throw new Error('Phone calling code is unavailable for the selected country. Enter the full international number, including + and country code.');
+          }
+          const normalized = normalizePhoneNumber(raw, '+' + String(countryRow.phone_prefix).replace(/[^0-9]/g, ''), localCountry);
+          if (!normalized.ok) throw new Error(normalized.error);
+          phoneDigits = normalized.digits;
+        }
+
+        const { data, error: lookupError } = await supabase
           .from('user_profiles')
-          .select('email,phone')
-          .or('phone.eq.' + normalized + ',phone.eq.' + digits)
+          .select('email')
+          .eq('phone', phoneDigits)
           .limit(1)
           .maybeSingle();
+        if (lookupError) throw lookupError;
         if (data?.email) identifier = data.email;
-        else { setError('No account with that phone number.'); setBusy(false); return; }
-      } catch {
-        setError('Could not resolve phone number.');
+        else { setError('No account with that phone number. Try the full international number if you registered abroad.'); setBusy(false); return; }
+      } catch (lookupError: any) {
+        setError(lookupError?.message || 'Could not resolve phone number.');
         setBusy(false);
         return;
       }
