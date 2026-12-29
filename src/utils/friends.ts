@@ -2,12 +2,10 @@ import { supabase } from '../api/supabase';
 
 export interface UserProfile {
   user_id: string;
-  email: string;
+  email?: string;
   first_name?: string;
   last_name?: string;
   avatar_url?: string;
-  state?: string;
-  crop?: string;
 }
 
 export async function ensureMyProfile(userId: string, email: string) {
@@ -29,11 +27,8 @@ export async function ensureMyProfile(userId: string, email: string) {
 export async function searchUserByEmail(email: string): Promise<UserProfile[]> {
   const q = email.trim().toLowerCase();
   if (q.length < 3) return [];
-  const { data } = await supabase
-    .from('user_profiles')
-    .select('user_id,email,first_name,last_name,avatar_url,state,crop')
-    .ilike('email', '%' + q + '%')
-    .limit(10);
+  const { data, error } = await supabase.rpc('gaia_lookup_profile', { p_email: q, p_phone_e164: null });
+  if (error) throw error;
   return (data || []) as UserProfile[];
 }
 
@@ -65,10 +60,8 @@ export async function listFriends(userId: string): Promise<UserProfile[]> {
     .or('sender_id.eq.' + userId + ',receiver_id.eq.' + userId);
   if (!data || data.length === 0) return [];
   const ids = data.map((f: any) => (f.sender_id === userId ? f.receiver_id : f.sender_id));
-  const { data: profiles } = await supabase
-    .from('user_profiles')
-    .select('user_id,email,first_name,last_name,avatar_url,state,crop')
-    .in('user_id', ids);
+  const { data: profiles, error } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: ids });
+  if (error) throw error;
   return (profiles || []) as UserProfile[];
 }
 
@@ -81,10 +74,8 @@ export async function listPendingRequests(userId: string) {
     .order('created_at', { ascending: false });
   if (!data || data.length === 0) return [];
   const ids = data.map((f: any) => f.sender_id);
-  const { data: profiles } = await supabase
-    .from('user_profiles')
-    .select('user_id,email,first_name,last_name,avatar_url')
-    .in('user_id', ids);
+  const { data: profiles, error } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: ids });
+  if (error) throw error;
   const map: any = {};
   (profiles || []).forEach((p: any) => { map[p.user_id] = p; });
   return data.map((f: any) => ({ ...f, sender: map[f.sender_id] || {} }));
@@ -92,7 +83,7 @@ export async function listPendingRequests(userId: string) {
 
 export function displayName(p: UserProfile) {
   const n = ((p.first_name || '') + ' ' + (p.last_name || '')).trim();
-  return n || (p.email ? p.email.split('@')[0] : 'Farmer');
+  return n || 'Farmer';
 }
 
 
