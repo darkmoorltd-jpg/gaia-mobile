@@ -8,6 +8,7 @@ export interface CountryInfo {
   code: string;
   name: string;
   region: string;
+  phone_prefix?: string;
   currency: string;
   currency_symbol: string;
   languages: string[];
@@ -48,7 +49,7 @@ export const useLocale = create<LocaleState>((set, get) => ({
       try {
         const { data, error } = await supabase
           .from('countries')
-          .select('code,name,region,currency,currency_symbol,languages,default_language,payment_provider')
+          .select('code,name,region,phone_prefix,currency,currency_symbol,languages,default_language,payment_provider')
           .eq('enabled', true)
           .order('launch_order');
         if (!error && data) set({ countries: data as any });
