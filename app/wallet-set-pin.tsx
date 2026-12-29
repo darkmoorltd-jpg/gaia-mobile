@@ -87,7 +87,7 @@ export default function WalletSetPin() {
           return;
         }
       }
-      await setWalletPin(pin);
+      await setWalletPin(pin, alreadyHas ? currentPin : undefined);
       Alert.alert(
         alreadyHas ? 'PIN changed' : 'PIN set',
         'You can now send, withdraw, and buy scans from your wallet.',
