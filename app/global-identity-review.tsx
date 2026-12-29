@@ -4,7 +4,6 @@ import {
   ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import * as DocumentPicker from 'expo-document-picker';
 import { supabase } from 'src/api/supabase';
 import { useTheme } from 'src/theme';
 
@@ -38,9 +37,14 @@ export default function GlobalIdentityReview() {
   const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [reason, setReason] = useState('');
-  const [notes, setNotes] = useState('');
-  const [message, setMessage] = useState('');
+  const [evidenceReason, setEvidenceReason] = useState('MISSING_EVIDENCE');
+  const [recommendationReason, setRecommendationReason] = useState('REVIEW_COMPLETED');
+  const [escalationReason, setEscalationReason] = useState('ADMIN_REVIEW_REQUIRED');
+  const [decisionReason, setDecisionReason] = useState('IDENTITY_DECISION');
+  const [recommendationNotes, setRecommendationNotes] = useState('');
+  const [decisionNotes, setDecisionNotes] = useState('');
+  const [evidenceMessage, setEvidenceMessage] = useState('');
+  const [escalationMessage, setEscalationMessage] = useState('');
   const [requestedTypes, setRequestedTypes] = useState<string[]>([]);
   const [recommendation, setRecommendation] = useState<'recommend_approval' | 'recommend_rejection'>('recommend_approval');
   const [decision, setDecision] = useState<'approved' | 'rejected'>('approved');
@@ -103,12 +107,12 @@ export default function GlobalIdentityReview() {
 
   const perform = async (path: string, payload: any, success: string) => {
     if (!selected) return;
-    if (!reason.trim()) return Alert.alert('Reason required', 'Enter a reason code before submitting this action.');
+    const reasonCode = path.includes('evidence-requests') ? evidenceReason : path.includes('recommendations') ? recommendationReason : escalationReason;\n    if (!reasonCode.trim()) return Alert.alert('Reason required', 'Enter a reason code before submitting this action.');
     setBusy(true);
     try {
-      await request(path, { method: 'POST', body: JSON.stringify({ case_id: selected, reason_code: reason.trim().toUpperCase(), ...payload }) });
+      await request(path, { method: 'POST', body: JSON.stringify({ case_id: selected, reason_code: reasonCode.trim().toUpperCase(), ...payload }) });
       Alert.alert('Recorded', success);
-      setReason(''); setNotes(''); setMessage('');
+      setEvidenceReason('MISSING_EVIDENCE'); setRecommendationReason('REVIEW_COMPLETED'); setEscalationReason('ADMIN_REVIEW_REQUIRED'); setEvidenceMessage(''); setEscalationMessage(''); setRecommendationNotes('');
       await loadDetail(selected, true);
       await loadQueue(true);
     } catch (e: any) { Alert.alert('Action blocked', e.message); }
@@ -116,24 +120,24 @@ export default function GlobalIdentityReview() {
   };
 
   const requestEvidence = () => {
-    if (!message.trim() || requestedTypes.length === 0) {
+    if (!evidenceMessage.trim() || requestedTypes.length === 0) {
       return Alert.alert('Evidence request incomplete', 'Enter instructions and select at least one document type.');
     }
     perform('/identity/review/evidence-requests', {
-      message: message.trim(), requested_document_types: requestedTypes,
+      message: evidenceMessage.trim(), requested_document_types: requestedTypes,
     }, 'The applicant can now submit the requested evidence.');
   };
 
   const submitRecommendation = () => {
-    if (!notes.trim()) return Alert.alert('Review notes required', 'Explain the evidence supporting your recommendation.');
+    if (!recommendationNotes.trim()) return Alert.alert('Review notes required', 'Explain the evidence supporting your recommendation.');
     perform('/identity/review/recommendations', {
-      recommendation, notes: notes.trim(), evidence_document_ids: [],
+      recommendation, notes: recommendationNotes.trim(), evidence_document_ids: [],
     }, 'Your recommendation was submitted. Only a Country Admin can make the final decision.');
   };
 
   const escalate = () => {
-    if (!message.trim()) return Alert.alert('Escalation note required', 'Explain why the case requires Country Admin attention.');
-    perform('/identity/review/escalations', { message: message.trim() },
+    if (!escalationMessage.trim()) return Alert.alert('Escalation note required', 'Explain why the case requires Country Admin attention.');
+    perform('/identity/review/escalations', { message: escalationMessage.trim() },
       'The case has been escalated. The Country Admin retains final decision authority.');
   };
 
@@ -145,14 +149,14 @@ export default function GlobalIdentityReview() {
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Confirm final decision', style: decision === 'rejected' ? 'destructive' : 'default', onPress: async () => {
-          if (!selected || !reason.trim()) return Alert.alert('Reason required', 'Enter a reason code.');
+          if (!selected || !decisionReason.trim()) return Alert.alert('Reason required', 'Enter a reason code.');
           setBusy(true);
           try {
             await request('/identity/admin/decisions', { method: 'POST', body: JSON.stringify({
-              case_id: selected, decision, reason_code: reason.trim().toUpperCase(), notes: notes.trim(),
+              case_id: selected, decision, reason_code: decisionReason.trim().toUpperCase(), notes: decisionNotes.trim(),
             }) });
             Alert.alert('Decision recorded', 'The Country Admin decision was saved and audited.');
-            setReason(''); setNotes('');
+            setDecisionReason(''); setDecisionNotes('');
             setSelected(null); setDetail(null);
             await loadQueue(true);
           } catch (e: any) { Alert.alert('Decision blocked', e.message); }
@@ -309,9 +313,9 @@ export default function GlobalIdentityReview() {
                 </Pressable>;
               })}
             </View>
-            {field(message, setMessage, 'Explain exactly what evidence is missing…', true)}
+            {field(evidenceMessage, setEvidenceMessage, 'Explain exactly what evidence is missing…', true)}
             {field(reason, setReason, 'REASON_CODE')}
-            {button('SEND EVIDENCE REQUEST', requestEvidence, requestedTypes.length === 0 || !message.trim())}
+            {button('SEND EVIDENCE REQUEST', requestEvidence, requestedTypes.length === 0 || !evidenceMessage.trim())}
           </View>
 
           <Text style={styles.section}>REVIEWER RECOMMENDATION</Text>
@@ -324,14 +328,14 @@ export default function GlobalIdentityReview() {
                 <Text style={[styles.chipText, recommendation === 'recommend_rejection' && { color: p.neon }]}>RECOMMEND REJECTION</Text>
               </Pressable>
             </View>
-            {field(notes, setNotes, 'Evidence-based reviewer notes…', true)}
+            {field(recommendationNotes, setRecommendationNotes, 'Evidence-based reviewer notes…', true)}
             {field(reason, setReason, 'REASON_CODE')}
             {button('SUBMIT RECOMMENDATION', submitRecommendation, !notes.trim())}
           </View>
 
           <Text style={styles.section}>ESCALATE TO COUNTRY ADMIN</Text>
           <View style={styles.card}>
-            {field(message, setMessage, 'Explain why this case requires Admin attention…', true)}
+            {field(escalationMessage, setEscalationMessage, 'Explain why this case requires Admin attention…', true)}
             {field(reason, setReason, 'REASON_CODE')}
             {button('ESCALATE CASE', escalate, !message.trim())}
           </View>
@@ -353,7 +357,7 @@ export default function GlobalIdentityReview() {
             </View>
             {field(reason, setReason, 'REASON_CODE')}
             {field(notes, setNotes, 'Final decision rationale…', true)}
-            {button('RECORD FINAL DECISION', decide, !reason.trim() || !notes.trim(), decision === 'rejected')}
+            {button('RECORD FINAL DECISION', decide, !decisionReason.trim() || !decisionNotes.trim(), decision === 'rejected')}
           </View>
         </>}
       </> : null}
