@@ -737,7 +737,7 @@ export default function Profile() {
           const registrationStatus = String(identity.registration_status || (identity.found ? 'approved' : 'not_started')).toLowerCase();
           const identityVerified = identity.found === true;
           const identityRejected = registrationStatus.includes('reject');
-          const identityPending = ['pending', 'submitted', 'under_review', 'review'].some(s => registrationStatus.includes(s));
+          const identityPending = ['pending', 'submitted', 'under_review', 'review', 'correction_required'].some(s => registrationStatus.includes(s));
           const identityColor = identityVerified ? palette.neon : identityRejected ? palette.danger : palette.warning;
           const identityLabel = identityVerified
             ? (identityRejected ? 'VERIFIED · UPDATE REJECTED' : identityPending ? 'VERIFIED · UPDATE PENDING' : 'VERIFIED')
