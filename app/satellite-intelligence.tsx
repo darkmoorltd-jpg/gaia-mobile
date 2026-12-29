@@ -138,12 +138,13 @@ export default function SatelliteIntelligence() {
     }
   }, [params.farmId, plotId]);
   useEffect(() => {
-    if (!focusPoint) return;
+    const point = polygon.length > 0 ? polygon[0] : farm?.centroid_lat != null ? { latitude: farm.centroid_lat, longitude: farm.centroid_lng ?? farm.centroid_lon } : null;
+    if (!point) return;
     let cancelled = false;
     const loadImageryMetadata = async () => {
       setImageryMetaLoading(true);
       try {
-        const query = new URLSearchParams({ lat: String(focusPoint.latitude), lon: String(focusPoint.longitude), date_from: imageryFrom, date_to: imageryTo, max_cloud: '80' });
+        const query = new URLSearchParams({ lat: String(point.latitude), lon: String(point.longitude), date_from: imageryFrom, date_to: imageryTo, max_cloud: '80' });
         const response = await fetch(`https://gaia-api-xuly.onrender.com/satellite/imagery-metadata?${query.toString()}`);
         const payload = await response.json();
         if (!response.ok) throw new Error(payload?.detail || 'Could not retrieve Sentinel-2 scene metadata.');
@@ -154,7 +155,7 @@ export default function SatelliteIntelligence() {
     };
     loadImageryMetadata();
     return () => { cancelled = true; };
-  }, [focusPoint?.latitude, focusPoint?.longitude, imageryFrom, imageryTo]);
+  }, [polygon, farm?.centroid_lat, farm?.centroid_lng, farm?.centroid_lon, imageryFrom, imageryTo]);
 
   const chooseImageryYear = (year: number) => {
     setTileYear(year);
