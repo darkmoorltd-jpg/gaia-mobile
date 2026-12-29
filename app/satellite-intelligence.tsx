@@ -74,36 +74,31 @@ export default function SatelliteIntelligence() {
       let parentFarmId = params.farmId || null;
 
       if (plotId) {
-        const { data: plot, error: plotError } = await supabase
-          .from('farm_plots')
-          .select('id, farm_id, farmer_id, plot_name, crop, polygon, area_hectares, perimeter_m, centroid_lat, centroid_lon, soil_quality_score, soil_ph, soil_texture_class, soil_organic_carbon, soil_nitrogen')
-          .eq('id', plotId)
-          .maybeSingle();
+        const { data: plot, error: plotError } = await supabase.rpc(
+          'gaia_get_accessible_farm_plot',
+          { p_plot_id: plotId },
+        );
         if (plotError) throw plotError;
         if (!plot) throw new Error('Farm plot not found or you do not have access to it.');
         parentFarmId = plot.farm_id;
-
-        const { data: parent, error: parentError } = await supabase
-          .from('farms')
-          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community')
-          .eq('id', plot.farm_id)
-          .maybeSingle();
-        if (parentError) throw parentError;
         farmData = {
-          ...(parent || {}),
           id: plot.farm_id,
-          name: plot.plot_name || parent?.name || 'Farm plot',
-          crop: plot.crop || parent?.crop,
+          user_id: plot.farm_user_id,
+          name: plot.plot_name || plot.farm_name || 'Farm plot',
+          crop: plot.crop,
           area_hectares: plot.area_hectares,
           polygon: plot.polygon,
-          centroid_lat: plot.centroid_lat ?? parent?.centroid_lat,
-          centroid_lng: plot.centroid_lon ?? parent?.centroid_lng,
+          centroid_lat: plot.centroid_lat,
+          centroid_lng: plot.centroid_lon,
+          state: plot.state,
+          lga: plot.lga,
+          community: plot.community,
           soil_quality_score: plot.soil_quality_score,
           soil_ph: plot.soil_ph,
           soil_texture_class: plot.soil_texture_class,
           soil_organic_carbon: plot.soil_organic_carbon,
           soil_nitrogen: plot.soil_nitrogen,
-          plot_id: plot.id,
+          plot_id: plot.plot_id,
           farmer_id: plot.farmer_id,
           is_plot: true,
         };
