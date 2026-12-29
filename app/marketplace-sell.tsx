@@ -60,7 +60,9 @@ export default function SellForm() {
       if (!user) return;
       const ok = await isVerifiedSeller(user.id);
       setVerified(ok);
-      if (!ok) router.replace('/marketplace-store' as any);
+      // Seller eligibility is verification + active tier subscription. Route
+      // ineligible accounts to the onboarding dashboard, not the store page.
+      if (!ok) router.replace('/seller-dashboard' as any);
     })();
   }, [user]);
 
