@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator, Alert, FlatList, Linking, Pressable, RefreshControl,
+  ActivityIndicator, Alert, Linking, Pressable, RefreshControl,
   ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -114,7 +114,7 @@ export default function GlobalIdentityReview() {
     try {
       await request(path, { method: 'POST', body: JSON.stringify({ case_id: selected, reason_code: reasonCode.trim().toUpperCase(), ...payload }) });
       Alert.alert('Recorded', success);
-      setEvidenceReason('MISSING_EVIDENCE'); setRecommendationReason('REVIEW_COMPLETED'); setEscalationReason('ADMIN_REVIEW_REQUIRED'); setEvidenceMessage(''); setEscalationMessage(''); setRecommendationNotes(''); setSelectedEvidenceIds([]);
+      setEvidenceReason('MISSING_EVIDENCE'); setRecommendationReason('REVIEW_COMPLETED'); setEscalationReason('ADMIN_REVIEW_REQUIRED'); setEvidenceMessage(''); setEscalationMessage(''); setRecommendationNotes(''); setSelectedEvidenceIds([]); setRequestedTypes([]);
       await loadDetail(selected, true);
       await loadQueue(true);
     } catch (e: any) { Alert.alert('Action blocked', e.message); }
