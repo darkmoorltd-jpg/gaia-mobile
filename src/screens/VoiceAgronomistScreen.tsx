@@ -22,7 +22,7 @@ import { detectNativeLanguage, normalizeDetectedLanguage, nativeLanguageLabel } 
 import { connectLiveTranscription, normalizePcm16, LiveTranscriptionSession } from 'src/utils/liveTranscription';
 import { classifyVoiceCommand, buildConversationalHistory, AdaptiveVoiceActivityDetector, getAdaptiveEndpointSilenceMs, LiveAcousticTranscriptFusion, classifyPlaybackEcho, scoreBargeInConfidence } from 'src/utils/conversationRuntime';
 import { DuplexConversationController } from 'src/utils/duplexConversationRuntime';
-import { StreamingOnnxVad } from 'src/utils/streamingOnnxVad';
+import type { StreamingOnnxVad } from 'src/utils/streamingOnnxVad';
 import { StreamingVadPcmFramer } from 'src/utils/streamingVadPcmFramer';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
@@ -360,22 +360,41 @@ function Voice() {
   };
 
   useEffect(() => {
-    const runtime = new StreamingOnnxVad();
-    neuralVadRef.current = runtime;
     let disposed = false;
-    const initialization = runtime.initializeBundled().then(async () => {
-      if (disposed) {
-        await runtime.close();
-        return;
+    let runtime: StreamingOnnxVad | null = null;
+
+    // Load the optional ONNX/VAD module after the Voice UI has mounted. Its
+    // bundled model asset must never be allowed to prevent the whole screen
+    // from rendering. Adaptive VAD remains the supported fallback.
+    const initialization = (async () => {
+      try {
+        const vadModule = await import('src/utils/streamingOnnxVad');
+        if (disposed) return;
+        runtime = new vadModule.StreamingOnnxVad();
+        neuralVadRef.current = runtime;
+        await runtime.initializeBundled();
+        if (disposed) {
+          await runtime.close();
+          return;
+        }
+        console.info('[GAIA v16.5.2] ONNX neural VAD ready', runtime.diagnostics());
+      } catch (error) {
+        if (!disposed) {
+          neuralVadRef.current = null;
+          neuralVadProbabilityRef.current = null;
+          console.warn('[GAIA neural VAD] model unavailable; adaptive VAD fallback active', error);
+        }
       }
-      console.info('[GAIA v16.5.2] ONNX neural VAD ready', runtime.diagnostics());
-    }).catch(error => {
-      console.warn('[GAIA neural VAD] model unavailable; adaptive VAD fallback active', error);
-    });
+    })();
+
     return () => {
       disposed = true;
-      if (neuralVadRef.current === runtime) neuralVadRef.current = null;
-      void initialization.then(() => runtime.close());
+      void initialization.finally(async () => {
+        if (runtime) {
+          if (neuralVadRef.current === runtime) neuralVadRef.current = null;
+          await runtime.close().catch(() => undefined);
+        }
+      });
     };
   }, []);
   const liveTurnCancelRef = useRef<(() => void) | null>(null);
