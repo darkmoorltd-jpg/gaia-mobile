@@ -737,11 +737,12 @@ export default function Profile() {
           const registrationStatus = String(identity.registration_status || (identity.found ? 'approved' : 'not_started')).toLowerCase();
           const identityVerified = identity.found === true;
           const identityRejected = registrationStatus.includes('reject');
+          const identityCorrectionRequired = registrationStatus === 'correction_required';
           const identityPending = ['pending', 'submitted', 'under_review', 'review', 'correction_required'].some(s => registrationStatus.includes(s));
           const identityColor = identityVerified ? palette.neon : identityRejected ? palette.danger : palette.warning;
           const identityLabel = identityVerified
             ? (identityRejected ? 'VERIFIED · UPDATE REJECTED' : identityPending ? 'VERIFIED · UPDATE PENDING' : 'VERIFIED')
-            : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
+            : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityCorrectionRequired ? 'CORRECTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
           const documents = Array.isArray(identity.documents) ? identity.documents : [];
           const registrationFields = identity.configuration_snapshot?.registration_form?.fields || [];
           const safeFields = Array.isArray(registrationFields) ? registrationFields.filter((field: any) => {
@@ -791,7 +792,7 @@ export default function Profile() {
                   {identity.decision_reason_code ? <Row styles={styles} label="Decision reason" value={String(identity.decision_reason_code).replace(/_/g, ' ')} /> : null}
                   <Text style={styles.hint}>Your Phase 1 identity details will appear here after an authorised Admin approves your registration.</Text>
                   <Pressable onPress={() => router.push('/verification' as any)} style={[styles.verifyBtn, { borderColor: identityColor, alignSelf: 'flex-start', marginTop: 10 }]}>
-                    <Text style={[styles.verifyBtnTxt, { color: identityColor }]}>{identityRejected ? 'CORRECT REGISTRATION' : identityPending ? 'VIEW REGISTRATION' : 'START REGISTRATION'}</Text>
+                    <Text style={[styles.verifyBtnTxt, { color: identityColor }]}>{identityCorrectionRequired ? 'FIX REQUESTED ITEMS' : identityRejected ? 'CORRECT REGISTRATION' : identityPending ? 'VIEW REGISTRATION' : 'START REGISTRATION'}</Text>
                   </Pressable>
                 </>
               )}
