@@ -168,8 +168,8 @@ export default function Verification() {
   };
 
   const verifyNIN = async () => {
-    const cleanNin = nin.replace(/\\D/g, '');
-    if (!/^\\d{11}$/.test(cleanNin)) return Alert.alert('Invalid NIN', 'NIN must contain exactly 11 digits.');
+    const cleanNin = nin.replace(/\D/g, '');
+    if (!/^\d{11}$/.test(cleanNin)) return Alert.alert('Invalid NIN', 'NIN must contain exactly 11 digits.');
     setVerifyingNin(true);
     try {
       const session = await supabase.auth.getSession();
@@ -261,7 +261,7 @@ export default function Verification() {
         date_of_birth: dob || null,
         sex: sex || null,
         bvn: bvn || null,
-        nin: nin.replace(/\\D/g, ''),
+        nin: nin.replace(/\D/g, ''),
         nin_verified: ninVerified,
         ndpa_consent: ndpaConsent,
         id_type: idType,
@@ -465,7 +465,7 @@ export default function Verification() {
                 <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: ndpaConsent ? palette.neon : palette.textMuted, backgroundColor: ndpaConsent ? palette.neon : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                   {ndpaConsent ? <Text style={{ color: '#000', fontWeight: '900' }}>✓</Text> : null}
                 </View>
-                <Text style={{ flex: 1, color: palette.text, fontSize: 12, lineHeight: 18 }}>I consent to GAIA collecting and processing my identity, contact, banking (if provided), and farm information for farmer registration and verification, in accordance with the NDPA 2023 and the stated purposes.</Text>
+                <Text style={{ flex: 1, color: palette.text, fontSize: 12, lineHeight: 18 }}>I consent to GAIA collecting and processing my identity, contact, and farm information for farmer registration and verification, in accordance with the NDPA 2023 and the stated purposes.</Text>
               </Pressable>
             </View>
             <Pressable onPress={next} style={styles.cta}>
