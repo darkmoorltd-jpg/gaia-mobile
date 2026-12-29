@@ -142,7 +142,7 @@ export default function GlobalIdentityReview() {
   };
 
   const decide = () => {
-    if (!notes.trim()) return Alert.alert('Decision reason required', 'Record the basis for the final Country Admin decision.');
+    if (!decisionNotes.trim()) return Alert.alert('Decision reason required', 'Record the basis for the final Country Admin decision.');
     Alert.alert(
       decision === 'approved' ? 'Approve identity case?' : 'Reject identity case?',
       'This is a final identity decision. It will be recorded against your Country Admin authority and cannot be treated as a reviewer recommendation.',
@@ -314,7 +314,7 @@ export default function GlobalIdentityReview() {
               })}
             </View>
             {field(evidenceMessage, setEvidenceMessage, 'Explain exactly what evidence is missing…', true)}
-            {field(reason, setReason, 'REASON_CODE')}
+            {field(evidenceReason, setEvidenceReason, 'REASON_CODE')}
             {button('SEND EVIDENCE REQUEST', requestEvidence, requestedTypes.length === 0 || !evidenceMessage.trim())}
           </View>
 
@@ -329,15 +329,15 @@ export default function GlobalIdentityReview() {
               </Pressable>
             </View>
             {field(recommendationNotes, setRecommendationNotes, 'Evidence-based reviewer notes…', true)}
-            {field(reason, setReason, 'REASON_CODE')}
-            {button('SUBMIT RECOMMENDATION', submitRecommendation, !notes.trim())}
+            {field(recommendationReason, setRecommendationReason, 'REASON_CODE')}
+            {button('SUBMIT RECOMMENDATION', submitRecommendation, !recommendationNotes.trim())}
           </View>
 
           <Text style={styles.section}>ESCALATE TO COUNTRY ADMIN</Text>
           <View style={styles.card}>
             {field(escalationMessage, setEscalationMessage, 'Explain why this case requires Admin attention…', true)}
-            {field(reason, setReason, 'REASON_CODE')}
-            {button('ESCALATE CASE', escalate, !message.trim())}
+            {field(escalationReason, setEscalationReason, 'REASON_CODE')}
+            {button('ESCALATE CASE', escalate, !escalationMessage.trim())}
           </View>
         </> : <>
           <Text style={styles.section}>COUNTRY ADMIN FINAL DECISION</Text>
@@ -355,8 +355,8 @@ export default function GlobalIdentityReview() {
                 <Text style={[styles.chipText, decision === 'rejected' && { color: '#ff7777' }]}>REJECT</Text>
               </Pressable>
             </View>
-            {field(reason, setReason, 'REASON_CODE')}
-            {field(notes, setNotes, 'Final decision rationale…', true)}
+            {field(decisionReason, setDecisionReason, 'REASON_CODE')}
+            {field(decisionNotes, setDecisionNotes, 'Final decision rationale…', true)}
             {button('RECORD FINAL DECISION', decide, !decisionReason.trim() || !decisionNotes.trim(), decision === 'rejected')}
           </View>
         </>}
