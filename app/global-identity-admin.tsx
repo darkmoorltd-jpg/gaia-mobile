@@ -28,13 +28,13 @@ export default function GlobalIdentityAdmin() {
   const [selected, setSelected] = useState<Jurisdiction | null>(null);
   const [countryCode, setCountryCode] = useState('NG');
   const [legalUrl, setLegalUrl] = useState('');
-  const [identityTypes, setIdentityTypes] = useState('national_id,passport');
+  const [identityTypes, setIdentityTypes] = useState('');
   const [documentTypes, setDocumentTypes] = useState('national_id,passport');
-  const [verificationMethods, setVerificationMethods] = useState('manual_review');
-  const [privacyRegime, setPrivacyRegime] = useState('UNASSESSED');
-  const [jurisdictionClass, setJurisdictionClass] = useState('sovereign_state');
-  const [manualReview, setManualReview] = useState(true);
-  const [dataResidency, setDataResidency] = useState(false);
+  const [verificationMethods, setVerificationMethods] = useState('');
+  const [privacyRegime, setPrivacyRegime] = useState('');
+  const [jurisdictionClass, setJurisdictionClass] = useState('');
+  const [manualReview, setManualReview] = useState<boolean | null>(null);
+  const [dataResidency, setDataResidency] = useState<boolean | null>(null);
   const [targetUserId, setTargetUserId] = useState('');
   const [reason, setReason] = useState('COUNTRY_ADMIN_ASSIGNMENT');
   const [busy, setBusy] = useState(false);
@@ -139,7 +139,7 @@ export default function GlobalIdentityAdmin() {
   };
 
   const submit = async () => {
-    if (!/^[A-Z]{2}$/.test(countryCode) || !legalUrl.startsWith('https://')) return Alert.alert('Missing information', 'Use a two-letter country code and an HTTPS legal evidence URL.');
+    if (!/^[A-Z]{2}$/.test(countryCode) || !legalUrl.startsWith('https://') || !jurisdictionClass.trim() || !privacyRegime.trim() || !identityTypes.trim() || !documentTypes.trim() || !verificationMethods.trim() || manualReview === null || dataResidency === null) return Alert.alert('Incomplete evidence', 'Provide the jurisdiction classification, verified privacy regime, identity/document types, permitted verification methods, explicit manual-review and data-residency decisions, and an HTTPS legal evidence reference. Do not guess; leave the submission unsubmitted until evidence is available.');
     setBusy(true);
     try {
       const configuration = {
@@ -273,8 +273,8 @@ export default function GlobalIdentityAdmin() {
           <Text style={styles.fieldLabel}>IDENTITY TYPES (COMMA SEPARATED)</Text><TextInput value={identityTypes} onChangeText={setIdentityTypes} style={styles.input} />
           <Text style={styles.fieldLabel}>ACCEPTED DOCUMENT TYPES</Text><TextInput value={documentTypes} onChangeText={setDocumentTypes} style={styles.input} />
           <Text style={styles.fieldLabel}>VERIFICATION METHODS</Text><TextInput value={verificationMethods} onChangeText={setVerificationMethods} style={styles.input} />
-          <Pressable onPress={() => setManualReview(v => !v)} style={styles.toggle}><Text style={styles.rowMeta}>Manual review permitted</Text>{badge(manualReview ? 'YES' : 'NO', manualReview ? p.neon : '#ff9b71')}</Pressable>
-          <Pressable onPress={() => setDataResidency(v => !v)} style={styles.toggle}><Text style={styles.rowMeta}>Data residency required</Text>{badge(dataResidency ? 'YES' : 'NO', dataResidency ? p.neon : '#f5b942')}</Pressable>
+          <Pressable onPress={() => setManualReview(v => v === null ? true : v === true ? false : null)} style={styles.toggle}><Text style={styles.rowMeta}>Manual review permitted</Text>{badge(manualReview === null ? 'UNASSESSED' : manualReview ? 'YES' : 'NO', manualReview === null ? '#f5b942' : manualReview ? p.neon : '#ff9b71')}</Pressable>
+          <Pressable onPress={() => setDataResidency(v => v === null ? true : v === true ? false : null)} style={styles.toggle}><Text style={styles.rowMeta}>Data residency required</Text>{badge(dataResidency === null ? 'UNASSESSED' : dataResidency ? 'YES' : 'NO', dataResidency === null ? '#f5b942' : dataResidency ? p.neon : '#ff9b71')}</Pressable>
           <Text style={styles.helper}>Policy requirement clauses are intentionally not auto-generated. They must be sourced, mapped to legal evidence and added through the reviewed policy workflow before activation.</Text>
           <Pressable disabled={busy} onPress={submit} style={[styles.primary, busy && { opacity: .5 }]}><Text style={styles.primaryText}>{busy ? 'SUBMITTING…' : 'SUBMIT FOR PLATFORM REVIEW'}</Text></Pressable>
         </View>
