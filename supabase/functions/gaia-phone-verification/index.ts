@@ -45,9 +45,34 @@ Deno.serve(async (req) => {
   }
 
   const action = body.action;
-  if (!["start", "verify", "resend"].includes(String(action))) {
+  if (!["start", "verify", "resend", "capabilities"].includes(String(action))) {
     return json({ error: "invalid_action" }, 400);
   }
+
+  // Capability discovery is authenticated but does not require the paid Robase secret.
+  if (action === "capabilities") {
+    const country = String(body.country_code || "").toUpperCase();
+    if (!/^[A-Z]{2}$/.test(country)) return json({ error: "invalid_country_code" }, 400);
+    const { data: countryRow, error: countryError } = await admin
+      .from("countries").select("code").eq("code", country).maybeSingle();
+    if (countryError) return json({ error: "capability_lookup_failed" }, 500);
+    if (!countryRow) return json({ error: "unsupported_country" }, 400);
+    const { data: rows, error: capabilityError } = await admin
+      .from("gaia_phone_channel_capabilities")
+      .select("channel,enabled,coverage_status")
+      .eq("country_code", country)
+      .eq("provider", "robase");
+    if (capabilityError) return json({ error: "capability_lookup_failed" }, 500);
+    const active = new Set((rows || [])
+      .filter((row) => row.enabled === true && row.coverage_status === "tested")
+      .map((row) => String(row.channel)));
+    return json({
+      country_code: country,
+      channels: { sms: active.has("sms"), whatsapp: active.has("whatsapp") },
+      email: { available: true, provider: "supabase_auth", separate_from_phone_verification: true },
+    });
+  }
+
   if (!robaseKey) return json({ error: "phone_verification_temporarily_unavailable", channel_setup_required: true }, 503);
 
   const robase = async (path: string, payload: Record<string, unknown>) => {
@@ -84,7 +109,7 @@ Deno.serve(async (req) => {
       .eq("channel", channel)
       .eq("provider", "robase")
       .maybeSingle();
-    if (capError || !capability?.enabled || !["provider_listed", "tested"].includes(capability.coverage_status)) {
+    if (capError || !capability?.enabled || capability.coverage_status !== "tested") {
       return json({ error: "channel_not_available_in_country", country_code: country, channel }, 422);
     }
 
