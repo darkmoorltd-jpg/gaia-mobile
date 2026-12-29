@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
-  View, Text, StyleSheet, Pressable, Alert, ActivityIndicator, Modal, ScrollView,
+  View, Text, StyleSheet, Pressable, Alert, ActivityIndicator, Modal, ScrollView, TextInput,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { WebView } from 'react-native-webview';
@@ -306,9 +306,9 @@ export default function FarmMapping() {
         let savedBoundary: any = null;
         if (plotId) {
           const { data, error } = await supabase.from('farm_plots')
-            .select('id, polygon').eq('id', plotId).maybeSingle();
+            .select('id, polygon, plot_name').eq('id', plotId).maybeSingle();
           if (error) throw error;
-          savedBoundary = data?.polygon;
+          savedBoundary = data?.polygon;\n            if (data?.plot_name) setPlotName(data.plot_name);
         } else {
           const { data, error } = await supabase.rpc('get_farm_polygon', { p_farmer_id: farmerId });
           if (error) throw error;
@@ -843,7 +843,22 @@ export default function FarmMapping() {
           <View style={styles.verifyCard}>
             <ScrollView>
               <Text style={styles.verifyTitle}>Verify Boundary</Text>
-              <Text style={styles.verifySub}>Review before saving.</Text>
+              <Text style={styles.verifySub}>Name this farm and review its boundary before saving.</Text>
+              {isOwnFarm ? (
+                <View style={{ marginTop: 16, marginBottom: 8 }}>
+                  <Text style={{ color: palette.textMuted, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginBottom: 7 }}>FARM NAME</Text>
+                  <TextInput
+                    value={plotName}
+                    onChangeText={setPlotName}
+                    placeholder="e.g. North Field, Maize Farm"
+                    placeholderTextColor={palette.textMuted}
+                    maxLength={60}
+                    returnKeyType="done"
+                    style={{ backgroundColor: palette.surface, color: palette.text, borderColor: palette.border, borderWidth: 1, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 12, fontSize: 14, fontWeight: '700' }}
+                  />
+                  <Text style={{ color: palette.textMuted, fontSize: 9, marginTop: 5 }}>This name appears in your farm list and satellite workspace.</Text>
+                </View>
+              ) : null}
               {report ? (
                 <>
                   <CheckRow ok={report.errors.length === 0} text={`Polygon validity — ${report.errors.length === 0 ? 'passed' : 'failed'}`} styles={styles} />
