@@ -60,10 +60,11 @@ export default function Verification() {
   };
   const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
   const isCorrection=caseStatus==='correction_required';
+  const registrationEditable=!caseStatus||caseStatus==='draft'||caseStatus==='rejected'||isCorrection;
   const requestedFields:string[]=Array.isArray(correctionRequest?.requested_field_keys)?correctionRequest.requested_field_keys:[];
   const requestedDocs:string[]=Array.isArray(correctionRequest?.requested_document_types)?correctionRequest.requested_document_types:[];
-  const fieldEditable=(key:string)=>!isCorrection||requestedFields.includes(key);
-  const docEditable=(type:string)=>!isCorrection||requestedDocs.includes(type);
+  const fieldEditable=(key:string)=>registrationEditable&&(!isCorrection||requestedFields.includes(key));
+  const docEditable=(type:string)=>registrationEditable&&(!isCorrection||requestedDocs.includes(type));
   const uploadDoc=async(req:DocRequirement)=>{
     if(!docEditable(req.type))return Alert.alert('Document locked','The Admin did not request a replacement for this document.');
     try{
@@ -111,8 +112,8 @@ export default function Verification() {
     {config?.registration_enabled===true?<><Text style={styles.section}>PERSONAL & IDENTITY DETAILS</Text>{fields.map(renderField)}
       <Text style={styles.section}>DOCUMENTS & EVIDENCE</Text>{allDocs.map(d=>{const editable=docEditable(d.type);const requested=requestedDocs.includes(d.type);return <View key={d.type} style={[styles.doc,!editable&&{opacity:0.65}]}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} {isCorrection?(requested?'· REPLACEMENT REQUESTED':'· 🔒 LOCKED'):''}</Text><Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!editable||busy} onPress={()=>uploadDoc(d)} style={[styles.upload,!editable&&{opacity:0.45}]}><Text style={styles.uploadText}>{isCorrection&&!requested?'LOCKED':'UPLOAD'}</Text></Pressable></View>;})}
       <View style={styles.notice}><Text style={styles.noticeTitle}>PRIVATE DOCUMENT HANDLING</Text><Text style={styles.copy}>Documents are stored in a private bucket, with owner- and jurisdiction-scoped access. Uploads remain pending until a security scanner clears them.</Text></View>
-      <Pressable disabled={busy} onPress={save} style={styles.secondary}>{busy?<ActivityIndicator color={palette.neon}/>:<Text style={styles.buttonText}>{isCorrection?'SAVE REQUESTED CORRECTIONS':'SAVE DRAFT'}</Text>}</Pressable>
-      <Pressable disabled={busy} onPress={submit} style={styles.primary}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>{isCorrection?'RESUBMIT CORRECTIONS FOR REVIEW':'SUBMIT FOR REVIEW'}</Text>}</Pressable>
+      <Pressable disabled={busy||!registrationEditable} onPress={save} style={[styles.secondary,!registrationEditable&&{opacity:0.45}]}>{busy?<ActivityIndicator color={palette.neon}/>:<Text style={styles.buttonText}>{isCorrection?'SAVE REQUESTED CORRECTIONS':'SAVE DRAFT'}</Text>}</Pressable>
+      <Pressable disabled={busy||!registrationEditable} onPress={submit} style={[styles.primary,!registrationEditable&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>{isCorrection?'RESUBMIT CORRECTIONS FOR REVIEW':'SUBMIT FOR REVIEW'}</Text>}</Pressable>
     </>:null}
     {status?<Text style={styles.error}>{status}</Text>:null}
   </ScrollView></KeyboardAvoidingView>;
