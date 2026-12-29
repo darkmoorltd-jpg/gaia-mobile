@@ -129,7 +129,8 @@ export default function GlobalIdentityAdmin() {
       configuration_in_progress: { label: 'CONFIG IN PROGRESS', color: '#f5b942' },
       suspended: { label: 'SUSPENDED', color: '#ff6b70' },
     };
-    if (readinessLabels[r.readiness_status]) return readinessLabels[r.readiness_status];
+    const readinessStatus = r.readiness_status;
+    if (readinessStatus && readinessLabels[readinessStatus]) return readinessLabels[readinessStatus];
     if (active) return { label: 'CONFIGURED · NOT VERIFIED', color: '#f5b942' };
     if (approved) return { label: 'APPROVED · NOT ACTIVE', color: '#f5b942' };
     if (pending) return { label: 'UNDER REVIEW', color: '#65a9ff' };
