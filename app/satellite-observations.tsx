@@ -101,20 +101,22 @@ export default function SatelliteObservationsScreen() {
   useFocusEffect(useCallback(() => { setOffset(0); fetchPage(0, false); }, [farmId, plotId]));
 
   const stats = useMemo(() => {
-    const values = rows.map(r => Number(r.mean_value)).filter(Number.isFinite);
-    if (!values.length) return { count: rows.length, mean: null, min: null, max: null, clouds: null, pixels: 0 };
+    // Never average unlike spectral indices together: NDWI, NDMI and vegetation
+    // indices have different meanings and threshold ranges.
+    const values = appliedIndex === 'ALL' ? [] : rows.map(r => Number(r.mean_value)).filter(Number.isFinite);
     const cloudValues = rows.map(r => Number(r.cloud_pct)).filter(Number.isFinite);
     return {
       count: rows.length,
-      mean: values.reduce((a, b) => a + b, 0) / values.length,
-      min: Math.min(...values), max: Math.max(...values),
+      mean: values.length ? values.reduce((a, b) => a + b, 0) / values.length : null,
+      min: values.length ? Math.min(...values) : null, max: values.length ? Math.max(...values) : null,
       clouds: cloudValues.length ? cloudValues.reduce((a, b) => a + b, 0) / cloudValues.length : null,
       pixels: rows.reduce((sum, r) => sum + (Number(r.pixel_count) || 0), 0),
     };
-  }, [rows]);
+  }, [rows, appliedIndex]);
 
   const chartRows = useMemo(() => [...rows].filter(r => r.mean_value != null).reverse(), [rows]);
-  const selectedRows = useMemo(() => appliedIndex === 'ALL' ? chartRows : chartRows.filter(r => r.index_type === appliedIndex), [chartRows, appliedIndex]);
+  // A line chart must contain one index only; mixing unlike indices is misleading.
+  const selectedRows = useMemo(() => appliedIndex === 'ALL' ? [] : chartRows.filter(r => r.index_type === appliedIndex), [chartRows, appliedIndex]);
   const trendColor = health(selectedRows[selectedRows.length - 1]?.mean_value, appliedIndex === 'ALL' ? (selectedRows[selectedRows.length - 1]?.index_type || 'NDVI') : appliedIndex).color;
 
   return (
@@ -172,12 +174,12 @@ export default function SatelliteObservationsScreen() {
         </View>
 
         <Text style={styles.section}>OBSERVATION TREND</Text>
-        {selectedRows.length >= 2 ? (
+        {appliedIndex !== 'ALL' && selectedRows.length >= 2 ? (
           <View style={styles.chartCard}>
             <TrendChart rows={selectedRows} color={trendColor} width={Math.max(260,  Math.min(620,  (require('react-native').Dimensions.get('window').width || 360) - 76))} height={150} />
             <View style={styles.chartFoot}><Text style={styles.caption}>{selectedRows[0]?.captured_date}</Text><Text style={styles.caption}>{selectedRows.length} points loaded</Text><Text style={styles.caption}>{selectedRows[selectedRows.length - 1]?.captured_date}</Text></View>
           </View>
-        ) : <Text style={styles.empty}>At least two observations for the selected index are required to draw a trend.</Text>}
+        ) : <Text style={styles.empty}>{appliedIndex === 'ALL' ? 'Select one spectral index to plot a comparable trend. Different indices use different measurement scales.' : 'At least two observations for the selected index are required to draw a trend.'}</Text>}
 
         <Text style={styles.section}>OBSERVATION RECORDS</Text>
         {loading && rows.length === 0 ? <View style={styles.loading}><ActivityIndicator color={palette.neon} /><Text style={styles.caption}>Loading observations…</Text></View> : null}
