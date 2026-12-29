@@ -160,7 +160,7 @@ Deno.serve(async (req) => {
   const challengeId = String(body.challenge_id || "");
   const code = String(body.code || "");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(challengeId) ||
-      (code !== "" && !/^\d{4,8}$/.test(code))) {
+      !/^\d{4,8}$/.test(code)) {
     return json({ error: "invalid_challenge_or_code" }, 400);
   }
 
@@ -180,7 +180,6 @@ Deno.serve(async (req) => {
 
   try {
     if (claim.provider_verified !== true) {
-      if (!/^\d{4,8}$/.test(code)) return json({ error: "invalid_challenge_or_code" }, 400);
       const verified = await robase("verify", {
         otp_id: String(claim.provider_otp_id),
         code,
