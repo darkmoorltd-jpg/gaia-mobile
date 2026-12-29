@@ -78,16 +78,14 @@ export default function Chat() {
       const built: ChatThread[] = [];
 
       if (friendIds.length > 0) {
-        const { data: profiles } = await supabase
-          .from('user_profiles')
-          .select('user_id,email,first_name,last_name,avatar_url')
-          .in('user_id', friendIds);
+        const { data: profiles, error: profileError } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: friendIds });
+        if (profileError) throw profileError;
         for (const p of profiles || []) {
           const full = ((p.first_name || '') + ' ' + (p.last_name || '')).trim();
           built.push({
             id: `dm-${p.user_id}`, otherUserId: p.user_id, kind: 'direct',
-            title: full || (p.email ? p.email.split('@')[0] : 'Farmer'),
-            subtitle: p.email || 'Direct chat', lastMessage: 'Tap to start chatting',
+            title: full || 'Farmer',
+            subtitle: 'Direct chat', lastMessage: 'Tap to start chatting',
             timeLabel: 'now', unread: 0, avatarUrl: p.avatar_url,
           });
         }
