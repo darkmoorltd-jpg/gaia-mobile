@@ -299,24 +299,37 @@ export default function Signup() {
       return;
     }
 
-    // If session exists (email confirm OFF) → write to user_profiles NOW
+    // If email confirmation is disabled, request phone ownership verification now.
+    // If email confirmation is enabled, login will start this same flow after confirmation.
     if (signupData.session && signupData.user) {
-      try {
-        await supabase.from('user_profiles').upsert({
-          user_id: signupData.user.id,
-          email: signupData.user.email!.toLowerCase(),
-          phone: finalPhone,
-          country: countryMeta.country_name,
-          country_code: countryMeta.country_code,
-          payment_provider: countryMeta.payment_provider,
-          preferred_language: countryMeta.preferred_language,
-          updated_at: new Date().toISOString(),
-        }, { onConflict: 'user_id' });
-        console.log('[signup] profile written immediately');
-      } catch (e) { console.warn('[signup] immediate write failed:', e); }
+      const { error: profileError } = await supabase.from('user_profiles').upsert({
+        user_id: signupData.user.id,
+        email: signupData.user.email!.toLowerCase(),
+        phone: finalPhone,
+        country: countryMeta.country_name,
+        country_code: countryMeta.country_code,
+        payment_provider: countryMeta.payment_provider,
+        preferred_language: countryMeta.preferred_language,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'user_id' });
+
+      if (profileError) console.warn('[signup] profile write failed:', profileError.message);
+
+      const { error: phoneError } = await supabase.auth.updateUser({ phone: phoneE164 });
+      if (phoneError) {
+        setBusy(false);
+        setError('Your account was created, but phone verification could not start. Confirm that phone authentication and an SMS provider are enabled, then log in to retry. ' + phoneError.message);
+        return;
+      }
+      setBusy(false);
+      router.replace('/(auth)/verify-phone' as any);
+      return;
     } else {
-      // No session (email confirm ON) → metadata will sync on first login
-      console.log('[signup] country saved to metadata, will sync on login');
+      // No session (email confirmation ON): do not claim phone is verified.
+      console.log('[signup] email confirmation required; phone verification will start after first login');
+      setBusy(false);
+      setError('Account created. Confirm your email, then log in to verify your phone number.');
+      return;
     }
 
     // Also save to AsyncStorage as extra backup
@@ -328,7 +341,6 @@ export default function Signup() {
 
 
     setBusy(false);
-    router.replace('/(tabs)' as any);
   };
 
   const pwScore = (() => {
