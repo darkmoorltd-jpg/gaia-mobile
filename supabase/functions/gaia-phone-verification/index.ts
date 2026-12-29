@@ -179,18 +179,28 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const verified = await robase("verify", {
-      otp_id: String(claim.provider_otp_id),
-      code,
-    });
-    if (verified.verified !== true && verified.status !== "verified") {
-      await admin.rpc("gaia_settle_robase_phone_attempt", {
-        p_challenge_id: challengeId, p_user_id: userId, p_result: "invalid",
+    if (claim.provider_verified !== true) {
+      const verified = await robase("verify", {
+        otp_id: String(claim.provider_otp_id),
+        code,
       });
-      return json({
-        error: "invalid_code",
-        attempts_remaining: Number(claim.attempts_remaining || 0),
-      }, 400);
+      if (verified.verified !== true && verified.status !== "verified") {
+        await admin.rpc("gaia_settle_robase_phone_attempt", {
+          p_challenge_id: challengeId, p_user_id: userId, p_result: "invalid",
+        });
+        return json({
+          error: "invalid_code",
+          attempts_remaining: Number(claim.attempts_remaining || 0),
+        }, 400);
+      }
+
+      const { data: marked, error: markError } = await admin.rpc(
+        "gaia_mark_robase_phone_provider_verified",
+        { p_challenge_id: challengeId, p_user_id: userId },
+      );
+      if (markError || marked !== true) {
+        return json({ error: "verification_state_error" }, 500);
+      }
     }
 
     const { data: completed, error: completeError } = await admin.rpc(
@@ -198,9 +208,7 @@ Deno.serve(async (req) => {
       { p_challenge_id: challengeId, p_user_id: userId },
     );
     if (completeError) {
-      await admin.rpc("gaia_settle_robase_phone_attempt", {
-        p_challenge_id: challengeId, p_user_id: userId, p_result: "transient",
-      });
+      // Keep provider_verified state so the next request can retry linking without replaying the OTP.
       return json({ error: "phone_link_failed" }, 500);
     }
     if (completed?.verified !== true) {
