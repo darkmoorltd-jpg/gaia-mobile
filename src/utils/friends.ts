@@ -128,10 +128,8 @@ export async function listBlockedUsers(userId: string) {
     .order('created_at', { ascending: false });
   if (!data || data.length === 0) return [];
   const ids = data.map((r: any) => r.blocked_id);
-  const { data: profiles } = await supabase
-    .from('user_profiles')
-    .select('user_id,email,first_name,last_name,avatar_url')
-    .in('user_id', ids);
+  const { data: profiles, error } = await supabase.rpc('gaia_safe_profiles', { p_user_ids: ids });
+  if (error) throw error;
   const map: any = {};
   (profiles || []).forEach((p: any) => { map[p.user_id] = p; });
   return data.map((r: any) => ({ ...r, profile: map[r.blocked_id] || {} }));
