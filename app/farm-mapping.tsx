@@ -211,7 +211,7 @@ function gpsTier(m: number | null) {
 
 export default function FarmMapping() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ farmerId?: string }>();
+  const params = useLocalSearchParams<{ farmerId?: string; plotId?: string }>();
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const user = useAuth((s: any) => s.user);
@@ -226,7 +226,7 @@ export default function FarmMapping() {
   // ─── Core boundary ───
   const [points, setPoints] = useState<P[]>([]);
   const [plotName, setPlotName] = useState('');
-  const [plotId, setPlotId] = useState<string | null>(null);
+  const [plotId, setPlotId] = useState<string | null>(params.plotId || null);
   const [nameModalOpen, setNameModalOpen] = useState(false);
   const [redoStack, setRedoStack] = useState<P[]>([]);
   const [mapType, setMapType] = useState<MapType>('satellite');
@@ -303,12 +303,22 @@ export default function FarmMapping() {
         if (data) setFarmerCard(data);
       } catch {}
       try {
-        const { data } = await supabase.rpc('get_farm_polygon', { p_farmer_id: farmerId });
-        if (data?.geojson) {
-          const parsed = parseBoundary(data.geojson);
+        let savedBoundary: any = null;
+        if (plotId) {
+          const { data, error } = await supabase.from('farm_plots')
+            .select('id, polygon').eq('id', plotId).maybeSingle();
+          if (error) throw error;
+          savedBoundary = data?.polygon;
+        } else {
+          const { data, error } = await supabase.rpc('get_farm_polygon', { p_farmer_id: farmerId });
+          if (error) throw error;
+          savedBoundary = data?.geojson;
+        }
+        if (savedBoundary) {
+          const parsed = parseBoundary(savedBoundary);
           if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
         }
-      } catch {}
+      } catch (e) { console.warn('Could not load saved farm boundary:', e); }
       try {
         const raw = await AsyncStorage.getItem(DRAFT_KEY(farmerId));
         if (raw) {
@@ -323,7 +333,7 @@ export default function FarmMapping() {
       } catch {}
       setLoading(false);
     })();
-  }, [farmerId]);
+  }, [farmerId, plotId]);
 
   // ─── GPS watch ───
   useEffect(() => {
@@ -535,51 +545,42 @@ export default function FarmMapping() {
       const geojson = toGeoJSON(points);
       if (!geojson) throw new Error('Could not build polygon');
       await checkOverlap(points);
-      // Save to farm_plots (multi-plot — naming, editing, history)
+      const saveArgs = {
+        p_plot_id: plotId,
+        p_farmer_id: farmerId,
+        p_plot_name: plotName.trim() || `Farm ${new Date().toLocaleDateString()}`,
+        p_polygon: geojson,
+        p_crop: null,
+      };
+      let savedResult: any = null;
       try {
-        const { error } = await supabase.rpc('save_farm_plot', {
-          p_plot_id: plotId,
-          p_farm_id: null,  // auto-linked below via farmer_id lookup
-          p_farmer_id: farmerId,
-          p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
-          p_crop: null,
-          p_polygon: geojson,
-          p_area: area,
-          p_centroid_lat: centroid.latitude,
-          p_centroid_lon: centroid.longitude,
-          p_perimeter: perimeter,
-          p_vertices: points.length,
-        });
+        const { data, error } = await supabase.rpc('gaia_save_farm_plot', saveArgs);
         if (error) throw error;
+        savedResult = data;
       } catch (e: any) {
-        const isNetwork = /network|fetch|Failed|timeout/i.test(e.message || '');
+        const isNetwork = /network|fetch|Failed|timeout|offline/i.test(e.message || '');
         if (isNetwork) {
-          await enqueueRpc('save_farm_plot', {
-            p_plot_id: plotId,
-            p_farm_id: null,
-            p_farmer_id: farmerId,
-            p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
-            p_crop: null,
-            p_polygon: geojson,
-            p_area: area,
-            p_centroid_lat: centroid.latitude,
-            p_centroid_lon: centroid.longitude,
-            p_perimeter: perimeter,
-            p_vertices: points.length,
-          });
+          await enqueueRpc('gaia_save_farm_plot', saveArgs);
           await AsyncStorage.removeItem(DRAFT_KEY(farmerId));
           setVerifyOpen(false); setSyncStatus('pending');
-          Alert.alert('Saved offline', 'Will sync when online.');
+          Alert.alert('Saved offline', 'Your boundary is queued and will sync when connectivity returns.');
           router.back();
           return;
         }
         throw e;
       }
+      if (!savedResult?.plot_id || !savedResult?.farm_id) {
+        throw new Error('The server did not return the saved farm and plot identifiers.');
+      }
+      setPlotId(savedResult.plot_id);
       await AsyncStorage.removeItem(DRAFT_KEY(farmerId));
       setSavedSignature(JSON.stringify(points));
       setVerifyOpen(false); setSyncStatus('live');
-      Alert.alert('Saved ✅', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices`,
-        [{ text: 'OK', onPress: () => router.back() }]);
+      Alert.alert('Farm boundary saved', `${Number(savedResult.area_hectares || area).toFixed(2)} ha · ${Number(savedResult.perimeter_m || perimeter).toFixed(0)} m · ${points.length} vertices`,
+        [{ text: 'OPEN SATELLITE INTELLIGENCE', onPress: () => {
+          if (isOwnFarm) router.replace({ pathname: '/satellite-intelligence', params: { plotId: savedResult.plot_id, farmId: savedResult.farm_id } } as any);
+          else router.back();
+        }}]);
     } catch (e: any) {
       setSyncStatus('failed'); Alert.alert('Save failed', e.message);
     } finally { setSaving(false); }
