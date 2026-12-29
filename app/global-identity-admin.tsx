@@ -6,7 +6,7 @@ import { useAuth } from 'src/store/auth';
 import { useTheme } from 'src/theme';
 
 const API = (process.env.EXPO_PUBLIC_GAIA_API_URL || 'https://gaia-api-xuly.onrender.com').replace(/\/$/, '');
-type Jurisdiction = { country_code: string; jurisdiction_class?: string; review_status?: string; identity_rules_status?: string; privacy_regime?: string; legal_evidence_reference?: string; metadata?: any; capabilities?: any[]; submissions?: any[] };
+type Jurisdiction = { country_code: string; platform_status?: string; platform_ready?: boolean; legal_requirements_status?: string; provider_integration_status?: string; jurisdiction_class?: string; review_status?: string; identity_rules_status?: string; privacy_regime?: string; legal_evidence_reference?: string; metadata?: any; capabilities?: any[]; submissions?: any[] };
 type Tab = 'directory' | 'submissions' | 'assignments' | 'audit';
 
 export default function GlobalIdentityAdmin() {
@@ -18,7 +18,7 @@ export default function GlobalIdentityAdmin() {
   const [rows, setRows] = useState<Jurisdiction[]>([]);
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [assignments, setAssignments] = useState<any[]>([]);
-  const [audit, setAudit] = useState<any[]>([]);
+  const [audit, setAudit] = useState<any[]>([]);\n  const [platformReadyCount, setPlatformReadyCount] = useState(0);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -53,7 +53,7 @@ export default function GlobalIdentityAdmin() {
     setError('');
     try {
       // Registry data is read-only here; privileged mutations stay behind API/RPC authorization.
-      const [capabilities, configs, readiness] = await Promise.all([
+      const [capabilities, configs, readiness, platformReadiness] = await Promise.all([
         // Safe-read projection; raw jurisdiction profile rows remain RLS-protected.
         supabase.from('country_operational_capabilities_public').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at').order('country_code'),
         request('/identity/country-config/submissions'),
@@ -62,10 +62,10 @@ export default function GlobalIdentityAdmin() {
       if (capabilities.error) throw new Error('Public jurisdiction capability projection unavailable: ' + capabilities.error.message);
       const caps = capabilities.data || [];
       const configsList = configs.submissions || [];
-      const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));
+      const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));\n      const platformByCode = new Map((platformReadiness.jurisdictions || []).map((x: any) => [x.country_code, x]));\n      setPlatformReadyCount(Number(platformReadiness.platform_ready_jurisdictions || 0));
       const codes = Array.from(new Set([
         ...caps.map((x: any) => x.country_code),
-        ...(readiness.countries || []).map((x: any) => x.country_code),
+        ...(readiness.countries || []).map((x: any) => x.country_code),\n        ...(platformReadiness.jurisdictions || []).map((x: any) => x.country_code),
       ])).sort();
       const merged = codes.map((code: string) => {
         const readinessRow: any = readinessByCode.get(code) || {};
@@ -209,8 +209,8 @@ export default function GlobalIdentityAdmin() {
       <Text style={styles.eyebrow}>DARKMOORAI · GLOBAL CONTROL PLANE</Text>
       <Text style={styles.title}>Global Identity</Text>
       <Text style={styles.subtitle}>Jurisdiction readiness, evidence governance and identity operations.</Text>
-      <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('CONFIGURED', rows.filter(r => statusFor(r).label === 'OPERATIONAL').length)}{metric('SUBMISSIONS', submissions.length)}</View>
-      <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>A directory entry is not an operational identity service. Each jurisdiction needs verified legal policy, accepted documents, a tested provider adapter and country-authorised governance. No status is upgraded by assumption.</Text></View>
+      <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('PLATFORM READY', platformReadyCount)}{metric('SUBMISSIONS', submissions.length)}</View>
+      <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>Platform-ready means GAIA administration and identity workflows are available for the jurisdiction. Legal requirements remain unassessed until supported evidence is reviewed. Government-provider verification is deliberately deferred and is never implied by platform readiness.</Text></View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{nav('audit','Audit')}</ScrollView>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {loading ? <ActivityIndicator color={p.neon} style={{ marginTop: 30 }} /> : null}
