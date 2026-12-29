@@ -6,7 +6,7 @@ import { useAuth } from 'src/store/auth';
 import { useTheme } from 'src/theme';
 
 const API = (process.env.EXPO_PUBLIC_GAIA_API_URL || 'https://gaia-api-xuly.onrender.com').replace(/\/$/, '');
-type Jurisdiction = { country_code: string; platform_status?: string; platform_ready?: boolean; legal_requirements_status?: string; provider_integration_status?: string; jurisdiction_class?: string; review_status?: string; identity_rules_status?: string; privacy_regime?: string; legal_evidence_reference?: string; metadata?: any; capabilities?: any[]; submissions?: any[] };
+type Jurisdiction = { country_code: string; readiness_status?: string; platform_status?: string; platform_ready?: boolean; legal_requirements_status?: string; provider_integration_status?: string; jurisdiction_class?: string; review_status?: string; identity_rules_status?: string; privacy_regime?: string; legal_evidence_reference?: string; metadata?: any; capabilities?: any[]; submissions?: any[] };
 type Tab = 'directory' | 'submissions' | 'assignments' | 'audit';
 
 export default function GlobalIdentityAdmin() {
@@ -29,7 +29,7 @@ export default function GlobalIdentityAdmin() {
   const [countryCode, setCountryCode] = useState('NG');
   const [legalUrl, setLegalUrl] = useState('');
   const [identityTypes, setIdentityTypes] = useState('');
-  const [documentTypes, setDocumentTypes] = useState('national_id,passport');
+  const [documentTypes, setDocumentTypes] = useState('');
   const [verificationMethods, setVerificationMethods] = useState('');
   const [privacyRegime, setPrivacyRegime] = useState('');
   const [jurisdictionClass, setJurisdictionClass] = useState('');
