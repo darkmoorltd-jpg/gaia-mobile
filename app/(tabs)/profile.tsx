@@ -554,11 +554,12 @@ export default function Profile() {
 
   if (!user) return null;
 
-  const verified = kycStatus === 'approved';
-  const pending = kycStatus === 'pending' || kycStatus === 'pending_payment' || kycStatus === 'pending_review';
-  const rejected = kycStatus === 'documents_rejected' || kycStatus === 'rejected';
+  const phase1Status = String(phase1Identity?.registration_status || 'not_started').toLowerCase();
+  const verified = phase1Identity?.found === true;
+  const pending = ['pending', 'submitted', 'under_review', 'review'].some(s => phase1Status.includes(s));
+  const rejected = !verified && phase1Status.includes('reject');
   const verifColor = verified ? palette.neon : rejected ? palette.danger : palette.warning;
-  const verifLabel = verified ? 'VERIFIED' : rejected ? 'ACTION NEEDED' : 'VERIFICATION PENDING';
+  const verifLabel = verified ? 'IDENTITY VERIFIED' : rejected ? 'IDENTITY ACTION NEEDED' : pending ? 'IDENTITY PENDING' : 'IDENTITY NOT VERIFIED';
 
   const displayName =
     ((f.first_name || '') + ' ' + (f.last_name || '')).trim() ||
@@ -685,7 +686,7 @@ export default function Profile() {
           </View>
           <View style={styles.stat}>
             <Text style={styles.statVal}>{verified ? '✓' : '—'}</Text>
-            <Text style={styles.statLbl}>KYC</Text>
+            <Text style={styles.statLbl}>IDENTITY</Text>
           </View>
         </View>
 
