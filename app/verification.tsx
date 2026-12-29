@@ -11,18 +11,27 @@ type DocRequirement = { type: string; label?: string; required?: boolean; };
 const SUPPORTED_DOCS = new Set(['government_id_front','government_id_back','proof_of_address','business_registration','farmer_evidence','agent_credential','other']);
 
 function sha256(ascii: string) {
-  const math = Math, K: number[] = [], words: number[] = [];
-  for (let n=0, p=math.pow(2, n); p<2**32; n++, p=math.pow(2,n)) { const x=(math.sqrt(p)%1)*2**32; if(K.length<64) K.push(x|0); }
-  const msg = unescape(encodeURIComponent(ascii)); const bitLen=msg.length*8;
-  const data=msg+'\x80'+String.fromCharCode(...Array((56-(msg.length+1)%64+64)%64).fill(0))+String.fromCharCode((bitLen>>>24)&255,(bitLen>>>16)&255,(bitLen>>>8)&255,bitLen&255);
-  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const rr=(x:number,n:number)=>(x>>>n)|(x<<(32-n));
-  for(let i=0;i<data.length;i+=64){
-    const w=new Array(64).fill(0);
-    for(let j=0;j<16;j++) w[j]=((data.charCodeAt(i+j*4)&255)<<24)|((data.charCodeAt(i+j*4+1)&255)<<16)|((data.charCodeAt(i+j*4+2)&255)<<8)|(data.charCodeAt(i+j*4+3)&255);
-    for(let j=16;j<64;j++){const a=w[j-15],b=w[j-2];w[j]=(w[j-16]+(rr(a,7)^rr(a,18)^(a>>>3))+w[j-7]+(rr(b,17)^rr(b,19)^(b>>>10)))|0;}
+  const K: number[] = [];
+  const primes: number[] = [];
+  for (let n = 2; primes.length < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (prime) primes.push(n);
+  }
+  for (const prime of primes) K.push((Math.pow(prime, 1 / 3) % 1 * 0x100000000) | 0);
+  const msg = unescape(encodeURIComponent(ascii));
+  const bitLen = msg.length * 8;
+  const padLen = (56 - (msg.length + 1) % 64 + 64) % 64;
+  const data = msg + '\\x80' + String.fromCharCode(...new Array(padLen).fill(0)) +
+    String.fromCharCode((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr = (x:number,n:number) => (x >>> n) | (x << (32-n));
+  for (let i=0;i<data.length;i+=64) {
+    const w = new Array(64).fill(0);
+    for (let j=0;j<16;j++) w[j]=((data.charCodeAt(i+j*4)&255)<<24)|((data.charCodeAt(i+j*4+1)&255)<<16)|((data.charCodeAt(i+j*4+2)&255)<<8)|(data.charCodeAt(i+j*4+3)&255);
+    for (let j=16;j<64;j++) { const a=w[j-15],b=w[j-2]; w[j]=(w[j-16]+(rr(a,7)^rr(a,18)^(a>>>3))+w[j-7]+(rr(b,17)^rr(b,19)^(b>>>10)))|0; }
     let [a,b,c,d,e,f,g,h]=H;
-    for(let j=0;j<64;j++){const t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0;const t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    for (let j=0;j<64;j++) { const t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0; const t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0; h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0; }
     [a,b,c,d,e,f,g,h].forEach((v,j)=>H[j]=(H[j]+v)|0);
   }
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
