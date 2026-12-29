@@ -8,12 +8,12 @@ export interface CountryInfo {
   code: string;
   name: string;
   region: string;
-  phone_prefix?: string;
-  currency: string;
-  currency_symbol: string;
+  phone_prefix: string | null;
+  currency: string | null;
+  currency_symbol: string | null;
   languages: string[];
   default_language: string;
-  payment_provider: 'paystack' | 'flutterwave' | 'stripe';
+  payment_provider: 'paystack' | 'flutterwave' | 'stripe' | null;
 }
 
 interface LocaleState {
@@ -85,7 +85,7 @@ export const useLocale = create<LocaleState>((set, get) => ({
     }
 
     // 2. Update state IMMEDIATELY — UI reflects change instantly
-    set({ country: c, language: c.default_language || 'en' });
+    set({ country: c, language: c.default_language || 'en', rate: 1 });
 
     // 3. Persist + fetch rate in background (non-blocking)
     (async () => {
@@ -120,24 +120,26 @@ export const useLocale = create<LocaleState>((set, get) => ({
   },
 }));
 
-export function getProvider(): 'paystack' | 'flutterwave' | 'stripe' {
-  return useLocale.getState().country?.payment_provider || 'paystack';
+export function getProvider(): 'paystack' | 'flutterwave' | 'stripe' | null {
+  return useLocale.getState().country?.payment_provider ?? null;
 }
 
-export function getCurrency(): string {
-  return useLocale.getState().country?.currency || 'NGN';
+export function getCurrency(): string | null {
+  return useLocale.getState().country?.currency ?? null;
 }
 
 export function getCurrencySymbol(): string {
-  return useLocale.getState().country?.currency_symbol || '₦';
+  const country = useLocale.getState().country;
+  return country?.currency_symbol || country?.currency || '';
 }
 
 export function formatLocal(amountNGN: number): string {
   const st = useLocale.getState();
   const rate = st.rate || 1;
   const sym = getCurrencySymbol();
+  if (!st.country?.currency) return amountNGN.toLocaleString();
   const local = amountNGN * rate;
-  if (rate === 1) return sym + Math.round(local).toLocaleString();
+  if (rate === 1) return (sym ? sym + ' ' : '') + Math.round(local).toLocaleString();
   return sym + local.toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
 }
 
@@ -180,6 +182,7 @@ const REGION_GROUP: Record<string, string> = {
   north_america: 'Americas', south_america: 'Americas',
   south_asia: 'Asia', east_asia: 'Asia', southeast_asia: 'Asia',
   middle_east: 'Middle East',
+  central_asia: 'Asia',
   oceania: 'Oceania',
 };
 
