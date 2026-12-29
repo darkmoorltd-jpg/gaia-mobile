@@ -58,6 +58,7 @@ export default function GlobalIdentityAdmin() {
         supabase.from('country_operational_capabilities_public').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at').order('country_code'),
         request('/identity/country-config/submissions'),
         request('/identity/countries/readiness'),
+        request('/identity/admin/platform-readiness'),
       ]);
       if (capabilities.error) throw new Error('Public jurisdiction capability projection unavailable: ' + capabilities.error.message);
       const caps = capabilities.data || [];
@@ -69,8 +70,13 @@ export default function GlobalIdentityAdmin() {
       ])).sort();
       const merged = codes.map((code: string) => {
         const readinessRow: any = readinessByCode.get(code) || {};
+        const platformRow: any = platformByCode.get(code) || {};
         return {
           country_code: code,
+          platform_status: platformRow.platform_status || 'unavailable',
+          platform_ready: Boolean(platformRow.platform_ready),
+          legal_requirements_status: platformRow.legal_requirements_status || 'not_assessed',
+          provider_integration_status: platformRow.provider_integration_status || 'deferred',
           readiness_status: readinessRow.identity_readiness_status || 'not_configured',
           readiness_reason_code: readinessRow.readiness_reason_code || null,
           approved_policy_count: readinessRow.approved_policy_count || 0,
@@ -108,6 +114,8 @@ export default function GlobalIdentityAdmin() {
   }), [rows, query]);
 
   const statusFor = (r: Jurisdiction) => {
+    if (r.platform_status === 'platform_ready') return { label: 'PLATFORM READY', color: p.neon };
+    if (r.platform_status === 'suspended') return { label: 'SUSPENDED', color: '#ff6b70' };
     const active = r.submissions?.some((s: any) => s.status === 'activated');
     const approved = r.submissions?.some((s: any) => s.status === 'approved');
     const pending = r.submissions?.some((s: any) => s.status === 'pending_review' || s.status === 'submitted');
@@ -236,7 +244,7 @@ export default function GlobalIdentityAdmin() {
               } catch (e: any) { Alert.alert('Jurisdiction detail unavailable', e.message); }
             }} style={styles.row}>
             <View style={styles.code}><Text style={styles.codeText}>{r.country_code}</Text></View>
-            <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Provider integrations verified: {verifiedProviders}/{providers.length || 0}{providers.length === 0 ? ' · none registered' : ''}</Text></View>
+            <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Legal: {(r.legal_requirements_status || 'not_assessed').toUpperCase()} · Providers: {(r.provider_integration_status || 'deferred').toUpperCase()}</Text><Text style={styles.rowMeta}>Provider integrations verified: {verifiedProviders}/{providers.length || 0}{providers.length === 0 ? ' · none registered' : ''}</Text></View>
             {badge(s.label, s.color)}
           </Pressable>;
         })}
