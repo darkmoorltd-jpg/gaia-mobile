@@ -171,10 +171,10 @@ export async function verifyPin(pin: string) {
   return r.ok;
 }
 
-export async function setWalletPin(pin: string) {
+export async function setWalletPin(pin: string, currentPin?: string) {
   const r = await fetch(API + '/wallet/set-pin', {
     method: 'POST', headers: await authHeaders(),
-    body: JSON.stringify({ pin: pin }),
+    body: JSON.stringify({ pin: pin, current_pin: currentPin || '' }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.detail || d.error || 'Set PIN failed');
