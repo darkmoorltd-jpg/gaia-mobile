@@ -21,36 +21,26 @@ export default function SatellitePicker() {
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user) return;
+    if (!user) { setLoading(false); return; }
     setLoading(true);
-    // Try plots first (multi-plot model), fall back to farms (legacy)
-    const [{ data: plots }, { data: farms }] = await Promise.all([
-      supabase.rpc('list_my_plots', {}),
-      supabase.rpc('list_my_farms'),
-    ]);
-    // Normalize plots to the same shape farms use for rendering
-    const plotRows = Array.isArray(plots) ? plots : [];
-    if (plotRows.length > 0) {
-      setFarms(plotRows.map((p: any) => ({
-        id: p.id,                    // plot id
-        farm_id: p.farm_id,
-        name: p.plot_name || 'Plot',
-        crop: p.crop,
-        polygon: p.polygon,
-        area_hectares: p.area_hectares,
-        centroid_lat: p.centroid_lat,
-        centroid_lon: p.centroid_lon,
-        soil_quality_score: p.soil_quality_score,
-        soil_ph: p.soil_ph,
-        soil_texture_class: p.soil_texture_class,
-        is_plot: true,
-      })));
-    } else {
-      setFarms(Array.isArray(farms) ? farms : []);
-    }
-    setLoading(false);
+    try {
+      const [{ data: plotData, error: plotError }, { data: legacyFarms, error: farmError }] = await Promise.all([
+        supabase.rpc('gaia_list_accessible_farm_plots'),
+        supabase.from('farms').select('id,name,crop,polygon,boundary,area_hectares,centroid_lat,centroid_lng,state,lga,community,user_id').eq('user_id', user.id),
+      ]);
+      if (plotError) throw plotError;
+      if (farmError) throw farmError;
+      const plots = (Array.isArray(plotData) ? plotData : []).map((p: any) => ({
+        ...p, id: p.plot_id, name: p.plot_name || p.farm_name || 'Farm plot', is_plot: true,
+      }));
+      const parentIds = new Set(plots.map((p: any) => p.farm_id));
+      const legacy = (legacyFarms || []).filter((f: any) => !parentIds.has(f.id)).map((f: any) => ({ ...f, is_plot: false }));
+      setFarms([...plots, ...legacy]);
+    } catch (e: any) {
+      console.warn('Satellite farm list failed:', e?.message);
+      setFarms([]);
+    } finally { setLoading(false); }
   }, [user]);
-
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try { await load(); } finally { setRefreshing(false); }
@@ -58,18 +48,20 @@ export default function SatellitePicker() {
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const openFarm = (farm: any) => {
-    // Plot model: pass plot id; farm model: pass farm id
-    const param = farm.is_plot ? `plotId=${farm.id}` : `farmId=${farm.id}`;
-    router.push(`/satellite-intelligence?${param}` as any);
-  };
+  const openFarm = (farm: any) => router.push({
+    pathname: '/satellite-intelligence',
+    params: farm.is_plot ? { plotId: farm.id, farmId: farm.farm_id } : { farmId: farm.id },
+  } as any);
 
   const openSoil = (farm: any) => {
     if (farm.is_plot) {
       router.push(`/soilid-plot/${farm.id}` as any);
     }
   };
-  const drawBoundary = (farm: any) => router.push(`/farm-mapping?farmerId=${farm.id}` as any);
+  const drawBoundary = (farm: any) => router.push({
+    pathname: '/farm-mapping',
+    params: { farmerId: farm.farmer_id || user?.id, ...(farm.is_plot ? { plotId: farm.id } : {}) },
+  } as any);
 
   if (loading && farms.length === 0) {
     return <View style={styles.center}><ActivityIndicator size="large" color={palette.neon} /></View>;
