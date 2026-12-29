@@ -29,8 +29,8 @@ function setup() {
 }
 function evaluatePixel(s) {
   const cloudOrShadow = [3, 8, 9, 10, 11].includes(s.SCL);
-  const valid = s.dataMask * (cloudOrShadow ? 0 : 1);
   const value = ${expression[indexType]};
+  const valid = s.dataMask * (!cloudOrShadow && Number.isFinite(value) ? 1 : 0);
   return {
     index: [valid ? value : 0],
     dataMask: [valid]
