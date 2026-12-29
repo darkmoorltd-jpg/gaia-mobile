@@ -123,5 +123,3 @@ revoke all on public.country_operational_capabilities from anon, authenticated;
 grant select on public.country_operational_capabilities to anon, authenticated;
 grant insert, update, delete on public.country_operational_capabilities to authenticated;
 grant all on public.country_operational_capabilities to service_role;
-
-revoke all on function public.is_admin() from public;
