@@ -77,6 +77,12 @@ export default function AdminFarmerOnboarding() {
         </View>
 
         <Text style={styles.section}>APPROVAL WORKSPACES</Text>
+        <Pressable onPress={() => router.push('/admin-farmer-identity' as any)} style={[styles.phaseCard, { borderColor: '#ffb547' }]}>
+          <View style={styles.phaseTop}><Text style={[styles.phaseTag, { color: '#ffb547', borderColor: '#ffb547' }]}>GLOBAL IDENTITY</Text><Text style={styles.phaseArrow}>↗</Text></View>
+          <Text style={styles.phaseTitle}>Country-scoped Phase 1 Review</Text>
+          <Text style={styles.phaseDescription}>Review jurisdiction-configured farmer identity cases, evidence metadata, reviewer recommendations and audit history. Final decisions are enforced by country Admin permissions in the database.</Text>
+          <Text style={styles.openAction}>OPEN IDENTITY REVIEW QUEUE →</Text>
+        </Pressable>
         <Pressable onPress={() => router.push('/admin-farmers' as any)} style={[styles.phaseCard, { borderColor: '#ffb547' }]}>
           <View style={styles.phaseTop}><Text style={[styles.phaseTag, { color: '#ffb547', borderColor: '#ffb547' }]}>PHASE 01</Text><Text style={styles.phaseArrow}>↗</Text></View>
           <Text style={styles.phaseTitle}>Registration & Identity</Text>
