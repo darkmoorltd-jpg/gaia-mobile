@@ -38,11 +38,11 @@ export default function Signup() {
   const detectedCode = useLocale((s) => s.detectedCode);
   const countriesList = useLocale((s) => s.countries);
   const phoneCountryOptions = countriesList
-    .filter((c: any) => Boolean(String(c.phone_prefix || '').replace(/\\D/g, '')))
+    .filter((c: any) => Boolean(String(c.phone_prefix || '').replace(/\D/g, '')))
     .map((c: any) => ({
       iso: c.code,
       name: c.name,
-      dial: '+' + String(c.phone_prefix).replace(/\\D/g, ''),
+      dial: '+' + String(c.phone_prefix).replace(/\D/g, ''),
       flag: countryFlag(c.code),
     }));
   const [country, setCountry] = useState<string>('');
@@ -317,7 +317,7 @@ export default function Signup() {
                 return (
                   <Pressable
                     key={c.code}
-                    onPress={() => { setCountry(c.code); const phoneRegion = countriesList.find((item: any) => item.code === c.code); if (phoneRegion?.phone_prefix) { setPhoneCountryCode('+' + String(phoneRegion.phone_prefix).replace(/\\D/g, '')); setPhoneCountryIso(phoneRegion.code); } setShowPicker(false); }}
+                    onPress={() => { setCountry(c.code); const phoneRegion = countriesList.find((item: any) => item.code === c.code); if (phoneRegion?.phone_prefix) { setPhoneCountryCode('+' + String(phoneRegion.phone_prefix).replace(/\D/g, '')); setPhoneCountryIso(phoneRegion.code); } setShowPicker(false); }}
                     style={[styles.countryRow, on && styles.countryRowOn]}
                   >
                     <Text style={styles.countryRowFlag}>{countryFlag(c.code)}</Text>
