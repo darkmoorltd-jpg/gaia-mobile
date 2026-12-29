@@ -52,6 +52,8 @@ export default function Checkout() {
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [verifiedPhone, setVerifiedPhone] = useState('');
+  const [phoneVerified, setPhoneVerified] = useState(false);
   const [address, setAddress] = useState('');
   const [method, setMethod] = useState<'home' | 'pickup'>('home');
 
@@ -85,13 +87,22 @@ export default function Checkout() {
         try {
           const { data: cfg } = await supabase.from('marketplace_config').select('delivery_fee').eq('id', 1).single();
           if (active && cfg) setDelivFee(Number(cfg.delivery_fee) || 0);
-          const { data: prof } = await supabase.from('user_profiles')
-            .select('first_name,last_name,phone,state').eq('user_id', user.id).maybeSingle();
+          const [{ data: prof }, { data: verifiedContact, error: phoneLookupError }] = await Promise.all([
+            supabase.from('user_profiles').select('first_name,last_name,phone,state').eq('user_id', user.id).maybeSingle(),
+            supabase.from('user_phone_numbers').select('phone_e164').eq('user_id', user.id)
+              .eq('is_primary', true).not('verified_at', 'is', null).maybeSingle(),
+          ]);
           if (active && prof) {
             const n = ((prof.first_name || '') + ' ' + (prof.last_name || '')).trim();
             if (n) setName(n);
             if (prof.phone) setPhone(prof.phone);
             if (prof.state) setAddress(prof.state);
+          }
+          if (active) {
+            const verified = !phoneLookupError && !!verifiedContact?.phone_e164;
+            setPhoneVerified(verified);
+            setVerifiedPhone(verified ? String(verifiedContact.phone_e164) : '');
+            if (verified) setPhone(String(verifiedContact.phone_e164));
           }
         } catch (profileError: any) {
           console.warn('[marketplace] checkout profile/config load deferred:', profileError?.message || profileError);
@@ -115,6 +126,19 @@ export default function Checkout() {
 
   const startPayment = async () => {
     if (!user || paying) return;
+    if (!phoneVerified || !verifiedPhone) {
+      Alert.alert('Phone verification required', 'Verify your primary phone number before placing a marketplace order.', [
+        { text: 'Verify phone', onPress: () => router.push('/(auth)/verify-phone' as any) },
+        { text: 'Cancel', style: 'cancel' },
+      ]);
+      return;
+    }
+    const digits = (value: string) => value.replace(/[^0-9]/g, '');
+    if (digits(phone) !== digits(verifiedPhone)) {
+      Alert.alert('Verified phone required', 'The delivery phone must match your verified primary phone number.');
+      setPhone(verifiedPhone);
+      return;
+    }
     if (!name.trim() || !phone.trim() || (method === 'home' && !address.trim())) {
       Alert.alert('Missing info', method === 'home'
         ? 'Name, phone, and delivery address are required.'
@@ -167,6 +191,11 @@ export default function Checkout() {
   const confirmPay = async () => {
     if (paymentInFlight.current) return;
     if (!user) { Alert.alert('Sign in required', 'Sign in again before paying.'); return; }
+    if (!phoneVerified || !verifiedPhone || phone.replace(/[^0-9]/g, '') !== verifiedPhone.replace(/[^0-9]/g, '')) {
+      Alert.alert('Phone verification required', 'Verify your primary phone and use it as the delivery contact before paying.');
+      setShowPay(false);
+      return;
+    }
     if (!/^[0-9]{4}$/.test(pin)) {
       Alert.alert('Invalid PIN', 'Enter your 4-digit PIN');
       return;
@@ -250,7 +279,15 @@ export default function Checkout() {
 
         <Text style={styles.section}>DELIVERY ADDRESS</Text>
         <TextInput value={name} onChangeText={setName} placeholder="Full name" placeholderTextColor={palette.textDim} style={styles.input} />
-        <TextInput value={phone} onChangeText={setPhone} placeholder="Phone number" keyboardType="phone-pad" placeholderTextColor={palette.textDim} style={styles.input} />
+        <TextInput value={phone} onChangeText={setPhone} editable={!phoneVerified} placeholder="Phone number" keyboardType="phone-pad" placeholderTextColor={palette.textDim} style={styles.input} />
+        {!phoneVerified ? (
+          <Pressable onPress={() => router.push('/(auth)/verify-phone' as any)} style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.warning, marginBottom: 14 }}>
+            <Text style={{ color: palette.warning, fontWeight: '800', fontSize: 12 }}>PHONE NOT VERIFIED · VERIFY BEFORE CHECKOUT</Text>
+            <Text style={{ color: palette.textMuted, fontSize: 11, marginTop: 4 }}>Your account must have a verified primary phone number. This is checked again by the database when an order is created.</Text>
+          </Pressable>
+        ) : (
+          <Text style={{ color: palette.neon, fontSize: 11, marginBottom: 14 }}>✓ Verified primary phone number</Text>
+        )}
         <TextInput value={address} onChangeText={setAddress} placeholder="Delivery address" placeholderTextColor={palette.textDim} style={[styles.input, { height: 80, textAlignVertical: 'top' }]} multiline />
 
         <Text style={styles.section}>DELIVERY METHOD</Text>
@@ -296,7 +333,7 @@ export default function Checkout() {
           <Text style={styles.escrowTxt}>Funds held in escrow. Released to seller only after you confirm delivery.</Text>
         </View>
 
-        <Pressable onPress={startPayment} disabled={paying || busy} style={[styles.cta, (paying || busy) && { opacity: 0.5 }]}>
+        <Pressable onPress={startPayment} disabled={paying || busy || !phoneVerified} style={[styles.cta, (paying || busy || !phoneVerified) && { opacity: 0.5 }]}>
           {paying ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaTxt}>PAY {naira(total)}</Text>}
         </Pressable>
 
