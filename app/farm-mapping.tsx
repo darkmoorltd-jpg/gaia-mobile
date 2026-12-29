@@ -217,7 +217,7 @@ export default function FarmMapping() {
   const user = useAuth((s: any) => s.user);
   // Standalone farmer mapping defaults to the signed-in farmer. Agent workflows
   // continue to pass an explicit farmerId and use their existing save path.
-  const farmerId = farmerId || user?.id || null;
+  const farmerId = params.farmerId || user?.id || null;
   const isOwnFarm = !!user?.id && farmerId === user.id;
   const webViewRef = useRef<any>(null);
   const hasCenteredRef = useRef(false);
