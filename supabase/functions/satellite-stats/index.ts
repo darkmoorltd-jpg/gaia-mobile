@@ -167,6 +167,7 @@ serve(async (req) => {
       aggregation: {
         timeRange: { from: `${fromDay}T00:00:00Z`, to: `${toDay}T23:59:59Z` },
         aggregationInterval: { of: "P5D" },
+        lastIntervalBehavior: "SHORTEN",
         evalscript: evalscriptFor(indexType),
         resx: 10,
         resy: 10,
@@ -176,7 +177,7 @@ serve(async (req) => {
       },
     };
 
-    const statsResponse = await fetch("https://sh.dataspace.copernicus.eu/api/v1/statistics", {
+    const statsResponse = await fetch("https://sh.dataspace.copernicus.eu/statistics/v1", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
