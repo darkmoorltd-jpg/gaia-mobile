@@ -13,6 +13,7 @@ import { useAuth } from '../../src/store/auth';
 import { useLocale, countryFlag } from '../../src/store/locale';
 import { supabase } from '../../src/api/supabase';
 import Dropdown from '../../src/components/Dropdown';
+import { normalizePhoneNumber } from '../../src/utils/phone';
 
 
 const COUNTRY_CODES = [
@@ -236,10 +237,9 @@ export default function Signup() {
   const handleSubmit = async () => {
     if (!country) { setShowPicker(true); return; }
     if (!email || !password) { setError('Email and password are required.'); return; }
-    if (!phone || !/^(0|234)[0-9]{10}$/.test(phone.replace(/\s/g, ''))) {
-      setError('Enter a valid phone number (e.g. 08031234567).');
-      return;
-    }
+    const phoneCountry = COUNTRY_CODES.find((item) => item.iso === country);
+    const normalizedPhone = normalizePhoneNumber(phone, phoneCountryCode, phoneCountry?.iso || country);
+    if (!normalizedPhone.ok) { setError(normalizedPhone.error); return; }
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     if (password !== confirm) { setError('Passwords do not match.'); return; }
     setBusy(true); setError('');
@@ -268,15 +268,8 @@ export default function Signup() {
     // ============================================================
     // Normalize phone (country code + local number → E.164)
     // ============================================================
-    let digits = (phone || '').replace(/[^0-9]/g, '');
-    if (digits.startsWith('0')) digits = digits.slice(1);
-    const finalPhone = phoneCountryCode.replace('+', '') + digits;
-
-    if (finalPhone.length < 10) {
-      setError('Enter a valid phone number (at least 10 digits).');
-      setBusy(false);
-      return;
-    }
+    const finalPhone = normalizedPhone.digits;
+    const phoneE164 = normalizedPhone.e164;
 
     // ============================================================
     // Duplicate phone pre-check (friendly error before hitting DB constraint)
@@ -401,8 +394,9 @@ export default function Signup() {
           </View>
 
           <Text style={styles.label}>PHONE NUMBER *</Text>
+        <Text style={{ fontSize: 11, color: "#64748B", marginBottom: 8 }}>Your phone country may differ from your country of residence.</Text>
         <Dropdown
-          label="COUNTRY CODE"
+          label="PHONE COUNTRY CODE"
           value={phoneCountryCode}
           options={COUNTRY_CODES.map(c => ({
             label: `${c.flag} ${c.name} (${c.dial})`,
@@ -415,7 +409,7 @@ export default function Signup() {
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
-            placeholder={phoneCountryCode === '+234' ? '08031234567' : '8012345678'}
+            placeholder={phoneCountryCode === '+234' ? '08031234567' : 'Enter national number'}
             placeholderTextColor={palette.textDim}
             style={styles.input}
             editable={!busy}
@@ -507,7 +501,7 @@ export default function Signup() {
                 return (
                   <Pressable
                     key={c.code}
-                    onPress={() => { setCountry(c.code); setShowPicker(false); }}
+                    onPress={() => { setCountry(c.code); const phoneRegion = COUNTRY_CODES.find((item) => item.iso === c.code); if (phoneRegion) setPhoneCountryCode(phoneRegion.dial); setShowPicker(false); }}
                     style={[styles.countryRow, on && styles.countryRowOn]}
                   >
                     <Text style={styles.countryRowFlag}>{countryFlag(c.code)}</Text>
