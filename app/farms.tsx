@@ -23,14 +23,26 @@ export default function FarmsList() {
     if (!user) return;
     setBusy(true);
     try {
-      const { data, error } = await supabase
-        .from('farms')
-        .select('*')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setFarms(data || []);
+      const [{ data: plotData, error: plotError }, { data: legacyFarms, error: farmError }] = await Promise.all([
+        supabase.rpc('gaia_list_accessible_farm_plots'),
+        supabase.from('farms').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
+      ]);
+      if (plotError) throw plotError;
+      if (farmError) throw farmError;
+      const plots = Array.isArray(plotData) ? plotData : [];
+      const representedFarmIds = new Set(plots.map((p: any) => p.farm_id));
+      const legacy = (legacyFarms || [])
+        .filter((f: any) => !representedFarmIds.has(f.id))
+        .map((f: any) => ({ ...f, is_legacy_farm: true }));
+      setFarms([
+        ...plots.map((p: any) => ({
+          ...p,
+          id: p.plot_id,
+          name: p.plot_name || p.farm_name || 'Farm plot',
+          is_plot: true,
+        })),
+        ...legacy,
+      ]);
     } catch (e: any) {
       Alert.alert('Error', 'Could not load farms: ' + e.message);
     } finally {
@@ -109,11 +121,14 @@ export default function FarmsList() {
           </View>
         ) : (
           farms.map((farm) => {
-            const ha = getHectares(farm.boundary || []);
+            const ha = Number(farm.area_hectares || getHectares(farm.boundary || []));
             return (
               <Pressable
                 key={farm.id}
-                onPress={() => router.push({ pathname: '/satellite', params: { farmId: farm.id } } as any)}
+                onPress={() => router.push({
+                  pathname: '/satellite-intelligence',
+                  params: farm.is_plot ? { plotId: farm.id, farmId: farm.farm_id } : { farmId: farm.id },
+                } as any)}
                 style={styles.card}
               >
                 <View style={styles.cardIcon}>
@@ -128,9 +143,11 @@ export default function FarmsList() {
                     📍 {farm.community ? farm.community + ', ' : ''}{farm.lga ? farm.lga + ', ' : ''}{farm.state || 'Unknown Location'}
                   </Text>
                 </View>
-                <Pressable onPress={() => deleteFarm(farm.id, farm.name)} style={styles.delBtn}>
-                  <Text style={styles.delBtnTxt}>×</Text>
-                </Pressable>
+                {!farm.is_plot ? (
+                  <Pressable onPress={() => deleteFarm(farm.id, farm.name)} style={styles.delBtn}>
+                    <Text style={styles.delBtnTxt}>×</Text>
+                  </Pressable>
+                ) : null}
               </Pressable>
             );
           })
