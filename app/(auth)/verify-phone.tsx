@@ -63,7 +63,14 @@ export default function VerifyPhoneScreen() {
         delivery_failed: 'The message could not be delivered. You can switch channels and try again.',
         resend_cooldown: 'Please wait before requesting another code.',
         rate_limited: 'Too many verification attempts. Try again later.',
+        user_rate_limited: 'This account has requested too many codes. Try again later.',
+        phone_rate_limited: 'Too many codes have been requested for this number. Try again later.',
+        phone_already_claimed: 'This number is already linked to another GAIA account.',
+        verification_in_progress: 'A verification request is still being processed. Wait briefly and try again.',
       };
+      if (Number(data?.retry_after_seconds) > 0) {
+        setCooldown(Math.min(3600, Number(data.retry_after_seconds)));
+      }
       setError(friendly[reason] || reason.replaceAll('_', ' '));
       setSending(false);
       return;
@@ -152,6 +159,8 @@ export default function VerifyPhoneScreen() {
         code_expired: 'This code has expired. Request a new one.',
         phone_already_claimed: 'This number is already linked to another GAIA account.',
         challenge_not_pending: 'This code can no longer be used. Request a new one.',
+        too_many_attempts: 'Too many incorrect codes. Request a new verification code.',
+        verification_state_error: 'Verification is still processing. Wait briefly, then retry.',
       };
       setError(friendly[reason] || reason.replaceAll('_', ' '));
       setSending(false);
