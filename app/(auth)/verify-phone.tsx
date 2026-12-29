@@ -46,7 +46,7 @@ export default function VerifyPhoneScreen() {
     let active = true;
     (async () => {
       if (mode === 'signin') {
-        if (!/^\\+[1-9][0-9]{6,14}$/.test(phone)) {
+        if (!/^\+[1-9][0-9]{6,14}$/.test(phone)) {
           setError('The phone number is invalid. Return to login and enter it in international format.');
         } else {
           setNotice('Enter the 6-digit code sent to your phone.');
@@ -62,7 +62,7 @@ export default function VerifyPhoneScreen() {
         return;
       }
       const target = String(user.user_metadata?.phone_e164 || user.phone || '');
-      if (!/^\\+[1-9][0-9]{6,14}$/.test(target)) {
+      if (!/^\+[1-9][0-9]{6,14}$/.test(target)) {
         setError('No valid pending phone number was found on this account. Return to signup or update your phone details.');
         setBusy(false);
         return;
@@ -99,7 +99,7 @@ export default function VerifyPhoneScreen() {
   }, [cooldown]);
 
   const verify = async () => {
-    const token = code.replace(/\\D/g, '').slice(0, 6);
+    const token = code.replace(/\D/g, '').slice(0, 6);
     if (token.length !== 6) { setError('Enter the complete 6-digit code.'); return; }
     setSending(true); setError(''); setNotice('');
     const { data, error: verifyError } = await supabase.auth.verifyOtp({
@@ -178,7 +178,7 @@ export default function VerifyPhoneScreen() {
         </Text>
         {!recovered ? (
           <>
-            <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\\D/g, '').slice(0, 6))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={6} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
+            <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={6} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
             <Pressable style={styles.button} onPress={verify} disabled={busy || sending}>
               {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY CODE</Text>}
             </Pressable>
