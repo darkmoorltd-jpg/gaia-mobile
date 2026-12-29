@@ -11,6 +11,7 @@ export interface CountryInfo {
   phone_prefix: string | null;
   currency: string | null;
   currency_symbol: string | null;
+  currency_codes: string[];
   languages: string[];
   default_language: string;
   payment_provider: 'paystack' | 'flutterwave' | 'stripe' | null;
@@ -49,7 +50,7 @@ export const useLocale = create<LocaleState>((set, get) => ({
       try {
         const { data, error } = await supabase
           .from('countries')
-          .select('code,name,region,phone_prefix,currency,currency_symbol,languages,default_language,payment_provider')
+          .select('code,name,region,phone_prefix,currency,currency_symbol,currency_codes,languages,default_language,payment_provider,iso_alpha3,iso_numeric,m49_code,continent,subregion,jurisdiction_class')
           .eq('enabled', true)
           .order('launch_order');
         if (!error && data) set({ countries: data as any });
