@@ -17,10 +17,7 @@ SECURITY DEFINER
 SET search_path = pg_catalog, public
 AS $$
 DECLARE
-  v_role text := coalesce(
-    nullif(current_setting('request.jwt.claim.role', true), ''),
-    nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'
-  );
+  v_role text := current_setting('request.jwt.claim.role', true);
   v_country_code text;
   v_currency text;
   v_verified_phone text;
