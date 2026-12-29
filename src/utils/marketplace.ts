@@ -121,16 +121,40 @@ export const UNITS = [
   'per piece', 'per 100kg',
 ];
 
+/**
+ * Mirrors the database seller_can_sell() contract used by
+ * create_marketplace_listing(): an approved seller verification AND a
+ * currently active, unexpired seller subscription are both required.
+ *
+ * Farmer verification is a separate identity/farm workflow and must not be
+ * treated as seller approval. The database RPC remains authoritative.
+ */
 export async function isVerifiedSeller(userId: string): Promise<boolean> {
+  if (!userId) return false;
   try {
-    const { data } = await supabase
-      .from('farmer_verifications')
-      .select('status')
-      .eq('user_id', userId)
-      .eq('status', 'approved')
-      .maybeSingle();
-    return !!data;
-  } catch { return false; }
+    const now = new Date().toISOString();
+    const [verification, subscription] = await Promise.all([
+      supabase
+        .from('seller_verifications')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('status', 'approved')
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from('seller_subscriptions')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('status', 'active')
+        .gt('period_end', now)
+        .limit(1)
+        .maybeSingle(),
+    ]);
+    if (verification.error || subscription.error) return false;
+    return !!verification.data && !!subscription.data;
+  } catch {
+    return false;
+  }
 }
 
 export async function fetchListings(category?: string): Promise<Listing[]> {
