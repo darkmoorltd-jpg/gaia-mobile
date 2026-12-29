@@ -56,14 +56,10 @@ export default function AdminIdentityReview() {
   }, [token, country, request]);
 
   const loadAssignments = useCallback(async () => {
-    try {
-      const payload = await request('/identity/admin/assignments');
-      setAssignmentRows(payload.assignments || []);
-    } catch (e: any) {
-      setAssignmentRows([]);
-      Alert.alert('Assignment management unavailable', e.message);
-    }
-  }, [request]);
+    // Deliberately read-only until the server-side platform-admin assignment
+    // grant/revoke endpoints and immutable assignment audit are deployed.
+    setAssignmentRows([]);
+  }, []);
 
   useEffect(() => {
     let active = true;
