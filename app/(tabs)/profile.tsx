@@ -738,8 +738,15 @@ export default function Profile() {
           const identityRejected = registrationStatus.includes('reject');
           const identityPending = ['pending', 'submitted', 'under_review', 'review'].some(s => registrationStatus.includes(s));
           const identityColor = identityVerified ? palette.neon : identityRejected ? palette.danger : palette.warning;
-          const identityLabel = identityVerified ? 'VERIFIED' : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
+          const identityLabel = identityVerified
+            ? (identityRejected ? 'VERIFIED · UPDATE REJECTED' : identityPending ? 'VERIFIED · UPDATE PENDING' : 'VERIFIED')
+            : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
           const documents = Array.isArray(identity.documents) ? identity.documents : [];
+          const registrationFields = identity.configuration_snapshot?.registration_form?.fields || [];
+          const safeFields = Array.isArray(registrationFields) ? registrationFields.filter((field: any) => {
+            const key = String(field?.key || '').toLowerCase();
+            return key && !/(^|_)(nin|bvn|ssn|passport|tax|document|identity_number|id_number|credential|secret|password)(_|$)/i.test(key);
+          }) : [];
           return (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>PHASE 1 · FARMER IDENTITY REGISTRATION</Text>
@@ -749,15 +756,23 @@ export default function Profile() {
               </View>
               {identityVerified ? (
                 <>
-                  <Row styles={styles} label="Full name" value={pickIdentity('full_name','legal_name','name')} />
-                  <Row styles={styles} label="Date of birth" value={pickIdentity('date_of_birth','dob','birth_date')} />
-                  <Row styles={styles} label="Gender" value={pickIdentity('gender','sex')} />
-                  <Row styles={styles} label="Nationality" value={pickIdentity('nationality','country','nationality_country')} />
-                  <Row styles={styles} label="Country code" value={identity.nationality_country_code || '—'} />
-                  <Row styles={styles} label="Phone" value={pickIdentity('phone','phone_number','mobile_number')} />
-                  <Row styles={styles} label="Address" value={pickIdentity('address','street_address','residential_address')} />
-                  <Row styles={styles} label="Region / State" value={pickIdentity('state','region','province','administrative_area')} />
-                  <Row styles={styles} label="District / LGA" value={pickIdentity('lga','district','county','local_administrative_area')} />
+                  {safeFields.length ? safeFields.map((field: any) => {
+                    const value = approvedPayload[field.key];
+                    if (value === undefined || value === null || String(value).trim() === '') return null;
+                    return <Row key={String(field.key)} styles={styles} label={String(field.label || field.key).toUpperCase()} value={Array.isArray(value) ? value.join(', ') : String(value)} />;
+                  }) : (
+                    <>
+                      <Row styles={styles} label="Full name" value={pickIdentity('full_name','legal_name','name')} />
+                      <Row styles={styles} label="Date of birth" value={pickIdentity('date_of_birth','dob','birth_date')} />
+                      <Row styles={styles} label="Gender" value={pickIdentity('gender','sex')} />
+                      <Row styles={styles} label="Nationality" value={pickIdentity('nationality','country','nationality_country')} />
+                      <Row styles={styles} label="Phone" value={pickIdentity('phone','phone_number','mobile_number')} />
+                      <Row styles={styles} label="Address" value={pickIdentity('address','street_address','residential_address')} />
+                      <Row styles={styles} label="Region / State" value={pickIdentity('state','region','province','administrative_area')} />
+                      <Row styles={styles} label="District / LGA" value={pickIdentity('lga','district','county','local_administrative_area')} />
+                    </>
+                  )}
+                  <Row styles={styles} label="Nationality code" value={identity.nationality_country_code || '—'} />
                   <Row styles={styles} label="Approved" value={fmtDate(identity.decision_at)} />
                   <Text style={[styles.hint, { marginTop: 8 }]}>These details come from your latest approved Phase 1 registration. Your editable profile information does not change this approved identity record.</Text>
                   {documents.length ? (
