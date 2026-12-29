@@ -269,6 +269,15 @@ export default function SatelliteIntelligence() {
         >
           <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>EDIT FARM BOUNDARY</Text>
         </Pressable>
+        <Pressable
+          onPress={() => router.push({
+            pathname: '/eudr-screening',
+            params: { farmId: resolvedFarmId || farm.id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}), farmName: farm.name },
+          } as any)}
+          style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 8, borderWidth: 1, borderColor: '#ffb300', backgroundColor: '#ffb30015' }}
+        >
+          <Text style={{ color: '#ffb300', fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>EUDR DEFORESTATION CHECK</Text>
+        </Pressable>
       </View>
 
       <ScrollView
