@@ -215,6 +215,10 @@ export default function FarmMapping() {
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const user = useAuth((s: any) => s.user);
+  // Standalone farmer mapping defaults to the signed-in farmer. Agent workflows
+  // continue to pass an explicit farmerId and use their existing save path.
+  const farmerId = farmerId || user?.id || null;
+  const isOwnFarm = !!user?.id && farmerId === user.id;
   const webViewRef = useRef<any>(null);
   const hasCenteredRef = useRef(false);
   const [mapReady, setMapReady] = useState(false);
@@ -293,25 +297,25 @@ export default function FarmMapping() {
   // ─── Farmer card + saved boundary + draft ───
   useEffect(() => {
     (async () => {
-      if (!params.farmerId) { setLoading(false); return; }
+      if (!farmerId) { setLoading(false); return; }
       try {
-        const { data } = await supabase.rpc('get_farmer_card', { p_farmer_id: params.farmerId });
+        const { data } = await supabase.rpc('get_farmer_card', { p_farmer_id: farmerId });
         if (data) setFarmerCard(data);
       } catch {}
       try {
-        const { data } = await supabase.rpc('get_farm_polygon', { p_farmer_id: params.farmerId });
+        const { data } = await supabase.rpc('get_farm_polygon', { p_farmer_id: farmerId });
         if (data?.geojson) {
           const parsed = parseBoundary(data.geojson);
           if (parsed.length > 0) { setPoints(parsed); setSavedSignature(JSON.stringify(parsed)); }
         }
       } catch {}
       try {
-        const raw = await AsyncStorage.getItem(DRAFT_KEY(params.farmerId));
+        const raw = await AsyncStorage.getItem(DRAFT_KEY(farmerId));
         if (raw) {
           const draft = parseBoundary(raw);
           if (draft.length > 0) {
             Alert.alert('Restore draft?', `${draft.length} points from earlier.`, [
-              { text: 'Discard', style: 'destructive', onPress: () => AsyncStorage.removeItem(DRAFT_KEY(params.farmerId!)) },
+              { text: 'Discard', style: 'destructive', onPress: () => AsyncStorage.removeItem(DRAFT_KEY(farmerId!)) },
               { text: 'Restore', onPress: () => setPoints(draft) },
             ]);
           }
@@ -319,7 +323,7 @@ export default function FarmMapping() {
       } catch {}
       setLoading(false);
     })();
-  }, [params.farmerId]);
+  }, [farmerId]);
 
   // ─── GPS watch ───
   useEffect(() => {
@@ -361,12 +365,12 @@ export default function FarmMapping() {
 
   // ─── Draft autosave ───
   useEffect(() => {
-    if (!params.farmerId || points.length === 0) return;
+    if (!farmerId || points.length === 0) return;
     const t = setTimeout(() => {
-      AsyncStorage.setItem(DRAFT_KEY(params.farmerId!), JSON.stringify(points)).catch(() => {});
+      AsyncStorage.setItem(DRAFT_KEY(farmerId!), JSON.stringify(points)).catch(() => {});
     }, 1000);
     return () => clearTimeout(t);
-  }, [points, params.farmerId]);
+  }, [points, farmerId]);
 
   // ─── Sync state → WebView ───
   const syncMap = useCallback((opts?: { recenter?: boolean; zoomDelta?: number }) => {
@@ -467,7 +471,7 @@ export default function FarmMapping() {
       { text: 'Cancel', style: 'cancel' },
       { text: 'Clear', style: 'destructive', onPress: () => {
         setPoints([]); setRedoStack([]);
-        if (params.farmerId) AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
+        if (farmerId) AsyncStorage.removeItem(DRAFT_KEY(farmerId));
       }},
     ]);
   };
@@ -480,25 +484,25 @@ export default function FarmMapping() {
   };
 
   const saveDraft = async () => {
-    if (!params.farmerId) return;
-    await AsyncStorage.setItem(DRAFT_KEY(params.farmerId), JSON.stringify(points));
+    if (!farmerId) return;
+    await AsyncStorage.setItem(DRAFT_KEY(farmerId), JSON.stringify(points));
     Alert.alert('Draft saved');
   };
 
   const checkOverlap = async (poly: P[]) => {
-    if (poly.length < 3 || !params.farmerId) return;
+    if (poly.length < 3 || !farmerId) return;
     try {
       const geojson = toGeoJSON(poly);
       if (!geojson) return;
-      const { data } = await supabase.rpc('check_polygon_overlap', { p_farmer_id: params.farmerId, p_polygon: geojson });
+      const { data } = await supabase.rpc('check_polygon_overlap', { p_farmer_id: farmerId, p_polygon: geojson });
       setOverlap(data);
     } catch { setOverlap(null); }
   };
 
   const loadVersions = async () => {
-    if (!params.farmerId) return;
+    if (!farmerId) return;
     try {
-      const { data } = await supabase.rpc('get_farm_polygon_versions', { p_farmer_id: params.farmerId });
+      const { data } = await supabase.rpc('get_farm_polygon_versions', { p_farmer_id: farmerId });
       if (Array.isArray(data)) setVersions(data);
     } catch {}
   };
@@ -525,7 +529,7 @@ export default function FarmMapping() {
   };
 
   const doSave = async () => {
-    if (!params.farmerId) return;
+    if (!farmerId) return;
     setSaving(true); setSyncStatus('syncing');
     try {
       const geojson = toGeoJSON(points);
@@ -536,7 +540,7 @@ export default function FarmMapping() {
         const { error } = await supabase.rpc('save_farm_plot', {
           p_plot_id: plotId,
           p_farm_id: null,  // auto-linked below via farmer_id lookup
-          p_farmer_id: params.farmerId,
+          p_farmer_id: farmerId,
           p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
           p_crop: null,
           p_polygon: geojson,
@@ -553,7 +557,7 @@ export default function FarmMapping() {
           await enqueueRpc('save_farm_plot', {
             p_plot_id: plotId,
             p_farm_id: null,
-            p_farmer_id: params.farmerId,
+            p_farmer_id: farmerId,
             p_plot_name: plotName.trim() || `Plot ${new Date().toLocaleDateString()}`,
             p_crop: null,
             p_polygon: geojson,
@@ -563,7 +567,7 @@ export default function FarmMapping() {
             p_perimeter: perimeter,
             p_vertices: points.length,
           });
-          await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
+          await AsyncStorage.removeItem(DRAFT_KEY(farmerId));
           setVerifyOpen(false); setSyncStatus('pending');
           Alert.alert('Saved offline', 'Will sync when online.');
           router.back();
@@ -571,7 +575,7 @@ export default function FarmMapping() {
         }
         throw e;
       }
-      await AsyncStorage.removeItem(DRAFT_KEY(params.farmerId));
+      await AsyncStorage.removeItem(DRAFT_KEY(farmerId));
       setSavedSignature(JSON.stringify(points));
       setVerifyOpen(false); setSyncStatus('live');
       Alert.alert('Saved ✅', `${area.toFixed(2)} ha · ${perimeter.toFixed(0)} m · ${points.length} vertices`,
@@ -597,8 +601,8 @@ export default function FarmMapping() {
   if (loading) return <View style={styles.center}><ActivityIndicator color={palette.neon} size="large" /></View>;
 
   const report = verifyOpen ? buildReport() : null;
-  const farmName = farmerCard?.unique_farmer_id ? `Farm ${farmerCard.unique_farmer_id.slice(-6)}` : 'Farm Boundary';
-  const farmerName = farmerCard?.full_name || 'Farmer';
+  const farmName = isOwnFarm ? 'My Farm Boundary' : (farmerCard?.unique_farmer_id ? `Farm ${farmerCard.unique_farmer_id.slice(-6)}` : 'Farm Boundary');
+  const farmerName = isOwnFarm ? 'My Farm' : (farmerCard?.full_name || 'Farmer');
 
   return (
     <View style={styles.container}>
