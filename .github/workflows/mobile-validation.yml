@@ -69,6 +69,8 @@ jobs:
         run: npm run test:voice-route
       - name: Video capture controller tests
         run: npm run test:video-capture
+      - name: Visual grounding projection tests
+        run: npm run test:visual-grounding
       - name: Farm spatial intelligence tests
         run: npm run test:spatial-intelligence
       - name: Temporal farm twin intelligence tests
