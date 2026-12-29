@@ -61,3 +61,10 @@ test('Voice route uses a static native import and cannot remain on a dynamic-imp
   assert.ok(!/\bimport\s*\(\s*['\"]/.test(route), 'Route must not use a dynamic module import');
   assert.ok(voiceScreen.includes('export default VoiceWrapped'));
 });
+
+test('Optional ONNX VAD loads after Voice mounts and cannot block screen startup', () => {
+  assert.match(voiceScreen, /import type \{ StreamingOnnxVad \} from ['"]src\/utils\/streamingOnnxVad['"]/);
+  assert.match(voiceScreen, /await import\(['"]src\/utils\/streamingOnnxVad['"]\)/);
+  assert.match(voiceScreen, /model unavailable; adaptive VAD fallback active/);
+  assert.doesNotMatch(voiceScreen, /^import \{ StreamingOnnxVad \} from ['"]src\/utils\/streamingOnnxVad['"]/m);
+});
