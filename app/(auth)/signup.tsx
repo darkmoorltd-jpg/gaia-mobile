@@ -272,19 +272,6 @@ export default function Signup() {
     const phoneE164 = normalizedPhone.e164;
 
     // ============================================================
-    // Duplicate phone pre-check (friendly error before hitting DB constraint)
-    // ============================================================
-    try {
-      const dupCheck = await supabase.rpc('find_email_by_identifier', { p_identifier: finalPhone });
-      if (dupCheck.data) {
-        setError('This phone number is already registered. Please log in instead, or use a different number.');
-        setBusy(false);
-        return;
-      }
-    } catch (e) {
-      console.warn('[signup] phone pre-check failed (continuing):', e);
-    }
-
     // Sign up with country stored in user_metadata (survives email-confirm flow)
     const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
