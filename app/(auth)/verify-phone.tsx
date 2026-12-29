@@ -19,6 +19,9 @@ export default function VerifyPhoneScreen() {
   const [cooldown, setCooldown] = useState(RESEND_SECONDS);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [recovered, setRecovered] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const started = useRef(false);
 
   const styles = useMemo(() => StyleSheet.create({
@@ -78,6 +81,7 @@ export default function VerifyPhoneScreen() {
       const { error: sendError } = await supabase.auth.updateUser({ phone: target });
       if (!active) return;
       if (sendError) {
+        setCooldown(0);
         setError(sendError.message + ' Confirm that Phone Auth, phone confirmations, and an SMS provider are enabled in Supabase.');
       } else {
         setNotice('A 6-digit verification code has been sent by SMS.');
@@ -121,6 +125,32 @@ export default function VerifyPhoneScreen() {
       await useAuth.getState().refreshScans();
       await useAuth.getState().refreshRole();
     }
+    if (mode === 'signin') {
+      setRecovered(true);
+      setNotice('Your account has been recovered through verified phone ownership.');
+    } else {
+      router.replace('/(tabs)' as any);
+    }
+    setSending(false);
+  };
+
+  const saveNewPassword = async () => {
+    if (newPassword.length < 8) {
+      setError('Use at least 8 characters for your new password.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setError('The passwords do not match.');
+      return;
+    }
+    setSending(true);
+    setError('');
+    const { error: passwordError } = await supabase.auth.updateUser({ password: newPassword });
+    if (passwordError) {
+      setError(passwordError.message);
+      setSending(false);
+      return;
+    }
     router.replace('/(tabs)' as any);
     setSending(false);
   };
@@ -140,18 +170,35 @@ export default function VerifyPhoneScreen() {
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.card}>
         <Text style={styles.brand}>DARKMOORAI · GAIA</Text>
-        <Text style={styles.title}>{mode === 'signin' ? 'Sign in with your phone' : 'Verify your phone'}</Text>
-        <Text style={styles.body}>Enter the 6-digit code sent to <Text style={styles.phone}>{phone || 'your registered number'}</Text>. Your number is not trusted by GAIA until Supabase confirms ownership.</Text>
-        <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\\D/g, '').slice(0, 6))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={6} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
-        <Pressable style={styles.button} onPress={verify} disabled={busy || sending}>
-          {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY CODE</Text>}
-        </Pressable>
+        <Text style={styles.title}>{recovered ? 'Account recovered' : mode === 'signin' ? 'Sign in with your phone' : 'Verify your phone'}</Text>
+        <Text style={styles.body}>
+          {recovered
+            ? 'Your phone number is verified and you are signed in. You can set a new password now or continue without changing it.'
+            : <>Enter the 6-digit code sent to <Text style={styles.phone}>{phone || 'your registered number'}</Text>. Your number is not trusted by GAIA until Supabase confirms ownership.</>}
+        </Text>
+        {!recovered ? (
+          <>
+            <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\\D/g, '').slice(0, 6))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={6} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
+            <Pressable style={styles.button} onPress={verify} disabled={busy || sending}>
+              {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY CODE</Text>}
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <TextInput value={newPassword} onChangeText={setNewPassword} secureTextEntry placeholder="New password (8+ characters)" placeholderTextColor={palette.textDim} style={[styles.input, { fontSize: 16, letterSpacing: 0, textAlign: 'left', marginBottom: 12 }]} editable={!sending} />
+            <TextInput value={confirmPassword} onChangeText={setConfirmPassword} secureTextEntry placeholder="Confirm new password" placeholderTextColor={palette.textDim} style={[styles.input, { fontSize: 16, letterSpacing: 0, textAlign: 'left' }]} editable={!sending} />
+            <Pressable style={styles.button} onPress={saveNewPassword} disabled={sending}>
+              {sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>SET NEW PASSWORD</Text>}
+            </Pressable>
+            <Pressable onPress={() => router.replace('/(tabs)' as any)}><Text style={styles.secondary}>CONTINUE WITHOUT CHANGING PASSWORD</Text></Pressable>
+          </>
+        )}
         {!!error && <Text style={styles.error}>{error}</Text>}
         {!!notice && <Text style={styles.notice}>{notice}</Text>}
-        <Pressable onPress={resend} disabled={busy || sending || cooldown > 0}>
+        {!recovered && <Pressable onPress={resend} disabled={busy || sending || cooldown > 0}>
           <Text style={[styles.secondary, (busy || sending || cooldown > 0) && { color: palette.textDim }]}>{cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend verification code'}</Text>
-        </Pressable>
-        <Pressable onPress={() => router.back()}><Text style={styles.muted}>Back</Text></Pressable>
+        </Pressable>}
+        {!recovered && <Pressable onPress={() => router.back()}><Text style={styles.muted}>Back</Text></Pressable>}
       </View>
     </KeyboardAvoidingView>
   );
