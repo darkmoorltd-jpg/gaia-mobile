@@ -13,6 +13,7 @@ import { supabase } from '../src/api/supabase';
 import { NIGERIA_STATES, lgasForState } from '../src/data/nigeria_locations';
 import { walletMe, hasWalletPin } from '../src/utils/wallet';
 
+const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const PAYSTACK_PUBLIC = 'pk_live_3af5d245e74f86f0517d214b6872f4ac8236e057';
 const FEE_KOBO = 200000;
 const FEE_NAIRA = 2000;
@@ -79,9 +80,13 @@ export default function Verification() {
   const [sex, setSex] = useState('');
   const [bvn, setBvn] = useState('');
   const [nin, setNin] = useState('');
+  const [ninVerified, setNinVerified] = useState(false);
+  const [verifyingNin, setVerifyingNin] = useState(false);
   const [idType, setIdType] = useState('National ID Card');
   const [idNumber, setIdNumber] = useState('');
+  const [portraitImage, setPortraitImage] = useState<string | null>(null);
   const [idImage, setIdImage] = useState<string | null>(null);
+  const [ndpaConsent, setNdpaConsent] = useState(false);
   const [selfie, setSelfie] = useState<string | null>(null);
 
   // Farm
@@ -162,6 +167,34 @@ export default function Verification() {
     return data?.signedUrl || '';
   };
 
+  const verifyNIN = async () => {
+    const cleanNin = nin.replace(/\\D/g, '');
+    if (!/^\\d{11}$/.test(cleanNin)) return Alert.alert('Invalid NIN', 'NIN must contain exactly 11 digits.');
+    setVerifyingNin(true);
+    try {
+      const session = await supabase.auth.getSession();
+      const token = session.data.session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const response = await fetch(API_BASE + '/verify-nin', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ nin: cleanNin }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.detail || result.error || 'NIN verification failed.');
+      if (!result.verified || !result.full_name) throw new Error(result.detail || result.message || 'NIN could not be verified.');
+      setFullName(result.full_name);
+      if (result.date_of_birth) setDob(String(result.date_of_birth).slice(0, 10));
+      if (result.gender) {
+        const gender = String(result.gender).toLowerCase();
+        if (gender.startsWith('m')) setSex('Male');
+        else if (gender.startsWith('f')) setSex('Female');
+      }
+      setNinVerified(true);
+      Alert.alert('NIN verified', 'The returned identity details have been populated.');
+    } catch (error: any) { Alert.alert('NIN verification failed', error.message || 'Please retry.'); }
+    finally { setVerifyingNin(false); }
+  };
+
   const validateStep1 = (): string | null => {
     if (!fullName.trim()) return 'Full name required';
     if (!phone.trim() || phone.replace(/\D/g, '').length < 10) return 'Valid phone required';
@@ -169,8 +202,10 @@ export default function Verification() {
     if (!lga) return 'LGA required';
     if (nin && nin.replace(/\D/g, '').length !== 11) return 'NIN must be 11 digits';
     if (bvn && bvn.replace(/\D/g, '').length !== 11) return 'BVN must be 11 digits';
-    if (!idImage) return 'ID photo required';
-    if (!selfie) return 'Selfie required';
+    if (!portraitImage) return 'Farmer portrait required';
+    if (!idImage) return 'Government ID photo required';
+    if (!selfie) return 'Selfie with ID required';
+    if (!ndpaConsent) return 'NDPA consent is required';
     return null;
   };
 
@@ -209,6 +244,7 @@ export default function Verification() {
   const submitVerification = async (method: 'wallet' | 'card', ref: string | null) => {
     setBusy(true);
     try {
+      const portraitUrl = await uploadPhoto(portraitImage!, 'portrait');
       const idUrl = await uploadPhoto(idImage!, 'id');
       const selfieUrl = await uploadPhoto(selfie!, 'selfie');
       const assetUrl = await uploadPhoto(assetPhoto!, 'asset');
@@ -224,9 +260,12 @@ export default function Verification() {
         date_of_birth: dob || null,
         sex: sex || null,
         bvn: bvn || null,
-        nin: nin || null,
+        nin: nin.replace(/\\D/g, ''),
+        nin_verified: ninVerified,
+        ndpa_consent: ndpaConsent,
         id_type: idType,
         id_number: idNumber || null,
+        farmer_portrait_url: portraitUrl,
         id_image_url: idUrl,
         selfie_url: selfieUrl,
         gps_lat: gpsLat,
@@ -400,7 +439,7 @@ export default function Verification() {
             </ScrollView>
             <Text style={styles.label}>ID NUMBER</Text>
             <TextInput value={idNumber} onChangeText={setIdNumber} style={styles.input} placeholderTextColor={palette.textDim} />
-            <Text style={styles.label}>ID PHOTO *</Text>
+            <Text style={styles.section}>PHOTOS & DOCUMENTS</Text>\n            <Text style={styles.label}>FARMER PORTRAIT *</Text>\n            <Pressable onPress={() => pickImage(setPortraitImage)} style={styles.photoBtn}>\n              {portraitImage ? <Image source={{ uri: portraitImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE / UPLOAD FARMER PORTRAIT</Text>}\n            </Pressable>\n            <Text style={styles.label}>GOVERNMENT ID PHOTO *</Text>
             <Pressable onPress={() => pickImage(setIdImage)} style={styles.photoBtn}>
               {idImage ? <Image source={{ uri: idImage }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE ID PHOTO</Text>}
             </Pressable>
@@ -409,7 +448,7 @@ export default function Verification() {
               {selfie ? <Image source={{ uri: selfie }} style={styles.photo} /> : <Text style={styles.photoTxt}>📸 TAKE SELFIE</Text>}
             </Pressable>
 
-            <Pressable onPress={next} style={styles.cta}>
+            <View style={{ marginTop: 16, marginBottom: 18, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.surface }}>\n              <Text style={[styles.label, { marginTop: 0 }]}>NDPA 2023 CONSENT *</Text>\n              <Pressable onPress={() => setNdpaConsent(v => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>\n                <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: ndpaConsent ? palette.neon : palette.textMuted, backgroundColor: ndpaConsent ? palette.neon : 'transparent', alignItems: 'center', justifyContent: 'center' }}>\n                  {ndpaConsent ? <Text style={{ color: '#000', fontWeight: '900' }}>✓</Text> : null}\n                </View>\n                <Text style={{ flex: 1, color: palette.text, fontSize: 12, lineHeight: 18 }}>I consent to GAIA collecting and processing my identity, contact, banking (if provided), and farm information for farmer registration and verification, in accordance with the NDPA 2023 and the stated purposes.</Text>\n              </Pressable>\n            </View>\n            <Pressable onPress={next} style={styles.cta}>
               <Text style={styles.ctaTxt}>NEXT: FARM DETAILS</Text>
             </Pressable>
           </>
