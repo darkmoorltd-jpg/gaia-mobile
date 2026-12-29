@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView,
-  StyleSheet, Text, TextInput, View,
+  StyleSheet, Text, TextInput, View, useRef,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
@@ -53,6 +53,7 @@ export default function SatelliteObservationsScreen() {
   const [appliedTo, setAppliedTo] = useState(today);
   const [appliedIndex, setAppliedIndex] = useState('ALL');
   const [error, setError] = useState('');
+  const fetchPageRef = useRef<((nextOffset: number, append: boolean) => Promise<void>) | null>(null);
 
   const fetchPage = useCallback(async (nextOffset: number, append: boolean) => {
     if (!farmId) { setError('A farm identifier is required. Open this screen from a farm satellite page.'); return; }
@@ -87,6 +88,7 @@ export default function SatelliteObservationsScreen() {
       setLoading(false); setLoadingMore(false); setRefreshing(false);
     }
   }, [farmId, plotId, from, to, index]);
+  fetchPageRef.current = fetchPage;
 
   const applyFilters = () => {
     if (!validDate(from) || !validDate(to) || from > to) {
@@ -98,7 +100,7 @@ export default function SatelliteObservationsScreen() {
   };
   const loadMore = () => { if (!loadingMore && hasMore) fetchPage(offset, true); };
   const refresh = () => { setRefreshing(true); setOffset(0); fetchPage(0, false); };
-  useFocusEffect(useCallback(() => { setOffset(0); fetchPage(0, false); }, [farmId, plotId]));
+  useFocusEffect(useCallback(() => { setOffset(0); void fetchPageRef.current?.(0, false); }, [farmId, plotId]));
 
   const stats = useMemo(() => {
     // Never average unlike spectral indices together: NDWI, NDMI and vegetation
