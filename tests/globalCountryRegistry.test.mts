@@ -17,7 +17,9 @@ test('country identity metadata uses stable ISO formats', () => {
     assert.match(country.m49_code, /^\d{3}$/);
     assert.ok(['sovereign_state', 'dependent_territory', 'international_area', 'unclassified'].includes(country.jurisdiction_class));
     if (country.phone_prefix !== null) assert.match(country.phone_prefix, /^\+?\d{1,4}$/);
+    for (const currency of country.currency_codes) assert.match(currency, /^[A-Z]{3}$/);
     if (country.currency !== null) assert.match(country.currency, /^[A-Z]{3}$/);
+    if (country.currency_codes.length > 1) assert.equal(country.currency, null);
   }
 });
 
