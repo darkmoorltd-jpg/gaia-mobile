@@ -124,20 +124,19 @@ export default function Login() {
     setBusy(true); setError('');
     let identifier = email.trim();
 
-    // Resolve phone login without assuming every user has a Nigerian number.
-    // Explicit international input is matched as entered; national input uses
-    // the selected country registry's calling prefix.
+    // Phone sign-in is OTP-based. Never resolve a phone number to an email
+    // through a public profile query or expose account email addresses.
     if (identifier && !identifier.includes('@')) {
       try {
         const raw = identifier.trim();
-        const isInternational = raw.startsWith('+') || raw.startsWith('00');
-        let phoneDigits = '';
-        if (isInternational) {
-          phoneDigits = raw.replace(/[^0-9]/g, '');
-          if (raw.startsWith('00')) phoneDigits = phoneDigits.slice(2);
-          if (phoneDigits.length < 7 || phoneDigits.length > 15 || phoneDigits.startsWith('0')) {
+        let phoneE164 = '';
+        if (raw.startsWith('+') || raw.startsWith('00')) {
+          let digits = raw.replace(/[^0-9]/g, '');
+          if (raw.startsWith('00')) digits = digits.slice(2);
+          if (digits.length < 7 || digits.length > 15 || digits.startsWith('0')) {
             throw new Error('Enter a valid international phone number.');
           }
+          phoneE164 = '+' + digits;
         } else {
           const { data: countryRow, error: countryError } = await supabase
             .from('countries')
@@ -145,55 +144,43 @@ export default function Login() {
             .eq('code', localCountry.toUpperCase())
             .maybeSingle();
           if (countryError || !countryRow?.phone_prefix) {
-            throw new Error('Phone calling code is unavailable for the selected country. Enter the full international number, including + and country code.');
+            throw new Error('Select a country or enter the full international number, including + and country code.');
           }
           const normalized = normalizePhoneNumber(raw, '+' + String(countryRow.phone_prefix).replace(/[^0-9]/g, ''), localCountry);
           if (!normalized.ok) throw new Error(normalized.error);
-          phoneDigits = normalized.digits;
+          phoneE164 = normalized.e164;
         }
 
-        const { data, error: lookupError } = await supabase
-          .from('user_profiles')
-          .select('email')
-          .eq('phone', phoneDigits)
-          .limit(1)
-          .maybeSingle();
-        if (lookupError) throw lookupError;
-        if (data?.email) identifier = data.email;
-        else { setError('No account with that phone number. Try the full international number if you registered abroad.'); setBusy(false); return; }
-      } catch (lookupError: any) {
-        setError(lookupError?.message || 'Could not resolve phone number.');
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          phone: phoneE164,
+          options: { shouldCreateUser: false },
+        });
+        if (otpError) throw otpError;
+        setBusy(false);
+        router.replace(`/(auth)/verify-phone?mode=signin&phone=${encodeURIComponent(phoneE164)}` as any);
+        return;
+      } catch (phoneError: any) {
+        setError(phoneError?.message || 'Could not send a phone sign-in code.');
         setBusy(false);
         return;
       }
     }
 
     const err = await signIn(identifier, password);
-    // Require phone ownership verification for accounts that registered a phone.
-    // Supabase Auth remains the authority: user metadata alone is never trusted.
+    // Metadata only identifies the pending number; Supabase Auth confirmation
+    // and the server-side registry decide whether it is trusted.
     if (!err) {
       const { data: { user: me } } = await supabase.auth.getUser();
       const pendingPhone = String(me?.user_metadata?.phone_e164 || '');
       if (me && pendingPhone && (!me.phone_confirmed_at || me.phone !== pendingPhone)) {
-        const { error: phoneError } = await supabase.auth.updateUser({ phone: pendingPhone });
-        if (phoneError) {
-          setError('Phone verification could not start. Check that Supabase Phone Auth and the SMS provider are configured. ' + phoneError.message);
-          setBusy(false);
-          return;
-        }
         setBusy(false);
         router.replace('/(auth)/verify-phone' as any);
         return;
       }
       if (me?.phone_confirmed_at) {
         const { data: phoneResult, error: phoneRegistryError } = await supabase.rpc('gaia_register_verified_my_phone');
-        if (phoneRegistryError) {
-          setError('Your phone is confirmed, but GAIA could not register the verified identity. Please retry. ' + phoneRegistryError.message);
-          setBusy(false);
-          return;
-        }
-        if (phoneResult?.verified === false) {
-          setError('This phone number is already linked to another GAIA account. Contact support to resolve ownership.');
+        if (phoneRegistryError || phoneResult?.verified !== true) {
+          setError(phoneRegistryError?.message || 'This phone number is already linked to another GAIA account.');
           setBusy(false);
           return;
         }
