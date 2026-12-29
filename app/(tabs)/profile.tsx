@@ -841,6 +841,13 @@ export default function Profile() {
           </View>
         ))}
 
+        <View style={styles.sectionItems}>
+          <Pressable onPress={() => router.push('/my-identity-cases' as any)} style={styles.item}>
+            <Text style={styles.itemLabel}>My Identity Cases</Text>
+            <Text style={styles.itemChevron}>›</Text>
+          </Pressable>
+        </View>
+
         {isAdmin ? (
           <Pressable
             onPress={() => router.push('/admin' as any)}
