@@ -1130,6 +1130,8 @@ const createStyles = (p: any) => StyleSheet.create({
   field: { marginBottom: 14 },
   fieldLabel: { fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: p.textMuted, marginBottom: 6 },
   fieldValue: { fontSize: 14, fontWeight: '600', color: p.text, paddingVertical: 4 },
+  hint: { fontSize: 11, lineHeight: 17, color: p.textMuted },
+  label: { fontSize: 10, fontWeight: '900', letterSpacing: 1.5, color: p.textMuted },
   fieldInput: {
     backgroundColor: p.obsidian, borderWidth: 1, borderColor: p.border,
     borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10,
