@@ -45,6 +45,7 @@ class VoiceRouteBoundary extends React.Component<React.PropsWithChildren, Bounda
 }
 
 export default function VoiceRoute() {
+  const [, setRetryVersion] = React.useState(0);
   if (voiceModuleLoadError || !VoiceAgronomistScreen) {
     return (
       <View style={styles.container}>
@@ -59,6 +60,7 @@ export default function VoiceRoute() {
           } catch (error) {
             voiceModuleLoadError = error instanceof Error ? error : new Error(String(error));
           }
+          setRetryVersion(version => version + 1);
         }} style={styles.button}>
           <Text style={styles.buttonText}>RETRY GAIA VOICE</Text>
         </Pressable>
