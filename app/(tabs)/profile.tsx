@@ -746,7 +746,7 @@ export default function Profile() {
           const registrationFields = identity.configuration_snapshot?.registration_form?.fields || [];
           const safeFields = Array.isArray(registrationFields) ? registrationFields.filter((field: any) => {
             const key = String(field?.key || '').toLowerCase();
-            return key && !/(^|_)(nin|bvn|ssn|passport|tax|document|identity_number|id_number|credential|secret|password)(_|$)/i.test(key);
+            return key && !/(nin|bvn|ssn|passport|national.?id|identity|document|tax.?id|credential|secret|password|(^|_)id($|_))/i.test(key);
           }) : [];
           return (
             <View style={styles.card}>
