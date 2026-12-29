@@ -15,10 +15,11 @@ import { supabase } from 'src/api/supabase';
 
 function normalizePhone(input: string): string {
   let p = (input || '').trim().replace(/[\s\-\(\)]/g, '');
-  if (p.startsWith('+')) p = p.slice(1);
-  if (p.startsWith('0')) p = '234' + p.slice(1);
-  else if (!p.startsWith('234')) p = '234' + p;
-  return p;
+  if (p.startsWith('00')) return '+' + p.slice(2);
+  if (p.startsWith('+')) return p;
+  if (p.startsWith('0')) return '+234' + p.slice(1);
+  if (p.startsWith('234')) return '+' + p;
+  return '+234' + p;
 }
 
 export default function AddFriend() {
@@ -45,20 +46,19 @@ export default function AddFriend() {
       let data: any = null;
 
       if (mode === 'email') {
-        const { data: found } = await supabase
-          .from('user_profiles')
-          .select('user_id,email,phone,first_name,last_name')
-          .ilike('email', raw.toLowerCase())
-          .maybeSingle();
-        data = found;
+        const { data: found, error } = await supabase.rpc('gaia_lookup_profile', {
+          p_email: raw.toLowerCase(),
+          p_phone_e164: null,
+        });
+        if (error) throw error;
+        data = found?.[0] ?? null;
       } else {
-        const norm = normalizePhone(raw);
-        const { data: found } = await supabase
-          .from('user_profiles')
-          .select('user_id,email,phone,first_name,last_name')
-          .eq('phone', norm)
-          .maybeSingle();
-        data = found;
+        const { data: found, error } = await supabase.rpc('gaia_lookup_profile', {
+          p_email: null,
+          p_phone_e164: normalizePhone(raw),
+        });
+        if (error) throw error;
+        data = found?.[0] ?? null;
       }
 
       if (!data) {
@@ -126,7 +126,6 @@ export default function AddFriend() {
   const displayName = (r: any) => {
     const full = ((r.first_name || '') + ' ' + (r.last_name || '')).trim();
     if (full) return full;
-    if (r.email) return r.email.split('@')[0];
     return 'Farmer';
   };
 
@@ -194,10 +193,6 @@ export default function AddFriend() {
             </View>
             <View style={styles.cardBody}>
               <Text style={styles.name}>{displayName(result)}</Text>
-              <Text style={styles.email}>{result.email}</Text>
-              {result.phone ? (
-                <Text style={styles.phone}>+{result.phone}</Text>
-              ) : null}
             </View>
             <Pressable onPress={sendRequest} style={styles.addBtn}>
               <Text style={styles.addBtnText}>ADD</Text>
