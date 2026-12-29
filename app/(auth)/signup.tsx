@@ -302,12 +302,6 @@ export default function Signup() {
 
       if (profileError) console.warn('[signup] profile write failed:', profileError.message);
 
-      const { error: phoneError } = await supabase.auth.updateUser({ phone: phoneE164 });
-      if (phoneError) {
-        setBusy(false);
-        setError('Your account was created, but phone verification could not start. Confirm that phone authentication and an SMS provider are enabled, then log in to retry. ' + phoneError.message);
-        return;
-      }
       setBusy(false);
       router.replace('/(auth)/verify-phone' as any);
       return;
