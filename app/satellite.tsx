@@ -1,16 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator,
-  RefreshControl, TextInput, Dimensions,
+  RefreshControl, TextInput,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
-import MapView, { Polygon, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Polygon, Marker } from 'react-native-maps';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
 import { supabase } from '../src/api/supabase';
 import { parseBoundary, P, polygonCentroid } from '../src/utils/geo';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const ACCENT = '#00F5A0';
 
 function getFarmPoints(farm: any): P[] {
