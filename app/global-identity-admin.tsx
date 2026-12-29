@@ -53,26 +53,35 @@ export default function GlobalIdentityAdmin() {
     setError('');
     try {
       // Registry data is read-only here; privileged mutations stay behind API/RPC authorization.
-      const [capabilities, configs] = await Promise.all([
-        // This is the explicitly safe-read projection; the underlying jurisdiction
-        // table is intentionally denied to mobile clients by RLS.
+      const [capabilities, configs, readiness] = await Promise.all([
+        // Safe-read projection; raw jurisdiction profile rows remain RLS-protected.
         supabase.from('country_operational_capabilities_public').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at').order('country_code'),
         request('/identity/country-config/submissions'),
+        request('/identity/countries/readiness'),
       ]);
-      if (capabilities.error) throw new Error('Public jurisdiction readiness projection unavailable: ' + capabilities.error.message);
+      if (capabilities.error) throw new Error('Public jurisdiction capability projection unavailable: ' + capabilities.error.message);
       const caps = capabilities.data || [];
       const configsList = configs.submissions || [];
-      const codes = Array.from(new Set(caps.map((c: any) => c.country_code))).sort();
-      const merged = codes.map((code: string) => ({
-        country_code: code,
-        // Readiness is computed from live public capability state and reviewed
-        // configuration submissions; never infer policy approval from registry presence.
-        jurisdiction_class: 'See legal evidence review',
-        review_status: 'not_exposed_to_client',
-        identity_rules_status: caps.some((c: any) => c.country_code === code && c.capability_key === 'personal_identity' && c.status === 'verified') ? 'verified' : 'not_configured',
-        capabilities: caps.filter((c: any) => c.country_code === code),
-        submissions: configsList.filter((s: any) => s.country_code === code),
-      }));
+      const readinessByCode = new Map((readiness.countries || []).map((x: any) => [x.country_code, x]));
+      const codes = Array.from(new Set([
+        ...caps.map((x: any) => x.country_code),
+        ...(readiness.countries || []).map((x: any) => x.country_code),
+      ])).sort();
+      const merged = codes.map((code: string) => {
+        const readinessRow: any = readinessByCode.get(code) || {};
+        return {
+          country_code: code,
+          readiness_status: readinessRow.identity_readiness_status || 'not_configured',
+          readiness_reason_code: readinessRow.readiness_reason_code || null,
+          approved_policy_count: readinessRow.approved_policy_count || 0,
+          verified_provider_count: readinessRow.verified_provider_count || 0,
+          jurisdiction_class: 'See authorised legal evidence detail',
+          review_status: readinessRow.jurisdiction_review_status || 'not_reviewed',
+          identity_rules_status: readinessRow.identity_rules_status || 'not_reviewed',
+          capabilities: caps.filter((x: any) => x.country_code === code),
+          submissions: configsList.filter((x: any) => x.country_code === code),
+        };
+      });
       setRows(merged);
       setSubmissions(configsList);
       try {
@@ -102,10 +111,18 @@ export default function GlobalIdentityAdmin() {
     const active = r.submissions?.some((s: any) => s.status === 'activated');
     const approved = r.submissions?.some((s: any) => s.status === 'approved');
     const pending = r.submissions?.some((s: any) => s.status === 'pending_review' || s.status === 'submitted');
-    if (active) return { label: 'CONFIGURED', color: p.neon };
+    const readinessLabels: Record<string, { label: string; color: string }> = {
+      operational: { label: 'OPERATIONAL', color: p.neon },
+      manual_review_only: { label: 'MANUAL REVIEW ONLY', color: '#65a9ff' },
+      provider_integration_pending: { label: 'PROVIDER PENDING', color: '#f5b942' },
+      testing: { label: 'TESTING', color: '#65a9ff' },
+      configuration_in_progress: { label: 'CONFIG IN PROGRESS', color: '#f5b942' },
+      suspended: { label: 'SUSPENDED', color: '#ff6b70' },
+    };
+    if (readinessLabels[r.readiness_status]) return readinessLabels[r.readiness_status];
+    if (active) return { label: 'CONFIGURED · NOT VERIFIED', color: '#f5b942' };
     if (approved) return { label: 'APPROVED · NOT ACTIVE', color: '#f5b942' };
     if (pending) return { label: 'UNDER REVIEW', color: '#65a9ff' };
-    if (r.identity_rules_status === 'verified' && r.review_status === 'approved') return { label: 'POLICY VERIFIED', color: p.neon };
     return { label: 'NOT CONFIGURED', color: '#ff9b71' };
   };
 
