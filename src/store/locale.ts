@@ -21,7 +21,7 @@ interface LocaleState {
   detectedCode: string | null;
   countries: CountryInfo[];
   language: string | null;
-  rate: number;
+  rate: number | null;
   loaded: boolean;
   load: () => Promise<void>;
   setCountry: (c: CountryInfo | string) => Promise<void>;
@@ -40,7 +40,7 @@ export const useLocale = create<LocaleState>((set, get) => ({
   detectedCode: null,
   countries: ALL_COUNTRIES,
   language: null,
-  rate: 1,
+  rate: null,
   loaded: false,
 
   load: async () => {
@@ -61,7 +61,7 @@ export const useLocale = create<LocaleState>((set, get) => ({
       const [[, c], [, l], [, j], [, r]] = await AsyncStorage.multiGet([KEY_C, KEY_L, KEY_JSON, KEY_RATE]);
       if (j) {
         const cInfo = JSON.parse(j);
-        set({ country: cInfo, language: l || cInfo.default_language || 'en', rate: parseFloat(r || '1') || 1, loaded: true });
+        set({ country: cInfo, language: l || cInfo.default_language || 'en', rate: cInfo.currency === 'NGN' ? 1 : (r && Number.isFinite(Number(r)) ? Number(r) : null), loaded: true });
         return;
       }
       set({ loaded: true });
@@ -85,18 +85,32 @@ export const useLocale = create<LocaleState>((set, get) => ({
     }
 
     // 2. Update state IMMEDIATELY — UI reflects change instantly
-    set({ country: c, language: c.default_language || 'en', rate: 1 });
+    set({ country: c, language: c.default_language || 'en', rate: c.currency === 'NGN' ? 1 : null });
 
     // 3. Persist + fetch rate in background (non-blocking)
     (async () => {
       try {
-        const { data } = await supabase
-          .from('currency_rates')
-          .select('rate')
-          .eq('code', c.currency)
-          .maybeSingle();
-        if (data && data.rate) set({ rate: Number(data.rate) || 1 });
-      } catch {}
+        if (c.currency === 'NGN') {
+          set({ rate: 1 });
+          await AsyncStorage.setItem(KEY_RATE, '1');
+        } else if (c.currency) {
+          const { data } = await supabase
+            .from('currency_rates')
+            .select('rate')
+            .eq('code', c.currency)
+            .maybeSingle();
+          const resolvedRate = data?.rate != null && Number.isFinite(Number(data.rate)) && Number(data.rate) > 0
+            ? Number(data.rate) : null;
+          set({ rate: resolvedRate });
+          if (resolvedRate == null) await AsyncStorage.removeItem(KEY_RATE);
+          else await AsyncStorage.setItem(KEY_RATE, String(resolvedRate));
+        } else {
+          set({ rate: null });
+          await AsyncStorage.removeItem(KEY_RATE);
+        }
+      } catch {
+        set({ rate: c.currency === 'NGN' ? 1 : null });
+      }
       try {
         await AsyncStorage.multiSet([
           [KEY_C, c.code],
@@ -135,9 +149,9 @@ export function getCurrencySymbol(): string {
 
 export function formatLocal(amountNGN: number): string {
   const st = useLocale.getState();
-  const rate = st.rate || 1;
+  const rate = st.rate;
   const sym = getCurrencySymbol();
-  if (!st.country?.currency) return amountNGN.toLocaleString();
+  if (!st.country?.currency || rate == null) return amountNGN.toLocaleString() + ' NGN';
   const local = amountNGN * rate;
   if (rate === 1) return (sym ? sym + ' ' : '') + Math.round(local).toLocaleString();
   return sym + local.toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
