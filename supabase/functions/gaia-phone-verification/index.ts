@@ -40,6 +40,7 @@ Deno.serve(async (req) => {
     const raw = await req.text();
     if (raw.length > 4096) return json({ error: "request_too_large" }, 413);
     body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_json" }, 400);
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
@@ -49,7 +50,9 @@ Deno.serve(async (req) => {
     return json({ error: "invalid_action" }, 400);
   }
 
-  // Capability discovery is authenticated but does not require the paid Robase secret.
+  // Best-effort expiry and retention maintenance. RPC is service-role-only.
+  await admin.rpc("gaia_cleanup_robase_phone_challenges");
+
   if (action === "capabilities") {
     const country = String(body.country_code || "").toUpperCase();
     if (!/^[A-Z]{2}$/.test(country)) return json({ error: "invalid_country_code" }, 400);
@@ -57,6 +60,7 @@ Deno.serve(async (req) => {
       .from("countries").select("code").eq("code", country).maybeSingle();
     if (countryError) return json({ error: "capability_lookup_failed" }, 500);
     if (!countryRow) return json({ error: "unsupported_country" }, 400);
+
     const { data: rows, error: capabilityError } = await admin
       .from("gaia_phone_channel_capabilities")
       .select("channel,enabled,coverage_status")
@@ -66,6 +70,7 @@ Deno.serve(async (req) => {
     const active = new Set((rows || [])
       .filter((row) => row.enabled === true && row.coverage_status === "tested")
       .map((row) => String(row.channel)));
+
     return json({
       country_code: country,
       channels: { sms: active.has("sms"), whatsapp: active.has("whatsapp") },
@@ -73,13 +78,16 @@ Deno.serve(async (req) => {
     });
   }
 
-  if (!robaseKey) return json({ error: "phone_verification_temporarily_unavailable", channel_setup_required: true }, 503);
+  if (!robaseKey) {
+    return json({ error: "phone_verification_temporarily_unavailable", channel_setup_required: true }, 503);
+  }
 
-  const robase = async (path: string, payload: Record<string, unknown>) => {
+  const robase = async (path: "send" | "verify", payload: Record<string, unknown>) => {
     const response = await fetch(`https://api.robase.dev/v1/otp/${path}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${robaseKey}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12_000),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(`robase_http_${response.status}`);
@@ -95,46 +103,26 @@ Deno.serve(async (req) => {
       return json({ error: "invalid_phone_or_channel" }, 400);
     }
 
-    const { data: countryRow } = await admin.from("countries").select("code,phone_prefix").eq("code", country).maybeSingle();
-    if (!countryRow) return json({ error: "unsupported_country" }, 400);
-    const expectedPrefix = String(countryRow.phone_prefix || "").replace(/\D/g, "");
-    if (!expectedPrefix || !phone.startsWith("+" + expectedPrefix)) {
-      return json({ error: "phone_country_mismatch" }, 400);
+    const { data: reservation, error: reserveError } = await admin.rpc(
+      "gaia_reserve_robase_phone_challenge",
+      { p_user_id: userId, p_phone_e164: phone, p_country_code: country, p_channel: channel },
+    );
+    if (reserveError) return json({ error: "challenge_reservation_failed" }, 500);
+    if (reservation?.ok !== true) {
+      const reason = String(reservation?.reason || "challenge_reservation_failed");
+      const status = reason === "resend_cooldown" || reason.endsWith("_rate_limited") ? 429
+        : reason === "phone_already_claimed" ? 409
+        : reason === "verification_in_progress" ? 409
+        : reason === "channel_not_available_in_country" ? 422
+        : reason === "unsupported_country" || reason === "phone_country_mismatch" || reason === "invalid_input" ? 400
+        : 500;
+      return json({
+        error: reason,
+        ...(reservation?.retry_after_seconds ? { retry_after_seconds: reservation.retry_after_seconds } : {}),
+      }, status);
     }
 
-    const { data: capability, error: capError } = await admin
-      .from("gaia_phone_channel_capabilities")
-      .select("enabled,coverage_status,provider")
-      .eq("country_code", country)
-      .eq("channel", channel)
-      .eq("provider", "robase")
-      .maybeSingle();
-    if (capError || !capability?.enabled || capability.coverage_status !== "tested") {
-      return json({ error: "channel_not_available_in_country", country_code: country, channel }, 422);
-    }
-
-    const { count } = await admin.from("gaia_phone_verification_challenges")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId)
-      .gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
-    if ((count || 0) >= 5) return json({ error: "rate_limited", retry_after_seconds: 3600 }, 429);
-
-    const { data: recent } = await admin.from("gaia_phone_verification_challenges")
-      .select("created_at")
-      .eq("user_id", userId)
-      .eq("status", "pending")
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (recent && Date.now() - new Date(recent.created_at).getTime() < 60_000) {
-      return json({ error: "resend_cooldown", retry_after_seconds: Math.ceil(60 - (Date.now() - new Date(recent.created_at).getTime()) / 1000) }, 429);
-    }
-
-    await admin.from("gaia_phone_verification_challenges")
-      .update({ status: "superseded", updated_at: new Date().toISOString() })
-      .eq("user_id", userId)
-      .eq("status", "pending");
-
+    const challengeId = String(reservation.challenge_id || "");
     try {
       const sent = await robase("send", {
         phone_number: phone,
@@ -143,81 +131,93 @@ Deno.serve(async (req) => {
         ...(channel === "whatsapp" ? { channel: "whatsapp" } : {}),
       });
       const otpId = String(sent.otp_id || sent.id || "");
-      if (!otpId) return json({ error: "provider_invalid_response" }, 502);
+      if (!otpId) throw new Error("robase_missing_otp_id");
 
-      const now = new Date();
-      const { data: challenge, error: insertError } = await admin
-        .from("gaia_phone_verification_challenges")
-        .insert({
-          user_id: userId,
-          phone_e164: phone,
-          country_code: country,
-          channel,
-          provider_otp_id: otpId,
-          status: "pending",
-          expires_at: new Date(now.getTime() + 5 * 60_000).toISOString(),
-        })
-        .select("id,expires_at")
-        .single();
-      if (insertError) {
-        // Revoke provider OTP if our local challenge could not be recorded.
+      const { data: finalized, error: finalizeError } = await admin.rpc(
+        "gaia_finalize_robase_phone_dispatch",
+        { p_challenge_id: challengeId, p_user_id: userId, p_provider_otp_id: otpId },
+      );
+      if (finalizeError || finalized !== true) {
+        await admin.rpc("gaia_fail_robase_phone_dispatch", {
+          p_challenge_id: challengeId, p_user_id: userId,
+        });
         return json({ error: "challenge_persistence_failed" }, 500);
       }
-      return json({ challenge_id: challenge.id, expires_at: challenge.expires_at, cooldown_seconds: 60 });
+
+      return json({
+        challenge_id: challengeId,
+        expires_at: reservation.expires_at,
+        cooldown_seconds: 60,
+      });
     } catch {
+      await admin.rpc("gaia_fail_robase_phone_dispatch", {
+        p_challenge_id: challengeId, p_user_id: userId,
+      });
       return json({ error: "delivery_failed", channel, can_switch_channel: true }, 502);
     }
   }
 
   const challengeId = String(body.challenge_id || "");
-  const code = String(body.code || "").replace(/\D/g, "");
-  if (!/^[0-9a-f-]{36}$/i.test(challengeId) || !/^\d{4,8}$/.test(code)) {
+  const code = String(body.code || "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(challengeId) ||
+      !/^\d{4,8}$/.test(code)) {
     return json({ error: "invalid_challenge_or_code" }, 400);
   }
 
-  const { data: challenge, error: challengeError } = await admin
-    .from("gaia_phone_verification_challenges")
-    .select("id,user_id,phone_e164,country_code,channel,provider_otp_id,status,expires_at,attempts")
-    .eq("id", challengeId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (challengeError || !challenge) return json({ error: "challenge_not_found" }, 404);
-  if (challenge.status !== "pending") return json({ error: "challenge_not_pending" }, 409);
-  if (new Date(challenge.expires_at).getTime() <= Date.now()) {
-    await admin.from("gaia_phone_verification_challenges").update({ status: "expired" }).eq("id", challenge.id);
-    return json({ error: "code_expired" }, 410);
+  const { data: claim, error: claimError } = await admin.rpc(
+    "gaia_claim_robase_phone_attempt",
+    { p_challenge_id: challengeId, p_user_id: userId },
+  );
+  if (claimError) return json({ error: "verification_state_error" }, 500);
+  if (claim?.ok !== true) {
+    const reason = String(claim?.reason || "challenge_not_pending");
+    const status = reason === "challenge_not_found" ? 404
+      : reason === "code_expired" ? 410
+      : reason === "too_many_attempts" ? 429
+      : 409;
+    return json({ error: reason }, status);
   }
-  if (challenge.attempts >= 5) {
-    await admin.from("gaia_phone_verification_challenges").update({ status: "failed" }).eq("id", challenge.id);
-    return json({ error: "too_many_attempts" }, 429);
-  }
-
-  const { data: attemptData, error: attemptError } = await admin.from("gaia_phone_verification_challenges")
-    .update({ attempts: challenge.attempts + 1, updated_at: new Date().toISOString() })
-    .eq("id", challenge.id)
-    .eq("status", "pending")
-    .eq("attempts", challenge.attempts)
-    .select("id")
-    .maybeSingle();
-  if (attemptError || !attemptData) return json({ error: "verification_state_error" }, 409);
 
   try {
-    const verified = await robase("verify", { otp_id: challenge.provider_otp_id, code });
+    const verified = await robase("verify", {
+      otp_id: String(claim.provider_otp_id),
+      code,
+    });
     if (verified.verified !== true && verified.status !== "verified") {
-      return json({ error: "invalid_code", attempts_remaining: Math.max(0, 4 - challenge.attempts) }, 400);
+      await admin.rpc("gaia_settle_robase_phone_attempt", {
+        p_challenge_id: challengeId, p_user_id: userId, p_result: "invalid",
+      });
+      return json({
+        error: "invalid_code",
+        attempts_remaining: Number(claim.attempts_remaining || 0),
+      }, 400);
     }
 
-    const { data: completed, error: completeError } = await admin.rpc("gaia_complete_robase_phone_verification", {
-      p_challenge_id: challenge.id,
-      p_user_id: userId,
-    });
-    if (completeError) return json({ error: "phone_link_failed" }, 500);
+    const { data: completed, error: completeError } = await admin.rpc(
+      "gaia_complete_robase_phone_verification",
+      { p_challenge_id: challengeId, p_user_id: userId },
+    );
+    if (completeError) {
+      await admin.rpc("gaia_settle_robase_phone_attempt", {
+        p_challenge_id: challengeId, p_user_id: userId, p_result: "transient",
+      });
+      return json({ error: "phone_link_failed" }, 500);
+    }
     if (completed?.verified !== true) {
       const reason = String(completed?.reason || "phone_link_failed");
-      return json({ error: reason === "phone_already_claimed" ? reason : "phone_link_failed" }, 409);
+      return json({
+        error: reason === "phone_already_claimed" ? reason : "phone_link_failed",
+      }, 409);
     }
-    return json({ verified: true, phone_e164: challenge.phone_e164, country_code: challenge.country_code });
+    return json({
+      verified: true,
+      phone_e164: String(claim.phone_e164),
+      country_code: String(claim.country_code),
+    });
   } catch {
+    await admin.rpc("gaia_settle_robase_phone_attempt", {
+      p_challenge_id: challengeId, p_user_id: userId, p_result: "transient",
+    });
     return json({ error: "provider_verification_failed" }, 502);
   }
 });
