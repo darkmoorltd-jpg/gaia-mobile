@@ -25,6 +25,9 @@ serve(async (req) => {
 
     const amountKobo = Math.round(Number(booking.total_cost) * 100);
     if (amountKobo < 100) throw new Error("amount too small");
+    await admin.from("commercial_payment_intents").update({ status: "expired" })
+      .eq("purpose", "warehouse_booking").eq("resource_id", booking.id)
+      .eq("status", "pending").lt("expires_at", new Date().toISOString());
     const ref = `GAIA_STOR_${booking.id.slice(0,8)}_${crypto.randomUUID()}`;
     const { error: intentError } = await admin.from("commercial_payment_intents").insert({
       reference: ref, user_id: user.id, purpose: "warehouse_booking", resource_id: booking.id,
