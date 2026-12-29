@@ -22,7 +22,7 @@ function sha256(ascii: string) {
   const msg = unescape(encodeURIComponent(ascii));
   const bitLen = msg.length * 8;
   const padLen = (56 - (msg.length + 1) % 64 + 64) % 64;
-  const data = msg + '\\x80' + String.fromCharCode(...new Array(padLen).fill(0)) +
+  const data = msg + '\x80' + String.fromCharCode(...new Array(padLen).fill(0)) +
     String.fromCharCode((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
   const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
   const rr = (x:number,n:number) => (x >>> n) | (x << (32-n));
