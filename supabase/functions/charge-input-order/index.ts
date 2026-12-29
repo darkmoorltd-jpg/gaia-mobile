@@ -49,10 +49,9 @@ serve(async (req) => {
     const initJson = await initRes.json();
     if (!initJson.status) throw new Error(initJson.message || "Paystack init failed");
 
-    await admin.from("pending_payments").upsert({
-      reference: ref, user_id: user.id, amount: Number(ord.total), currency: "NGN",
-      purpose: "input_order", metadata: { order_id: ord.order_id }, status: "pending",
-    }, { onConflict: "reference" });
+    // The canonical payment intent is the input_orders row itself:
+    // it stores the generated reference, buyer, amount, currency and pending state.
+    // Do not write this transaction into the legacy pending_payments table.
 
     return new Response(JSON.stringify({ ok: true, order_id: ord.order_id, authorization_url: initJson.data.authorization_url, reference: ref, total: ord.total }),
       { headers: { ...cors, "Content-Type": "application/json" } });
