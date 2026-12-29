@@ -8,7 +8,7 @@ serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: authHeader } } });
-
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("not authenticated");
     if (!user.email) throw new Error("no email");
@@ -18,41 +18,40 @@ serve(async (req) => {
     if (!product_id) throw new Error("product_id required");
     const q = Number(quantity);
     if (!Number.isFinite(q) || q <= 0) throw new Error("invalid quantity");
-
-    // Create order (server-side, RLS bypassed via RPC security definer)
-    const ref = `GAIA_INPUT_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+    const ref = `GAIA_INPUT_${crypto.randomUUID()}`;
     const { data: ord, error: ordErr } = await supabase.rpc("input_create_order", {
-      p_product_id: product_id, p_quantity: q,
-      p_delivery_address: delivery_address, p_buyer_name: buyer_name,
-      p_buyer_phone: buyer_phone, p_buyer_notes: buyer_notes || null,
+      p_product_id: product_id, p_quantity: q, p_delivery_address: delivery_address,
+      p_buyer_name: buyer_name, p_buyer_phone: buyer_phone, p_buyer_notes: buyer_notes || null,
       p_payment_ref: ref,
     });
     if (ordErr) throw ordErr;
     if (!ord?.ok) throw new Error("order creation failed");
-
     const amountKobo = Math.round(Number(ord.total) * 100);
-    if (amountKobo < 100) throw new Error("amount too small");
+    if (!Number.isSafeInteger(amountKobo) || amountKobo < 100) throw new Error("invalid order amount");
 
-    const secret = Deno.env.get("PAYSTACK_SECRET_KEY")!;
+    const { error: intentError } = await admin.from("commercial_payment_intents").insert({
+      reference: ref, user_id: user.id, purpose: "input_order", resource_id: ord.order_id,
+      amount_kobo: amountKobo, currency_code: "NGN",
+      metadata: { order_id: ord.order_id, product_id, quantity: q }, status: "pending",
+    });
+    if (intentError) throw intentError;
+
+    const secret = Deno.env.get("PAYSTACK_SECRET_KEY");
+    if (!secret) throw new Error("payment provider is not configured");
     const origin = req.headers.get("origin") || "https://gaia.app";
-
     const initRes = await fetch("https://api.paystack.co/transaction/initialize", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: user.email, amount: amountKobo, reference: ref,
+      method: "POST", headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: user.email, amount: amountKobo, reference: ref,
         callback_url: `${origin}/input-orders?status=success&order_id=${ord.order_id}`,
-        metadata: { type: "input_order", order_id: ord.order_id, product_id, quantity: q },
-      }),
+        metadata: { type: "input_order", order_id: ord.order_id, product_id, quantity: q } }),
     });
     const initJson = await initRes.json();
-    if (!initJson.status) throw new Error(initJson.message || "Paystack init failed");
-
-    // The canonical payment intent is the input_orders row itself:
-    // it stores the generated reference, buyer, amount, currency and pending state.
-    // Do not write this transaction into the legacy pending_payments table.
-
-    return new Response(JSON.stringify({ ok: true, order_id: ord.order_id, authorization_url: initJson.data.authorization_url, reference: ref, total: ord.total }),
+    if (!initRes.ok || !initJson.status) {
+      await admin.from("commercial_payment_intents").update({ status: "failed" }).eq("reference", ref).eq("status", "pending");
+      throw new Error(initJson.message || "Paystack initialization failed");
+    }
+    return new Response(JSON.stringify({ ok: true, order_id: ord.order_id,
+      authorization_url: initJson.data.authorization_url, reference: ref, total: ord.total }),
       { headers: { ...cors, "Content-Type": "application/json" } });
   } catch (e: any) {
     return new Response(JSON.stringify({ ok: false, error: e.message }),
