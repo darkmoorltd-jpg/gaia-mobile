@@ -268,7 +268,6 @@ export default function Signup() {
     // ============================================================
     // Normalize phone (country code + local number → E.164)
     // ============================================================
-    const finalPhone = normalizedPhone.digits;
     const phoneE164 = normalizedPhone.e164;
 
     // ============================================================
@@ -276,7 +275,7 @@ export default function Signup() {
     const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
       password,
-      options: { data: { ...countryMeta, phone: normalizedPhone.digits, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
+      options: { data: { ...countryMeta, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
     });
 
     if (signupError) {
@@ -292,7 +291,6 @@ export default function Signup() {
       const { error: profileError } = await supabase.from('user_profiles').upsert({
         user_id: signupData.user.id,
         email: signupData.user.email!.toLowerCase(),
-        phone: finalPhone,
         country: countryMeta.country_name,
         country_code: countryMeta.country_code,
         payment_provider: countryMeta.payment_provider,
