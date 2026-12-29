@@ -215,6 +215,7 @@ export default function Signup() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [phoneCountryCode, setPhoneCountryCode] = useState('+234');
+  const [phoneCountryIso, setPhoneCountryIso] = useState('NG');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
@@ -237,8 +238,7 @@ export default function Signup() {
   const handleSubmit = async () => {
     if (!country) { setShowPicker(true); return; }
     if (!email || !password) { setError('Email and password are required.'); return; }
-    const phoneCountry = COUNTRY_CODES.find((item) => item.iso === country);
-    const normalizedPhone = normalizePhoneNumber(phone, phoneCountryCode, phoneCountry?.iso || country);
+    const normalizedPhone = normalizePhoneNumber(phone, phoneCountryCode, phoneCountryIso);
     if (!normalizedPhone.ok) { setError(normalizedPhone.error); return; }
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     if (password !== confirm) { setError('Passwords do not match.'); return; }
@@ -289,7 +289,7 @@ export default function Signup() {
     const { data: signupData, error: signupError } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),
       password,
-      options: { data: { ...countryMeta, phone_e164: phoneE164, phone_country_code: phoneCountryCode } },
+      options: { data: { ...countryMeta, phone_e164: phoneE164, phone_country_code: phoneCountryCode, phone_country_iso: phoneCountryIso } },
     });
 
     if (signupError) {
@@ -397,12 +397,12 @@ export default function Signup() {
         <Text style={{ fontSize: 11, color: "#64748B", marginBottom: 8 }}>Your phone country may differ from your country of residence.</Text>
         <Dropdown
           label="PHONE COUNTRY CODE"
-          value={phoneCountryCode}
+          value={`${phoneCountryIso}|${phoneCountryCode}`}
           options={COUNTRY_CODES.map(c => ({
             label: `${c.flag} ${c.name} (${c.dial})`,
-            value: c.dial
+            value: `${c.iso}|${c.dial}`
           }))}
-          onChange={setPhoneCountryCode}
+          onChange={(value) => { const [iso, dial] = value.split('|'); setPhoneCountryIso(iso); setPhoneCountryCode(dial); }}
         />
         <View style={styles.inputWrap}>
           <TextInput
@@ -501,7 +501,7 @@ export default function Signup() {
                 return (
                   <Pressable
                     key={c.code}
-                    onPress={() => { setCountry(c.code); const phoneRegion = COUNTRY_CODES.find((item) => item.iso === c.code); if (phoneRegion) setPhoneCountryCode(phoneRegion.dial); setShowPicker(false); }}
+                    onPress={() => { setCountry(c.code); const phoneRegion = COUNTRY_CODES.find((item) => item.iso === c.code); if (phoneRegion) { setPhoneCountryCode(phoneRegion.dial); setPhoneCountryIso(phoneRegion.iso); } setShowPicker(false); }}
                     style={[styles.countryRow, on && styles.countryRowOn]}
                   >
                     <Text style={styles.countryRowFlag}>{countryFlag(c.code)}</Text>
