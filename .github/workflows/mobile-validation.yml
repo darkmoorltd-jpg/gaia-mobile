@@ -16,6 +16,8 @@ on:
       - "types/**"
       - "assets/models/**"
       - "scripts/**"
+      - "supabase/functions/gaia-phone-verification/**"
+      - "supabase/migrations/**"
       - ".github/workflows/mobile-validation.yml"
   pull_request:
     branches: [main]
@@ -55,6 +57,8 @@ jobs:
           python-version: "3.11"
       - name: Install locked dependencies
         run: npm ci
+      - name: Global phone normalization tests
+        run: npm run test:global-phone
       - name: Global phone number normalization tests
         run: npm run test:global-phone
       - name: Install CPU ONNX Runtime validation dependency
