@@ -134,7 +134,7 @@ export default function Login() {
     if (!err) {
       const { data: { user: me } } = await supabase.auth.getUser();
       const pendingPhone = String(me?.user_metadata?.phone_e164 || '');
-      if (me && pendingPhone) {
+      if (me && pendingPhone && me.user_metadata?.phone_verification_skipped !== true) {
         const { data: registered } = await supabase
           .from('user_phone_numbers')
           .select('phone_e164')
