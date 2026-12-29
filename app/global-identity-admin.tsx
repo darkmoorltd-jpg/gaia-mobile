@@ -76,15 +76,14 @@ export default function GlobalIdentityAdmin() {
       setRows(merged);
       setSubmissions(configsList);
       try {
-        const [a, h] = await Promise.all([
-          request('/identity/admin/assignments'),
-          request('/identity/admin/audit?limit=100&offset=0'),
-        ]);
+        const a = await request('/identity/admin/assignments');
         setAssignments(a.assignments || []);
-        setAudit(h.events || []);
         setIsSuperAdmin(true);
+        const h = await request('/identity/admin/audit?limit=100&offset=0');
+        setAudit(h.events || []);
       } catch (adminError: any) {
-        // Country Admins can still see their permitted directory/submissions; privileged panels remain hidden.
+        // Assignment listing is Super Admin-only. Country Admins use the scoped
+        // audit query after selecting their assigned jurisdiction.
         setIsSuperAdmin(false);
         setAssignments([]);
         setAudit([]);
@@ -195,7 +194,7 @@ export default function GlobalIdentityAdmin() {
       <Text style={styles.subtitle}>Jurisdiction readiness, evidence governance and identity operations.</Text>
       <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('CONFIGURED', rows.filter(r => statusFor(r).label === 'CONFIGURED').length)}{metric('SUBMISSIONS', submissions.length)}</View>
       <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>A directory entry is not an operational identity service. Each jurisdiction needs verified legal policy, accepted documents, a tested provider adapter and country-authorised governance. No status is upgraded by assumption.</Text></View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{isSuperAdmin ? nav('audit','Audit') : null}</ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{nav('audit','Audit')}</ScrollView>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {loading ? <ActivityIndicator color={p.neon} style={{ marginTop: 30 }} /> : null}
 
@@ -212,6 +211,10 @@ export default function GlobalIdentityAdmin() {
               try {
                 const detail = await request('/identity/admin/jurisdictions/' + r.country_code);
                 setSelected({ ...r, ...(detail.profile || {}), capabilities: detail.capabilities || [], submissions: detail.submissions || [] });
+                if (!isSuperAdmin) {
+                  const scopedAudit = await request('/identity/admin/audit?country_code=' + r.country_code + '&limit=100&offset=0');
+                  setAudit(scopedAudit.events || []);
+                }
                 setTab('submissions');
               } catch (e: any) { Alert.alert('Jurisdiction detail unavailable', e.message); }
             }} style={styles.row}>
@@ -262,7 +265,7 @@ export default function GlobalIdentityAdmin() {
       {tab === 'audit' && isSuperAdmin && <>
         <Text style={styles.section}>UNIFIED GLOBAL IDENTITY AUDIT HISTORY</Text>
         {audit.length === 0 ? <Text style={styles.empty}>No assignment events returned.</Text> : audit.map((e,i) => <View key={e.id || i} style={styles.row}><View style={{flex:1}}><Text style={styles.rowTitle}>{e.action || e.event_type || 'ADMIN EVENT'} · {e.country_code || 'GLOBAL'}</Text><Text style={styles.rowMeta}>{e.created_at ? new Date(e.created_at).toLocaleString() : '—'} · {e.actor_user_id || 'System'}</Text><Text style={styles.rowMeta}>{e.reason_code || ''} {e.notes || ''}</Text></View></View>)}
-        <Text style={styles.helper}>This feed combines country configuration submissions, legal reviews, activations and Country Admin assignment events. Country Admins receive only their assigned jurisdiction; Platform Super Admins can inspect the global feed.</Text>
+        <Text style={styles.helper}>This feed combines configuration submissions, legal reviews, activations and Country Admin assignment events. Platform Super Admins see the global feed; Country Admins see only the jurisdiction selected from their authorised assignment.</Text>
       </>}
       <View style={{height:36}} />
     </ScrollView>
