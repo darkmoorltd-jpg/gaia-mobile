@@ -87,7 +87,7 @@ export default function VerifyPhoneScreen() {
       }
       const target = String(user.user_metadata?.phone_e164 || '');
       const country = String(user.user_metadata?.phone_country_iso || user.user_metadata?.country_code || '').toUpperCase();
-      if (!/^\\+[1-9][0-9]{6,14}$/.test(target) || !/^[A-Z]{2}$/.test(country)) {
+      if (!/^\+[1-9][0-9]{6,14}$/.test(target) || !/^[A-Z]{2}$/.test(country)) {
         setError('Your signup phone details are incomplete. Sign out and contact support to correct your account details.');
         setBusy(false);
         return;
@@ -118,7 +118,7 @@ export default function VerifyPhoneScreen() {
   }, [cooldown]);
 
   const verify = async () => {
-    const token = code.replace(/\\D/g, '').slice(0, 8);
+    const token = code.replace(/\D/g, '').slice(0, 8);
     if (!challengeId) { setError('Request a verification code first.'); return; }
     if (token.length < 4) { setError('Enter the verification code.'); return; }
     setSending(true); setError(''); setNotice('');
@@ -166,7 +166,7 @@ export default function VerifyPhoneScreen() {
             <Text style={styles.channelText}>WhatsApp</Text>
           </Pressable>
         </View>
-        <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\\D/g, '').slice(0, 8))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={8} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
+        <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 8))} keyboardType="number-pad" autoComplete="sms-otp" textContentType="oneTimeCode" maxLength={8} placeholder="••••••" placeholderTextColor={palette.textDim} style={styles.input} editable={!busy && !sending} />
         <Pressable style={styles.button} onPress={verify} disabled={busy || sending || !challengeId}>
           {busy || sending ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.buttonText}>VERIFY PHONE</Text>}
         </Pressable>
