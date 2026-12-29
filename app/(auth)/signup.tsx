@@ -120,6 +120,7 @@ export default function Signup() {
         email: signupData.user.email!.toLowerCase(),
         country: countryMeta.country_name,
         country_code: countryMeta.country_code,
+        residence_country_code: countryMeta.country_code,
         payment_provider: countryMeta.payment_provider,
         preferred_language: countryMeta.preferred_language,
         updated_at: new Date().toISOString(),
