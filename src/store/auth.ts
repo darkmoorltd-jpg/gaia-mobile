@@ -131,13 +131,9 @@ export const useAuth = create<AuthState>((set, get) => ({
 
   signIn: async (identifier, password) => {
     try {
-      let email = (identifier || '').trim();
+      const email = (identifier || '').trim();
       if (!email.includes('@')) {
-        const res = await supabase.rpc('find_email_by_identifier', { p_identifier: email });
-        if (res.error || !res.data) {
-          return 'No account found with that email, phone number, or username.';
-        }
-        email = res.data;
+        return 'Use phone OTP sign-in for phone numbers. Email and password are required here.';
       }
 
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
