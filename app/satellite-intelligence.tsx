@@ -349,6 +349,15 @@ export default function SatelliteIntelligence() {
         </Pressable>
         <Pressable
           onPress={() => router.push({
+            pathname: '/satellite-observations',
+            params: { farmId: resolvedFarmId || farm.id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}), farmName: farm.name },
+          } as any)}
+          style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 8, borderWidth: 1, borderColor: palette.neon, backgroundColor: palette.neon + '12' }}
+        >
+          <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>FULL OBSERVATION HISTORY ↗</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push({
             pathname: '/eudr-screening',
             params: { farmId: resolvedFarmId || farm.id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}), farmName: farm.name },
           } as any)}
