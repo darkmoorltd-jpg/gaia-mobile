@@ -76,7 +76,10 @@ export default function GlobalIdentityAdmin() {
       setRows(merged);
       setSubmissions(configsList);
       try {
-        const [a, h] = await Promise.all([request('/identity/admin/assignments'), request('/identity/admin/assignment-history')]);
+        const [a, h] = await Promise.all([
+          request('/identity/admin/assignments'),
+          request('/identity/admin/audit?limit=100&offset=0'),
+        ]);
         setAssignments(a.assignments || []);
         setAudit(h.events || []);
         setIsSuperAdmin(true);
@@ -203,7 +206,15 @@ export default function GlobalIdentityAdmin() {
           const s = statusFor(r);
           const providers = (r.capabilities || []).filter(c => Boolean(c.provider_key));
           const verifiedProviders = providers.filter(c => c.status === 'verified').length;
-          return <Pressable key={r.country_code} onPress={() => { setSelected(r); setCountryCode(r.country_code); setTab('submissions'); }} style={styles.row}>
+          return <Pressable key={r.country_code} onPress={async () => {
+              setSelected(r);
+              setCountryCode(r.country_code);
+              try {
+                const detail = await request('/identity/admin/jurisdictions/' + r.country_code);
+                setSelected({ ...r, ...(detail.profile || {}), capabilities: detail.capabilities || [], submissions: detail.submissions || [] });
+                setTab('submissions');
+              } catch (e: any) { Alert.alert('Jurisdiction detail unavailable', e.message); }
+            }} style={styles.row}>
             <View style={styles.code}><Text style={styles.codeText}>{r.country_code}</Text></View>
             <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Provider integrations verified: {verifiedProviders}/{providers.length || 0}{providers.length === 0 ? ' · none registered' : ''}</Text></View>
             {badge(s.label, s.color)}
@@ -249,9 +260,9 @@ export default function GlobalIdentityAdmin() {
       </>}
 
       {tab === 'audit' && isSuperAdmin && <>
-        <Text style={styles.section}>COUNTRY ADMIN AUDIT HISTORY</Text>
+        <Text style={styles.section}>UNIFIED GLOBAL IDENTITY AUDIT HISTORY</Text>
         {audit.length === 0 ? <Text style={styles.empty}>No assignment events returned.</Text> : audit.map((e,i) => <View key={e.id || i} style={styles.row}><View style={{flex:1}}><Text style={styles.rowTitle}>{e.action || e.event_type || 'ADMIN EVENT'} · {e.country_code || 'GLOBAL'}</Text><Text style={styles.rowMeta}>{e.created_at ? new Date(e.created_at).toLocaleString() : '—'} · {e.actor_user_id || 'System'}</Text><Text style={styles.rowMeta}>{e.reason_code || ''} {e.notes || ''}</Text></View></View>)}
-        <Text style={styles.helper}>This view currently covers Country Admin assignment history. Configuration submission, review and activation events are recorded in the immutable database event log; a unified event-feed endpoint is a remaining API integration.</Text>
+        <Text style={styles.helper}>This feed combines country configuration submissions, legal reviews, activations and Country Admin assignment events. Country Admins receive only their assigned jurisdiction; Platform Super Admins can inspect the global feed.</Text>
       </>}
       <View style={{height:36}} />
     </ScrollView>
