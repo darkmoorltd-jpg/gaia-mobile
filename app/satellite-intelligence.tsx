@@ -45,7 +45,6 @@ export default function SatelliteIntelligence() {
   const params = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
   const plotId = params.plotId || null;
   const [resolvedFarmId, setResolvedFarmId] = useState<string | null>(params.farmId || null);
-  const plotId = params.plotId;
   const { palette } = useTheme();
   const styles = createStyles(palette);
   const mapRef = useRef<MapView>(null);
