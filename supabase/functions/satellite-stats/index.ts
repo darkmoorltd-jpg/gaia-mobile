@@ -128,7 +128,7 @@ serve(async (req) => {
         .select("id,farm_id,farmer_id,polygon")
         .eq("id", plotId).eq("farm_id", farmId).maybeSingle();
       if (plotError || !plot) throw new Error("Plot not found for this farm");
-      if (plot.farmer_id && plot.farmer_id !== farm.user_id && !adminFlag && !ministryFlag) {
+      if (plot.farmer_id && plot.farmer_id !== farm.user_id) {
         throw new Error("Plot ownership does not match the parent farm");
       }
       polygon = plot.polygon;
