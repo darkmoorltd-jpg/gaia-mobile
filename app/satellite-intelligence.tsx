@@ -57,7 +57,7 @@ export default function SatelliteIntelligence() {
   const [indexType, setIndexType] = useState('NDVI');
   const [rangeDays, setRangeDays] = useState(30);
   const [tileYear, setTileYear] = useState(2026);
-  const [imageryLayer, setImageryLayer] = useState<'TRUE_COLOR' | 'NDVI'>('TRUE_COLOR');
+  const [imageryLayer, setImageryLayer] = useState<'TRUE_COLOR' | 'NDVI' | 'NDMI' | 'NDWI' | 'SAVI' | 'EVI'>('TRUE_COLOR');
   const [imageryFrom, setImageryFrom] = useState('2026-01-01');
   const [imageryTo, setImageryTo] = useState('2026-12-29');
   const [imageryMeta, setImageryMeta] = useState<any>(null);
@@ -437,7 +437,7 @@ export default function SatelliteIntelligence() {
               return (
                 <Pressable
                   key={i.id}
-                  onPress={() => { setIndexType(i.id); setTab('map'); }}
+                  onPress={() => { setIndexType(i.id); setImageryLayer(i.id as any); setTab('map'); }}
                   style={styles.indexTile}
                 >
                   <Text style={styles.indexCode}>{i.id}</Text>
@@ -517,10 +517,14 @@ export default function SatelliteIntelligence() {
 
           <View style={styles.mapOverlayTop}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 12 }}>
+              <Pressable onPress={() => setImageryLayer('TRUE_COLOR')}
+                style={[styles.layerChip, imageryLayer === 'TRUE_COLOR' && { borderColor: palette.neon, backgroundColor: palette.neon + '22' }]}>
+                <Text style={[styles.layerTxt, imageryLayer === 'TRUE_COLOR' && { color: palette.neon }]}>RGB</Text>
+              </Pressable>
               {INDEXES.map(i => (
-                <Pressable key={i.id} onPress={() => setIndexType(i.id)}
-                  style={[styles.layerChip, indexType === i.id && { borderColor: i.color, backgroundColor: i.color + '22' }]}>
-                  <Text style={[styles.layerTxt, indexType === i.id && { color: i.color }]}>{i.id}</Text>
+                <Pressable key={i.id} onPress={() => { setIndexType(i.id); setImageryLayer(i.id as any); }}
+                  style={[styles.layerChip, imageryLayer === i.id && { borderColor: i.color, backgroundColor: i.color + '22' }]}>
+                  <Text style={[styles.layerTxt, imageryLayer === i.id && { color: i.color }]}>{i.id}</Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -528,10 +532,10 @@ export default function SatelliteIntelligence() {
 
           <View style={styles.mapLegend}>
             <Text style={styles.legendTxt}>
-              {indexType} farm-wide mean: {selectedIndexValue == null ? 'NO DATA' : Number(selectedIndexValue).toFixed(2)} · {selectedIndexHealth.label}
+              {imageryLayer === 'TRUE_COLOR' ? 'TRUE COLOUR SATELLITE VIEW' : `${imageryLayer} · farm-wide mean: ${selectedIndexValue == null ? 'NO DATA' : Number(selectedIndexValue).toFixed(2)} · ${selectedIndexHealth.label}`}
             </Text>
             <Text style={styles.legendNote}>
-              Copernicus Sentinel-2 L2A {imageryLayer === 'TRUE_COLOR' ? 'true-colour' : 'NDVI heatmap'} · {imageryFrom} to {imageryTo}
+              Copernicus Sentinel-2 L2A {imageryLayer === 'TRUE_COLOR' ? 'true-colour' : `${imageryLayer} spectral heatmap`} · {imageryFrom} to {imageryTo}
             </Text>
             <Text style={styles.legendNote}>
               {imageryMetaLoading ? 'Checking scene availability and cloud cover…' :
