@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, Animated, Easing } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, Animated, Easing, Pressable } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { VoiceState, VoicePalette } from '../theme/voiceTheme';
 
@@ -12,7 +12,7 @@ interface Props {
   onMicPress: () => void;
 }
 
-export default function VoiceHero({ state, active, theme, statusLabel, statusSub }: Props) {
+export default function VoiceHero({ state, active, theme, statusLabel, statusSub, onMicPress }: Props) {
   const rotate1 = useRef(new Animated.Value(0)).current;
   const rotate2 = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(1)).current;
@@ -51,6 +51,7 @@ export default function VoiceHero({ state, active, theme, statusLabel, statusSub
 
   return (
     <View style={styles.wrap}>
+      <Pressable accessibilityRole="button" accessibilityLabel={active ? 'Stop voice conversation' : 'Start voice conversation'} onPress={onMicPress} hitSlop={8}>
       <Animated.View style={[styles.orb, { transform: [{ scale: state === 'listening' ? pulse : 1 }] }]}>
         <View style={[styles.ringOuter, { borderColor: color + '20' }]} />
         <View style={[styles.ringMid, { borderColor: color + '3a' }]} />
@@ -82,6 +83,7 @@ export default function VoiceHero({ state, active, theme, statusLabel, statusSub
           )}
         </View>
       </Animated.View>
+      </Pressable>
 
       <Text style={[styles.status, { color: theme.ink }]}>{statusLabel}</Text>
       {statusSub ? <Text style={[styles.statusSub, { color: theme.muted }]}>{statusSub}</Text> : null}
