@@ -149,7 +149,23 @@ export default function SatelliteIntelligence() {
         Alert.alert('No usable satellite observations', data.message || 'No valid Sentinel-2 pixels were returned for this period. Try a wider date range.');
       }
     } catch (e: any) {
-      Alert.alert('Compute failed', e.message);
+      let message = e?.message || 'Satellite analysis failed.';
+      // Supabase FunctionsHttpError keeps the server response in context.
+      // Surface its JSON error instead of the generic "non-2xx status code".
+      try {
+        const response = e?.context;
+        if (response && typeof response.clone === 'function') {
+          const payload = await response.clone().json();
+          if (payload?.error) message = String(payload.error);
+        }
+      } catch {
+        // Keep the SDK message if the response body is not JSON/readable.
+      }
+      if (/Copernicus credentials are required|not configured/i.test(message)) {
+        message += '\n\nAsk the project administrator to configure COPERNICUS_CLIENT_ID and COPERNICUS_CLIENT_SECRET in Supabase → Edge Functions → Secrets, then retry.';
+      }
+      console.warn('Satellite compute failed:', message);
+      Alert.alert('Satellite analysis unavailable', message);
     } finally {
       setComputing(false);
     }
