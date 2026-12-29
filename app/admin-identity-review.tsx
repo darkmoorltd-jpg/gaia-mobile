@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTheme } from 'src/theme';
-import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 
 const API = (process.env.EXPO_PUBLIC_GAIA_API_URL || 'https://gaia-api-xuly.onrender.com').replace(/\/$/, '');
@@ -13,8 +12,6 @@ export default function AdminIdentityReview() {
   const router = useRouter();
   const { palette: p } = useTheme();
   const styles = useMemo(() => makeStyles(p), [p]);
-  const user = useAuth((s: any) => s.user);
-  const isPlatformAdmin = user?.email?.toLowerCase() === 'darkmoorltd@gmail.com';
   const [token, setToken] = useState('');
   const [countries, setCountries] = useState<Country[]>([]);
   const [country, setCountry] = useState('NG');
@@ -28,6 +25,11 @@ export default function AdminIdentityReview() {
   const [decision, setDecision] = useState<'approved' | 'rejected' | null>(null);
   const [tab, setTab] = useState<'queue' | 'assignments'>('queue');
   const [assignmentRows, setAssignmentRows] = useState<any[]>([]);
+  const [assignmentEvents, setAssignmentEvents] = useState<any[]>([]);
+  const [targetAdminId, setTargetAdminId] = useState('');
+  const [assignmentCountry, setAssignmentCountry] = useState('NG');
+  const [assignmentReason, setAssignmentReason] = useState('ADMIN_APPOINTMENT');
+  const [assignmentNotes, setAssignmentNotes] = useState('');
 
   const request = useCallback(async (path: string, init: RequestInit = {}) => {
     if (!token) throw new Error('Your session is not ready. Sign in again.');
@@ -56,10 +58,18 @@ export default function AdminIdentityReview() {
   }, [token, country, request]);
 
   const loadAssignments = useCallback(async () => {
-    // Deliberately read-only until the server-side platform-admin assignment
-    // grant/revoke endpoints and immutable assignment audit are deployed.
-    setAssignmentRows([]);
-  }, []);
+    try {
+      const [assignments, history] = await Promise.all([
+        request('/identity/admin/assignments'),
+        request('/identity/admin/assignment-history'),
+      ]);
+      setAssignmentRows(assignments.assignments || []);
+      setAssignmentEvents(history.events || []);
+    } catch (e: any) {
+      setAssignmentRows([]); setAssignmentEvents([]);
+      Alert.alert('Platform Admin authorization required', e.message);
+    }
+  }, [request]);
 
   useEffect(() => {
     let active = true;
@@ -109,8 +119,6 @@ export default function AdminIdentityReview() {
     finally { setBusy(false); }
   };
 
-  if (!isPlatformAdmin) return <View style={styles.center}><Text style={styles.danger}>Access denied</Text><Text style={styles.muted}>Platform Admin access is required.</Text></View>;
-
   const renderCase = ({ item }: { item: CaseRow }) => (
     <Pressable onPress={() => openCase(item)} style={styles.card}>
       <View style={styles.rowBetween}><Text style={styles.cardTitle}>{item.subject_role.toUpperCase()} · {item.id.slice(0, 8)}</Text><Text style={styles.status}>{item.status.replace('_', ' ').toUpperCase()}</Text></View>
@@ -137,10 +145,44 @@ export default function AdminIdentityReview() {
         <View style={styles.rowBetween}><Text style={styles.section}>Cases awaiting review</Text><Pressable onPress={loadQueue}><Text style={styles.link}>REFRESH</Text></Pressable></View>
         {loading ? <ActivityIndicator color={p.neon} /> : cases.length ? <FlatList data={cases} renderItem={renderCase} keyExtractor={x => x.id} scrollEnabled={false} /> : <View style={styles.empty}><Text style={styles.cardTitle}>No cases in this queue</Text><Text style={styles.muted}>No eligible cases were returned for {country}.</Text></View>}
       </> : <>
-        <Text style={styles.section}>Country Admin assignments</Text>
-        <Text style={styles.muted}>Only the platform-level authority may grant or revoke country Admin access. Assignment changes must be server-authorised and audited.</Text>
-        {assignmentRows.map((a, i) => <View key={a.id || i} style={styles.card}><Text style={styles.cardTitle}>{a.country_code} · {a.admin_user_id}</Text><Text style={styles.muted}>{a.active ? 'ACTIVE' : 'INACTIVE'} · {a.revoked_at || 'No revocation recorded'}</Text></View>)}
-        {!assignmentRows.length && <View style={styles.empty}><Text style={styles.cardTitle}>No assignment records returned</Text><Text style={styles.muted}>The assignment-management API must be deployed and provisioned before changes can be made here. No direct client-side table writes are permitted.</Text></View>}
+        <Text style={styles.section}>Grant country Admin access</Text>
+        <Text style={styles.muted}>Authorization is enforced by Postgres against the caller's active super_admin role. Client email and profile metadata are not used as authority.</Text>
+        <Text style={styles.label}>TARGET USER UUID</Text>
+        <TextInput value={targetAdminId} onChangeText={setTargetAdminId} autoCapitalize="none" placeholder="Supabase auth user UUID" placeholderTextColor={p.textDim} style={styles.input} />
+        <Text style={styles.label}>COUNTRY</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.countryStrip}>
+          {countries.map(c => <Pressable key={c.code} onPress={() => setAssignmentCountry(c.code)} style={[styles.countryChip, assignmentCountry === c.code && styles.countryActive]}><Text style={[styles.countryText, assignmentCountry === c.code && styles.countryTextActive]}>{c.code} · {c.name}</Text></Pressable>)}
+        </ScrollView>
+        <Text style={styles.label}>REASON CODE</Text>
+        <TextInput value={assignmentReason} onChangeText={setAssignmentReason} autoCapitalize="characters" placeholder="ADMIN_APPOINTMENT" placeholderTextColor={p.textDim} style={styles.input} />
+        <Text style={styles.label}>NOTES</Text>
+        <TextInput value={assignmentNotes} onChangeText={setAssignmentNotes} multiline placeholder="Appointment authority / context" placeholderTextColor={p.textDim} style={styles.input} />
+        <Pressable disabled={busy || !targetAdminId.trim()} onPress={async () => {
+          if (!/^[0-9a-f-]{36}$/i.test(targetAdminId.trim()) || !/^[A-Z0-9_.-]{3,64}$/.test(assignmentReason.trim())) { Alert.alert('Invalid assignment', 'Provide a valid auth user UUID and reason code.'); return; }
+          setBusy(true);
+          try {
+            await request('/identity/admin/assignments', { method:'POST', body:JSON.stringify({admin_user_id:targetAdminId.trim(),country_code:assignmentCountry,reason_code:assignmentReason.trim(),notes:assignmentNotes.trim() || null}) });
+            setTargetAdminId(''); setAssignmentNotes('');
+            Alert.alert('Assignment granted', 'The country Admin grant and audit event were committed.');
+            await loadAssignments();
+          } catch(e:any) { Alert.alert('Grant denied',e.message); }
+          finally { setBusy(false); }
+        }} style={[styles.action,styles.approve]}><Text style={styles.actionText}>{busy ? 'PROCESSING…' : 'GRANT COUNTRY ADMIN'}</Text></Pressable>
+        <Text style={styles.section}>Existing assignments</Text>
+        {assignmentRows.map((a, i) => <View key={a.id || i} style={styles.card}>
+          <Text style={styles.cardTitle}>{a.country_code} · {a.admin_user_id}</Text>
+          <Text style={styles.muted}>{a.active ? 'ACTIVE' : 'REVOKED'} · Assigned {new Date(a.created_at).toLocaleString()}</Text>
+          {a.active ? <Pressable disabled={busy} onPress={() => Alert.prompt ? Alert.prompt('Revoke country Admin','Enter a mandatory reason code',async value => {
+            if (!value || !/^[A-Z0-9_.-]{3,64}$/.test(value.trim())) { Alert.alert('Reason required','Use a valid reason code.'); return; }
+            setBusy(true);
+            try { await request('/identity/admin/assignments/revoke',{method:'POST',body:JSON.stringify({assignment_id:a.id,reason_code:value.trim(),notes:null})}); await loadAssignments(); Alert.alert('Assignment revoked','Revocation is recorded in the append-only history.'); }
+            catch(e:any){Alert.alert('Revocation denied',e.message);}
+            finally{setBusy(false);}
+          }) : Alert.alert('Revoke assignment','Use the reason field above, then retry from a supported prompt interface.')} style={styles.action}><Text style={styles.link}>REVOKE ACCESS</Text></Pressable> : null}
+        </View>)}
+        <Text style={styles.section}>Immutable assignment history</Text>
+        {assignmentEvents.map((e:any) => <View key={e.id} style={styles.timeline}><Text style={styles.cardTitle}>{e.action.toUpperCase()} · {e.country_code}</Text><Text style={styles.muted}>Target: {e.admin_user_id} · Actor: {e.actor_user_id}</Text><Text style={styles.muted}>{e.reason_code} · {new Date(e.created_at).toLocaleString()}</Text><Text style={styles.body}>{e.notes || ''}</Text></View>)}
+        {!assignmentRows.length && <Text style={styles.muted}>No country Admin assignments exist yet.</Text>}
       </>}
     </ScrollView>
 
