@@ -133,6 +133,9 @@ export default function AdminIdentityReview() {
       <Text style={styles.eyebrow}>DARKMOORAI · GLOBAL IDENTITY</Text>
       <Text style={styles.title}>Identity Admin Console</Text>
       <Text style={styles.muted}>Country-scoped review. Automated checks and reviewer recommendations never replace the Admin decision.</Text>
+      <Pressable onPress={() => router.push('/global-identity-review' as any)} style={{ backgroundColor: p.neon, borderRadius: 10, padding: 13, alignItems: 'center', marginTop: 14 }}>
+        <Text style={{ color: '#06120c', fontSize: 11, fontWeight: '900' }}>OPEN COMPLETE REVIEW WORKSPACE →</Text>
+      </Pressable>
       <View style={styles.tabs}>
         <Pressable onPress={() => setTab('queue')} style={[styles.tab, tab === 'queue' && styles.tabActive]}><Text style={styles.tabText}>REVIEW QUEUE</Text></Pressable>
         <Pressable onPress={() => setTab('assignments')} style={[styles.tab, tab === 'assignments' && styles.tabActive]}><Text style={styles.tabText}>ADMIN ASSIGNMENTS</Text></Pressable>
