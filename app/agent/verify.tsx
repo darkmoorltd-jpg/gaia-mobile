@@ -76,7 +76,8 @@ type Farm = {
 
 export default function Verify() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ farmerId?: string }>();
+  const params = useLocalSearchParams<{ farmerId?: string; selfService?: string }>();
+  const selfService = params.selfService === '1' && !!user?.id && params.farmerId === user.id;
   const { palette } = useTheme();
   const user = useAuth((s: any) => s.user);
   const styles = useMemo(() => createStyles(palette), [palette]);
@@ -160,6 +161,18 @@ export default function Verify() {
   const loadFarmers = useCallback(async () => {
     setLoading(true);
     try {
+      if (selfService && user?.id) {
+        const { data: gate, error: gateError } = await supabase.rpc('farmer_phase2_gate_status');
+        if (gateError) throw gateError;
+        if (!gate?.phase2_unlocked) throw new Error('Phase 1 Admin approval is required before farm verification.');
+        const { data: reg, error: regError } = await supabase.from('farmer_registry').select('*').eq('user_id', user.id).maybeSingle();
+        if (regError) throw regError;
+        if (!reg) throw new Error('Your approved registration has not yet provisioned a farmer record. Contact support.');
+        const own = { user_id: user.id, name: reg.full_name || user.email || 'Farmer', phone: reg.phone, state: reg.state, lga: reg.lga };
+        setFarmers([own]);
+        await applyFarmer(own);
+        return;
+      }
       const { data, error } = await supabase.rpc('agent_my_farmers', { p_filter: 'all', p_search: null, p_limit: 300 });
       if (!error && data) {
         const list = Array.isArray(data) ? data : [];
@@ -169,10 +182,11 @@ export default function Verify() {
           const found = list.find((x: any) => x.user_id === fid);
           if (found) applyFarmer(found);
         }
-      }
-    } catch {}
-    setLoading(false);
-  }, [params.farmerId]);
+      } else if (error) throw error;
+    } catch (e: any) {
+      Alert.alert('Unable to load verification', e?.message || 'Please retry.');
+    } finally { setLoading(false); }
+  }, [params.farmerId, selfService, user?.id, user?.email]);
 
   const loadWallet = useCallback(async () => {
     if (!user) return;
