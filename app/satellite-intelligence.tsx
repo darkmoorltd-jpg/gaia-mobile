@@ -40,11 +40,6 @@ function healthOf(v: number | null, idx: string) {
   return { color: '#ff3b5c', label: t.lowLabel };
 }
 
-const MAP_LAYERS = [
-  { id: 'true', label: 'True Color', url: (y: number) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${y}_3857/default/g/{z}/{y}/{x}.jpg` },
-  { id: 'sentinel', label: 'Sentinel-2', url: (y: number) => `https://services.sentinel-hub.com/ogc/wmts/xxx` },
-];
-
 export default function SatelliteIntelligence() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
@@ -154,7 +149,11 @@ export default function SatelliteIntelligence() {
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || 'Compute failed');
       await load();
-      Alert.alert('Analysis complete', `${data.rows_written || 0} readings updated`);
+      if (Number(data.rows_written || 0) > 0) {
+        Alert.alert('Satellite analysis complete', `${data.rows_written} real Sentinel-2 observations saved.`);
+      } else {
+        Alert.alert('No usable satellite observations', data.message || 'No valid Sentinel-2 pixels were returned for this period. Try a wider date range.');
+      }
     } catch (e: any) {
       Alert.alert('Compute failed', e.message);
     } finally {
@@ -262,6 +261,15 @@ export default function SatelliteIntelligence() {
           {farm.crop || 'Farm'} · {farm.area_hectares ? `${Number(farm.area_hectares).toFixed(2)} ha` : '—'}
           {farm.is_plot && farm.soil_quality_score ? `  ·  SOIL ${Math.round(farm.soil_quality_score)}/100` : ''}
         </Text>
+        <Pressable
+          onPress={() => router.push({
+            pathname: '/farm-mapping',
+            params: { farmerId: farm.farmer_id || farm.user_id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}) },
+          } as any)}
+          style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: palette.neon }}
+        >
+          <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>EDIT FARM BOUNDARY</Text>
+        </Pressable>
       </View>
 
       <ScrollView
