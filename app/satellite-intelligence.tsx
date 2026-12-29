@@ -138,13 +138,15 @@ export default function SatelliteIntelligence() {
     setComputing(true);
     try {
       const { data, error } = await supabase.functions.invoke('satellite-stats', {
-        body: { farm_id: parentFarmId, plot_id: plotId || farm?.plot_id, index_type: indexType, days_back: rangeDays },
+        body: { farm_id: parentFarmId, plot_id: plotId || farm?.plot_id, index_type: 'ALL', days_back: rangeDays },
       });
       if (error) throw error;
       if (!data?.ok) throw new Error(data?.error || 'Compute failed');
       await load();
       if (Number(data.rows_written || 0) > 0) {
-        Alert.alert('Satellite analysis complete', `${data.rows_written} real Sentinel-2 observations saved.`);
+        const completed = Array.isArray(data.completed_indices) ? data.completed_indices.join(', ') : 'requested indices';
+        const missing = Array.isArray(data.empty_indices) && data.empty_indices.length ? `\nNo usable imagery: ${data.empty_indices.join(', ')}.` : '';
+        Alert.alert('Satellite analysis complete', `${data.rows_written} observations saved across ${completed}.${missing}`);
       } else {
         Alert.alert('No usable satellite observations', data.message || 'No valid Sentinel-2 pixels were returned for this period. Try a wider date range.');
       }
@@ -162,7 +164,7 @@ export default function SatelliteIntelligence() {
         // Keep the SDK message if the response body is not JSON/readable.
       }
       if (/Copernicus credentials are required|not configured/i.test(message)) {
-        message += '\n\nAsk the project administrator to configure COPERNICUS_CLIENT_ID and COPERNICUS_CLIENT_SECRET in Supabase → Edge Functions → Secrets, then retry.';
+        message += '\n\nAsk the project administrator to verify COPERNICUS_CLIENT_ID and COPERNICUS_CLIENT_SECRET in the Render service environment.';
       }
       console.warn('Satellite compute failed:', message);
       Alert.alert('Satellite analysis unavailable', message);
@@ -401,14 +403,14 @@ export default function SatelliteIntelligence() {
           </View>
 
           <Text style={styles.sectionLbl}>VEGETATION DISTRIBUTION</Text>
-          {ndvi ? (
+          {ndvi && [ndvi.healthy_pct, ndvi.moderate_pct, ndvi.stressed_pct, ndvi.bare_pct].some((v: any) => v != null) ? (
             <View style={styles.distBlock}>
               <DistBar label="HEALTHY" pct={Number(ndvi.healthy_pct) || 0} color="#00ff88" />
               <DistBar label="MODERATE" pct={Number(ndvi.moderate_pct) || 0} color="#ffb300" />
               <DistBar label="STRESSED" pct={Number(ndvi.stressed_pct) || 0} color="#ff6b35" />
               <DistBar label="BARE" pct={Number(ndvi.bare_pct) || 0} color="#ff3b5c" />
             </View>
-          ) : <Text style={styles.empty}>No NDVI data yet.</Text>}
+          ) : <Text style={styles.empty}>Distribution unavailable — pixel-class statistics have not been computed.</Text>}
 
           <Pressable onPress={computeFresh} disabled={computing} style={[styles.cta, computing && { opacity: 0.5 }]}>
             {computing ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>FETCH LATEST SENTINEL-2 ({rangeDays}D)</Text>}
