@@ -43,12 +43,13 @@ export default function Verification() {
   const [countries,setCountries]=useState<any[]>([]); const [country,setCountry]=useState('NG'); const [residence,setResidence]=useState('NG');
   const [config,setConfig]=useState<any>(null); const [caseId,setCaseId]=useState<string|null>(null);
   const [payload,setPayload]=useState<Record<string,any>>({}); const [docs,setDocs]=useState<Record<string,string>>({});
-  const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [status,setStatus]=useState('');
+  const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [status,setStatus]=useState(''); const [phase2Gate,setPhase2Gate]=useState<any>(null);
   const fields:Field[]=config?.configuration?.registration_form?.fields||[];
   const requiredDocs:DocRequirement[]=(config?.configuration?.registration_form?.required_documents||[]).filter((d:DocRequirement)=>d.required!==false);
   const loadCountries=useCallback(async()=>{const {data,error}=await supabase.from('countries').select('code,name').order('name');if(error)throw error;setCountries(data||[]);},[]);
   const loadConfig=useCallback(async(code:string)=>{setLoading(true);setConfig(null);setCaseId(null);setDocs({});setPayload({});try{const {data,error}=await supabase.rpc('identity_farmer_registration_config',{p_country_code:code});if(error)throw error;setConfig(data);setStatus('');}catch(e:any){setStatus(e.message||'Could not load jurisdiction configuration.');}finally{setLoading(false);}},[]);
   useEffect(()=>{loadCountries().catch((e:any)=>setStatus(e.message));},[loadCountries]);
+  useFocusEffect(useCallback(()=>{let live=true;(async()=>{try{const {data,error}=await supabase.rpc('farmer_phase2_gate_status');if(error)throw error;if(live)setPhase2Gate(data);}catch{if(live)setPhase2Gate(null);}})();return()=>{live=false;};},[]));
   useEffect(()=>{if(country.length===2)loadConfig(country.toUpperCase());},[country,loadConfig]);
 
   const startCase=async()=>{
@@ -89,6 +90,8 @@ export default function Verification() {
     <Pressable onPress={()=>router.back()}><Text style={styles.back}>← BACK</Text></Pressable>
     <Text style={styles.eyebrow}>GAIA GLOBAL IDENTITY · PHASE 01</Text><Text style={styles.title}>Farmer Registration</Text>
     <Text style={styles.copy}>Registration requirements are loaded from the selected jurisdiction's approved, versioned configuration. Government identity-provider verification is not implied.</Text>
+    {phase2Gate?.phase2_unlocked?<View style={styles.notice}><Text style={styles.noticeTitle}>PHASE 1 APPROVED · PHASE 2 UNLOCKED</Text><Text style={styles.copy}>Your registration has been approved by an authorised Admin. You can now complete farm and agricultural verification.</Text><Pressable onPress={()=>router.push(('/agent/verify?farmerId='+user.id+'&selfService=1') as any)} style={styles.primary}><Text style={styles.primaryText}>CONTINUE TO FARM VERIFICATION →</Text></Pressable></View>:null}
+    {phase2Gate&&!phase2Gate.phase2_unlocked?<Text style={styles.copy}>Phase 2 status: {phase2Gate.phase1_status||'not started'}. Farm verification unlocks only after Phase 1 Admin approval.</Text>:null}
     <Text style={styles.label}>NATIONALITY / REGISTRATION JURISDICTION</Text>
     <TextInput value={country} onChangeText={v=>setCountry(v.toUpperCase().slice(0,2))} placeholder="ISO alpha-2 code, e.g. NG" placeholderTextColor={palette.textDim} autoCapitalize="characters" style={styles.input}/>
     {countries.length>0?<ScrollView horizontal showsHorizontalScrollIndicator={false} style={{maxHeight:44}}>{countries.filter(c=>c.code.includes(country)||c.name.toLowerCase().includes(country.toLowerCase())).slice(0,8).map(c=><Pressable key={c.code} onPress={()=>setCountry(c.code)} style={styles.countryChip}><Text style={styles.optionText}>{c.name} ({c.code})</Text></Pressable>)}</ScrollView>:null}
