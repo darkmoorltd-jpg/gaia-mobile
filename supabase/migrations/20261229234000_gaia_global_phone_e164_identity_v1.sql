@@ -4,11 +4,11 @@ alter table public.farmer_registry add column if not exists phone_e164 text, add
 alter table public.agent_applications add column if not exists phone_e164 text, add column if not exists phone_country_code text;
 
 alter table public.user_profiles drop constraint if exists user_profiles_phone_e164_format_check;
-alter table public.user_profiles add constraint user_profiles_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\\+[1-9][0-9]{7,14}$');
+alter table public.user_profiles add constraint user_profiles_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\+[1-9][0-9]{7,14}$');
 alter table public.farmer_registry drop constraint if exists farmer_registry_phone_e164_format_check;
-alter table public.farmer_registry add constraint farmer_registry_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\\+[1-9][0-9]{7,14}$');
+alter table public.farmer_registry add constraint farmer_registry_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\+[1-9][0-9]{7,14}$');
 alter table public.agent_applications drop constraint if exists agent_applications_phone_e164_format_check;
-alter table public.agent_applications add constraint agent_applications_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\\+[1-9][0-9]{7,14}$');
+alter table public.agent_applications add constraint agent_applications_phone_e164_format_check check (phone_e164 is null or phone_e164 ~ '^\+[1-9][0-9]{7,14}$');
 
 alter table public.user_profiles drop constraint if exists user_profiles_phone_country_code_check;
 alter table public.user_profiles add constraint user_profiles_phone_country_code_check check (phone_country_code is null or phone_country_code ~ '^[A-Z]{2}$');
