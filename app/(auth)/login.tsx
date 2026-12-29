@@ -124,64 +124,27 @@ export default function Login() {
     setBusy(true); setError('');
     let identifier = email.trim();
 
-    // Phone sign-in is OTP-based. Never resolve a phone number to an email
-    // through a public profile query or expose account email addresses.
-    if (identifier && !identifier.includes('@')) {
-      try {
-        const raw = identifier.trim();
-        let phoneE164 = '';
-        if (raw.startsWith('+') || raw.startsWith('00')) {
-          let digits = raw.replace(/[^0-9]/g, '');
-          if (raw.startsWith('00')) digits = digits.slice(2);
-          if (digits.length < 7 || digits.length > 15 || digits.startsWith('0')) {
-            throw new Error('Enter a valid international phone number.');
-          }
-          phoneE164 = '+' + digits;
-        } else {
-          const { data: countryRow, error: countryError } = await supabase
-            .from('countries')
-            .select('phone_prefix')
-            .eq('code', localCountry.toUpperCase())
-            .maybeSingle();
-          if (countryError || !countryRow?.phone_prefix) {
-            throw new Error('Select a country or enter the full international number, including + and country code.');
-          }
-          const normalized = normalizePhoneNumber(raw, '+' + String(countryRow.phone_prefix).replace(/[^0-9]/g, ''), localCountry);
-          if (!normalized.ok) throw new Error(normalized.error);
-          phoneE164 = normalized.e164;
-        }
-
-        const { error: otpError } = await supabase.auth.signInWithOtp({
-          phone: phoneE164,
-          options: { shouldCreateUser: false },
-        });
-        if (otpError) throw otpError;
-        setBusy(false);
-        router.replace(`/(auth)/verify-phone?mode=signin&phone=${encodeURIComponent(phoneE164)}` as any);
-        return;
-      } catch (phoneError: any) {
-        setError(phoneError?.message || 'Could not send a phone sign-in code.');
-        setBusy(false);
-        return;
-      }
+    if (!identifier.includes('@')) {
+      setError('Sign in with your email address. Phone numbers are used for verification, not account login.');
+      setBusy(false);
+      return;
     }
 
     const err = await signIn(identifier, password);
-    // Metadata only identifies the pending number; Supabase Auth confirmation
-    // and the server-side registry decide whether it is trusted.
+    // Robase phone verification is an independent identity check after email login.
     if (!err) {
       const { data: { user: me } } = await supabase.auth.getUser();
       const pendingPhone = String(me?.user_metadata?.phone_e164 || '');
-      if (me && pendingPhone && (!me.phone_confirmed_at || me.phone !== pendingPhone)) {
-        setBusy(false);
-        router.replace('/(auth)/verify-phone' as any);
-        return;
-      }
-      if (me?.phone_confirmed_at) {
-        const { data: phoneResult, error: phoneRegistryError } = await supabase.rpc('gaia_register_verified_my_phone');
-        if (phoneRegistryError || phoneResult?.verified !== true) {
-          setError(phoneRegistryError?.message || 'This phone number is already linked to another GAIA account.');
+      if (me && pendingPhone) {
+        const { data: registered } = await supabase
+          .from('user_phone_numbers')
+          .select('phone_e164')
+          .eq('user_id', me.id)
+          .eq('phone_e164', pendingPhone)
+          .maybeSingle();
+        if (!registered) {
           setBusy(false);
+          router.replace('/(auth)/verify-phone' as any);
           return;
         }
       }
