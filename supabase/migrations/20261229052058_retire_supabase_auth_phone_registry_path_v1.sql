@@ -1,0 +1,1 @@
+revoke all on function public.gaia_register_verified_my_phone() from public, anon, authenticated;
