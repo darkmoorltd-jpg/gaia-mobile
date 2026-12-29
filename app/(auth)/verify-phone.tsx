@@ -177,6 +177,10 @@ export default function VerifyPhoneScreen() {
         </Pressable>
         {!!error && <Text style={styles.error}>{error}</Text>}
         {!!notice && <Text style={styles.notice}>{notice}</Text>}
+        <Pressable onPress={() => router.replace('/(tabs)' as any)}>
+          <Text style={styles.secondary}>CONTINUE WITH EMAIL ONLY</Text>
+        </Pressable>
+        <Text style={styles.muted}>Phone verification can be completed later. Some countries do not yet have an enabled delivery route.</Text>
         <Pressable onPress={() => router.back()}><Text style={styles.muted}>Back</Text></Pressable>
       </View>
     </KeyboardAvoidingView>
