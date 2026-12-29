@@ -74,7 +74,7 @@ export default function Signup() {
       await AS.setItem('gaia_pending_country', JSON.stringify({
         code: country,
         name: picked?.name || country,
-        payment_provider: picked?.payment_provider || 'paystack',
+        payment_provider: country === 'NG' ? (picked?.payment_provider || 'paystack') : null,
         ts: Date.now(),
       }));
       console.log('[signup] pending saved:', country, picked?.name);
