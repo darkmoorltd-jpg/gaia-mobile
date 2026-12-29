@@ -2,8 +2,8 @@
 // Country presence means selectable, not that GAIA services are operational in that jurisdiction.
 export interface CountryInfo {
   code: string; name: string; region: string; phone_prefix: string | null;
-  currency: string | null; currency_symbol: string | null; languages: string[];
-  default_language: string;
+  currency: string | null; currency_symbol: string | null; currency_codes: string[];
+  languages: string[]; default_language: string;
   payment_provider: 'paystack' | 'flutterwave' | 'stripe' | null;
   iso_alpha3: string; iso_numeric: string; m49_code: string; continent: string;
   subregion: string | null;
@@ -14,9 +14,12 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "code": "AF",
     "name": "Afghanistan",
     "region": "south_asia",
+    "phone_prefix": "+93",
     "currency": "AFN",
     "currency_symbol": "؋",
-    "phone_prefix": "+93",
+    "currency_codes": [
+      "AFN"
+    ],
     "languages": [
       "fa",
       "ps",
@@ -30,16 +33,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "004",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AX",
     "name": "Åland Islands",
     "region": "europe",
+    "phone_prefix": "+358",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+358",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "sv"
     ],
@@ -50,16 +55,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "248",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Part of FI",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "AL",
     "name": "Albania",
     "region": "europe",
+    "phone_prefix": "+355",
     "currency": "ALL",
     "currency_symbol": null,
-    "phone_prefix": "+355",
+    "currency_codes": [
+      "ALL"
+    ],
     "languages": [
       "sq",
       "el"
@@ -71,16 +78,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "008",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DZ",
     "name": "Algeria",
     "region": "north_africa",
+    "phone_prefix": "213",
     "currency": "DZD",
     "currency_symbol": "د.ج",
-    "phone_prefix": "213",
+    "currency_codes": [
+      "DZD"
+    ],
     "languages": [
       "ar",
       "fr"
@@ -92,16 +101,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "012",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AS",
     "name": "American Samoa",
     "region": "oceania",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en",
       "sm",
@@ -114,16 +125,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "016",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Territory of US",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "AD",
     "name": "Andorra",
     "region": "europe",
+    "phone_prefix": "+376",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+376",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "ca"
     ],
@@ -134,16 +147,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "020",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AO",
     "name": "Angola",
     "region": "southern_africa",
+    "phone_prefix": "244",
     "currency": "AOA",
     "currency_symbol": "Kz",
-    "phone_prefix": "244",
+    "currency_codes": [
+      "AOA"
+    ],
     "languages": [
       "pt"
     ],
@@ -154,16 +169,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "024",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AI",
     "name": "Anguilla",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -174,16 +191,16 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "660",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "AQ",
     "name": "Antarctica",
     "region": "other",
+    "phone_prefix": "+672",
     "currency": null,
     "currency_symbol": null,
-    "phone_prefix": "+672",
+    "currency_codes": [],
     "languages": [],
     "default_language": "en",
     "payment_provider": null,
@@ -192,16 +209,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "010",
     "continent": "AN",
     "subregion": null,
-    "independence_label": "International",
     "jurisdiction_class": "international_area"
   },
   {
     "code": "AG",
     "name": "Antigua & Barbuda",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -212,16 +231,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "028",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AR",
     "name": "Argentina",
     "region": "south_america",
+    "phone_prefix": "54",
     "currency": "ARS",
     "currency_symbol": "$",
-    "phone_prefix": "54",
+    "currency_codes": [
+      "ARS"
+    ],
     "languages": [
       "es"
     ],
@@ -232,16 +253,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "032",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AM",
     "name": "Armenia",
     "region": "middle_east",
+    "phone_prefix": "+374",
     "currency": "AMD",
     "currency_symbol": "֏",
-    "phone_prefix": "+374",
+    "currency_codes": [
+      "AMD"
+    ],
     "languages": [
       "hy"
     ],
@@ -252,16 +275,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "051",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AW",
     "name": "Aruba",
     "region": "north_america",
+    "phone_prefix": "+297",
     "currency": "AWG",
     "currency_symbol": null,
-    "phone_prefix": "+297",
+    "currency_codes": [
+      "AWG"
+    ],
     "languages": [
       "nl",
       "pap",
@@ -275,16 +300,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "533",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of NL",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "AU",
     "name": "Australia",
     "region": "oceania",
+    "phone_prefix": "61",
     "currency": "AUD",
     "currency_symbol": "A$",
-    "phone_prefix": "61",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "en"
     ],
@@ -295,16 +322,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "036",
     "continent": "OC",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AT",
     "name": "Austria",
     "region": "europe",
+    "phone_prefix": "43",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "43",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "de"
     ],
@@ -315,16 +344,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "040",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AZ",
     "name": "Azerbaijan",
     "region": "middle_east",
+    "phone_prefix": "+994",
     "currency": "AZN",
     "currency_symbol": "₼",
-    "phone_prefix": "+994",
+    "currency_codes": [
+      "AZN"
+    ],
     "languages": [
       "az",
       "ru",
@@ -337,16 +368,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "031",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BS",
     "name": "Bahamas",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "BSD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "BSD"
+    ],
     "languages": [
       "en"
     ],
@@ -357,16 +390,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "044",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BH",
     "name": "Bahrain",
     "region": "middle_east",
+    "phone_prefix": "+973",
     "currency": "BHD",
     "currency_symbol": null,
-    "phone_prefix": "+973",
+    "currency_codes": [
+      "BHD"
+    ],
     "languages": [
       "ar",
       "en",
@@ -380,16 +415,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "048",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BD",
     "name": "Bangladesh",
     "region": "south_asia",
+    "phone_prefix": "880",
     "currency": "BDT",
     "currency_symbol": "৳",
-    "phone_prefix": "880",
+    "currency_codes": [
+      "BDT"
+    ],
     "languages": [
       "bn"
     ],
@@ -400,16 +437,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "050",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BB",
     "name": "Barbados",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "BBD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "BBD"
+    ],
     "languages": [
       "en"
     ],
@@ -420,16 +459,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "052",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BY",
     "name": "Belarus",
     "region": "europe",
+    "phone_prefix": "+375",
     "currency": "BYN",
     "currency_symbol": null,
-    "phone_prefix": "+375",
+    "currency_codes": [
+      "BYN"
+    ],
     "languages": [
       "be",
       "ru"
@@ -441,16 +482,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "112",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BE",
     "name": "Belgium",
     "region": "europe",
+    "phone_prefix": "32",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "32",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "nl",
       "fr",
@@ -463,16 +506,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "056",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BZ",
     "name": "Belize",
     "region": "north_america",
+    "phone_prefix": "+501",
     "currency": "BZD",
     "currency_symbol": "$",
-    "phone_prefix": "+501",
+    "currency_codes": [
+      "BZD"
+    ],
     "languages": [
       "en",
       "es"
@@ -484,16 +529,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "084",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BJ",
     "name": "Benin",
     "region": "west_africa",
+    "phone_prefix": "229",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "229",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -504,16 +551,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "204",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BM",
     "name": "Bermuda",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "BMD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "BMD"
+    ],
     "languages": [
       "en",
       "pt"
@@ -525,16 +574,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "060",
     "continent": "NA",
     "subregion": "Northern America",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "BT",
     "name": "Bhutan",
     "region": "south_asia",
-    "currency": "INR,BTN",
-    "currency_symbol": "₹,BTN",
     "phone_prefix": "+975",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "INR",
+      "BTN"
+    ],
     "languages": [
       "dz"
     ],
@@ -545,16 +597,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "064",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BO",
     "name": "Bolivia",
     "region": "south_america",
+    "phone_prefix": "591",
     "currency": "BOB",
     "currency_symbol": "Bs",
-    "phone_prefix": "591",
+    "currency_codes": [
+      "BOB"
+    ],
     "languages": [
       "es",
       "qu",
@@ -567,16 +621,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "068",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BA",
     "name": "Bosnia",
     "region": "europe",
+    "phone_prefix": "+387",
     "currency": "BAM",
     "currency_symbol": "KM",
-    "phone_prefix": "+387",
+    "currency_codes": [
+      "BAM"
+    ],
     "languages": [
       "bs",
       "hr",
@@ -589,16 +645,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "070",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BW",
     "name": "Botswana",
     "region": "southern_africa",
+    "phone_prefix": "267",
     "currency": "BWP",
     "currency_symbol": "P",
-    "phone_prefix": "267",
+    "currency_codes": [
+      "BWP"
+    ],
     "languages": [
       "en",
       "tn"
@@ -610,16 +668,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "072",
     "continent": "AF",
     "subregion": "Southern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BV",
     "name": "Bouvet Island",
     "region": "south_america",
+    "phone_prefix": "+47",
     "currency": "NOK",
     "currency_symbol": "kr",
-    "phone_prefix": "+47",
+    "currency_codes": [
+      "NOK"
+    ],
     "languages": [],
     "default_language": "en",
     "payment_provider": null,
@@ -628,16 +688,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "074",
     "continent": "AN",
     "subregion": "South America",
-    "independence_label": "Territory of NO",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "BR",
     "name": "Brazil",
     "region": "south_america",
+    "phone_prefix": "55",
     "currency": "BRL",
     "currency_symbol": "R$",
-    "phone_prefix": "55",
+    "currency_codes": [
+      "BRL"
+    ],
     "languages": [
       "pt"
     ],
@@ -648,16 +710,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "076",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IO",
     "name": "British Indian Ocean Territory",
     "region": "east_africa",
+    "phone_prefix": "+246",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+246",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en"
     ],
@@ -668,16 +732,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "086",
     "continent": "AS",
     "subregion": "Eastern Africa",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "VG",
     "name": "British Virgin Islands",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en"
     ],
@@ -688,16 +754,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "092",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "BN",
     "name": "Brunei",
     "region": "other",
+    "phone_prefix": "+673",
     "currency": "BND",
     "currency_symbol": "$",
-    "phone_prefix": "+673",
+    "currency_codes": [
+      "BND"
+    ],
     "languages": [
       "ms",
       "en"
@@ -709,16 +777,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "096",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BG",
     "name": "Bulgaria",
     "region": "europe",
+    "phone_prefix": "359",
     "currency": "BGN",
     "currency_symbol": "лв",
-    "phone_prefix": "359",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "bg"
     ],
@@ -729,16 +799,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "100",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BF",
     "name": "Burkina Faso",
     "region": "west_africa",
+    "phone_prefix": "226",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "226",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -749,16 +821,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "854",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BI",
     "name": "Burundi",
     "region": "east_africa",
+    "phone_prefix": "257",
     "currency": "BIF",
     "currency_symbol": "FBu",
-    "phone_prefix": "257",
+    "currency_codes": [
+      "BIF"
+    ],
     "languages": [
       "rn",
       "fr"
@@ -770,16 +844,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "108",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KH",
     "name": "Cambodia",
     "region": "southeast_asia",
+    "phone_prefix": "855",
     "currency": "KHR",
     "currency_symbol": "៛",
-    "phone_prefix": "855",
+    "currency_codes": [
+      "KHR"
+    ],
     "languages": [
       "km"
     ],
@@ -790,16 +866,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "116",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CM",
     "name": "Cameroon",
     "region": "central_africa",
+    "phone_prefix": "237",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "237",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "fr",
       "en"
@@ -811,16 +889,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "120",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CA",
     "name": "Canada",
     "region": "north_america",
+    "phone_prefix": "1",
     "currency": "CAD",
     "currency_symbol": "C$",
-    "phone_prefix": "1",
+    "currency_codes": [
+      "CAD"
+    ],
     "languages": [
       "en",
       "fr"
@@ -832,16 +912,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "124",
     "continent": "NA",
     "subregion": "Northern America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CV",
     "name": "Cape Verde",
     "region": "west_africa",
+    "phone_prefix": "238",
     "currency": "CVE",
     "currency_symbol": "$",
-    "phone_prefix": "238",
+    "currency_codes": [
+      "CVE"
+    ],
     "languages": [
       "pt"
     ],
@@ -852,16 +934,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "132",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BQ",
     "name": "Caribbean Netherlands",
     "region": "north_america",
+    "phone_prefix": "+599",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+599",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "nl",
       "pap",
@@ -874,16 +958,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "535",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of NL",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "KY",
     "name": "Cayman Islands",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "KYD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "KYD"
+    ],
     "languages": [
       "en"
     ],
@@ -894,16 +980,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "136",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "CF",
     "name": "Central African Republic",
     "region": "central_africa",
+    "phone_prefix": "236",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "236",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "fr"
     ],
@@ -914,16 +1002,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "140",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TD",
     "name": "Chad",
     "region": "central_africa",
+    "phone_prefix": "235",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "235",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "fr",
       "ar"
@@ -935,16 +1025,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "148",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CL",
     "name": "Chile",
     "region": "south_america",
+    "phone_prefix": "56",
     "currency": "CLP",
     "currency_symbol": "$",
-    "phone_prefix": "56",
+    "currency_codes": [
+      "CLP"
+    ],
     "languages": [
       "es"
     ],
@@ -955,16 +1047,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "152",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CN",
     "name": "China",
     "region": "east_asia",
+    "phone_prefix": "86",
     "currency": "CNY",
     "currency_symbol": "¥",
-    "phone_prefix": "86",
+    "currency_codes": [
+      "CNY"
+    ],
     "languages": [
       "zh"
     ],
@@ -975,16 +1069,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "156",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CX",
     "name": "Christmas Island",
     "region": "oceania",
+    "phone_prefix": "+61",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+61",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "en",
       "zh",
@@ -997,16 +1093,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "162",
     "continent": "OC",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Territory of AU",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "CC",
     "name": "Cocos Islands",
     "region": "oceania",
+    "phone_prefix": "+61",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+61",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "ms",
       "en"
@@ -1018,16 +1116,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "166",
     "continent": "AS",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Territory of AU",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "CO",
     "name": "Colombia",
     "region": "south_america",
+    "phone_prefix": "57",
     "currency": "COP",
     "currency_symbol": "$",
-    "phone_prefix": "57",
+    "currency_codes": [
+      "COP"
+    ],
     "languages": [
       "es"
     ],
@@ -1038,16 +1138,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "170",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KM",
     "name": "Comoros",
     "region": "east_africa",
+    "phone_prefix": "+269",
     "currency": "KMF",
     "currency_symbol": "CF",
-    "phone_prefix": "+269",
+    "currency_codes": [
+      "KMF"
+    ],
     "languages": [
       "ar",
       "fr"
@@ -1059,16 +1161,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "174",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CG",
     "name": "Congo",
     "region": "central_africa",
+    "phone_prefix": "242",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "242",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "fr"
     ],
@@ -1079,16 +1183,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "178",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CK",
     "name": "Cook Islands",
     "region": "oceania",
+    "phone_prefix": "+682",
     "currency": "NZD",
     "currency_symbol": "$",
-    "phone_prefix": "+682",
+    "currency_codes": [
+      "NZD"
+    ],
     "languages": [
       "en",
       "mi"
@@ -1100,16 +1206,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "184",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Associated with NZ",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "CR",
     "name": "Costa Rica",
     "region": "north_america",
+    "phone_prefix": "+506",
     "currency": "CRC",
     "currency_symbol": "₡",
-    "phone_prefix": "+506",
+    "currency_codes": [
+      "CRC"
+    ],
     "languages": [
       "es",
       "en"
@@ -1121,16 +1229,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "188",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CI",
     "name": "Cote d'Ivoire",
     "region": "west_africa",
+    "phone_prefix": "225",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "225",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -1141,16 +1251,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "384",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "HR",
     "name": "Croatia",
     "region": "europe",
+    "phone_prefix": "385",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "385",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "hr"
     ],
@@ -1161,16 +1273,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "191",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CU",
     "name": "Cuba",
     "region": "north_america",
+    "phone_prefix": "+53",
     "currency": "CUP",
     "currency_symbol": "$",
-    "phone_prefix": "+53",
+    "currency_codes": [
+      "CUP"
+    ],
     "languages": [
       "es",
       "pap"
@@ -1182,16 +1296,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "192",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CW",
     "name": "Curaçao",
     "region": "north_america",
+    "phone_prefix": "+599",
     "currency": "XCG",
     "currency_symbol": "Cg.",
-    "phone_prefix": "+599",
+    "currency_codes": [
+      "XCG"
+    ],
     "languages": [
       "nl",
       "pap"
@@ -1203,16 +1319,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "531",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of NL",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "CY",
     "name": "Cyprus",
     "region": "middle_east",
+    "phone_prefix": "+357",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+357",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "el",
       "tr",
@@ -1225,16 +1343,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "196",
     "continent": "EU",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CZ",
     "name": "Czechia",
     "region": "europe",
+    "phone_prefix": "420",
     "currency": "CZK",
     "currency_symbol": "Kč",
-    "phone_prefix": "420",
+    "currency_codes": [
+      "CZK"
+    ],
     "languages": [
       "cs"
     ],
@@ -1245,16 +1365,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "203",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DK",
     "name": "Denmark",
     "region": "europe",
+    "phone_prefix": "45",
     "currency": "DKK",
     "currency_symbol": "kr",
-    "phone_prefix": "45",
+    "currency_codes": [
+      "DKK"
+    ],
     "languages": [
       "da"
     ],
@@ -1265,16 +1387,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "208",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DJ",
     "name": "Djibouti",
     "region": "east_africa",
+    "phone_prefix": "253",
     "currency": "DJF",
     "currency_symbol": "Fdj",
-    "phone_prefix": "253",
+    "currency_codes": [
+      "DJF"
+    ],
     "languages": [
       "fr",
       "ar"
@@ -1286,16 +1410,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "262",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DM",
     "name": "Dominica",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -1306,16 +1432,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "212",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DO",
     "name": "Dominican Republic",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "DOP",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "DOP"
+    ],
     "languages": [
       "es"
     ],
@@ -1326,16 +1454,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "214",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CD",
     "name": "DR Congo",
     "region": "central_africa",
+    "phone_prefix": "243",
     "currency": "CDF",
     "currency_symbol": "FC",
-    "phone_prefix": "243",
+    "currency_codes": [
+      "CDF"
+    ],
     "languages": [
       "fr"
     ],
@@ -1346,16 +1476,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "180",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "EC",
     "name": "Ecuador",
     "region": "south_america",
+    "phone_prefix": "593",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "593",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "es"
     ],
@@ -1366,16 +1498,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "218",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "EG",
     "name": "Egypt",
     "region": "north_africa",
+    "phone_prefix": "20",
     "currency": "EGP",
     "currency_symbol": "£E",
-    "phone_prefix": "20",
+    "currency_codes": [
+      "EGP"
+    ],
     "languages": [
       "ar",
       "en"
@@ -1387,16 +1521,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "818",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SV",
     "name": "El Salvador",
     "region": "north_america",
-    "currency": "SVC,USD",
-    "currency_symbol": "SVC,$",
     "phone_prefix": "+503",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "SVC",
+      "USD"
+    ],
     "languages": [
       "es"
     ],
@@ -1407,16 +1544,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "222",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GQ",
     "name": "Equatorial Guinea",
     "region": "central_africa",
+    "phone_prefix": "240",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "240",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "es",
       "fr"
@@ -1428,16 +1567,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "226",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ER",
     "name": "Eritrea",
     "region": "east_africa",
+    "phone_prefix": "291",
     "currency": "ERN",
     "currency_symbol": "Nfk",
-    "phone_prefix": "291",
+    "currency_codes": [
+      "ERN"
+    ],
     "languages": [
       "ti",
       "ar"
@@ -1449,16 +1590,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "232",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "EE",
     "name": "Estonia",
     "region": "europe",
+    "phone_prefix": "+372",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+372",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "et",
       "ru"
@@ -1470,16 +1613,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "233",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SZ",
     "name": "Eswatini",
     "region": "southern_africa",
+    "phone_prefix": "268",
     "currency": "SZL",
     "currency_symbol": "E",
-    "phone_prefix": "268",
+    "currency_codes": [
+      "SZL"
+    ],
     "languages": [
       "en",
       "ss"
@@ -1491,16 +1636,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "748",
     "continent": "AF",
     "subregion": "Southern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ET",
     "name": "Ethiopia",
     "region": "east_africa",
+    "phone_prefix": "251",
     "currency": "ETB",
     "currency_symbol": "Br",
-    "phone_prefix": "251",
+    "currency_codes": [
+      "ETB"
+    ],
     "languages": [
       "am",
       "en"
@@ -1512,16 +1659,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "231",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "FK",
     "name": "Falkland Islands",
     "region": "south_america",
+    "phone_prefix": "+500",
     "currency": "FKP",
     "currency_symbol": "£",
-    "phone_prefix": "+500",
+    "currency_codes": [
+      "FKP"
+    ],
     "languages": [
       "en"
     ],
@@ -1532,16 +1681,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "238",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "FO",
     "name": "Faroe Islands",
     "region": "europe",
+    "phone_prefix": "+298",
     "currency": "DKK",
     "currency_symbol": "kr",
-    "phone_prefix": "+298",
+    "currency_codes": [
+      "DKK"
+    ],
     "languages": [
       "fo",
       "da"
@@ -1553,16 +1704,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "234",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Part of DK",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "FJ",
     "name": "Fiji",
     "region": "oceania",
+    "phone_prefix": "679",
     "currency": "FJD",
     "currency_symbol": "FJ$",
-    "phone_prefix": "679",
+    "currency_codes": [
+      "FJD"
+    ],
     "languages": [
       "en",
       "fj",
@@ -1575,16 +1728,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "242",
     "continent": "OC",
     "subregion": "Melanesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "FI",
     "name": "Finland",
     "region": "europe",
+    "phone_prefix": "358",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "358",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fi",
       "sv"
@@ -1596,16 +1751,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "246",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "FR",
     "name": "France",
     "region": "europe",
+    "phone_prefix": "33",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "33",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -1616,16 +1773,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "250",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GF",
     "name": "French Guiana",
     "region": "south_america",
+    "phone_prefix": "+594",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+594",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -1636,16 +1795,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "254",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "PF",
     "name": "French Polynesia",
     "region": "oceania",
+    "phone_prefix": "+689",
     "currency": "XPF",
     "currency_symbol": "CFPF",
-    "phone_prefix": "+689",
+    "currency_codes": [
+      "XPF"
+    ],
     "languages": [
       "fr",
       "ty"
@@ -1657,16 +1818,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "258",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Territory of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "TF",
     "name": "French Southern Territories",
     "region": "east_africa",
+    "phone_prefix": "+262",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+262",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -1677,16 +1840,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "260",
     "continent": "AN",
     "subregion": "Eastern Africa",
-    "independence_label": "Territory of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "GA",
     "name": "Gabon",
     "region": "central_africa",
+    "phone_prefix": "241",
     "currency": "XAF",
     "currency_symbol": "FCFA",
-    "phone_prefix": "241",
+    "currency_codes": [
+      "XAF"
+    ],
     "languages": [
       "fr"
     ],
@@ -1697,16 +1862,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "266",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GM",
     "name": "Gambia",
     "region": "west_africa",
+    "phone_prefix": "220",
     "currency": "GMD",
     "currency_symbol": "D",
-    "phone_prefix": "220",
+    "currency_codes": [
+      "GMD"
+    ],
     "languages": [
       "en"
     ],
@@ -1717,16 +1884,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "270",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GE",
     "name": "Georgia",
     "region": "middle_east",
+    "phone_prefix": "+995",
     "currency": "GEL",
     "currency_symbol": "₾",
-    "phone_prefix": "+995",
+    "currency_codes": [
+      "GEL"
+    ],
     "languages": [
       "ka",
       "ru",
@@ -1740,16 +1909,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "268",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "DE",
     "name": "Germany",
     "region": "europe",
+    "phone_prefix": "49",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "49",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "de"
     ],
@@ -1760,16 +1931,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "276",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GH",
     "name": "Ghana",
     "region": "west_africa",
+    "phone_prefix": "233",
     "currency": "GHS",
     "currency_symbol": "₵",
-    "phone_prefix": "233",
+    "currency_codes": [
+      "GHS"
+    ],
     "languages": [
       "en",
       "tw",
@@ -1782,16 +1955,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "288",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GI",
     "name": "Gibraltar",
     "region": "europe",
+    "phone_prefix": "+350",
     "currency": "GIP",
     "currency_symbol": "£",
-    "phone_prefix": "+350",
+    "currency_codes": [
+      "GIP"
+    ],
     "languages": [
       "en",
       "es",
@@ -1805,16 +1980,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "292",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "GR",
     "name": "Greece",
     "region": "europe",
+    "phone_prefix": "30",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "30",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "el"
     ],
@@ -1825,16 +2002,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "300",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GL",
     "name": "Greenland",
     "region": "north_america",
+    "phone_prefix": "+299",
     "currency": "DKK",
     "currency_symbol": "kr",
-    "phone_prefix": "+299",
+    "currency_codes": [
+      "DKK"
+    ],
     "languages": [
       "kl",
       "da",
@@ -1847,16 +2026,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "304",
     "continent": "NA",
     "subregion": "Northern America",
-    "independence_label": "Part of DK",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "GD",
     "name": "Grenada",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -1867,16 +2048,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "308",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GP",
     "name": "Guadeloupe",
     "region": "north_america",
+    "phone_prefix": "+590",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+590",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -1887,16 +2070,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "312",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "GU",
     "name": "Guam",
     "region": "oceania",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en",
       "ch"
@@ -1908,16 +2093,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "316",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Territory of US",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "GT",
     "name": "Guatemala",
     "region": "north_america",
+    "phone_prefix": "+502",
     "currency": "GTQ",
     "currency_symbol": "Q",
-    "phone_prefix": "+502",
+    "currency_codes": [
+      "GTQ"
+    ],
     "languages": [
       "es"
     ],
@@ -1928,16 +2115,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "320",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GG",
     "name": "Guernsey",
     "region": "europe",
+    "phone_prefix": "+44",
     "currency": "GBP",
     "currency_symbol": "£",
-    "phone_prefix": "+44",
+    "currency_codes": [
+      "GBP"
+    ],
     "languages": [
       "en",
       "nrf"
@@ -1949,16 +2138,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "831",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Crown dependency of GB",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "GN",
     "name": "Guinea",
     "region": "west_africa",
+    "phone_prefix": "224",
     "currency": "GNF",
     "currency_symbol": "FG",
-    "phone_prefix": "224",
+    "currency_codes": [
+      "GNF"
+    ],
     "languages": [
       "fr"
     ],
@@ -1969,16 +2160,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "324",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GW",
     "name": "Guinea-Bissau",
     "region": "west_africa",
+    "phone_prefix": "245",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "245",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "pt"
     ],
@@ -1989,16 +2182,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "624",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GY",
     "name": "Guyana",
     "region": "south_america",
+    "phone_prefix": "+592",
     "currency": "GYD",
     "currency_symbol": "$",
-    "phone_prefix": "+592",
+    "currency_codes": [
+      "GYD"
+    ],
     "languages": [
       "en"
     ],
@@ -2009,16 +2204,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "328",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "HT",
     "name": "Haiti",
     "region": "north_america",
-    "currency": "HTG,USD",
-    "currency_symbol": "HTG,$",
     "phone_prefix": "+509",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "HTG",
+      "USD"
+    ],
     "languages": [
       "ht",
       "fr"
@@ -2030,16 +2228,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "332",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "HM",
     "name": "Heard & McDonald Islands",
     "region": "oceania",
+    "phone_prefix": "+672",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+672",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [],
     "default_language": "en",
     "payment_provider": null,
@@ -2048,16 +2248,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "334",
     "continent": "AN",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Territory of AU",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "HN",
     "name": "Honduras",
     "region": "north_america",
+    "phone_prefix": "+504",
     "currency": "HNL",
     "currency_symbol": "L",
-    "phone_prefix": "+504",
+    "currency_codes": [
+      "HNL"
+    ],
     "languages": [
       "es",
       "cab",
@@ -2070,16 +2272,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "340",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "HK",
     "name": "Hong Kong",
     "region": "east_asia",
+    "phone_prefix": "+852",
     "currency": "HKD",
     "currency_symbol": "$",
-    "phone_prefix": "+852",
+    "currency_codes": [
+      "HKD"
+    ],
     "languages": [
       "zh",
       "yue",
@@ -2092,16 +2296,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "344",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Part of CN",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "HU",
     "name": "Hungary",
     "region": "europe",
+    "phone_prefix": "36",
     "currency": "HUF",
     "currency_symbol": "Ft",
-    "phone_prefix": "36",
+    "currency_codes": [
+      "HUF"
+    ],
     "languages": [
       "hu"
     ],
@@ -2112,16 +2318,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "348",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IS",
     "name": "Iceland",
     "region": "europe",
+    "phone_prefix": "+354",
     "currency": "ISK",
     "currency_symbol": "kr",
-    "phone_prefix": "+354",
+    "currency_codes": [
+      "ISK"
+    ],
     "languages": [
       "is",
       "en",
@@ -2137,16 +2345,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "352",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IN",
     "name": "India",
     "region": "south_asia",
+    "phone_prefix": "91",
     "currency": "INR",
     "currency_symbol": "₹",
-    "phone_prefix": "91",
+    "currency_codes": [
+      "INR"
+    ],
     "languages": [
       "hi",
       "en",
@@ -2166,16 +2376,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "356",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ID",
     "name": "Indonesia",
     "region": "southeast_asia",
+    "phone_prefix": "62",
     "currency": "IDR",
     "currency_symbol": "Rp",
-    "phone_prefix": "62",
+    "currency_codes": [
+      "IDR"
+    ],
     "languages": [
       "id"
     ],
@@ -2186,16 +2398,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "360",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IR",
     "name": "Iran",
     "region": "middle_east",
+    "phone_prefix": "98",
     "currency": "IRR",
     "currency_symbol": "﷼",
-    "phone_prefix": "98",
+    "currency_codes": [
+      "IRR"
+    ],
     "languages": [
       "fa"
     ],
@@ -2206,16 +2420,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "364",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IQ",
     "name": "Iraq",
     "region": "middle_east",
+    "phone_prefix": "964",
     "currency": "IQD",
     "currency_symbol": "ع.د",
-    "phone_prefix": "964",
+    "currency_codes": [
+      "IQD"
+    ],
     "languages": [
       "ar",
       "ku"
@@ -2227,16 +2443,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "368",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IE",
     "name": "Ireland",
     "region": "europe",
+    "phone_prefix": "353",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "353",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "en",
       "ga"
@@ -2248,16 +2466,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "372",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IM",
     "name": "Isle of Man",
     "region": "europe",
+    "phone_prefix": "+44",
     "currency": "GBP",
     "currency_symbol": "£",
-    "phone_prefix": "+44",
+    "currency_codes": [
+      "GBP"
+    ],
     "languages": [
       "en",
       "gv"
@@ -2269,16 +2489,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "833",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Crown dependency of GB",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "IL",
     "name": "Israel",
     "region": "middle_east",
+    "phone_prefix": "972",
     "currency": "ILS",
     "currency_symbol": "₪",
-    "phone_prefix": "972",
+    "currency_codes": [
+      "ILS"
+    ],
     "languages": [
       "he",
       "ar"
@@ -2290,16 +2512,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "376",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "IT",
     "name": "Italy",
     "region": "europe",
+    "phone_prefix": "39",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "39",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "it"
     ],
@@ -2310,16 +2534,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "380",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "JM",
     "name": "Jamaica",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "JMD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "JMD"
+    ],
     "languages": [
       "en"
     ],
@@ -2330,16 +2556,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "388",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "JP",
     "name": "Japan",
     "region": "east_asia",
+    "phone_prefix": "81",
     "currency": "JPY",
     "currency_symbol": "¥",
-    "phone_prefix": "81",
+    "currency_codes": [
+      "JPY"
+    ],
     "languages": [
       "ja"
     ],
@@ -2350,16 +2578,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "392",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "JE",
     "name": "Jersey",
     "region": "europe",
+    "phone_prefix": "+44",
     "currency": "GBP",
     "currency_symbol": "£",
-    "phone_prefix": "+44",
+    "currency_codes": [
+      "GBP"
+    ],
     "languages": [
       "en",
       "fr",
@@ -2372,16 +2602,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "832",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Crown dependency of GB",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "JO",
     "name": "Jordan",
     "region": "middle_east",
+    "phone_prefix": "962",
     "currency": "JOD",
     "currency_symbol": "د.ا",
-    "phone_prefix": "962",
+    "currency_codes": [
+      "JOD"
+    ],
     "languages": [
       "ar"
     ],
@@ -2392,16 +2624,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "400",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KZ",
     "name": "Kazakhstan",
     "region": "central_asia",
+    "phone_prefix": "+7",
     "currency": "KZT",
     "currency_symbol": "₸",
-    "phone_prefix": "+7",
+    "currency_codes": [
+      "KZT"
+    ],
     "languages": [
       "kk",
       "ru"
@@ -2413,16 +2647,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "398",
     "continent": "AS",
     "subregion": "Central Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KE",
     "name": "Kenya",
     "region": "east_africa",
+    "phone_prefix": "254",
     "currency": "KES",
     "currency_symbol": "KSh",
-    "phone_prefix": "254",
+    "currency_codes": [
+      "KES"
+    ],
     "languages": [
       "en",
       "sw"
@@ -2434,16 +2670,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "404",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KI",
     "name": "Kiribati",
     "region": "oceania",
+    "phone_prefix": "+686",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+686",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "en",
       "gil"
@@ -2455,16 +2693,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "296",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KW",
     "name": "Kuwait",
     "region": "middle_east",
+    "phone_prefix": "+965",
     "currency": "KWD",
     "currency_symbol": null,
-    "phone_prefix": "+965",
+    "currency_codes": [
+      "KWD"
+    ],
     "languages": [
       "ar",
       "en"
@@ -2476,16 +2716,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "414",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "KG",
     "name": "Kyrgyzstan",
     "region": "central_asia",
+    "phone_prefix": "+996",
     "currency": "KGS",
     "currency_symbol": "⃀",
-    "phone_prefix": "+996",
+    "currency_codes": [
+      "KGS"
+    ],
     "languages": [
       "ky",
       "uz",
@@ -2498,16 +2740,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "417",
     "continent": "AS",
     "subregion": "Central Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LA",
     "name": "Laos",
     "region": "southeast_asia",
+    "phone_prefix": "856",
     "currency": "LAK",
     "currency_symbol": "₭",
-    "phone_prefix": "856",
+    "currency_codes": [
+      "LAK"
+    ],
     "languages": [
       "lo"
     ],
@@ -2518,16 +2762,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "418",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LV",
     "name": "Latvia",
     "region": "europe",
+    "phone_prefix": "+371",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+371",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "lv",
       "ru",
@@ -2540,16 +2786,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "428",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LB",
     "name": "Lebanon",
     "region": "middle_east",
+    "phone_prefix": "+961",
     "currency": "LBP",
     "currency_symbol": "L£",
-    "phone_prefix": "+961",
+    "currency_codes": [
+      "LBP"
+    ],
     "languages": [
       "ar",
       "fr",
@@ -2563,16 +2811,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "422",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LS",
     "name": "Lesotho",
     "region": "southern_africa",
-    "currency": "LSL",
-    "currency_symbol": "M",
     "phone_prefix": "266",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "LSL",
+      "ZAR"
+    ],
     "languages": [
       "en",
       "st"
@@ -2584,16 +2835,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "426",
     "continent": "AF",
     "subregion": "Southern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LR",
     "name": "Liberia",
     "region": "west_africa",
+    "phone_prefix": "231",
     "currency": "LRD",
     "currency_symbol": "L$",
-    "phone_prefix": "231",
+    "currency_codes": [
+      "LRD"
+    ],
     "languages": [
       "en"
     ],
@@ -2604,16 +2857,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "430",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LY",
     "name": "Libya",
     "region": "north_africa",
+    "phone_prefix": "218",
     "currency": "LYD",
     "currency_symbol": "ل.د",
-    "phone_prefix": "218",
+    "currency_codes": [
+      "LYD"
+    ],
     "languages": [
       "ar"
     ],
@@ -2624,16 +2879,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "434",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LI",
     "name": "Liechtenstein",
     "region": "europe",
+    "phone_prefix": "+423",
     "currency": "CHF",
     "currency_symbol": "Fr.",
-    "phone_prefix": "+423",
+    "currency_codes": [
+      "CHF"
+    ],
     "languages": [
       "de"
     ],
@@ -2644,16 +2901,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "438",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LT",
     "name": "Lithuania",
     "region": "europe",
+    "phone_prefix": "+370",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+370",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "lt",
       "ru",
@@ -2666,16 +2925,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "440",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LU",
     "name": "Luxembourg",
     "region": "europe",
+    "phone_prefix": "+352",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+352",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "lb",
       "de",
@@ -2688,16 +2949,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "442",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MO",
     "name": "Macao",
     "region": "east_asia",
+    "phone_prefix": "+853",
     "currency": "MOP",
     "currency_symbol": null,
-    "phone_prefix": "+853",
+    "currency_codes": [
+      "MOP"
+    ],
     "languages": [
       "zh",
       "pt"
@@ -2709,16 +2972,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "446",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Part of CN",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "MG",
     "name": "Madagascar",
     "region": "east_africa",
+    "phone_prefix": "261",
     "currency": "MGA",
     "currency_symbol": "Ar",
-    "phone_prefix": "261",
+    "currency_codes": [
+      "MGA"
+    ],
     "languages": [
       "mg",
       "fr"
@@ -2730,16 +2995,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "450",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MW",
     "name": "Malawi",
     "region": "southern_africa",
+    "phone_prefix": "265",
     "currency": "MWK",
     "currency_symbol": "MK",
-    "phone_prefix": "265",
+    "currency_codes": [
+      "MWK"
+    ],
     "languages": [
       "en",
       "ny"
@@ -2751,16 +3018,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "454",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MY",
     "name": "Malaysia",
     "region": "southeast_asia",
+    "phone_prefix": "60",
     "currency": "MYR",
     "currency_symbol": "RM",
-    "phone_prefix": "60",
+    "currency_codes": [
+      "MYR"
+    ],
     "languages": [
       "ms",
       "en"
@@ -2772,16 +3041,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "458",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MV",
     "name": "Maldives",
     "region": "south_asia",
+    "phone_prefix": "+960",
     "currency": "MVR",
     "currency_symbol": null,
-    "phone_prefix": "+960",
+    "currency_codes": [
+      "MVR"
+    ],
     "languages": [
       "dv",
       "en"
@@ -2793,16 +3064,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "462",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ML",
     "name": "Mali",
     "region": "west_africa",
+    "phone_prefix": "223",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "223",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -2813,16 +3086,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "466",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MT",
     "name": "Malta",
     "region": "europe",
+    "phone_prefix": "+356",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+356",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "mt",
       "en"
@@ -2834,16 +3109,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "470",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MH",
     "name": "Marshall Islands",
     "region": "oceania",
+    "phone_prefix": "+692",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+692",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "mh",
       "en"
@@ -2855,16 +3132,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "584",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MQ",
     "name": "Martinique",
     "region": "north_america",
+    "phone_prefix": "+596",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+596",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -2875,16 +3154,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "474",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "MR",
     "name": "Mauritania",
     "region": "west_africa",
+    "phone_prefix": "222",
     "currency": "MRU",
     "currency_symbol": "UM",
-    "phone_prefix": "222",
+    "currency_codes": [
+      "MRU"
+    ],
     "languages": [
       "ar",
       "fr"
@@ -2896,16 +3177,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "478",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MU",
     "name": "Mauritius",
     "region": "southern_africa",
+    "phone_prefix": "230",
     "currency": "MUR",
     "currency_symbol": "Rs",
-    "phone_prefix": "230",
+    "currency_codes": [
+      "MUR"
+    ],
     "languages": [
       "en",
       "fr"
@@ -2917,16 +3200,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "480",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "YT",
     "name": "Mayotte",
     "region": "east_africa",
+    "phone_prefix": "+262",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+262",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -2937,16 +3222,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "175",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "MX",
     "name": "Mexico",
     "region": "north_america",
+    "phone_prefix": "52",
     "currency": "MXN",
     "currency_symbol": "$",
-    "phone_prefix": "52",
+    "currency_codes": [
+      "MXN"
+    ],
     "languages": [
       "es"
     ],
@@ -2957,16 +3244,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "484",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "FM",
     "name": "Micronesia",
     "region": "oceania",
+    "phone_prefix": "+691",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+691",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en",
       "chk",
@@ -2985,16 +3274,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "583",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MD",
     "name": "Moldova",
     "region": "europe",
+    "phone_prefix": "+373",
     "currency": "MDL",
     "currency_symbol": null,
-    "phone_prefix": "+373",
+    "currency_codes": [
+      "MDL"
+    ],
     "languages": [
       "ro",
       "ru",
@@ -3008,16 +3299,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "498",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MC",
     "name": "Monaco",
     "region": "europe",
+    "phone_prefix": "+377",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+377",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr",
       "en",
@@ -3030,16 +3323,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "492",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MN",
     "name": "Mongolia",
     "region": "east_asia",
+    "phone_prefix": "+976",
     "currency": "MNT",
     "currency_symbol": "₮",
-    "phone_prefix": "+976",
+    "currency_codes": [
+      "MNT"
+    ],
     "languages": [
       "mn",
       "ru"
@@ -3051,16 +3346,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "496",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ME",
     "name": "Montenegro",
     "region": "europe",
+    "phone_prefix": "+382",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+382",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "sr",
       "hu",
@@ -3076,16 +3373,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "499",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MS",
     "name": "Montserrat",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -3096,16 +3395,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "500",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "MA",
     "name": "Morocco",
     "region": "north_africa",
+    "phone_prefix": "212",
     "currency": "MAD",
     "currency_symbol": "د.م.",
-    "phone_prefix": "212",
+    "currency_codes": [
+      "MAD"
+    ],
     "languages": [
       "ar",
       "fr"
@@ -3117,16 +3418,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "504",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MZ",
     "name": "Mozambique",
     "region": "southern_africa",
+    "phone_prefix": "258",
     "currency": "MZN",
     "currency_symbol": "MT",
-    "phone_prefix": "258",
+    "currency_codes": [
+      "MZN"
+    ],
     "languages": [
       "pt"
     ],
@@ -3137,16 +3440,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "508",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MM",
     "name": "Myanmar",
     "region": "southeast_asia",
+    "phone_prefix": "95",
     "currency": "MMK",
     "currency_symbol": "K",
-    "phone_prefix": "95",
+    "currency_codes": [
+      "MMK"
+    ],
     "languages": [
       "my"
     ],
@@ -3157,16 +3462,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "104",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NA",
     "name": "Namibia",
     "region": "southern_africa",
-    "currency": "NAD",
-    "currency_symbol": "N$",
     "phone_prefix": "264",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "NAD",
+      "ZAR"
+    ],
     "languages": [
       "en"
     ],
@@ -3177,16 +3485,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "516",
     "continent": "AF",
     "subregion": "Southern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NR",
     "name": "Nauru",
     "region": "oceania",
+    "phone_prefix": "+674",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+674",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "na",
       "en"
@@ -3198,16 +3508,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "520",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NP",
     "name": "Nepal",
     "region": "south_asia",
+    "phone_prefix": "977",
     "currency": "NPR",
     "currency_symbol": "Rs",
-    "phone_prefix": "977",
+    "currency_codes": [
+      "NPR"
+    ],
     "languages": [
       "ne"
     ],
@@ -3218,16 +3530,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "524",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NL",
     "name": "Netherlands",
     "region": "europe",
+    "phone_prefix": "31",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "31",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "nl"
     ],
@@ -3238,16 +3552,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "528",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NC",
     "name": "New Caledonia",
     "region": "oceania",
+    "phone_prefix": "+687",
     "currency": "XPF",
     "currency_symbol": "CFPF",
-    "phone_prefix": "+687",
+    "currency_codes": [
+      "XPF"
+    ],
     "languages": [
       "fr"
     ],
@@ -3258,16 +3574,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "540",
     "continent": "OC",
     "subregion": "Melanesia",
-    "independence_label": "Territory of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "NZ",
     "name": "New Zealand",
     "region": "oceania",
+    "phone_prefix": "64",
     "currency": "NZD",
     "currency_symbol": "NZ$",
-    "phone_prefix": "64",
+    "currency_codes": [
+      "NZD"
+    ],
     "languages": [
       "en",
       "mi"
@@ -3279,16 +3597,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "554",
     "continent": "OC",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NI",
     "name": "Nicaragua",
     "region": "north_america",
+    "phone_prefix": "+505",
     "currency": "NIO",
     "currency_symbol": "C$",
-    "phone_prefix": "+505",
+    "currency_codes": [
+      "NIO"
+    ],
     "languages": [
       "es",
       "en"
@@ -3300,16 +3620,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "558",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NE",
     "name": "Niger",
     "region": "west_africa",
+    "phone_prefix": "227",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "227",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -3320,16 +3642,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "562",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NG",
     "name": "Nigeria",
     "region": "west_africa",
+    "phone_prefix": "234",
     "currency": "NGN",
     "currency_symbol": "₦",
-    "phone_prefix": "234",
+    "currency_codes": [
+      "NGN"
+    ],
     "languages": [
       "en",
       "ha",
@@ -3344,16 +3668,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "566",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "NU",
     "name": "Niue",
     "region": "oceania",
+    "phone_prefix": "+683",
     "currency": "NZD",
     "currency_symbol": "$",
-    "phone_prefix": "+683",
+    "currency_codes": [
+      "NZD"
+    ],
     "languages": [
       "niu",
       "en"
@@ -3365,16 +3691,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "570",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Associated with NZ",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "NF",
     "name": "Norfolk Island",
     "region": "oceania",
+    "phone_prefix": "+672",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+672",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "en"
     ],
@@ -3385,16 +3713,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "574",
     "continent": "OC",
     "subregion": "Australia and New Zealand",
-    "independence_label": "Territory of AU",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "KP",
     "name": "North Korea",
     "region": "east_asia",
+    "phone_prefix": "+850",
     "currency": "KPW",
     "currency_symbol": "₩",
-    "phone_prefix": "+850",
+    "currency_codes": [
+      "KPW"
+    ],
     "languages": [
       "ko"
     ],
@@ -3405,16 +3735,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "408",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MK",
     "name": "North Macedonia",
     "region": "europe",
+    "phone_prefix": "+389",
     "currency": "MKD",
     "currency_symbol": null,
-    "phone_prefix": "+389",
+    "currency_codes": [
+      "MKD"
+    ],
     "languages": [
       "mk",
       "sq",
@@ -3429,16 +3761,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "807",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MP",
     "name": "Northern Mariana Islands",
     "region": "oceania",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "fil",
       "tl",
@@ -3453,16 +3787,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "580",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Commonwealth of US",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "NO",
     "name": "Norway",
     "region": "europe",
+    "phone_prefix": "47",
     "currency": "NOK",
     "currency_symbol": "kr",
-    "phone_prefix": "47",
+    "currency_codes": [
+      "NOK"
+    ],
     "languages": [
       "no"
     ],
@@ -3473,16 +3809,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "578",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "OM",
     "name": "Oman",
     "region": "middle_east",
+    "phone_prefix": "+968",
     "currency": "OMR",
     "currency_symbol": null,
-    "phone_prefix": "+968",
+    "currency_codes": [
+      "OMR"
+    ],
     "languages": [
       "ar",
       "en",
@@ -3496,16 +3834,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "512",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PK",
     "name": "Pakistan",
     "region": "south_asia",
+    "phone_prefix": "92",
     "currency": "PKR",
     "currency_symbol": "₨",
-    "phone_prefix": "92",
+    "currency_codes": [
+      "PKR"
+    ],
     "languages": [
       "ur",
       "en"
@@ -3517,16 +3857,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "586",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PW",
     "name": "Palau",
     "region": "oceania",
+    "phone_prefix": "+680",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+680",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "pau",
       "sov",
@@ -3543,16 +3885,16 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "585",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PS",
     "name": "Palestine",
     "region": "middle_east",
+    "phone_prefix": "+970",
     "currency": null,
     "currency_symbol": null,
-    "phone_prefix": "+970",
+    "currency_codes": [],
     "languages": [
       "ar"
     ],
@@ -3563,16 +3905,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "275",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "In contention",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "PA",
     "name": "Panama",
     "region": "north_america",
-    "currency": "PAB,USD",
-    "currency_symbol": "PAB,$",
     "phone_prefix": "+507",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "PAB",
+      "USD"
+    ],
     "languages": [
       "es",
       "en"
@@ -3584,16 +3929,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "591",
     "continent": "NA",
     "subregion": "Central America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PG",
     "name": "Papua New Guinea",
     "region": "oceania",
+    "phone_prefix": "675",
     "currency": "PGK",
     "currency_symbol": "K",
-    "phone_prefix": "675",
+    "currency_codes": [
+      "PGK"
+    ],
     "languages": [
       "en",
       "ho",
@@ -3606,16 +3953,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "598",
     "continent": "OC",
     "subregion": "Melanesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PY",
     "name": "Paraguay",
     "region": "south_america",
+    "phone_prefix": "595",
     "currency": "PYG",
     "currency_symbol": "Gs",
-    "phone_prefix": "595",
+    "currency_codes": [
+      "PYG"
+    ],
     "languages": [
       "es",
       "gn"
@@ -3627,16 +3976,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "600",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PE",
     "name": "Peru",
     "region": "south_america",
+    "phone_prefix": "51",
     "currency": "PEN",
     "currency_symbol": "S/",
-    "phone_prefix": "51",
+    "currency_codes": [
+      "PEN"
+    ],
     "languages": [
       "es",
       "qu"
@@ -3648,16 +3999,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "604",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PH",
     "name": "Philippines",
     "region": "southeast_asia",
+    "phone_prefix": "63",
     "currency": "PHP",
     "currency_symbol": "₱",
-    "phone_prefix": "63",
+    "currency_codes": [
+      "PHP"
+    ],
     "languages": [
       "fil",
       "en"
@@ -3669,16 +4022,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "608",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PN",
     "name": "Pitcairn",
     "region": "oceania",
+    "phone_prefix": "+870",
     "currency": "NZD",
     "currency_symbol": "$",
-    "phone_prefix": "+870",
+    "currency_codes": [
+      "NZD"
+    ],
     "languages": [
       "en"
     ],
@@ -3689,16 +4044,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "612",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "PL",
     "name": "Poland",
     "region": "europe",
+    "phone_prefix": "48",
     "currency": "PLN",
     "currency_symbol": "zł",
-    "phone_prefix": "48",
+    "currency_codes": [
+      "PLN"
+    ],
     "languages": [
       "pl"
     ],
@@ -3709,16 +4066,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "616",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PT",
     "name": "Portugal",
     "region": "europe",
+    "phone_prefix": "351",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "351",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "pt"
     ],
@@ -3729,16 +4088,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "620",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "PR",
     "name": "Puerto Rico",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en",
       "es"
@@ -3750,16 +4111,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "630",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Commonwealth of US",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "QA",
     "name": "Qatar",
     "region": "middle_east",
+    "phone_prefix": "+974",
     "currency": "QAR",
     "currency_symbol": null,
-    "phone_prefix": "+974",
+    "currency_codes": [
+      "QAR"
+    ],
     "languages": [
       "ar",
       "es"
@@ -3771,16 +4134,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "634",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "RE",
     "name": "Réunion",
     "region": "east_africa",
+    "phone_prefix": "+262",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+262",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -3791,16 +4156,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "638",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "RO",
     "name": "Romania",
     "region": "europe",
+    "phone_prefix": "40",
     "currency": "RON",
     "currency_symbol": "lei",
-    "phone_prefix": "40",
+    "currency_codes": [
+      "RON"
+    ],
     "languages": [
       "ro"
     ],
@@ -3811,16 +4178,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "642",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "RU",
     "name": "Russia",
     "region": "europe",
+    "phone_prefix": "7",
     "currency": "RUB",
     "currency_symbol": "₽",
-    "phone_prefix": "7",
+    "currency_codes": [
+      "RUB"
+    ],
     "languages": [
       "ru"
     ],
@@ -3831,16 +4200,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "643",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "RW",
     "name": "Rwanda",
     "region": "east_africa",
+    "phone_prefix": "250",
     "currency": "RWF",
     "currency_symbol": "FRw",
-    "phone_prefix": "250",
+    "currency_codes": [
+      "RWF"
+    ],
     "languages": [
       "rw",
       "fr",
@@ -3853,16 +4224,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "646",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "WS",
     "name": "Samoa",
     "region": "oceania",
+    "phone_prefix": "+685",
     "currency": "WST",
     "currency_symbol": null,
-    "phone_prefix": "+685",
+    "currency_codes": [
+      "WST"
+    ],
     "languages": [
       "sm",
       "en"
@@ -3874,16 +4247,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "882",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SM",
     "name": "San Marino",
     "region": "europe",
+    "phone_prefix": "+378",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+378",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "it"
     ],
@@ -3894,16 +4269,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "674",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ST",
     "name": "Sao Tome and Principe",
     "region": "central_africa",
+    "phone_prefix": "239",
     "currency": "STN",
     "currency_symbol": "Db",
-    "phone_prefix": "239",
+    "currency_codes": [
+      "STN"
+    ],
     "languages": [
       "pt"
     ],
@@ -3914,16 +4291,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "678",
     "continent": "AF",
     "subregion": "Middle Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SA",
     "name": "Saudi Arabia",
     "region": "middle_east",
+    "phone_prefix": "966",
     "currency": "SAR",
     "currency_symbol": "﷼",
-    "phone_prefix": "966",
+    "currency_codes": [
+      "SAR"
+    ],
     "languages": [
       "ar"
     ],
@@ -3934,16 +4313,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "682",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SN",
     "name": "Senegal",
     "region": "west_africa",
+    "phone_prefix": "221",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "221",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -3954,16 +4335,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "686",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "RS",
     "name": "Serbia",
     "region": "europe",
+    "phone_prefix": "+381",
     "currency": "RSD",
     "currency_symbol": null,
-    "phone_prefix": "+381",
+    "currency_codes": [
+      "RSD"
+    ],
     "languages": [
       "sr",
       "hu",
@@ -3977,16 +4360,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "688",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SC",
     "name": "Seychelles",
     "region": "east_africa",
+    "phone_prefix": "+248",
     "currency": "SCR",
     "currency_symbol": null,
-    "phone_prefix": "+248",
+    "currency_codes": [
+      "SCR"
+    ],
     "languages": [
       "en",
       "fr"
@@ -3998,16 +4383,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "690",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SL",
     "name": "Sierra Leone",
     "region": "west_africa",
+    "phone_prefix": "232",
     "currency": "SLL",
     "currency_symbol": "Le",
-    "phone_prefix": "232",
+    "currency_codes": [
+      "SLE"
+    ],
     "languages": [
       "en"
     ],
@@ -4018,16 +4405,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "694",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SG",
     "name": "Singapore",
     "region": "southeast_asia",
+    "phone_prefix": "65",
     "currency": "SGD",
     "currency_symbol": "S$",
-    "phone_prefix": "65",
+    "currency_codes": [
+      "SGD"
+    ],
     "languages": [
       "en",
       "zh",
@@ -4041,16 +4430,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "702",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SX",
     "name": "Sint Maarten",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCG",
     "currency_symbol": "Cg.",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCG"
+    ],
     "languages": [
       "nl",
       "en"
@@ -4062,16 +4453,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "534",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of NL",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "SK",
     "name": "Slovakia",
     "region": "europe",
+    "phone_prefix": "+421",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+421",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "sk",
       "hu"
@@ -4083,16 +4476,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "703",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SI",
     "name": "Slovenia",
     "region": "europe",
+    "phone_prefix": "+386",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+386",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "sl",
       "sh"
@@ -4104,16 +4499,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "705",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SB",
     "name": "Solomon Islands",
     "region": "oceania",
+    "phone_prefix": "+677",
     "currency": "SBD",
     "currency_symbol": "$",
-    "phone_prefix": "+677",
+    "currency_codes": [
+      "SBD"
+    ],
     "languages": [
       "en",
       "tpi"
@@ -4125,16 +4522,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "090",
     "continent": "OC",
     "subregion": "Melanesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SO",
     "name": "Somalia",
     "region": "east_africa",
+    "phone_prefix": "252",
     "currency": "SOS",
     "currency_symbol": "S",
-    "phone_prefix": "252",
+    "currency_codes": [
+      "SOS"
+    ],
     "languages": [
       "so",
       "ar"
@@ -4146,16 +4545,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "706",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ZA",
     "name": "South Africa",
     "region": "southern_africa",
+    "phone_prefix": "27",
     "currency": "ZAR",
     "currency_symbol": "R",
-    "phone_prefix": "27",
+    "currency_codes": [
+      "ZAR"
+    ],
     "languages": [
       "en",
       "af",
@@ -4168,16 +4569,16 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "710",
     "continent": "AF",
     "subregion": "Southern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GS",
     "name": "South Georgia & South Sandwich Islands",
     "region": "south_america",
+    "phone_prefix": "+500",
     "currency": null,
     "currency_symbol": null,
-    "phone_prefix": "+500",
+    "currency_codes": [],
     "languages": [
       "en"
     ],
@@ -4188,16 +4589,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "239",
     "continent": "AN",
     "subregion": "South America",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "KR",
     "name": "South Korea",
     "region": "east_asia",
+    "phone_prefix": "82",
     "currency": "KRW",
     "currency_symbol": "₩",
-    "phone_prefix": "82",
+    "currency_codes": [
+      "KRW"
+    ],
     "languages": [
       "ko"
     ],
@@ -4208,16 +4611,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "410",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SS",
     "name": "South Sudan",
     "region": "east_africa",
+    "phone_prefix": "211",
     "currency": "SSP",
     "currency_symbol": "£",
-    "phone_prefix": "211",
+    "currency_codes": [
+      "SSP"
+    ],
     "languages": [
       "en"
     ],
@@ -4228,16 +4633,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "728",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ES",
     "name": "Spain",
     "region": "europe",
+    "phone_prefix": "34",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "34",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "es"
     ],
@@ -4248,16 +4655,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "724",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LK",
     "name": "Sri Lanka",
     "region": "south_asia",
+    "phone_prefix": "94",
     "currency": "LKR",
     "currency_symbol": "Rs",
-    "phone_prefix": "94",
+    "currency_codes": [
+      "LKR"
+    ],
     "languages": [
       "si",
       "ta",
@@ -4270,16 +4679,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "144",
     "continent": "AS",
     "subregion": "Southern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "BL",
     "name": "St. Barthélemy",
     "region": "north_america",
+    "phone_prefix": "+590",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+590",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -4290,16 +4701,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "652",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "SH",
     "name": "St. Helena",
     "region": "west_africa",
+    "phone_prefix": "+290",
     "currency": "SHP",
     "currency_symbol": "£",
-    "phone_prefix": "+290",
+    "currency_codes": [
+      "SHP"
+    ],
     "languages": [
       "en"
     ],
@@ -4310,16 +4723,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "654",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "KN",
     "name": "St. Kitts & Nevis",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -4330,16 +4745,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "659",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "LC",
     "name": "St. Lucia",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en"
     ],
@@ -4350,16 +4767,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "662",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "MF",
     "name": "St. Martin",
     "region": "north_america",
+    "phone_prefix": "+590",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+590",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -4370,16 +4789,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "663",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "PM",
     "name": "St. Pierre & Miquelon",
     "region": "north_america",
+    "phone_prefix": "+508",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+508",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "fr"
     ],
@@ -4390,16 +4811,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "666",
     "continent": "NA",
     "subregion": "Northern America",
-    "independence_label": "Part of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "VC",
     "name": "St. Vincent & Grenadines",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "XCD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "XCD"
+    ],
     "languages": [
       "en",
       "fr"
@@ -4411,16 +4834,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "670",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SD",
     "name": "Sudan",
     "region": "north_africa",
+    "phone_prefix": "249",
     "currency": "SDG",
     "currency_symbol": "ج.س.",
-    "phone_prefix": "249",
+    "currency_codes": [
+      "SDG"
+    ],
     "languages": [
       "ar",
       "en"
@@ -4432,16 +4857,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "729",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SR",
     "name": "Suriname",
     "region": "south_america",
+    "phone_prefix": "+597",
     "currency": "SRD",
     "currency_symbol": "$",
-    "phone_prefix": "+597",
+    "currency_codes": [
+      "SRD"
+    ],
     "languages": [
       "nl",
       "en",
@@ -4456,16 +4883,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "740",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SJ",
     "name": "Svalbard & Jan Mayen",
     "region": "europe",
+    "phone_prefix": "+47",
     "currency": "NOK",
     "currency_symbol": "kr",
-    "phone_prefix": "+47",
+    "currency_codes": [
+      "NOK"
+    ],
     "languages": [
       "no",
       "ru"
@@ -4477,16 +4906,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "744",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Territory of NO",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "SE",
     "name": "Sweden",
     "region": "europe",
+    "phone_prefix": "46",
     "currency": "SEK",
     "currency_symbol": "kr",
-    "phone_prefix": "46",
+    "currency_codes": [
+      "SEK"
+    ],
     "languages": [
       "sv"
     ],
@@ -4497,16 +4928,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "752",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "CH",
     "name": "Switzerland",
     "region": "europe",
+    "phone_prefix": "41",
     "currency": "CHF",
     "currency_symbol": "CHF",
-    "phone_prefix": "41",
+    "currency_codes": [
+      "CHF"
+    ],
     "languages": [
       "de",
       "fr",
@@ -4519,16 +4952,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "756",
     "continent": "EU",
     "subregion": "Western Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "SY",
     "name": "Syria",
     "region": "middle_east",
+    "phone_prefix": "+963",
     "currency": "SYP",
     "currency_symbol": "£",
-    "phone_prefix": "+963",
+    "currency_codes": [
+      "SYP"
+    ],
     "languages": [
       "ar",
       "ku",
@@ -4544,16 +4979,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "760",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TW",
     "name": "Taiwan",
     "region": "east_asia",
+    "phone_prefix": "+886",
     "currency": "TWD",
     "currency_symbol": "$",
-    "phone_prefix": "+886",
+    "currency_codes": [
+      "TWD"
+    ],
     "languages": [
       "zh",
       "nan",
@@ -4566,16 +5003,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "158",
     "continent": "AS",
     "subregion": "Eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TJ",
     "name": "Tajikistan",
     "region": "central_asia",
+    "phone_prefix": "+992",
     "currency": "TJS",
     "currency_symbol": null,
-    "phone_prefix": "+992",
+    "currency_codes": [
+      "TJS"
+    ],
     "languages": [
       "tg",
       "ru"
@@ -4587,16 +5026,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "762",
     "continent": "AS",
     "subregion": "Central Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TZ",
     "name": "Tanzania",
     "region": "east_africa",
+    "phone_prefix": "255",
     "currency": "TZS",
     "currency_symbol": "TSh",
-    "phone_prefix": "255",
+    "currency_codes": [
+      "TZS"
+    ],
     "languages": [
       "sw",
       "en"
@@ -4608,16 +5049,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "834",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TH",
     "name": "Thailand",
     "region": "southeast_asia",
+    "phone_prefix": "66",
     "currency": "THB",
     "currency_symbol": "฿",
-    "phone_prefix": "66",
+    "currency_codes": [
+      "THB"
+    ],
     "languages": [
       "th"
     ],
@@ -4628,16 +5071,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "764",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TL",
     "name": "Timor-Leste",
     "region": "other",
+    "phone_prefix": "+670",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+670",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "tet",
       "pt",
@@ -4651,16 +5096,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "626",
     "continent": "OC",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TG",
     "name": "Togo",
     "region": "west_africa",
+    "phone_prefix": "228",
     "currency": "XOF",
     "currency_symbol": "CFA",
-    "phone_prefix": "228",
+    "currency_codes": [
+      "XOF"
+    ],
     "languages": [
       "fr"
     ],
@@ -4671,16 +5118,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "768",
     "continent": "AF",
     "subregion": "Western Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TK",
     "name": "Tokelau",
     "region": "oceania",
+    "phone_prefix": "+690",
     "currency": "NZD",
     "currency_symbol": "$",
-    "phone_prefix": "+690",
+    "currency_codes": [
+      "NZD"
+    ],
     "languages": [
       "tkl",
       "en"
@@ -4692,16 +5141,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "772",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Territory of NZ",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "TO",
     "name": "Tonga",
     "region": "oceania",
+    "phone_prefix": "+676",
     "currency": "TOP",
     "currency_symbol": "T$",
-    "phone_prefix": "+676",
+    "currency_codes": [
+      "TOP"
+    ],
     "languages": [
       "to",
       "en"
@@ -4713,16 +5164,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "776",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TT",
     "name": "Trinidad & Tobago",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "TTD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "TTD"
+    ],
     "languages": [
       "en",
       "hns",
@@ -4737,16 +5190,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "780",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TN",
     "name": "Tunisia",
     "region": "north_africa",
+    "phone_prefix": "216",
     "currency": "TND",
     "currency_symbol": "د.ت",
-    "phone_prefix": "216",
+    "currency_codes": [
+      "TND"
+    ],
     "languages": [
       "ar",
       "fr"
@@ -4758,16 +5213,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "788",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TR",
     "name": "Turkey",
     "region": "middle_east",
+    "phone_prefix": "90",
     "currency": "TRY",
     "currency_symbol": "₺",
-    "phone_prefix": "90",
+    "currency_codes": [
+      "TRY"
+    ],
     "languages": [
       "tr"
     ],
@@ -4778,16 +5235,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "792",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TM",
     "name": "Turkmenistan",
     "region": "central_asia",
+    "phone_prefix": "+993",
     "currency": "TMT",
     "currency_symbol": null,
-    "phone_prefix": "+993",
+    "currency_codes": [
+      "TMT"
+    ],
     "languages": [
       "tk",
       "ru",
@@ -4800,16 +5259,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "795",
     "continent": "AS",
     "subregion": "Central Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "TC",
     "name": "Turks & Caicos Islands",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en"
     ],
@@ -4820,16 +5281,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "796",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of GB",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "TV",
     "name": "Tuvalu",
     "region": "oceania",
+    "phone_prefix": "+688",
     "currency": "AUD",
     "currency_symbol": "$",
-    "phone_prefix": "+688",
+    "currency_codes": [
+      "AUD"
+    ],
     "languages": [
       "tvl",
       "en",
@@ -4843,16 +5306,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "798",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "UM",
     "name": "U.S. Outlying Islands",
     "region": "oceania",
+    "phone_prefix": null,
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": null,
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en"
     ],
@@ -4863,16 +5328,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "581",
     "continent": "OC",
     "subregion": "Micronesia",
-    "independence_label": "Territories of US",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "VI",
     "name": "U.S. Virgin Islands",
     "region": "north_america",
+    "phone_prefix": "+1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "+1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en"
     ],
@@ -4883,16 +5350,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "850",
     "continent": "NA",
     "subregion": "Caribbean",
-    "independence_label": "Territory of US",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "UG",
     "name": "Uganda",
     "region": "east_africa",
+    "phone_prefix": "256",
     "currency": "UGX",
     "currency_symbol": "USh",
-    "phone_prefix": "256",
+    "currency_codes": [
+      "UGX"
+    ],
     "languages": [
       "en",
       "sw"
@@ -4904,16 +5373,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "800",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "UA",
     "name": "Ukraine",
     "region": "europe",
+    "phone_prefix": "380",
     "currency": "UAH",
     "currency_symbol": "₴",
-    "phone_prefix": "380",
+    "currency_codes": [
+      "UAH"
+    ],
     "languages": [
       "uk"
     ],
@@ -4924,16 +5395,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "804",
     "continent": "EU",
     "subregion": "Eastern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "AE",
     "name": "United Arab Emirates",
     "region": "middle_east",
+    "phone_prefix": "971",
     "currency": "AED",
     "currency_symbol": "د.إ",
-    "phone_prefix": "971",
+    "currency_codes": [
+      "AED"
+    ],
     "languages": [
       "ar"
     ],
@@ -4944,16 +5417,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "784",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "GB",
     "name": "United Kingdom",
     "region": "europe",
+    "phone_prefix": "44",
     "currency": "GBP",
     "currency_symbol": "£",
-    "phone_prefix": "44",
+    "currency_codes": [
+      "GBP"
+    ],
     "languages": [
       "en"
     ],
@@ -4964,16 +5439,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "826",
     "continent": "EU",
     "subregion": "Northern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "US",
     "name": "United States",
     "region": "north_america",
+    "phone_prefix": "1",
     "currency": "USD",
     "currency_symbol": "$",
-    "phone_prefix": "1",
+    "currency_codes": [
+      "USD"
+    ],
     "languages": [
       "en",
       "es"
@@ -4985,16 +5462,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "840",
     "continent": "NA",
     "subregion": "Northern America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "UY",
     "name": "Uruguay",
     "region": "south_america",
+    "phone_prefix": "598",
     "currency": "UYU",
     "currency_symbol": "$U",
-    "phone_prefix": "598",
+    "currency_codes": [
+      "UYU"
+    ],
     "languages": [
       "es"
     ],
@@ -5005,16 +5484,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "858",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "UZ",
     "name": "Uzbekistan",
     "region": "central_asia",
+    "phone_prefix": "+998",
     "currency": "UZS",
     "currency_symbol": null,
-    "phone_prefix": "+998",
+    "currency_codes": [
+      "UZS"
+    ],
     "languages": [
       "uz",
       "ru",
@@ -5027,16 +5508,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "860",
     "continent": "AS",
     "subregion": "Central Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "VU",
     "name": "Vanuatu",
     "region": "oceania",
+    "phone_prefix": "+678",
     "currency": "VUV",
     "currency_symbol": null,
-    "phone_prefix": "+678",
+    "currency_codes": [
+      "VUV"
+    ],
     "languages": [
       "bi",
       "en",
@@ -5049,16 +5532,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "548",
     "continent": "OC",
     "subregion": "Melanesia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "VA",
     "name": "Vatican City",
     "region": "europe",
+    "phone_prefix": "+39",
     "currency": "EUR",
     "currency_symbol": "€",
-    "phone_prefix": "+39",
+    "currency_codes": [
+      "EUR"
+    ],
     "languages": [
       "la",
       "it",
@@ -5071,16 +5556,19 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "336",
     "continent": "EU",
     "subregion": "Southern Europe",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "VE",
     "name": "Venezuela",
     "region": "south_america",
-    "currency": "VES",
-    "currency_symbol": "Bs",
     "phone_prefix": "58",
+    "currency": null,
+    "currency_symbol": null,
+    "currency_codes": [
+      "VES",
+      "VED"
+    ],
     "languages": [
       "es"
     ],
@@ -5091,16 +5579,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "862",
     "continent": "SA",
     "subregion": "South America",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "VN",
     "name": "Vietnam",
     "region": "southeast_asia",
+    "phone_prefix": "84",
     "currency": "VND",
     "currency_symbol": "₫",
-    "phone_prefix": "84",
+    "currency_codes": [
+      "VND"
+    ],
     "languages": [
       "vi"
     ],
@@ -5111,16 +5601,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "704",
     "continent": "AS",
     "subregion": "South-eastern Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "WF",
     "name": "Wallis & Futuna",
     "region": "oceania",
+    "phone_prefix": "+681",
     "currency": "XPF",
     "currency_symbol": "CFPF",
-    "phone_prefix": "+681",
+    "currency_codes": [
+      "XPF"
+    ],
     "languages": [
       "wls",
       "fud",
@@ -5133,16 +5625,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "876",
     "continent": "OC",
     "subregion": "Polynesia",
-    "independence_label": "Territory of FR",
     "jurisdiction_class": "dependent_territory"
   },
   {
     "code": "EH",
     "name": "Western Sahara",
     "region": "north_africa",
+    "phone_prefix": "+212",
     "currency": "MAD",
     "currency_symbol": null,
-    "phone_prefix": "+212",
+    "currency_codes": [
+      "MAD"
+    ],
     "languages": [
       "ar",
       "mey"
@@ -5154,16 +5648,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "732",
     "continent": "AF",
     "subregion": "Northern Africa",
-    "independence_label": "In contention",
     "jurisdiction_class": "unclassified"
   },
   {
     "code": "YE",
     "name": "Yemen",
     "region": "middle_east",
+    "phone_prefix": "+967",
     "currency": "YER",
     "currency_symbol": null,
-    "phone_prefix": "+967",
+    "currency_codes": [
+      "YER"
+    ],
     "languages": [
       "ar"
     ],
@@ -5174,16 +5670,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "887",
     "continent": "AS",
     "subregion": "Western Asia",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ZM",
     "name": "Zambia",
     "region": "southern_africa",
+    "phone_prefix": "260",
     "currency": "ZMW",
     "currency_symbol": "ZK",
-    "phone_prefix": "260",
+    "currency_codes": [
+      "ZMW"
+    ],
     "languages": [
       "en"
     ],
@@ -5194,16 +5692,18 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "894",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   },
   {
     "code": "ZW",
     "name": "Zimbabwe",
     "region": "southern_africa",
+    "phone_prefix": "263",
     "currency": "ZWL",
     "currency_symbol": "Z$",
-    "phone_prefix": "263",
+    "currency_codes": [
+      "ZWG"
+    ],
     "languages": [
       "en",
       "sn",
@@ -5216,7 +5716,6 @@ export const ALL_COUNTRIES: CountryInfo[] = [
     "m49_code": "716",
     "continent": "AF",
     "subregion": "Eastern Africa",
-    "independence_label": "Yes",
     "jurisdiction_class": "sovereign_state"
   }
 ];
