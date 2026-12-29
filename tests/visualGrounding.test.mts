@@ -13,10 +13,12 @@ test('contain viewport letterboxes a landscape image in portrait container', () 
 
 test('projects normalized box inside the displayed image rather than whole container', () => {
   const viewport = computeContainViewport(300, 400, 1600, 900)!;
-  assert.deepEqual(
-    projectNormalizedBox([0.1, 0.2, 0.5, 0.8], viewport),
-    { x: 30, y: 149.375, width: 120, height: 101.25 },
-  );
+  const projected = projectNormalizedBox([0.1, 0.2, 0.5, 0.8], viewport);
+  assert.ok(projected);
+  assert.equal(projected.x, 30);
+  assert.equal(projected.y, 149.375);
+  assert.equal(projected.width, 120);
+  assert.ok(Math.abs(projected.height - 101.25) < 1e-9);
 });
 
 test('rejects malformed or out-of-range normalized boxes', () => {
