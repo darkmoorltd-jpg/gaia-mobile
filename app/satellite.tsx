@@ -244,7 +244,7 @@ const createStyles = (p: any) => StyleSheet.create({
   mapLegend: { position: 'absolute', bottom: 12, left: 12, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(3,12,9,0.82)', padding: 9, borderRadius: 8 },
   legendDot: { width: 7, height: 7, borderRadius: 6, backgroundColor: ACCENT },
   legendText: { color: '#D7E8E0', fontSize: 8, marginRight: 6 },
-  mapEmpty: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(5,15,12,0.72)' },
+  mapEmpty: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(5,15,12,0.72)' },
   mapEmptyIcon: { color: ACCENT, fontSize: 36 },
   mapEmptyText: { color: '#E1EEE8', fontSize: 11, marginTop: 4 },
   searchBox: { height: 44, borderRadius: 12, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginBottom: 12 },
