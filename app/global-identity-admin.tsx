@@ -1,0 +1,276 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, FlatList, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { supabase } from 'src/api/supabase';
+import { useAuth } from 'src/store/auth';
+import { useTheme } from 'src/theme';
+
+const API = (process.env.EXPO_PUBLIC_GAIA_API_URL || 'https://gaia-api-xuly.onrender.com').replace(/\/$/, '');
+type Jurisdiction = { country_code: string; jurisdiction_class?: string; review_status?: string; identity_rules_status?: string; privacy_regime?: string; legal_evidence_reference?: string; metadata?: any; capabilities?: any[]; submissions?: any[] };
+type Tab = 'directory' | 'submissions' | 'assignments' | 'audit';
+
+export default function GlobalIdentityAdmin() {
+  const router = useRouter();
+  const { palette: p } = useTheme();
+  const styles = useMemo(() => makeStyles(p), [p]);
+  const user = useAuth((s: any) => s.user);
+  const [tab, setTab] = useState<Tab>('directory');
+  const [rows, setRows] = useState<Jurisdiction[]>([]);
+  const [submissions, setSubmissions] = useState<any[]>([]);
+  const [assignments, setAssignments] = useState<any[]>([]);
+  const [audit, setAudit] = useState<any[]>([]);
+  const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState('');
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  const [selected, setSelected] = useState<Jurisdiction | null>(null);
+  const [countryCode, setCountryCode] = useState('NG');
+  const [legalUrl, setLegalUrl] = useState('');
+  const [identityTypes, setIdentityTypes] = useState('national_id,passport');
+  const [documentTypes, setDocumentTypes] = useState('national_id,passport');
+  const [verificationMethods, setVerificationMethods] = useState('manual_review');
+  const [privacyRegime, setPrivacyRegime] = useState('UNASSESSED');
+  const [jurisdictionClass, setJurisdictionClass] = useState('sovereign_state');
+  const [manualReview, setManualReview] = useState(true);
+  const [dataResidency, setDataResidency] = useState(false);
+  const [targetUserId, setTargetUserId] = useState('');
+  const [reason, setReason] = useState('COUNTRY_ADMIN_ASSIGNMENT');
+  const [busy, setBusy] = useState(false);
+
+  const request = useCallback(async (path: string, init: RequestInit = {}) => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) throw new Error('Your session has expired. Sign in again.');
+    const response = await fetch(API + path, { ...init, headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token, ...(init.headers || {}) } });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.detail || 'Request failed (' + response.status + ')');
+    return body;
+  }, []);
+
+  const load = useCallback(async (quiet = false) => {
+    if (!user?.id) return;
+    if (!quiet) setLoading(true);
+    setError('');
+    try {
+      // Registry data is read-only here; privileged mutations stay behind API/RPC authorization.
+      const [profiles, capabilities, configs] = await Promise.all([
+        supabase.from('country_jurisdiction_profiles').select('country_code,jurisdiction_class,review_status,privacy_regime,data_residency_required,identity_rules_status,legal_evidence_reference,metadata').order('country_code'),
+        supabase.from('country_operational_capabilities').select('country_code,capability_key,status,provider_key,last_tested_at,verified_at'),
+        request('/identity/country-config/submissions'),
+      ]);
+      if (profiles.error) throw new Error('Jurisdiction directory unavailable: ' + profiles.error.message);
+      if (capabilities.error) throw new Error('Capability status unavailable: ' + capabilities.error.message);
+      const caps = capabilities.data || [];
+      const configsList = configs.submissions || [];
+      const merged = (profiles.data || []).map((profile: any) => ({
+        ...profile,
+        capabilities: caps.filter((c: any) => c.country_code === profile.country_code),
+        submissions: configsList.filter((s: any) => s.country_code === profile.country_code),
+      }));
+      setRows(merged);
+      setSubmissions(configsList);
+      try {
+        const [a, h] = await Promise.all([request('/identity/admin/assignments'), request('/identity/admin/assignment-history')]);
+        setAssignments(a.assignments || []);
+        setAudit(h.events || []);
+        setIsSuperAdmin(true);
+      } catch (adminError: any) {
+        // Country Admins can still see their permitted directory/submissions; privileged panels remain hidden.
+        setIsSuperAdmin(false);
+        setAssignments([]);
+        setAudit([]);
+      }
+    } catch (e: any) { setError(e.message || 'Could not load identity control plane.'); }
+    finally { setLoading(false); setRefreshing(false); }
+  }, [request, user?.id]);
+
+  useEffect(() => { load(); }, [load]);
+  const filtered = useMemo(() => rows.filter((r) => {
+    const name = String(r.metadata?.country_name || r.metadata?.name || '').toLowerCase();
+    return (r.country_code + ' ' + name).toLowerCase().includes(query.toLowerCase());
+  }), [rows, query]);
+
+  const statusFor = (r: Jurisdiction) => {
+    const active = r.submissions?.some((s: any) => s.status === 'activated');
+    const approved = r.submissions?.some((s: any) => s.status === 'approved');
+    const pending = r.submissions?.some((s: any) => s.status === 'pending_review' || s.status === 'submitted');
+    if (active) return { label: 'CONFIGURED', color: p.neon };
+    if (approved) return { label: 'APPROVED · NOT ACTIVE', color: '#f5b942' };
+    if (pending) return { label: 'UNDER REVIEW', color: '#65a9ff' };
+    if (r.identity_rules_status === 'verified' && r.review_status === 'approved') return { label: 'POLICY VERIFIED', color: p.neon };
+    return { label: 'NOT CONFIGURED', color: '#ff9b71' };
+  };
+
+  const submit = async () => {
+    if (!/^[A-Z]{2}$/.test(countryCode) || !legalUrl.startsWith('https://')) return Alert.alert('Missing information', 'Use a two-letter country code and an HTTPS legal evidence URL.');
+    setBusy(true);
+    try {
+      const configuration = {
+        jurisdiction_class: jurisdictionClass,
+        privacy_regime: privacyRegime,
+        data_residency_required: dataResidency,
+        manual_review_allowed: manualReview,
+        identity_types: identityTypes.split(',').map(x => x.trim()).filter(Boolean),
+        document_types: documentTypes.split(',').map(x => x.trim()).filter(Boolean),
+        verification_methods: verificationMethods.split(',').map(x => x.trim()).filter(Boolean),
+        policy_requirements: [],
+      };
+      await request('/identity/country-config/submissions', { method: 'POST', body: JSON.stringify({ country_code: countryCode, configuration, legal_evidence_reference: legalUrl, reason_code: 'COUNTRY_POLICY_SUBMISSION', notes: 'Submitted through GAIA Global Identity Admin.' }) });
+      Alert.alert('Submitted', 'Country configuration entered the review queue. It is not operational until reviewed and activated.');
+      setLegalUrl('');
+      await load(true);
+      setTab('submissions');
+    } catch (e: any) { Alert.alert('Submission rejected', e.message); }
+    finally { setBusy(false); }
+  };
+
+  const review = async (item: any, decision: 'approved' | 'rejected') => {
+    Alert.alert(decision === 'approved' ? 'Approve configuration?' : 'Reject configuration?', 'A platform Super Admin must review legal evidence and policy completeness.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Continue', onPress: async () => {
+        setBusy(true);
+        try {
+          await request('/identity/country-config/submissions/' + item.id + '/review', { method: 'POST', body: JSON.stringify({ decision, reason_code: decision === 'approved' ? 'LEGAL_POLICY_REVIEW_PASSED' : 'LEGAL_POLICY_REVIEW_FAILED', notes: 'Reviewed in GAIA Global Identity Admin.' }) });
+          await load(true);
+        } catch (e: any) { Alert.alert('Review blocked', e.message); }
+        finally { setBusy(false); }
+      } },
+    ]);
+  };
+
+  const activate = async (item: any) => {
+    Alert.alert('Activate jurisdiction policy?', 'Activation requires an approved latest revision and a distinct authorised Super Admin who is neither submitter nor reviewer. This does not certify a government provider as operational.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Activate', onPress: async () => {
+        setBusy(true);
+        try {
+          await request('/identity/country-config/submissions/' + item.id + '/activate', { method: 'POST' });
+          await load(true);
+        } catch (e: any) { Alert.alert('Activation blocked', e.message); }
+        finally { setBusy(false); }
+      } },
+    ]);
+  };
+
+  const grant = async () => {
+    if (!/^[0-9a-f-]{36}$/i.test(targetUserId)) return Alert.alert('Invalid user ID', 'Enter the exact Supabase Auth UUID for the Country Admin.');
+    setBusy(true);
+    try {
+      await request('/identity/admin/assignments', { method: 'POST', body: JSON.stringify({ admin_user_id: targetUserId, country_code: countryCode, reason_code: reason, notes: 'Granted from Global Identity Admin.' }) });
+      setTargetUserId('');
+      await load(true);
+      Alert.alert('Assignment created', 'Country Admin assignment recorded and audited.');
+    } catch (e: any) { Alert.alert('Assignment blocked', e.message); }
+    finally { setBusy(false); }
+  };
+
+  const revoke = (item: any) => Alert.alert('Revoke Country Admin?', 'This will remove the active country-scoped assignment.', [
+    { text: 'Cancel', style: 'cancel' },
+    { text: 'Revoke', style: 'destructive', onPress: async () => {
+      setBusy(true);
+      try { await request('/identity/admin/assignments/revoke', { method: 'POST', body: JSON.stringify({ assignment_id: item.id, reason_code: 'ADMIN_ASSIGNMENT_REVOKED', notes: 'Revoked from Global Identity Admin.' }) }); await load(true); }
+      catch (e: any) { Alert.alert('Revocation blocked', e.message); }
+      finally { setBusy(false); }
+    } },
+  ]);
+
+  const metric = (label: string, value: string | number) => <View style={styles.metric}><Text style={styles.metricValue}>{value}</Text><Text style={styles.metricLabel}>{label}</Text></View>;
+  const badge = (label: string, color: string) => <Text style={[styles.badge, { color, borderColor: color + '66' }]}>{label}</Text>;
+  const nav = (key: Tab, label: string) => <Pressable key={key} onPress={() => setTab(key)} style={[styles.tab, tab === key && styles.tabActive]}><Text style={[styles.tabText, tab === key && { color: p.neon }]}>{label}</Text></Pressable>;
+
+  return <View style={styles.root}>
+    <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} tintColor={p.neon} />}>
+      <Pressable onPress={() => router.back()}><Text style={styles.back}>‹  BACK</Text></Pressable>
+      <Text style={styles.eyebrow}>DARKMOORAI · GLOBAL CONTROL PLANE</Text>
+      <Text style={styles.title}>Global Identity</Text>
+      <Text style={styles.subtitle}>Jurisdiction readiness, evidence governance and identity operations.</Text>
+      <View style={styles.metrics}>{metric('JURISDICTIONS', rows.length || '—')}{metric('CONFIGURED', rows.filter(r => statusFor(r).label === 'CONFIGURED').length)}{metric('SUBMISSIONS', submissions.length)}</View>
+      <View style={styles.warning}><Text style={styles.warningTitle}>Operational integrity</Text><Text style={styles.warningText}>A directory entry is not an operational identity service. Each jurisdiction needs verified legal policy, accepted documents, a tested provider adapter and country-authorised governance. No status is upgraded by assumption.</Text></View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>{nav('directory','Directory')}{nav('submissions','Evidence & Review')}{isSuperAdmin ? nav('assignments','Admins') : null}{isSuperAdmin ? nav('audit','Audit') : null}</ScrollView>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {loading ? <ActivityIndicator color={p.neon} style={{ marginTop: 30 }} /> : null}
+
+      {tab === 'directory' && <>
+        <TextInput value={query} onChangeText={setQuery} placeholder="Search country code or jurisdiction…" placeholderTextColor={p.textMuted} style={styles.search} autoCapitalize="none" />
+        <Text style={styles.section}>{filtered.length} OF {rows.length} JURISDICTIONS</Text>
+        {filtered.map(r => {
+          const s = statusFor(r);
+          const providers = (r.capabilities || []).filter(c => c.capability_key?.includes('identity') || c.capability_key?.includes('verification'));
+          const verifiedProviders = providers.filter(c => c.status === 'verified').length;
+          return <Pressable key={r.country_code} onPress={() => { setSelected(r); setCountryCode(r.country_code); setTab('submissions'); }} style={styles.row}>
+            <View style={styles.code}><Text style={styles.codeText}>{r.country_code}</Text></View>
+            <View style={{ flex: 1 }}><Text style={styles.rowTitle}>{r.metadata?.country_name || r.metadata?.name || r.country_code}</Text><Text style={styles.rowMeta}>{r.jurisdiction_class || 'Class unassessed'} · {r.review_status || 'not reviewed'}</Text><Text style={styles.rowMeta}>Providers verified: {verifiedProviders}/{providers.length}</Text></View>
+            {badge(s.label, s.color)}
+          </Pressable>;
+        })}
+      </>}
+
+      {tab === 'submissions' && <>
+        <Text style={styles.section}>COUNTRY CONFIGURATION SUBMISSIONS</Text>
+        {submissions.length === 0 ? <Text style={styles.empty}>No legal evidence submissions yet. Start by preparing the first jurisdiction configuration below.</Text> : submissions.map(item => <View key={item.id} style={styles.card}>
+          <View style={styles.cardHead}><Text style={styles.cardTitle}>{item.country_code} · REV {item.revision}</Text>{badge(String(item.status || 'unknown').toUpperCase(), item.status === 'activated' ? p.neon : '#f5b942')}</View>
+          <Text style={styles.rowMeta}>Submitted {item.submitted_at ? new Date(item.submitted_at).toLocaleString() : '—'}</Text>
+          {item.legal_evidence_reference ? <Pressable onPress={() => Linking.openURL(item.legal_evidence_reference)}><Text style={styles.link}>OPEN LEGAL EVIDENCE ↗</Text></Pressable> : null}
+          {item.review_notes ? <Text style={styles.rowMeta}>Review notes: {item.review_notes}</Text> : null}
+          {isSuperAdmin && item.status === 'pending_review' ? <View style={styles.actions}><Pressable onPress={() => review(item,'rejected')} style={styles.secondary}><Text style={styles.secondaryText}>Reject</Text></Pressable><Pressable onPress={() => review(item,'approved')} style={styles.primary}><Text style={styles.primaryText}>Approve</Text></Pressable></View> : null}
+          {isSuperAdmin && item.status === 'approved' ? <Pressable onPress={() => activate(item)} style={styles.primary}><Text style={styles.primaryText}>Activate approved revision</Text></Pressable> : null}
+        </View>)}
+        <Text style={styles.section}>SUBMIT JURISDICTION EVIDENCE</Text>
+        <View style={styles.card}>
+          <Text style={styles.fieldLabel}>ISO 3166-1 ALPHA-2 CODE</Text><TextInput value={countryCode} onChangeText={v => setCountryCode(v.toUpperCase())} maxLength={2} autoCapitalize="characters" style={styles.input} placeholder="NG" placeholderTextColor={p.textMuted} />
+          <Text style={styles.fieldLabel}>LEGAL / REGULATORY EVIDENCE URL (HTTPS)</Text><TextInput value={legalUrl} onChangeText={setLegalUrl} autoCapitalize="none" style={styles.input} placeholder="https://official.gov/legal-framework" placeholderTextColor={p.textMuted} />
+          <Text style={styles.fieldLabel}>JURISDICTION CLASS</Text><TextInput value={jurisdictionClass} onChangeText={setJurisdictionClass} style={styles.input} />
+          <Text style={styles.fieldLabel}>PRIVACY REGIME (VERIFIED LEGAL BASIS REQUIRED)</Text><TextInput value={privacyRegime} onChangeText={setPrivacyRegime} style={styles.input} />
+          <Text style={styles.fieldLabel}>IDENTITY TYPES (COMMA SEPARATED)</Text><TextInput value={identityTypes} onChangeText={setIdentityTypes} style={styles.input} />
+          <Text style={styles.fieldLabel}>ACCEPTED DOCUMENT TYPES</Text><TextInput value={documentTypes} onChangeText={setDocumentTypes} style={styles.input} />
+          <Text style={styles.fieldLabel}>VERIFICATION METHODS</Text><TextInput value={verificationMethods} onChangeText={setVerificationMethods} style={styles.input} />
+          <Pressable onPress={() => setManualReview(v => !v)} style={styles.toggle}><Text style={styles.rowMeta}>Manual review permitted</Text>{badge(manualReview ? 'YES' : 'NO', manualReview ? p.neon : '#ff9b71')}</Pressable>
+          <Pressable onPress={() => setDataResidency(v => !v)} style={styles.toggle}><Text style={styles.rowMeta}>Data residency required</Text>{badge(dataResidency ? 'YES' : 'NO', dataResidency ? p.neon : '#f5b942')}</Pressable>
+          <Text style={styles.helper}>Policy requirement clauses are intentionally not auto-generated. They must be sourced, mapped to legal evidence and added through the reviewed policy workflow before activation.</Text>
+          <Pressable disabled={busy} onPress={submit} style={[styles.primary, busy && { opacity: .5 }]}><Text style={styles.primaryText}>{busy ? 'SUBMITTING…' : 'SUBMIT FOR PLATFORM REVIEW'}</Text></Pressable>
+        </View>
+      </>}
+
+      {tab === 'assignments' && isSuperAdmin && <>
+        <Text style={styles.section}>COUNTRY ADMIN ASSIGNMENTS</Text>
+        <View style={styles.card}>
+          <Text style={styles.fieldLabel}>COUNTRY CODE</Text><TextInput value={countryCode} onChangeText={v => setCountryCode(v.toUpperCase())} maxLength={2} style={styles.input} />
+          <Text style={styles.fieldLabel}>SUPABASE AUTH USER UUID</Text><TextInput value={targetUserId} onChangeText={setTargetUserId} autoCapitalize="none" style={styles.input} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" placeholderTextColor={p.textMuted} />
+          <Text style={styles.fieldLabel}>REASON CODE</Text><TextInput value={reason} onChangeText={setReason} style={styles.input} />
+          <Pressable onPress={grant} disabled={busy} style={styles.primary}><Text style={styles.primaryText}>GRANT COUNTRY ADMIN</Text></Pressable>
+        </View>
+        {assignments.map((a,i) => <View key={a.id || i} style={styles.row}><View style={{flex:1}}><Text style={styles.rowTitle}>{a.country_code} · {a.admin_user_id}</Text><Text style={styles.rowMeta}>{a.status || 'active'} · {a.created_at || ''}</Text></View><Pressable onPress={() => revoke(a)}><Text style={styles.danger}>REVOKE</Text></Pressable></View>)}
+      </>}
+
+      {tab === 'audit' && isSuperAdmin && <>
+        <Text style={styles.section}>COUNTRY ADMIN AUDIT HISTORY</Text>
+        {audit.length === 0 ? <Text style={styles.empty}>No assignment events returned.</Text> : audit.map((e,i) => <View key={e.id || i} style={styles.row}><View style={{flex:1}}><Text style={styles.rowTitle}>{e.action || e.event_type || 'ADMIN EVENT'} · {e.country_code || 'GLOBAL'}</Text><Text style={styles.rowMeta}>{e.created_at ? new Date(e.created_at).toLocaleString() : '—'} · {e.actor_user_id || 'System'}</Text><Text style={styles.rowMeta}>{e.reason_code || ''} {e.notes || ''}</Text></View></View>)}
+        <Text style={styles.helper}>This view currently covers Country Admin assignment history. Configuration submission, review and activation events are recorded in the immutable database event log; a unified event-feed endpoint is a remaining API integration.</Text>
+      </>}
+      <View style={{height:36}} />
+    </ScrollView>
+    {busy ? <View pointerEvents="none" style={styles.busy}><ActivityIndicator color={p.neon} /></View> : null}
+  </View>;
+}
+
+const makeStyles = (p: any) => StyleSheet.create({
+  root:{flex:1,backgroundColor:p.obsidian},content:{padding:18,paddingTop:58,paddingBottom:40},
+  back:{color:p.textMuted,fontSize:13,fontWeight:'800',marginBottom:18},eyebrow:{color:p.neon,fontSize:10,fontWeight:'900',letterSpacing:2},
+  title:{color:p.text,fontSize:30,fontWeight:'900',marginTop:7},subtitle:{color:p.textMuted,fontSize:13,lineHeight:19,marginTop:6,marginBottom:18},
+  metrics:{flexDirection:'row',gap:8,marginBottom:14},metric:{flex:1,backgroundColor:p.surface,borderColor:p.border,borderWidth:1,borderRadius:13,padding:12},
+  metricValue:{color:p.text,fontSize:21,fontWeight:'900'},metricLabel:{color:p.textMuted,fontSize:9,fontWeight:'800',letterSpacing:1,marginTop:5},
+  warning:{backgroundColor:'#f5b94214',borderColor:'#f5b94255',borderWidth:1,borderRadius:13,padding:13,marginBottom:18},
+  warningTitle:{color:'#f5b942',fontSize:11,fontWeight:'900',marginBottom:5},warningText:{color:p.textMuted,fontSize:11,lineHeight:17},
+  tabs:{gap:8,marginBottom:18},tab:{paddingVertical:10,paddingHorizontal:14,borderRadius:9,borderWidth:1,borderColor:p.border},tabActive:{borderColor:p.neon,backgroundColor:p.neon+'12'},tabText:{color:p.textMuted,fontSize:11,fontWeight:'800'},
+  search:{backgroundColor:p.surface,borderColor:p.border,borderWidth:1,borderRadius:11,padding:14,color:p.text,marginBottom:14},
+  section:{color:p.textMuted,fontSize:10,fontWeight:'900',letterSpacing:1.6,marginTop:12,marginBottom:10},
+  row:{flexDirection:'row',alignItems:'center',gap:11,backgroundColor:p.surface,borderWidth:1,borderColor:p.border,borderRadius:12,padding:12,marginBottom:8},
+  code:{width:40,height:40,borderRadius:10,backgroundColor:p.neon+'18',alignItems:'center',justifyContent:'center'},codeText:{color:p.neon,fontWeight:'900'},
+  rowTitle:{color:p.text,fontSize:12,fontWeight:'800'},rowMeta:{color:p.textMuted,fontSize:10,marginTop:4},badge:{borderWidth:1,borderRadius:20,paddingHorizontal:8,paddingVertical:5,fontSize:8,fontWeight:'900',overflow:'hidden'},
+  card:{backgroundColor:p.surface,borderColor:p.border,borderWidth:1,borderRadius:14,padding:14,marginBottom:10},cardHead:{flexDirection:'row',alignItems:'center',justifyContent:'space-between'},cardTitle:{color:p.text,fontSize:12,fontWeight:'900'},
+  link:{color:p.neon,fontSize:10,fontWeight:'900',marginTop:10},actions:{flexDirection:'row',gap:8,marginTop:12},primary:{backgroundColor:p.neon,borderRadius:10,padding:13,alignItems:'center',marginTop:12,flex:1},primaryText:{color:'#07130d',fontSize:10,fontWeight:'900',letterSpacing:1},
+  secondary:{borderColor:'#ff9b71',borderWidth:1,borderRadius:10,padding:13,alignItems:'center',flex:1},secondaryText:{color:'#ff9b71',fontSize:10,fontWeight:'900'},
+  fieldLabel:{color:p.textMuted,fontSize:9,fontWeight:'900',letterSpacing:1.1,marginTop:12,marginBottom:6},input:{backgroundColor:p.obsidian,color:p.text,borderColor:p.border,borderWidth:1,borderRadius:9,padding:12,fontSize:12},
+  toggle:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingVertical:11,borderBottomColor:p.border,borderBottomWidth:1},helper:{color:p.textMuted,fontSize:10,lineHeight:16,marginTop:12},
+  empty:{color:p.textMuted,fontSize:12,lineHeight:18,padding:14},error:{color:'#ff806f',fontSize:11,marginBottom:10},danger:{color:'#ff5f70',fontSize:9,fontWeight:'900'},busy:{position:'absolute',right:18,top:54,backgroundColor:p.surface,borderRadius:20,padding:8},
+});
