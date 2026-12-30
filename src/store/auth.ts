@@ -131,12 +131,16 @@ export const useAuth = create<AuthState>((set, get) => ({
 
   signIn: async (identifier, password) => {
     try {
-      const email = (identifier || '').trim();
-      if (!email.includes('@')) {
-        return 'Use your email address to sign in. Phone numbers are verification contacts, not login identifiers.';
+      const loginId = (identifier || '').trim();
+      const isEmail = loginId.includes('@');
+      const phone = loginId.replace(/[\\s()-]/g, '');
+      if (!isEmail && !/^\\+234[789][0-9]{9}$/.test(phone)) {
+        return 'Enter your email address, or a Nigerian mobile number in +234 format.';
       }
 
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error } = isEmail
+        ? await supabase.auth.signInWithPassword({ email: loginId.toLowerCase(), password })
+        : await supabase.auth.signInWithPassword({ phone, password });
       if (error) return error.message;
 
       const ban = await checkBan(data.user.id);
