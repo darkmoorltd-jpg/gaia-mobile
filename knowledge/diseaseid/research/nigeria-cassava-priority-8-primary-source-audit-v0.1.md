@@ -139,3 +139,39 @@ Citation: Appah J, Oduro KA, Damptey HB. “Studies on cassava bacterial blight 
 - Until those actions are complete, preserve the conservative dispositions above.
 
 **Overall decision:** CBB remains a supported Nigerian cassava disease at phenotype/field-survey level; the specific 2019 16S PCR claim does not resolve pathovar. CCSV remains a Nigerian ELISA report requiring molecular confirmation. Bacterial necrosis due to *X. cassavae* remains an unverified historical isolation claim pending full-text and causal audit.
+
+
+## 7. Full-text retrieval addendum — Badamasi et al. (2020) and Dania & Ojeyemi (2019)
+**Audit update: 2026-12-30.** The complete 12-page Badamasi et al. paper was retrieved from the FUDMA Journal of Sciences publisher PDF, and the complete Dania & Ojeyemi paper was inspected through its 2019 PDF.
+
+### A. Badamasi et al. — additional primary-method findings
+The full paper materially sharpens the CCSV assessment:
+
+- The study states 18 farms, 270 leaf samples (180 symptomatic, 90 asymptomatic), with 15 symptomatic and symptomless leaves collected in each field. It does not clearly state in the accessible text the number of each symptom class per farm or the plant-level sampling/independence structure.
+- For CCSV, the paper reports DAS-ELISA using polyclonal antiserum AS-0896 raised against Cassava Congo sequivirus particles as the plate-coating antibody. ACMV/EACMV used separate antisera and monoclonal antibodies.
+- Reference virus isolates were reportedly sourced from DSMZ, Braunschweig. The paper does not make clear in the described methods whether the CCSV reference material itself was among those isolates, how the CCSV antiserum was validated, or what exact positive-control and cross-reactivity panel was run.
+- A sample was called positive when mean A405 was more than twice the healthy negative control. The paper does not report a CCSV-specific diagnostic sensitivity/specificity study, independent repeat testing, blinded interpretation, or a cross-reactivity panel.
+- Most importantly, the authors explicitly recommend that **molecular characterization of Cassava Congo sequivirus should be done** (p. 335). This is direct evidence that sequence-level characterization was not supplied by this study.
+- The paper calls the finding the first report in Nigeria and Africa in the abstract, while the conclusion narrows it to Kaduna and Sokoto States. It is a single 2015 survey from 18 farms, not evidence of national distribution.
+- The paper's tables/figures and prose should be reconciled before any numerical CCSV incidence is reused. The abstract reports Kajuru as the highest CCSV incidence (43.33%), while the Kaduna results prose says Kajuru was the only LGA with CCSV; the state-level figure extraction and location tables require careful transcription. The paper also uses “incidence” for ELISA detections in a sampling design whose denominators need explicit reconstruction.
+
+**Revised conclusion:** CCSV is a **published Nigerian serological detection claim** from a defined survey, with a reported DAS-ELISA signal and named polyclonal antiserum. It is not sequence-confirmed in this paper; the authors themselves call for molecular characterization. This is stronger documentation of what assay was used than the abstract-only audit, but it does not close viral identity confirmation.
+
+### B. Dania & Ojeyemi — corrected PCR-method interpretation
+Full-text inspection confirms:
+- Six farms were selected per LGA across ten LGAs (60 farms); ten symptomatic leaves per farm were collected (600 leaves in the stated collection plan).
+- For field incidence/severity, 50 plants per farm were assessed, giving 300 plants per LGA and 3,000 overall.
+- The PCR method uses primer sequences 27F and 1525R to amplify the 16S rRNA gene. These are broad bacterial 16S primers, not demonstrated Xam/pathovar-specific primers in this paper, notwithstanding the authors' description of them as Xam-specific.
+- The stated positive control is *X. axonopodis* pv. *phaseoli* LMG 7455. The paper reports endpoint gel electrophoresis, but no sequencing of the amplicon, culture recovery from each positive sample, pathogenicity, or re-isolation.
+- The paper's own abstract says further work is required to determine diversity among Xam isolates. Its methods therefore support detection of an amplified 16S-sized product from plant nucleic-acid extracts, not confident pathovar identification or isolate diversity.
+- The text reports 600 collected symptomatic leaf samples but its PCR gel/result presentation is organised around sample numbers 1–60. This is a denominator/sample-selection ambiguity: the relationship between the 600 collected leaves, the 60 PCR sample lanes, and any pooling/selection step is not adequately explained in the methods inspected.
+
+**Revised conclusion:** retain the paper as field-symptom and broad-16S-PCR evidence, not definitive molecular confirmation of Xam. The discrepancy between 600 collected leaves and 60 PCR-labelled samples must be resolved before reporting PCR-positive sample proportions.
+
+### C. New primary-source links
+- Badamasi et al. (2020), full publisher PDF: https://fjs.fudutsinma.org.ng/index.php/fjs/article/download/221/140/630
+- Badamasi et al. (2020), publisher landing page: https://fjs.fudutsinma.org.ng/index.php/fjs/article/view/221
+- Dania & Ojeyemi (2019), full PDF: https://pdfs.semanticscholar.org/4c4f/b49d6b1ec1983a40d0c27cd366a6f7024ad5.pdf
+
+### D. Remaining primary-source access gap
+The AJOL record for Appah et al. (Ghana Journal of Science 39(1):33–41, DOI 10.4314/gjs.v39i1.15854) confirms the article metadata and exposes a PDF download control, but the available reader did not retrieve the PDF bytes. No Appah methods, sample-size, biochemical, pathogenicity or re-isolation details are inferred. The bacterial-necrosis conclusion remains unchanged: unverified pending full-text audit and isolate/causality evidence.
