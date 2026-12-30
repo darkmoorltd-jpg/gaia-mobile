@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "review_date": "2026-12-30",
-  "status": "primary_source_audit_in_progress_priority_1E",
+  "status": "primary_source_audit_in_progress_priority_1F",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -174,8 +174,8 @@
       "year": 2009,
       "doi": "10.3923/crb.2009.22.35",
       "url": "https://scialert.net/fulltext/?doi=crb.2009.22.35",
-      "scope": "Full text and isolate code list inspected. Fifty Xoo isolates from seven West African countries were sourced from the Africa Rice Center (WARDA) Plant Pathology Unit, Cotonou; identity was stated as confirmed by oxidative biochemical tests. Screenhouse pathotyping at Cotonou (Feb–May 2007), 18 rice cultivars, three replications, clipping inoculation, lesion length assessed 14 days after inoculation. Nigerian-coded isolates are XNG-12, XNG-13, XNG-14, XNG-15 and XNG-16. The paper assigns XNG-13/14/15 to Pta3, XNG-12 to Ptb1, and XNG-16 to Ptb2. Its country-level conclusion reports Nigeria as having Pta3, Ptb1 and Ptb2.",
-      "limitations": "Isolates were held at WARDA/Cotonou; country labels in codes indicate reported origin but the inspected article does not identify Nigerian state, farm, collection date or original collector for each XNG isolate. This is a historical screenhouse pathotyping panel, not current national pathotype prevalence. Pta/Ptb are the authors' operational virulence groupings, not universally standardized Xoo race nomenclature or genomic lineages. No isolate-specific public sequence accessions were established in this study."
+      "scope": "Full text and isolate code list inspected. Fifty Xoo isolates from seven West African countries were sourced from the Africa Rice Center (WARDA) Plant Pathology Unit, Cotonou; identity was stated as confirmed by oxidative biochemical tests. Screenhouse pathotyping at Cotonou (Feb–May 2007), 18 rice cultivars, three replications, clipping inoculation, lesion length assessed 14 days after inoculation. Nigerian-coded isolates are XNG-12, XNG-13, XNG-14, XNG-15 and XNG-16. The paper assigns XNG-13/14/15 to Pta3, XNG-12 to Ptb1, and XNG-16 to Ptb2. Its country-level conclusion reports Nigeria as having Pta3, Ptb1 and Ptb2. Table 1 isolate origin details are supplied by the WARDA Plant Pathology Unit collection; the five Nigeria-coded isolates XNG-12 to XNG-16 are associated in the separate 2013 retracted paper's indexed table with WITA 9 (XNG-12/13), WITA 4 (XNG-14/15) and WITA 8 (XNG-16), but that table is excluded due to retraction and these cultivar links are not accepted as verified here.",
+      "limitations": "Isolates were held at WARDA/Cotonou; country labels in codes indicate reported origin but the inspected article does not identify Nigerian state, farm, collection date or original collector for each XNG isolate. This is a historical screenhouse pathotyping panel, not current national pathotype prevalence. Pta/Ptb are the authors' operational virulence groupings, not universally standardized Xoo race nomenclature or genomic lineages. No isolate-specific public sequence accessions were established in this study. The Nigeria-coded isolates' exact field locality, collection date, original collector and cultivar origin remain unverified from this non-retracted 2009 paper's accessible table image."
     },
     {
       "id": "maji_imolehin_blb_resistance_2024",
@@ -369,7 +369,7 @@
       "year": 2019,
       "doi": null,
       "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJEB27419",
-      "scope": "Public BioProject contains rice blast fungus field-isolate genome records. Four Nigerian isolate sample names were individually verified in public BioSample records: NG0104 (SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1), NG0110 (SAMEA4753522; ERS2573621; GCA_905114715.1), NG0135 (SAMEA4753523; ERS2573622) and NG0153 (SAMEA4753524; ERS2573623; GCA_905114735.1).",
+      "scope": "Public BioProject contains rice blast fungus field-isolate genome records. Four Nigerian isolate sample names were individually verified in public BioSample records: NG0104 (SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1), NG0110 (SAMEA4753522; ERS2573621; GCA_905114715.1), NG0135 (SAMEA4753523; ERS2573622) and NG0153 (SAMEA4753524; ERS2573623; GCA_905114735.1). This is distinct from the four Nigeria-origin isolates (NG-0176, NG-0092, NG-0102, NG-0199) reported in Lee (2019); no isolate crosswalk or equivalence has been demonstrated.",
       "limitations": "The four are a verified subset, not necessarily the complete Nigerian subset of the 28-isolate project. BioSample description says isolated in Nigeria but the public summary inspected does not expose Nigerian state, host cultivar, collection date or field coordinates. These genomic resources are not proven to be the same isolates as Dada & Fawole's six-location ITS/actin study. Do not infer Nigerian pathogen population frequencies from this selected genome set."
     },
     {
@@ -391,6 +391,33 @@
       "url": "https://journals.asm.org/doi/full/10.1128/jvi.79.7.4407-4414.2005",
       "scope": "The published isolate table classifies Nigerian Ni1 (AJ608213) and Ni2 (AJ608214) as strain S1/AC. The study links capsid sequence variation to serological phenotype.",
       "limitations": "This molecular strain/serotype nomenclature is not interchangeable with the S1/S2 serogroup labels reported in the Niger State 2010–2015 TAS-ELISA study. No sequence accession was located in the reviewed sources for that later Niger State field collection."
+    },
+    {
+      "id": "lee_osu_2019_west_african_blast_isolates",
+      "title": "Towards a Multifaceted Understanding of Host Resistance and Pathogenicity in Rice Sheath Blight and Blast Diseases",
+      "publisher": "The Ohio State University, PhD dissertation",
+      "year": 2019,
+      "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1555510608170391&disposition=inline",
+      "scope": "Chapter 5 Table 5.1 gives four Nigeria-origin M. oryzae isolates with collection city, year and source cultivar: NG-0176 (IRBLKP-K60, Ibadan, 2009); NG-0092 (IRBLI-F5, Ikenne, 2009); NG-0102 (RBLTA2-PI, Ibadan, 2010); NG-0199 (cultivar not determined, Ibadan, 2009). The dissertation reports resistance-screening results for these four Nigerian isolates as part of a ten-isolate West African panel.",
+      "limits": "The thesis does not provide public sequence accession identifiers for these four isolates in the inspected table. Do not assume they overlap with PRJEB27419 samples NG0104/NG0110/NG0135/NG0153; naming conventions and collections differ. Table 5.1 provides location/year/cultivar but not field coordinates, collection date within year or isolate deposit location."
+    },
+    {
+      "id": "onwughalu_rymv_niger_2018",
+      "title": "First report of two pathotypes of Rice yellow mottle virus sobemovirus in Niger State, Nigeria",
+      "publisher": "Nigerian Journal of Plant Protection",
+      "year": 2018,
+      "url": "https://www.journal.nsppnigeria.org/index.php/1/article/view/63",
+      "scope": "Study of RYMV isolates collected at locations in Niger State between 2010 and 2015 using indirect TAS-ELISA. Authors report serogroups S1 and S2 at Edozhigi, Gulu and Wuya; Wuya isolate was recovered from Echinochloa colona.",
+      "limits": "This is serological typing, not sequence-based pathotyping or genomic lineage assignment. The term 'pathotype' in the title should not be conflated with validated pathogenicity differential tests. Full isolate-level table, sample denominator and molecular accessions were not established in the accessible abstract."
+    },
+    {
+      "id": "onasanya_xoo_2013_retracted_paper_notice",
+      "title": "Genetic Analysis and Molecular Identification of Virulence in Xanthomonas oryzae pv. oryzae Isolates — retraction record",
+      "publisher": "PubMed / ISRN Molecular Biology retraction record",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27335673/",
+      "scope": "A retraction notice is indexed for this 2013 article. The article must be marked retracted and excluded from evidence synthesis, disease confirmation, population claims and GAIA training labels. Search indexing exposes an isolate table with Nigerian XN-2 through XN-6 / XNG-12 through XNG-16 details, but these are not accepted as evidence because the paper is retracted.",
+      "limits": "Do not use its isolate origins, cultivar associations, genetic analyses or conclusions as validated facts. It may be used only as a bibliographic lead to ask authors/institutions whether original isolate metadata exist independently. Reason and scope of retraction must be read from the notice before any further characterization."
     }
   ],
   "candidate_diseases": [
