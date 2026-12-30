@@ -48,65 +48,69 @@
       "name": "Northern corn leaf blight",
       "pathogen": "Exserohilum turcicum",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "ncsu_gray_leaf_spot_corn",
+        "pennstate_corn_leaf_diseases_2026",
+        "iita_african_maize_health_chapter"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent plant-pathologist review, current nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_gray_leaf_spot",
       "name": "Gray leaf spot",
       "pathogen": "Cercospora zeae-maydis / Cercospora zeina complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "ncsu_gray_leaf_spot_corn",
+        "pennstate_corn_leaf_diseases_2026",
+        "iita_african_maize_health_chapter"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent plant-pathologist review, current nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_common_rust",
       "name": "Common rust",
       "pathogen": "Puccinia sorghi",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "pennstate_corn_leaf_diseases_2026",
+        "cpn_southern_rust_overview",
+        "iita_african_maize_health_chapter"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent plant-pathologist review, current nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_southern_rust",
       "name": "Southern rust",
       "pathogen": "Puccinia polysora",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "pennstate_corn_leaf_diseases_2026",
+        "sdsu_southern_rust_corn",
+        "cpn_southern_rust_overview"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent plant-pathologist review, current nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_physoderma_brown_spot",
       "name": "Physoderma brown spot",
       "pathogen": "Physoderma maydis",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "unl_physoderma_brown_spot",
+        "cpn_southern_rust_overview"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent plant-pathologist review, current nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_eyespot",
@@ -443,6 +447,7 @@
       "Some pathogen taxonomy requires current nomenclature review and host-pathogen verification.",
       "Several entries may be regionally absent, uncommon or taxonomically overlapping; do not treat the list as Nigeria prevalence evidence.",
       "No diagnosis may be enabled from this register.",
+      "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated."
     ]
   }
