@@ -5517,6 +5517,292 @@
           "Grain testing requires representative lot sampling and validated laboratory methods."
         ]
       }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_downy_mildew",
+      "canonical_name": {
+        "common_name": "Maize downy mildew",
+        "scientific_name": "Peronosclerospora sorghi",
+        "scientific_name_status": "provisional",
+        "synonyms": [
+          "Sorghum downy mildew on maize",
+          "Maize downy mildew"
+        ]
+      },
+      "taxonomy": {
+        "pathogen_group": "oomycete",
+        "pathogen_name": "Peronosclerospora sorghi; other Peronosclerospora species cause maize downy mildew globally and must not be assumed in Nigeria without identification.",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Nigerian reports describe maize-infecting pathotypes. Do not infer pathotype or cross-host range from symptoms."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_sheath",
+        "tassel",
+        "ear",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling establishment",
+        "early vegetative",
+        "vegetative growth",
+        "tasselling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "systemic_chlorotic_stripes",
+          "description": "Longitudinal chlorotic or pale stripes may develop along leaves, sometimes progressing to broad chlorosis and necrosis. Stripe patterns are supportive but not species-specific.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "dm_nigeria_1998",
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "symptom_id": "downy_growth_humid_conditions",
+          "description": "White downy sporulation may be visible on leaf surfaces under humid conditions, often early in the morning; absence in dry conditions does not exclude disease.",
+          "organ": "leaf_surface",
+          "specificity": "supportive",
+          "source_ids": [
+            "dm_naerls_nigeria",
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "symptom_id": "stunting_leaf_distortion",
+          "description": "Systemically affected plants may be stunted, with narrow, twisted or malformed leaves and poor ear development.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "dm_naerls_nigeria",
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "symptom_id": "crazy_top_inflorescence",
+          "description": "Severe systemic infection can cause malformed tassels/ears or leafy proliferated inflorescences sometimes described as crazy top.",
+          "organ": "inflorescence",
+          "specificity": "supportive",
+          "source_ids": [
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "symptom_id": "systemic_seedling_symptoms",
+          "description": "Infection may become apparent in young plants, with symptoms recurring across successive leaves rather than isolated necrotic spots.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "dm_nigeria_seed_2000",
+            "dm_iita_chapter_2019"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Nutrient deficiency or herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "May produce longitudinal chlorosis or distorted leaves but typically lacks characteristic downy sporulation; patterns can overlap."
+          ],
+          "tests": [
+            "Review field pattern and spray history; use tissue/soil analysis and pathogen testing."
+          ],
+          "source_ids": [
+            "dm_naerls_nigeria"
+          ]
+        },
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Produces fine chlorotic streaks along veins; streaking can be confused with early downy mildew."
+          ],
+          "tests": [
+            "MSV-specific molecular or validated serological testing; inspect for downy mildew sporulation."
+          ],
+          "source_ids": [
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "condition": "Other maize downy mildew species",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "P. philippinensis, P. maydis and other oomycetes cause downy mildew in other regions; do not assume P. sorghi from symptoms alone."
+          ],
+          "tests": [
+            "Microscopy plus validated molecular identification and reference-laboratory comparison."
+          ],
+          "source_ids": [
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "condition": "Drought or root damage",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Can cause stunting, leaf rolling and chlorosis without oomycete sporulation."
+          ],
+          "tests": [
+            "Field soil-moisture/root examination and targeted pathogen testing."
+          ],
+          "source_ids": [
+            "dm_naerls_nigeria"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Peronosclerospora sorghi is an oomycete, not a true fungus. It produces conidia and oospores; epidemiological importance of soil-borne oospores, seed transmission and airborne conidia can vary by pathotype and production zone. Nigerian research has documented seed transmission and distinct maize-infecting pathotypes.",
+        "transmission": [
+          "Oospores may persist in soil and act as primary inoculum in some production systems.",
+          "Conidia can contribute to within-season epidemic spread under humid conditions.",
+          "Seed transmission has been documented in Nigerian research; do not infer seed infection from symptoms alone."
+        ],
+        "environmental_conditions": "High humidity and suitable leaf wetness favour sporulation and infection; no Nigeria-validated weather forecast thresholds are encoded.",
+        "nigeria_evidence": "P. sorghi has been reported on maize in Nigeria since the 1970s. Historical reports describe maize downy mildew in northern and southern zones and distinguish maize-infecting pathotypes. A 1991–1992 survey reported systemic maize infection in a southern humid zone. These records are historical and geographically bounded; current state distribution and prevalence require surveillance.",
+        "risk_factors": [
+          "Presence of viable inoculum in soil, seed or infected plants depending on local pathotype",
+          "Susceptible maize genotype",
+          "Humid conditions favouring sporulation and infection",
+          "Continuous maize cultivation where inoculum persists"
+        ],
+        "unknowns": [
+          "Current Nigerian state-by-state distribution and prevalence",
+          "Current pathotype composition and cross-host range",
+          "Contemporary seed transmission rates and seed-health status",
+          "Nigeria-validated severity scale, yield-loss model and economic thresholds"
+        ],
+        "uncertainty": [
+          "Symptoms overlap with maize streak and abiotic disorders.",
+          "Other Peronosclerospora species cause maize downy mildew elsewhere.",
+          "Historical Nigerian reports do not establish current national prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "RGB images can support a downy-mildew-like systemic symptom candidate but cannot confirm P. sorghi or identify pathotype.",
+          "Downy sporulation is transient and may be absent in dry conditions; its absence does not exclude disease.",
+          "Do not infer seed infection, cross-host range, field incidence or prevalence from photographs."
+        ],
+        "field_methods": [
+          "Photograph the whole plant, successive leaves, both leaf surfaces and any malformed tassel/ear; capture early morning symptoms where possible.",
+          "Record plant age, cultivar, seed source/lot, planting date, location with consent, humidity/rain history and whether symptoms are systemic.",
+          "Sample multiple symptomatic plants and healthy comparators using a documented design; preserve chain of custody and submit promptly to a plant pathology laboratory."
+        ],
+        "laboratory_methods": [
+          "Use oomycete-appropriate microscopy to examine sporulation structures and oospores.",
+          "Use validated molecular assays with appropriate positive/negative controls and authenticated reference material to identify Peronosclerospora species.",
+          "Do not report P. sorghi pathotype or host range without validated differential-host or molecular/functional characterization.",
+          "For seed-health claims, test representative seed lots using a validated protocol; symptom photographs cannot establish seed transmission."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "seed_health_and_resistance",
+          "recommendation": "Use clean certified seed and varieties with resistance supported by current Nigerian multi-location trials. Historical reports of seed transmission justify seed-health vigilance but do not identify a currently infected seed lot.",
+          "recommendation_status": "draft",
+          "evidence_grade": "primary_research",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "dm_nigeria_seed_2000",
+            "dm_iita_chapter_2019"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout early, especially in humid periods; submit suspect systemic plants for laboratory confirmation. Follow current Nigerian extension and plant-health authority guidance for roguing and seed management.",
+          "recommendation_status": "draft",
+          "evidence_grade": "national_extension_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "dm_naerls_nigeria",
+            "dm_nigeria_1998"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dm_nigeria_1998",
+          "title": "Occurrence and distribution of Peronosclerospora sorghi in selected countries of West and Southern Africa",
+          "publisher": "Crop Protection / ScienceDirect",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0261219498000374",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Surveys in 1991–1992 reported systemic infection of maize in a southern humid zone of Nigeria; historical and geographically bounded evidence."
+        },
+        {
+          "source_id": "dm_nigeria_seed_2000",
+          "title": "Seed transmission of maize downy mildew (Peronosclerospora sorghi) in Nigeria",
+          "publisher": "Plant Pathology / Wiley",
+          "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1046/j.1365-3059.2000.00484.x",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigerian research describing maize downy mildew history, pathotypes and seed transmission; historical evidence."
+        },
+        {
+          "source_id": "dm_iita_chapter_2019",
+          "title": "Identifying and managing plant health risks for key African crops: maize",
+          "publisher": "IITA / Burleigh Dodds",
+          "url": "https://biblio.iita.org/documents/S19InbkBandyopadhayIdentifyingNothomNodev.pdf",
+          "source_type": "technical_review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "African maize plant health chapter discussing P. sorghi biology, Nigerian maize-specific reports and epidemiology."
+        },
+        {
+          "source_id": "dm_naerls_nigeria",
+          "title": "Maize Production, Marketing, Processing and Utilization in Nigeria",
+          "publisher": "NAERLS",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/MAIZE-Production-Marketing-Processing-Utilization-In-Nigeria.pdf",
+          "source_type": "national_extension_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigerian extension bulletin depicting maize downy mildew symptoms and production context; not a pathogen-specific diagnostic assay."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft record; independent Nigerian oomycete/plant pathology review required.",
+          "Current Nigerian prevalence and state distribution are not established.",
+          "No Nigeria-validated severity scale, yield-loss model or expert-labelled image dataset is included.",
+          "Pathotype identification requires specialist testing; do not infer from photos.",
+          "No chemical product or rate recommendation is included; verify current Nigerian registration and label before any future advice."
+        ]
+      }
     }
   ]
 }
