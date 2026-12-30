@@ -131,14 +131,35 @@
         }
       }
     ],
-    "required_documents": []
+    "required_documents": [
+      {
+        "type": "NIN_SLIP",
+        "label": "NIN Slip (mandatory)",
+        "required": true,
+        "description": "Upload a clear NIN slip issued through the National Identity Management Commission. The name and date of birth should be legible. Do not upload a screenshot containing unrelated personal information."
+      },
+      {
+        "type": "SUPPORTING_ACCOUNT_STATEMENT",
+        "label": "Supporting document — bank account statement (optional)",
+        "required": false,
+        "description": "Optional supporting evidence where needed to help corroborate applicant name or address. Redact balances, transactions, account numbers except the minimum digits needed, and unrelated third-party information. Never use this as BVN verification."
+      },
+      {
+        "type": "SUPPORTING_GOVERNMENT_DOCUMENT",
+        "label": "Supporting document — government-issued document (optional)",
+        "required": false,
+        "description": "Optional supporting evidence such as a voter card, driver's licence, international passport biodata page, or other government-issued document. Upload only where relevant and legally appropriate."
+      }
+    ]
   },
   "identity_types": [
     "NIN",
     "BVN"
   ],
   "document_types": [
-    "NIN_SUPPORTING_EVIDENCE",
+    "NIN_SLIP",
+    "SUPPORTING_ACCOUNT_STATEMENT",
+    "SUPPORTING_GOVERNMENT_DOCUMENT",
     "BVN_SUPPORTING_EVIDENCE"
   ],
   "verification_methods": [
@@ -177,6 +198,7 @@
     "BVN is configured as required for adults; applicants under 18 follow the NIN-only pathway.",
     "No government identity-provider integration is represented as available.",
     "The policy_requirements array is a proposed platform policy and must receive legal and administrative approval before submission.",
-    "NIN and BVN are intentionally excluded from the general registration payload and are submitted only through the dedicated encrypted identifier RPC."
+    "NIN and BVN are intentionally excluded from the general registration payload and are submitted only through the dedicated encrypted identifier RPC.",
+    "NIN slip upload is mandatory for Nigeria Phase 1. A bank account statement and other government-issued documents are optional supporting evidence, not substitutes for the NIN credential or BVN requirement. Applicants should redact unrelated financial and third-party information."
   ]
 }
