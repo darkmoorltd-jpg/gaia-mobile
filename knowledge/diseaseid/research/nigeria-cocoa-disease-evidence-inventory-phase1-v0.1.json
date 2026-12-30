@@ -1,7 +1,7 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "review_date": "2026-12-30",
   "status": "expanded_nigerian_cocoa_disease_evidence; source_metadata_corrected; primary_data_crosswalks_and_expert_review_pending",
   "crop": {
@@ -9,7 +9,7 @@
     "scientific_name": "Theobroma cacao",
     "jurisdiction": "Nigeria"
   },
-  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback. Additional Nigerian evidence tracks added for Phytophthora nursery dieback, root-knot nematode disease, a six-state CSSV PCR survey, and historical disease watchlist topics; these are not all sequence-confirmed or currently distributed. This revision extracts the six-state 2021 CSSV survey's leaf/tree and mealybug denominators, state-level PCR-positive leaf counts, and the 2009 M. incognita clone resistance classifications; it records internal reporting inconsistencies rather than silently resolving them.",
+  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback. Additional Nigerian evidence tracks added for Phytophthora nursery dieback, root-knot nematode disease, a six-state CSSV PCR survey, and historical disease watchlist topics; these are not all sequence-confirmed or currently distributed. This revision extracts the six-state 2021 CSSV survey's leaf/tree and mealybug denominators, state-level PCR-positive leaf counts, and the 2009 M. incognita clone resistance classifications; it records internal reporting inconsistencies rather than silently resolving them. This revision adds Nigerian postharvest cocoa-bean mould evidence and a provisional cocoa trunk/branch white-patch fungal-association syndrome, while keeping these separate from pod disease and causal pathogen claims.",
   "evidence_rules": [
     "Keep historical CSSV serology, CSSD-associated badnavirus PCR, and sequence-defined CRVBV evidence distinct.",
     "Do not infer virus species from swollen-shoot symptoms or from legacy ELISA strain reactivity.",
@@ -19,7 +19,9 @@
     "Do not infer pathogen identity from RGB images; photo triage can only rank visual differentials.",
     "Do not make chemical-control recommendations without current Nigerian registration, product label, efficacy and local-context review.",
     "A published report is not proof of current prevalence, current distribution or available viable isolate material.",
-    "Use current ICTV species nomenclature where verified, while preserving historical names and synonyms exactly as used in original sources."
+    "Use current ICTV species nomenclature where verified, while preserving historical names and synonyms exactly as used in original sources.",
+    "Separate field diseases of living cacao trees from postharvest storage mould/bean-quality conditions; an organism isolated from stored beans is not automatically a field pathogen.",
+    "For mixed-host bark-patch studies, preserve crop-specific isolate attribution and distinguish fungal association from demonstrated lesion causation."
   ],
   "sources": [
     {
@@ -250,6 +252,30 @@
       "source_type": "primary_endophyte_isolation_and_in_vitro_antagonism",
       "scope": "Cocoa pod and leaf endophytes were isolated and screened in vitro against a Phytophthora megakarya isolate using dual-culture assay. Reported inhibition: Trichoderma asperellum 83.92%, T. harzianum 75.35%; Fusarium solani 17.58%, F. oxysporum 17.55%, Colletotrichum gloeosporioides 17.90%, Curvularia lunata 14.70% and Pythium ultimum 13.60%.",
       "limits": "In-vitro antagonism does not establish field efficacy, disease suppression in living cacao, safety, formulation performance or causal status of the endophytes. Verify isolate counts, controls, replication, statistical analysis and identity methods from full text before product or treatment recommendations."
+    },
+    {
+      "id": "ogundeji_olufolaji_2015_stored_cocoa_bean_mycoflora",
+      "title": "Evaluation of Seed Borne Mycoflora of Stored Cocoa Beans in South-West, Nigeria",
+      "authors": "Ogundeji BA; Olufolaji DB",
+      "publisher": "International Journal of Plant Pathology 6:58–64",
+      "year": 2015,
+      "doi": "10.3923/ijpp.2015.58.64",
+      "url": "https://scialert.net/fulltext/?doi=ijpp.2015.58.64",
+      "source_type": "primary_multistate_postharvest_storage_mould_survey",
+      "scope": "Healthy and infected stored cocoa beans were sampled during November–January from three randomly selected cocoa stores in each of five southwestern states: Oyo, Ondo, Osun, Ekiti and Ogun. Direct plating, dilution plating and blotter-paper methods recovered 11 fungi from both healthy and infected beans: Aspergillus flavus, A. ochraceous, A. versicolor, Rhizopus sp., Pythium sp., Fusarium solani, A. terreus, A. niger, A. fumigatus, Lasiodiplodia theobromae and Penicillium digitatum. Aspergillus spp. dominated the storage mycoflora; the paper reports A. flavus at 26.56% overall occurrence, A. ochraceous 21.59%, A. versicolor 15.13%, Rhizopus 12.26%, and lower frequencies for the remaining taxa. Three stores per state is the store-level sampling frame; bean counts per store are not stated in the abstract/method extract.",
+      "limits": "Isolates were identified by cultural and microscopic characteristics, not sequence confirmation. Several fungi were also recovered from healthy beans, so presence does not equate to visible spoilage or toxin production. No mycotoxin assay, species-level toxin quantification or human exposure measurement is reported in the extracted material. Treat as a postharvest quality/food-safety surveillance lead, not a field cocoa disease diagnosis."
+    },
+    {
+      "id": "akinde_et_al_2019_cocoa_white_patch_fungi",
+      "title": "Fungi Associated with a Dry Invasive White Patches on Trunks of Economic Fruit Trees in South-West Nigeria",
+      "authors": "Akinde SB; Lamidi WA; Ayeni MT",
+      "publisher": "African Crop Science Journal 27(1):1–12",
+      "year": 2019,
+      "doi": "10.4314/acsj.v27i1.1",
+      "url": "https://www.ajol.info/index.php/acsj/article/download/184345/173712",
+      "source_type": "primary_mixed_host_bark_patch_sampling_and_morphological_fungal_association",
+      "scope": "Study in Osun State sampled dry, scaly whitish patches from trunks/branches of cocoa, kola nut and sweet orange at Osogbo, Ife, Ejigbo and Ilesha. A total of 108 samples covered all three host crops; design describes three farms × three tree types × three replicates at each of four sites. Cocoa patch scrapings had mean viable fungal count 1.90×10^4 CFU/g. The paper lists 10 fungal species in cocoa patch scrapings, including Chaetomium globosum, Emmonsia crescens, Candida parapsilosis, Aspergillus nidulans, Helminthosporium sp., Aspergillus niger, Penicillium verrucosum, Geotrichum candidum, Acremonium murorum, and Nigrospora sp. Authors report absence of pods on cocoa areas covered by the patches.",
+      "limits": "108 is the total across three host crops and four sites, not a cocoa-only sample count. Identification is morphology-based and some reported taxa require modern specialist re-evaluation. No causal pathogenicity tests, multilocus sequence confirmation or proof that one fungus causes the patch syndrome. The paper's abstract/table text has internal inconsistency about 7 versus 10 cocoa-associated species; preserve the Table 4 list as reported and flag the discrepancy. Do not infer that these taxa are all cocoa pathogens or that the syndrome is a single-agent disease."
     }
   ],
   "candidate_diseases": [
@@ -553,9 +579,90 @@
         "No primary Nigerian sequence accession verified in this inventory.",
         "Keep as watchlist, not a confirmed Nigerian disease record."
       ]
+    },
+    {
+      "id": "cocoa_postharvest_stored_bean_mould_complex",
+      "name": "Postharvest cocoa-bean mould / storage mycoflora complex",
+      "agents": [
+        "Aspergillus flavus",
+        "Aspergillus ochraceous",
+        "Aspergillus versicolor",
+        "Rhizopus sp.",
+        "Pythium sp.",
+        "Fusarium solani",
+        "Aspergillus terreus",
+        "Aspergillus niger",
+        "Aspergillus fumigatus",
+        "Lasiodiplodia theobromae",
+        "Penicillium digitatum"
+      ],
+      "priority": "research",
+      "nigeria_status": "multistate_southwestern_storage_survey_in_five_states; fungal presence reported in both healthy and infected beans",
+      "evidence_source_ids": [
+        "ogundeji_olufolaji_2015_stored_cocoa_bean_mycoflora"
+      ],
+      "visual": [
+        "visible mould growth on stored beans",
+        "discoloration or abnormal odour may occur but is not species-specific"
+      ],
+      "differentials": [
+        "poor fermentation or drying",
+        "moisture ingress and condensation",
+        "insect damage",
+        "non-fungal bean defects"
+      ],
+      "confirmation": [
+        "representative lot sampling with traceable store/lot metadata",
+        "water activity and moisture measurement",
+        "culture and molecular identification where species matters",
+        "mycotoxin testing using validated analytical methods if food-safety risk is assessed"
+      ],
+      "limits": [
+        "Fungal isolation from healthy beans does not prove active spoilage.",
+        "No mycotoxin production or toxin concentration is established by this source.",
+        "Do not use bean images to infer fungal species or food safety."
+      ]
+    },
+    {
+      "id": "cocoa_trunk_white_patch_fungal_association_complex",
+      "name": "Cocoa trunk/branch dry white-patch syndrome (fungal association; cause unresolved)",
+      "agents": [
+        "Mixed fungi reported from patch scrapings; no single causal agent established"
+      ],
+      "priority": "research",
+      "nigeria_status": "single_Osun_State_mixed_host_study_at_four_sites; morphology-based fungal associations only",
+      "evidence_source_ids": [
+        "akinde_et_al_2019_cocoa_white_patch_fungi"
+      ],
+      "visual": [
+        "dry, scaly or powdery whitish patches on trunks and branches",
+        "patches may coincide with reduced or absent pod-bearing on affected trunk areas"
+      ],
+      "differentials": [
+        "lichen or algal growth",
+        "bark injury and wound colonization",
+        "other fungal cankers or bark diseases",
+        "age-related bark changes",
+        "insect damage and secondary colonization"
+      ],
+      "confirmation": [
+        "document crop, cultivar, tree age, lesion distribution and progression",
+        "sample active lesion margins and unaffected controls",
+        "culture and preserve isolates",
+        "use multilocus sequencing and histopathology",
+        "pathogenicity tests before causal attribution"
+      ],
+      "limits": [
+        "108 samples cover cocoa, kola and sweet orange; not 108 cocoa samples.",
+        "No single fungus has been shown to cause the syndrome.",
+        "Morphology-only taxa and the reported cocoa species count need expert re-evaluation.",
+        "Do not label it a confirmed cocoa canker or prescribe fungicide from photographs."
+      ]
     }
   ],
   "next_tracks": [
+    "Cocoa white-patch syndrome: independently review Akinde et al. 2019 taxonomy, mixed-host sample allocation and internal 7-versus-10 species discrepancy; seek pathogenicity evidence before causal labelling.",
+    "Postharvest cocoa-bean mould: extract full tables and sample/bean denominators from Ogundeji & Olufolaji 2015; keep fungal isolation separate from mycotoxin risk and actual food-safety testing.",
     "Corrected Bello et al. (2014) metadata: verify the full paper for sample numbers and state-level collection details. The abstract supports four southwestern states and morpho-cultural P. palmivora/P. megakarya only; it does not support an 18-farm denominator or P. tropicalis.",
     "CRIN 2021 report: request isolate register and actual GenBank accession/culture-deposit crosswalk for cocoa isolates ELS4, UY1356, CBS117444, BT02, zm13581, PPG4 and 61J5; verify the molecular loci and preserve the separation between cocoa and cashew isolates.",
     "2021 CSSV survey: retrieve and crosswalk accession numbers for the five representative Nigerian sequences (951_Nigeria, 989_Nigeria, 950_Nigeria, 1004_Nigeria, 1007_Nigeria); do not convert the 166/2,568 leaf PCR result into genome-confirmed cases.",
@@ -601,7 +708,9 @@
     "The 2012 Phytophthora species assignments in Bello et al. are morphology-based in the located source; no sequence confirmation is asserted.",
     "The 2025 endophyte antagonism percentages are in-vitro dual-culture results, not evidence of field control efficacy.",
     "The earlier draft's claim that Bello et al. sampled 18 farms and identified P. tropicalis is unsupported by the located abstract and has been withdrawn; use only claims supported by the 2014 paper's accessible metadata until full text is audited.",
-    "CRIN 2021 isolate labels ELS4, UY1356, BT02, zm13581, PPG4 and 61J5 are treated as source-reported isolate/strain identifiers, not verified GenBank accession numbers."
+    "CRIN 2021 isolate labels ELS4, UY1356, BT02, zm13581, PPG4 and 61J5 are treated as source-reported isolate/strain identifiers, not verified GenBank accession numbers.",
+    "The 2015 stored-bean mycoflora survey did not establish mycotoxin concentrations or food-safety status; fungal presence is not a toxin assay.",
+    "The 2019 cocoa white-patch study reports fungal associations from mixed-host samples, not a confirmed single-agent cocoa trunk disease."
   ],
   "primary_source_audit_path": "docs/NDKP_03_COCOA_PHASE_1_PRIMARY_SOURCE_AUDIT.md"
 }
