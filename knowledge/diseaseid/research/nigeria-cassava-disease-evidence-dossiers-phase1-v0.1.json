@@ -1,0 +1,259 @@
+{
+  "programme_id": "NDKP-01-CASSAVA-PHASE-1",
+  "title": "Nigeria Cassava Disease Evidence Dossiers — Phase 1",
+  "version": "0.1.0",
+  "review_date": "2026-12-30",
+  "status": "initial_primary_evidence_review_research_only_not_expert_approved",
+  "crop": {
+    "common_name": "Cassava",
+    "scientific_name": "Manihot esculenta",
+    "jurisdiction": "Nigeria"
+  },
+  "purpose": "Establish source-traceable Nigerian evidence dossiers for priority cassava diseases. This is not an exhaustive global cassava catalogue or diagnostic release.",
+  "evidence_rules": [
+    "Separate field symptom survey, serology, PCR detection, sequence confirmation, pathogenicity tests and current surveillance; do not treat them as equivalent.",
+    "A survey result applies to its sampling frame, sites and study dates, not automatically to current national prevalence.",
+    "Do not assign a single pathogen to a complex disease when multiple taxa are implicated.",
+    "Do not infer cassava brown streak disease endemicity in Nigeria from regional threat or surveillance activity.",
+    "Image-only diagnosis cannot confirm virus species, bacterial identity or fungal species."
+  ],
+  "dossiers": [
+    {
+      "disease_id": "cassava_mosaic_disease",
+      "name": "Cassava mosaic disease",
+      "priority": "critical",
+      "pathogen_complex": [
+        "African cassava mosaic virus (ACMV)",
+        "East African cassava mosaic virus (EACMV)",
+        "East African cassava mosaic Cameroon virus (EACMCV)"
+      ],
+      "nigeria_evidence_status": "confirmed_nigerian_occurrence_multiple_molecular_surveys",
+      "evidence": [
+        {
+          "source": "Ogbe et al. (2006), Status of Cassava Begomoviruses and Their New Natural Hosts in Nigeria",
+          "doi": "10.1094/PD-90-0548",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PD-90-0548",
+          "type": "national_diagnostic_survey_PCR",
+          "details": "2002–2003 survey of 418 farms. Among 1,106 symptomatic leaf samples tested, PCR results were 74.1% ACMV alone, 0.3% EACMV alone, 24.4% mixed ACMV+EACMV and 1.2% negative to primers used. EACMV-Ug2, Indian cassava mosaic virus and South African cassava mosaic virus were not detected in that survey."
+        },
+        {
+          "source": "Ogbe et al. (2003), Variants of East African cassava mosaic virus and its distribution in double infections with ACMV in Nigeria",
+          "doi": "10.1094/PDIS.2003.87.3.229",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30812752/",
+          "type": "PCR_survey_and_variant_analysis",
+          "details": "1997–1998 survey: EACMV detected together with ACMV in 27 of 290 samples from infected plants across 254 farmers' fields in five agroecological zones; one plant EACMV-only. EACMV variants differed in distribution."
+        },
+        {
+          "source": "Eni et al. (2020/2021), South West and North Central Nigeria: Assessment of CMD and field status of ACMV and EACMV",
+          "doi": "10.1111/aab.12647",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246719/",
+          "type": "field_survey_and_molecular_testing",
+          "details": "2015 and 2017 surveys sampled 184 and 328 farms respectively across South West and North Central Nigeria; visual CMD assessment and molecular testing of representative samples. Regional incidence estimates were study-year and sampling-frame specific."
+        },
+        {
+          "source": "Musa et al. (2023 issue; published 2024), Field survey of CMD and whitefly vector in Kebbi and Katsina",
+          "url": "https://www.journal.nsppnigeria.org/index.php/1/article/view/122",
+          "type": "field_survey_and_PCR",
+          "details": "Study sampled Kebbi and Katsina fields in 2015, 2017 and 2020; PCR targeted ACMV, EACMV and EACMCV. Provides state-specific historical study evidence, not a national prevalence estimate."
+        }
+      ],
+      "diagnostic_focus": [
+        "green-yellow mosaic and mottling on leaves",
+        "leaf curling, distortion and reduced leaflet size",
+        "compare young and mature leaves and whole-plant growth",
+        "distinguish from nutrient deficiency, herbicide injury, mite/insect damage and other viral disorders"
+      ],
+      "limitations": [
+        "Leaf symptoms cannot distinguish ACMV, EACMV or EACMCV.",
+        "PCR detection of one or more viruses is not automatically a complete viral genome characterization.",
+        "Mixed infection may influence severity; severity cannot be inferred from virus identity alone."
+      ],
+      "status": "research_candidate"
+    },
+    {
+      "disease_id": "cassava_bacterial_blight",
+      "name": "Cassava bacterial blight",
+      "priority": "critical",
+      "pathogen": "Xanthomonas phaseoli pv. manihotis; historical literature commonly uses Xanthomonas axonopodis pv. manihotis or X. campestris pv. manihotis",
+      "nigeria_evidence_status": "confirmed_nigerian_occurrence_field_and_PCR_evidence_taxonomy_reconciliation_pending",
+      "evidence": [
+        {
+          "source": "Dania & Ojeyemi (2019), Prevalence and PCR detection of Xanthomonas axonopodis pv. manihotis in Osun State",
+          "doi": "10.4314/njb.v36i1.21",
+          "url": "https://www.ajol.info/index.php/njb/article/view/189244",
+          "type": "field_survey_and_PCR",
+          "details": "2016 rainy-season survey of 60 farmers' fields across ten LGAs in Osun State. PCR using 16S-targeting primers reported Xam detection in samples from eight LGAs. The paper itself calls for further isolate-diversity work."
+        },
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey (conference proceedings abstract)",
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "type": "multi_ecozone_field_survey",
+          "details": "Reports CBB in multiple Nigerian agroecological zones with varying field-level occurrence. This is proceedings evidence; obtain full methods and original dataset before extracting precise prevalence claims."
+        },
+        {
+          "source": "CABI State of science on crop protection — Nigeria",
+          "url": "https://www.cabi.org/wp-content/uploads/Country-report-Nigeria.pdf#page=24",
+          "type": "country_report_secondary",
+          "details": "Describes cassava bacterial blight as a widespread and major production constraint and summarizes management literature. Use as synthesis, not a substitute for isolate-level primary evidence."
+        }
+      ],
+      "diagnostic_focus": [
+        "angular water-soaked lesions, often delimited by veins",
+        "leaf blight, wilting and defoliation",
+        "gummy exudate on petioles and young stems",
+        "vascular discoloration, shoot dieback and cankers"
+      ],
+      "limitations": [
+        "Symptoms overlap with fungal leaf blights, drought injury and other vascular disorders.",
+        "Older pathogen names must be reconciled with current nomenclature.",
+        "PCR target and sequence confirmation need evaluation; 16S alone may not resolve pathovar."
+      ],
+      "status": "research_candidate"
+    },
+    {
+      "disease_id": "cassava_anthracnose_disease",
+      "name": "Cassava anthracnose disease",
+      "priority": "high",
+      "pathogen": "Historically Colletotrichum gloeosporioides f. sp. manihotis; modern Colletotrichum species-complex identity requires multilocus taxonomic reassessment",
+      "nigeria_evidence_status": "confirmed_historical_nigerian_field_and_pathogenicity_evidence_current_taxonomy_unresolved",
+      "evidence": [
+        {
+          "source": "Fokunang et al. (2002), In vitro, greenhouse and field assessments of cassava lines for resistance to anthracnose",
+          "doi": "10.1023/A:1016372208982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12206320/",
+          "type": "pathogenicity_and_resistance_trials",
+          "details": "IITA Ibadan cassava breeding lines were screened using C. gloeosporioides f. sp. manihotis; supports Nigerian research and experimental host-pathogen evidence."
+        },
+        {
+          "source": "Wokocha, Nneke & Umechuruba (2010), Screening C. gloeosporioides f. sp. manihotis isolates for virulence on cassava in Akwa Ibom",
+          "url": "https://www.ajol.info/index.php/as/article/view/57460",
+          "type": "isolate_characterization_and_greenhouse_pathogenicity",
+          "details": "Six isolates from anthracnose-infected cassava stems in six Akwa Ibom locations were examined morphologically/physiologically and tested for virulence on cassava variety NR 8083."
+        },
+        {
+          "source": "Fokunang et al. (2000), Field reaction of cassava genotypes to anthracnose, bacterial blight and CMD",
+          "url": "https://alliancebioversityciat.org/publications-data/field-reaction-cassava-genotypes-anthranose-bacterial-blight-cassava-mosaic",
+          "type": "multi_season_field_trials",
+          "details": "Thirteen cassava genotypes evaluated at IITA Ibadan across three planting seasons for disease incidence/severity and yield response."
+        },
+        {
+          "source": "Nneke Essien, Akwa Ibom State cassava anthracnose thesis",
+          "url": "https://repository.mouau.edu.ng/works/studies-on-the-cassava-anthracnose-disease-caused-by-colletotrichuin-gloeosporioides-l-sp-manihotis-henn-penz-in-the-major-cassava-growing-areas-of-akwa-ibom-state-in-southeastern-nigeria-7-2",
+          "type": "postgraduate_thesis_field_survey",
+          "details": "2006–2007 wet/dry-season survey in six cassava-growing areas of Akwa Ibom; repository abstract reports higher incidence in wet than dry season. Thesis requires full-text appraisal and methodological review."
+        }
+      ],
+      "diagnostic_focus": [
+        "stem cankers, especially on young green stems",
+        "lesions around nodes, leaf axils and petiole bases",
+        "stem deformation, dieback and breakage in susceptible cultivars",
+        "leaf spots may occur but are not sufficient for diagnosis"
+      ],
+      "limitations": [
+        "Historical forma specialis nomenclature is not a modern species-level diagnosis.",
+        "Colletotrichum identification requires culture, pathogenicity and multilocus sequence evidence where species-level attribution is needed.",
+        "Distinguish from mechanical stem damage and other canker diseases."
+      ],
+      "status": "research_candidate"
+    },
+    {
+      "disease_id": "cassava_root_rot_complex",
+      "name": "Cassava root rot complex",
+      "priority": "high",
+      "pathogen_complex": [
+        "Lasiodiplodia theobromae (historically Botryodiplodia theobromae)",
+        "Fusarium oxysporum species complex",
+        "Fusarium solani species complex",
+        "Nattrassia mangiferae",
+        "Sphaerostilbe repens and other fungi reported in Nigerian studies"
+      ],
+      "nigeria_evidence_status": "confirmed_nigerian_root_rot_and_isolate_evidence_multi_agent_complex",
+      "evidence": [
+        {
+          "source": "Onyeka et al. (2005), Virulence and host-pathogen interaction of Botryodiplodia theobromae isolates of cassava root rot disease",
+          "url": "https://biblio.iita.org/documents/onyeka-virulence-2005.pdf-7d6e13b844220accadd7c1aa4ecc8dc6.pdf",
+          "type": "isolate_collection_and_pathogenicity",
+          "details": "Evaluated 84 isolates from three ecological zones and tested virulence variation using root-slice inoculation."
+        },
+        {
+          "source": "Bandyopadhyay et al. (2006), Fusarium species from the cassava root rot complex in West Africa",
+          "doi": "10.1094/PHYTO-96-0673",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PHYTO-96-0673",
+          "type": "fungal_isolate_and_AFLP_characterization",
+          "details": "Reports numerous diverse Fusarium associated with cassava root rot in Nigeria and Cameroon; at least 13 AFLP groups, including groups corresponding to F. oxysporum and F. solani species complexes."
+        },
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey",
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "type": "multi_ecozone_field_survey_and_isolation",
+          "details": "Surveyed 277 fields across Nigerian agroecological zones; root-rot samples yielded multiple fungi, including B. theobromae, Fusarium spp., Rhizopus spp. and Sclerotium rolfsii. Pathogenicity and causal attribution must remain isolate-specific."
+        }
+      ],
+      "diagnostic_focus": [
+        "internal storage-root tissue discoloration and breakdown",
+        "document dry versus soft rot, odour, texture and lesion progression",
+        "inspect feeder roots, stem base and root cross-sections",
+        "differentiate field root rot from waterlogging, bacterial soft rot, physical injury and post-harvest decay"
+      ],
+      "limitations": [
+        "Root rot is a disease complex, not one pathogen.",
+        "Isolation frequency does not prove every recovered fungus caused the observed rot.",
+        "Root appearance cannot identify the fungus; pathogenicity testing and molecular identification are required."
+      ],
+      "status": "research_candidate"
+    },
+    {
+      "disease_id": "cassava_brown_streak_disease",
+      "name": "Cassava brown streak disease",
+      "priority": "watchlist_high_consequence",
+      "pathogen_complex": [
+        "Cassava brown streak virus (CBSV)",
+        "Ugandan cassava brown streak virus (UCBSV)"
+      ],
+      "nigeria_evidence_status": "not_confirmed_as_endemic_in_nigeria_watchlist_only",
+      "evidence": [
+        {
+          "source": "WAVE Nigeria response plan for viral disease threats on cassava",
+          "url": "https://wave-center.org/wp-content/uploads/2023/05/Nigeria-Response_plan_EN.pdf",
+          "type": "national_preparedness_and_surveillance_plan",
+          "details": "Treats CBSD as a threat requiring surveillance and preparedness; this is not evidence of confirmed Nigerian endemic occurrence."
+        },
+        {
+          "source": "Lucid Plantwise fact sheet — Cassava brown streak disease",
+          "url": "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/cassava_brown_streak_disease_439.htm",
+          "type": "diagnostic_reference",
+          "details": "Describes characteristic symptoms and notes Nigerian surveillance infrastructure; platform existence does not establish confirmed national occurrence."
+        }
+      ],
+      "diagnostic_focus": [
+        "chlorotic vein-associated leaf blotches",
+        "brown lesions or streaks on stems",
+        "brown corky necrosis in storage roots",
+        "distinguish from CMD, root rots and physiological root necrosis"
+      ],
+      "limitations": [
+        "Do not report CBSD as Nigerian confirmed/endemic without a validated positive detection and independent verification.",
+        "Foliar symptoms are insufficient; root necrosis is important but not uniquely diagnostic.",
+        "Suspected cases require validated CBSV/UCBSV molecular or serological testing and confirmatory sequencing."
+      ],
+      "status": "surveillance_watchlist_not_confirmed"
+    }
+  ],
+  "release_gates": [
+    "Accepted pathogen taxonomy and historical synonym reconciliation",
+    "Nigerian primary evidence and sampling frame verified",
+    "Host/organ confirmation and differential diagnoses completed",
+    "Laboratory confirmation pathway reviewed by a qualified cassava pathologist/virologist",
+    "Current Nigerian management claims sourced and regulatory checks completed",
+    "Independent Nigerian expert review recorded",
+    "Image evaluation set and abstention tests passed"
+  ],
+  "open_gaps": [
+    "Complete systematic inventory of cassava diseases and disorders, including Cercospora leaf spots and other leaf blights, root rots, viruses, nematodes and abiotic lookalikes.",
+    "Retrieve full text and data for the 277-field cassava survey; resolve publication details and exact denominators before using percentages.",
+    "Review the 2020/2021 South West/North Central CMD article and supplementary dataset at claim level.",
+    "Reconcile current Xanthomonas taxonomy and evaluate whether the Osun PCR assay resolves pathovar identity.",
+    "Modern multilocus taxonomy for Nigerian cassava anthracnose isolates.",
+    "Do not mark any record diagnostic_ready or expert_approved at this stage."
+  ]
+}
