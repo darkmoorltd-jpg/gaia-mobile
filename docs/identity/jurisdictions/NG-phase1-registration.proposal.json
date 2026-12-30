@@ -151,7 +151,7 @@
     },
     {
       "subject_type": "farmer",
-      "identity_type": "BVN",
+      "identity_type": "BVN_ADULT_18_PLUS",
       "requirement": "required",
       "effective_from": "2026-12-30"
     }
