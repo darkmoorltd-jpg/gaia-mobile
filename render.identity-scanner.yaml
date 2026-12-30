@@ -1,0 +1,21 @@
+services:
+  - type: worker
+    name: gaia-identity-clamav-scanner
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    rootDir: infra/identity-scanner
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        value: https://pxvtvuwlpzwlkdoxjrep.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: IDENTITY_SCAN_CALLBACK_URL
+        value: https://pxvtvuwlpzwlkdoxjrep.supabase.co/functions/v1/identity-scan-callback
+      - key: IDENTITY_SCAN_CALLBACK_SECRET
+        sync: false
+      - key: SCANNER_WORKER_ID
+        value: gaia-identity-clamav-01
