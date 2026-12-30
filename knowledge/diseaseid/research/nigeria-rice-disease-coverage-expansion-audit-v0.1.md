@@ -136,3 +136,106 @@ These are not being asserted as Nigerian occurrences. They are retained so that 
 ## 9. Current state
 
 The inventory contains 25 candidate entries and 31 source records after this expansion. It is a structured research register only. It has not been schema-validated, expert-reviewed, field-validated or integrated into the GAIA runtime diagnostic pipeline.
+
+
+## 10. Priority 1C full-text extraction — sheath rot isolate-level evidence (30 December 2026)
+
+The full 22-page open-access Afolabi et al. (2023) article was inspected, including Methods and Tables 2–3. This materially improves the Nigerian sheath-rot evidence from a multi-country summary to an isolate-linked record.
+
+### 10.1 Nigerian sampling frame
+
+- Collection year: 2017.
+- Nigerian locations: two fields/locations reported — Ibadan, Oyo State, and Katcha near Badeggi, Niger State.
+- Sampling: naturally infected whole plants showing sheath browning, necrosis, grain emptiness and rotting; samples reportedly collected 25 m apart at each location.
+- The paper does not provide a clear number of plants/fields sampled per Nigerian location in the extracted method text. Therefore, no field prevalence or incidence denominator can be calculated.
+- Isolates were cultured from symptomatic sheath and seed material. Isolation and identification took place at Ghent University.
+- Fusarium isolates were sequenced at partial TEF-1α. Sarocladium isolates were sequenced at ITS and actin loci.
+
+### 10.2 Nigeria-specific *Fusarium* isolate register (15 isolates)
+
+| Location | Isolate code | Reported identification | Tissue | Year | EF-1α GenBank |
+|---|---|---|---|---:|---|
+| Ibadan | IBNGF0001 | *F. sulawesiense* (FIESC 16) | Seed | 2017 | MN539083 |
+| Ibadan | IBNGF0002 | *F. pernambucanum* (FIESC 17) | Sheath | 2017 | MN539084 |
+| Ibadan | IBNGF0003 | *F. hainanense* (FIESC 26) | Seed | 2017 | MN539085 |
+| Ibadan | IBNGF0004 | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539086 |
+| Ibadan | IBNGF0005 | *F. hainanense* (FIESC 26) | Sheath | 2017 | MN539087 |
+| Ibadan | IBNGF0006A | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539088 |
+| Ibadan | IBNGF0006B | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539089 |
+| Ibadan | IBNGF0007A | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539090 |
+| Ibadan | IBNGF0012 | *F. marum* (FFSC) | Sheath | 2017 | MN539096 |
+| Ibadan | IBNGF0013 | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539091 |
+| Ibadan | IBNGF0016 | *F. marum* (FFSC) | Sheath | 2017 | MN539097 |
+| Ibadan | IBNGF0019 | *F. sulawesiense* (FIESC 16) | Sheath | 2017 | MN539092 |
+| Katcha | BDNGF0001 | *F. tanahbumbuense* (FIESC 24) | Sheath | 2017 | MN539091 **(duplicate accession in published table; verify)** |
+| Katcha | BDNGF0002 | *F. sulawesiense* (FIESC 16) | Seed | 2017 | MN539094 |
+| Katcha | BDNGF0003 | *F. tanahbumbuense* (FIESC 24) | Seed | 2017 | MN539095 |
+
+**Critical data-quality flag:** MN539091 appears in Table 2 for both IBNGF0013 and BDNGF0001, despite different isolate codes/species/location. This must be reconciled against NCBI records and author/source data before using the accession-to-isolate mapping as a training label. Do not silently correct the published table.
+
+### 10.3 Nigeria-specific *Sarocladium* isolate register (16 isolates)
+
+| Location | Isolate code | Reported species | Tissue | Year | ITS GenBank | Actin GenBank |
+|---|---|---|---|---:|---|---|
+| Ibadan | IBNG0001 | *S. sparsum* | Sheath | 2017 | MN389594 | MN783308 |
+| Ibadan | IBNG0002 | *S. sparsum* | Sheath | 2017 | MN389595 | MN783309 |
+| Ibadan | IBNG0008 | *S. sparsum* | Sheath | 2017 | MN389596 | MN783310 |
+| Ibadan | IBNG0009 | *S. sparsum* | Seed | 2017 | MN389597 | MN783311 |
+| Ibadan | IBNG0011 | *S. oryzae* | Sheath | 2017 | MN389589 | MN783312 |
+| Ibadan | IBNG0012 | *S. oryzae* | Sheath | 2017 | MN389590 | MN783313 |
+| Ibadan | IBNG0013 | *S. oryzae* | Sheath | 2017 | MN389591 | MN783314 |
+| Katcha | BDNG0004 | *S. oryzae* | Seed | 2017 | MN389581 | MN783299 |
+| Katcha | BDNG0005 | *S. oryzae* | Sheath | 2017 | MN389582 | MN783300 |
+| Katcha | BDNG0007 | *S. oryzae* | Seed | 2017 | MN389583 | MN783301 |
+| Katcha | BDNG0009 | *S. oryzae* | Sheath | 2017 | MN389584 | MN783302 |
+| Katcha | BDNG0012 | *S. oryzae* | Sheath | 2017 | MN389585 | MN783303 |
+| Katcha | BDNG0014 | *S. oryzae* | Sheath | 2017 | MN389586 | MN783304 |
+| Katcha | BDNG0022 | *S. oryzae* | Sheath | 2017 | MN389587 | MN783305 |
+| Katcha | BDNG0023 | *S. oryzae* | Sheath | 2017 | MN389588 | MN783306 |
+| Katcha | BDNG0025 | *S. sparsum* | Seed | 2017 | MN389593 | MN783307 |
+
+This provides direct Nigerian sequence-linked records for *S. oryzae* and *S. sparsum*. The 2023 study reports that *S. oryzae* and *S. sparsum* were found in Nigeria, while *S. attenuatum* was found in Rwanda, not among the Nigerian isolate rows.
+
+### 10.4 Laboratory and pathogenicity methods
+
+- Symptomatic sheath/seed pieces were surface sterilized in 2% sodium hypochlorite for two minutes, rinsed three times, plated on PDA and incubated at 28 °C for 7–14 days.
+- Fusarium identification: partial TEF-1α sequencing.
+- Sarocladium identification: ITS plus actin sequencing and concatenated phylogenetic analysis.
+- Sequence analysis used MUSCLE alignment, MEGA 11 and maximum-likelihood methods; Fusarium species assignments reported 99–100% similarity to Fusaroid-ID/GenBank references.
+- Twenty-nine isolates were selected for pathogenicity assays; FARO 44 was used.
+- Three trays of six plants per treatment (n=18); one experiment.
+- Lesion length was assessed eight days after inoculation.
+- The study reports that tested isolates could induce typical sheath-rot symptoms, with varying disease development.
+
+This is experimental pathogenicity evidence, but the assay was conducted once and should not be treated as replicated multi-environment field validation.
+
+### 10.5 Mycotoxin interpretation
+
+The authors tested mycotoxin production in fungal cultures using LC-MS/MS. They report high zearalenone production by two *F. hainanense* isolates from Ibadan. This is an in-vitro toxigenic-potential finding. It is **not** a measurement of zearalenone in Nigerian rice grain, a food-safety prevalence estimate, or evidence that the sampled farmer grain was contaminated. GAIA must not turn this result into a food/feed safety label without direct grain testing.
+
+### 10.6 Updated evidence conclusion
+
+For Nigerian rice sheath rot, the 2023 paper provides:
+- two named Nigerian collection locations;
+- 15 Nigeria-origin *Fusarium* isolates and 16 Nigeria-origin *Sarocladium* isolates in published tables;
+- isolate codes, collection year, host tissue and sequence accession identifiers;
+- partial TEF-1α for *Fusarium* and ITS/actin for *Sarocladium*;
+- pathogenicity assay results for a selected 29-isolate subset.
+
+It does **not** provide a national prevalence estimate, a representative sampling frame, or sufficient denominators to infer disease incidence. The duplicate MN539091 accession mapping must be resolved. The inventory was updated to v0.6.0 with this source linked to the sheath-rot candidate.
+
+## 11. Additional Nigeria rice research leads surfaced
+
+- A 2022 Federal University Dutse study tested sheath blight incidence/severity in FARO44, FARO52 and Jamila under salinity treatments using mycelial-block inoculation. This is an experimental disease-by-abiotic-stress interaction study, not natural field prevalence.
+- A 2024 questionnaire study surveyed 200 rice farmers in 20 villages across Ogun, Oyo and Ekiti about awareness of nematode pests. Farmer awareness responses are not nematode specimen detection and must not be treated as species occurrence.
+- A 2025 Makurdi field experiment investigated organic amendments and plant-parasitic nematode populations associated with rice fields. The abstract available in this pass does not expose the nematode taxa/results; retrieve full text before creating species-specific Nigeria records.
+- A 2025 Ghent University doctoral thesis focuses on the rice sheath-rot complex in Mali and Nigeria. It is a high-value source for the next full-text audit; the repository indicates a 192-page thesis, but full access is restricted until 2030. Do not claim its full content has been inspected.
+
+## 12. Immediate next actions
+
+1. Query NCBI for every Nigeria isolate accession in Tables 2–3 and reconcile the duplicated MN539091 mapping.
+2. Retrieve the 1995 Ahonsi thesis PDF and transcribe its survey tables, denominators, pathogenicity and experimental design; the repository item is confirmed, but full PDF contents have not yet been extracted.
+3. Audit the 2024 Dutse sheath-blight full text and distinguish its experimental salinity-inoculation paper from the separate field-isolate paper.
+4. Retrieve the 2025 Makurdi nematode study full text and extract taxa, soil/root extraction methods, counts and plot design.
+5. Obtain and audit Babatola's 1984 and 1980 nematode papers.
+6. Continue Priority 1B for rice blast, RYMV and bacterial leaf blight original source tables/accessions.
