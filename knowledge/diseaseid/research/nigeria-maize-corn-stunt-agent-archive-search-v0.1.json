@@ -1,7 +1,7 @@
 {
   "programme_id": "NDKP-01",
   "title": "Nigeria maize corn-stunt and leafhopper archive search",
-  "version": "0.1",
+  "version": "0.2",
   "review_date": "2026-12-30",
   "scope": {
     "agents": [
@@ -37,12 +37,14 @@
     },
     {
       "agent": "Maize mosaic virus (MMV; rhabdovirus)",
-      "nigeria_status": "no_nigerian_maize_sample_level_detection_located",
+      "nigeria_status": "historical_maize_disease_and_secondary_review_mention_agent_identity_unresolved",
       "evidence_reviewed": [
-        "A 2019 Ekiti survey literature review lists MMV among viruses previously summarized as affecting maize in Nigeria, citing Thottappilly et al. (2007), but the Ekiti field survey itself did not assay MMV.",
-        "A 2017 Nigerian sorghum-virus review is not evidence of Nigerian maize host infection."
+        "Thottappilly, Bosque-Pérez & Rossel (1993) review lists maize mosaic rhabdovirus among viruses covered in its synthesis of Nigerian maize virus work; primary sample-level isolate provenance and identity not independently traced.",
+        "Rossel & Thottappilly (1983) proceedings describe Nigerian maize chlorotic stunt investigations and discuss possible relation to maize mottle virus; the contemporaneous etiology was not definitively resolved.",
+        "Taiwo et al. (2006) provide primary Nigerian maize evidence for maize mottle/chlorotic stunt virus (MMCSV) in Lagos, but MMCSV must not be conflated with MMV rhabdovirus.",
+        "No modern Nigerian MMV-rhabdovirus sequence accession or species-specific molecular confirmation located."
       ],
-      "interpretation": "The older secondary summary is a lead to retrieve Thottappilly et al. (2007) and its underlying primary sources; do not promote to confirmed without original Nigerian maize sample evidence."
+      "interpretation": "Do not mark MMV rhabdovirus confirmed in Nigerian maize. Historical Nigerian maize disease evidence exists, but isolate identity is unresolved and may have been confused in older nomenclature with MMCSV. Trace the primary isolates and re-identify them."
     },
     {
       "agent": "Spiroplasma kunkelii",
@@ -129,9 +131,32 @@
         "MBSP"
       ],
       "source": "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1992Articles/PlantDisease76n08_789.pdf"
+    },
+    {
+      "study": "Rossel & Thottappilly (1983), Maize chlorotic stunt in Africa: A manifestation of maize mottle virus?",
+      "geography": "Nigeria and elsewhere in West Africa; exact sample sites need primary paper inspection",
+      "sampling": "Historical etiological investigations discussed in proceedings",
+      "agents_or_syndromes": [
+        "Maize chlorotic stunt syndrome",
+        "Maize mottle virus hypothesis"
+      ],
+      "interpretation": "Contemporaneous etiology was uncertain; do not automatically classify as MMV rhabdovirus.",
+      "source": "https://pdf.usaid.gov/pdf_docs/PNAAQ487.pdf#page=167"
+    },
+    {
+      "study": "Thottappilly, Bosque-Pérez & Rossel (1993), Viruses and virus diseases of maize in tropical Africa",
+      "geography": "Tropical Africa; review includes detailed Nigerian virus work",
+      "sampling": "Secondary synthesis",
+      "agents_or_syndromes": [
+        "Maize mosaic rhabdovirus",
+        "Maize mottle/chlorotic stunt virus",
+        "Maize stripe tenuivirus"
+      ],
+      "interpretation": "Trace each Nigeria-specific claim to original isolate papers; nomenclature and etiological identities must not be conflated.",
+      "source": "https://onlinelibrary.wiley.com/doi/10.1111/j.1365-3059.1993.tb01529.x"
     }
   ],
-  "critical_taxonomic_correction": "Maize striate mosaic virus (MSMV) is a mastrevirus (Geminiviridae). Maize yellow striate virus (MYSV) is a distinct cytorhabdovirus (Rhabdoviridae) reported in Argentina. Do not confuse them because both names contain 'striate'.",
+  "critical_taxonomic_correction": "Maize striate mosaic virus (MSMV) is a mastrevirus (Geminiviridae). Maize yellow striate virus (MYSV) is a distinct cytorhabdovirus (Rhabdoviridae) reported in Argentina. Do not confuse them because both names contain 'striate'. Historical Nigerian maize chlorotic stunt / maize mottle terminology is not automatically equivalent to maize mosaic virus (MMV; rhabdovirus). Taiwo et al. (2006) supports MMCSV in Lagos; a separate MMV-rhabdovirus claim requires original isolate tracing and modern sequence-based identification.",
   "surveillance_design_recommendations": [
     "Sample maize symptomatic and asymptomatic plants across ecological zones, recording GPS, LGA, date, cultivar, growth stage, symptoms, and field-level denominator.",
     "Collect leafhoppers from maize and adjacent grasses using sweep nets/aspirators; identify morphologically and confirm representative vouchers with COI barcoding.",
@@ -145,7 +170,8 @@
     "Search was targeted to accessible indexed literature and online repositories; it is not exhaustive of unpublished theses, IITA/NCRI archives, state agricultural records, or non-digitized collections.",
     "No claim of national pathogen absence is justified.",
     "Historical secondary mention of MMV in Nigeria needs retrieval of its underlying primary source and precise host attribution.",
-    "No evidence of D. maidis in Nigeria was located in this search; absence from retrieved records is not proof of biological absence."
+    "No evidence of D. maidis in Nigeria was located in this search; absence from retrieved records is not proof of biological absence.",
+    "The 1993 review's MMV listing is secondary evidence; primary Nigerian isolate-level evidence was not verified. The 1983 proceedings discuss a tentative maize mottle virus relationship for chlorotic stunt, so modern MMV-rhabdovirus attribution remains unresolved."
   ],
   "promotion_decision": "No Nigeria occurrence status promoted to confirmed for any of the five agents."
 }
