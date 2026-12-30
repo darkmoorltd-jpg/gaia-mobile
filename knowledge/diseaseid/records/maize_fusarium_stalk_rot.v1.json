@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_fusarium_stalk_rot",
+  "canonical_name": {
+    "common_name": "Fusarium stalk and root rot",
+    "scientific_name": "Fusarium species complex (often Fusarium verticillioides; other Fusarium species may be involved)",
+    "scientific_name_status": "provisional",
+    "synonyms": [
+      "Fusarium stalk and root rot of maize"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Fusarium spp.; F. verticillioides is an important maize-associated species but must not be assumed to be the cause in an individual case.",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Do not infer pathogen species, isolate identity or hybrid susceptibility from symptoms or images."
+    }
+  ],
+  "affected_organs": [
+    "roots",
+    "crown",
+    "lower_stalk",
+    "lower_internodes",
+    "pith",
+    "whole_plant"
+  ],
+  "growth_stages": [
+    "seedling establishment",
+    "vegetative growth",
+    "tasselling",
+    "silking",
+    "grain filling",
+    "physiological maturity"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "root_decay",
+      "description": "Roots may show brown to dark discoloration, lesions or decay, with reduced integrity; root symptoms are not specific and require comparison with other root pathogens and abiotic injury.",
+      "organ": "roots",
+      "specificity": "supportive",
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_uky"
+      ]
+    },
+    {
+      "symptom_id": "lower_stalk_softening",
+      "description": "The plant base and lower internodes may become soft, weak or disintegrated as rot progresses.",
+      "organ": "lower_stalk",
+      "specificity": "supportive",
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_pennstate"
+      ]
+    },
+    {
+      "symptom_id": "tan_pink_shredded_pith",
+      "description": "Longitudinally split stalks may show tan, whitish-pink or salmon discoloration and shredded pith, sometimes leaving vascular strands relatively intact; colour alone does not distinguish Fusarium from Gibberella.",
+      "organ": "stalk_pith",
+      "specificity": "supportive",
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_manitoba"
+      ]
+    },
+    {
+      "symptom_id": "premature_wilt_senescence",
+      "description": "Affected plants may wilt or senesce prematurely, with dull grey-green leaves and straw-coloured stalks; this is a non-specific outcome of several stalk rots and stresses.",
+      "organ": "whole_plant",
+      "specificity": "non_specific",
+      "source_ids": [
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_manitoba"
+      ]
+    },
+    {
+      "symptom_id": "lodging_or_crown_breakage",
+      "description": "Loss of root and stalk strength may cause lodging or breakage, but wind, root injury and other rots can produce the same outcome.",
+      "organ": "whole_plant",
+      "specificity": "non_specific",
+      "source_ids": [
+        "fusarium_stalk_uky",
+        "fusarium_stalk_pennstate"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Gibberella stalk rot (Fusarium graminearum species complex)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Both can cause pink/red pith and shredded stalk tissue; superficial perithecia may support Gibberella but require expert confirmation and may be absent."
+      ],
+      "tests": [
+        "Microscopy of structures, culture and validated molecular identification at an appropriate species-complex resolution."
+      ],
+      "source_ids": [
+        "fusarium_stalk_uky",
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_manitoba"
+      ]
+    },
+    {
+      "condition": "Charcoal rot (Macrophomina phaseolina)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Numerous tiny black microsclerotia on vascular strands create a grey-charcoal appearance; often associated with water stress and hot conditions."
+      ],
+      "tests": [
+        "Microscopy and validated culture/molecular identification."
+      ],
+      "source_ids": [
+        "fusarium_stalk_uky",
+        "fusarium_stalk_pennstate"
+      ]
+    },
+    {
+      "condition": "Stenocarpella/Diplodia stalk rot",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Embedded dark pycnidia on lower stalk rind may distinguish it from Fusarium; confirm structures microscopically."
+      ],
+      "tests": [
+        "Microscopy, culture and validated molecular identification."
+      ],
+      "source_ids": [
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_uky"
+      ]
+    },
+    {
+      "condition": "Anthracnose stalk rot (Colletotrichum graminicola)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Shiny black rind lesions and possible acervuli/setae may occur; internal discoloration can overlap."
+      ],
+      "tests": [
+        "Microscopy and validated molecular identification."
+      ],
+      "source_ids": [
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_uky"
+      ]
+    },
+    {
+      "condition": "Bacterial stalk/root rot",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Water-soaked or slimy tissues and a foul odour support bacterial soft rot rather than typical dry fungal pith shredding."
+      ],
+      "tests": [
+        "Bacterial isolation and validated identification from active lesion margins."
+      ],
+      "source_ids": [
+        "fusarium_stalk_uky"
+      ]
+    },
+    {
+      "condition": "Drought, nutrient stress, insect/root injury or physical lodging",
+      "condition_type": "environmental_stress",
+      "distinguishing_evidence": [
+        "Stress and injury can cause premature senescence and weak stalks without Fusarium infection."
+      ],
+      "tests": [
+        "Assess field pattern, roots, stalk anatomy, soil moisture, fertility and insect injury; submit symptomatic tissue where needed."
+      ],
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_pennstate"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Fusarium stalk rot is a syndrome involving one or more Fusarium species. UC IPM describes root, plant-base and lower-internode rot, with tan-to-pink pith that may disintegrate while vascular strands remain. Several Fusarium species may cause maize stalk rot; F. verticillioides is an important maize-associated species but visual signs cannot assign species. Disease may become evident after pollination and intensify as plants mature; stress and injury can favour disease. These extension descriptions do not establish Nigerian field prevalence.",
+    "transmission": [
+      "Inoculum sources and infection pathways vary by pathogen and local production system; confirm local disease-cycle evidence before encoding operational predictions.",
+      "Do not infer seed transmission, vector involvement or residue survival beyond the cited evidence."
+    ],
+    "environmental_conditions": "No Nigeria-validated weather threshold or forecasting model is included.",
+    "nigeria_evidence": "Sources reviewed for this draft do not establish current Nigerian maize field occurrence or species-specific distribution for Fusarium stalk/root rot. Do not infer Nigerian presence from general African or global reports; retain as a diagnostic differential pending Nigerian maize isolate evidence.",
+    "risk_factors": [
+      "Susceptible genotype and pathogen presence",
+      "Crop stress and environmental conditions described in cited technical guidance; local risk quantification unavailable"
+    ],
+    "unknowns": [
+      "Current Nigerian maize occurrence and state distribution for the named pathogen",
+      "Species/lineage composition of any Nigerian isolates",
+      "Nigeria-validated severity scale, yield-loss function and action threshold",
+      "Expert-labelled Nigerian image dataset and diagnostic performance"
+    ],
+    "uncertainty": [
+      "Symptoms overlap with other stalk/root rots, foliar diseases or abiotic injury.",
+      "Non-Nigerian extension descriptions are not Nigerian field validation.",
+      "Selected photographs cannot establish field incidence, prevalence or yield loss."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "RGB images may support a symptom-pattern candidate but cannot confirm fungal species or species-complex identity.",
+      "Internal tissue symptoms overlap among stalk rots; require longitudinally split stalks and root inspection, and abstain where evidence is insufficient.",
+      "Do not estimate field incidence, severity, yield loss or pathogen identity from selected photographs."
+    ],
+    "field_methods": [
+      "Photograph the whole plant and field pattern, then excavate roots carefully and photograph crown and root systems before washing.",
+      "Split lower stalks longitudinally; photograph pith, vascular strands, nodes and rind with a scale.",
+      "Record crop stage, cultivar if known, soil moisture, recent drought/flooding, fertility, root injury, insect damage, lodging and field distribution.",
+      "Sample multiple affected plants and asymptomatic comparators using a documented sampling design; preserve active lesion margins and chain of custody."
+    ],
+    "laboratory_methods": [
+      "Microscopy and culture of active root/crown/stalk lesion margins using appropriate selective media and controls.",
+      "Use validated PCR/sequencing or other validated assays to identify Fusarium species; use authenticated reference material and report the taxonomic resolution.",
+      "Consider mixed infection and distinguish Fusarium from F. graminearum species complex, Macrophomina, Colletotrichum, Stenocarpella and bacterial soft rots.",
+      "Report sampling design, assay validation, controls and uncertainty; do not infer species from colony colour alone."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "monitoring",
+      "recommendation": "Scout for premature senescence and stalk weakness from post-pollination through maturity. Split representative stalks and inspect roots; document lodging and field distribution before deciding whether a pathogen diagnosis is needed.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_pennstate"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Reduce avoidable crop stress through locally appropriate water and balanced fertility management; use locally evaluated hybrids and sound crop-residue/rotation practices only where supported by local evidence. Harvest vulnerable lodged fields promptly where agronomically appropriate.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_uky",
+        "fusarium_stalk_manitoba"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fusarium_stalk_uc_ipm",
+      "title": "Fusarium Stalk Rot",
+      "publisher": "UC Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/fusarium-stalk-rot/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Symptoms of root, plant-base and lower-internode rot; tan-to-pink pith; management context."
+    },
+    {
+      "source_id": "fusarium_stalk_pennstate",
+      "title": "Scouting for Stalk Rots in Corn",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Comparative stalk rot symptoms; Fusarium spp. may cause shredded pink/salmon pith and premature wilt."
+    },
+    {
+      "source_id": "fusarium_stalk_uky",
+      "title": "Stalk Rots of Corn",
+      "publisher": "University of Kentucky IPM",
+      "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Fusarium stalk rot symptoms, root rot and comparison with Gibberella/charcoal/anthracnose."
+    },
+    {
+      "source_id": "fusarium_stalk_manitoba",
+      "title": "Corn Diseases and Disorders",
+      "publisher": "Manitoba Agriculture",
+      "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-diseases-and-disorders.html",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Multiple Fusarium species and symptom overlap with Gibberella; non-Nigerian context."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Draft source-checked record; independent Nigerian plant pathologist and mycologist review required.",
+      "Nigerian maize occurrence and species composition are not established by cited sources.",
+      "Symptoms overlap substantially with Gibberella and other stalk rots; visual diagnosis cannot identify Fusarium species.",
+      "No Nigeria-validated severity scale, yield-loss function, field threshold or labelled image dataset is included.",
+      "No chemical recommendation; future advice requires current Nigerian registration, label and efficacy verification."
+    ]
+  }
+}
