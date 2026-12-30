@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "review_date": "2026-12-30",
-  "status": "expanded_with_nigeria_strain_level_sheath_rot_evidence_primary_source_audit_in_progress",
+  "status": "primary_source_audit_in_progress_with_false_smut_abstract_and_sheath_blight_method_correction",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -241,9 +241,9 @@
       "title": "Studies on the false smut of rice, Oryza sativa L., induced by Ustilaginoidea virens",
       "publisher": "Ahmadu Bello University MSc thesis repository",
       "year": 1995,
-      "url": "https://kubanni.abu.edu.ng/handle/123456789/5375",
-      "scope": "Edo State survey in 1992, pathogenicity and field experiments in 1993–1994; false smut reported across surveyed major rice-producing areas.",
-      "limitations": "Thesis abstract provides area-level incidence/severity and pathogenicity timing; full thesis tables and sampling denominators require extraction. Historical local evidence, not current prevalence."
+      "url": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/6b34a017-7a17-453d-b07c-2027b7d82ba3/content",
+      "scope": "Full thesis PDF located; searchable extracted text available for title page and abstract. 1992 Edo State survey; 1993 pathogenicity trial; 1993–1994 Ovbiowun-Emai field trials. Abstract reports heading-stage inoculation produced disease, whereas booting/milk-grain inoculation did not. Seven varieties screened at two sites; ITA 316, Ex-China and IRAT 170 reported most resistant.",
+      "limitations": "Searchable PDF extraction currently exposes only front matter/abstract, not the detailed methods, original tables or appendices. Survey sample denominators, number of farms/plants, site-by-site counts, pathogen isolation/identification methods, controls and replicate counts remain unverified. Historical Edo results are not current prevalence."
     },
     {
       "id": "ahonsi_adeoti_false_smut_2001",
@@ -279,8 +279,8 @@
       "publisher": "Nematropica",
       "year": 1980,
       "url": "https://journals.flvc.org/nematropica/article/view/69559",
-      "scope": "M. incognita reported in surveyed upland rice-growing areas of southern Nigeria; 44 cultivars screened in glasshouse and field.",
-      "limitations": "Accessible AGRIS record/abstract; exact survey sample frame and nematode species confirmation methods require original paper."
+      "scope": "Babatola reports M. incognita in all surveyed upland rice-growing areas of Southern Nigeria and screens 44 rice cultivars in glasshouse (15–35°C) and field conditions. Susceptibility based on proportion of root system galled; symptoms include terminal root galls, chlorosis, poor tillering and sometimes wilting.",
+      "limitations": "Available FAO AGRIS abstract/record only; survey locations, sample denominator, extraction and species-identification protocol, inoculum origin, cultivar-by-cultivar table, replication and statistical methods remain unavailable in this audit. Historical evidence, not current distribution or prevalence."
     },
     {
       "id": "iwuagwu_se_rice_fungal_2010",
@@ -297,9 +297,10 @@
       "publisher": "PLOS ONE",
       "year": 2024,
       "doi": "10.1371/journal.pone.0302440",
-      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0302440",
-      "scope": "Rice plants showing sheath blight symptoms collected in fields around Dutse, Jigawa State; pathogen inoculum isolated for laboratory work.",
-      "limitations": "A local isolate/research study, not a prevalence survey; symptom-guided collection and isolate identity/pathogenicity details must be assessed from full methods."
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11175423/",
+      "scope": "Field survey around Dutse, Jigawa State supplied symptomatic rice material. A fungus was isolated on PDA, purified by hyphal-tip culture and identified using colony and microscopic morphology. The paper then tested potato/chilli peptide extracts against the isolate in vitro and performed docking/molecular dynamics.",
+      "limitations": "No field sample count, field prevalence denominator, isolate accession, sequence-based identification, anastomosis-group assignment, or reported pathogenicity/re-isolation challenge in the inspected methods. This is a field-derived morphology-identified isolate used in an in-vitro antimicrobial study, not a molecularly confirmed or population survey record. The separate 2022 salinity experiment must not be conflated with this 2024 paper.",
+      "authors": "Tijjani et al."
     },
     {
       "id": "fusarium_sarocladium_sheath_rot_2023",
