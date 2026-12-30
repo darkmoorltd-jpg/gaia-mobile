@@ -8,7 +8,7 @@
     "common_name": "Maize",
     "scientific_name": "Zea mays L."
   },
-  "purpose": "Establish a systematic global reference baseline and map the current 31 maize entries in NDKP-01 against additional candidate diseases, disease complexes, nematode damage, parasitic plants and post-harvest disorders.",
+  "purpose": "Establish a living, evidence-led global reference baseline for maize disease entities, map known candidates and identify evidence gaps. This is not a fixed-size catalogue or a target-count exercise.",
   "scope_rules": [
     "This is a systematic starting catalogue, not a claim that every maize disease worldwide has been enumerated.",
     "Global catalogue inclusion does not establish occurrence in Africa or Nigeria.",
@@ -16,7 +16,11 @@
     "Do not split a disease complex into pathogen-specific diagnostic classes without taxonomic and host evidence.",
     "Mycotoxicosis and storage mould risks are not interchangeable with field disease diagnosis; toxin concentration requires laboratory testing.",
     "Image-based diagnosis is triage only; pathogen identity requires suitable confirmatory methods.",
-    "Do not issue pesticide or chemical recommendations without current local registration, label and efficacy verification."
+    "Do not issue pesticide or chemical recommendations without current local registration, label and efficacy verification.",
+    "There is no required number of maize disease records. Include only distinct, defensible disease entities with diagnostic value; stop when the evidence landscape is adequately represented rather than manufacturing entries to meet a quota.",
+    "Do not count organ-specific manifestations as separate diseases unless they represent independently recognised disease entities with distinct causal or diagnostic identity.",
+    "Keep disease entities, syndromes/presentations, pathogen complexes, nutrient deficiencies, abiotic disorders, pests and post-harvest disorders in explicitly separate categories.",
+    "Catalogue inclusion is not diagnosis approval. Candidate records with weak taxonomy, host association or symptom evidence remain watchlist/draft and must not be used as autonomous diagnostic labels."
   ],
   "reference_baselines": [
     {
@@ -1034,6 +1038,11 @@
     "record_status": "draft",
     "review_status": "bibliography_seeded_gap_analysis_pending_primary_source_review",
     "reviewer": null,
-    "approved_at": null
+    "approved_at": null,
+    "count_policy": "No fixed minimum or target count. Catalogue quality is measured by evidence completeness, taxonomic correctness, diagnostic distinctness, Nigerian relevance and validated diagnostic utility.",
+    "deduplication_policy": "Merge synonyms and overlapping organ-specific presentations under a canonical disease entity unless evidence supports distinct causal and diagnostic entities.",
+    "candidate_policy": "Keep uncertain or weakly supported names as candidates/watchlist entries, not completed disease records. Candidates can be excluded without treating the catalogue as incomplete.",
+    "geographic_policy": "Record global, African, Nigerian and state-level occurrence separately; do not infer local presence from broader regional reports.",
+    "approval_policy": "No autonomous diagnosis until independent expert review, local field evidence, suitable laboratory confirmation where required, and diagnostic performance evaluation."
   }
 }
