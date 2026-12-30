@@ -315,52 +315,55 @@
       "name": "Pythium seedling blight",
       "pathogen": "Pythium species",
       "pathogen_group": "oomycete",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "manitoba_corn_diseases_disorders",
+        "uc_ipm_corn_damping_off",
+        "unl_seedling_diseases_corn_2013"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, current pathogen nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_rhizoctonia_root_rot",
       "name": "Rhizoctonia root and crown rot",
       "pathogen": "Rhizoctonia solani species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "bayer_corn_seedling_diseases",
+        "unl_seedling_diseases_corn_2013",
+        "aciar_maize_diagnostic_manual_2008"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, current pathogen nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_fusarium_root_rot",
       "name": "Fusarium root rot",
       "pathogen": "Fusarium species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "bayer_corn_seedling_diseases",
+        "sdsu_fusarium_root_crown_rot_2022",
+        "manitoba_corn_diseases_disorders"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, current pathogen nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_bacterial_stalk_rot",
       "name": "Bacterial stalk rot",
       "pathogen": "Pectobacterium and Dickeya species",
       "pathogen_group": "bacterial",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "uga_corn_production_guide_bacterial_stalk_rot",
+        "aciar_maize_diagnostic_manual_2008"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, current pathogen nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_goss_wilt",
@@ -380,13 +383,14 @@
       "name": "Maize streak disease",
       "pathogen": "Maize streak virus",
       "pathogen_group": "viral",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "iita_african_viruses_maize_streak_2019",
+        "maize_streak_virus_review_2009",
+        "dpv_maize_streak_virus_133"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, current pathogen nomenclature check and Nigerian field validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_maize_dwarf_mosaic",
@@ -464,10 +468,10 @@
       "Several entries may be regionally absent, uncommon or taxonomically overlapping; do not treat the list as Nigeria prevalence evidence.",
       "No diagnosis may be enabled from this register.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
-      "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
       "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation.",
       "Five further candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation.",
-      "Five additional maize candidates now have structured source-checked records; all remain research seeds pending independent expert review and Nigerian field validation."
+      "Five additional maize candidates now have structured source-checked records; all remain research seeds pending independent expert review and Nigerian field validation.",
+      "Five further maize candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation."
     ]
   }
 }
