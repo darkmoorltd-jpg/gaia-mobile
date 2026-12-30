@@ -80,7 +80,7 @@
         "validation": {
           "min_length": 7,
           "max_length": 20,
-          "pattern": "^\\\\+46[1-9][0-9]{6,9}$"
+          "pattern": "^\\+46[1-9][0-9]{6,9}$"
         }
       },
       {
