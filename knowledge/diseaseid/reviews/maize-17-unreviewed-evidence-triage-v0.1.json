@@ -2,13 +2,14 @@
   "review_id": "maize_17_unreviewed_evidence_triage_v0_1",
   "version": "0.1.0",
   "reviewed_on": "2026-12-30",
-  "scope": "Desktop evidence triage of the 17 maize records marked governance.review_status=not_reviewed. This is not independent expert review, laboratory validation, or Nigerian occurrence surveillance.",
+  "scope": "Desktop evidence triage of the 17 maize records marked governance.review_status=not_reviewed. This is not independent expert review, laboratory validation, or Nigerian occurrence surveillance. Follow-up evidence review of the four initial watchlist candidates added on 2026-12-30; this remains desktop evidence triage, not independent expert review or field surveillance.",
   "policy": [
     "A catalogue entry alone does not validate detailed symptoms, differential diagnosis, epidemiology or laboratory protocols.",
     "No record is promoted to source_checked, expert_reviewed, field_validated or approved by this triage.",
     "International or regional presence is not evidence of Nigerian occurrence.",
     "Draft records must not be used as autonomous DiseaseID labels.",
-    "Unresolved taxonomy, host attribution or disease identity must remain on hold rather than be guessed."
+    "Unresolved taxonomy, host attribution or disease identity must remain on hold rather than be guessed.",
+    "New primary or authoritative evidence can justify retaining a research candidate, but does not itself authorize record promotion or autonomous diagnosis."
   ],
   "dispositions": [
     {
@@ -85,10 +86,13 @@
     },
     {
       "disease_id": "maize_redness",
-      "disposition": "hold_watchlist",
-      "supported_claims": "No adequate claim-level source located in this review.",
-      "gaps_and_required_actions": "Causal taxon and stable symptom criteria remain unresolved; exclude from diagnostic labels pending primary evidence.",
-      "source_urls": []
+      "disposition": "retain_candidate",
+      "supported_claims": "Primary Plant Disease report documents corn reddening associated with 'Candidatus Phytoplasma solani' (16SrXII-A); EPPO documents maize host, midrib/leaf/stalk reddening, poor/shriveled ears and Reptalus panzeri association. This is a geographically defined European disease entity, not a Nigerian occurrence claim.",
+      "gaps_and_required_actions": "Retain as a research candidate; define the disease as the maize redness syndrome associated with stolbur phytoplasma, preserve uncertainty about other agents and vector ecology, and add molecular confirmation details. Keep draft and not approved for autonomous labels.",
+      "source_urls": [
+        "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-12-13-1220-PDN",
+        "https://gd.eppo.int/reporting/article-1862"
+      ]
     },
     {
       "disease_id": "maize_chlorotic_dwarf",
@@ -111,17 +115,25 @@
     },
     {
       "disease_id": "maize_rough_dwarf",
-      "disposition": "hold_watchlist",
-      "supported_claims": "No adequate maize-specific authoritative source located in this review.",
-      "gaps_and_required_actions": "Pathogen identity, current taxonomy and symptom set not validated; do not use as diagnostic label pending primary sources.",
-      "source_urls": []
+      "disposition": "revise_before_review",
+      "supported_claims": "Primary research on maize rough dwarf disease reports multiple Fijivirus agents across regions, including MRDV, MRCV, RBSDV and SRBSDV; a peer-reviewed study documents typical dwarfing, dark-green rough/enated leaves, malformed tassels and small ears. DPV provides detailed maize-specific symptom and vector biology for MRDV.",
+      "gaps_and_required_actions": "Do not model all regional viruses as one pathogen or assume MRDV is globally causal. Split or explicitly model the disease complex by confirmed virus taxon and geography; validate the record against primary molecular/diagnostic literature and current ICTV taxonomy before review.",
+      "source_urls": [
+        "https://www.nature.com/articles/s41598-018-21677-3",
+        "https://www.dpvweb.net/dpv/showdpv/?dpvno=72",
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx"
+      ]
     },
     {
       "disease_id": "maize_white_line_mosaic",
-      "disposition": "hold_watchlist",
-      "supported_claims": "No adequate source located to establish current virus taxonomy, maize host association or reproducible symptoms.",
-      "gaps_and_required_actions": "A historical name/catalogue mention is insufficient for a disease record or model class.",
-      "source_urls": []
+      "disposition": "retain_candidate",
+      "supported_claims": "A primary 1980 Plant Disease report describes severe stunting and mosaic in dent and sweet maize, chlorotic white lines in/along veins, and recovery of virus-like particles from diseased tissues. DPV 283 records maize host, persistent bright mosaic and stunting; VirusHostDB links the virus reference genome to Zea mays.",
+      "gaps_and_required_actions": "Retain as a historical, geographically limited research candidate only. Resolve current species/genus taxonomy against ICTV and reference genome NC_009533; verify present-day distribution and develop validated molecular confirmation before diagnostic review. Do not imply Nigerian occurrence.",
+      "source_urls": [
+        "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1980Abstracts/PD_64_218.htm",
+        "https://www.dpvweb.net/dpv/showdpv/?dpvno=283",
+        "https://www.genome.jp/virushostdb/445227"
+      ]
     },
     {
       "disease_id": "maize_charcoal_rot",
@@ -154,10 +166,14 @@
     },
     {
       "disease_id": "maize_crazy_top",
-      "disposition": "hold_watchlist",
-      "supported_claims": "No adequate maize-specific source located in this review to validate description, pathogen identity or confirmation.",
-      "gaps_and_required_actions": "Retain as research candidate only pending authoritative maize disease guide or primary study.",
-      "source_urls": []
+      "disposition": "retain_candidate",
+      "supported_claims": "Primary 2020 Cuban first report identifies Sclerophthora macrospora in maize using symptom concordance and microscopic oospore observations. Authoritative maize disease references document the characteristic proliferated leafy tassel/ear, excessive tillering, twisted upper leaves and waterlogged-soil infection biology.",
+      "gaps_and_required_actions": "Retain as an oomycete disease candidate; update pathogen group from generic fungal to oomycete, keep symptom criteria distinct from other maize downy mildews, and use microscopy/molecular confirmation. Geographic evidence must remain scoped to published reports; no Nigerian occurrence is established.",
+      "source_urls": [
+        "https://fitosanidad.edicionescervantes.com/index.php/fitosanidad/article/download/21/12/21",
+        "https://www.uaex.uada.edu/publications/pdf/mp437/chapter7corn.pdf",
+        "https://caps.ceris.purdue.edu/wp-content/uploads/2025/07/Smith-and-Renfro_Compendium-of-Corn-Diseases_downy-mildews.pdf"
+      ]
     },
     {
       "disease_id": "maize_penicillium_ear_rot",
@@ -172,15 +188,16 @@
     }
   ],
   "summary": {
-    "retain_candidate": 7,
-    "revise_before_review": 6,
-    "hold_watchlist": 4
+    "retain_candidate": 10,
+    "revise_before_review": 7,
+    "hold_watchlist": 0
   },
   "governance": {
     "status": "desktop_evidence_triage_only",
     "pack_record_status_changes_authorized": false,
     "autonomous_diagnosis_authorized": false,
     "independent_maize_pathologist_review_required": true,
-    "nigeria_occurrence_validation_required": true
+    "nigeria_occurrence_validation_required": true,
+    "follow_up_evidence_review_on": "2026-12-30"
   }
 }
