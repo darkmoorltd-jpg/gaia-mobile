@@ -1,33 +1,38 @@
 # GAIA Global Phase 1 Registration Baseline
 
-**Status:** Shared product baseline published for all 249 registered GAIA jurisdictions.  
+**Status:** Version 2 common product baseline for the 248 non-Nigeria jurisdictions.  
+**Nigeria:** Excluded from this global template. Nigeria retains its existing Nigeria-specific farmer self-registration and Agent-assisted registration workflows.  
 **Not:** A jurisdiction-specific legal assessment, approved identity policy, registration activation, or government identity-provider integration.
 
-## Common intake fields
-- Given name (required)
-- Family name (required)
-- Email address (optional)
+## Global common fields (non-Nigeria only)
+
+- Applicant type (required: individual or organisation)
+- Legal name (required; jurisdiction-specific name structures can be configured later)
+- Preferred/display name (optional)
+- Date of birth (optional in the common baseline)
 - Phone number (optional)
-- Preferred language (optional)
-- Privacy-notice acknowledgement (required before any submission)
+- Email address (optional)
+- Preferred language (required)
+- Country of residence (optional)
+- Residential address (optional)
+- Privacy-notice acknowledgement (required before any future submission)
+- Country of registration is inherited from the selected jurisdiction and is not user-editable.
 
-The selected jurisdiction is inherited from the country selector. Address fields remain jurisdiction-configurable and are not invented or made mandatory by this global template. No national identifier, government ID document, or date of birth is required by this common baseline.
+## Evidence and uploads
 
-## Evidence
-- No document is mandatory in the shared baseline.
-- Selfie photograph is optional and only for manual review context.
-- Face recognition, biometric template generation, liveness detection, and face matching are disabled.
-- Government verification remains disabled until a provider is integrated, tested, and independently evidenced.
+- No government identity document or other supporting document is mandatory in the common baseline.
+- The template supports an optional selfie only as manual-review context; face recognition, biometric template generation, liveness detection, and face matching are disabled.
+- Country-specific documents, uploads, fields, validation, and evidence requirements are deferred until the platform owner supplies the relevant jurisdictional authority and reviewed requirements.
 
-## Decision and governance
-- Final identity decision remains with an authorised GAIA Admin.
-- Automated approval is disabled.
-- Legal readiness is tracked independently and remains `not_assessed` until a jurisdiction-specific review is completed.
-- Registration activation remains disabled until the existing jurisdiction configuration governance workflow has been completed.
+## Governance and activation
+
+- The global template does not assert that any local law requires these fields.
+- Legal readiness remains `not_assessed`.
+- Registration remains disabled until a jurisdiction-specific configuration completes the existing independent submission, review, and Admin activation workflow.
+- Government verification remains disabled until an authorised provider integration is implemented, tested, and evidenced.
+- Final identity decisions remain with an authorised Admin; automated approval is disabled.
 - Platform readiness does not imply legal approval or permission to collect jurisdiction-specific evidence.
 
-## Rollout data
-The database seeds this same versioned baseline for every row in `public.countries` (currently 249 jurisdictions). The authenticated RPC `identity_global_phase1_baseline(country_code)` returns the baseline together with the independent platform, legal, registration, and provider states.
+## Rollout
 
-## Required next gate
-Before enabling identity submissions in a jurisdiction, complete its legal/privacy assessment, configure only evidenced local fields and evidence requirements, submit the jurisdiction configuration, obtain independent authorised review, and activate through the existing governance workflow. Never infer country-specific legal requirements from this common template.
+The versioned baseline is stored only for non-Nigeria country rows in `public.identity_global_phase1_baselines`. Nigeria is deliberately excluded so its existing registration workflows remain authoritative.
