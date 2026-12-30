@@ -201,3 +201,7 @@ Priority 8F protocol: knowledge/diseaseid/research/nigeria-cassava-priority-8F-i
 Rice baseline sources include NAERLS 2024 Wet Season Agricultural Performance Survey, IITA's northern Nigeria rice guide, the historical Nigeria rice production systems review, NAERLS rice production guide and the Nigeria APPEALS IPM plan. Survey and extension references are not treated as laboratory confirmation.
 
 Next rice workstream: source-level dossiers, then abiotic and nematode differential tracks, then diagnostic cards and independent review. No entry in the starter inventory is approved for production diagnosis.
+
+## Rice Priority 1 — primary-source investigation opened
+
+Priority 1 desk audit artifact: `knowledge/diseaseid/research/nigeria-rice-priority-1-primary-source-audit-blast-rymv-blb-brown-spot-v0.1.md`. The audit records Nigerian primary research leads for blast, RYMV, bacterial leaf blight and brown spot, including explicit limits on study denominators, molecular confirmation, isolate provenance and generalization. The Phase 1 rice inventory has been updated to v0.2.0 with 11 additional primary-source/research records and stronger disease evidence statuses. Full-text methods extraction, country-specific sample reconciliation, sequence/accession review and independent expert review remain outstanding. No diagnostic or production release is implied.
