@@ -228,3 +228,16 @@ The new evidence audit is `knowledge/diseaseid/research/nigeria-rice-disease-cov
 ### Scope and release boundary
 
 This is an expanded evidence-led catalogue, not a claim that every rice disease in Nigeria has been found or that national prevalence is known. Quarantine listings are not field establishment evidence; multi-country isolate totals are not Nigeria-specific totals; seed isolation is not proof of pathogenicity. Nematode-associated diseases are maintained as a separate class. All entries remain research candidates. Primary-source extraction, taxonomy reconciliation, independent expert review, field validation, schema validation and runtime integration remain outstanding.
+
+
+## Rice Priority 1C — isolate-level sheath-rot audit update (30 December 2026)
+
+The rice evidence inventory is now version 0.6.1 with 25 candidate entries and 35 source records. The 2023 Afolabi et al. open-access paper has been inspected at full-text level and linked as a Nigeria-specific isolate/accession source for rice sheath rot.
+
+The paper reports 2017 collections from Ibadan (Oyo State) and Katcha near Badeggi (Niger State), with 15 Nigerian *Fusarium* isolates and 16 Nigerian *Sarocladium* isolates itemized in Tables 2–3. *Fusarium* identification used partial TEF-1α; *Sarocladium* used ITS and actin sequences. Tables provide isolate codes and GenBank accessions. A published duplicate mapping of accession MN539091 to two different *Fusarium* isolate rows has been flagged for reconciliation, not silently corrected.
+
+The selected pathogenicity subset comprised 29 isolates; the FARO44 assay used three trays of six plants per treatment (n=18) and was conducted once. The paper's mycotoxin assays were performed on fungal cultures in vitro; these are not measurements of Nigerian rice grain contamination or a food-safety test.
+
+Additional sources now include a 2022 controlled sheath-blight-by-salinity experiment and a 2025 Makurdi field study of plant-parasitic nematodes associated with rice. The 2024 southwest Nigeria farmer-awareness questionnaire is retained as social/extension evidence only, not nematode specimen occurrence evidence.
+
+The detailed isolate register, molecular methods, sampling limitations and follow-up tasks are recorded in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. No national prevalence is inferred. Primary-source audit for blast, RYMV, bacterial diseases, nematode taxa and other rice disease groups remains open. This remains a research register, not expert-approved or production-ready diagnostic content.
