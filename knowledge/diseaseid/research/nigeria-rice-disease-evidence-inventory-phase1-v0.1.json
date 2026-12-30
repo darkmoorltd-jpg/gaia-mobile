@@ -1,7 +1,7 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "review_date": "2026-12-30",
   "status": "expanded_with_nigeria_strain_level_sheath_rot_evidence_primary_source_audit_in_progress",
   "jurisdiction": "NG",
@@ -330,6 +330,36 @@
       "publisher": "Diversity 15(10), 1090; full open-access article",
       "scope": "2017 rice samples from two Nigerian locations: Ibadan, Oyo State and Katcha near Badeggi, Niger State. Fifteen Nigerian Fusarium isolates and sixteen Nigerian Sarocladium isolates are itemized in tables with isolate codes and GenBank accession numbers. Fusarium identified with partial EF-1alpha; Sarocladium with concatenated ITS and actin. Twenty-nine isolates selected for pathogenicity assays; three trays x six plants per treatment (n=18), one experiment.",
       "limitations": "Sampling denominator of plants/fields and selection procedure per site not stated in the extracted methods. Study sample is not prevalence sampling. Pathogenicity assay performed once. Mycotoxin assays were in vitro culture assays, not rice-grain contamination or food-safety tests. One accession appears reused in Table 2 for two isolate rows (MN539091); verify original sequence table before relying on that accession mapping."
+    },
+    {
+      "id": "tijjani_sheath_blight_salinity_2022",
+      "title": "Effects of Salinity on the Incidence and Severity of Sheath Blight Disease Caused by Rhizoctonia solani on Some Varieties of Rice",
+      "authors": "Tijjani et al.",
+      "year": 2022,
+      "doi": "10.56919/usci.1222.017",
+      "url": "https://publications.umyu.edu.ng/scientifica/index.php/usci/article/download/438/425",
+      "scope": "Controlled mycelial-block inoculation experiment on FARO44, FARO52 and Jamila under salinity treatments; disease incidence and image-based severity assessed.",
+      "limitations": "Experimental disease-by-salinity interaction, not natural field prevalence or new pathogen occurrence evidence. Do not interpret salinity thresholds as universal field thresholds."
+    },
+    {
+      "id": "eche_makurdi_rice_nematodes_2025",
+      "title": "Biocidal Potential of Livestock and Plant-Derived Organic Amendments on Plant-Destructive Nematodes Associated with Rice in Makurdi, Nigeria",
+      "authors": "Eche, Okeme & Mke",
+      "year": 2025,
+      "doi": "10.37745/ijenr.16/vol9n1113",
+      "url": "https://eajournals.org/ijenr/vol-9-issue-1-2025/biocidal-potential-of-livestock-and-plant-derived-organic-amendments-on-plant-destructive-nematodes-associated-with-rice-oryzae-sativa-l-in-makurdi-nigeria/",
+      "scope": "Field trials at Joseph Sarwuan Tarka University Teaching and Research Station, Makurdi, in 2021 and 2022; study of plant-parasitic nematode populations associated with rice fields under organic amendment treatments.",
+      "limitations": "Abstract-level record in this audit does not identify nematode taxa, extraction methods, baseline/final counts or statistical tables. Do not create species-specific labels until full text is inspected."
+    },
+    {
+      "id": "bello_akinade_rice_nematode_awareness_2024",
+      "title": "Evaluation of farmers' knowledge about prevailing nematode pests of rice in south-western Nigerian rice production systems",
+      "authors": "Bello & Akinade",
+      "year": 2024,
+      "doi": "10.30574/ijsra.2024.13.1.1737",
+      "url": "https://ijsra.net/sites/default/files/fulltext_pdf/IJSRA-2024-1737.pdf",
+      "scope": "Questionnaire survey of 200 rice farmers in 20 villages across Ogun, Oyo and Ekiti States about nematode-pest awareness and management perceptions.",
+      "limitations": "Farmer knowledge/perception data are not nematode specimen detection, species identification, field prevalence or causal evidence."
     }
   ],
   "candidate_diseases": [
@@ -562,7 +592,8 @@
       "sources": [
         "longtau_2002",
         "aps_rice_blast_resistance",
-        "maji_imolehin_sheath_blight_jigawa_2024"
+        "maji_imolehin_sheath_blight_jigawa_2024",
+        "tijjani_sheath_blight_salinity_2022"
       ],
       "visual": [
         "oval/irregular lesions on leaf sheaths near waterline",
@@ -802,7 +833,8 @@
       "nigeria_status": "historical_nigeria_swamp_rice_association_reported",
       "priority": "high",
       "sources": [
-        "babatola_rice_nematodes_nigeria_1984"
+        "babatola_rice_nematodes_nigeria_1984",
+        "eche_makurdi_rice_nematodes_2025"
       ],
       "visual": [
         "root cortical lesions or necrosis",
