@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
+import PhaseOneRegistrationFields from '../../src/components/identity/PhaseOneRegistrationFields';
 
 type Field = { key:string; label:string; type?:string; required?:boolean; options?:string[]; placeholder?:string; };
 type DocRequirement = { type:string; label?:string; required?:boolean; description?:string; };
@@ -156,11 +157,7 @@ export default function AgentRegister(){
     ]);
   };
 
-  const renderField=(f:Field)=>{
-    const value=payload[f.key]??'';
-    if(f.type==='select')return <View key={f.key} style={styles.field}><Text style={styles.label}>{f.label}{f.required?' *':''}</Text><View style={styles.options}>{(f.options||[]).map(o=><Pressable key={o} onPress={()=>setField(f.key,o)} disabled={intakeStatus!=='draft'&&!!intakeId} style={[styles.option,value===o&&styles.optionOn]}><Text style={[styles.optionText,value===o&&styles.optionTextOn]}>{o}</Text></Pressable>)}</View></View>;
-    return <View key={f.key} style={styles.field}><Text style={styles.label}>{f.label}{f.required?' *':''}</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(value)} onChangeText={v=>setField(f.key,v)} placeholder={f.placeholder||(f.type==='date'?'YYYY-MM-DD':f.label)} placeholderTextColor={palette.textDim} keyboardType={f.type==='number'?'numeric':f.type==='email'?'email-address':f.type==='phone'?'phone-pad':'default'} multiline={f.type==='textarea'} autoCapitalize={f.type==='email'?'none':'sentences'} style={[styles.input,f.type==='textarea'&&{minHeight:80,textAlignVertical:'top'}]}/></View>;
-  };
+
 
   if(!agent)return <View style={styles.center}><Text style={styles.title}>Agent sign-in required</Text></View>;
   return <KeyboardAvoidingView style={styles.container} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
@@ -172,11 +169,11 @@ export default function AgentRegister(){
     {config?.registration_enabled===true?<>
       <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly requested or authorised this assisted registration, understands the data being collected, and agrees that the application will be linked only after they create their own GAIA account and verify this phone number.</Text></Pressable></View>
       {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
-      <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>{fields.filter(f=>!['nin','bvn'].includes(f.key)).map(renderField)}
+      <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>{<PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />}
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
       {applicantAge()!==null&&applicantAge()!>=18?<View style={styles.field}><Text style={styles.label}>BVN · REQUIRED FOR ADULTS</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={bvn} onChangeText={setBvn} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit BVN" placeholderTextColor={palette.textDim}/></View>:<Text style={styles.copy}>BVN is not collected for applicants under 18. NIN remains required.</Text>}
-      <Text style={styles.copy}>Identifiers and phone are encrypted server-side. They are not stored in the general application payload. Entry is not government verification.</Text>
+      <Text style={styles.copy}>NIN and BVN are encrypted server-side and excluded from the general application payload. The contact phone is retained as a registration field and used to match the farmer's verified number during claim. Entry is not government verification.</Text>
       <Text style={styles.section}>DOCUMENTS & EVIDENCE</Text>
       {documentRequirements.map(d=><View key={d.type} style={styles.doc}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} · {d.required===false?'OPTIONAL':'REQUIRED'}</Text>{d.description?<Text style={styles.copy}>{d.description}</Text>:null}<Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!intakeId||intakeStatus!=='draft'||busy} onPress={()=>uploadDocument(d)} style={[styles.upload,(!intakeId||intakeStatus!=='draft'||busy)&&{opacity:0.45}]}><Text style={styles.uploadText}>UPLOAD</Text></Pressable></View>)}
       {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'Give this reference to the farmer. They must sign up, verify this same phone number, then claim the application in Phase 1 Verification. The case is not visible to Admins until claimed.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it. Documents remain unapproved until the canonical scanner clears them after claim.'}</Text></View>:null}
