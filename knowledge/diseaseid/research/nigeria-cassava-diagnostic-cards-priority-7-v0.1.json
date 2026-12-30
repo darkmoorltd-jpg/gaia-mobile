@@ -1,0 +1,1780 @@
+{
+  "programme_id": "NDKP-01-CASSAVA-PRIORITY-7",
+  "title": "Nigeria Cassava Diagnostic Cards — Priority 7",
+  "version": "0.1.0",
+  "review_date": "2026-12-30",
+  "status": "draft_cards_generated_from_priority_5_and_6_research_pending_independent_expert_review",
+  "host": {
+    "common_name": "Cassava",
+    "scientific_name": "Manihot esculenta"
+  },
+  "jurisdiction": "NG",
+  "source_artifacts": [
+    {
+      "path": "knowledge/diseaseid/research/nigeria-cassava-disease-evidence-dossiers-phase1-v0.1.json",
+      "version": "0.3.0",
+      "blob_sha": "bd790c9d1c209c6fd5458ed77db9d2c46644beba",
+      "role": "biotic evidence dossiers"
+    },
+    {
+      "path": "knowledge/diseaseid/research/nigeria-cassava-abiotic-differential-library-priority-6-v0.1.json",
+      "version": "0.1.0",
+      "blob_sha": "53fa6bfe69b6d6a6da529389e1c4b02d92e13130",
+      "role": "abiotic differential library"
+    }
+  ],
+  "card_count": {
+    "total": 20,
+    "biotic": 10,
+    "abiotic": 10
+  },
+  "common_workflow": {
+    "step_1": "Check image quality, crop identity, organ, growth stage and whether the image actually contains the claimed symptom.",
+    "step_2": "Record field distribution, affected/unaffected comparators, crop age, cultivar, onset and management/weather history.",
+    "step_3": "Generate a ranked differential, preserving biotic, abiotic, pest and mixed-cause possibilities.",
+    "step_4": "Select the minimum discriminating field observation, soil/tissue test or validated laboratory assay.",
+    "step_5": "Report provisional status and abstain when required evidence is missing.",
+    "step_6": "Store original media, derived annotations, sample IDs, test method/version, reviewer decision and audit history."
+  },
+  "confidence_policy": {
+    "image_only": "A photograph can support visual pattern recognition only. It cannot confirm pathogen species, virus identity, pathovar, nematode species, soil chemistry, nutrient status, herbicide identity or causal attribution.",
+    "no_numeric_calibration": "Do not emit calibrated numeric probabilities until the model has been calibrated against a representative, independently labelled Nigerian cassava dataset.",
+    "watchlist": "A watchlist or single-study serology report must never be represented as established Nigerian endemic disease.",
+    "compound_cases": "Allow multiple concurrent causes; do not force one winner when disease and abiotic stress can coexist.",
+    "farm_level": "Selected images do not establish field incidence, prevalence, outbreak status or yield loss."
+  },
+  "global_escalation_rules": [
+    "Suspected cassava brown streak disease: keep as watchlist/suspected only; request validated CBSV/UCBSV assay and sequence confirmation; follow applicable plant-health reporting pathway.",
+    "Cassava Congo sequivirus: single-study ELISA report is insufficient; require assay audit, independent molecular confirmation and taxonomy review.",
+    "CBB versus Xanthomonas cassavae bacterial necrosis: require validated differential assay and isolate-level confirmation; 16S alone is insufficient.",
+    "Root rot: retain complex label until pathogen-specific causality is supported by pathogenicity/reisolation and modern identification.",
+    "Nematodes: do not report species from above-ground symptoms or genus-level records.",
+    "Nutrient, acidity, salinity and herbicide hypotheses require the specified independent measurements or management evidence."
+  ],
+  "governance": {
+    "reviewer_independence": "Reviewer must be independent of the card author and must record name/role, institutional affiliation, conflicts of interest, date, version and decision.",
+    "permitted_decisions": [
+      "approve_for_field_pilot",
+      "revise_and_resubmit",
+      "reject",
+      "insufficient_evidence"
+    ],
+    "production_release_gate": [
+      "primary source audit",
+      "taxonomy and assay review",
+      "independent plant pathologist review for biotic cards",
+      "independent agronomist/soil scientist review for abiotic cards",
+      "field validation across relevant Nigerian agroecologies",
+      "labelled dataset and model calibration audit",
+      "versioned approval and change log"
+    ],
+    "current_approval": "None. These cards are not expert-approved, field-validated or production-ready."
+  },
+  "cards": [
+    {
+      "card_id": "cassava_mosaic_disease",
+      "display_name": "Cassava mosaic disease",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "confirmed_nigerian_occurrence_multiple_molecular_surveys",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "African cassava mosaic virus (ACMV)",
+        "East African cassava mosaic virus (EACMV)",
+        "East African cassava mosaic Cameroon virus (EACMCV)"
+      ],
+      "observable_features": [
+        "green-yellow mosaic and mottling on leaves",
+        "leaf curling, distortion and reduced leaflet size",
+        "compare young and mature leaves and whole-plant growth",
+        "distinguish from nutrient deficiency, herbicide injury, mite/insect damage and other viral disorders"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: African cassava mosaic virus (ACMV)",
+        "Causal agent candidate: East African cassava mosaic virus (EACMV)",
+        "Causal agent candidate: East African cassava mosaic Cameroon virus (EACMCV)"
+      ],
+      "discriminating_evidence": [
+        "Build a virus-by-state-by-year evidence matrix from the 1997–98, 2002–03, 2015/2017, Ebonyi and Kebbi/Katsina studies; preserve denominators and distinguish symptomatic samples, random samples, farms and plants.",
+        "Extract primer sequences, target regions, amplicon sizes, sequence accessions and phylogenetic methods from each primary study; reconcile EACMV variant labels with EACMCV.",
+        "Verify whether full DNA-A/DNA-B components and recombination analyses are available for Nigerian isolates; do not equate partial sequence confirmation with complete genome characterization.",
+        "Review CMD symptom scoring, cultivar susceptibility and whitefly abundance separately from virus detection."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Leaf symptoms cannot distinguish ACMV, EACMV or EACMCV.",
+        "PCR detection of one or more viruses is not automatically a complete viral genome characterization.",
+        "Mixed infection may influence severity; severity cannot be inferred from virus identity alone."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Ogbe et al. (2006), Status of Cassava Begomoviruses and Their New Natural Hosts in Nigeria",
+          "doi": "10.1094/PD-90-0548",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PD-90-0548",
+          "evidence_type": "national_diagnostic_survey_PCR",
+          "scope": "2002–2003 survey of 418 farms. Among 1,106 symptomatic leaf samples tested, PCR results were 74.1% ACMV alone, 0.3% EACMV alone, 24.4% mixed ACMV+EACMV and 1.2% negative to primers used. EACMV-Ug2, Indian cassava mosaic virus and South African cassava mosaic virus were not detected in that survey."
+        },
+        {
+          "source": "Ogbe et al. (2003), Variants of East African cassava mosaic virus and its distribution in double infections with ACMV in Nigeria",
+          "doi": "10.1094/PDIS.2003.87.3.229",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30812752/",
+          "evidence_type": "PCR_survey_and_variant_analysis",
+          "scope": "1997–1998 survey: EACMV detected together with ACMV in 27 of 290 samples from infected plants across 254 farmers' fields in five agroecological zones; one plant EACMV-only. EACMV variants differed in distribution."
+        },
+        {
+          "source": "Eni et al. (2020/2021), South West and North Central Nigeria: Assessment of CMD and field status of ACMV and EACMV",
+          "doi": "10.1111/aab.12647",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246719/",
+          "evidence_type": "field_survey_and_molecular_testing",
+          "scope": "2015 and 2017 surveys sampled 184 and 328 farms respectively across South West and North Central Nigeria; visual CMD assessment and molecular testing of representative samples. Regional incidence estimates were study-year and sampling-frame specific."
+        },
+        {
+          "source": "Musa et al. (2023 issue; published 2024), Field survey of CMD and whitefly vector in Kebbi and Katsina",
+          "doi": null,
+          "url": "https://www.journal.nsppnigeria.org/index.php/1/article/view/122",
+          "evidence_type": "field_survey_and_PCR",
+          "scope": "Study sampled Kebbi and Katsina fields in 2015, 2017 and 2020; PCR targeted ACMV, EACMV and EACMCV. Provides state-specific historical study evidence, not a national prevalence estimate."
+        },
+        {
+          "source": "Eni et al. (2021), South West and North Central Nigeria: Assessment of cassava mosaic disease and field status of ACMV and EACMV",
+          "doi": "10.1111/aab.12647",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246719/",
+          "evidence_type": "multi_year_field_survey_strain_specific_PCR",
+          "scope": "Across 2015 and 2017 surveys, 184 and 328 farms were sampled. ACMV was detected in 453/613 (79.1%) and 386/704 (54.8%) leaf samples, respectively; EACMV in 37/613 (6.0%) and 33/704 (4.7%). Strain-specific primers indicated 97% of EACMV-positive samples were EACMCV. These are sample-level detection proportions within the study frame, not current national prevalence."
+        },
+        {
+          "source": "Alabi et al. (2008), Alternate hosts of African cassava mosaic virus and East African cassava mosaic Cameroon virus in Nigeria",
+          "doi": "10.1007/s00705-008-0169-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18661095/",
+          "evidence_type": "DNA_A_sequence_characterization_alternate_hosts",
+          "scope": "DNA-A sequences from Nigerian alternate hosts included ACMV isolates with 96–98% identity to West African cassava isolates and EACMCV isolates with 96–99% identity. This supports natural occurrence in alternate hosts, not an estimate of cassava-field prevalence."
+        },
+        {
+          "source": "Ogbé et al. (2020), Phenotypic and molecular screenings for determination of CMD status in farmers' fields in Ebonyi State",
+          "doi": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7727096/",
+          "evidence_type": "state_level_multiplex_PCR_and_sequence_validation",
+          "scope": "78 accessions from Ebonyi State were phenotyped; multiplex PCR and sequence analysis reported ACMV and EACMV detections, with ACMV predominant. The paper's sample/accession frame must not be generalized to state-wide or national prevalence."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_bacterial_blight",
+      "display_name": "Cassava bacterial blight",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "confirmed_nigerian_occurrence_field_and_PCR_evidence_taxonomy_reconciliation_pending",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": "Xanthomonas phaseoli pv. manihotis; historical literature commonly uses Xanthomonas axonopodis pv. manihotis or X. campestris pv. manihotis",
+      "observable_features": [
+        "angular water-soaked lesions, often delimited by veins",
+        "leaf blight, wilting and defoliation",
+        "gummy exudate on petioles and young stems",
+        "vascular discoloration, shoot dieback and cankers"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Xanthomonas phaseoli pv. manihotis; historical literature commonly uses Xanthomonas axonopodis pv. manihotis or X. campestris pv. manihotis"
+      ],
+      "discriminating_evidence": [
+        "Recover isolate identifiers, collection locations, host cultivar, symptom metadata, culture and biochemical records from the 13-strain RAPD/AFLP study.",
+        "Re-identify archived isolates using validated Xpm-specific assays and multilocus or whole-genome sequencing; include X. cassavae and other Xanthomonas controls.",
+        "Audit the 2019 Osun study's 16S primer specificity, controls, amplicon sequencing and isolate recovery; treat its eight-LGA PCR report as provisional pathogen detection pending assay audit.",
+        "Obtain the complete 277-field survey methods and isolate records before quoting distribution or prevalence."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Symptoms overlap with fungal leaf blights, drought injury and other vascular disorders.",
+        "Older pathogen names must be reconciled with current nomenclature.",
+        "PCR target and sequence confirmation need evaluation; 16S alone may not resolve pathovar."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Dania & Ojeyemi (2019), Prevalence and PCR detection of Xanthomonas axonopodis pv. manihotis in Osun State",
+          "doi": "10.4314/njb.v36i1.21",
+          "url": "https://www.ajol.info/index.php/njb/article/view/189244",
+          "evidence_type": "field_survey_and_PCR",
+          "scope": "2016 rainy-season survey of 60 farmers' fields across ten LGAs in Osun State. PCR using 16S-targeting primers reported Xam detection in samples from eight LGAs. The paper itself calls for further isolate-diversity work."
+        },
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey (conference proceedings abstract)",
+          "doi": null,
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "evidence_type": "multi_ecozone_field_survey",
+          "scope": "Reports CBB in multiple Nigerian agroecological zones with varying field-level occurrence. This is proceedings evidence; obtain full methods and original dataset before extracting precise prevalence claims."
+        },
+        {
+          "source": "CABI State of science on crop protection — Nigeria",
+          "doi": null,
+          "url": "https://www.cabi.org/wp-content/uploads/Country-report-Nigeria.pdf#page=24",
+          "evidence_type": "country_report_secondary",
+          "scope": "Describes cassava bacterial blight as a widespread and major production constraint and summarizes management literature. Use as synthesis, not a substitute for isolate-level primary evidence."
+        },
+        {
+          "source": "Comparative analysis of genetic variation among Xanthomonas axonopodis pv. manihotis isolated from the western states of Nigeria using RAPD and AFLP (2010)",
+          "doi": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3450319/",
+          "evidence_type": "isolate_collection_RAPD_AFLP_population_structure",
+          "scope": "Thirteen Nigerian Xam strains and two reference strains were compared using RAPD and AFLP. Both methods separated the Nigerian strains into multiple clusters, indicating genetic variation among the sampled western Nigerian isolates. RAPD/AFLP fingerprints are diversity evidence, not modern species/pathovar re-identification or genome-level phylogeny."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_anthracnose_disease",
+      "display_name": "Cassava anthracnose disease",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "confirmed_historical_nigerian_field_and_pathogenicity_evidence_current_taxonomy_unresolved",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": "Historically Colletotrichum gloeosporioides f. sp. manihotis; modern Colletotrichum species-complex identity requires multilocus taxonomic reassessment",
+      "observable_features": [
+        "stem cankers, especially on young green stems",
+        "lesions around nodes, leaf axils and petiole bases",
+        "stem deformation, dieback and breakage in susceptible cultivars",
+        "leaf spots may occur but are not sufficient for diagnosis"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Historically Colletotrichum gloeosporioides f. sp. manihotis; modern Colletotrichum species-complex identity requires multilocus taxonomic reassessment"
+      ],
+      "discriminating_evidence": [
+        "Retrieve full text and isolate-level tables from the Akwa Ibom study and the Nneke Essien thesis; extract exact sites, cultivar, sampling dates, methods and disease scores.",
+        "Locate preserved cultures, slides or DNA from Nigerian cassava anthracnose studies and determine whether material remains viable or sequenceable.",
+        "Reconstruct diversity using voucher-linked isolates, pathogenicity on cassava controls, reisolation and multilocus sequencing; do not use yam Colletotrichum datasets as cassava evidence.",
+        "Separate stem canker anthracnose from leaf-spot syndromes and other cassava stem cankers."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Historical forma specialis nomenclature is not a modern species-level diagnosis.",
+        "Colletotrichum identification requires culture, pathogenicity and multilocus sequence evidence where species-level attribution is needed.",
+        "Distinguish from mechanical stem damage and other canker diseases."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Fokunang et al. (2002), In vitro, greenhouse and field assessments of cassava lines for resistance to anthracnose",
+          "doi": "10.1023/A:1016372208982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12206320/",
+          "evidence_type": "pathogenicity_and_resistance_trials",
+          "scope": "IITA Ibadan cassava breeding lines were screened using C. gloeosporioides f. sp. manihotis; supports Nigerian research and experimental host-pathogen evidence."
+        },
+        {
+          "source": "Wokocha, Nneke & Umechuruba (2010), Screening C. gloeosporioides f. sp. manihotis isolates for virulence on cassava in Akwa Ibom",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/as/article/view/57460",
+          "evidence_type": "isolate_characterization_and_greenhouse_pathogenicity",
+          "scope": "Six isolates from anthracnose-infected cassava stems in six Akwa Ibom locations were examined morphologically/physiologically and tested for virulence on cassava variety NR 8083."
+        },
+        {
+          "source": "Fokunang et al. (2000), Field reaction of cassava genotypes to anthracnose, bacterial blight and CMD",
+          "doi": null,
+          "url": "https://alliancebioversityciat.org/publications-data/field-reaction-cassava-genotypes-anthranose-bacterial-blight-cassava-mosaic",
+          "evidence_type": "multi_season_field_trials",
+          "scope": "Thirteen cassava genotypes evaluated at IITA Ibadan across three planting seasons for disease incidence/severity and yield response."
+        },
+        {
+          "source": "Nneke Essien, Akwa Ibom State cassava anthracnose thesis",
+          "doi": null,
+          "url": "https://repository.mouau.edu.ng/works/studies-on-the-cassava-anthracnose-disease-caused-by-colletotrichuin-gloeosporioides-l-sp-manihotis-henn-penz-in-the-major-cassava-growing-areas-of-akwa-ibom-state-in-southeastern-nigeria-7-2",
+          "evidence_type": "postgraduate_thesis_field_survey",
+          "scope": "2006–2007 wet/dry-season survey in six cassava-growing areas of Akwa Ibom; repository abstract reports higher incidence in wet than dry season. Thesis requires full-text appraisal and methodological review."
+        },
+        {
+          "source": "Wokocha, Nneke & Umechuruba (2010), Screening Colletotrichum gloeosporioides f. sp. manihotis isolates for virulence on cassava in Akwa Ibom State",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/as/article/view/57460",
+          "evidence_type": "six_isolate_morphological_and_greenhouse_virulence_comparison",
+          "scope": "Six isolates collected from cassava stems in six Akwa Ibom locations were characterized morphologically/physiologically and tested on cassava variety NR 8083. This supports within-study isolate variation and pathogenicity evidence but does not provide modern multilocus species resolution."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_root_rot_complex",
+      "display_name": "Cassava root rot complex",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "confirmed_nigerian_root_rot_and_isolate_evidence_multi_agent_complex",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "Lasiodiplodia theobromae (historically Botryodiplodia theobromae)",
+        "Fusarium oxysporum species complex",
+        "Fusarium solani species complex",
+        "Nattrassia mangiferae",
+        "Sphaerostilbe repens and other fungi reported in Nigerian studies"
+      ],
+      "observable_features": [
+        "internal storage-root tissue discoloration and breakdown",
+        "document dry versus soft rot, odour, texture and lesion progression",
+        "inspect feeder roots, stem base and root cross-sections",
+        "differentiate field root rot from waterlogging, bacterial soft rot, physical injury and post-harvest decay"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Lasiodiplodia theobromae (historically Botryodiplodia theobromae)",
+        "Causal agent candidate: Fusarium oxysporum species complex",
+        "Causal agent candidate: Fusarium solani species complex",
+        "Causal agent candidate: Nattrassia mangiferae",
+        "Causal agent candidate: Sphaerostilbe repens and other fungi reported in Nigerian studies"
+      ],
+      "discriminating_evidence": [
+        "Recover the 84-isolate Lasiodiplodia/Botryodiplodia dataset, isolate identifiers, collection sites, host genotypes, inoculation method, controls and reisolation results.",
+        "Recover the 277-field survey's complete root-rot sample table and identify which fungi were isolated from which sites and root tissues.",
+        "Reconcile Fusarium names using modern multilocus sequencing and curated reference strains; distinguish F. solani species complex members.",
+        "Run pathogenicity tests on intact cassava plants/storage roots with mock controls and reisolation; quantify aggressiveness separately from isolation frequency.",
+        "Separate field infection from harvest/storage decay and bacterial soft rot."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Root rot is a disease complex, not one pathogen.",
+        "Isolation frequency does not prove every recovered fungus caused the observed rot.",
+        "Root appearance cannot identify the fungus; pathogenicity testing and molecular identification are required."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Onyeka et al. (2005), Virulence and host-pathogen interaction of Botryodiplodia theobromae isolates of cassava root rot disease",
+          "doi": null,
+          "url": "https://biblio.iita.org/documents/onyeka-virulence-2005.pdf-7d6e13b844220accadd7c1aa4ecc8dc6.pdf",
+          "evidence_type": "isolate_collection_and_pathogenicity",
+          "scope": "Evaluated 84 isolates from three ecological zones and tested virulence variation using root-slice inoculation."
+        },
+        {
+          "source": "Bandyopadhyay et al. (2006), Fusarium species from the cassava root rot complex in West Africa",
+          "doi": "10.1094/PHYTO-96-0673",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PHYTO-96-0673",
+          "evidence_type": "fungal_isolate_and_AFLP_characterization",
+          "scope": "Reports numerous diverse Fusarium associated with cassava root rot in Nigeria and Cameroon; at least 13 AFLP groups, including groups corresponding to F. oxysporum and F. solani species complexes."
+        },
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey",
+          "doi": null,
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "evidence_type": "multi_ecozone_field_survey_and_isolation",
+          "scope": "Surveyed 277 fields across Nigerian agroecological zones; root-rot samples yielded multiple fungi, including B. theobromae, Fusarium spp., Rhizopus spp. and Sclerotium rolfsii. Pathogenicity and causal attribution must remain isolate-specific."
+        },
+        {
+          "source": "Aigbe & Remison (2010), The molecular grouping of Fusarium isolates on cassava in Nigeria",
+          "doi": "10.1080/03235400903145491",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03235400903145491",
+          "evidence_type": "multi_location_Fusarium_isolate_AFLP_grouping",
+          "scope": "Fusarium isolates from roots of three cassava genotypes harvested in Ibadan derived savanna, Sabongidda-Ora humid forest and Onne humid forest (2004–2005) were grouped into ten AFLP clusters. The two largest corresponded to F. oxysporum and F. solani species complexes. AFLP grouping is not equivalent to current species-level identification."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_brown_streak_disease",
+      "display_name": "Cassava brown streak disease",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "not_confirmed_as_endemic_in_nigeria_watchlist_only",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "Cassava brown streak virus (CBSV)",
+        "Ugandan cassava brown streak virus (UCBSV)"
+      ],
+      "observable_features": [
+        "chlorotic vein-associated leaf blotches",
+        "brown lesions or streaks on stems",
+        "brown corky necrosis in storage roots",
+        "distinguish from CMD, root rots and physiological root necrosis"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Cassava brown streak virus (CBSV)",
+        "Causal agent candidate: Ugandan cassava brown streak virus (UCBSV)"
+      ],
+      "discriminating_evidence": [],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Do not report CBSD as Nigerian confirmed/endemic without a validated positive detection and independent verification.",
+        "Foliar symptoms are insufficient; root necrosis is important but not uniquely diagnostic.",
+        "Suspected cases require validated CBSV/UCBSV molecular or serological testing and confirmatory sequencing."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "WAVE Nigeria response plan for viral disease threats on cassava",
+          "doi": null,
+          "url": "https://wave-center.org/wp-content/uploads/2023/05/Nigeria-Response_plan_EN.pdf",
+          "evidence_type": "national_preparedness_and_surveillance_plan",
+          "scope": "Treats CBSD as a threat requiring surveillance and preparedness; this is not evidence of confirmed Nigerian endemic occurrence."
+        },
+        {
+          "source": "Lucid Plantwise fact sheet — Cassava brown streak disease",
+          "doi": null,
+          "url": "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/cassava_brown_streak_disease_439.htm",
+          "evidence_type": "diagnostic_reference",
+          "scope": "Describes characteristic symptoms and notes Nigerian surveillance infrastructure; platform existence does not establish confirmed national occurrence."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_cercospora_leaf_spots",
+      "display_name": "Cassava Cercospora leaf spot complex",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "historical_and_multizone_field_evidence_confirmed_pathogen_species_attribution_requires_isolate_verification",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "Cercospora henningsii (brown leaf spot; historical Mycosphaerella henningsii)",
+        "Cercospora caribaea (white leaf spot; historical Phaeoramularia manihotis usage requires reconciliation)",
+        "Cercospora vicosae (Cercospora leaf blight)"
+      ],
+      "observable_features": [
+        "record lesion colour, shape, margin, vein restriction and distribution by leaf age",
+        "compare upper and lower leaf surfaces and quantify lesion coverage",
+        "separate brown leaf spot, white leaf spot and blight leaf spot as field phenotypes pending pathogen confirmation"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Cercospora henningsii (brown leaf spot; historical Mycosphaerella henningsii)",
+        "Causal agent candidate: Cercospora caribaea (white leaf spot; historical Phaeoramularia manihotis usage requires reconciliation)",
+        "Causal agent candidate: Cercospora vicosae (Cercospora leaf blight)"
+      ],
+      "discriminating_evidence": [
+        "Retrieve the full 277-field dataset and exact scoring protocol.",
+        "Locate Nigerian voucher cultures or specimens and re-identify using morphology plus multilocus sequencing.",
+        "Build species-specific reference images only from confirmed isolates."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Leaf appearance cannot reliably identify Cercospora species.",
+        "Older Phaeoramularia/Mycosphaerella names require taxonomic reconciliation.",
+        "Low severity in one survey does not imply low severity in every locality or season."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey, ISTRC proceedings",
+          "doi": null,
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "evidence_type": "multi_ecozone_field_survey",
+          "scope": "Cercospora leaf blight and brown leaf spot were observed in all surveyed agroecological zones; severity generally low in the survey. The available proceedings abstract does not provide species-level isolate confirmation or full field-level denominators for these foliar diseases."
+        },
+        {
+          "source": "Amusa, Dixon & Okechukwu (2002), Evaluation of improved cassava genotypes for reaction to five major diseases in the transitional forest of South-Western Nigeria",
+          "doi": null,
+          "url": "https://application.eurekamag.com/research/004/151/004151584.php",
+          "evidence_type": "two_year_field_genotype_trial",
+          "scope": "Cassava genotypes were assessed at Ibadan in 1996 and 1997 for Cercospora leaf spot attributed to C. caribaea, C. henningsii and C. vicosae; genotypes were reported moderately resistant. Species assignments in the trial require review of original methods and vouchers."
+        },
+        {
+          "source": "NAERLS Agricultural Performance Survey of 2021 Wet Season in Nigeria",
+          "doi": null,
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2021-Wet-Season-in-Nigeria.pdf#page=69",
+          "evidence_type": "national_extension_survey",
+          "scope": "Reports Cercospora white and brown spots in Ogun and brown leaf spot in Bayelsa in the 2021 wet-season survey. This is field reporting, not pathogen isolation or species confirmation."
+        },
+        {
+          "source": "Hahn et al., Cassava in Africa: a review of production and plant protection (historical IITA review)",
+          "doi": null,
+          "url": "https://biblio.iita.org/documents/S79ArtHahnCassavaInthomNodev.pdf-f6505b9b897aad2ea3a8e26ebab2be85.pdf#page=3",
+          "evidence_type": "historical_regional_review",
+          "scope": "Summarizes historical reports of brown, white and blight leaf spots in Nigeria. Treat as historical context rather than current prevalence."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_other_foliar_fungal_diseases",
+      "display_name": "Other cassava foliar fungal diseases and blights",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "field_symptom_reports_exist_agent_level_inventory_incomplete",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "Cercospora-associated leaf blight phenotypes (cross-linked to cassava_cercospora_leaf_spots)",
+        "Other reported leaf-spot fungi pending Nigerian host-specific evidence"
+      ],
+      "observable_features": [
+        "capture leaf age, canopy position, lesion morphology and environmental context",
+        "distinguish fungal leaf spots from bacterial blight, mite injury, nutrient deficiency and herbicide damage"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Cercospora-associated leaf blight phenotypes (cross-linked to cassava_cercospora_leaf_spots)",
+        "Causal agent candidate: Other reported leaf-spot fungi pending Nigerian host-specific evidence"
+      ],
+      "discriminating_evidence": [
+        "Mine Nigerian field trials, herbarium records and extension datasets for named non-Cercospora cassava foliar fungi.",
+        "Require isolate-host linkage and pathogenicity evidence before creating pathogen-specific records."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Do not create separate pathogen diagnoses from generic 'leaf blight' labels.",
+        "No unverified global fungal list should be represented as Nigerian endemic disease."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey, ISTRC proceedings",
+          "doi": null,
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "evidence_type": "multi_ecozone_field_survey",
+          "scope": "Reports Cercospora leaf blight and brown leaf spot across the surveyed Nigerian agroecological zones. It does not establish a comprehensive list of fungal agents causing all cassava foliar blights."
+        },
+        {
+          "source": "NAERLS Agricultural Performance Survey of 2021 Wet Season in Nigeria",
+          "doi": null,
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2021-Wet-Season-in-Nigeria.pdf#page=69",
+          "evidence_type": "national_extension_survey",
+          "scope": "Records Cercospora white/brown spots in Ogun and brown leaf spot in Bayelsa. Field-level diagnoses are not equivalent to laboratory-confirmed etiologies."
+        },
+        {
+          "source": "APS Diseases of Cassava",
+          "doi": null,
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Cassava.aspx",
+          "evidence_type": "disease_taxonomy_reference",
+          "scope": "Provides a broader disease index for cassava fungal and bacterial diseases; global index only, not Nigerian occurrence evidence."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_plant_parasitic_nematodes",
+      "display_name": "Cassava plant-parasitic nematode complex",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "nigerian_cassava_association_confirmed_by_regional_field_surveys_taxonomic_resolution_mostly_genus_level",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": [
+        "Meloidogyne spp.",
+        "Pratylenchus spp.",
+        "Helicotylenchus spp.",
+        "Scutellonema spp.",
+        "Gracilacus spp.",
+        "Paratylenchus spp."
+      ],
+      "observable_features": [
+        "inspect feeder-root lesions, pruning, galling and root-system deformation",
+        "pair root samples with rhizosphere soil samples",
+        "record cultivar, soil texture, field history and plant age"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Meloidogyne spp.",
+        "Causal agent candidate: Pratylenchus spp.",
+        "Causal agent candidate: Helicotylenchus spp.",
+        "Causal agent candidate: Scutellonema spp.",
+        "Causal agent candidate: Gracilacus spp.",
+        "Causal agent candidate: Paratylenchus spp."
+      ],
+      "discriminating_evidence": [
+        "Recover extraction protocols, counts and site metadata from Rivers and Osun studies.",
+        "Confirm species using morphology plus molecular barcoding and curated reference sequences.",
+        "Conduct replicated pathogenicity and yield-impact trials by nematode taxon and cassava cultivar."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Above-ground stunting and chlorosis are nonspecific and overlap with nutrient and water stress.",
+        "Genus-level morphology does not justify species-level labels.",
+        "Association does not establish yield loss or causal importance without population-density and pathogenicity trials."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Asimiea, Tanimola & Bob-Manuel (2015), Nematode Pests of Cassava in Three LGAs of Rivers State",
+          "doi": null,
+          "url": "https://www.aensiweb.com/old/jasa/rjfh/2015/April/68-77.pdf#page=1",
+          "evidence_type": "27_farm_soil_and_root_survey",
+          "scope": "2013 survey of 27 cassava farms in three Rivers State LGAs identified Helicotylenchus, Meloidogyne, Pratylenchus, Scutellonema and Gracilacus. Gracilacus predominated in soil and Pratylenchus in roots in that sample. Identification was largely genus-level."
+        },
+        {
+          "source": "Tanimola et al. (2016), West Senatorial District, Rivers State cassava nematode survey",
+          "doi": null,
+          "url": "https://repository.ruforum.org/sites/default/files/Tanimola.pdf#page=5",
+          "evidence_type": "57_sample_soil_and_root_survey",
+          "scope": "Reported Meloidogyne, Gracilacus, Pratylenchus, Helicotylenchus and Scutellonema in soil/root samples. The reported sample frame is local, not nationally representative."
+        },
+        {
+          "source": "Sangoyomi, Amulu & Adekunle (2020), Survey of plant-parasitic nematodes associated with cassava in Osun State",
+          "doi": null,
+          "url": "https://agris.fao.org/search/en/providers/125724/records/688795f178899f28f9b93762",
+          "evidence_type": "three_agroecological_zone_survey",
+          "scope": "Sampling in 2010 and 2012 across 60 farms identified Meloidogyne, Pratylenchus, Helicotylenchus, Scutellonema and Paratylenchus to genus level."
+        },
+        {
+          "source": "IITA, Nematodes found in Nigeria",
+          "doi": null,
+          "url": "https://biblio.iita.org/documents/U92BkIitaNematologicalNothomNodev.pdf-2facf4a458aaa96d9bf917c5a99bc3a4.pdf#page=9",
+          "evidence_type": "national_reference_review",
+          "scope": "Lists M. incognita, M. arenaria and M. javanica in Nigeria and notes cassava as a host, but the species-level cassava host association requires direct crop-specific confirmation."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_congo_sequivirus",
+      "display_name": "Cassava Congo sequivirus infection",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "reported_in_nigerian_ELISA_survey_single_study_requires_independent_molecular_confirmation",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": "Cassava Congo sequivirus (provisional virus identity; current taxonomy and assay specificity require verification)",
+      "observable_features": [
+        "no reliable image-only diagnosis; symptoms may be absent or nonspecific",
+        "suspected positives require repeat serology with controls and sequence-based confirmation"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Cassava Congo sequivirus (provisional virus identity; current taxonomy and assay specificity require verification)"
+      ],
+      "discriminating_evidence": [
+        "Obtain full paper, antiserum identity, kit validation, positive/negative controls and raw optical-density cutoffs.",
+        "Recover positive sample IDs and test by RT-PCR or other taxonomically appropriate molecular method followed by sequencing.",
+        "Verify current ICTV taxonomy and cassava host status."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Single-study ELISA report is not sufficient for a confirmed national virus record.",
+        "Do not confuse a virus serological reaction with complete genome or species confirmation."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Badamasi et al. (2020), Incidence and Distribution of Viruses Infecting Cassava in Kaduna and Sokoto States, Nigeria",
+          "doi": "10.33003/fjs-2020-0402-221",
+          "url": "https://fjs.fudutsinma.edu.ng/index.php/fjs/article/view/221",
+          "evidence_type": "ELISA_survey",
+          "scope": "2015 wet-season survey of 18 farms across six LGAs in Kaduna and Sokoto; 180 symptomatic and 90 asymptomatic leaf samples were tested. The paper reports ACMV, EACMV and Cassava Congo sequivirus detected by ELISA. The sequivirus finding needs assay validation, independent replication and sequence confirmation; do not infer prevalence beyond this sample frame."
+        },
+        {
+          "source": "APS Diseases of Cassava",
+          "doi": null,
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Cassava.aspx",
+          "evidence_type": "global_virus_reference",
+          "scope": "Use as a starting taxonomy index only; verify current species status and whether the virus has a validated cassava host association."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "cassava_bacterial_necrosis",
+      "display_name": "Cassava bacterial necrosis (bacterial angular leaf spot)",
+      "card_type": "biotic_disease_or_pest_complex",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "historical_port_harcourt_isolation_report_requires_pathogen_disease_pairing_audit",
+      "scope_note": "Nigeria evidence status is inherited from the research dossier; historical, survey, ELISA, PCR and sequence evidence remain distinct.",
+      "causal_agent_or_cause": "Xanthomonas cassavae (historical synonym Xanthomonas campestris pv. cassavae)",
+      "observable_features": [
+        "angular foliar necrotic lesions with possible chlorotic halo",
+        "assess whether infection remains foliar/nonvascular or progresses systemically",
+        "differentiate from systemic CBB, fungal leaf spots and abiotic necrosis"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Causal agent candidate: Xanthomonas cassavae (historical synonym Xanthomonas campestris pv. cassavae)"
+      ],
+      "discriminating_evidence": [
+        "Retrieve and audit full Port Harcourt paper, culture IDs, biochemical tests and pathogenicity data.",
+        "Re-identify archived isolates using validated Xpm/X. cassavae duplex-PCR and sequencing.",
+        "Demonstrate nonvascular pathogenicity and reisolation before promoting a Nigerian bacterial-necrosis record."
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "X. cassavae and Xpm can produce similar angular leaf lesions.",
+        "No vascular/systemic symptom pattern should be inferred from leaf images alone.",
+        "Nigerian pathogenicity and modern molecular identity need independent confirmation."
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source": "Appah, Oduro & Damptey (2004; journal issue 1999), Studies on cassava bacterial blight isolation of Xanthomonas manihotis and Xanthomonas cassavae in Port Harcourt, Nigeria",
+          "doi": "10.4314/gjs.v39i1.15854",
+          "url": "https://www.ajol.info/index.php/gjs/article/view/15854",
+          "evidence_type": "historical_bacterial_isolation_report",
+          "scope": "The article title and bibliographic record report isolation of both X. manihotis and X. cassavae from cassava in Port Harcourt. Full-text review is required to establish which isolates caused which symptom complex, the identification methods, pathogenicity and controls. This is not yet sufficient to claim confirmed Nigerian bacterial necrosis."
+        },
+        {
+          "source": "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae (2021)",
+          "doi": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/",
+          "evidence_type": "pathosystem_review",
+          "scope": "Distinguishes systemic vascular CBB caused by X. phaseoli pv. manihotis from nonvascular cassava bacterial necrosis caused by X. cassavae. Supports keeping these as separate disease records."
+        },
+        {
+          "source": "Development of a duplex-PCR for differential diagnosis of Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae (2019)",
+          "doi": "10.1016/j.pmpp.2018.07.005",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0885576517303259",
+          "evidence_type": "differential_molecular_assay",
+          "scope": "Describes a duplex-PCR designed to discriminate Xpm and X. cassavae. It provides a candidate confirmatory approach, subject to local validation and controls."
+        },
+        {
+          "source": "Appah et al. historical Port Harcourt isolate report",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/gjs/article/view/15854",
+          "evidence_type": "Nigeria_locality_evidence",
+          "scope": "The Port Harcourt report is the key Nigerian lead; do not equate isolation alone with disease causation or current distribution."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_applicable_pending_scope_review",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_nutrient_imbalance",
+      "display_name": "Macronutrient and micronutrient deficiency or excess",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Nigeria-relevant; specific field diagnosis unconfirmed until soil and tissue tests",
+      "causal_agent_or_cause": "soil_nutrient_disorder",
+      "observable_features": [
+        "older-leaf general chlorosis may occur with mobile nutrient shortage; younger-leaf chlorosis or deformation may occur with less-mobile nutrient shortage",
+        "stunting, reduced canopy, shortened internodes or poor root bulking",
+        "marginal scorch or interveinal chlorosis may occur but is not nutrient-specific"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "CMD and other viral mosaics or leaf distortion",
+        "Cercospora leaf spots",
+        "mite or insect feeding",
+        "root damage, drought or waterlogging",
+        "herbicide injury"
+      ],
+      "discriminating_evidence": [
+        "representative soil sampling with pH, exchangeable acidity, available P, exchangeable K, Mg, organic carbon and relevant micronutrients",
+        "paired plant tissue analysis using locally validated sampling stage and laboratory reference ranges",
+        "field history: fertilizer/manure type, rate, placement, timing, previous crop and yield pattern",
+        "compare affected and unaffected zones"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Visual symptoms cannot reliably identify a specific nutrient deficiency in cassava",
+        "Do not infer deficiency from leaf colour alone or prescribe a nutrient without soil/tissue/context evidence",
+        "Do not transfer thresholds from another crop, country or soil extraction method"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "Mesele_Huising_2025",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Mbanasor_et_al_2022",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Ekanayake_IITA_1998",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_soil_acidity_aluminium_toxicity",
+      "display_name": "Soil acidity, aluminium toxicity and nutrient fixation",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Documented as a relevant constraint in Nigerian cassava systems; site-specific diagnosis required",
+      "causal_agent_or_cause": "soil_chemical_constraint",
+      "observable_features": [
+        "poor establishment and stunting",
+        "restricted root exploration and low root yield",
+        "symptoms may resemble P, Ca or Mg deficiency"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "root rot and nematode damage",
+        "compaction or hardpan",
+        "drought and waterlogging",
+        "poor-quality planting stakes"
+      ],
+      "discriminating_evidence": [
+        "soil pH using specified method and depth",
+        "exchangeable acidity and exchangeable Al; effective CEC/base saturation where available",
+        "available phosphorus and calcium/magnesium status",
+        "profile sampling to detect subsoil acidity"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Low pH alone does not quantify Al toxicity or establish the limiting factor",
+        "Do not prescribe lime rate without buffer/soil test, target crop context and local recommendation"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "Mesele_Huising_2025",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Ekanayake_IITA_1998",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_drought_water_deficit",
+      "display_name": "Drought and soil-water deficit",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Relevant across Nigerian agroecologies; severity and timing must be locally measured",
+      "causal_agent_or_cause": "water_stress",
+      "observable_features": [
+        "temporary midday wilting or leaf folding/abscission under severe stress",
+        "reduced leaf area, shortened internodes and slowed shoot growth",
+        "reduced or arrested storage-root bulking; effects depend on crop stage and duration"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "vascular disease or root rot",
+        "herbicide injury",
+        "nutrient limitation",
+        "stake failure or poor establishment"
+      ],
+      "discriminating_evidence": [
+        "rainfall and irrigation history",
+        "soil moisture at rooting depth and soil texture/depth",
+        "field-wide spatial pattern and timing relative to dry spell",
+        "compare plants of same cultivar and planting date in better-watered microsites"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Cassava drought tolerance does not mean immunity; short-lived leaf symptoms cannot quantify yield loss",
+        "A photograph cannot establish water deficit without site and weather context"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "Mbanasor_et_al_2022",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Nigeria_genotype_agroecology_2021",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "SE_Nigeria_ecophysiology",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_waterlogging_hypoxia",
+      "display_name": "Waterlogging, poor drainage and root-zone hypoxia",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Nigeria-relevant; prolonged inundation can cause root deterioration and secondary microbial rots",
+      "causal_agent_or_cause": "water_stress",
+      "observable_features": [
+        "yellowing, wilting despite wet soil, reduced growth or plant death in low-lying patches",
+        "poor root development and root decay after prolonged saturation",
+        "symptoms associated with ponding, flood marks or compacted wet zones"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "Fusarium or other root-rot complexes",
+        "bacterial root decay",
+        "nematode injury",
+        "nutrient leaching or deficiency"
+      ],
+      "discriminating_evidence": [
+        "field topography, drainage and inundation duration",
+        "soil saturation and water-table observations",
+        "root examination plus laboratory isolation/molecular tests if rot is present",
+        "compare raised and low-lying parts of the same field"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Waterlogging may predispose roots to secondary infection; do not label all rot as purely abiotic",
+        "A wet-season association alone does not prove hypoxia"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "SE_Nigeria_ecophysiology",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Mesele_Huising_2025",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_soil_physical_root_restriction",
+      "display_name": "Compaction, hardpan, shallow, stony or poorly structured soil",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Relevant production constraint; field-specific evidence required",
+      "causal_agent_or_cause": "soil_physical_constraint",
+      "observable_features": [
+        "short, forked, misshapen or shallow storage roots",
+        "restricted rooting depth and uneven plant size",
+        "poor infiltration or ponding over compacted layers"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "root-knot nematode damage",
+        "root rot",
+        "cultivar-specific root architecture",
+        "mechanical damage during weeding or harvesting"
+      ],
+      "discriminating_evidence": [
+        "soil profile pit and penetration resistance at comparable moisture",
+        "bulk density or infiltration where feasible",
+        "map hardpan depth, stones, restrictive horizons and tillage history",
+        "inspect roots from multiple plants across zones"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Root shape alone cannot distinguish compaction from genotype, nematodes or disease",
+        "Penetrometer readings are moisture-dependent"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "SE_Nigeria_ecophysiology",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Onasanya_et_al_2021",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_herbicide_phytotoxicity",
+      "display_name": "Herbicide drift, misapplication and residual phytotoxicity",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Plausible differential; no Nigeria-specific cassava case series established in this tranche",
+      "causal_agent_or_cause": "chemical_injury",
+      "observable_features": [
+        "rapid onset after spraying; injury may follow spray swaths, field edges or wind direction",
+        "leaf cupping, twisting, epinasty, chlorosis, necrosis or growth suppression depending on active ingredient and exposure",
+        "similar injury across multiple plant species in the exposure zone may support drift"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "viral leaf distortion",
+        "mite/thrips feeding",
+        "nutrient deficiency",
+        "heat or drought injury"
+      ],
+      "discriminating_evidence": [
+        "obtain exact product label, active ingredient, formulation, rate, tank mix and application date",
+        "record wind, temperature, nozzle, sprayer calibration, spray path and adjacent crops",
+        "photograph field pattern and new growth over time",
+        "laboratory residue analysis only where validated and decision-relevant"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Do not infer a specific herbicide from symptom appearance alone",
+        "Do not recommend antidotes, washing or chemical counter-treatment without label and expert guidance",
+        "Do not apply an unregistered or off-label product"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "Onasanya_et_al_2021",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_heat_solar_radiation",
+      "display_name": "Heat and high solar-radiation stress",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Physiologically plausible; local event attribution requires weather and field measurements",
+      "causal_agent_or_cause": "climatic_stress",
+      "observable_features": [
+        "leaf scorch or necrotic patches on exposed tissues",
+        "temporary wilting, leaf rolling or reduced leaf expansion during hot periods",
+        "growth reduction during sustained high temperature, often interacting with water deficit"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "herbicide injury",
+        "potassium or other nutrient imbalance",
+        "Cercospora lesions",
+        "drought"
+      ],
+      "discriminating_evidence": [
+        "near-field temperature, humidity and radiation data",
+        "soil moisture and irrigation history",
+        "exposure pattern, canopy position and recent weather",
+        "compare shaded and exposed plants of same cultivar"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Air temperature alone does not establish leaf temperature or heat injury",
+        "Do not assign a heat-stress diagnosis from brown leaf margins alone"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "Nigeria_genotype_agroecology_2021",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        },
+        {
+          "source_id": "Abiotic_stress_review_2022",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_salinity_sodicity",
+      "display_name": "Soil salinity or sodicity",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Screening differential; do not presume prevalence in Nigerian cassava fields",
+      "causal_agent_or_cause": "soil_chemical_constraint",
+      "observable_features": [
+        "patchy stunting, poor establishment and marginal leaf necrosis in severe cases",
+        "poor infiltration or surface crusting may accompany sodicity",
+        "symptoms can overlap with drought and nutrient imbalance"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "drought",
+        "potassium deficiency",
+        "root disease",
+        "fertilizer salt injury"
+      ],
+      "discriminating_evidence": [
+        "soil electrical conductivity using stated extract method",
+        "exchangeable sodium percentage or SAR where relevant",
+        "irrigation-water EC and sodium where irrigation is used",
+        "soil structure and infiltration assessment"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Cassava tolerance is not a substitute for measured EC/SAR",
+        "Do not use a single EC threshold without method, soil texture and crop stage"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "SE_Nigeria_ecophysiology",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_mechanical_root_damage",
+      "display_name": "Mechanical injury to stems, roots or storage roots",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Field and harvest handling differential; no pathogen implied",
+      "causal_agent_or_cause": "physical_injury",
+      "observable_features": [
+        "fresh cuts, abrasions, bruising or broken roots associated with cultivation or harvest",
+        "injury concentrated along tool paths or harvest handling points",
+        "secondary decay may develop after wounds"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "root rot",
+        "termite or rodent damage",
+        "nematode lesions"
+      ],
+      "discriminating_evidence": [
+        "inspect injury margins and tool/operation history",
+        "compare freshly excavated roots with roots left undisturbed",
+        "laboratory work if progressive rot extends beyond mechanical wound"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Mechanical injury can be an entry point for secondary infection; mixed causation is possible"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "SE_Nigeria_ecophysiology",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    },
+    {
+      "card_id": "abiotic_postharvest_physiological_deterioration",
+      "display_name": "Postharvest physiological deterioration (PPD)",
+      "card_type": "abiotic_differential",
+      "host": "Manihot esculenta",
+      "jurisdiction": "NG",
+      "release_status": "research_candidate_pending_independent_expert_review",
+      "nigeria_evidence_status": "differential_only_no_case_confirmation_in_this_card",
+      "scope_note": "Postharvest condition, not a field disease; include only in harvested-root workflow",
+      "causal_agent_or_cause": "postharvest_physiology",
+      "observable_features": [
+        "internal vascular streaking or bluish-brown discoloration developing after harvest",
+        "root desiccation and tissue discoloration over time",
+        "secondary microbial rotting may follow primary physiological deterioration"
+      ],
+      "field_capture_protocol": [
+        "Photograph the whole plant and field context, then close views of affected and apparently healthy tissues.",
+        "Record cultivar if known, planting date, crop age, field location, affected area and symptom onset.",
+        "Capture both leaf surfaces and more than one plant; for root/stem syndromes include fresh cross-sections and intact plant context.",
+        "Record recent rainfall, irrigation, flooding, fertilizer, herbicide, pesticide, tillage and harvest operations."
+      ],
+      "differential_diagnoses": [
+        "pre-harvest root rot",
+        "mechanical bruising",
+        "microbial soft rot"
+      ],
+      "discriminating_evidence": [
+        "record harvest time, storage temperature, handling and time-to-symptom",
+        "serial cross-sections from freshly harvested roots and stored roots",
+        "microbiology only where secondary rot is suspected"
+      ],
+      "confirmation_requirements": [
+        "Image-based pattern recognition is screening only; use appropriate laboratory, soil, tissue, weather or field measurements.",
+        "For pathogen identity, use validated assays with positive/negative controls and sequence or other orthogonal confirmation where specified by the expert protocol.",
+        "Preserve sample identity, collection metadata, chain of custody and laboratory method/version."
+      ],
+      "diagnostic_limitations": [
+        "Do not classify PPD as an infectious disease",
+        "Do not infer field prevalence from postharvest samples"
+      ],
+      "abstain_or_escalate_when": [
+        "The image is blurred, poorly lit, occluded, too distant or lacks diagnostic structures.",
+        "The required organ or second view is missing, or symptoms are atypical.",
+        "Two or more consequential alternatives cannot be separated with available evidence.",
+        "A species/strain/pathovar claim, treatment decision, food/feed safety decision or outbreak declaration is requested without the required confirmation.",
+        "The case is outside the Nigeria evidence scope or relies only on a watchlist/single unconfirmed report."
+      ],
+      "permitted_gaia_output": "Ranked differential(s), observed features, uncertainty, missing evidence and targeted next observations/tests. Never state laboratory confirmation unless a linked validated result exists.",
+      "prohibited_gaia_output": [
+        "Do not claim confirmed pathogen species, strain, virus co-infection or causal agent from RGB imagery alone.",
+        "Do not generate pesticide/fungicide/herbicide/fertilizer/lime prescriptions from this card without current label, local recommendation and qualified review.",
+        "Do not infer farm prevalence, incidence, severity trend or yield loss from selected photographs."
+      ],
+      "evidence_trace": [
+        {
+          "source_id": "PPD_Embrapa",
+          "source_scope": "See linked Priority 6 abiotic library evidence_sources; do not upgrade source scope."
+        }
+      ],
+      "review": {
+        "plant_pathologist_review": "not_started",
+        "agronomist_or_soil_scientist_review": "not_started",
+        "independent_reviewer_required": true,
+        "reviewer_identity": null,
+        "reviewed_at": null,
+        "decision": "not_reviewed",
+        "comments": []
+      }
+    }
+  ],
+  "known_gaps": [
+    "The source dossiers are not all primary-source audited; some rely on abstracts, proceedings, historical nomenclature or single-study reports.",
+    "Cassava other foliar fungal disease inventory remains incomplete.",
+    "Cassava brown streak disease remains a watchlist, not confirmed Nigerian endemicity.",
+    "Cassava Congo sequivirus remains a single-study ELISA report requiring independent molecular confirmation.",
+    "Cassava bacterial necrosis requires disease-agent pairing audit and isolate confirmation.",
+    "Abiotic categories such as herbicide injury, heat attribution and salinity/sodicity lack dedicated Nigerian cassava case series in the current tranche."
+  ],
+  "non_release_notice": "Priority 7 creates structured review cards, not an operational diagnostic model. No card is approved for autonomous diagnosis, treatment recommendation or outbreak declaration."
+}
