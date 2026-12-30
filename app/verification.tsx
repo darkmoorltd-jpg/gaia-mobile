@@ -73,6 +73,19 @@ export default function Verification() {
     }catch(e:any){Alert.alert('Could not claim application',e.message||'Verify your Nigerian phone number and try again.');}
     finally{setClaimBusy(false);}
   };
+  const refreshRegistrationStatus=async()=>{
+    if(!caseId)return;
+    setBusy(true);
+    try{
+      const {data,error}=await supabase.rpc('identity_farmer_registration_resume',{p_country_code:country.toUpperCase()});
+      if(error)throw error;
+      if(!data?.found)throw new Error('No registration case was found for this jurisdiction.');
+      setPayload(data.payload||{});setDocs(data.documents||{});setCaseStatus(String(data.status||''));
+      setCorrectionRequest(data.correction_request||null);setPrivateNinPresent(data.nin_present===true);setPrivateBvnPresent(data.bvn_present===true);
+      Alert.alert('Status refreshed','Latest document scan and application status loaded.');
+    }catch(e:any){Alert.alert('Refresh failed',e.message||'Could not refresh registration status.');}
+    finally{setBusy(false);}
+  };
   const isCorrection=caseStatus==='correction_required';
   const registrationEditable=!caseStatus||caseStatus==='draft'||caseStatus==='rejected'||isCorrection;
   const requestedFields:string[]=Array.isArray(correctionRequest?.requested_field_keys)?correctionRequest.requested_field_keys:[];
@@ -121,6 +134,7 @@ export default function Verification() {
       {country.toUpperCase()==='NG'?<><Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>{privateNinPresent&&(applicantAge()===null||applicantAge()!<18||privateBvnPresent)?<Text style={styles.copy}>NIN{privateBvnPresent?' and BVN':''} are already on file in encrypted form. You do not need to re-enter these identifiers to submit the claimed application.</Text>:<><View style={styles.field}><Text style={styles.label}>NATIONAL IDENTIFICATION NUMBER (NIN) *</Text><TextInput value={privateNin} onChangeText={setPrivateNin} keyboardType="number-pad" maxLength={11} secureTextEntry style={styles.input} placeholder="Enter 11-digit NIN" placeholderTextColor={palette.textDim}/></View>{applicantAge()!==null&&applicantAge()!>=18?<View style={styles.field}><Text style={styles.label}>BANK VERIFICATION NUMBER (BVN) *</Text><TextInput value={privateBvn} onChangeText={setPrivateBvn} keyboardType="number-pad" maxLength={11} secureTextEntry style={styles.input} placeholder="Enter 11-digit BVN" placeholderTextColor={palette.textDim}/></View>:<Text style={styles.copy}>BVN is not requested for applicants under 18. NIN remains required.</Text>}</>}<Text style={styles.copy}>NIN and BVN are stored only in the encrypted identity vault. Entry does not mean government verification.</Text></>:null}
       <Text style={styles.section}>DOCUMENTS & EVIDENCE</Text>{allDocs.map(d=>{const editable=docEditable(d.type);const requested=requestedDocs.includes(d.type);return <View key={d.type} style={[styles.doc,!editable&&{opacity:0.65}]}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} {d.required===false?'· OPTIONAL':'· REQUIRED'} {isCorrection?(requested?'· REPLACEMENT REQUESTED':'· 🔒 LOCKED'):''}</Text>{d.description?<Text style={styles.copy}>{d.description}</Text>:null}<Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!editable||busy} onPress={()=>uploadDoc(d)} style={[styles.upload,!editable&&{opacity:0.45}]}><Text style={styles.uploadText}>{isCorrection&&!requested?'LOCKED':'UPLOAD'}</Text></Pressable></View>;})}
       <View style={styles.notice}><Text style={styles.noticeTitle}>PRIVATE DOCUMENT HANDLING</Text><Text style={styles.copy}>Documents are stored in a private bucket, with owner- and jurisdiction-scoped access. Uploads remain pending until a security scanner clears them.</Text></View>
+      <Pressable disabled={busy||!caseId} onPress={refreshRegistrationStatus} style={[styles.secondary,!caseId&&{opacity:0.45}]}><Text style={styles.buttonText}>REFRESH APPLICATION & DOCUMENT SCAN STATUS</Text></Pressable>
       <Pressable disabled={busy||!registrationEditable} onPress={save} style={[styles.secondary,!registrationEditable&&{opacity:0.45}]}>{busy?<ActivityIndicator color={palette.neon}/>:<Text style={styles.buttonText}>{isCorrection?'SAVE REQUESTED CORRECTIONS':'SAVE DRAFT'}</Text>}</Pressable>
       <Pressable disabled={busy||!registrationEditable} onPress={submit} style={[styles.primary,!registrationEditable&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>{isCorrection?'RESUBMIT CORRECTIONS FOR REVIEW':'SUBMIT FOR REVIEW'}</Text>}</Pressable>
     </>:null}
