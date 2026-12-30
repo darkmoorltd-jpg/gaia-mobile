@@ -344,15 +344,18 @@
       "name": "Maize downy mildew complex",
       "pathogen": "Peronosclerospora, Sclerospora and related oomycete genera",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "NAERLS 2023 survey reports downy mildew among maize disease issues; causal species and state-level confirmation require source review",
+      "nigeria_status": "historically reported on maize in Nigeria; current state distribution and prevalence require surveillance",
       "priority": "high",
       "diagnostic_focus": [
         "chlorotic striping, leaf shredding or downy growth may occur depending on species and stage",
         "differentiate systemic symptoms from viral streaking and nutrient stress; species identification requires lab methods"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "naerls_aps_2023"
+        "dm_nigeria_1998",
+        "dm_nigeria_seed_2000",
+        "dm_iita_chapter_2019",
+        "dm_naerls_nigeria"
       ]
     },
     {
@@ -907,6 +910,34 @@
       "publisher": "Pacific Northwest Plant Disease Management Handbook",
       "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
       "claim_scope": "Comparative Aspergillus and other ear rot symptoms and post-harvest management."
+    },
+    {
+      "source_id": "dm_nigeria_1998",
+      "title": "Occurrence and distribution of Peronosclerospora sorghi in selected countries of West and Southern Africa",
+      "publisher": "Crop Protection / ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0261219498000374",
+      "claim_scope": "Surveys in 1991–1992 reported systemic infection of maize in a southern humid zone of Nigeria; historical and geographically bounded evidence."
+    },
+    {
+      "source_id": "dm_nigeria_seed_2000",
+      "title": "Seed transmission of maize downy mildew (Peronosclerospora sorghi) in Nigeria",
+      "publisher": "Plant Pathology / Wiley",
+      "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1046/j.1365-3059.2000.00484.x",
+      "claim_scope": "Nigerian research describing maize downy mildew history, pathotypes and seed transmission; historical evidence."
+    },
+    {
+      "source_id": "dm_iita_chapter_2019",
+      "title": "Identifying and managing plant health risks for key African crops: maize",
+      "publisher": "IITA / Burleigh Dodds",
+      "url": "https://biblio.iita.org/documents/S19InbkBandyopadhayIdentifyingNothomNodev.pdf",
+      "claim_scope": "African maize plant health chapter discussing P. sorghi biology, Nigerian maize-specific reports and epidemiology."
+    },
+    {
+      "source_id": "dm_naerls_nigeria",
+      "title": "Maize Production, Marketing, Processing and Utilization in Nigeria",
+      "publisher": "NAERLS",
+      "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/MAIZE-Production-Marketing-Processing-Utilization-In-Nigeria.pdf",
+      "claim_scope": "Nigerian extension bulletin depicting maize downy mildew symptoms and production context; not a pathogen-specific diagnostic assay."
     }
   ],
   "next_work": [
