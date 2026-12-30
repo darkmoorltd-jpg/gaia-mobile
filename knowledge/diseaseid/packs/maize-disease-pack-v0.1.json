@@ -583,6 +583,1257 @@
           "No Nigerian prevalence claim or chemical recommendation is made."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_northern_corn_leaf_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Northern corn leaf blight",
+        "scientific_name": "Exserohilum turcicum",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Exserohilum turcicum",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_northern_corn_leaf_blight_symptom_1",
+          "description": "Lesions begin as elongated, elliptical or cigar-shaped areas that are initially grey-green and later become tan to brown; mature lesions can extend several centimetres along the leaf and are not neatly restricted by parallel veins.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "symptom_id": "maize_northern_corn_leaf_blight_symptom_2",
+          "description": "Lesions commonly appear first on lower leaves and may expand or coalesce upward through the canopy under prolonged leaf wetness and humid conditions.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gray leaf spot tends to form narrower rectangular lesions with parallel sides bounded by leaf veins; northern leaf blight lesions are typically larger, cigar-shaped and cross veins."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Southern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Southern leaf blight usually produces smaller tan lesions with more regular margins; northern leaf blight lesions are characteristically long and cigar-shaped."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Abiotic leaf scorch",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field-wide pattern, spray history and edge exposure; scorch may follow exposure gradients and lacks fungal signs."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Extended leaf wetness and humid weather favour infection and lesion expansion.",
+          "Moderate temperatures and susceptible hybrids can increase disease pressure."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources establish disease biology and/or broad production-region context, not current prevalence in a named Nigerian state.",
+          "Host cultivar, weather, crop stage and local pathogen populations may alter symptom expression and severity."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne inoculum",
+          "conditions": "The pathogen can persist on infected maize residue; spores are dispersed by wind and rain splash.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "route": "Secondary airborne spread",
+          "conditions": "Conidia produced on lesions can spread within and between plants under favourable humid conditions.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Cigar-shaped lesions are suggestive but overlap with other foliar blights; image-only diagnosis cannot confirm E. turcicum."
+        ],
+        "field_methods": [
+          "Photograph the entire lesion and both leaf surfaces; note whether lesion margins cross or are bounded by veins.",
+          "Record canopy position and whether symptoms began on lower leaves."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of conidia and conidiophores by a plant pathology laboratory.",
+          "Pathogen-specific PCR or sequencing where morphology is inconclusive."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface_closeup",
+          "lower_leaf_surface_closeup",
+          "lesion_macro_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position and canopy level",
+          "field location and capture date",
+          "recent rainfall/leaf-wetness context where known"
+        ],
+        "quality_gates": [
+          "sharp focus on lesion margins",
+          "neutral daylight and colour reference where feasible",
+          "include healthy tissue adjacent to lesion",
+          "do not infer pathogen from colour alone"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented resistance where available; resistance ratings must be checked for the target production region.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Manage infected residue and rotation based on local production system; avoid assuming residue removal alone will control airborne inoculum.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower leaves and the ear-leaf zone during humid periods; document incidence and severity before intervention.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ncsu_gray_leaf_spot_corn",
+          "title": "Gray Leaf Spot in Corn",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/gray-leaf-spot-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports gray leaf spot morphology and differential features against northern corn leaf blight, southern corn leaf blight, eyespot and rust."
+        },
+        {
+          "source_id": "pennstate_corn_leaf_diseases_2026",
+          "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports common and southern rust pathogen identity, pustule distribution and colour, and field risk considerations."
+        },
+        {
+          "source_id": "iita_african_maize_health_chapter",
+          "title": "Maize diseases of tropical Africa (teaching chapter)",
+          "publisher": "International Institute of Tropical Agriculture / African agricultural training material",
+          "url": "https://funaab.edu.ng/funaab-ocw/LectureByWeek/LectureByWeek/PCP%20505/Lecture2.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports broad occurrence of gray leaf spot, rusts and major maize diseases in tropical Africa; does not establish current state-level Nigerian prevalence."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Regional race structure and local hybrid response require Nigerian validation.",
+          "Research seed only; not expert-reviewed or field-validated.",
+          "Do not enable autonomous diagnosis from this record alone.",
+          "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_gray_leaf_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Gray leaf spot",
+        "scientific_name": "Cercospora zeae-maydis and Cercospora zeina species complex",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Cercospora zeae-maydis and Cercospora zeina species complex",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths",
+        "husks"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_gray_leaf_spot_symptom_1",
+          "description": "Early lesions may appear as small water-soaked or reddish areas and develop into elongated tan to grey-brown rectangular lesions, commonly bounded by the leaf veins; mature lesions may coalesce into larger blighted areas.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "symptom_id": "maize_gray_leaf_spot_symptom_2",
+          "description": "Lesions are often first conspicuous on lower leaves and can progress upward; sporulation may give the underside of affected tissue a greyish appearance under humid conditions.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Northern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Northern leaf blight typically forms longer cigar-shaped lesions that cross veins; gray leaf spot lesions are narrower, rectangular and vein-limited."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot produces small circular lesions with translucent halos rather than long rectangular vein-bounded lesions."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Southern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Southern leaf blight lesions are generally more oval or irregular and do not show the same straight, vein-bounded rectangular outline."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Bacterial leaf streak",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial leaf streak can produce narrow lesions; evaluate lesion appearance, distribution and laboratory results rather than relying on a single visual cue."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm humid conditions and extended periods of high relative humidity favour disease development.",
+          "Continuous maize and retained infected residue can increase local inoculum pressure."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources establish disease biology and/or broad production-region context, not current prevalence in a named Nigerian state.",
+          "Host cultivar, weather, crop stage and local pathogen populations may alter symptom expression and severity."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne inoculum",
+          "conditions": "The fungus survives on infected maize residue and produces spores that infect new leaves.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        },
+        {
+          "route": "Wind and rain-assisted dispersal",
+          "conditions": "Conidia disperse from residue and infected lesions during humid, wet conditions.",
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Vein-bounded rectangular lesions are strongly suggestive but not uniquely diagnostic; bacterial leaf streak and other leaf spots can overlap."
+        ],
+        "field_methods": [
+          "Capture lesion edges against transmitted light to assess vein boundaries.",
+          "Record lower-canopy versus upper-canopy distribution and whether lesions have coalesced."
+        ],
+        "laboratory_methods": [
+          "Microscopy for characteristic conidia and sporulation by a diagnostic laboratory.",
+          "Species-level identification by validated molecular assay when epidemiological or research decisions require it."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface_closeup",
+          "lower_leaf_surface_closeup",
+          "lesion_macro_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position and canopy level",
+          "field location and capture date",
+          "recent rainfall/leaf-wetness context where known"
+        ],
+        "quality_gates": [
+          "sharp focus on lesion margins",
+          "neutral daylight and colour reference where feasible",
+          "include healthy tissue adjacent to lesion",
+          "do not infer pathogen from colour alone"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Select locally adapted hybrids with documented gray leaf spot resistance where evidence is available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and residue management as components of integrated management, recognising that practices must fit local conservation and soil constraints.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower leaves before and after silking during prolonged humid weather; record severity near the ear leaf.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu",
+            "penn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ncsu_gray_leaf_spot_corn",
+          "title": "Gray Leaf Spot in Corn",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/gray-leaf-spot-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports gray leaf spot morphology and differential features against northern corn leaf blight, southern corn leaf blight, eyespot and rust."
+        },
+        {
+          "source_id": "pennstate_corn_leaf_diseases_2026",
+          "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports common and southern rust pathogen identity, pustule distribution and colour, and field risk considerations."
+        },
+        {
+          "source_id": "iita_african_maize_health_chapter",
+          "title": "Maize diseases of tropical Africa (teaching chapter)",
+          "publisher": "International Institute of Tropical Agriculture / African agricultural training material",
+          "url": "https://funaab.edu.ng/funaab-ocw/LectureByWeek/LectureByWeek/PCP%20505/Lecture2.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports broad occurrence of gray leaf spot, rusts and major maize diseases in tropical Africa; does not establish current state-level Nigerian prevalence."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "The cited sources do not establish current Nigerian state-level prevalence or species composition of the C. zeae-maydis/C. zeina complex.",
+          "Research seed only; not expert-reviewed or field-validated.",
+          "Do not enable autonomous diagnosis from this record alone.",
+          "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_common_rust",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Common rust",
+        "scientific_name": "Puccinia sorghi",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Puccinia sorghi",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_common_rust_symptom_1",
+          "description": "Small chlorotic flecks develop into raised, elongated or oval rust pustules (uredinia) containing reddish-brown to brick-red powdery spores.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        },
+        {
+          "symptom_id": "maize_common_rust_symptom_2",
+          "description": "Pustules are commonly scattered across both upper and lower leaf surfaces; yellow halos may surround active lesions and pustules can darken as the disease progresses.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Southern rust",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Common rust pustules are generally darker red-brown, more scattered and occur on both leaf surfaces; southern rust tends to have brighter orange pustules concentrated on the upper surface."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Physoderma brown spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Physoderma produces embedded yellow-brown spots and darker midrib lesions; its structures do not rub off as rust spores."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        },
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot lesions are small circular spots with translucent halos and lack raised powdery pustules."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Cool to moderate temperatures and prolonged leaf moisture favour infection.",
+          "Host resistance is common in many commercial field-maize hybrids, but susceptibility varies by germplasm and production purpose."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources establish disease biology and/or broad production-region context, not current prevalence in a named Nigerian state.",
+          "Host cultivar, weather, crop stage and local pathogen populations may alter symptom expression and severity."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Airborne urediniospores",
+          "conditions": "Rust spores disperse through air currents and infect susceptible maize foliage when moisture and temperature are favourable.",
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Rust pustules are a useful field clue, but late-season dark telia and mixed rust infections can complicate visual identification."
+        ],
+        "field_methods": [
+          "Photograph upper and lower leaf surfaces; include close-ups showing whether spores are powdery and raised.",
+          "Record pustule colour and whether lesions are scattered or clustered."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of uredinia and urediniospores by a plant pathology laboratory.",
+          "Molecular identification if species-level confirmation is needed in mixed or atypical cases."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface_closeup",
+          "lower_leaf_surface_closeup",
+          "lesion_macro_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position and canopy level",
+          "field location and capture date",
+          "recent rainfall/leaf-wetness context where known"
+        ],
+        "quality_gates": [
+          "sharp focus on lesion margins",
+          "neutral daylight and colour reference where feasible",
+          "include healthy tissue adjacent to lesion",
+          "do not infer pathogen from colour alone"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted resistant or tolerant hybrids where available; do not transfer resistance ratings across regions without evidence.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Differentiate common from southern rust before recommending intervention; monitor severity and crop stage.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Maintain field records of cultivar, disease onset and severity to support local surveillance and resistance evaluation.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "cpn",
+            "iita"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "pennstate_corn_leaf_diseases_2026",
+          "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports common and southern rust pathogen identity, pustule distribution and colour, and field risk considerations."
+        },
+        {
+          "source_id": "cpn_southern_rust_overview",
+          "title": "An Overview of Southern Rust",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/publications/an-overview-of-southern-rust",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparison of common rust, southern rust, Physoderma brown spot and eyespot, including visible diagnostic distinctions."
+        },
+        {
+          "source_id": "iita_african_maize_health_chapter",
+          "title": "Maize diseases of tropical Africa (teaching chapter)",
+          "publisher": "International Institute of Tropical Agriculture / African agricultural training material",
+          "url": "https://funaab.edu.ng/funaab-ocw/LectureByWeek/LectureByWeek/PCP%20505/Lecture2.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports broad occurrence of gray leaf spot, rusts and major maize diseases in tropical Africa; does not establish current state-level Nigerian prevalence."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Rust species can coexist on one plant; field appearance alone may not resolve mixed infections.",
+          "Research seed only; not expert-reviewed or field-validated.",
+          "Do not enable autonomous diagnosis from this record alone.",
+          "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_southern_rust",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Southern rust",
+        "scientific_name": "Puccinia polysora",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Puccinia polysora",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_southern_rust_symptom_1",
+          "description": "Small, circular to oval, raised pustules contain bright orange to orange-brown urediniospores; pustules are often densely clustered.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        },
+        {
+          "symptom_id": "maize_southern_rust_symptom_2",
+          "description": "Pustules are usually most abundant on the upper leaf surface, although distribution can vary; severe infection can cause surrounding chlorosis and premature loss of green leaf area.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Common rust",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Southern rust typically has brighter orange pustules in dense clusters, predominantly on upper leaf surfaces; common rust tends to have darker brick-red pustules scattered on both surfaces."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        },
+        {
+          "condition": "Physoderma brown spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Physoderma causes embedded yellow-brown spots and dark midrib lesions, not powdery orange pustules that can be dislodged."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        },
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot has tiny circular lesions with translucent halos and no raised orange spore masses."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm humid weather and sustained leaf wetness favour infection and rapid development.",
+          "Disease severity and yield impact depend on infection timing, cultivar susceptibility and weather after establishment."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources establish disease biology and/or broad production-region context, not current prevalence in a named Nigerian state.",
+          "Host cultivar, weather, crop stage and local pathogen populations may alter symptom expression and severity."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Long-distance airborne dispersal",
+          "conditions": "Urediniospores can move over long distances on air currents; local crop rotation does not prevent incoming spores.",
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Do not classify orange or dark spots as southern rust without checking for raised pustules and their distribution; common rust and Physoderma are important differentials."
+        ],
+        "field_methods": [
+          "Capture upper and lower leaf surfaces and a macro image of pustules.",
+          "Record whether pustules are bright orange, clustered and concentrated on upper surfaces."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of urediniospores and sori by a plant pathology laboratory.",
+          "Species-specific molecular confirmation when mixed rust species or atypical symptoms are suspected."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface_closeup",
+          "lower_leaf_surface_closeup",
+          "lesion_macro_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position and canopy level",
+          "field location and capture date",
+          "recent rainfall/leaf-wetness context where known"
+        ],
+        "quality_gates": [
+          "sharp focus on lesion margins",
+          "neutral daylight and colour reference where feasible",
+          "include healthy tissue adjacent to lesion",
+          "do not infer pathogen from colour alone"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented southern-rust response where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Increase scouting during warm humid periods and document disease onset, canopy position and crop stage.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "integrated",
+          "recommendation": "Base any intervention on confirmed identity, disease severity, crop stage, local economic thresholds and current Nigerian product registration; no chemical rate is supplied here.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "penn",
+            "sdsu",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "pennstate_corn_leaf_diseases_2026",
+          "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports common and southern rust pathogen identity, pustule distribution and colour, and field risk considerations."
+        },
+        {
+          "source_id": "sdsu_southern_rust_corn",
+          "title": "Southern Rust Developing Late in Corn",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/southern-rust-developing-late-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports southern rust symptom morphology and contrast with common rust; management discussion is not treated as Nigeria-specific chemical guidance."
+        },
+        {
+          "source_id": "cpn_southern_rust_overview",
+          "title": "An Overview of Southern Rust",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/publications/an-overview-of-southern-rust",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparison of common rust, southern rust, Physoderma brown spot and eyespot, including visible diagnostic distinctions."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Most detailed extension evidence retrieved is from outside Nigeria; this record does not establish current Nigerian distribution or local economic thresholds.",
+          "Research seed only; not expert-reviewed or field-validated.",
+          "Do not enable autonomous diagnosis from this record alone.",
+          "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_physoderma_brown_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Physoderma brown spot",
+        "scientific_name": "Physoderma maydis",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Physoderma maydis",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "midrib",
+        "leaf_sheaths",
+        "stalk",
+        "husks"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "tasseling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_physoderma_brown_spot_symptom_1",
+          "description": "Numerous small, round to oval yellowish, tan or brown lesions can occur in broad transverse bands across leaf blades; the alternating pattern is associated with infection conditions within the whorl.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        },
+        {
+          "symptom_id": "maize_physoderma_brown_spot_symptom_2",
+          "description": "Distinct dark purple to black oval lesions may develop on the leaf midrib, leaf sheath, stalk or husk; midrib lesions can merge into larger blotches and stalk infection may contribute to node breakage.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot forms small circular translucent lesions with yellow-purple halos; Physoderma often has banded leaf spots and characteristic dark lesions on the midrib."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        },
+        {
+          "condition": "Common rust",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rust forms raised pustules containing removable powdery spores; Physoderma lesions are embedded in tissue and do not rub off as rust spores."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        },
+        {
+          "condition": "Southern rust",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Southern rust produces raised orange pustules, often clustered on upper leaf surfaces; Physoderma produces non-powdery spots and dark midrib lesions."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        },
+        {
+          "condition": "Tar spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Tar spot forms raised, shiny black stromata on leaf surfaces; Physoderma lesions are embedded and often associated with banding and midrib blotches."
+          ],
+          "tests": [
+            "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm conditions, free water in the whorl and prolonged wetness favour infection.",
+          "Disease can be confused with rusts and eyespot; local incidence and economic importance vary."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources establish disease biology and/or broad production-region context, not current prevalence in a named Nigerian state.",
+          "Host cultivar, weather, crop stage and local pathogen populations may alter symptom expression and severity."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne survival",
+          "conditions": "The pathogen survives in crop residue and produces sporangia.",
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        },
+        {
+          "route": "Water-mediated infection",
+          "conditions": "Sporangia release motile zoospores; free water in the whorl supports infection, with light implicated in infection biology.",
+          "source_ids": [
+            "unl",
+            "cpn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Small yellow-brown spots alone are not diagnostic; assess banding, midrib lesions and whether structures are embedded rather than powdery."
+        ],
+        "field_methods": [
+          "Photograph leaf blade bands, midrib, sheath and stalk separately.",
+          "Inspect lesions with magnification and test whether apparent spores are superficial or embedded; do not damage the plant unnecessarily."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of sporangia and pathogen structures from affected tissue.",
+          "Molecular identification where morphology is inconclusive or a high-consequence decision depends on species confirmation."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface_closeup",
+          "lower_leaf_surface_closeup",
+          "lesion_macro_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position and canopy level",
+          "field location and capture date",
+          "recent rainfall/leaf-wetness context where known"
+        ],
+        "quality_gates": [
+          "sharp focus on lesion margins",
+          "neutral daylight and colour reference where feasible",
+          "include healthy tissue adjacent to lesion",
+          "do not infer pathogen from colour alone"
+        ]
+      },
+      "management": [
+        {
+          "category": "cultural",
+          "recommendation": "Manage infected residue and rotation according to local agronomic and soil-conservation constraints.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "host_resistance",
+          "recommendation": "Prefer locally evaluated less-susceptible hybrids where such data exist.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Inspect whorl, midrib and stalk rather than relying only on leaf-blade photographs.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; local Nigerian validation required"
+          ],
+          "source_ids": [
+            "unl",
+            "cpn"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "unl_physoderma_brown_spot",
+          "title": "Physoderma Brown Spot",
+          "publisher": "University of Nebraska-Lincoln CropWatch",
+          "url": "https://cropwatch.unl.edu/plant-disease/corn/physoderma-brown-spot/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Physoderma maydis identity, symptoms on leaves and other organs, and differential cautions."
+        },
+        {
+          "source_id": "cpn_southern_rust_overview",
+          "title": "An Overview of Southern Rust",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/publications/an-overview-of-southern-rust",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparison of common rust, southern rust, Physoderma brown spot and eyespot, including visible diagnostic distinctions."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Some sources use historical or alternative taxonomy; current nomenclature and local Nigerian occurrence require expert review.",
+          "Research seed only; not expert-reviewed or field-validated.",
+          "Do not enable autonomous diagnosis from this record alone.",
+          "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
+        ]
+      }
     }
   ],
   "governance": {
@@ -597,6 +1848,71 @@
       "Global reference disease does not imply Nigerian presence.",
       "Visual symptoms alone are not always sufficient for pathogen identification.",
       "Do not provide pesticide active ingredients or rates without current Nigerian registration and label review."
+    ],
+    "limitations": [
+      "Additional five source-checked maize foliar disease records added on 2026-12-30; all remain research seeds pending independent expert review and field validation."
     ]
-  }
+  },
+  "sources": [
+    {
+      "source_id": "ncsu_gray_leaf_spot_corn",
+      "title": "Gray Leaf Spot in Corn",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/gray-leaf-spot-in-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports gray leaf spot morphology and differential features against northern corn leaf blight, southern corn leaf blight, eyespot and rust."
+    },
+    {
+      "source_id": "pennstate_corn_leaf_diseases_2026",
+      "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports common and southern rust pathogen identity, pustule distribution and colour, and field risk considerations."
+    },
+    {
+      "source_id": "sdsu_southern_rust_corn",
+      "title": "Southern Rust Developing Late in Corn",
+      "publisher": "South Dakota State University Extension",
+      "url": "https://extension.sdstate.edu/southern-rust-developing-late-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports southern rust symptom morphology and contrast with common rust; management discussion is not treated as Nigeria-specific chemical guidance."
+    },
+    {
+      "source_id": "unl_physoderma_brown_spot",
+      "title": "Physoderma Brown Spot",
+      "publisher": "University of Nebraska-Lincoln CropWatch",
+      "url": "https://cropwatch.unl.edu/plant-disease/corn/physoderma-brown-spot/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Physoderma maydis identity, symptoms on leaves and other organs, and differential cautions."
+    },
+    {
+      "source_id": "cpn_southern_rust_overview",
+      "title": "An Overview of Southern Rust",
+      "publisher": "Crop Protection Network",
+      "url": "https://cropprotectionnetwork.org/publications/an-overview-of-southern-rust",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports comparison of common rust, southern rust, Physoderma brown spot and eyespot, including visible diagnostic distinctions."
+    },
+    {
+      "source_id": "iita_african_maize_health_chapter",
+      "title": "Maize diseases of tropical Africa (teaching chapter)",
+      "publisher": "International Institute of Tropical Agriculture / African agricultural training material",
+      "url": "https://funaab.edu.ng/funaab-ocw/LectureByWeek/LectureByWeek/PCP%20505/Lecture2.pdf",
+      "source_type": "international_organization",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports broad occurrence of gray leaf spot, rusts and major maize diseases in tropical Africa; does not establish current state-level Nigerian prevalence."
+    }
+  ]
 }
