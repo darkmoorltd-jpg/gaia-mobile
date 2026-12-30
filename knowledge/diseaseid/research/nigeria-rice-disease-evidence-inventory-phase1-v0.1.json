@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "review_date": "2026-12-30",
-  "status": "priority_1_primary_source_audit_started_four_priority_diseases_evidence_records_added_full_text_verification_pending",
+  "status": "priority_1b_primary_text_audit_in_progress_pdf_retrieval_incomplete_geographic_correction_applied",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -19,7 +19,8 @@
     "Do not infer pathogen species, strain, race or virus identity from RGB images.",
     "Separate infectious disease from abiotic disorders, insects, weeds, nematodes and postharvest defects.",
     "No pesticide or seed-treatment prescription without current Nigerian registration, label, efficacy and local-context verification.",
-    "Retracted publications are excluded from evidence synthesis and training labels; retain only an exclusion record to prevent accidental reuse."
+    "Retracted publications are excluded from evidence synthesis and training labels; retain only an exclusion record to prevent accidental reuse.",
+    "Sere et al. (2005) BLB survey is restricted to Niger, Burkina Faso and Mali; it must not support Nigerian occurrence, prevalence or isolate claims."
   ],
   "sources": [
     {
@@ -221,6 +222,16 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/27335673/",
       "scope": "Bibliographic exclusion record only.",
       "limitations": "PubMed marks this publication as retracted. Excluded from evidence synthesis, training labels and performance claims."
+    },
+    {
+      "id": "sere_onasanya_west_africa_blb_2005",
+      "title": "Rice bacterial leaf blight in West Africa: Preliminary studies on disease in farmers' fields and screening released varieties for resistance to the bacteria",
+      "publisher": "Asian Journal of Plant Sciences",
+      "year": 2005,
+      "doi": "10.3923/ajps.2005.577.579",
+      "url": "https://scialert.net/fulltext/?doi=ajps.2005.577.579",
+      "scope": "2003 farmer-field survey in Niger, Burkina Faso and Mali only: 98 infected leaf samples, 60 pure isolates (34 Niger, 14 Burkina Faso, 12 Mali); four Mali isolates used for pathogenicity testing on four rice varieties.",
+      "limitations": "Not Nigerian occurrence evidence. No Nigerian sites, samples or isolates reported. Regional comparator only; archive custody/viability unverified."
     }
   ],
   "candidate_diseases": [
