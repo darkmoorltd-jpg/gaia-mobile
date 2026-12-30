@@ -135,6 +135,11 @@ export default function Login() {
       if (!otpError) { setBusy(false); router.push({ pathname: '/phone-login-verify' as any, params: { phone: identifier } }); return; }
       setError(otpError.message || err); setBusy(false); return;
     }
+    if (err && !isPhone && /email not confirmed|email_not_confirmed|not confirmed/i.test(err)) {
+      const { error: otpError } = await supabase.auth.signInWithOtp({ email: identifier.toLowerCase(), options: { shouldCreateUser: false } });
+      if (!otpError) { setBusy(false); router.push({ pathname: '/email-login-verify' as any, params: { email: identifier.toLowerCase() } }); return; }
+      setError(otpError.message || err); setBusy(false); return;
+    }
     // Robase phone verification is an independent identity check after email login.
     if (!err) {
       const { data: { user: me } } = await supabase.auth.getUser();
