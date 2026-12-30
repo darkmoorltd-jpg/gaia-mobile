@@ -331,3 +331,54 @@ Do not conflate this northern-region contribution with:
 - Ogunjobi et al. (2010), cassava accession screenhouse resistance study (distinct host-resistance paper): https://cgspace.cgiar.org/items/9fd926af-604d-412a-bd60-33189a797006
 
 **Revised conclusion:** Historical Nigerian research supports within-collection phenotypic and fingerprint variation among cassava bacterial-blight isolates designated Xam. It does not yet justify named Nigerian molecular lineages, strain-specific image diagnoses, or current nationwide population claims. The immediate scientific priority is isolate-level reconciliation and modern sequence-based re-identification, not creating more disease labels.
+
+## 10. Priority 8D — Isolate provenance and recoverability investigation
+**Audit date: 2026-12-30.** Public-source investigation focused on whether the historical Nigerian Xam isolate collections can be located or reconciled with institutional stock cultures.
+
+### A. What the public record establishes
+1. The 2007 University of Ibadan publication bibliography confirms multiple Ogunjobi-led CBB studies, including the 2007 RAPD paper, 72-isolate pathological-variation paper and physiological studies. This establishes a coherent research programme and a plausible route for author-level provenance enquiries; it does not establish that the original isolates remain preserved.
+2. A separate cassava screenhouse-resistance paper indexed in public academic sources states that Xam isolates were obtained from stock cultures of the Pathology Unit at IITA, Ibadan, maintained on specific Xanthomonas (SX) medium slants and subcultured when required. This proves that an IITA Xam stock-culture resource was used in at least that experiment at the time described. It does not prove that these are the 72 isolates from the 2007 survey, the 17 south-eastern isolates, the 13 western isolates, or that the same cultures remain viable today.
+3. IITA currently describes a Pathology Laboratory and a Genetic Resources Center in Ibadan. The Genetic Resources Center's public mandate concerns crop germplasm conservation. It must not be confused with a verified repository of bacterial pathogen isolates. No public catalogue located in this investigation identifies the Ogunjobi Xam strain IDs as currently held by IITA.
+4. The University of Ibadan public publications page identifies the relevant Ogunjobi research outputs but does not publish a strain catalogue, culture accession register or current storage location.
+
+### B. Isolate-recovery determination
+**No public evidence located so far proves that the specific 2006, 2007 or 2010 Nigerian Xam study isolates are currently recoverable.** Do not state that IITA or University of Ibadan holds these exact isolates. A historical stock-culture reference in a separate paper is only a lead.
+
+### C. Traceability questions for the original research team and institutions
+For each paper, request:
+- Original isolate code and all aliases used across publications.
+- Collection date, state/LGA, farm/site coordinates at a privacy-appropriate precision, host cultivar, plant organ and symptom description.
+- Collector, isolation date, isolation medium, purification procedure and biochemical/serological identification record.
+- Pathogenicity host/cultivar, inoculum concentration, inoculation route, negative/positive controls, replicate count, scoring rubric and re-isolation evidence.
+- Culture collection name, accession number, deposit date, preservation method, current viability status and custodian.
+- DNA extraction batch, gel images, RAPD/AFLP primer/combination IDs, original band-scoring matrix, replicate concordance and analysis scripts/software settings.
+- Any 16S, housekeeping-gene, multilocus, PCR assay or genome sequence files and public accessions.
+- A cross-publication mapping table to determine whether the same isolate was reused in 2006, 2007, 2010 and later studies.
+- Whether strains can be transferred for independent testing under institutional material-transfer, biosafety and phytosanitary requirements.
+
+### D. Priority institutional enquiry route
+- IITA Pathology Laboratory / relevant plant bacteriology team: ask whether historical Xam stock cultures, strain registers, accession books or DNA extracts used in cassava CBB experiments remain archived. Do not address this as a request to the Genetic Resources Center alone; crop germplasm conservation and pathogen isolate custody are different functions.
+- University of Ibadan, Department of Microbiology / relevant former research group: ask the corresponding author and institutional records office for laboratory notebooks, thesis appendices, isolate lists and freezer/stock-culture records associated with the Ogunjobi publications.
+- Original authors/co-authors: request a strain reconciliation spreadsheet and written confirmation of whether any stocks were deposited, transferred, lost or exhausted.
+- External reference laboratory: if Nigerian archived strains are recovered, arrange blinded re-identification against authenticated Xpm and Xc reference strains using the published differential duplex-PCR, sequence confirmation and genome-level methods where feasible.
+
+No enquiry has been sent, no custodian has confirmed possession, and no isolate transfer has been authorized.
+
+### E. Proposed isolate ledger schema
+Each biological isolate must have one immutable isolate_id and separate fields for legacy_alias, source_publication, collection_date, collection_location, host_cultivar, plant_tissue, symptom_phenotype, isolation_method, legacy_identification, current_taxonomic_identification, identification_method, reference_strain_comparator, pathogenicity_test, re_isolation, culture_collection, accession_number, preservation_status, viability_status, sequence_accessions, raw_fingerprint_files, custodian_confirmation, material_transfer_status, and independent_reviewer_status. Unknown values must be null with a reason; never fill gaps by inference.
+
+### F. Updated decision
+- Historical Nigerian CBB disease occurrence remains supported.
+- Historical Xam-designated isolate diversity remains a qualified literature finding.
+- Exact isolate recovery and cross-publication overlap remain unknown.
+- The IITA stock-culture mention is a lead, not proof of custody of the Ogunjobi study isolates.
+- No strain-level GAIA diagnostic labels or reference ground-truth training records should be created until isolate identity, provenance and independent re-identification are documented.
+
+### G. Public sources checked
+- University of Ibadan, Ogunjobi publications list: https://sci.ui.edu.ng/Ogunjobi-publications
+- IITA Pathology Laboratory: https://iita.org/pathology-laboratory/
+- IITA Genetic Resources Center: https://iita.org/genetic-resources-center/
+- CGIAR/IITA paper describing Xam stock cultures from IITA Pathology Unit: https://cgspace.cgiar.org/items/9fd926af-604d-412a-bd60-33189a797006
+- IITA genebank profile: https://genebanks.cgiar.org/wp-content/uploads/2020/10/CGIAR-Genebank-Profiles-2020.pdf
+
+**Conclusion:** The public record provides credible institutional and author-level leads, but it does not establish that the specific historical Nigerian Xam isolates are still preserved. The correct next step is a formal traceability enquiry to the original research team and the IITA Pathology Unit, supported by an isolate-level reconciliation template. Do not claim recovery until a custodian confirms strain IDs, location, viability and provenance in writing.
