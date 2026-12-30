@@ -212,9 +212,9 @@
       "nigeria_status": "historical_nigeria_review_plus_recent_field_reporting",
       "priority": "critical",
       "sources": [
-        "longtau_2002",
-        "naerls_2024_aps",
-        "naerls_rice_guide"
+        "dada_fawole_nigeria_blast_molecular",
+        "yekini_ebonyi_blast_2024",
+        "hadiza_jigawa_blast_2022"
       ],
       "visual": [
         "spindle/diamond-shaped leaf lesions may occur",
@@ -253,8 +253,9 @@
       "nigeria_status": "historically_reported_nigeria_distribution_requires_updated_primary_source_audit",
       "priority": "critical",
       "sources": [
-        "longtau_2002",
-        "aps_rice_blast_resistance"
+        "abo_ukwungwu_onasanya_rymv_2002",
+        "alkali_abu_rymv_2012",
+        "alkali_rymv_serology_2015"
       ],
       "visual": [
         "mosaic/mottling",
@@ -321,9 +322,10 @@
       "nigeria_status": "nigerian_extension_and_recent_field_reporting_laboratory_confirmation_to_audit",
       "priority": "critical",
       "sources": [
-        "naerls_2024_aps",
-        "naerls_rice_guide",
-        "naerls_nfhl"
+        "awoderu_bacterial_rice_west_africa_1991",
+        "onasanya_xoo_isozyme_2008",
+        "onasanya_xoo_pathotypes_2009",
+        "maji_imolehin_blb_resistance_2024"
       ],
       "visual": [
         "water-soaked yellow lesions from tips/margins",
@@ -389,10 +391,8 @@
       "nigeria_status": "recent_national_field_reporting_and_northern_extension_evidence",
       "priority": "high",
       "sources": [
-        "naerls_2024_aps",
-        "iita_northern_rice_guide",
-        "longtau_2002",
-        "appeals_ipmp_2017"
+        "aluko_brownspot_yield_1975",
+        "maji_imolehin_warri_fungal_2003"
       ],
       "visual": [
         "oval brown lesions",
