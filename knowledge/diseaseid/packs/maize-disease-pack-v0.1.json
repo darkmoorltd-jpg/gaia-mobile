@@ -618,9 +618,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -630,9 +630,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -647,9 +647,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -662,9 +662,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -677,9 +677,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -699,18 +699,18 @@
           "route": "Residue-borne inoculum",
           "conditions": "The pathogen can persist on infected maize residue; spores are dispersed by wind and rain splash.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
           "route": "Secondary airborne spread",
           "conditions": "Conidia produced on lesions can spread within and between plants under favourable humid conditions.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -756,9 +756,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -770,9 +770,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -784,9 +784,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         }
@@ -870,9 +870,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -882,9 +882,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -899,9 +899,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -914,9 +914,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -929,9 +929,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -944,9 +944,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -966,18 +966,18 @@
           "route": "Residue-borne inoculum",
           "conditions": "The fungus survives on infected maize residue and produces spores that infect new leaves.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
           "route": "Wind and rain-assisted dispersal",
           "conditions": "Conidia disperse from residue and infected lesions during humid, wet conditions.",
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -1023,9 +1023,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -1037,9 +1037,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -1051,9 +1051,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "ncsu",
-            "penn",
-            "iita"
+            "ncsu_gray_leaf_spot_corn",
+            "pennstate_corn_leaf_diseases_2026",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         }
@@ -1136,9 +1136,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -1148,9 +1148,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -1165,9 +1165,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -1180,9 +1180,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         },
         {
@@ -1195,9 +1195,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -1217,9 +1217,9 @@
           "route": "Airborne urediniospores",
           "conditions": "Rust spores disperse through air currents and infect susceptible maize foliage when moisture and temperature are favourable.",
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ]
         }
       ],
@@ -1265,9 +1265,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -1279,9 +1279,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         },
@@ -1293,9 +1293,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "cpn",
-            "iita"
+            "pennstate_corn_leaf_diseases_2026",
+            "cpn_southern_rust_overview",
+            "iita_african_maize_health_chapter"
           ],
           "regulatory_check_required": false
         }
@@ -1378,9 +1378,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1390,9 +1390,9 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1407,9 +1407,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1422,9 +1422,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1437,9 +1437,9 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1459,9 +1459,9 @@
           "route": "Long-distance airborne dispersal",
           "conditions": "Urediniospores can move over long distances on air currents; local crop rotation does not prevent incoming spores.",
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1507,9 +1507,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         },
@@ -1521,9 +1521,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         },
@@ -1535,9 +1535,9 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "penn",
-            "sdsu",
-            "cpn"
+            "pennstate_corn_leaf_diseases_2026",
+            "sdsu_southern_rust_corn",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         }
@@ -1623,8 +1623,8 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1634,8 +1634,8 @@
           "specificity": "supportive",
           "progression": "Capture early and mature lesions; visual symptoms are not pathogen confirmation.",
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1650,8 +1650,8 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1664,8 +1664,8 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1678,8 +1678,8 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         },
         {
@@ -1692,8 +1692,8 @@
             "Compare lesion shape, margins, distribution and both leaf surfaces; request laboratory confirmation when morphology overlaps or the decision is consequential."
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1713,16 +1713,16 @@
           "route": "Residue-borne survival",
           "conditions": "The pathogen survives in crop residue and produces sporangia.",
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         },
         {
           "route": "Water-mediated infection",
           "conditions": "Sporangia release motile zoospores; free water in the whorl supports infection, with light implicated in infection biology.",
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ]
         }
       ],
@@ -1768,8 +1768,8 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         },
@@ -1781,8 +1781,8 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         },
@@ -1794,8 +1794,8 @@
             "general principles; local Nigerian validation required"
           ],
           "source_ids": [
-            "unl",
-            "cpn"
+            "unl_physoderma_brown_spot",
+            "cpn_southern_rust_overview"
           ],
           "regulatory_check_required": false
         }
