@@ -12261,6 +12261,180 @@
         }
       ],
       "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_striate_mosaic_virus",
+      "entry_type": "new_research_candidate",
+      "common_name": "Maize striate mosaic virus",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Maize striate mosaic virus (MSMV); provisional taxonomic placement and species demarcation must be checked against current ICTV taxonomy and primary sequence literature.",
+      "nigeria_claim_as_inventory": "No Nigerian maize detection located in the sources reviewed. The retrieved 2026 extension review describes recent reports in Brazil and Argentina and explicitly says it has not been detected in the United States as of that publication; this does not establish absence from Nigeria.",
+      "research_priority": "medium",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Maize striate mosaic virus (MSMV)",
+          "authority": "Common virus name used in recent extension/research literature; current ICTV taxon and species status not independently reconciled.",
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "provisional_name_taxonomy_pending"
+        },
+        "synonyms_and_historical_names": {
+          "values": [
+            "MSMV"
+          ],
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "limited"
+        },
+        "taxonomic_resolution": {
+          "value": "Virus; precise current taxonomic placement requires ICTV and primary genome-paper verification.",
+          "complex_or_species_uncertainty": "Do not confuse MSMV with maize stripe virus, maize rayado fino virus or maize streak virus. Recent review describes MSMV as a recently reported corn-stunt-associated virus in Brazil and Argentina.",
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "pending"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Recent review reports MSMV associated with corn-stunt symptoms in Brazil and Argentina.",
+          "primary_study_ids": [],
+          "experimental_or_field_context": "The extension review is secondary evidence; primary Brazilian and Argentine sequence reports must be retrieved before scientific promotion.",
+          "status": "secondary_source_host_association_primary_studies_needed"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "recent_reports_in_south_america_secondary_source",
+            "countries_or_regions": [
+              "Brazil",
+              "Argentina"
+            ],
+            "source_ids": [
+              "oklahoma_state_corn_stunt_2026"
+            ]
+          },
+          "africa": {
+            "status": "not_established",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "not_established",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "no_nigerian_maize_detection_located_in_reviewed_sources",
+            "states_or_locations": [],
+            "study_years": [],
+            "diagnostic_basis": null,
+            "source_ids": [
+              "oklahoma_state_corn_stunt_2026"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Reported in association with corn-stunt symptom complexes; agent-specific symptom attribution requires primary studies."
+          ],
+          "plant_parts": [
+            "Leaves and whole plant"
+          ],
+          "disease_stage_context": "Corn-stunt symptoms are overlapping and may reflect single or mixed infections.",
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "secondary_summary_not_agent_specific"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Spiroplasma kunkelii",
+            "Maize bushy stunt phytoplasma",
+            "Maize rayado fino virus",
+            "Maize stripe virus",
+            "Maize streak virus"
+          ],
+          "discriminating_features": [
+            "No visual feature can confirm MSMV; use agent-specific molecular assay and sequence."
+          ],
+          "known_visual_overlap": [
+            "Chlorotic striping, reddening, stunting and shortened internodes occur across corn-stunt agents."
+          ],
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "provisional"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "Retrieve validated MSMV-specific RT-PCR/RT-qPCR or sequencing methods from primary genome/diagnostic studies before specifying a protocol."
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "No validated protocol was established in this research pass.",
+            "No Nigerian isolate or sequence accession identified.",
+            "Secondary extension review alone is insufficient for diagnostic method specification."
+          ],
+          "source_ids": [
+            "oklahoma_state_corn_stunt_2026"
+          ],
+          "status": "not_established"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "not_suitable_for_agent_specific_image_diagnosis_visual_triage_only",
+          "observable_features": [
+            "Generic corn-stunt symptoms may be visible but are not specific to MSMV."
+          ],
+          "non_image_confirmation_required": [
+            "Agent-specific molecular testing and sequence confirmation."
+          ],
+          "abstention_conditions": [
+            "Any attempt to distinguish MSMV from other corn-stunt agents by RGB image alone."
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Maize virologist with experience in emerging cereal viruses and molecular taxonomy",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Retrieve original Brazilian and Argentine primary reports and genome accessions.",
+        "Verify current ICTV taxonomic placement and species demarcation.",
+        "Identify validated diagnostic assays and analytical specificity.",
+        "Search African and Nigerian maize virus surveillance records, including archived samples and sequence repositories.",
+        "Obtain independent maize virologist review."
+      ],
+      "next_actions": [
+        "Keep research_candidate; do not label as Nigerian.",
+        "Locate primary genome and field reports from Brazil and Argentina.",
+        "Search Nigeria-specific maize virus surveillance and public sequence accessions.",
+        "Do not merge with MRFV, MSV or maize stripe virus."
+      ],
+      "sources": [
+        {
+          "source_id": "oklahoma_state_corn_stunt_2026",
+          "citation": "Duffeck, M. R., Lofton, J. & Faris, A. (2026). Integrated Management of Corn Stunt. Oklahoma State University Extension, EPP-7109.",
+          "doi": null,
+          "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
+          "source_type": "extension_review_secondary",
+          "evidence_extracted": "Describes corn stunt complex as including S. kunkelii, maize bushy stunt phytoplasma, MRFV and MSMV; states MSMV was recently reported in Brazil and Argentina and had not been detected in the United States at publication. Secondary source; primary genome studies still required."
+        },
+        {
+          "source_id": "crop_protection_network_corn_stunt_2026",
+          "citation": "Crop Protection Network. Corn Stunt Pathogens.",
+          "doi": null,
+          "url": "https://cropprotectionnetwork.org/maps/corn-stunt-pathogens",
+          "source_type": "extension_research_network",
+          "evidence_extracted": "Summarizes corn stunt agents and overlapping symptoms; states PCR or ELISA is required because symptoms are not pathogen-specific."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     }
   ],
   "governance": {
@@ -12271,22 +12445,17 @@
     "notes": "Phase 2 Batch 3 audited the Nigerian MLN dissertation and downgraded the Nigerian MLND occurrence claim to evidence_conflicting/unresolved. The dissertation reports component-virus ELISA detections but contains material sample-total and maize/weed attribution inconsistencies, and lacks molecular sequence confirmation and verified same-plant co-infection evidence. A 2017 four-state survey found all 108 maize samples negative for MCMV, MDMV and SCMV. Additional dossiers now cover historical MMCSV, MaYMV and MMMV. No record is expert-approved or diagnostic-ready. Separate dossiers were also added for SCMV and MCMV. SCMV has Nigerian maize RT-PCR and sequence evidence from the 2015 northern Guinea savanna survey. MCMV Nigerian status remains evidence_conflicting: one 2018 dissertation reports ELISA detections, while a 2017 four-state survey and a 2019 Ekiti study report negative findings; no sequence-confirmed Nigerian maize MCMV isolate was verified."
   },
   "batch_progress": {
-    "batch_id": "phase2_batch_05",
+    "batch_id": "phase2_batch_06",
     "focus": [
-      "maize_rayado_fino_virus",
-      "maize_mosaic_virus_rhabdovirus",
-      "maize_corn_stunt_spiroplasma",
-      "maize_bushy_stunt_phytoplasma"
+      "maize_striate_mosaic_virus",
+      "reassessment_of_nigerian_evidence_for_prior_four_dossiers"
     ],
-    "dossiers_touched": 4,
+    "dossiers_touched": 1,
     "nigeria_occurrence": {
-      "maize_rayado_fino_virus": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
-      "maize_mosaic_virus_rhabdovirus": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
-      "maize_corn_stunt_spiroplasma": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
-      "maize_bushy_stunt_phytoplasma": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass"
+      "maize_striate_mosaic_virus": "no_nigerian_maize_detection_located_in_reviewed_sources"
     },
     "independent_expert_reviews": 0,
     "diagnostic_ready": 0,
-    "limitations": "Added four separate research-candidate dossiers: maize rayado fino virus, maize mosaic virus (rhabdovirus), Spiroplasma kunkelii, and maize bushy stunt phytoplasma. No direct Nigerian maize sample-level agent-specific evidence was established for these four in this pass. A Nigerian sorghum-virus review mentioning maize mosaic virus is not accepted as Nigerian maize host evidence. No dossier promoted to diagnostic_ready."
+    "limitations": "Added a distinct research-candidate dossier for maize striate mosaic virus, which recent 2026 extension literature describes as a newly reported corn-stunt-associated virus in Brazil and Argentina. Primary reports and ICTV taxonomy remain to be verified. No Nigerian maize occurrence is claimed; no promotion to diagnostic_ready."
   }
 }
