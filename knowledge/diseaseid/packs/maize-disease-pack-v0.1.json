@@ -4662,6 +4662,1502 @@
           "Mycotoxin production varies by species, strain and environment; fumonisin contamination requires analytical testing."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_gibberella_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Gibberella ear rot (red ear rot)",
+        "scientific_name": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ears",
+        "kernels",
+        "silks",
+        "husks",
+        "cobs"
+      ],
+      "growth_stages": [
+        "silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_gibberella_ear_rot_symptom_1",
+          "description": "White mycelium commonly appears first near the ear tip and can develop into a characteristic pink, salmon or red mould that progresses down the ear toward the base. In severe cases, most or all kernels may rot.",
+          "organ": "ears_kernels_silks_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_gibberella_ear_rot_symptom_2",
+          "description": "Husks may become bleached, tightly adhere to the ear and contribute to a mummified appearance. Bluish-black perithecia may develop on infected husks or other plant tissue, but are not always conspicuous.",
+          "organ": "ears_kernels_silks_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_gibberella_ear_rot_symptom_3",
+          "description": "Infection can be present without the full red colour; early white mould overlaps with other ear rots and requires additional evidence.",
+          "organ": "ears_kernels_silks_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium ear rot more often affects scattered or clustered kernels anywhere on the ear and may show white/pink/lavender growth or starburst pericarp streaks; Gibberella commonly begins at the tip and progresses down the ear."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "condition": "Diplodia ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia usually develops dense white to grey mould beginning near the ear base, with embedded black pycnidia; Gibberella commonly shows pink-red mould from the tip."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "condition": "Aspergillus ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Aspergillus commonly produces powdery olive/army-green or yellow-green spores, often near the tip; Gibberella produces cottony white-to-pink/red growth."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "condition": "Penicillium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Penicillium typically forms discrete blue-green powdery tufts on individual kernels rather than a pink-red ear-tip-to-base mould."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Cool, humid conditions around silking and early kernel development favour infection.",
+          "Infected maize and small-grain cereal residues can provide inoculum; insect or bird injury can create infection sites."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References are international and do not establish current Nigerian state-level prevalence or local pathogen population structure.",
+          "Local hybrid response, species/strain composition, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne inoculum",
+          "conditions": "F. graminearum survives on infected maize and cereal residues and produces spores.",
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        },
+        {
+          "route": "Silk infection and wound entry",
+          "conditions": "Spores are dispersed by wind and rain splash and can infect through silks; insect and bird wounds can also provide entry points.",
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Tip-origin pink/red mould is strongly suggestive but not definitive; early white growth overlaps with other Fusarium ear rots. Mycotoxin presence and concentration cannot be inferred visually."
+        ],
+        "field_methods": [
+          "Peel husks and photograph the full ear before close-ups; record whether mould starts at tip, base or scattered kernels.",
+          "Look for pink/red progression, husk adherence and any perithecia; document insect/bird damage.",
+          "Sample multiple ears from several field zones; keep suspect lots segregated pending lab testing."
+        ],
+        "laboratory_methods": [
+          "Microscopy/culture and validated molecular identification of F. graminearum species complex.",
+          "Analytical testing for deoxynivalenol (DON), zearalenone and other relevant mycotoxins; use representative grain sampling protocols."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "whole_ear_or_affected_organ",
+          "symptom_distribution_macro",
+          "individual_lesion_or_kernel_macro_with_scale",
+          "lower_and_upper_surface_if_leaf_or_sheath"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather around silking or symptom onset if known",
+          "insect/bird/mechanical injury history if relevant"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture distribution before close-ups",
+          "do not infer mycotoxin concentration from visual symptoms"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented Gibberella ear-rot response where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Manage crop residue and rotation based on local agronomy; reduce ear injury and avoid delayed harvest where rot is developing.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "postharvest_safety",
+          "recommendation": "Dry and store grain appropriately; test suspect lots for mycotoxins before food or feed use.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout ears after silking and before harvest; segregate visibly affected lots and do not blend suspect grain to dilute contamination.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "manitoba_gibberella_ear_rot",
+            "sdsu_gibberella_fusarium_ear_rots_2022",
+            "psu_corn_ear_rots_mycotoxins_2025"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "manitoba_gibberella_ear_rot",
+          "title": "Corn Diseases and Disorders: Gibberella Ear Rot",
+          "publisher": "Manitoba Agriculture",
+          "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-diseases-and-disorders.html",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Fusarium graminearum/Gibberella zeae association, tip-to-base pink-red mould, tight husks, residue survival and cool wet conditions after silking."
+        },
+        {
+          "source_id": "sdsu_gibberella_fusarium_ear_rots_2022",
+          "title": "Gibberella and Fusarium Ear Rots Developing in Corn",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/gibberella-and-fusarium-ear-rots-developing-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2022-02-10",
+          "claim_scope": "Supports visual differences between Gibberella and Fusarium ear rots, symptoms, inoculum survival and spread."
+        },
+        {
+          "source_id": "psu_corn_ear_rots_mycotoxins_2025",
+          "title": "Corn Ear Rots and Mycotoxins",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/corn-ear-rots-and-mycotoxins",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Gibberella pathogen identity, pink-red ear-tip mould, DON and zearalenone risk and need for testing."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis remains disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Visible mould cannot establish mycotoxin concentration or food/feed safety.",
+          "Species-complex identification is not resolved by visual signs alone; the historical name Gibberella zeae is retained as a synonym context."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_diplodia_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Diplodia ear rot",
+        "scientific_name": "Stenocarpella maydis and Stenocarpella macrospora",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Stenocarpella maydis and Stenocarpella macrospora",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ears",
+        "kernels",
+        "husks",
+        "cobs"
+      ],
+      "growth_stages": [
+        "silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_diplodia_ear_rot_symptom_1",
+          "description": "Infected ears commonly show prematurely bleached or straw-coloured husks, sometimes with a dead ear leaf while adjacent leaves remain green.",
+          "organ": "ears_kernels_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_diplodia_ear_rot_symptom_2",
+          "description": "Dense white to greyish-white cottony mycelium develops between kernels, commonly beginning at the ear base and progressing toward the tip; in severe cases the ear becomes light, shrunken and extensively rotted.",
+          "organ": "ears_kernels_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_diplodia_ear_rot_symptom_3",
+          "description": "Small black pycnidia may appear as specks on husks, cobs or kernels and can be embedded in cob or kernel tissue. Some late or hidden infections have little external mould, with pycnidia more evident after splitting the cob.",
+          "organ": "ears_kernels_husks_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gibberella ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gibberella commonly starts at the ear tip and develops pink/red mould; Diplodia commonly starts at the base and produces dense white/grey mould with pycnidia."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Fusarium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium more often produces scattered infected kernels and white/pink growth or starburst streaks; Diplodia may cover much of the ear with a continuous white mat."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Aspergillus ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Aspergillus produces powdery olive/green spores, often near the ear tip; Diplodia produces dense white/grey mycelium and black pycnidia."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Penicillium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Penicillium produces discrete blue-green dusty tufts on kernels rather than a dense white ear-base mat."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Continuous maize, infected surface residue and susceptible hybrids increase risk.",
+          "Wet conditions around silking favour infection; earworm injury near the shank and delayed harvest can increase severity."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References are international and do not establish current Nigerian state-level prevalence or local pathogen population structure.",
+          "Local hybrid response, species/strain composition, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue survival",
+          "conditions": "Pycnidia persist on infected maize residue and release spores in subsequent seasons.",
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "route": "Rain-splash and silk/shank infection",
+          "conditions": "Spores are moved by splashing water and can infect ears through silks or the ear shank; wound-associated infection can occur.",
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "White mould is not unique to Diplodia. Distinguish pycnidia from other fungal structures and do not assign the species between S. maydis and S. macrospora visually."
+        ],
+        "field_methods": [
+          "Photograph husk bleaching and the entire ear before peeling; record where mould first appears.",
+          "Inspect kernels, husks and cob for black pycnidia; split a representative cob longitudinally if hidden infection is suspected.",
+          "Sample multiple ears; do not infer mycotoxin status from a generic ear-rot appearance."
+        ],
+        "laboratory_methods": [
+          "Microscopy of pycnidia and conidia; culture and validated molecular identification to distinguish Stenocarpella species.",
+          "Submit whole representative ears or properly preserved sections to a plant diagnostic laboratory."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "whole_ear_or_affected_organ",
+          "symptom_distribution_macro",
+          "individual_lesion_or_kernel_macro_with_scale",
+          "lower_and_upper_surface_if_leaf_or_sheath"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather around silking or symptom onset if known",
+          "insect/bird/mechanical injury history if relevant"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture distribution before close-ups",
+          "do not infer mycotoxin concentration from visual symptoms"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally evaluated hybrids with documented Diplodia ear-rot response where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Reduce infected residue inoculum through locally appropriate rotation/residue practices; manage ear-feeding injury.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "postharvest",
+          "recommendation": "Harvest affected fields promptly when appropriate, dry grain and remove damaged/low-density kernels through suitable cleaning.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Prioritise fields with continuous maize history or visible ear rot for preharvest scouting.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_overview_ear_rots_2024",
+            "sdsu_corn_diseases_management_2019",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cpn_overview_ear_rots_2024",
+          "title": "An Overview of Ear Rots",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/publications/an-overview-of-ear-rots",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Stenocarpella maydis and S. macrospora, base-up dense white mould, pycnidia, residue survival, infection route and disease-favouring conditions."
+        },
+        {
+          "source_id": "sdsu_corn_diseases_management_2019",
+          "title": "Corn Diseases in South Dakota and Their Management",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/sites/default/files/2019-09/S-0003-47-Corn.pdf",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2019-01-01",
+          "claim_scope": "Supports Diplodia ear rot bleached husks, base-of-cob origin, white mycelium, gray-brown kernels and management principles."
+        },
+        {
+          "source_id": "ufifas_corn_ear_rot_2025",
+          "title": "Corn Ear Rot Identification and Management",
+          "publisher": "University of Florida IFAS Extension",
+          "url": "https://blogs.ifas.ufl.edu/alachuaco/2025/07/07/uf-ifas-corn-ear-rot-identification-and-management/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2025-07-07",
+          "claim_scope": "Supports Diplodia white mat from ear base, pycnidia and Aspergillus olive/yellow-green spores and ear-tip/wound infection."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis remains disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Visible mould cannot establish mycotoxin concentration or food/feed safety.",
+          "Crop Protection Network notes differing regional reports on mycotoxins associated with Stenocarpella; no assumption about toxin absence or presence is made for Nigerian grain."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_aspergillus_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Aspergillus ear rot",
+        "scientific_name": "Aspergillus flavus species complex (other Aspergillus spp. may also occur)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Aspergillus flavus species complex (other Aspergillus spp. may also occur)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ears",
+        "kernels",
+        "silks",
+        "husks"
+      ],
+      "growth_stages": [
+        "silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_aspergillus_ear_rot_symptom_1",
+          "description": "Powdery olive-green, army-green or yellow-green fungal spores develop on and between kernels, often concentrated near the ear tip but potentially spreading over more of the ear.",
+          "organ": "ears_kernels_silks_husks",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_aspergillus_ear_rot_symptom_2",
+          "description": "Infection may be associated with exposed ear tips, drought-stressed plants, insect feeding or other wounds. The mould can be dusty and may be dislodged when husks are peeled back.",
+          "organ": "ears_kernels_silks_husks",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_aspergillus_ear_rot_symptom_3",
+          "description": "Some infected kernels may have limited visible mould; absence of obvious green spores does not rule out aflatoxin contamination.",
+          "organ": "ears_kernels_silks_husks",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Penicillium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Penicillium usually produces blue-green or grey-green tufts on individual kernels; Aspergillus flavus commonly produces olive/army-green or yellow-green powdery spores."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Diplodia ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia develops dense white/grey mycelium, often from the ear base, and black pycnidia; Aspergillus has powdery green spores."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Gibberella ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gibberella typically develops pink/red cottony mould beginning at the ear tip; Aspergillus is olive/green and powdery."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "condition": "Fusarium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium often shows white/pink mould and starburst pericarp streaks, commonly on scattered kernels; Aspergillus is typically green and powdery."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Hot conditions and drought/water stress around tasseling and grain fill favour Aspergillus ear rot in susceptible systems.",
+          "Ear wounds from insects, birds or mechanical damage provide infection sites; open or poorly covering husks can increase exposure."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References are international and do not establish current Nigerian state-level prevalence or local pathogen population structure.",
+          "Local hybrid response, species/strain composition, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soil and crop-residue survival",
+          "conditions": "Aspergillus can persist as spores, mycelium or sclerotia in soil and crop residues.",
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        },
+        {
+          "route": "Airborne and insect-assisted dispersal",
+          "conditions": "Spores move through air and may be carried to ears by insects; infection can occur through silks and wounds.",
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Green powdery mould suggests Aspergillus but does not establish A. flavus species identity or aflatoxin level. Some strains do not produce aflatoxin, while contamination may occur without conspicuous mould."
+        ],
+        "field_methods": [
+          "Photograph full-ear distribution and close-ups of powdery green colonies; record ear-tip exposure and insect damage.",
+          "Sample kernels from multiple ears and field zones using a representative grain-sampling plan.",
+          "Keep suspected lots segregated and arrange aflatoxin analysis; do not use visual colour as a toxin test."
+        ],
+        "laboratory_methods": [
+          "Microscopy/culture and molecular identification for A. flavus species complex when pathogen confirmation is required.",
+          "Validated laboratory aflatoxin analysis on representative grain samples; use accredited methods and sampling protocols."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "whole_ear_or_affected_organ",
+          "symptom_distribution_macro",
+          "individual_lesion_or_kernel_macro_with_scale",
+          "lower_and_upper_surface_if_leaf_or_sheath"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather around silking or symptom onset if known",
+          "insect/bird/mechanical injury history if relevant"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture distribution before close-ups",
+          "do not infer mycotoxin concentration from visual symptoms"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented ear-rot response and suitable husk coverage where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Reduce drought stress where irrigation is available and agronomically justified; minimise ear injury through integrated pest management.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "postharvest_safety",
+          "recommendation": "Dry grain promptly and store under conditions that prevent mould growth; test for aflatoxin before food/feed use when risk is suspected.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout drought-stressed and insect-damaged fields; segregate suspect lots and do not blend to dilute contamination.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "ncsu_corn_ear_rots_mycotoxins_2023",
+            "uaex_corn_diseases_nematodes_2014",
+            "ufifas_corn_ear_rot_2025"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ncsu_corn_ear_rots_mycotoxins_2023",
+          "title": "Corn Ear Rots: Managing Mold and Mycotoxins",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/corn-ear-rots",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Aspergillus flavus ear rot army-green powdery spores and aflatoxin risk; compares major ear rot syndromes."
+        },
+        {
+          "source_id": "uaex_corn_diseases_nematodes_2014",
+          "title": "Corn Diseases and Nematodes, Chapter 7",
+          "publisher": "University of Arkansas Division of Agriculture Cooperative Extension",
+          "url": "https://www.uaex.uada.edu/publications/pdf/mp437/chapter7corn.pdf",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2014-01-01",
+          "claim_scope": "Supports yellowish-green A. flavus spores near ear tip, sclerotia/residue survival, wind/insect spread, kernel entry and drought/heat risk."
+        },
+        {
+          "source_id": "ufifas_corn_ear_rot_2025",
+          "title": "Corn Ear Rot Identification and Management",
+          "publisher": "University of Florida IFAS Extension",
+          "url": "https://blogs.ifas.ufl.edu/alachuaco/2025/07/07/uf-ifas-corn-ear-rot-identification-and-management/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2025-07-07",
+          "claim_scope": "Supports Aspergillus species group, olive/yellow-green powdery spores and ear-tip or wound-associated infection."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis remains disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Visible mould cannot establish mycotoxin concentration or food/feed safety.",
+          "A. flavus complex is not distinguishable from all other Aspergillus species by field appearance; aflatoxin production is strain- and environment-dependent."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_rhizoctonia_banded_leaf_sheath_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Banded leaf and sheath blight",
+        "scientific_name": "Rhizoctonia solani species complex (maize-associated AG1-IA; forma specialis sasakii used in some literature)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Rhizoctonia solani species complex (maize-associated AG1-IA; forma specialis sasakii used in some literature)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaf_sheaths",
+        "leaves",
+        "stalk",
+        "husks",
+        "ears",
+        "cobs"
+      ],
+      "growth_stages": [
+        "early_vegetative",
+        "vegetative",
+        "pre_tasseling",
+        "tasseling",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_rhizoctonia_banded_leaf_sheath_blight_symptom_1",
+          "description": "Initial symptoms commonly develop on lower leaf sheaths near the soil surface as water-soaked, straw-coloured to tan lesions with irregular margins and alternating dark-brown bands or concentric zonation.",
+          "organ": "leaf_sheaths_leaves_stalk_husks_ears_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "symptom_id": "maize_rhizoctonia_banded_leaf_sheath_blight_symptom_2",
+          "description": "Lesions enlarge and coalesce, then move upward from lower sheaths onto leaves, stalk and sometimes husks or ears. Under humid conditions, light-brown cottony mycelium may develop on affected tissues.",
+          "organ": "leaf_sheaths_leaves_stalk_husks_ears_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "symptom_id": "maize_rhizoctonia_banded_leaf_sheath_blight_symptom_3",
+          "description": "Small, round, dark-brown to black sclerotia may form on sheath, leaf or ear surfaces; severe disease can cause extensive sheath/leaf blight and ear deterioration.",
+          "organ": "leaf_sheaths_leaves_stalk_husks_ears_cobs",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot forms small discrete circular leaf lesions with a dark ring and yellow halo; banded blight begins as larger water-soaked banded lesions on lower sheaths and can form sclerotia."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Anthracnose leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Anthracnose leaf lesions are typically oval/elongate and may show acervuli/setae; banded blight has sheath-origin lesions with cottony mycelium and sclerotia."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Southern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Southern leaf blight is primarily a foliar lesion disease with tan oval/rectangular lesions; banded blight shows sheath bands and upward spread."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Abiotic sheath injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Chemical or physical injury may cause sheath necrosis but does not produce characteristic Rhizoctonia mycelium and sclerotia."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "High relative humidity, warm temperatures and dense canopy favour disease development.",
+          "Crop residue, soil inoculum and susceptible hybrids contribute to disease pressure; disease can be more severe under humid tropical/subtropical conditions."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References are international and do not establish current Nigerian state-level prevalence or local pathogen population structure.",
+          "Local hybrid response, species/strain composition, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soil and residue-borne sclerotia",
+          "conditions": "Sclerotia and mycelium persist in soil and crop debris and provide primary inoculum.",
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "route": "Plant-to-plant contact and mycelial spread",
+          "conditions": "Mycelium can spread across contacting sheaths and plant tissues under warm, humid conditions; movement of infested residue/soil may disseminate inoculum.",
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Banded sheath lesions and sclerotia are suggestive but Rhizoctonia species complexes contain multiple anastomosis groups; host and pathogen group should not be over-assigned from symptoms."
+        ],
+        "field_methods": [
+          "Inspect the first and second leaf sheaths above ground and follow lesion progression upward.",
+          "Photograph banding, water-soaked margins, cottony mycelium and individual sclerotia with a scale.",
+          "Record canopy density, humidity/rainfall and whether ear/husk tissues are affected."
+        ],
+        "laboratory_methods": [
+          "Microscopy of hyphae and sclerotia; isolate the pathogen from lesion margins.",
+          "Anastomosis-group characterization or validated molecular methods to confirm the maize-associated Rhizoctonia group; species-complex identification alone may be insufficient."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "whole_ear_or_affected_organ",
+          "symptom_distribution_macro",
+          "individual_lesion_or_kernel_macro_with_scale",
+          "lower_and_upper_surface_if_leaf_or_sheath"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather around silking or symptom onset if known",
+          "insect/bird/mechanical injury history if relevant"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture distribution before close-ups",
+          "do not infer mycotoxin concentration from visual symptoms"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally evaluated hybrids with documented BLSB response where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use locally appropriate crop rotation, residue and canopy management; avoid excessive plant density where agronomically feasible.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower sheaths before flowering and monitor upward spread under humid conditions.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "sanitation",
+          "recommendation": "Avoid moving infested soil or crop debris between fields on machinery; clean equipment where practical.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "iimr_maize_diseases_management_2023",
+            "plantix_banded_leaf_sheath_blight",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "iimr_maize_diseases_management_2023",
+          "title": "Maize Diseases and Their Management",
+          "publisher": "ICAR-Indian Institute of Maize Research",
+          "url": "https://iimr.res.in/public/storage/publications/bulletins/maize-diseases-and-their-management.pdf",
+          "source_type": "government_research_institute",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Banded leaf and sheath blight pathogen reported as Rhizoctonia solani f. sp. sasakii, basal sheath water-soaked straw lesions with dark bands, upward spread, sclerotia and humid warm conditions."
+        },
+        {
+          "source_id": "plantix_banded_leaf_sheath_blight",
+          "title": "Banded Leaf and Sheath Blight",
+          "publisher": "Plantix Library",
+          "url": "https://www.plantix.net/en/library/plant-diseases/100283/banded-leaf-and-sheath-blight/",
+          "source_type": "diagnostic_reference",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports concentric discoloured bands/rings, light-brown cottony mycelium and small dark sclerotia on maize leaves and sheaths."
+        },
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition",
+          "publisher": "American Phytopathological Society",
+          "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Confirms Rhizoctonia banded leaf and sheath blight is a distinct maize disease entry; catalogue-level support only, not detailed symptom claims."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis remains disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Visible mould cannot establish mycotoxin concentration or food/feed safety.",
+          "ICAR-IIMR source reports R. solani f. sp. sasakii; current classification and AG assignment should be independently checked before treating that designation as definitive."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_head_smut",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Head smut",
+        "scientific_name": "Sporisorium reilianum (syn. Sphacelotheca reiliana)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Sporisorium reilianum (syn. Sphacelotheca reiliana)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "tassels",
+        "ears",
+        "inflorescences",
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_head_smut_symptom_1",
+          "description": "Systemically infected plants may produce tassels or ears in which normal floral tissues are replaced by a large sorus containing dark brown to black powdery teliospores; the sorus may be covered initially by a thin membrane that ruptures.",
+          "organ": "tassels_ears_inflorescences_leaves",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "symptom_id": "maize_head_smut_symptom_2",
+          "description": "Infected ears may be malformed, elongated or tear-drop shaped, with kernels and much of the normal cob replaced by a black spore mass and fibrous vascular remnants.",
+          "organ": "tassels_ears_inflorescences_leaves",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "symptom_id": "maize_head_smut_symptom_3",
+          "description": "Plants may be stunted or show abnormal tillering/branching; symptoms are generally expressed at flowering even though infection occurs much earlier in plant development.",
+          "organ": "tassels_ears_inflorescences_leaves",
+          "specificity": "supportive",
+          "progression": "Document organ, growth stage and symptom distribution; visual findings are supportive and require confirmation where consequences are material.",
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Common smut",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Common smut produces discrete tumour-like galls on multiple above-ground organs that rupture into black spores; head smut systemically replaces tassel and/or ear floral structures."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Crazy top",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Crazy top may produce excessive leafy proliferation and malformed tassels but is caused by Sclerophthora macrospora and does not produce the same Sporisorium sorus."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Ergot or other floral disorders",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Ergot produces honeydew and sclerotia in place of individual kernels; head smut replaces major inflorescence structures with a dark spore mass."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Herbicide injury or genetic tassel abnormality",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Abiotic or genetic abnormalities may distort tassels but do not produce a teliospore-filled sorus."
+          ],
+          "tests": [
+            "Compare disease onset location, mould/spore colour, fungal structures and affected organs; obtain laboratory confirmation when signs overlap."
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The pathogen survives in soil for multiple years; infection occurs early in plant development and disease expression becomes apparent at flowering.",
+          "Soil temperature and moisture influence infection; maize and sorghum host specialisation/strain differences require care in interpreting host range."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References are international and do not establish current Nigerian state-level prevalence or local pathogen population structure.",
+          "Local hybrid response, species/strain composition, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soil-borne teliospores",
+          "conditions": "Teliospores persist in soil for several years and germinate to infect young maize tissues.",
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "route": "Seed-surface carriage and contaminated soil",
+          "conditions": "The pathogen is not generally internally seedborne in the cited regional reference, but spores may be carried on seed surfaces and contaminated soil/equipment.",
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms appear late although infection is early; a field photograph at flowering cannot establish the infection date. Different smut fungi and floral abnormalities must be differentiated."
+        ],
+        "field_methods": [
+          "Photograph the entire plant, tassel and ear; capture the sorus before it ruptures where possible.",
+          "Record whether both tassel and ear are affected and whether normal cob/kernels are absent.",
+          "Avoid handling or dispersing mature spore masses; collect samples following plant-health laboratory guidance."
+        ],
+        "laboratory_methods": [
+          "Microscopy of teliospores and germination structures.",
+          "Culture/germination or validated molecular identification of S. reilianum; confirm against common smut and other smut fungi."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "whole_ear_or_affected_organ",
+          "symptom_distribution_macro",
+          "individual_lesion_or_kernel_macro_with_scale",
+          "lower_and_upper_surface_if_leaf_or_sheath"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather around silking or symptom onset if known",
+          "insect/bird/mechanical injury history if relevant"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture distribution before close-ups",
+          "do not infer mycotoxin concentration from visual symptoms"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally evaluated resistant hybrids where head smut is confirmed and resistance data exist.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "sanitation",
+          "recommendation": "Prevent movement of infested soil, crop debris and contaminated seed lots between fields.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Inspect tassels and ears at flowering in fields with a prior history; map affected patches for follow-up.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "diagnostic",
+          "recommendation": "Submit representative samples to a plant pathology laboratory before making seed or quarantine decisions.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "pnw_head_smut_corn_2026",
+            "tamu_corn_plant_disease_handbook",
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "pnw_head_smut_corn_2026",
+          "title": "Corn (Zea mays)-Head Smut",
+          "publisher": "Pacific Northwest Plant Disease Management Handbook",
+          "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-head-smut",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2026-03-01",
+          "claim_scope": "Supports Sporisorium reilianum identity, soil survival for multiple years, systemic infection and seed-surface carriage."
+        },
+        {
+          "source_id": "tamu_corn_plant_disease_handbook",
+          "title": "Corn",
+          "publisher": "Texas A&M AgriLife Extension Plant Disease Handbook",
+          "url": "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports head smut attack on tassels and ears, black spore masses, malformed ears lacking normal cob/kernels."
+        },
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition",
+          "publisher": "American Phytopathological Society",
+          "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Confirms head smut is a distinct maize disease chapter; catalogue-level support only."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis remains disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Visible mould cannot establish mycotoxin concentration or food/feed safety.",
+          "PNW handbook reports soil survival and surface seed carriage in its regional context; Nigerian seed pathway and prevalence need local verification."
+        ]
+      }
     }
   ],
   "governance": {
@@ -4680,7 +6176,8 @@
     "limitations": [
       "Additional five source-checked maize foliar disease records added on 2026-12-30; all remain research seeds pending independent expert review and field validation.",
       "Five additional maize disease records added on 2026-12-30; research seeds only. Downy mildew is deliberately recorded at unresolved Peronosclerospora-complex level pending species confirmation.",
-      "Five further maize records added 2026-12-30: anthracnose stalk rot, Fusarium stalk rot, Gibberella stalk rot, Diplodia stalk rot and Fusarium ear rot. These are research seeds; mycotoxin safety requires analytical testing."
+      "Five further maize records added 2026-12-30: anthracnose stalk rot, Fusarium stalk rot, Gibberella stalk rot, Diplodia stalk rot and Fusarium ear rot. These are research seeds; mycotoxin safety requires analytical testing.",
+      "Five additional maize disease records added 2026-12-30: Gibberella ear rot, Diplodia ear rot, Aspergillus ear rot, Rhizoctonia banded leaf and sheath blight, and head smut. Research seeds only; food/feed safety requires analytical mycotoxin testing."
     ]
   },
   "sources": [
@@ -4973,6 +6470,136 @@
       "retrieved_on": "2026-12-30",
       "publication_date": null,
       "claim_scope": "Supports field context and comparative occurrence conditions for common maize ear rots and stalk rots."
+    },
+    {
+      "source_id": "manitoba_gibberella_ear_rot",
+      "title": "Corn Diseases and Disorders: Gibberella Ear Rot",
+      "publisher": "Manitoba Agriculture",
+      "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-diseases-and-disorders.html",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Fusarium graminearum/Gibberella zeae association, tip-to-base pink-red mould, tight husks, residue survival and cool wet conditions after silking."
+    },
+    {
+      "source_id": "sdsu_gibberella_fusarium_ear_rots_2022",
+      "title": "Gibberella and Fusarium Ear Rots Developing in Corn",
+      "publisher": "South Dakota State University Extension",
+      "url": "https://extension.sdstate.edu/gibberella-and-fusarium-ear-rots-developing-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2022-02-10",
+      "claim_scope": "Supports visual differences between Gibberella and Fusarium ear rots, symptoms, inoculum survival and spread."
+    },
+    {
+      "source_id": "psu_corn_ear_rots_mycotoxins_2025",
+      "title": "Corn Ear Rots and Mycotoxins",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/corn-ear-rots-and-mycotoxins",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Gibberella pathogen identity, pink-red ear-tip mould, DON and zearalenone risk and need for testing."
+    },
+    {
+      "source_id": "cpn_overview_ear_rots_2024",
+      "title": "An Overview of Ear Rots",
+      "publisher": "Crop Protection Network",
+      "url": "https://cropprotectionnetwork.org/publications/an-overview-of-ear-rots",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Stenocarpella maydis and S. macrospora, base-up dense white mould, pycnidia, residue survival, infection route and disease-favouring conditions."
+    },
+    {
+      "source_id": "sdsu_corn_diseases_management_2019",
+      "title": "Corn Diseases in South Dakota and Their Management",
+      "publisher": "South Dakota State University Extension",
+      "url": "https://extension.sdstate.edu/sites/default/files/2019-09/S-0003-47-Corn.pdf",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2019-01-01",
+      "claim_scope": "Supports Diplodia ear rot bleached husks, base-of-cob origin, white mycelium, gray-brown kernels and management principles."
+    },
+    {
+      "source_id": "ufifas_corn_ear_rot_2025",
+      "title": "Corn Ear Rot Identification and Management",
+      "publisher": "University of Florida IFAS Extension",
+      "url": "https://blogs.ifas.ufl.edu/alachuaco/2025/07/07/uf-ifas-corn-ear-rot-identification-and-management/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2025-07-07",
+      "claim_scope": "Supports Diplodia white mat from ear base, pycnidia and Aspergillus olive/yellow-green spores and ear-tip/wound infection."
+    },
+    {
+      "source_id": "ncsu_corn_ear_rots_mycotoxins_2023",
+      "title": "Corn Ear Rots: Managing Mold and Mycotoxins",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/corn-ear-rots",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Aspergillus flavus ear rot army-green powdery spores and aflatoxin risk; compares major ear rot syndromes."
+    },
+    {
+      "source_id": "uaex_corn_diseases_nematodes_2014",
+      "title": "Corn Diseases and Nematodes, Chapter 7",
+      "publisher": "University of Arkansas Division of Agriculture Cooperative Extension",
+      "url": "https://www.uaex.uada.edu/publications/pdf/mp437/chapter7corn.pdf",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2014-01-01",
+      "claim_scope": "Supports yellowish-green A. flavus spores near ear tip, sclerotia/residue survival, wind/insect spread, kernel entry and drought/heat risk."
+    },
+    {
+      "source_id": "iimr_maize_diseases_management_2023",
+      "title": "Maize Diseases and Their Management",
+      "publisher": "ICAR-Indian Institute of Maize Research",
+      "url": "https://iimr.res.in/public/storage/publications/bulletins/maize-diseases-and-their-management.pdf",
+      "source_type": "government_research_institute",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Banded leaf and sheath blight pathogen reported as Rhizoctonia solani f. sp. sasakii, basal sheath water-soaked straw lesions with dark bands, upward spread, sclerotia and humid warm conditions."
+    },
+    {
+      "source_id": "plantix_banded_leaf_sheath_blight",
+      "title": "Banded Leaf and Sheath Blight",
+      "publisher": "Plantix Library",
+      "url": "https://www.plantix.net/en/library/plant-diseases/100283/banded-leaf-and-sheath-blight/",
+      "source_type": "diagnostic_reference",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports concentric discoloured bands/rings, light-brown cottony mycelium and small dark sclerotia on maize leaves and sheaths."
+    },
+    {
+      "source_id": "aps_compendium_corn_4e",
+      "title": "Compendium of Corn Diseases, Fourth Edition",
+      "publisher": "American Phytopathological Society",
+      "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Confirms Rhizoctonia banded leaf and sheath blight is a distinct maize disease entry; catalogue-level support only, not detailed symptom claims."
+    },
+    {
+      "source_id": "pnw_head_smut_corn_2026",
+      "title": "Corn (Zea mays)-Head Smut",
+      "publisher": "Pacific Northwest Plant Disease Management Handbook",
+      "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-head-smut",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2026-03-01",
+      "claim_scope": "Supports Sporisorium reilianum identity, soil survival for multiple years, systemic infection and seed-surface carriage."
+    },
+    {
+      "source_id": "tamu_corn_plant_disease_handbook",
+      "title": "Corn",
+      "publisher": "Texas A&M AgriLife Extension Plant Disease Handbook",
+      "url": "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports head smut attack on tassels and ears, black spore masses, malformed ears lacking normal cob/kernels."
     }
   ]
 }
