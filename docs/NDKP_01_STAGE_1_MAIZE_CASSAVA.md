@@ -263,3 +263,14 @@ The 2025 Makurdi nematode field experiment was inspected in full: 24 plots, eigh
 Ahonsi's 1995 false-smut thesis is located, but the PDF text extraction available in this review exposes only title page and abstract, not the requested experimental tables. Babatola's 1984 national nematode paper remains abstract-only. Alkali's 2012 RYMV thesis reports molecular strain labels S1/S2/SX, but isolate accession numbers and methods still require full thesis table extraction. A separate 2013 Xoo molecular typing panel may overlap with the 2007/2009 collection and has not been reconciled.
 
 Detailed findings and evidence limits are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. No current national prevalence, complete isolate inventory, expert approval, or diagnostic performance claim is established. Rice Priority 1 remains open.
+
+
+## Rice Priority 1F — isolate provenance and retraction screening (30 December 2026)
+
+Rice inventory advanced to version 0.8.0 with 41 source records and 25 candidate entries. A 2019 Ohio State dissertation provides four additional Nigerian rice-blast isolates with source metadata: NG-0176 (Ibadan, 2009, IRBLKP-K60), NG-0092 (Ikenne, 2009, IRBLI-F5), NG-0102 (Ibadan, 2010, RBLTA2-PI) and NG-0199 (Ibadan, 2009, cultivar not determined). These are kept separate from the four Nigeria-origin PRJEB27419 genome BioSamples; no crosswalk is established.
+
+The 2009 Onasanya et al. Xoo paper's full text confirms individual Nigerian isolate cluster assignments: XNG-13/14/15 = Pta3, XNG-12 = Ptb1, XNG-16 = Ptb2. The five isolates were part of a 50-isolate, seven-country screenhouse study at WARDA/Cotonou in 2007. Pta/Ptb are study-specific virulence clusters, not genomic lineages or present-day prevalence estimates. A separate 2013 Xoo molecular-identification article is retraction-indexed and is explicitly excluded from GAIA evidence and training labels.
+
+The 2012 Alkali RYMV thesis file is confirmed in the ABU repository, but sequence accessions and methods were not extracted in this pass. Ahonsi's full thesis tables and Babatola's 1984 full paper remain outstanding.
+
+Detailed evidence and limitations are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Rice Priority 1 remains open.
