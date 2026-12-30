@@ -193,11 +193,10 @@ Every published record is immutable by version. Corrections create a new version
 
 ## 12. Initial knowledge programme
 
-Start with a deliberately bounded Nigerian crop set:
-- maize;
-- cassava;
-- rice;
-- tomato.
+Start with a deliberately bounded Nigerian crop set, delivered in stages:
+- Stage 1: maize and cassava;
+- Stage 2: rice and tomato;
+- Stage 3: pepper and soybean.
 
 For each crop, build a disease inventory and a differential set covering nutrient and abiotic stress. Do not claim complete coverage until an agronomist or plant pathologist has reviewed the inventory against authoritative regional references.
 
