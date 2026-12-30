@@ -1287,7 +1287,7 @@
       "taxonomy": {
         "pathogen_group": "unknown",
         "pathogen_name": null,
-        "pathogen_name_status": "not_applicable"
+        "pathogen_name_status": "not_established"
       },
       "hosts": [
         {
@@ -4405,7 +4405,7 @@
       "taxonomy": {
         "pathogen_group": "unknown",
         "pathogen_name": null,
-        "pathogen_name_status": "not_applicable"
+        "pathogen_name_status": "not_established"
       },
       "hosts": [
         {
