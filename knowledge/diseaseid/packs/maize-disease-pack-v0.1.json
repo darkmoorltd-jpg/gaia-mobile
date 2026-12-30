@@ -1834,6 +1834,1400 @@
           "Chemical control products and rates are intentionally omitted pending current Nigerian registration and label verification."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_eyespot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Eyespot",
+        "scientific_name": "Aureobasidium zeae (syn. Kabatiella zeae)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Aureobasidium zeae",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths",
+        "husks"
+      ],
+      "growth_stages": [
+        "early_vegetative",
+        "vegetative",
+        "tasseling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_eyespot_symptom_1",
+          "description": "Initial lesions are small, circular, water-soaked or pale spots, often around 1.5–3 mm across, with a yellow chlorotic halo. As they mature, each spot develops a tan or pale centre surrounded by a distinct reddish-brown to purple ring and a narrow yellow halo, producing an eye-like appearance.",
+          "organ": "leaves_leaf_sheaths_husks",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        },
+        {
+          "symptom_id": "maize_eyespot_symptom_2",
+          "description": "Lesions may occur scattered or in patches on leaves and can coalesce into larger necrotic areas; leaf sheaths and husks may also be affected. Early lesions can resemble physiological or genetic leaf spots.",
+          "organ": "leaves_leaf_sheaths_husks",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gray leaf spot develops longer, rectangular lesions with straight parallel sides bounded by veins; eyespot lesions remain small and round with a dark ring and halo."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        },
+        {
+          "condition": "Curvularia leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Curvularia leaf spot can also produce small circular spots; inspect the characteristic eyespot ring/halo and use microscopy if uncertain."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        },
+        {
+          "condition": "Common or southern rust",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rust lesions become raised, powdery pustules; eyespot lesions are flat and do not release rust-coloured spores."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        },
+        {
+          "condition": "Abiotic/genetic leaf spotting",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Physiological spots may resemble eyespot but lack consistent fungal lesion development; assess cultivar pattern, field distribution and laboratory evidence."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Cool, humid weather and prolonged leaf wetness favour infection.",
+          "Continuous maize, infected surface residue, conservation/no-till systems and susceptible hybrids can increase risk."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited extension and diagnostic sources are international and do not establish current prevalence in any Nigerian state.",
+          "Local species/race composition, cultivar response and seasonal risk require Nigerian surveillance and expert verification."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne inoculum",
+          "conditions": "The fungus survives on infected maize residue; spores can be moved from residue to lower leaves by rain splash and to upper leaves by wind.",
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        },
+        {
+          "route": "Leaf-wetness-dependent infection",
+          "conditions": "Prolonged dew or rainfall provides the wetness needed for infection and lesion development.",
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "The eye-like lesion is suggestive, not pathognomonic; early lesions may be confused with physiological spotting and other small leaf spots."
+        ],
+        "field_methods": [
+          "Inspect lower leaves first and photograph individual spots with a scale; include both leaf surfaces.",
+          "Record whether lesions are round with concentric dark ring/halo and whether the leaf surface is flat rather than pustulate."
+        ],
+        "laboratory_methods": [
+          "Microscopy of fungal structures from lesions by a plant pathology laboratory.",
+          "Validated molecular identification if morphology is atypical or species confirmation is required."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface",
+          "lower_leaf_surface",
+          "lesion_macro_with_scale",
+          "affected_non_leaf_organ_if_present"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position/canopy level",
+          "field location and capture date",
+          "recent rainfall, humidity or leaf-wetness context if known",
+          "cultivar/seed source if known"
+        ],
+        "quality_gates": [
+          "sharp focus and visible lesion margins",
+          "neutral daylight without colour filters",
+          "include healthy tissue adjacent to symptoms",
+          "do not infer pathogen species solely from symptom colour"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Prefer locally adapted hybrids with documented eyespot resistance where such evaluations exist.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and residue management where agronomically appropriate; account for soil-conservation trade-offs.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower canopy under cool, wet conditions and record incidence before lesions coalesce.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_eyespot_corn_2018",
+            "sdsu_eyespot_corn_2022",
+            "ncsu_gray_leaf_spot_differentials"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "umn_eyespot_corn_2018",
+          "title": "Eyespot on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/eyespot-on-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Pathogen identity (Aureobasidium zeae; synonym Kabatiella zeae), lesion morphology, crop residue survival, weather and management."
+        },
+        {
+          "source_id": "sdsu_eyespot_corn_2022",
+          "title": "Southern Rust, Bacterial Leaf Streak, and Eyespot Are Developing in Corn",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/southern-rust-bacterial-leaf-streak-and-eyespot-are-developing-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports eyespot lesion progression, residue-borne inoculum, leaf wetness and spore dispersal."
+        },
+        {
+          "source_id": "ncsu_gray_leaf_spot_differentials",
+          "title": "Gray Leaf Spot in Corn",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/gray-leaf-spot-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports differential morphology between eyespot, Curvularia leaf spot, gray leaf spot, northern and southern corn leaf blights."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical product, active ingredient or application rate is recommended without current Nigerian registration and label verification.",
+          "Taxonomic synonymy is reported differently across older and newer literature; confirm current accepted nomenclature with a mycologist."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_southern_corn_leaf_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Southern corn leaf blight",
+        "scientific_name": "Bipolaris maydis (teleomorph Cochliobolus heterostrophus)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Bipolaris maydis",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths",
+        "stalk",
+        "husks",
+        "ears",
+        "cobs"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_southern_corn_leaf_blight_symptom_1",
+          "description": "Early leaf lesions are small, tan, oval or diamond-shaped spots that elongate into tan to light-brown rectangular or elliptical lesions, often with reddish-brown margins; many lesions are bounded by leaf veins and may merge to blight large leaf areas.",
+          "organ": "leaves_leaf_sheaths_stalk_husks_ears_cobs",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        },
+        {
+          "symptom_id": "maize_southern_corn_leaf_blight_symptom_2",
+          "description": "Race-associated symptoms differ: race O primarily causes leaf lesions; historical race T can affect leaves, sheaths, stalks, husks and ears, with elongated lesions and dark, felt-like ear mould. Do not infer race from a leaf photograph alone.",
+          "organ": "leaves_leaf_sheaths_stalk_husks_ears_cobs",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Northern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Northern leaf blight produces larger cigar-shaped lesions that commonly cross veins; southern leaf blight lesions are generally smaller, tan and more regularly bounded."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        },
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gray leaf spot has narrow, straight-sided rectangular lesions with parallel edges and often a yellow halo; southern leaf blight lesions are more oval/elliptical and commonly have darker reddish-brown margins."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        },
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot produces small circular lesions with a dark ring and yellow halo rather than elongate tan lesions."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        },
+        {
+          "condition": "Abiotic scorch",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess spray, drought, heat and nutrient patterns; abiotic injury may follow field gradients and lacks fungal conidia in lesions."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm to hot temperatures and humid, wet weather favour disease development.",
+          "Infected maize residue and susceptible cultivars increase local inoculum and disease risk; pathogen race and host cytoplasm can materially affect severity."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited extension and diagnostic sources are international and do not establish current prevalence in any Nigerian state.",
+          "Local species/race composition, cultivar response and seasonal risk require Nigerian surveillance and expert verification."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue and seed-associated survival",
+          "conditions": "The pathogen can survive on infected crop residue; some race-associated lineages have seed transmission significance.",
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        },
+        {
+          "route": "Wind and rain-splash dispersal",
+          "conditions": "Conidia move between plants and fields through air currents and splashing rain or irrigation water.",
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Leaf symptoms overlap with other foliar blights; race identity and ear/stalk involvement cannot be established from leaf images alone."
+        ],
+        "field_methods": [
+          "Capture lesion size and geometry, margins and whether lesions stop at veins; include a whole-leaf view.",
+          "Inspect sheath, stalk and husk/ear if unusual symptoms occur; record cultivar and seed source."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of conidia and conidiophores from active lesions.",
+          "Molecular/race typing by a qualified laboratory where race identity has epidemiological or breeding significance."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface",
+          "lower_leaf_surface",
+          "lesion_macro_with_scale",
+          "affected_non_leaf_organ_if_present"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position/canopy level",
+          "field location and capture date",
+          "recent rainfall, humidity or leaf-wetness context if known",
+          "cultivar/seed source if known"
+        ],
+        "quality_gates": [
+          "sharp focus and visible lesion margins",
+          "neutral daylight without colour filters",
+          "include healthy tissue adjacent to symptoms",
+          "do not infer pathogen species solely from symptom colour"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented resistance; historical race-specific resistance should not be assumed to protect against all pathogen races.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and residue management as appropriate to the production system; use quality-assured seed.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout during warm wet periods and assess lesion severity and affected plant organs before considering interventions.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "cpn_southern_corn_leaf_blight_2018",
+            "uf_ifas_foliar_diseases_sweet_corn_2026",
+            "ncsu_corn_leaf_spot_key_2025"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cpn_southern_corn_leaf_blight_2018",
+          "title": "Southern Corn Leaf Blight of Corn",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/encyclopedia/southern-corn-leaf-blight-of-corn",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2018-01-01",
+          "claim_scope": "Supports Bipolaris maydis identity, race-associated symptom differences across organs, residue and seed survival, dispersal and management."
+        },
+        {
+          "source_id": "uf_ifas_foliar_diseases_sweet_corn_2026",
+          "title": "Identification and Management of Foliar Diseases Associated with Sweet Corn in Florida",
+          "publisher": "University of Florida IFAS Extension",
+          "url": "https://ask.ifas.ufl.edu/publication/PP391",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports early and mature southern corn leaf blight lesion shape, vein boundaries, size and favourable environmental conditions."
+        },
+        {
+          "source_id": "ncsu_corn_leaf_spot_key_2025",
+          "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+          "publisher": "NC State Extension",
+          "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports field differential key separating southern corn leaf blight from northern leaf blight, gray leaf spot and rust."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical product, active ingredient or application rate is recommended without current Nigerian registration and label verification.",
+          "The record does not establish which B. maydis races are present in Nigeria or their current distribution."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_anthracnose_leaf_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Anthracnose leaf blight",
+        "scientific_name": "Colletotrichum graminicola (syn. Glomerella graminicola)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Colletotrichum graminicola",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "early_vegetative",
+        "late_vegetative",
+        "tasseling",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_anthracnose_leaf_blight_symptom_1",
+          "description": "Early lesions begin as small oval to elongated, water-soaked or translucent spots, commonly on lower leaves. They enlarge and develop tan to brown centres with reddish-brown, red or yellow-orange margins; lesion size and shape vary with hybrid and environment.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        },
+        {
+          "symptom_id": "maize_anthracnose_leaf_blight_symptom_2",
+          "description": "Lesions can coalesce, causing large areas of leaf blight and premature leaf death. On dead or mature lesion tissue, dark acervuli may appear as small black specks; with magnification, black hair-like setae may protrude from the fruiting bodies.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Immature anthracnose lesions can resemble gray leaf spot; mature anthracnose lesions are often irregular with tan centres and reddish margins, while gray leaf spot is more consistently narrow, rectangular and vein-bounded."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        },
+        {
+          "condition": "Eyespot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot lesions are small, circular and show a distinct dark ring with a yellow halo; anthracnose lesions are usually larger and water-soaked/elongate before maturation."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        },
+        {
+          "condition": "Northern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Northern leaf blight lesions are characteristically long and cigar-shaped; anthracnose lesions are more variable and may show acervuli with setae."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        },
+        {
+          "condition": "Abiotic leaf injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Check field gradients, chemical application and stress history; laboratory examination for acervuli/setae can help resolve ambiguous lesions."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "High temperature combined with prolonged wet or humid weather favours leaf blight.",
+          "Infected maize debris is an important source of inoculum; hybrid susceptibility varies."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited extension and diagnostic sources are international and do not establish current prevalence in any Nigerian state.",
+          "Local species/race composition, cultivar response and seasonal risk require Nigerian surveillance and expert verification."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne survival",
+          "conditions": "The fungus survives in maize residue as mycelium and other survival structures.",
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        },
+        {
+          "route": "Rain-splash and wind dispersal",
+          "conditions": "Spores produced on infected residue and lesions are spread by splashing rain and wind to susceptible leaves.",
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Early lesions are not diagnostic and can be confused with gray leaf spot or eyespot; acervuli and setae provide useful supporting signs but laboratory confirmation may still be needed."
+        ],
+        "field_methods": [
+          "Photograph lower leaves early and upper leaves later; include close-ups of lesion centres with a hand lens or macro camera.",
+          "If dark specks are present, photograph them sharply and record whether black setae are visible at magnification."
+        ],
+        "laboratory_methods": [
+          "Microscopy for acervuli, conidia and characteristic setae by a plant pathology laboratory.",
+          "Culture and/or validated molecular identification of C. graminicola where species confirmation is required."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface",
+          "lower_leaf_surface",
+          "lesion_macro_with_scale",
+          "affected_non_leaf_organ_if_present"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position/canopy level",
+          "field location and capture date",
+          "recent rainfall, humidity or leaf-wetness context if known",
+          "cultivar/seed source if known"
+        ],
+        "quality_gates": [
+          "sharp focus and visible lesion margins",
+          "neutral daylight without colour filters",
+          "include healthy tissue adjacent to symptoms",
+          "do not infer pathogen species solely from symptom colour"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use hybrids with documented resistance to the leaf-blight phase; resistance to leaf blight should not be assumed to predict resistance to stalk rot.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Consider rotation and residue management within local soil-conservation constraints.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower leaves early and continue after tasseling; distinguish leaf blight from the separate stalk-rot and top-dieback phases.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_anthracnose_leaf_blight_corn_2018",
+            "unl_anthracnose_corn",
+            "uaex_corn_diseases_anthracnose"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "umn_anthracnose_leaf_blight_corn_2018",
+          "title": "Anthracnose leaf blight on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/anthracnose-leaf-blight-on-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2018-01-01",
+          "claim_scope": "Supports Colletotrichum graminicola identity, water-soaked lesions with tan centres and reddish-brown margins, progression, weather and residue dispersal."
+        },
+        {
+          "source_id": "unl_anthracnose_corn",
+          "title": "Anthracnose in Corn",
+          "publisher": "University of Nebraska-Lincoln CropWatch",
+          "url": "https://cropwatch.unl.edu/plant-disease/corn/anthracnose/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports pathogen structures including acervuli and setae, three disease phases, symptom overlap and residue survival."
+        },
+        {
+          "source_id": "uaex_corn_diseases_anthracnose",
+          "title": "Corn Diseases",
+          "publisher": "University of Arkansas Division of Agriculture Cooperative Extension",
+          "url": "https://uaex.uada.edu/farm-ranch/pest-management/plant-disease/corn.aspx",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports anthracnose lesion morphology, coalescence, acervuli, setae and lower-leaf early-season pattern."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical product, active ingredient or application rate is recommended without current Nigerian registration and label verification.",
+          "This record covers the foliar leaf-blight phase only; anthracnose stalk rot and top dieback are separate disease presentations and require separate records."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_common_smut",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Common smut (boil smut)",
+        "scientific_name": "Ustilago maydis",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Ustilago maydis",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ears",
+        "kernels",
+        "tassels",
+        "leaves",
+        "stalk",
+        "nodes"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_common_smut_symptom_1",
+          "description": "Characteristic tumour-like galls develop on above-ground maize tissues, especially ears, tassels, stalks, nodes and leaf midribs. Young galls are fleshy and covered by smooth white, grey-white or greenish-white tissue; they enlarge and later rupture or dry.",
+          "organ": "ears_kernels_tassels_leaves_stalk_nodes",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        },
+        {
+          "symptom_id": "maize_common_smut_symptom_2",
+          "description": "As galls mature, internal tissue is replaced by a dark olive-brown to black powdery mass of teliospores. Ear galls can become very large, while leaf and tassel galls are usually smaller; infection is local to the affected tissue rather than a systemic colonisation of the whole plant.",
+          "organ": "ears_kernels_tassels_leaves_stalk_nodes",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Head smut",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Head smut typically replaces the tassel and/or ear with a sorus containing dark spores and may show systemic floral transformation; common smut forms discrete tumour-like galls on multiple above-ground organs."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        },
+        {
+          "condition": "Insect gall or mechanical swelling",
+          "condition_type": "pest_damage",
+          "distinguishing_evidence": [
+            "Inspect the internal gall contents: mature common-smut galls contain dark powdery teliospores; insect injury may show feeding galleries, larvae or frass."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        },
+        {
+          "condition": "Physiological tumour or wound callus",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Wound callus lacks the characteristic progressive gall tissue and dark teliospore mass; microscopy confirms fungal spores."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Young, actively growing or wounded tissues are particularly susceptible.",
+          "Mechanical injury, insect feeding, hail or wind damage can create infection courts; moisture and temperature affect infection."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited extension and diagnostic sources are international and do not establish current prevalence in any Nigerian state.",
+          "Local species/race composition, cultivar response and seasonal risk require Nigerian surveillance and expert verification."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soil and residue-borne teliospores",
+          "conditions": "Teliospores survive in soil and crop debris and germinate to produce infectious sporidia.",
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        },
+        {
+          "route": "Airborne and splash dispersal",
+          "conditions": "Spores can be moved by wind, rain splash, insects and equipment; infection occurs locally where susceptible tissue is exposed.",
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "The gall is highly characteristic, but early swellings may be confused with other abnormal growths; confirmation is strengthened by observing dark teliospore masses and microscopic spore morphology."
+        ],
+        "field_methods": [
+          "Photograph the whole affected organ and an intact young gall; if a gall has naturally ruptured, photograph the powdery contents without deliberately dispersing spores.",
+          "Record which organ is affected and whether tissue injury preceded gall formation."
+        ],
+        "laboratory_methods": [
+          "Microscopy of teliospores and germination structures by a plant pathology laboratory.",
+          "Molecular confirmation if the gall is atypical or differentiation from other smut fungi is required."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface",
+          "lower_leaf_surface",
+          "lesion_macro_with_scale",
+          "affected_non_leaf_organ_if_present"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position/canopy level",
+          "field location and capture date",
+          "recent rainfall, humidity or leaf-wetness context if known",
+          "cultivar/seed source if known"
+        ],
+        "quality_gates": [
+          "sharp focus and visible lesion margins",
+          "neutral daylight without colour filters",
+          "include healthy tissue adjacent to symptoms",
+          "do not infer pathogen species solely from symptom colour"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Choose locally adapted hybrids with documented common-smut tolerance where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Minimise avoidable mechanical injury and maintain balanced fertility; avoid excessive nitrogen based solely on visual diagnosis.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout damaged plants and developing ears/tassels; document gall incidence by organ and growth stage.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "aps_common_smut_corn",
+            "ncsu_common_smut_corn",
+            "umn_common_smut_corn_2018"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_common_smut_corn",
+          "title": "Common smut of corn",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Ustilago maydis host range, gall morphology, teliospore masses, infection localities and susceptible meristematic tissues."
+        },
+        {
+          "source_id": "ncsu_common_smut_corn",
+          "title": "Common Smut on Corn",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/common-smut-on-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports gall colour and texture, plant parts affected, wound association, gall maturation, teliospores and transmission."
+        },
+        {
+          "source_id": "umn_common_smut_corn_2018",
+          "title": "Common smut on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/common-smut-on-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2018-01-01",
+          "claim_scope": "Supports galls on above-ground organs, young tissue susceptibility, environmental factors and management principles."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical product, active ingredient or application rate is recommended without current Nigerian registration and label verification.",
+          "Galls are visually distinctive, but early symptoms and species-level identification should be confirmed where disease reporting or seed decisions require it."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_downy_mildew_peronosclerospora_complex",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize downy mildew (Peronosclerospora-associated)",
+        "scientific_name": "Peronosclerospora spp. (including P. sorghi; species-level identity unresolved)",
+        "scientific_name_status": "unresolved",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "oomycete",
+        "pathogen_name": "Peronosclerospora spp.; maize-infecting species may include P. sorghi, P. philippinensis and other regional taxa",
+        "pathogen_name_status": "unresolved"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths",
+        "tassel",
+        "ears",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "early_vegetative",
+        "vegetative",
+        "tasseling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_downy_mildew_peronosclerospora_complex_symptom_1",
+          "description": "Systemic infection may produce pale yellow to white chlorotic stripes running lengthwise along leaves; early symptoms can begin near the leaf base or on the first true leaves and extend to later-formed leaves. The pattern may progress to extensive chlorosis, necrosis and stunting.",
+          "organ": "leaves_leaf_sheaths_tassel_ears_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "symptom_id": "maize_downy_mildew_peronosclerospora_complex_symptom_2",
+          "description": "Under humid conditions, a white to grey downy growth of sporangiophores and sporangia may appear, often more abundant on the lower leaf surface. Systemically affected plants may develop narrow, erect or dried-looking leaves, malformed tassels, poor pollen production, barren or aborted ears and severe stunting.",
+          "organ": "leaves_leaf_sheaths_tassel_ears_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record lesion stage, crop stage and distribution; visual findings are supportive and not definitive pathogen confirmation.",
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Nutrient deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "Nutrient deficiencies can cause chlorosis but do not produce downy sporulation on leaf surfaces; assess leaf-age pattern and confirm nutrient status with soil/tissue analysis."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Maize streak virus produces fine chlorotic streaks and does not produce downy oomycete growth; use virus testing and microscopy."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "condition": "Crazy top (Sclerophthora macrospora)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Crazy top is associated with excessive tillering and leafy replacement of floral structures; it is caused by a different downy mildew genus and requires pathogen identification."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "condition": "Herbicide or abiotic injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, spray history and symptom timing; abiotic injury does not produce pathogen sporulation and can mimic chlorotic striping."
+          ],
+          "tests": [
+            "Compare lesion geometry, margins, surface texture, plant part and within-field distribution; submit tissue for laboratory diagnosis when the pattern is atypical or consequential."
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "High humidity and free water on leaf surfaces favour sporulation and infection.",
+          "Young plants are particularly vulnerable to systemic disease; different Peronosclerospora species have distinct host ranges, epidemiology and survival biology."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited extension and diagnostic sources are international and do not establish current prevalence in any Nigerian state.",
+          "Local species/race composition, cultivar response and seasonal risk require Nigerian surveillance and expert verification."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Airborne sporangia/conidia",
+          "conditions": "Sporangia produced on infected leaves can disperse to susceptible plants under humid conditions.",
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "route": "Oospore or soil-associated survival (species-dependent)",
+          "conditions": "Some maize downy mildew species produce durable oospores in plant tissues or soil; survival biology varies by species and must not be generalised across the complex.",
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        },
+        {
+          "route": "Seed association (species-dependent)",
+          "conditions": "Seed transmission or seed contamination has been reported for some taxa; verify the species and local phytosanitary evidence before assigning this route.",
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Chlorotic striping alone is insufficient for diagnosis. Similar symptoms can be caused by other downy mildew genera, virus infection, nutrient imbalance and abiotic stress. Species cannot be assigned from field appearance alone."
+        ],
+        "field_methods": [
+          "Inspect the underside of young and newly expanded leaves early in the morning or under humid conditions for downy sporulation.",
+          "Record systemic pattern across successive leaves, leaf narrowing/erectness, stunting and tassel/ear abnormalities.",
+          "Collect representative symptomatic and asymptomatic comparison samples under local plant-health guidance; avoid moving suspect material across jurisdictions."
+        ],
+        "laboratory_methods": [
+          "Microscopy of sporangiophores, sporangia/conidia and, where present, oospores; morphology is needed for species differentiation.",
+          "Use validated oomycete molecular assays or sequencing (e.g. appropriate barcode loci) at a qualified plant diagnostic laboratory.",
+          "Where multiple Peronosclerospora species occur, combine morphology, molecular evidence and host-range/epidemiological information; do not infer P. sorghi solely from symptoms."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_leaf_surface",
+          "lower_leaf_surface",
+          "lesion_macro_with_scale",
+          "affected_non_leaf_organ_if_present"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "leaf position/canopy level",
+          "field location and capture date",
+          "recent rainfall, humidity or leaf-wetness context if known",
+          "cultivar/seed source if known"
+        ],
+        "quality_gates": [
+          "sharp focus and visible lesion margins",
+          "neutral daylight without colour filters",
+          "include healthy tissue adjacent to symptoms",
+          "do not infer pathogen species solely from symptom colour"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally recommended resistant varieties only after the causal species and regional resistance evidence are established.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "sanitation",
+          "recommendation": "Follow plant-health authority advice for handling and movement of suspected infected plants or seed; do not distribute suspect seed.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout seedlings and young stands for systemic striping and downy sporulation; report unusual suspected downy mildew to the relevant plant-health authority.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "integrated",
+          "recommendation": "Do not apply a chemical treatment based only on visual suspicion; obtain species-level diagnosis and verify current Nigerian registration and label instructions first.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general disease-management principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "caps_peronosclerospora_philippinensis_2021",
+            "usda_corn_downy_mildews_recovery_plan_2013",
+            "tnau_sorghum_downy_mildew_maize",
+            "aciar_maize_manual_downy_mildew"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "caps_peronosclerospora_philippinensis_2021",
+          "title": "Peronosclerospora philippinensis Datasheet",
+          "publisher": "USDA APHIS Cooperative Agricultural Pest Survey / Purdue CAPS",
+          "url": "https://caps.ceris.purdue.edu/wp-content/uploads/2025/07/Peronosclerospora-philippinensis-datasheet-09292021.pdf",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2021-09-29",
+          "claim_scope": "Supports maize downy mildew chlorotic streaks, downy sporulation predominantly on lower leaf surface, systemic effects and diagnostic recognition for P. philippinensis; does not establish species identity for all African maize downy mildews."
+        },
+        {
+          "source_id": "usda_corn_downy_mildews_recovery_plan_2013",
+          "title": "Corn Downy Mildews Recovery Plan",
+          "publisher": "USDA Animal and Plant Health Inspection Service",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/opmp/Corn%20Downy%20Mildews%20Recovery%20Plan%20Revised%202013.pdf",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2013-01-01",
+          "claim_scope": "Supports diagnostic caution, systemic chlorotic streaks, downy sporulation, plant deformity, and need to distinguish Peronosclerospora species and other downy mildew genera."
+        },
+        {
+          "source_id": "tnau_sorghum_downy_mildew_maize",
+          "title": "Maize: Sorghum downy mildew",
+          "publisher": "Tamil Nadu Agricultural University Agritech Portal",
+          "url": "https://agritech.tnau.ac.in/crop_protection/maize_disease/maize_1.html",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports P. sorghi-associated systemic maize symptoms including chlorosis, white striping, downy growth, stunting and abnormal seed set; regional context is India, not Nigeria."
+        },
+        {
+          "source_id": "aciar_maize_manual_downy_mildew",
+          "title": "Field Crop Manual: Maize",
+          "publisher": "Australian Centre for International Agricultural Research",
+          "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/8919/maize%20manual%2072dpi.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2008-01-01",
+          "claim_scope": "Supports maize downy mildew symptom groups, seedling-to-anthesis susceptibility and the importance of downy growth and chlorotic stripes; covers multiple Peronosclerospora species."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical product, active ingredient or application rate is recommended without current Nigerian registration and label verification.",
+          "The candidate pathogen name P. sorghi is not assigned as the confirmed cause: multiple Peronosclerospora taxa attack maize and can be symptomatically similar.",
+          "The USDA recovery plan explicitly warns that early field symptoms alone cannot distinguish P. sorghi, P. philippinensis, P. sacchari and other downy mildew genera.",
+          "Sources from India and Asia support species biology but do not establish current Nigerian occurrence, prevalence or species composition."
+        ]
+      }
     }
   ],
   "governance": {
@@ -1850,7 +3244,8 @@
       "Do not provide pesticide active ingredients or rates without current Nigerian registration and label review."
     ],
     "limitations": [
-      "Additional five source-checked maize foliar disease records added on 2026-12-30; all remain research seeds pending independent expert review and field validation."
+      "Additional five source-checked maize foliar disease records added on 2026-12-30; all remain research seeds pending independent expert review and field validation.",
+      "Five additional maize disease records added on 2026-12-30; research seeds only. Downy mildew is deliberately recorded at unresolved Peronosclerospora-complex level pending species confirmation."
     ]
   },
   "sources": [
@@ -1913,6 +3308,166 @@
       "retrieved_on": "2026-12-30",
       "publication_date": null,
       "claim_scope": "Supports broad occurrence of gray leaf spot, rusts and major maize diseases in tropical Africa; does not establish current state-level Nigerian prevalence."
+    },
+    {
+      "source_id": "umn_eyespot_corn_2018",
+      "title": "Eyespot on corn",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/eyespot-on-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Pathogen identity (Aureobasidium zeae; synonym Kabatiella zeae), lesion morphology, crop residue survival, weather and management."
+    },
+    {
+      "source_id": "sdsu_eyespot_corn_2022",
+      "title": "Southern Rust, Bacterial Leaf Streak, and Eyespot Are Developing in Corn",
+      "publisher": "South Dakota State University Extension",
+      "url": "https://extension.sdstate.edu/southern-rust-bacterial-leaf-streak-and-eyespot-are-developing-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports eyespot lesion progression, residue-borne inoculum, leaf wetness and spore dispersal."
+    },
+    {
+      "source_id": "ncsu_gray_leaf_spot_differentials",
+      "title": "Gray Leaf Spot in Corn",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/gray-leaf-spot-in-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports differential morphology between eyespot, Curvularia leaf spot, gray leaf spot, northern and southern corn leaf blights."
+    },
+    {
+      "source_id": "cpn_southern_corn_leaf_blight_2018",
+      "title": "Southern Corn Leaf Blight of Corn",
+      "publisher": "Crop Protection Network",
+      "url": "https://cropprotectionnetwork.org/encyclopedia/southern-corn-leaf-blight-of-corn",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2018-01-01",
+      "claim_scope": "Supports Bipolaris maydis identity, race-associated symptom differences across organs, residue and seed survival, dispersal and management."
+    },
+    {
+      "source_id": "uf_ifas_foliar_diseases_sweet_corn_2026",
+      "title": "Identification and Management of Foliar Diseases Associated with Sweet Corn in Florida",
+      "publisher": "University of Florida IFAS Extension",
+      "url": "https://ask.ifas.ufl.edu/publication/PP391",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports early and mature southern corn leaf blight lesion shape, vein boundaries, size and favourable environmental conditions."
+    },
+    {
+      "source_id": "ncsu_corn_leaf_spot_key_2025",
+      "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+      "publisher": "NC State Extension",
+      "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports field differential key separating southern corn leaf blight from northern leaf blight, gray leaf spot and rust."
+    },
+    {
+      "source_id": "umn_anthracnose_leaf_blight_corn_2018",
+      "title": "Anthracnose leaf blight on corn",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/anthracnose-leaf-blight-on-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2018-01-01",
+      "claim_scope": "Supports Colletotrichum graminicola identity, water-soaked lesions with tan centres and reddish-brown margins, progression, weather and residue dispersal."
+    },
+    {
+      "source_id": "unl_anthracnose_corn",
+      "title": "Anthracnose in Corn",
+      "publisher": "University of Nebraska-Lincoln CropWatch",
+      "url": "https://cropwatch.unl.edu/plant-disease/corn/anthracnose/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports pathogen structures including acervuli and setae, three disease phases, symptom overlap and residue survival."
+    },
+    {
+      "source_id": "uaex_corn_diseases_anthracnose",
+      "title": "Corn Diseases",
+      "publisher": "University of Arkansas Division of Agriculture Cooperative Extension",
+      "url": "https://uaex.uada.edu/farm-ranch/pest-management/plant-disease/corn.aspx",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports anthracnose lesion morphology, coalescence, acervuli, setae and lower-leaf early-season pattern."
+    },
+    {
+      "source_id": "aps_common_smut_corn",
+      "title": "Common smut of corn",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Ustilago maydis host range, gall morphology, teliospore masses, infection localities and susceptible meristematic tissues."
+    },
+    {
+      "source_id": "ncsu_common_smut_corn",
+      "title": "Common Smut on Corn",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/common-smut-on-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports gall colour and texture, plant parts affected, wound association, gall maturation, teliospores and transmission."
+    },
+    {
+      "source_id": "umn_common_smut_corn_2018",
+      "title": "Common smut on corn",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/common-smut-on-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2018-01-01",
+      "claim_scope": "Supports galls on above-ground organs, young tissue susceptibility, environmental factors and management principles."
+    },
+    {
+      "source_id": "caps_peronosclerospora_philippinensis_2021",
+      "title": "Peronosclerospora philippinensis Datasheet",
+      "publisher": "USDA APHIS Cooperative Agricultural Pest Survey / Purdue CAPS",
+      "url": "https://caps.ceris.purdue.edu/wp-content/uploads/2025/07/Peronosclerospora-philippinensis-datasheet-09292021.pdf",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2021-09-29",
+      "claim_scope": "Supports maize downy mildew chlorotic streaks, downy sporulation predominantly on lower leaf surface, systemic effects and diagnostic recognition for P. philippinensis; does not establish species identity for all African maize downy mildews."
+    },
+    {
+      "source_id": "usda_corn_downy_mildews_recovery_plan_2013",
+      "title": "Corn Downy Mildews Recovery Plan",
+      "publisher": "USDA Animal and Plant Health Inspection Service",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/opmp/Corn%20Downy%20Mildews%20Recovery%20Plan%20Revised%202013.pdf",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2013-01-01",
+      "claim_scope": "Supports diagnostic caution, systemic chlorotic streaks, downy sporulation, plant deformity, and need to distinguish Peronosclerospora species and other downy mildew genera."
+    },
+    {
+      "source_id": "tnau_sorghum_downy_mildew_maize",
+      "title": "Maize: Sorghum downy mildew",
+      "publisher": "Tamil Nadu Agricultural University Agritech Portal",
+      "url": "https://agritech.tnau.ac.in/crop_protection/maize_disease/maize_1.html",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports P. sorghi-associated systemic maize symptoms including chlorosis, white striping, downy growth, stunting and abnormal seed set; regional context is India, not Nigeria."
+    },
+    {
+      "source_id": "aciar_maize_manual_downy_mildew",
+      "title": "Field Crop Manual: Maize",
+      "publisher": "Australian Centre for International Agricultural Research",
+      "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/8919/maize%20manual%2072dpi.pdf",
+      "source_type": "international_organization",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2008-01-01",
+      "claim_scope": "Supports maize downy mildew symptom groups, seedling-to-anthesis susceptibility and the importance of downy growth and chlorotic stripes; covers multiple Peronosclerospora species."
     }
   ]
 }
