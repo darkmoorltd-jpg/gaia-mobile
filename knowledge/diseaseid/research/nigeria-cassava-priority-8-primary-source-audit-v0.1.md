@@ -175,3 +175,60 @@ Full-text inspection confirms:
 
 ### D. Remaining primary-source access gap
 The AJOL record for Appah et al. (Ghana Journal of Science 39(1):33–41, DOI 10.4314/gjs.v39i1.15854) confirms the article metadata and exposes a PDF download control, but the available reader did not retrieve the PDF bytes. No Appah methods, sample-size, biochemical, pathogenicity or re-isolation details are inferred. The bacterial-necrosis conclusion remains unchanged: unverified pending full-text audit and isolate/causality evidence.
+
+## 8. Priority 8B — Xanthomonas cassavae distinction and Nigeria occurrence audit
+**Audit date: 2026-12-30.** This addendum examines the distinction between cassava bacterial blight (CBB) and cassava bacterial necrosis (CBN), using the open-access 2021 pathogen profile and the 2019 differential duplex-PCR paper's publisher record.
+
+### A. The two disease entities are biologically distinct
+Zárate-Chaves et al. (2021), Molecular Plant Pathology 22:1520–1537, DOI 10.1111/mpp.13094, distinguishes:
+- CBB: systemic/vascular disease caused by Xanthomonas phaseoli pv. manihotis (Xpm).
+- CBN: nonvascular disease caused by Xanthomonas cassavae (Xc).
+
+The review describes Xpm-associated angular water-soaked lesions, coalescing blight, petiole collapse, xylem colonization, stem gum exudation and shoot dieback. Xc-associated lesions are described as more rounded water-soaked spots with yellow halo and radial vein necrosis; lesions expand in mesophyll, may show yellow exudate, but Xc is not reported to colonize vascular tissue or produce the systemic blight pattern characteristic of Xpm. Symptoms overlap, so these are differential clues, not image-level species confirmation.
+
+The review notes differences in colony pigmentation and selected biochemical reactions (including d-saccharic acid, Tween 60 hydrolysis and dl-glyceric acid utilization). These phenotypes may support a laboratory differential but should not be treated as sufficient modern taxonomic confirmation in isolation.
+
+### B. Geographic evidence creates a serious question about the Nigerian CBN claim
+The 2021 review states that:
+- Xpm/CBB was first detected in Africa in Nigeria in 1972.
+- Xc/CBN had, in the literature it reviewed, been reported only in Burundi, Democratic Republic of the Congo, Kenya, Malawi, Rwanda, Tanzania and Uganda.
+- Nigeria is not included in that stated Xc distribution.
+
+This is not proof that Xc has never occurred in Nigeria; it is evidence that the reviewed international pathogen profile did not recognize a Nigerian occurrence as established. The historical Port Harcourt Appah et al. paper is therefore an important outlier requiring direct primary-source verification, not a sufficient basis to overturn the distribution summary.
+
+### C. Differential molecular assay exists
+Flores et al. (2019), Physiological and Molecular Plant Pathology 105:34–46, DOI 10.1016/j.pmpp.2018.07.005, reports development of a duplex-PCR intended to detect and distinguish Xpm and Xc. The publisher record describes primer selection from a bioinformatics pipeline and experimental/in-silico specificity assessment; the 2021 review characterizes the method as amplifying highly conserved chromosomal regions and as selective/sensitive.
+
+The assay is a more appropriate candidate than 16S PCR for distinguishing these two cassava-associated Xanthomonas. However:
+- The assay must be run with authenticated positive reference strains for both Xpm and Xc, extraction controls, no-template controls and relevant non-target Xanthomonas controls.
+- Local laboratory verification is required before claiming validated performance in Nigerian sample matrices.
+- A positive duplex-PCR result should be supported by sequence confirmation and/or isolate characterization for any first Nigerian Xc report.
+- The full Flores paper and its supplementary primer/validation tables should be obtained before reproducing primer sequences or asserting exact sensitivity/specificity values.
+
+### D. Reassessment of Appah et al. (Port Harcourt)
+The Appah et al. title reports isolation of Xanthomonas manihotis and Xanthomonas cassavae in Port Harcourt. The 2021 pathogen profile does not list Nigeria among countries with recognized Xc reports. The accessible Appah bibliographic record still does not expose methods/results to this audit, so we cannot determine whether:
+- the isolate was recovered from cassava or another associated substrate;
+- a distinct CBN symptom phenotype was observed;
+- Xc identification used pigment/biochemical tests, pathogenicity, or molecular methods;
+- the isolate was preserved and can be re-tested;
+- the identification was later confirmed or revised.
+
+A historical report of isolation is not equivalent to a confirmed disease record. The discrepancy between the old Nigerian paper and the later international distribution review must remain explicit in GAIA.
+
+### E. Required disposition for GAIA
+1. Keep cassava_bacterial_necrosis as a **provisional historical-report differential**, not an established Nigerian disease.
+2. Keep CBB and CBN as separate global disease concepts in the knowledge model because the pathogens and systemic/nonvascular disease processes differ.
+3. For Nigerian geography, label Xc/CBN as **unverified historical Port Harcourt report; not corroborated by the 2021 distribution review**.
+4. Never infer CBN from a leaf photograph. Overlapping leaf lesions require laboratory discrimination.
+5. Do not use the Appah paper as confirmed Xc ground truth or as a positive training label unless the original isolate, methods and symptom linkage are recovered and independently re-identified.
+6. If original isolates survive, request transfer under appropriate institutional/biosafety permissions and re-identify using the Flores duplex-PCR plus sequence/genome-supported confirmation and pathogenicity evidence as appropriate.
+7. If isolates do not survive, a prospective Nigerian investigation must collect symptomatic cases and healthy/differential controls, culture candidate Xanthomonas, apply the validated differential assay, sequence positives and document tissue localization/pathogenicity with independent expert oversight.
+
+### F. Key sources added
+- Zárate-Chaves et al. (2021), open-access full pathogen profile: https://bsppjournals.onlinelibrary.wiley.com/doi/full/10.1111/mpp.13094
+- PubMed record: https://pubmed.ncbi.nlm.nih.gov/34227737/
+- Flores et al. (2019), differential duplex-PCR publisher record: https://www.sciencedirect.com/science/article/pii/S0885576517303259
+- Appah et al. (1999 issue; publisher record published online 2004): https://www.ajol.info/index.php/gjs/article/view/15854
+- DSMZ/LPSN X. cassavae species record and type-strain identifiers: https://lpsn.dsmz.de/species/xanthomonas-cassavae
+
+**Revised scientific conclusion:** CBB and CBN are genuinely distinct pathosystems in the international literature. Nigeria has strong historical evidence for CBB/Xpm, including the 1972 first African report and later surveys. For CBN/Xc, the only Nigerian lead in the dossier is the unresolved Port Harcourt historical isolation paper, while the 2021 pathogen profile lists Xc reports only from East African countries. GAIA must not represent Nigerian CBN as established until the original evidence is recovered and the organism is independently re-identified.
