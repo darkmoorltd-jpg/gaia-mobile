@@ -68,7 +68,7 @@ export default function AgentRegister(){
     if(!/^[A-Z]{2}$/.test(residence.toUpperCase()))throw new Error('Enter the two-letter country of residence code.');
     const {data,error}=await supabase.rpc('identity_agent_intake_create',{
       p_phone_e164:clean.phone,p_payload:clean,p_nin:nin,p_bvn:bvn||null,
-      p_farmer_authorized:true,p_consent_version:'NG-AGENT-ASSISTED-PHASE1-1.0',p_residence_country_code:residence.toUpperCase()
+      p_farmer_authorized:true,p_consent_version:'NG-AGENT-ASSISTED-PHASE1-1.0',p_residence_country_code:'NG'
     });
     if(error)throw error;
     setIntakeId(data.intake_id);setIntakeStatus(data.status||'draft');setPayload(clean);setFarmerAuthorized(true);
@@ -130,6 +130,22 @@ export default function AgentRegister(){
   };
 
 
+  const createFarmerAccount=async()=>{
+    if(!intakeId)throw new Error('Submit the Phase 1 intake before creating the farmer account.');
+    if(!farmerAuthorized)throw new Error('Farmer consent is required.');
+    if(initialPassword.length<12)throw new Error('Set an initial password of at least 12 characters.');
+    const clean=normalizedPayload();
+    const email=String(clean.email||'').trim().toLowerCase();
+    if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error('Enter a valid farmer email address or leave it blank.');
+    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{
+      intake_id:intakeId,phone:clean.phone,email:email||null,password:initialPassword,farmer_authorized:true,
+      first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''
+    }});
+    if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Farmer account creation failed.');
+    setAccountCreated(true);setInitialPassword('');
+    return data;
+  };
+
   const submit=async()=>{
     setBusy(true);try{
       if(!intakeId)throw new Error('Create the assisted intake first.');
@@ -159,7 +175,7 @@ export default function AgentRegister(){
     {config?.registration_enabled===true?<>
       <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly authorised this assisted registration and creation of their GAIA login, understands the information and credentials being collected, and agrees to verify the phone and replace the initial password at first login.</Text></Pressable></View>
       {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
-      <Text style={styles.label}>COUNTRY OF RESIDENCE (ISO ALPHA-2)</Text><TextInput editable={!intakeId} value={residence} onChangeText={v=>setResidence(v.toUpperCase().slice(0,2))} placeholder="NG" placeholderTextColor={palette.textDim} autoCapitalize="characters" style={styles.input}/>
+      <Text style={styles.label}>COUNTRY OF RESIDENCE</Text><View style={[styles.input,{opacity:0.8}]}><Text style={{color:palette.text,fontWeight:"900"}}>🇳🇬 Nigeria · NG 🔒</Text></View>
       <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>
       <PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
