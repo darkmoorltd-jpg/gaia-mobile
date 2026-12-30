@@ -303,3 +303,37 @@ The 2019 supplementary Table S2 groups MH785297–MH785303, MH029281 and MH02928
 | NIG16 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
 
 For GAIA, accession-level records may be created for all nine verified Nigerian complete genomes, but the seven unresolved isolate labels must remain null/unknown rather than guessed. The source-level sequence set is strong enough to support a species-level reference set; it is not yet sufficient to connect every genome accession to the paper's isolate code, collection tree, exact locality or symptom record. A final crosswalk requires original sequence submission metadata, GenBank flat-file source qualifiers/submitter records, the authors' sequence manifest or laboratory sample register. The 2017 49-sample PCR result should be stored as an aggregate study observation, not as a list of 49 individually verified infected farmer records.
+
+
+## 33. Independent literature closes two more CRVBV isolate/accession links
+
+The seven-accession block is no longer wholly unmapped. Two later papers explicitly name Nigerian isolate labels alongside their GenBank accessions:
+
+- **NIG9 → MH785299.** Keith et al. (2021) identify the cloned full-length reference genome used to construct the CSSGMV infectious clone as **CSSGMV-Nig9 (MH785299)**. The paper also reports recovery of highly similar complete genomes from experimentally inoculated cacao plants and systemic infection confirmed by PCR/sequence. This is a high-confidence independent cross-reference and strengthens the biological relevance of this reference genome. citeturn991336search4turn991336search6
+- **NIG16 → MH785303.** A 2021 comparative badnavirus study explicitly calls MH785303 “Cacao red vein-banding virus isolate NIG16.” This is a direct isolate/accession cross-reference, although the paper is not a new Nigerian field survey. citeturn514936search0turn514936search2
+
+The crosswalk now has **four confirmed links out of nine**:
+
+| Isolate | GenBank accession | Evidence |
+|---|---|---|
+| NIG5 | MH029281 | Chingandu et al. (2019) |
+| NIG18 | MH029282 | Chingandu et al. (2019) |
+| NIG9 | MH785299 | Keith et al. (2021), infectious-clone paper |
+| NIG16 | MH785303 | 2021 comparative-genomics paper |
+| NIG1 | Unresolved | One of remaining five accessions |
+| NIG7 | Unresolved | One of remaining five accessions |
+| NIG12 | Unresolved | One of remaining five accessions |
+| NIG13 | Unresolved | One of remaining five accessions |
+| NIG6 | Unresolved | One of remaining five accessions |
+
+The five remaining accessions are **MH785297, MH785298, MH785300, MH785301 and MH785302**, but no source found in this pass assigns them individually to NIG1, NIG7, NIG12, NIG13 or NIG6. Do not infer the remaining pairings from accession order or tree order.
+
+### Additional metadata recovered — useful, but not a crosswalk
+
+A 2023 doctoral thesis from Universidade Estadual de Santa Cruz lists the nine Nigerian accessions with genome lengths, collection year (2017), country (Nigeria), mild-to-moderate swelling symptom metadata and field-leaf source classification. It gives lengths of 6,869 bp (MH029281), 6,820 bp (MH029282), 6,839 bp (MH785297), 6,868 bp (MH785298), 6,890 bp (MH785299), 6,846 bp (MH785300), 6,885 bp (MH785301), 6,880 bp (MH785302) and 6,852 bp (MH785303). This is useful accession-level metadata, but the thesis table does not attach the NIG1/NIG9/etc. isolate codes to the seven unresolved accessions. Therefore it does not close the remaining five links. citeturn228978view0turn228978view2
+
+### Revised GAIA ingestion rule
+
+Ingest all nine accession records as Nigeria-origin CSSGMV/legacy-CRVBV complete-genome references. Populate isolate labels only for the four verified mappings above. For the other five, preserve null isolate labels and record the candidate label set separately as unresolved; do not assign one arbitrarily. Record genome length, collection year, country, host and symptom metadata as accession-level source claims with provenance, not as independently verified farmer or farm identities.
+
+The 2017 49-sample PCR aggregate remains separate from the 18-sample genome-selection frame. The original sample register and laboratory PCR worksheets have not been located.
