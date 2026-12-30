@@ -133,8 +133,8 @@ export const useAuth = create<AuthState>((set, get) => ({
     try {
       const loginId = (identifier || '').trim();
       const isEmail = loginId.includes('@');
-      const phone = loginId.replace(/[\\s()-]/g, '');
-      if (!isEmail && !/^\\+234[789][0-9]{9}$/.test(phone)) {
+      const phone = loginId.replace(/[\s()-]/g, '');
+      if (!isEmail && !/^\+234[789][0-9]{9}$/.test(phone)) {
         return 'Enter your email address, or a Nigerian mobile number in +234 format.';
       }
 
