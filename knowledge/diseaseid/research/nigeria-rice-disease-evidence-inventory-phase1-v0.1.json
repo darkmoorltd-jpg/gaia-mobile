@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "review_date": "2026-12-30",
-  "status": "primary_source_audit_in_progress_with_false_smut_abstract_and_sheath_blight_method_correction",
+  "status": "primary_source_audit_in_progress_priority_1E",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -125,8 +125,8 @@
       "publisher": "Ahmadu Bello University repository, PhD dissertation",
       "year": 2012,
       "url": "https://kubanni.abu.edu.ng/handle/123456789/1815",
-      "scope": "2008–2010 field/screenhouse work; reports serological profiles and molecular strains across seven northern states, weed hosts and cultivar yield-loss experiments.",
-      "limitations": "Repository abstract does not disclose molecular targets, sequence accessions, controls or detailed sample denominators; dissertation methods need audit."
+      "scope": "ABU doctoral thesis repository abstract confirms 2008–2010 field/screenhouse work, serotype determination and molecular characterization of RYMV strains across northern Nigerian states. Abstract-level report includes serological profiles and molecular strain labels S1, S2 and SX.",
+      "limitations": "Full molecular methods, primer/amplicon details, sequence accessions, isolate-to-state mapping, sample denominators and phylogenetic support have not yet been extracted. Do not treat S1/S2/SX labels as sequence-confirmed lineage names without inspecting the thesis tables and sequence records."
     },
     {
       "id": "abo_ukwungwu_onasanya_rymv_2002",
@@ -144,8 +144,8 @@
       "year": 2015,
       "doi": "10.18052/www.scipress.com/ILNS.37.1",
       "url": "https://agro.icm.edu.pl/agro/element/bwmeta1.element.agro-90e78d1f-c5d9-4e5c-9607-76353ff63ea5/c/ILNS.37.1.pdf",
-      "scope": "Four monoclonal antibodies applied to 35 representative isolates from seven northern states; three serogroups and six subgroups reported.",
-      "limitations": "Serological groups are not necessarily genetic strains; reconcile isolate overlap with 2012 dissertation."
+      "scope": "Study reports 35 representative isolates from seven northern Nigerian states, assessed using four monoclonal antibodies; authors report three major serogroups and six subgroups.",
+      "limitations": "Serological subgroup labels are not equivalent to genome-defined strains. Exact isolate IDs, state-level denominators and overlap with the 2008–2010 dissertation collection require reconciliation."
     },
     {
       "id": "awoderu_bacterial_rice_west_africa_1991",
@@ -174,8 +174,8 @@
       "year": 2009,
       "doi": "10.3923/crb.2009.22.35",
       "url": "https://scialert.net/fulltext/?doi=crb.2009.22.35",
-      "scope": "50 isolates from seven West African countries tested against 18 cultivars; Nigeria included in country-level pathotype groups.",
-      "limitations": "Abstract omits Nigeria isolate count and collection sites; differential virulence groups are assay-specific, not necessarily stable formal races."
+      "scope": "Full text and isolate code list inspected. Fifty Xoo isolates from seven West African countries were sourced from the Africa Rice Center (WARDA) Plant Pathology Unit, Cotonou; identity was stated as confirmed by oxidative biochemical tests. Screenhouse pathotyping at Cotonou (Feb–May 2007), 18 rice cultivars, three replications, clipping inoculation, lesion length assessed 14 days after inoculation. Nigerian-coded isolates are XNG-12, XNG-13, XNG-14, XNG-15 and XNG-16. The paper assigns XNG-13/14/15 to Pta3, XNG-12 to Ptb1, and XNG-16 to Ptb2. Its country-level conclusion reports Nigeria as having Pta3, Ptb1 and Ptb2.",
+      "limitations": "Isolates were held at WARDA/Cotonou; country labels in codes indicate reported origin but the inspected article does not identify Nigerian state, farm, collection date or original collector for each XNG isolate. This is a historical screenhouse pathotyping panel, not current national pathotype prevalence. Pta/Ptb are the authors' operational virulence groupings, not universally standardized Xoo race nomenclature or genomic lineages. No isolate-specific public sequence accessions were established in this study."
     },
     {
       "id": "maji_imolehin_blb_resistance_2024",
@@ -213,8 +213,8 @@
       "year": 2013,
       "doi": "10.5897/IJGMB2013.0070",
       "url": "https://eprints.abuad.edu.ng/348/",
-      "scope": "Abstract reports 50 isolates from seven West African countries, 12 Operon primers selected after screening 60, and molecular virulence genotype groups Mta/Mtb.",
-      "limitations": "Country-specific isolate count and source locations require full-text tables; anonymous Operon fingerprints are not modern genome phylogeny or formal pathotypes."
+      "scope": "A separate 2013 publication reports 50 West African Xoo isolates from seven countries and molecular fingerprinting with selected Operon RAPD primers, classifying two molecular types Mta/Mtb and subgroups. Nigeria is among the countries represented in the study.",
+      "limitations": "The accessible abstract does not provide Nigerian isolate count, isolate IDs, collection localities or accession numbers. It is not established whether this panel is independent of, overlaps with, or reuses the 2007/2009 50-isolate collection. RAPD fingerprints are not whole-genome phylogeny or stable formal pathotype labels. Reconcile isolate provenance before treating the study as independent evidence."
     },
     {
       "id": "onasanya_retracted_isrn_2013",
@@ -242,8 +242,8 @@
       "publisher": "Ahmadu Bello University MSc thesis repository",
       "year": 1995,
       "url": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/6b34a017-7a17-453d-b07c-2027b7d82ba3/content",
-      "scope": "Full thesis PDF located; searchable extracted text available for title page and abstract. 1992 Edo State survey; 1993 pathogenicity trial; 1993–1994 Ovbiowun-Emai field trials. Abstract reports heading-stage inoculation produced disease, whereas booting/milk-grain inoculation did not. Seven varieties screened at two sites; ITA 316, Ex-China and IRAT 170 reported most resistant.",
-      "limitations": "Searchable PDF extraction currently exposes only front matter/abstract, not the detailed methods, original tables or appendices. Survey sample denominators, number of farms/plants, site-by-site counts, pathogen isolation/identification methods, controls and replicate counts remain unverified. Historical Edo results are not current prevalence."
+      "scope": "Original 1995 ABU MSc thesis PDF was located. Web-extracted PDF text exposes title page and abstract only. Abstract reports 1992 Edo State survey, mean incidence/severity in two seasonal windows, 1993 heading-stage pathogenicity and 1993–1994 field trials; seven varieties at two sites, with ITA 316, Ex-China and IRAT 170 reported most resistant.",
+      "limitations": "The thesis repository lists a 100-page PDF, but the accessible text extraction in this audit exposes only front matter and abstract (not full methods, tables or appendices). Sampling denominator, number of farms/plants/panicles, field scoring protocol, replicate counts, inoculum concentration and full ANOVA tables remain unverified. Do not claim the full experimental tables were audited."
     },
     {
       "id": "ahonsi_adeoti_false_smut_2001",
@@ -349,8 +349,8 @@
       "year": 2025,
       "doi": "10.37745/ijenr.16/vol9n1113",
       "url": "https://eajournals.org/ijenr/vol-9-issue-1-2025/biocidal-potential-of-livestock-and-plant-derived-organic-amendments-on-plant-destructive-nematodes-associated-with-rice-oryzae-sativa-l-in-makurdi-nigeria/",
-      "scope": "Field trials at Joseph Sarwuan Tarka University Teaching and Research Station, Makurdi, in 2021 and 2022; study of plant-parasitic nematode populations associated with rice fields under organic amendment treatments.",
-      "limitations": "Abstract-level record in this audit does not identify nematode taxa, extraction methods, baseline/final counts or statistical tables. Do not create species-specific labels until full text is inspected."
+      "scope": "Full 13-page article inspected. Two rainy-season field trials (July–October 2021 and 2022) at the Makurdi university teaching/research station; 24 plots, each 5 × 3 m; FARO 52; eight treatments (six organic amendments at 5 t/ha, Furadan 10G check, untreated control), RCBD with three replications. Pre-planting and harvest soil samples (250 g/core sample per plot) were processed by modified Whitehead & Hemming tray extraction; nematodes identified using Mai & Lyon (1975). Ten taxa reported: Meloidogyne incognita, Pratylenchus zeae, Helicotylenchus multicinctus, Tylenchus sp., Xiphinema index, Hirschmanniella oryzae (paper spells this inconsistently), Trichodorus sp., Criconemoides sp., Hoplolaimus clarissimus and Rotylenchus sp.",
+      "limitations": "This is one station's two-year amendment experiment, not a regional/national survey. Identification is based on a 1975 key; no molecular confirmation, voucher specimens or deposited nematode reference material were located. Article has inconsistent spellings (e.g. Hirschmaniella/Hirschmanniella; Pratylenchus 'zaea'/'zeae'; Hoplolaimus spelling) and the abstract's total population reductions are not equivalent to disease incidence or crop-loss estimates. Reported amendments are experimental findings, not GAIA prescriptions."
     },
     {
       "id": "bello_akinade_rice_nematode_awareness_2024",
@@ -361,6 +361,36 @@
       "url": "https://ijsra.net/sites/default/files/fulltext_pdf/IJSRA-2024-1737.pdf",
       "scope": "Questionnaire survey of 200 rice farmers in 20 villages across Ogun, Oyo and Ekiti States about nematode-pest awareness and management perceptions.",
       "limitations": "Farmer knowledge/perception data are not nematode specimen detection, species identification, field prevalence or causal evidence."
+    },
+    {
+      "id": "ng_rice_blast_genomes_prjeb27419",
+      "title": "Genome sequences of African field-isolates of rice blast fungus — Nigerian isolates in BioProject PRJEB27419",
+      "authors": "University of Exeter / project submitters",
+      "year": 2019,
+      "doi": null,
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJEB27419",
+      "scope": "Public BioProject contains rice blast fungus field-isolate genome records. Four Nigerian isolate sample names were individually verified in public BioSample records: NG0104 (SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1), NG0110 (SAMEA4753522; ERS2573621; GCA_905114715.1), NG0135 (SAMEA4753523; ERS2573622) and NG0153 (SAMEA4753524; ERS2573623; GCA_905114735.1).",
+      "limitations": "The four are a verified subset, not necessarily the complete Nigerian subset of the 28-isolate project. BioSample description says isolated in Nigeria but the public summary inspected does not expose Nigerian state, host cultivar, collection date or field coordinates. These genomic resources are not proven to be the same isolates as Dada & Fawole's six-location ITS/actin study. Do not infer Nigerian pathogen population frequencies from this selected genome set."
+    },
+    {
+      "id": "hebrard_rymv_evolution_2004_nigeria_accessions",
+      "title": "Inferring the Evolutionary History of Rice Yellow Mottle Virus from Genomic, Phylogenetic, and Phylogeographic Studies",
+      "authors": "Hébrard et al.",
+      "year": 2004,
+      "doi": "10.1128/JVI.78.7.3252-3261.2004",
+      "url": "https://journals.asm.org/doi/full/10.1128/jvi.78.7.3252-3261.2004",
+      "scope": "Published isolate-origin table records three Nigerian Oryza sativa RYMV isolates collected in 1985: Nia (GenBank U23142), Ni1 (AJ608213) and Ni2 (AJ608214). These are sequence-backed Nigerian historical isolates used in genomic, phylogenetic and phylogeographic analyses.",
+      "limitations": "The table identifies country, host and year but does not establish current Nigerian distribution. The Nia record is GenBank; Ni1/Ni2 are EMBL accessions. Historical isolate naming and later serotype assignments must be preserved as reported."
+    },
+    {
+      "id": "hebrard_rymv_capsid_serotype_2005_nigeria",
+      "title": "Internal Point Mutations of the Capsid Modify the Serotype of Rice Yellow Mottle Virus",
+      "authors": "Hébrard et al.",
+      "year": 2005,
+      "doi": "10.1128/JVI.79.7.4407-4414.2005",
+      "url": "https://journals.asm.org/doi/full/10.1128/jvi.79.7.4407-4414.2005",
+      "scope": "The published isolate table classifies Nigerian Ni1 (AJ608213) and Ni2 (AJ608214) as strain S1/AC. The study links capsid sequence variation to serological phenotype.",
+      "limitations": "This molecular strain/serotype nomenclature is not interchangeable with the S1/S2 serogroup labels reported in the Niger State 2010–2015 TAS-ELISA study. No sequence accession was located in the reviewed sources for that later Niger State field collection."
     }
   ],
   "candidate_diseases": [
@@ -375,7 +405,8 @@
       "sources": [
         "dada_fawole_nigeria_blast_molecular",
         "yekini_ebonyi_blast_2024",
-        "hadiza_jigawa_blast_2022"
+        "hadiza_jigawa_blast_2022",
+        "ng_rice_blast_genomes_prjeb27419"
       ],
       "visual": [
         "spindle/diamond-shaped leaf lesions may occur",
@@ -402,7 +433,8 @@
       "evidence_source_ids": [
         "dada_fawole_nigeria_blast_molecular",
         "yekini_ebonyi_blast_2024",
-        "hadiza_jigawa_blast_2022"
+        "hadiza_jigawa_blast_2022",
+        "ng_rice_blast_genomes_prjeb27419"
       ]
     },
     {
@@ -416,7 +448,9 @@
       "sources": [
         "abo_ukwungwu_onasanya_rymv_2002",
         "alkali_abu_rymv_2012",
-        "alkali_rymv_serology_2015"
+        "alkali_rymv_serology_2015",
+        "hebrard_rymv_evolution_2004_nigeria_accessions",
+        "hebrard_rymv_capsid_serotype_2005_nigeria"
       ],
       "visual": [
         "mosaic/mottling",
@@ -441,7 +475,9 @@
       "evidence_source_ids": [
         "abo_ukwungwu_onasanya_rymv_2002",
         "alkali_abu_rymv_2012",
-        "alkali_rymv_serology_2015"
+        "alkali_rymv_serology_2015",
+        "hebrard_rymv_evolution_2004_nigeria_accessions",
+        "hebrard_rymv_capsid_serotype_2005_nigeria"
       ]
     },
     {
