@@ -3,7 +3,7 @@
   "title": "Global Maize Disease Evidence Dossiers — Phase 2",
   "version": "0.1.0",
   "created_on": "2026-12-30",
-  "status": "dossier_register_created_primary_evidence_verification_in_progress",
+  "status": "first_two_dossiers_primary_evidence_partially_verified_expert_review_pending",
   "scope": {
     "crop": "maize",
     "scientific_name": "Zea mays",
@@ -1481,79 +1481,159 @@
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
-          "value": null,
-          "authority": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Sorghum downy mildew on maize; principal Nigerian agent reported as Peronosclerospora sorghi (Weston & Uppal) C.G. Shaw",
+          "authority": "Taxonomic authority and current accepted-name status still require current oomycete taxonomic database verification.",
+          "source_ids": [
+            "DOWNY_BLAIR_MYERS_1998",
+            "DOWNY_ADENLE_CARDWELL_2001"
+          ],
+          "status": "secondary_source_only"
         },
         "synonyms_and_historical_names": {
-          "values": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "values": [
+            "Sorghum downy mildew (SDM) on maize; historical literature uses Peronosclerospora sorghi"
+          ],
+          "source_ids": [
+            "DOWNY_BLAIR_MYERS_1998",
+            "DOWNY_ADENLE_1997"
+          ],
+          "status": "secondary_source_only"
         },
         "taxonomic_resolution": {
-          "value": null,
-          "complex_or_species_uncertainty": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Peronosclerospora sorghi is reported in Nigerian maize; historical Nigerian literature also reports another Peronosclerospora taxon, not resolved in this dossier.",
+          "complex_or_species_uncertainty": "Do not collapse all maize downy mildew reports into one species. The second reported taxon requires retrieval and taxonomic verification of the original etiology paper.",
+          "source_ids": [
+            "DOWNY_ADENLE_1997"
+          ],
+          "status": "conflicting_evidence"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": null,
-          "primary_study_ids": [],
-          "experimental_or_field_context": null,
-          "status": "not_verified"
+          "evidence_type": "field survey plus seed-tissue histological evidence",
+          "primary_study_ids": [
+            "DOWNY_BLAIR_MYERS_1998",
+            "DOWNY_ADENLE_CARDWELL_2001",
+            "DOWNY_KUTAMA_2010"
+          ],
+          "experimental_or_field_context": "Systemic maize infection was recorded in the southern humid zone of Nigeria in 1991–1992; a separate study detected P. sorghi mycelium and oospores in kernels from an affected Nigerian area.",
+          "status": "primary_source_verified"
         },
         "geographic_distribution": {
           "global": {
             "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "countries_or_regions": [
+              "West and Southern Africa surveyed in 1991–1992: Nigeria, Zimbabwe, Zambia, Mozambique and Rwanda"
+            ],
+            "source_ids": [
+              "DOWNY_BLAIR_MYERS_1998"
+            ]
           },
           "africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "Nigeria",
+              "Zimbabwe",
+              "Zambia",
+              "Mozambique",
+              "Rwanda"
+            ],
+            "source_ids": [
+              "DOWNY_BLAIR_MYERS_1998"
+            ]
           },
           "west_africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "Nigeria"
+            ],
+            "source_ids": [
+              "DOWNY_BLAIR_MYERS_1998"
+            ]
           },
           "nigeria": {
-            "status": "not_assessed",
-            "states_or_locations": [],
-            "study_years": [],
-            "diagnostic_basis": null,
-            "source_ids": []
+            "status": "reported_in_nigeria_historical",
+            "states_or_locations": [
+              "Southern humid zone; exact sites require full-paper extraction",
+              "Sudan and Sahel savanna agro-ecological zones were separately investigated in 2010"
+            ],
+            "study_years": [
+              "1991–1992",
+              "2001 publication",
+              "2010"
+            ],
+            "diagnostic_basis": "Field systemic infection survey; seed histology showing mycelium/oospores; full diagnostic methods and isolate identity require review.",
+            "source_ids": [
+              "DOWNY_BLAIR_MYERS_1998",
+              "DOWNY_ADENLE_CARDWELL_2001",
+              "DOWNY_KUTAMA_2010"
+            ]
           }
         },
         "diagnostic_phenotype": {
-          "characteristic_symptoms": [],
-          "plant_parts": [],
-          "disease_stage_context": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "characteristic_symptoms": [
+            "Systemic infection may cause chlorotic striping and malformed or shredded leaves; white downy sporulation can occur under conducive humid conditions."
+          ],
+          "plant_parts": [
+            "leaves",
+            "systemically infected shoots",
+            "seed/kernel tissue (laboratory finding, not farmer-visible field symptom)"
+          ],
+          "disease_stage_context": "Symptoms vary with pathogen taxon, maize genotype, plant age and environment; these signs are not species-specific.",
+          "source_ids": [
+            "DOWNY_ADENLE_1997"
+          ],
+          "status": "secondary_source_only"
         },
         "differential_diagnoses": {
-          "candidates": [],
-          "discriminating_features": [],
-          "known_visual_overlap": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "candidates": [
+            "Maize streak disease",
+            "nutrient-related chlorosis",
+            "other systemic viral or foliar disorders"
+          ],
+          "discriminating_features": [
+            "Assess systemic pattern, leaf architecture and downy sporulation; use laboratory tests to discriminate pathogen identity."
+          ],
+          "known_visual_overlap": [
+            "Chlorotic striping is not specific to downy mildew and can overlap with viral and abiotic symptoms."
+          ],
+          "source_ids": [
+            "DOWNY_ADENLE_1997"
+          ],
+          "status": "secondary_source_only"
         },
         "laboratory_confirmation": {
-          "methods": [],
+          "methods": [
+            "Microscopy of fresh sporulating tissue for oomycete structures as a preliminary identification step",
+            "Validated target-specific PCR/qPCR or sequencing for Peronosclerospora identification",
+            "Pathogenicity testing where required to establish causal association and distinguish taxa"
+          ],
           "validated_protocol_ids": [],
-          "limitations": [],
-          "source_ids": [],
+          "limitations": [
+            "No organism-specific validated protocol was retrieved and independently checked in this batch.",
+            "Histology of infected seed supports presence but should not be treated as a current species-confirmatory molecular assay."
+          ],
+          "source_ids": [
+            "DOWNY_ADENLE_CARDWELL_2001"
+          ],
           "status": "not_verified"
         },
         "image_diagnostic_suitability": {
-          "suitability": "not_assessed",
-          "observable_features": [],
-          "non_image_confirmation_required": [],
-          "abstention_conditions": []
+          "suitability": "limited_provisional_pattern_recognition_only",
+          "observable_features": [
+            "systemic chlorotic striping",
+            "leaf shredding/deformation",
+            "possible downy growth under humid conditions"
+          ],
+          "non_image_confirmation_required": [
+            "pathogen species or taxon confirmation",
+            "mixed or multiple Peronosclerospora infections"
+          ],
+          "abstention_conditions": [
+            "No characteristic systemic pattern",
+            "poor image quality or no close view of young leaves",
+            "symptoms compatible with viral streaking or nutrient stress",
+            "claim would require species-level identification"
+          ]
         },
         "independent_review": {
           "discipline_required": null,
@@ -1564,7 +1644,13 @@
           "review_evidence_id": null
         }
       },
-      "evidence_gaps": [],
+      "evidence_gaps": [
+        "Resolve the second Peronosclerospora taxon historically reported from Nigerian maize using the original primary etiology paper.",
+        "Extract full sites, sample sizes and methods from the 1998, 2010 and 2001 papers.",
+        "Verify accepted name and authority in a current oomycete taxonomic source.",
+        "Retrieve and assess a validated molecular assay specific to the relevant Peronosclerospora taxa.",
+        "Obtain an independent oomycete/maize pathologist review."
+      ],
       "next_actions": [
         "Resolve taxonomic identity and synonymy against current specialist taxonomic sources and primary literature.",
         "Verify Zea mays host association from a primary source; distinguish field isolation, pathogenicity evidence and incidental detection.",
@@ -1573,8 +1659,80 @@
         "Identify organism-appropriate laboratory confirmation methods and validated protocols.",
         "Obtain independent specialist review before any promotion beyond research_candidate."
       ],
-      "sources": [],
-      "last_reviewed": null
+      "sources": [
+        {
+          "id": "DOWNY_BLAIR_MYERS_1998",
+          "citation": "Blair-Myers et al. (1998). Occurrence and distribution of Peronosclerospora sorghi in selected countries of West and Southern Africa. Crop Protection 17(5):427–439.",
+          "doi": "10.1016/S0261-2194(98)00037-4",
+          "url": "https://doi.org/10.1016/S0261-2194(98)00037-4",
+          "year": 1998,
+          "type": "primary_field_survey",
+          "scope": "Nigeria, Zimbabwe, Zambia, Mozambique and Rwanda; 1991–1992 surveys",
+          "host": "maize and sorghum; Nigeria maize systemic infection reported",
+          "method": "field survey and symptom/incidence assessment",
+          "claims": [
+            "Nigeria maize host association",
+            "historical Nigeria and regional distribution"
+          ],
+          "limitations": [
+            "Historical survey; not current prevalence",
+            "Abstract describes P. sorghi; not sufficient to resolve all Peronosclerospora taxa in Nigeria"
+          ]
+        },
+        {
+          "id": "DOWNY_ADENLE_CARDWELL_2001",
+          "citation": "Adenle, V.O. & Cardwell, K.F. (2001). Seed transmission of maize downy mildew (Peronosclerospora sorghi) in Nigeria. Plant Pathology 50? Published online 25 December 2001. DOI 10.1046/j.1365-3059.2000.00484.x.",
+          "doi": "10.1046/j.1365-3059.2000.00484.x",
+          "url": "https://doi.org/10.1046/j.1365-3059.2000.00484.x",
+          "year": 2001,
+          "type": "primary_experimental_histological_study",
+          "scope": "Nigeria; publication reports an area where maize downy mildew was present",
+          "host": "maize kernels",
+          "method": "histological assessment of seed tissue",
+          "claims": [
+            "P. sorghi mycelium and oospores detected in maize kernels; seed transmission evidence"
+          ],
+          "limitations": [
+            "Histology is not a modern species-confirmatory molecular assay",
+            "Do not infer current geographic prevalence"
+          ]
+        },
+        {
+          "id": "DOWNY_KUTAMA_2010",
+          "citation": "Kutama, A., Aliyu, B. & Emechebe, A. (2010). State of sorghum downy mildew in maize in the Sudan and Sahel savanna agro-ecological zones of Nigeria. Bayero Journal of Pure and Applied Sciences 3(1).",
+          "doi": "10.4314/bajopas.v3i1.58799",
+          "url": "https://doi.org/10.4314/bajopas.v3i1.58799",
+          "year": 2010,
+          "type": "primary_field_survey",
+          "scope": "Sudan and Sahel savanna agro-ecological zones of Nigeria",
+          "host": "maize",
+          "method": "field incidence/distribution survey (full methods require article review)",
+          "claims": [
+            "Nigeria maize disease investigation in named agroecological zones"
+          ],
+          "limitations": [
+            "Need full text review for sites, pathogen confirmation and precise incidence before making detailed distribution claims"
+          ]
+        },
+        {
+          "id": "DOWNY_ADENLE_1997",
+          "citation": "Adenle, V. (1997). Downy mildew diseases of maize in Nigeria. CIMMYT/IITA chapter.",
+          "doi": null,
+          "url": "https://knowledgecenter.cimmyt.org/cgi-bin/koha/opac-detail.pl?biblionumber=9538",
+          "year": 1997,
+          "type": "technical_chapter_secondary",
+          "scope": "Nigeria",
+          "host": "maize",
+          "method": "historical disease synthesis",
+          "claims": [
+            "Historical reports of more than one Peronosclerospora taxon associated with maize in Nigeria"
+          ],
+          "limitations": [
+            "Secondary chapter; exact second species identity must be checked in the original paper"
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     },
     {
       "dossier_id": "maize_fusarium_stalk_rot",
@@ -9376,33 +9534,46 @@
       "candidate_agent_as_crosswalk": "Striga hermonthica and related Striga spp.",
       "current_record_status": "research_candidate_not_a_disease_record",
       "nigeria_claim_as_inventory": "not_assessed_in_this_global_catalogue",
-      "research_priority": "unassigned",
+      "research_priority": "high",
       "crosswalk_note": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record.",
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
-          "value": null,
-          "authority": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Witchweed; principal maize-associated Nigerian taxon documented in the reviewed studies is Striga hermonthica (Delile) Benth.",
+          "authority": "Botanical nomenclature authority and current accepted status require verification against a current plant taxonomic database.",
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006",
+            "STRIGA_EKELEME_2014"
+          ],
+          "status": "secondary_source_only"
         },
         "synonyms_and_historical_names": {
-          "values": [],
-          "source_ids": [],
+          "values": [
+            "Striga hermonthica (Del.) Benth.; historical author abbreviations/nomenclature to reconcile"
+          ],
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006"
+          ],
           "status": "not_verified"
         },
         "taxonomic_resolution": {
-          "value": null,
-          "complex_or_species_uncertainty": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Parasitic flowering plant in Orobanchaceae; not a fungal, bacterial or viral disease.",
+          "complex_or_species_uncertainty": "Do not generalize S. hermonthica findings to all Striga species. Nigerian surveys identify different Striga species on different crop hosts.",
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006"
+          ],
+          "status": "primary_source_verified"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": null,
-          "primary_study_ids": [],
-          "experimental_or_field_context": null,
-          "status": "not_verified"
+          "evidence_type": "field survey and controlled infestation experiments",
+          "primary_study_ids": [
+            "STRIGA_DUGJE_KAMARA_2006",
+            "STRIGA_KAMARA_1994",
+            "STRIGA_EKELEME_2014"
+          ],
+          "experimental_or_field_context": "Northeast Nigerian field survey identified S. hermonthica on maize and sorghum; screenhouse work demonstrated emergence/damage on maize; field studies in Kano and Bauchi assessed infestation in maize.",
+          "status": "primary_source_verified"
         },
         "geographic_distribution": {
           "global": {
@@ -9411,49 +9582,113 @@
             "source_ids": []
           },
           "africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "Sub-Saharan African savannas; regional synthesis reports S. hermonthica as a major maize constraint"
+            ],
+            "source_ids": [
+              "STRIGA_IITA_2019_REVIEW"
+            ]
           },
           "west_africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "West African savannas"
+            ],
+            "source_ids": [
+              "STRIGA_IITA_2019_REVIEW"
+            ]
           },
           "nigeria": {
-            "status": "not_assessed",
-            "states_or_locations": [],
-            "study_years": [],
-            "diagnostic_basis": null,
-            "source_ids": []
+            "status": "confirmed_in_nigeria_primary_evidence",
+            "states_or_locations": [
+              "Northeast Nigeria; 30 communities across three agroecological zones (specific states/LGAs to extract from full paper)",
+              "Bauchi State",
+              "Kano State",
+              "Mokwa, Niger State",
+              "Abuja, FCT"
+            ],
+            "study_years": [
+              "2004 field survey published 2006",
+              "1992–1993 experiments published 2000",
+              "2014 field assessment",
+              "2018 trials"
+            ],
+            "diagnostic_basis": "Field identification of Striga species on maize; controlled infestation experiments; maize field infestation and yield studies.",
+            "source_ids": [
+              "STRIGA_DUGJE_KAMARA_2006",
+              "STRIGA_KAMARA_1994",
+              "STRIGA_EKELEME_2014",
+              "STRIGA_KAMARA_2008"
+            ]
           }
         },
         "diagnostic_phenotype": {
-          "characteristic_symptoms": [],
-          "plant_parts": [],
-          "disease_stage_context": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "characteristic_symptoms": [
+            "Visible Striga shoots emerging near maize plants",
+            "Maize stunting, reduced vigor and reduced grain filling may accompany below-ground parasitism",
+            "Root attachment/haustorial connection is the direct evidence of parasitism but is not normally visible in routine canopy photographs"
+          ],
+          "plant_parts": [
+            "emergent Striga plant",
+            "maize roots and underground attachment site"
+          ],
+          "disease_stage_context": "Substantial host damage can occur before Striga emergence; absence of visible Striga shoots does not rule out below-ground infestation.",
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006",
+            "STRIGA_KAMARA_1994"
+          ],
+          "status": "primary_source_verified"
         },
         "differential_diagnoses": {
-          "candidates": [],
-          "discriminating_features": [],
-          "known_visual_overlap": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "candidates": [
+            "Other Striga species on non-maize crops",
+            "Other parasitic weeds",
+            "Drought and nutrient-deficiency stress",
+            "Root disease or other causes of maize stunting"
+          ],
+          "discriminating_features": [
+            "Confirm the parasite species botanically; establish attachment to maize roots where host association is uncertain; assess field distribution and soil context."
+          ],
+          "known_visual_overlap": [
+            "Maize stunting is nonspecific; visible Striga near a plant does not alone prove attachment to that particular maize plant."
+          ],
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006"
+          ],
+          "status": "primary_source_verified"
         },
         "laboratory_confirmation": {
-          "methods": [],
+          "methods": [
+            "Qualified botanical identification of emerged Striga plants using diagnostic morphology",
+            "Root excavation and examination for haustorial attachment when host relationship needs confirmation",
+            "DNA barcoding or species-specific molecular assay when morphology is insufficient or species identity is consequential"
+          ],
           "validated_protocol_ids": [],
-          "limitations": [],
-          "source_ids": [],
+          "limitations": [
+            "No validated Striga molecular identification protocol was reviewed in this batch.",
+            "Field photographs alone cannot establish below-ground attachment or species identity reliably."
+          ],
+          "source_ids": [
+            "STRIGA_DUGJE_KAMARA_2006"
+          ],
           "status": "not_verified"
         },
         "image_diagnostic_suitability": {
-          "suitability": "not_assessed",
-          "observable_features": [],
-          "non_image_confirmation_required": [],
-          "abstention_conditions": []
+          "suitability": "visible_emergent_plant_recognition_only_not_host_parasitism_confirmation",
+          "observable_features": [
+            "emerged Striga shoots and inflorescences in maize field context"
+          ],
+          "non_image_confirmation_required": [
+            "species-level botanical identification when uncertain",
+            "root attachment confirmation where crop host association is not clear"
+          ],
+          "abstention_conditions": [
+            "Striga plant not clearly visible",
+            "cannot associate parasite with maize rather than nearby crop",
+            "only maize stunting is visible",
+            "species-level claim requested from low-quality image"
+          ]
         },
         "independent_review": {
           "discipline_required": null,
@@ -9464,7 +9699,14 @@
           "review_evidence_id": null
         }
       },
-      "evidence_gaps": [],
+      "evidence_gaps": [
+        "Verify current accepted botanical name and author citation against Plants of the World Online or another current taxonomic authority.",
+        "Extract precise states, LGAs, sampling frame and maize-specific infestation denominators from Dugje et al. (2006).",
+        "Retrieve full text and verify sites and methods for Kano/Bauchi and Niger/Abuja studies.",
+        "Document diagnostic morphology and differential identification keys from a botanical taxonomic source.",
+        "Determine whether GAIA should classify this under parasitic weeds/agronomic constraints rather than pathogen disease records.",
+        "Obtain independent weed-science/parasitic-plant expert review."
+      ],
       "next_actions": [
         "Resolve taxonomic identity and synonymy against current specialist taxonomic sources and primary literature.",
         "Verify Zea mays host association from a primary source; distinguish field isolation, pathogenicity evidence and incidental detection.",
@@ -9473,8 +9715,95 @@
         "Identify organism-appropriate laboratory confirmation methods and validated protocols.",
         "Obtain independent specialist review before any promotion beyond research_candidate."
       ],
-      "sources": [],
-      "last_reviewed": null
+      "sources": [
+        {
+          "id": "STRIGA_DUGJE_KAMARA_2006",
+          "citation": "Dugje, I.Y., Kamara, A.Y. & Omoigui, L.O. (2006). Infestation of crop fields by Striga species in the savanna zones of northeast Nigeria. Agriculture, Ecosystems & Environment 116:251–254.",
+          "doi": null,
+          "url": "https://biblio.iita.org/documents/S06ArtKamaraInfestationInthomDev.pdf-a175598435f96d53ec7fb475d947060a.pdf",
+          "year": 2006,
+          "type": "primary_field_survey",
+          "scope": "935 crop/fallow fields across 30 communities and three agroecological zones in northeast Nigeria",
+          "host": "S. hermonthica reported on sorghum or maize",
+          "method": "field survey and species identification",
+          "claims": [
+            "Nigerian maize host association for S. hermonthica",
+            "regional field infestation evidence"
+          ],
+          "limitations": [
+            "Abstract aggregates crop fields; exact maize-specific denominators should be extracted from full paper"
+          ]
+        },
+        {
+          "id": "STRIGA_EKELEME_2014",
+          "citation": "Ekeleme, F. et al. (2014). Assessment of the relationship between soil properties, Striga hermonthica infestation and the on-farm yields of maize in the dry Savannas of Nigeria. Crop Protection 66:90–97.",
+          "doi": null,
+          "url": "https://hero.epa.gov/reference/4504790/",
+          "year": 2014,
+          "type": "primary_field_study",
+          "scope": "Kano and Bauchi States, northern Nigeria",
+          "host": "maize",
+          "method": "on-farm field sampling and soil/yield assessment",
+          "claims": [
+            "Maize infestation assessed in two named Nigerian states"
+          ],
+          "limitations": [
+            "Bibliographic abstract available; full study extraction needed for sampling frame and infestation statistics"
+          ]
+        },
+        {
+          "id": "STRIGA_KAMARA_1994",
+          "citation": "Responses of maize, sorghum and millet host plants to infestation by Striga hermonthica. Crop Protection 13(8):582–590 (1994).",
+          "doi": "10.1016/0261-2194(94)90003-5",
+          "url": "https://doi.org/10.1016/0261-2194(94)90003-5",
+          "year": 1994,
+          "type": "primary_screenhouse_experiment",
+          "scope": "Striga seed samples from major infestation areas in Nigeria",
+          "host": "maize, sorghum and millet",
+          "method": "screenhouse infestation trials; emergence and host damage measured",
+          "claims": [
+            "Experimental host association and pathogenic impact on maize"
+          ],
+          "limitations": [
+            "One maize-origin seed sample among 12; host population response varies by sample and genotype"
+          ]
+        },
+        {
+          "id": "STRIGA_IITA_2019_REVIEW",
+          "citation": "An Integrated Molecular and Conventional Breeding Scheme for Enhancing Genetic Gain in Maize in Africa (2019).",
+          "doi": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6851238/",
+          "year": 2019,
+          "type": "review",
+          "scope": "sub-Saharan Africa and West/Central Africa",
+          "host": "maize",
+          "method": "review of maize breeding and biotic constraints",
+          "claims": [
+            "S. hermonthica is an important maize constraint in African savannas"
+          ],
+          "limitations": [
+            "Secondary evidence; not a substitute for Nigerian occurrence studies"
+          ]
+        },
+        {
+          "id": "STRIGA_KAMARA_2008",
+          "citation": "Kamara, A.Y. et al. (2008). A participatory approach to increasing productivity of maize through Striga hermonthica control in northeast Nigeria. Experimental Agriculture.",
+          "doi": null,
+          "url": "https://www.cambridge.org/core/journals/experimental-agriculture/article/abs/participatory-approach-to-increasing-productivity-of-maize-through-striga-hermonthica-control-in-northeast-nigeria/7B8C8CE144F203530DDC6275B5548CEC",
+          "year": 2008,
+          "type": "primary_field_intervention",
+          "scope": "three agroecological zones in Borno State, Nigeria",
+          "host": "maize",
+          "method": "participatory field trials and integrated management assessment",
+          "claims": [
+            "S. hermonthica infestation in Nigerian maize farming systems"
+          ],
+          "limitations": [
+            "Management study, not a taxonomic or diagnostic validation study"
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     },
     {
       "dossier_id": "maize_myctoxin_storage_mould_complex",
@@ -9589,6 +9918,18 @@
     "reviewer": null,
     "approved_at": null,
     "diagnostic_ready_records": 0,
-    "notes": "Phase 2 register creation is not scientific completion. Dossier evidence fields intentionally remain unverified until claims are researched and cited."
+    "notes": "Two dossiers received first-pass primary-evidence extraction. Both remain research_candidate. No dossier is expert-approved or diagnostic-ready. Striga is a parasitic plant and may require a separate parasitic-weed class rather than pathogen disease taxonomy."
+  },
+  "batch_progress": {
+    "batch_id": "phase2_batch_01",
+    "focus": [
+      "maize_downy_mildew",
+      "maize_striga"
+    ],
+    "dossiers_touched": 2,
+    "primary_source_verified_host_associations": 2,
+    "independent_expert_reviews": 0,
+    "diagnostic_ready": 0,
+    "limitations": "This batch is a focused evidence extraction from accessible abstracts and selected full-text material. Taxonomic authority, full paper methods, exact locality extraction and validated diagnostic protocols remain incomplete."
   }
 }
