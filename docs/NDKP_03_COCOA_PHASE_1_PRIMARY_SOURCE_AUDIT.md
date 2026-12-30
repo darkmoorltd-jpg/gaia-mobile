@@ -196,3 +196,33 @@ The inventory now distinguishes: (a) CSSV ORF1 leaf-PCR screening from sequence-
 
 Still open: obtain the five CSSV sequence accessions and sample crosswalk; seek author clarification for the 2009 clone-code and pot-count inconsistencies; audit complete tables and isolate metadata for Bello et al.; and extract the full 2025 biocontrol methods, replication and statistics. The 2017 32/49 versus 33/49 discrepancy, exact pod-severity denominators, seven CRVBV accession-to-isolate mappings, and nursery dieback trial denominators also remain unresolved. No national prevalence claim, diagnostic release or treatment recommendation follows from these additions.
 
+## 18. Source correction — Bello et al. *Phytophthora* media study
+
+The previous inventory draft described this as a 2012 study of 18 farms and listed *P. tropicalis*. That description is not supported by the publisher's accessible article record and is withdrawn. The corrected bibliographic record is Bello MO, Adejumo TO, Akinbobola AB and Oloye FF (2014), “Identification of *Phytophthora* Species on Cocoa Pods and Pod Husks Using Three Culture Media,” *Pakistan Journal of Scientific and Industrial Research Series B: Biological Sciences* 57(2):81–85, DOI 10.52763/PJSIR.BIOL.SCI.57.2.2014.81.85. The abstract describes infected cocoa pods and pod husks collected from four cocoa-producing states in southwestern Nigeria, compares tomato juice agar, cocoa bean agar and cocoa pod/bean agar, and reports morpho-cultural identification of *P. palmivora* and *P. megakarya*. Tomato juice agar supported the best growth. The accessible publisher abstract does not state 18 farms or report *P. tropicalis*. Those claims are removed pending full-paper verification. No sequence confirmation, isolate counts, farm-to-species map or pathogenicity experiment is established by the abstract. citeturn296599search8turn296599search10
+
+## 19. CRIN 2021 cocoa/cashew pathogen report — isolate-level extraction
+
+The CRIN 2021 Cocoa Research Programme report by Adeniyi and Adedeji is titled “Diversity based on DNA sequencing of *Lasiodiplodia* spp. and *Phytophthora* spp. Associated with Cashew and Cocoa Diseases in Nigeria.” It describes symptomatic cocoa pod collection from selected communities in Ondo, Oyo and Cross River, culture isolation, morphological description and nucleotide-sequence comparison. The report's cocoa isolate register identifies:
+
+| Disease/material | Source location | Reported isolate/strain label |
+|---|---|---|
+| Cocoa pod rot | Bolorunduro, Ondo | *Lasiodiplodia theobromae* ELS4 |
+| Cocoa pod rot | Owena, Ondo | *Lasiodiplodia pseudotheobromae* UY1356 |
+| Cocoa pod rot | Idanre, Ondo | *Botryosphaeria mamane* CBS117444 |
+| Cocoa pod rot | Akure, Ondo | *Lasiodiplodia theobromae* BT02 |
+| Cocoa pod rot / black pod | Idi-Ayunre, Oyo | *Lasiodiplodia theobromae* zm13581; *Phytophthora megakarya* PPG4 |
+| Black pod | Ajassor, Cross River | *Phytophthora megakarya* 61J5 |
+| Black pod | Bolorunduro, Owena, Idanre and Idi-Ayunre | *Botryosphaeria mamane* CBS117444 is also listed |
+
+The report additionally associates *Aspergillus* spp. and *Fusarium* spp. with cocoa pod rot at Idi-Ayunre. Do not promote these associated fungi to primary causal-agent labels without pathogenicity evidence. The report also lists cashew isolates (including GUCC9240, SKJM1103 and “gi”) in separate cashew disease categories; these must not be mislabelled as cocoa isolates.
+
+**Important data limitation:** the extracted report does not provide farm/tree/pod sample denominators or isolate counts per location. The isolate labels above are treated as reported culture/strain identifiers, not verified GenBank accession numbers. The report states that nucleotide sequences were compared, but the actual sequence accessions, loci, alignment coverage and isolate-to-sequence crosswalk remain to be recovered. Its percentages combine multiple crop/disease conditions and should not be interpreted as cocoa disease prevalence. citeturn976146view0
+
+## 20. Nursery dieback papers — access status
+
+The University of the West Indies journal records confirm the two 1959 papers and their Nigerian institutional authorship: Chant's Part I on disease description and nursery spread, and Chant & Hall's Part II on incidence factors and control. However, the publisher PDF links redirect to an article-login/payment page in the accessible session. Full methods, nursery denominators and control-trial data therefore remain unextracted. Do not infer those details from the title or from later secondary citations. The 1957 *Nature* report remains the accessible primary summary establishing a *Phytophthora* sp. as causal, with species unresolved. citeturn942025view1turn942025view2turn296599search3
+
+## 21. Current cocoa evidence closure status
+
+This pass corrects a previously overstated *Phytophthora* source and extracts CRIN's named cocoa isolate labels. The following are still not closed: the five CSSV sequence labels' GenBank accession mapping; the 2017 32/49 versus 33/49 count; the 2009 *M. incognita* clone-code and experimental-unit clarification; the black-pod pod-severity raw denominators; CRIN isolate-to-sequence accessions and sample denominators; and the 1959 nursery dieback full-text data. The 1959 journal's current access gate prevents claiming that its full-text audit is complete. No diagnostic release or timber transition is authorized by this evidence update.
+
