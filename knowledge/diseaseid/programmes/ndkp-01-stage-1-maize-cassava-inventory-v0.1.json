@@ -67,19 +67,21 @@
       "disease_id": "maize_rust",
       "crop": "maize",
       "name": "Maize rust",
-      "pathogen": "Puccinia species; species-level identification required",
-      "pathogen_status": "provisional",
+      "pathogen": "Puccinia sorghi (common rust) and Puccinia polysora (southern rust); species-level identification required",
+      "pathogen_status": "provisional_species_complex",
       "nigeria_status": "listed in NAERLS maize disease resources; current distribution and species composition not curated",
       "priority": "medium",
       "diagnostic_focus": [
-        "raised powdery rust pustules on leaf surfaces",
-        "record pustule colour, distribution and leaf surface",
-        "differentiate from other leaf spots and abiotic flecking"
+        "raised powdery pustules; document colour, shape and size",
+        "compare upper- and lower-leaf-surface distribution",
+        "common and southern rust may co-occur; confirm species by microscopy and/or validated molecular assay"
       ],
-      "record_status": "inventory_only",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "naerls_maize_disease",
-        "maize_training_manual"
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust",
+        "ncstate_corn_rusts",
+        "naerls_maize_disease"
       ]
     },
     {
