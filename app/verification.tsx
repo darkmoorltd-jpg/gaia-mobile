@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
@@ -97,16 +98,29 @@ export default function Verification() {
     if(!docEditable(req.type))return Alert.alert('Document locked','The Admin did not request a replacement for this document.');
     try{
       let id=caseId;if(!id)id=await startCase();
-      const picked=await DocumentPicker.getDocumentAsync({type:['application/pdf','image/jpeg','image/png','image/webp'],copyToCacheDirectory:true,multiple:false});
-      if(picked.canceled||!picked.assets?.[0])return;
-      const file=picked.assets[0];if(!file.size||file.size>10*1024*1024)throw new Error('File must be between 1 byte and 10 MB.');
-      const mime=file.mimeType||'application/octet-stream';if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(mime))throw new Error('Unsupported file type.');
-      const response=await fetch(file.uri);const blob=await response.blob();const bytes=await blob.arrayBuffer();
+      let file:any;
+      if(req.type==='SELFIE_PHOTOGRAPH'){
+        const permission=await ImagePicker.requestCameraPermissionsAsync();
+        if(!permission.granted)throw new Error('Camera permission is required to take your optional selfie. You can enable it in device settings.');
+        const captured=await ImagePicker.launchCameraAsync({mediaTypes:['images'],cameraType:ImagePicker.CameraType.front,allowsEditing:true,aspect:[1,1],quality:0.85});
+        if(captured.canceled||!captured.assets?.[0])return;
+        const asset=captured.assets[0];
+        file={uri:asset.uri,name:asset.fileName||('selfie-'+Date.now()+'.jpg'),mimeType:asset.mimeType||'image/jpeg',size:asset.fileSize};
+      }else{
+        const picked=await DocumentPicker.getDocumentAsync({type:['application/pdf','image/jpeg','image/png','image/webp'],copyToCacheDirectory:true,multiple:false});
+        if(picked.canceled||!picked.assets?.[0])return;
+        file=picked.assets[0];
+      }
+      const response=await fetch(file.uri);const blob=await response.blob();
+      const size=Number(file.size||blob.size||0);if(!size||size>10*1024*1024)throw new Error('File must be between 1 byte and 10 MB.');
+      const mime=file.mimeType||blob.type||'application/octet-stream';if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(mime))throw new Error('Unsupported file type.');
+      if(req.type==='SELFIE_PHOTOGRAPH'&&!mime.startsWith('image/'))throw new Error('A selfie must be an image.');
+      const bytes=await blob.arrayBuffer();
       const binary=Array.from(new Uint8Array(bytes)).map(b=>String.fromCharCode(b)).join('');
       const hash=sha256(binary);const ext=(file.name.split('.').pop()||'bin').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
       const path=user.id+'/'+id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
       const {error:upErr}=await supabase.storage.from('identity-onboarding-documents').upload(path,blob,{contentType:mime,upsert:false});if(upErr)throw upErr;
-      const {data,error}=await supabase.rpc('identity_farmer_document_register',{p_case_id:id,p_document_type:req.type,p_storage_path:path,p_filename:file.name.slice(0,180),p_mime_type:mime,p_byte_size:file.size,p_sha256_hex:hash});
+      const {data,error}=await supabase.rpc('identity_farmer_document_register',{p_case_id:id,p_document_type:req.type,p_storage_path:path,p_filename:String(file.name||'evidence-upload').slice(0,180),p_mime_type:mime,p_byte_size:size,p_sha256_hex:hash});
       if(error){await supabase.storage.from('identity-onboarding-documents').remove([path]);throw error;}
       setDocs(d=>({...d,[req.type]:data.status}));Alert.alert('Evidence uploaded','The file is privately stored and awaiting security scanning. It cannot be used for final approval until cleared.');
     }catch(e:any){Alert.alert('Upload failed',e.message||'Unable to upload evidence.');}
