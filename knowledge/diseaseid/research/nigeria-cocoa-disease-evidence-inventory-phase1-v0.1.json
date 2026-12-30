@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "review_date": "2026-12-30",
-  "status": "expanded_nigerian_cocoa_disease_evidence; source_metadata_corrected; primary_data_crosswalks_and_expert_review_pending",
+  "status": "expanded_nigerian_cocoa_disease_evidence; historical_blackpod_control_source_added; critical_primary_data_gaps_open",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
@@ -276,6 +276,18 @@
       "source_type": "primary_mixed_host_bark_patch_sampling_and_morphological_fungal_association",
       "scope": "Study in Osun State sampled dry, scaly whitish patches from trunks/branches of cocoa, kola nut and sweet orange at Osogbo, Ife, Ejigbo and Ilesha. A total of 108 samples covered all three host crops; design describes three farms × three tree types × three replicates at each of four sites. Cocoa patch scrapings had mean viable fungal count 1.90×10^4 CFU/g. The paper lists 10 fungal species in cocoa patch scrapings, including Chaetomium globosum, Emmonsia crescens, Candida parapsilosis, Aspergillus nidulans, Helminthosporium sp., Aspergillus niger, Penicillium verrucosum, Geotrichum candidum, Acremonium murorum, and Nigrospora sp. Authors report absence of pods on cocoa areas covered by the patches.",
       "limits": "108 is the total across three host crops and four sites, not a cocoa-only sample count. Identification is morphology-based and some reported taxa require modern specialist re-evaluation. No causal pathogenicity tests, multilocus sequence confirmation or proof that one fungus causes the patch syndrome. The paper's abstract/table text has internal inconsistency about 7 versus 10 cocoa-associated species; preserve the Table 4 list as reported and flag the discrepancy. Do not infer that these taxa are all cocoa pathogens or that the syndrome is a single-agent disease."
+    },
+    {
+      "id": "thorold_1959_blackpod_control",
+      "title": "Methods of controlling black-pod disease (caused by Phytophthora palmivora) of Theobroma cacao in Nigeria",
+      "authors": "Thorold CA",
+      "publisher": "Annals of Applied Biology 47(4):708–715",
+      "year": 1959,
+      "doi": "10.1111/j.1744-7348.1959.tb03487.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1744-7348.1959.tb03487.x",
+      "source_type": "historical_primary_field_control_study",
+      "scope": "Nigerian black-pod control study. The accessible abstract reports greater percentage diseased pods at closer tree spacings (5×5 to 8×8 ft) than wider spacings (10×10 to 15×15 ft), while closer spacings could still yield more healthy pods per acre. Frequent inspection on alternate days and removal of pods at earliest symptoms reduced pod losses, but the authors considered this potentially uneconomic unless potential yield was below 12 pods/tree. Copper fungicides applied by hand- or power-sprayer gave satisfactory control; the abstract recommends spraying at potential yields of 12 or more pods/tree based on economic return.",
+      "limits": "Abstract-level extraction only; full experimental design, plot/tree/pod denominators, replication, formulations, weather, effect sizes and statistical analysis have not been recovered. Historical recommendations are not current Nigerian pesticide advice and must not be operationalized without current registration, label, resistance, worker-safety and local efficacy review. The reported spacing trade-off means percentage diseased pods cannot be interpreted without healthy pods per area."
     }
   ],
   "candidate_diseases": [
