@@ -310,3 +310,122 @@ The separate 2022 Tijjani et al. paper on salinity and sheath-blight incidence/s
 - Sheath blight: field-derived isolate and morphology-based identification reported in Jigawa; molecular/pathogenicity confirmation and sampling denominator not established by the inspected article.
 
 Priority 1D is therefore a partial source audit, not closure. Continue seeking original full-text tables and institutional copies. Never fill absent denominators, isolate IDs, molecular accessions or experimental replication with assumptions.
+
+
+## 14. Priority 1E — six targeted source investigations (30 December 2026)
+
+### 14.1 Ahonsi (1995) false-smut thesis: full tables remain inaccessible in extracted text
+
+The ABU repository record confirms a 100-page thesis PDF and supplies a complete abstract. The directly opened PDF extraction exposes only 67 text lines: title page and abstract (PDF pages vi–vii in the printed pagination). It does not expose the thesis chapters, survey tables, raw observations, experimental design tables or appendices. Therefore the request to audit the full experimental tables is **not yet completed**.
+
+Verified abstract-level experimental facts:
+- 1992 survey in major rice-producing areas of Edo State; disease reported in all areas surveyed, greatest in Ovbiowun-Emai and Uokha.
+- Mean incidence/severity reported as 28.5%/13.9% for mid-August to mid-September and 8.9%/3.4% for late September to mid-October.
+- 1993 pathogenicity trial: panicle spray with chlamydospore or conidial suspension reproduced disease at heading; booting and milk-grain inoculations did not.
+- 1993–1994 field trials at Ovbiowun-Emai investigated sowing date, spacing, variety and fungicide sprays.
+- Seven varieties were screened at two sites; ITA 316, Ex-China and IRAT 170 were described as most resistant.
+- Spacing treatments 0.2 × 0.2 m, 0.4 × 0.4 m and 0.4 × 0.8 m were reported as not significantly different for disease severity at P=0.05.
+
+Not available from extracted text: survey denominator, number of farms/fields/panicles, disease scoring scale, sample selection, inoculum concentration, replicate counts, complete ANOVA, variety-by-site tables and raw yield data. No reconstruction from the abstract is acceptable. The thesis is 1995 historical evidence, not a current prevalence estimate. Its fungicide results are not current pesticide advice.
+
+A related 2001 paper by Ahonsi & Adeoti is independently accessible and reports seven genotypes at two farm sites near Ovbiowun-Emai in the 1993 wet season. It is a separate publication/experiment record and must not be silently substituted for the missing 1995 thesis tables.
+
+### 14.2 Babatola (1984) national rice nematode survey: abstract-level evidence only
+
+The 1984 article's bibliographic/abstract record reports a survey of plant-parasitic nematodes associated with rice across Nigeria. It names:
+- *Aphelenchoides besseyi* in rice seed/soil and associated with white tip;
+- *Hirschmanniella spinicaudata* and *H. oryzae* in swamp-rice contexts;
+- *Heterodera sacchari* around major sugarcane estates in swamp rice;
+- *Meloidogyne incognita* and *Pratylenchus brachyurus* in upland/rainfed rice.
+
+It also describes low levels of *A. besseyi* in seed and soil across the country and high *Hirschmanniella* populations in some rice monoculture areas. These are the authors' historical survey claims. The full paper and its tables were not obtained. The sampling frame, number of seed/soil/root samples, exact locations, extraction protocol, morphological diagnostic characters, voucher specimens and species confirmation methods remain unverified. Do not treat “throughout Nigeria” as a present-day national distribution map.
+
+### 14.3 Eche, Okeme & Mke (2025) Makurdi nematode field experiment: full paper and tables inspected
+
+Source: *International Journal of Entomology and Nematology Research* 9(1), 1–13; DOI 10.37745/ijenr.16/vol9n1113.
+
+Study design and sampling:
+- Two rainy-season trials, July–October 2021 and 2022, at the university Teaching and Research Station in Makurdi (the paper names the former Federal University of Agriculture, now Joseph Sarwuan Tarka University).
+- 24 plots, each 5 × 3 m; FARO 52 rice.
+- Eight treatments: cattle dung, chicken litter, goat dung, neem leaf powder, moringa leaf powder and eucalyptus leaf powder (each 5 t/ha), Furadan 10G check and untreated control.
+- Randomized complete block design, three replications.
+- Pre-planting and harvest soil samples described as 250 g/core sample from the 24 plots.
+- Nematodes extracted by a modified Whitehead & Hemming tray method and identified with Mai & Lyon (1975).
+
+Ten taxa reported:
+1. *Meloidogyne incognita*
+2. *Pratylenchus zeae*
+3. *Helicotylenchus multicinctus*
+4. *Tylenchus* sp.
+5. *Xiphinema index*
+6. *Hirschmanniella oryzae* (spelling varies in the paper)
+7. *Trichodorus* sp.
+8. *Criconemoides* sp.
+9. *Hoplolaimus clarissimus*
+10. *Rotylenchus* sp.
+
+The paper's tables 1a and 1b report treatment-specific population values for 2021 and 2022, with grand means and coefficients of variation. Examples of reported grand means include *M. incognita* 2,999.25 (2021) and 2,660.67 (2022); *H. oryzae* 739.91 and 2,091.75; *P. zeae* 781.81 and 1,662.13. Table 1a/1b values are reported in the article as nematode populations associated with the sampled soil; they are not field prevalence, disease incidence or national abundance estimates.
+
+Quality limitations:
+- One station and one rice cultivar; purposive experimental plots do not establish regional occurrence frequencies.
+- Identification relies on a 1975 morphological key; no DNA barcoding, voucher deposition or authenticated reference collection is reported in the inspected methods.
+- Inconsistent spelling appears in the abstract/results (e.g. “Hirschmaniella”/“Hirschmanniella”, “Pratylenchus zaea”/“zeae”, and variable *Hoplolaimus* spelling). Preserve the authors' raw labels in provenance and normalize only with an explicit taxonomic note.
+- The abstract and table narratives should not be converted into unqualified management recommendations. Amendment efficacy at one experimental station is not a validated GAIA treatment prescription.
+
+### 14.4 Nigerian rice blast isolate accessions: genome resources identified
+
+A public BioProject, PRJEB27419 (“Genome sequences of African field-isolates of rice blast fungus”), contains 28 rice blast fungal genome assemblies across Africa. Four Nigerian sample names were individually verified in public BioSample records:
+- NG0104 — BioSample SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1.
+- NG0110 — BioSample SAMEA4753522; SRA ERS2573621; assembly GCA_905114715.1.
+- NG0135 — BioSample SAMEA4753523; SRA ERS2573622.
+- NG0153 — BioSample SAMEA4753524; SRA ERS2573623; assembly GCA_905114735.1.
+
+These records describe *Pyricularia oryzae* / *Magnaporthe oryzae* genomic DNA and state that the rice blast fungus was isolated in Nigeria. The project is a valuable sequence resource. However, the four listed samples are a verified subset, not necessarily the complete Nigerian subset of the 28-isolate project. The inspected BioSample summaries do not expose Nigerian state, collection date, rice cultivar or precise field origin. Do not assume these are the same isolates as Dada & Fawole's six-location Nigerian ITS/actin study; that paper's abstract reports Epe, Edozhigi, Abeokuta, Badeggi, Ikenne and Ibadan but does not provide public accession numbers in the accessible abstract.
+
+### 14.5 RYMV molecular characterization and strain records: sequence accessions and nomenclature reconciled
+
+A 2004 *Journal of Virology* phylogenetic/phylogeographic study's isolate table records three Nigerian *Oryza sativa* RYMV isolates collected in 1985:
+- Nia — GenBank U23142.
+- Ni1 — AJ608213.
+- Ni2 — AJ608214.
+
+A 2005 capsid/serotype study classifies Ni1 and Ni2 as S1/AC. This is sequence-backed historical Nigerian evidence and should be retained at isolate/accession level.
+
+Separately, Onwughalu et al.'s Niger State study reports 2010–2015 isolates assigned to serogroups S1 and S2 by indirect TAS-ELISA. It describes S2 at Edozhigi and Gulu, and S1 at Wuya; a Wuya isolate was recovered from *Echinochloa colona*. These are serological groups from a later field collection, not sequence accessions or proof that the 1985 Ni1/Ni2 sequence isolates represent the same local populations.
+
+Alkali's 2012 ABU thesis abstract reports molecular characterization and strain labels S1, S2 and SX across northern Nigerian states. The thesis's exact amplicons, accession numbers, isolate-to-state mapping and phylogenetic support have not yet been extracted. Alkali et al. (2015) reports 35 representative isolates from seven states, four monoclonal antibodies, three major serogroups and six subgroups. Those serological groupings must not be relabelled as genome-defined lineages. Reconcile isolate IDs and possible overlap between the 2008–2010 thesis and 2015 paper before treating them as independent collections.
+
+### 14.6 Nigerian Xoo isolate origins and pathotypes: five Nigerian codes recovered
+
+Onasanya et al. (2009) full text states that 50 Xoo isolates from seven West African countries were obtained from the Africa Rice Center (WARDA) Plant Pathology Unit in Cotonou, with identity stated to have been confirmed by oxidative biochemical tests. The screenhouse pathotyping experiment was conducted at Cotonou from February to May 2007 against 18 rice cultivars, with three replications and clipping inoculation.
+
+The article's isolate code list identifies five Nigeria-coded isolates:
+- XNG-12
+- XNG-13
+- XNG-14
+- XNG-15
+- XNG-16
+
+The authors' pathotype assignments place:
+- XNG-13, XNG-14 and XNG-15 in Pta3;
+- XNG-12 in Ptb1;
+- XNG-16 in Ptb2.
+
+The paper reports Nigeria at country level as having Pta3, Ptb1 and Ptb2. This is a direct isolate-code-to-pathotype link, stronger than the earlier abstract-only country-level statement. But it is not a contemporary national prevalence survey: isolate codes indicate country of origin, while the inspected text does not give Nigerian state, farm, collection date or original collector for each isolate. Pta/Ptb are this study's operational virulence clusters based on lesion length on differential cultivars, not universal formal race nomenclature or genomic lineages.
+
+Onasanya et al. (2013) separately report 50 isolates from seven West African countries and RAPD-derived molecular types Mta/Mtb. The accessible abstract does not establish the Nigerian isolate count or IDs, nor whether the panel overlaps with the 2007/2009 collection. Treat it as a potentially related collection until provenance is reconciled. RAPD marker groups are not equivalent to genome phylogeny.
+
+A separate 2013 paper titled “Genetic Analysis and Molecular Identification of Virulence in Xanthomonas oryzae pv. oryzae Isolates” has a retraction notice indexed in PubMed. Do not use it as independent supporting evidence or a training-label source without checking the retraction notice and reason.
+
+### 14.7 Priority 1E disposition
+
+| Workstream | Status | What remains |
+|---|---|---|
+| Ahonsi 1995 thesis tables | Partial; abstract extracted only | Obtain readable full-text pages/tables or institutional scan |
+| Babatola 1984 survey | Abstract-only | Full paper, sampling denominators and diagnostic methods |
+| Makurdi 2025 nematodes | Full paper inspected | Taxonomic verification, voucher/sequence evidence, independent site replication |
+| Rice blast accessions | Four Nigerian BioSamples verified | Complete project-country mapping and field metadata; reconcile Dada/Fawole isolate identities |
+| RYMV molecular records | Three 1985 sequence accessions verified | Extract Alkali thesis accession/method tables; reconcile isolate overlap and serology nomenclature |
+| Xoo pathotypes | Five Nigerian isolate codes and Pta3/Ptb1/Ptb2 assignments recovered | Original Nigerian collection sites/date/collector and 2013 panel overlap |
+
+Priority 1E improves source resolution but does not close rice Priority 1, validate a diagnostic model, establish current national distribution, or authorize pesticide/nematicide advice.
