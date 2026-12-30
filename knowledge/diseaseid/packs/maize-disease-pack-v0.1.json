@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0.0",
+  "knowledge_pack_id": "maize_diseaseid_pack_v0_1",
+  "crop_id": "crop_maize",
+  "diseaseid_route": "diseaseid:maize",
+  "status": "research_seed",
+  "records": [
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_lethal_necrosis",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize lethal necrosis",
+        "scientific_name": "Maize chlorotic mottle virus + maize-infecting potyvirus complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "complex_or_mixed",
+        "pathogen_name": "Maize chlorotic mottle virus plus a maize-infecting potyvirus",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "ear"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_lethal_necrosis_symptom_1",
+          "description": "Early symptoms may begin as chlorotic specks that coalesce into chlorotic stripes starting near the base of the youngest leaves and extending toward leaf tips; the stripes can merge into irregular chlorotic mottling and later necrosis.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "symptom_id": "maize_lethal_necrosis_symptom_2",
+          "description": "Severe systemic disease can cause extensive leaf necrosis, premature plant death, stunting and malformed or poorly filled ears; severity depends in part on infection timing and host susceptibility.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "symptom_id": "maize_lethal_necrosis_symptom_3",
+          "description": "Maize chlorotic mottle virus alone may cause milder mottle or stripe symptoms; the severe lethal-necrosis syndrome is associated with synergistic co-infection with a maize-infecting potyvirus.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize chlorotic mottle virus infection without potyvirus co-infection",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MCMV alone can cause chlorotic mottle/stripes but is generally less severe than the synergistic mixed infection; molecular tests for both virus groups are needed."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Maize streak typically produces fine chlorotic streaks along veins; MLN commonly progresses from chlorotic specks/stripes to mottling and systemic necrosis. Confirm by virus-specific tests."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "condition": "Nitrogen or sulfur deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "N deficiency typically begins on older leaves with characteristic V-shaped chlorosis; S deficiency is more uniform on younger leaves. Neither establishes viral infection."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "condition": "Herbicide or drought injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, spray history, water stress and symptom timing; abiotic injury lacks evidence of virus infection and may follow application or stress gradients."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm growing conditions and presence of both causal virus groups in the same production area",
+          "Early infection, especially during early vegetative stages, can cause more severe stunting and ear loss"
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited source supports disease biology but does not establish current prevalence in Nigeria or any particular Nigerian state."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Mechanical transmission",
+          "conditions": "Confirm the route and local vector/pathogen presence before using this information for regional risk scoring.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "route": "Chrysomelid beetles and thrips can transmit MCMV",
+          "conditions": "Confirm the route and local vector/pathogen presence before using this information for regional risk scoring.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        },
+        {
+          "route": "Low-frequency seed contamination has been reported; local epidemiological importance requires confirmation.",
+          "conditions": "Confirm the route and local vector/pathogen presence before using this information for regional risk scoring.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual signs can support a differential but cannot establish pathogen species or mixed infection in every case.",
+          "Do not convert an image similarity score into a calibrated probability."
+        ],
+        "field_methods": [
+          "Record youngest-leaf symptom onset, plant age, spatial distribution and whether symptoms progress rapidly to systemic necrosis.",
+          "Inspect for vectors but do not infer virus identity from vector presence alone."
+        ],
+        "laboratory_methods": [
+          "RT-PCR or validated molecular assays for MCMV and the suspected potyvirus; demonstrate both agents to confirm the mixed infection syndrome.",
+          "Use validated serological assays where appropriate; test multiple symptomatic plants."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_and_lower_leaf_surface",
+          "close_up_lesion_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "recent rainfall/irrigation and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to lesion",
+          "capture multiple leaves and plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean seed/planting material where applicable, field sanitation and locally appropriate resistant or tolerant varieties. Base further intervention on confirmed diagnosis and locally validated extension guidance; no pesticide active ingredient or rate is prescribed here.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cimmyt_mln_manual_2021",
+          "title": "Maize Lethal Necrosis Disease Management: Technical Manual",
+          "publisher": "CIMMYT",
+          "url": "https://mln.cimmyt.org/wp-content/uploads/sites/39/2021/10/MLN-Disease-Management_Technical-Manual-CIMMYT.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2021-01-01",
+          "claim_scope": "Maize chlorotic mottle virus symptoms, synergistic co-infection with a maize-infecting potyvirus, symptom progression, transmission routes, affected tissues and severity differences by infection stage."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "The manual documents symptoms and transmission of MCMV and MLN complex; local Nigeria distribution and current vector prevalence are not established by this record.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_diplodia_leaf_streak",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Diplodia leaf streak",
+        "scientific_name": "Stenocarpella macrospora (syn. Diplodia macrospora)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Stenocarpella macrospora (syn. Diplodia macrospora)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "ear"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_diplodia_leaf_streak_symptom_1",
+          "description": "Leaf lesions are elongated streaks that can extend parallel to the leaf veins; lesion appearance and size vary with leaf age and environment.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        },
+        {
+          "symptom_id": "maize_diplodia_leaf_streak_symptom_2",
+          "description": "Fungal signs may be associated with lesions; collect lesion margins and preserve specimens for microscopic or molecular identification rather than relying on streak shape alone.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Northern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "NCLB commonly forms long cigar-shaped lesions that are not necessarily vein-limited; lesion morphology overlaps and pathogen confirmation may be required."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        },
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "GLS lesions are typically rectangular and bounded by leaf veins; examine lesion shape and use laboratory confirmation where uncertain."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        },
+        {
+          "condition": "Abiotic scorch or chemical injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Check whether injury follows spray drift, field edges or uniform exposure patterns; abiotic injury will not produce fungal structures attributable to Stenocarpella."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The diagnostic guide identifies corn (Zea mays) as the only known host in its account; do not extrapolate geographic prevalence beyond documented distribution."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited source supports disease biology but does not establish current prevalence in Nigeria or any particular Nigerian state."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "The cited diagnostic guide should be consulted for detailed pathogen biology and epidemiology; this record does not infer a vector route.",
+          "conditions": "Confirm the route and local vector/pathogen presence before using this information for regional risk scoring.",
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual signs can support a differential but cannot establish pathogen species or mixed infection in every case.",
+          "Do not convert an image similarity score into a calibrated probability."
+        ],
+        "field_methods": [
+          "Photograph multiple lesions at different stages, both leaf surfaces and whole-plant distribution.",
+          "Collect fresh symptomatic leaves with lesion margins and note cultivar, growth stage and field conditions."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of fungal structures and molecular identification can support confirmation; follow the cited diagnostic guide's specimen and diagnostic protocol."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_and_lower_leaf_surface",
+          "close_up_lesion_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "recent rainfall/irrigation and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to lesion",
+          "capture multiple leaves and plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean seed/planting material where applicable, field sanitation and locally appropriate resistant or tolerant varieties. Base further intervention on confirmed diagnosis and locally validated extension guidance; no pesticide active ingredient or rate is prescribed here.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "anderson_diplodia_leaf_streak_2021"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "anderson_diplodia_leaf_streak_2021",
+          "title": "Diplodia Leaf Streak of Corn: A Diagnostic Guide",
+          "publisher": "Plant Health Progress / APS",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PHP-01-21-0002-DG",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2021-07-22",
+          "claim_scope": "Diplodia leaf streak host (Zea mays), causal fungus Stenocarpella macrospora (syn. Diplodia macrospora), symptom/sign description and diagnostic differentiation from other corn foliar diseases."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "This is a geographically limited disease record; current Nigerian occurrence is not established. Symptom overlap with common maize foliar diseases requires expert or laboratory confirmation.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_tar_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Tar spot of maize",
+        "scientific_name": "Phyllachora maydis",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Phyllachora maydis",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "ear"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_tar_spot_symptom_1",
+          "description": "Small, raised, black, tar-like stromata develop on leaf surfaces and may be visible on both sides of the leaf; lesions can occur on green tissue and may coalesce or be surrounded by necrotic tissue in the tar spot complex.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        },
+        {
+          "symptom_id": "maize_tar_spot_symptom_2",
+          "description": "Symptoms and signs can resemble other foliar diseases and abiotic disorders; confirm that structures are characteristic stromata rather than superficial contamination or unrelated necrotic spots.",
+          "organ": "leaf_or_whole_plant",
+          "specificity": "supportive",
+          "progression": "Record stage and progression; visual pattern alone is not pathogen confirmation.",
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Physoderma brown spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Physoderma produces characteristic brown lesions and may show banded distribution across leaves; black tar-like stromata are a key feature supporting tar spot but microscopy is recommended."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        },
+        {
+          "condition": "Eyespot or other fungal leaf spots",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Small necrotic spots may overlap visually; inspect lesion structure and use microscopy/pathogen-specific methods."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        },
+        {
+          "condition": "Abiotic leaf spotting or chemical injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern and exposure history; abiotic lesions do not produce the pathogen's stromata."
+          ],
+          "tests": [
+            "Submit representative symptomatic tissue to a plant diagnostic laboratory; use pathogen-specific molecular or microscopy methods where indicated."
+          ],
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The diagnostic guide describes distribution in parts of the Americas and discusses pathogen geographic distribution; this record does not claim established Nigerian occurrence."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited source supports disease biology but does not establish current prevalence in Nigeria or any particular Nigerian state."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Disease development and epidemiology are described in the diagnostic guide; do not infer a Nigerian transmission pathway without local evidence.",
+          "conditions": "Confirm the route and local vector/pathogen presence before using this information for regional risk scoring.",
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual signs can support a differential but cannot establish pathogen species or mixed infection in every case.",
+          "Do not convert an image similarity score into a calibrated probability."
+        ],
+        "field_methods": [
+          "Capture macro photographs of black stromata with scale, plus whole-leaf and whole-plant context.",
+          "Record field location, date, cultivar and weather history; preserve specimens using the guide's instructions."
+        ],
+        "laboratory_methods": [
+          "Microscopy and diagnostic procedures described in the APS guide should be used for confirmation; pathogenicity testing may be required for research-level confirmation."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_and_lower_leaf_surface",
+          "close_up_lesion_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "recent rainfall/irrigation and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to lesion",
+          "capture multiple leaves and plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean seed/planting material where applicable, field sanitation and locally appropriate resistant or tolerant varieties. Base further intervention on confirmed diagnosis and locally validated extension guidance; no pesticide active ingredient or rate is prescribed here.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_tar_spot_diagnostic_2022"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_tar_spot_diagnostic_2022",
+          "title": "Tar Spot of Corn: A Diagnostic and Methods Guide",
+          "publisher": "Plant Health Progress / APS",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHP-04-22-0033-DG",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2022-01-01",
+          "claim_scope": "Tar spot pathogen taxonomy, host range, symptoms/signs, specimen handling, pathogenicity testing, diagnostic protocols, geographic distribution and visual differentials."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Tar spot is not established as a Nigerian field diagnosis by the cited source; include as a global differential/reference only until local surveillance confirms occurrence.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    }
+  ],
+  "governance": {
+    "autonomous_diagnosis_enabled": false,
+    "expert_review_required": true,
+    "field_validation_required": true,
+    "review_status": "source_checked_research_seed",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Only records with claim-level references are included in this initial tranche.",
+      "Global reference disease does not imply Nigerian presence.",
+      "Visual symptoms alone are not always sufficient for pathogen identification.",
+      "Do not provide pesticide active ingredients or rates without current Nigerian registration and label review."
+    ]
+  }
+}
