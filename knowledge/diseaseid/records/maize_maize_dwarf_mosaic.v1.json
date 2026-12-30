@@ -65,7 +65,7 @@
       ],
       "source_ids": [
         "mdm_ucipm",
-        "mln_review"
+        "mdm_review"
       ]
     },
     {
@@ -165,6 +165,16 @@
       "retrieved_on": "2026-12-30",
       "licence": null,
       "claim_scope": "Maize virus disease catalogue context."
+    },
+    {
+      "source_id": "mdm_review",
+      "title": "Plant Viruses of Agricultural Importance: Current and Future Perspectives of Virus Disease Management Strategies",
+      "publisher": "Phytopathology",
+      "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-05-22-0167-RVW",
+      "source_type": "review",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Maize virus disease overview used for comparative virus differential context."
     }
   ],
   "governance": {
