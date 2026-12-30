@@ -1,15 +1,15 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "review_date": "2026-12-30",
-  "status": "expanded_primary_source_audit_with_crvbv_accessions_and_black_pod_denominators; broader_taxonomy_and_expert_review_pending",
+  "status": "expanded_nigerian_cocoa_disease_evidence; full_text_extraction_and_expert_review_pending",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
     "jurisdiction": "Nigeria"
   },
-  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback.",
+  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback. Additional Nigerian evidence tracks added for Phytophthora nursery dieback, root-knot nematode disease, a six-state CSSV PCR survey, and historical disease watchlist topics; these are not all sequence-confirmed or currently distributed.",
   "evidence_rules": [
     "Keep historical CSSV serology, CSSD-associated badnavirus PCR, and sequence-defined CRVBV evidence distinct.",
     "Do not infer virus species from swollen-shoot symptoms or from legacy ELISA strain reactivity.",
@@ -159,6 +159,74 @@
       "source_type": "historical_primary_field_and_pathology_report",
       "scope": "Historical Nigerian report describes Sahlbergella singularis feeding injury on young shoots and secondary invasion of necrotic patches by Colletotrichia rigiduscula, with possible canopy dieback and tree death.",
       "limits": "Historical taxonomic names and diagnostic methods require modern reassessment. Treat as a mirid-injury/secondary-fungus complex, not proof of a currently prevalent standalone Colletotrichia disease."
+    },
+    {
+      "id": "chant_1957_phytophthora_seedling_dieback",
+      "title": "A Die-back of Cacao Seedlings in Nigeria caused by a Species of Phytophthora",
+      "authors": "Chant SR",
+      "publisher": "Nature 180:1494–1495",
+      "year": 1957,
+      "doi": "10.1038/1801494b0",
+      "url": "https://www.nature.com/articles/1801494b0",
+      "source_type": "primary_nursery_disease_observation_and_pathogenicity",
+      "scope": "Reports a seedling dieback observed from September 1954 in Agricultural Department nurseries at multiple localities in western Nigeria. A Phytophthora species was established as causal; inoculation of healthy cocoa pods produced symptoms resembling black pod caused by P. palmivora. A particular nursery reportedly lost up to 70% of young seedlings.",
+      "limits": "The causal organism is identified only as Phytophthora sp. in the accessible report; do not assign P. palmivora species based only on similar pod symptoms. Historical nursery context; current distribution and taxonomy unverified."
+    },
+    {
+      "id": "chant_hall_1959_seedling_dieback_series",
+      "title": "Investigations on a Seedling Die-back of Theobroma cacao L. in Nigeria I & II",
+      "authors": "Chant SR; Hall THR (Part II)",
+      "publisher": "Tropical Agriculture 36(2), 1959",
+      "year": 1959,
+      "url": "https://journals.sta.uwi.edu/ojs/index.php/ta/article/view/4246",
+      "source_type": "primary_nursery_epidemiology_and_management_studies",
+      "scope": "Two-part Nigerian study describing seedling dieback and its spread in nurseries, followed by factors affecting incidence and control. Authors affiliated with Federal Department of Agricultural Research and Western Region Ministry of Agriculture, Moor Plantation, Ibadan.",
+      "limits": "Full papers and figures should be retrieved for causal isolate details, nursery denominators, environmental factors and control-trial design. Do not assume species identity beyond the linked 1957 Phytophthora report without direct cross-reference."
+    },
+    {
+      "id": "okeniyi_et_al_2009_root_knot_resistance",
+      "title": "Evaluation of cacao (Theobroma cacao L.) clones for resistance to root-knot nematode Meloidogyne incognita",
+      "authors": "Okeniyi MO; Afolami SO; Fademi AO; Aikpokpodion P",
+      "publisher": "Journal of Applied Biosciences 17:913–921",
+      "year": 2009,
+      "url": "https://www.m.elewa.org/JABS/2009/17/4.pdf",
+      "source_type": "primary_greenhouse_and_nursery_pathogenicity_experiment",
+      "scope": "CRIN and University of Agriculture Abeokuta researchers tested 12 cacao clones in screenhouse and nursery experiments with 0 or 5,000 M. incognita eggs per seedling, four replicates, evaluating growth and nematode response. Reports M. incognita as a Nigerian cocoa seedling pathogen and evaluates host response.",
+      "limits": "Controlled inoculation establishes pathogenic potential under experiment, not field prevalence or the cause of any particular field dieback. Extract complete tables and clone-specific resistance statistics before using cultivar rankings."
+    },
+    {
+      "id": "cssv_nigeria_survey_2021",
+      "title": "Cacao swollen shoot virus detection and DNA barcoding of its vectors and putative vectors in Theobroma cacao L. by using polymerase chain reaction",
+      "authors": "Primary research team; verify full author list from article",
+      "publisher": "Peer-reviewed article, PubMed Central PMC9645568",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9645568/",
+      "source_type": "primary_multistate_molecular_field_survey",
+      "scope": "Survey sampled symptomatic and asymptomatic leaves and female mealybugs in Abia, Akwa Ibom, Cross River, Edo, Ondo and Oyo States. Abstract reports 2,568 cacao leaves from 1,052 trees screened by PCR using CSSV-specific ORF1 primers, with vector barcoding objectives.",
+      "limits": "Extract state-by-state sample counts, PCR positives, sequence accessions, assay specificity, mealybug taxa and tree-level sampling frame from full text before reporting prevalence or species distribution. CSSV primer positivity must not be conflated with CRVBV/CSSGMV genome confirmation."
+    },
+    {
+      "id": "crin_annual_report_2021_cocoa_associated_fungi",
+      "title": "CRIN Annual Report 2021 compilation — Cocoa and cashew associated pathogen survey",
+      "authors": "Cocoa Research Institute of Nigeria research team; individual authors to verify",
+      "publisher": "CRIN Annual Report 2021 compilation",
+      "year": 2021,
+      "url": "https://crin.gov.ng/wp-content/uploads/2022/07/ANNUAL-REPORT-2021COMPILATION.pdf",
+      "source_type": "institutional_primary_field_isolation_morphology_and_nucleotide_sequence_report",
+      "scope": "Field collection of symptomatic cocoa pods in Ondo, Oyo and Cross River States with laboratory isolation, morphological description and nucleotide sequencing. Report lists associated fungi including Lasiodiplodia theobromae, Aspergillus niger, A. flavus, Colletotrichum gloeosporioides, Fusarium spp., Botryosphaeria mamane and Phytophthora megakarya, with varying occurrence percentages.",
+      "limits": "Report covers cocoa and cashew together; some taxa are associated fungi rather than demonstrated primary cocoa pathogens. Extract cocoa-only isolate-by-sample and accession data, verify spelling/taxonomy (e.g. Botryosphaeria mamane), distinguish sequences from morphological identifications, and verify pathogenicity before assigning causal status."
+    },
+    {
+      "id": "thorold_1953_cocoa_disease_control_nigeria",
+      "title": "Observations on fungicide control of witches' broom, black-pod and pink disease of Theobroma cacao",
+      "authors": "Thorold CA",
+      "publisher": "Annals of Applied Biology 40(2):362–376",
+      "year": 1953,
+      "doi": "10.1111/j.1744-7348.1953.tb01088.x",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1744-7348.1953.tb01088.x",
+      "source_type": "historical_primary_field_control_observations",
+      "scope": "Historical paper reports spraying experiments initiated in Trinidad and continued in Nigeria in 1950, addressing witches' broom, black pod and pink disease. Abstract notes pod losses may include Phytophthora and Diplodia infections in addition to witches' broom disease.",
+      "limits": "Abstract alone does not establish Nigerian occurrence, pathogen identity or incidence for each named disease; retrieve full paper and separate Nigerian trial observations from Trinidad work. Witches' broom and pink disease should remain historical watchlist records until Nigerian-specific diagnosis and causal agent evidence are extracted."
     }
   ],
   "candidate_diseases": [
@@ -175,7 +243,8 @@
       "evidence_source_ids": [
         "dongo_orisajo_2007_cssv_elisa",
         "dongo_chingandu_brown_2017_iscr",
-        "chingandu_et_al_2019_crvbv"
+        "chingandu_et_al_2019_crvbv",
+        "cssv_nigeria_survey_2021"
       ],
       "visual": [
         "shoot/stem swelling",
@@ -200,7 +269,8 @@
         "Symptoms cannot identify CRVBV or distinguish badnavirus species.",
         "2007 ACP-ELISA reactivity is not sequence confirmation and differed by assay format.",
         "2017 proceedings and 2019 paper have different sample frames; reconcile denominators and isolate crosswalks.",
-        "Do not assume every historic CSSV record is CRVBV."
+        "Do not assume every historic CSSV record is CRVBV.",
+        "The 2021 six-state CSSV PCR survey is a separate primer-defined evidence stream; extract its state-level results and accessions before combining it with CRVBV/CSSGMV genome evidence."
       ]
     },
     {
@@ -356,9 +426,115 @@
         "Do not merge pod-incidence, tree-incidence, pod-severity and pod-loss metrics.",
         "A visual black-pod phenotype does not identify Phytophthora species."
       ]
+    },
+    {
+      "id": "cocoa_phytophthora_seedling_dieback",
+      "name": "Phytophthora-associated cacao nursery seedling dieback",
+      "agents": [
+        "Phytophthora sp. (species unresolved in 1957 Nigerian report)"
+      ],
+      "priority": "research",
+      "nigeria_status": "historical_nigerian_nursery_occurrence_and_pathogenicity_report_from_1954_onwards; current distribution_unknown",
+      "evidence_source_ids": [
+        "chant_1957_phytophthora_seedling_dieback",
+        "chant_hall_1959_seedling_dieback_series"
+      ],
+      "visual": [
+        "seedling wilt and progressive dieback",
+        "stem or collar necrosis may occur; exact symptom descriptions require full paper audit",
+        "patchy nursery mortality"
+      ],
+      "differentials": [
+        "Meloidogyne root-knot damage",
+        "damping-off caused by other oomycetes or fungi",
+        "waterlogging and root hypoxia",
+        "drought stress",
+        "stem injury"
+      ],
+      "confirmation": [
+        "inspect root collar and roots",
+        "isolate oomycete from advancing lesion/root margin",
+        "molecularly identify isolate to species",
+        "pathogenicity testing and re-isolation"
+      ],
+      "limits": [
+        "The 1957 report identifies Phytophthora only to genus; pod symptoms resembling P. palmivora do not prove species identity.",
+        "Do not treat this as current nursery prevalence.",
+        "Visual seedling wilt is nonspecific."
+      ]
+    },
+    {
+      "id": "cocoa_root_knot_nematode_disease",
+      "name": "Cacao root-knot nematode disease / Meloidogyne-associated seedling decline",
+      "agents": [
+        "Meloidogyne incognita"
+      ],
+      "priority": "high",
+      "nigeria_status": "Nigerian CRIN-linked controlled inoculation and clone-resistance studies; historical field/nursery reports cited by Nigerian researchers",
+      "evidence_source_ids": [
+        "okeniyi_et_al_2009_root_knot_resistance",
+        "crin_annual_report_2021_cocoa_associated_fungi"
+      ],
+      "visual": [
+        "root galls and distorted feeder roots",
+        "stunting and reduced shoot growth",
+        "chlorosis, wilting and dieback in severe cases",
+        "poor seedling establishment"
+      ],
+      "differentials": [
+        "Phytophthora nursery dieback",
+        "waterlogging or drought",
+        "nutrient deficiency",
+        "other plant-parasitic nematodes"
+      ],
+      "confirmation": [
+        "wash roots and inspect for galls",
+        "extract and identify nematodes from roots and rhizosphere soil",
+        "species-level confirmation using validated morphology and molecular assay",
+        "quantify population density and relate to plant response"
+      ],
+      "limits": [
+        "Above-ground symptoms are nonspecific; root galling and nematode identification are required.",
+        "Greenhouse inoculation does not establish national field prevalence.",
+        "Do not recommend nematicides without current Nigerian registration and label review."
+      ]
+    },
+    {
+      "id": "cocoa_cacao_necrosis_nepovirus_watchlist",
+      "name": "Cacao necrosis nepovirus (historical Nigeria report; verification watchlist)",
+      "agents": [
+        "Cacao necrosis nepovirus (historical taxonomic designation; current taxonomy and Nigerian isolate status to verify)"
+      ],
+      "priority": "watchlist",
+      "nigeria_status": "historical secondary-source distribution record cites Nigeria; primary Nigerian report and modern sequence confirmation not yet recovered",
+      "evidence_source_ids": [],
+      "visual": [
+        "translucent or necrotic spots along leaf midrib and major veins",
+        "terminal shoot dieback reported in early disease descriptions"
+      ],
+      "differentials": [
+        "CSSD-associated badnaviruses",
+        "leaf-spot fungi",
+        "nutrient or herbicide injury"
+      ],
+      "confirmation": [
+        "locate and audit original Nigerian report",
+        "collect symptomatic tissue with chain of custody",
+        "use validated nepovirus-specific molecular tests and sequencing"
+      ],
+      "limits": [
+        "Do not assert current Nigerian occurrence from secondary distribution summaries.",
+        "No primary Nigerian sequence accession verified in this inventory.",
+        "Keep as watchlist, not a confirmed Nigerian disease record."
+      ]
     }
   ],
   "next_tracks": [
+    "Extract the 2021 six-state CSSV survey state-by-state denominators, positive counts, mealybug identities and sequence accessions; maintain CSSV PCR and CRVBV/CSSGMV species evidence separately.",
+    "Audit Chant 1957 and Chant & Hall 1959 full texts for nursery sample denominators, causal Phytophthora isolate identity and epidemiological factors.",
+    "Extract Okeniyi et al. 2009 clone-by-clone resistance and nematode reproduction tables; separate controlled pathogenicity from field occurrence.",
+    "Audit the CRIN 2021 cocoa/cashew report isolate-by-host matrix, accession numbers and pathogenicity evidence; do not promote associated fungi to primary pathogens without evidence.",
+    "Retrieve Thorold 1953 full text and verify which witches broom/pink disease observations were actually made in Nigeria versus Trinidad.",
     "Resolve exact isolate-to-accession mapping for MH785297–MH785303 using corrected supplementary material and NCBI records; NIG5=MH029281 and NIG18=MH029282 are explicit in the article.",
     "Update taxonomy mapping: CRVBV is the historical name used in the 2019 paper; the 2024 surveillance paper reports the ICTV Badnavirus Working Group species name Cacao swollen shoot Ghana M virus (CSSGMV). Do not confuse Ghana isolate MF642724 with the nine Nigerian genomes.",
     "Reconcile 2017 proceedings 32/49 versus 33/49 against source worksheets or author correction; 2019 paper independently reports 16/18 positives using a new 1,068-bp assay, but this does not correct the 49-sample count.",
