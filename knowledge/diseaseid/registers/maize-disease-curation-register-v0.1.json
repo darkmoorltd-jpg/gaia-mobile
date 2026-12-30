@@ -202,26 +202,28 @@
       "name": "Diplodia ear rot",
       "pathogen": "Stenocarpella maydis",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "cpn_overview_ear_rots_2024",
+        "sdsu_corn_diseases_management_2019",
+        "ufifas_corn_ear_rot_2025"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_gibberella_ear_rot",
       "name": "Gibberella ear rot",
       "pathogen": "Fusarium graminearum species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "manitoba_gibberella_ear_rot",
+        "sdsu_gibberella_fusarium_ear_rots_2022",
+        "psu_corn_ear_rots_mycotoxins_2025"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_fusarium_ear_rot",
@@ -242,26 +244,28 @@
       "name": "Aspergillus ear rot",
       "pathogen": "Aspergillus flavus species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "ncsu_corn_ear_rots_mycotoxins_2023",
+        "uaex_corn_diseases_nematodes_2014",
+        "ufifas_corn_ear_rot_2025"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_rhizoctonia_banded_leaf_sheath_blight",
       "name": "Banded leaf and sheath blight",
       "pathogen": "Rhizoctonia solani species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "iimr_maize_diseases_management_2023",
+        "plantix_banded_leaf_sheath_blight",
+        "aps_compendium_corn_4e"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_common_smut",
@@ -282,13 +286,14 @@
       "name": "Head smut",
       "pathogen": "Sporisorium reilianum",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "pnw_head_smut_corn_2026",
+        "tamu_corn_plant_disease_handbook",
+        "aps_compendium_corn_4e"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_maize_downy_mildew",
@@ -461,7 +466,8 @@
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
       "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation.",
-      "Five further candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation."
+      "Five further candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation.",
+      "Five additional maize candidates now have structured source-checked records; all remain research seeds pending independent expert review and Nigerian field validation."
     ]
   }
 }
