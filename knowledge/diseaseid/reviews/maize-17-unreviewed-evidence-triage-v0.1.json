@@ -1,0 +1,186 @@
+{
+  "review_id": "maize_17_unreviewed_evidence_triage_v0_1",
+  "version": "0.1.0",
+  "reviewed_on": "2026-12-30",
+  "scope": "Desktop evidence triage of the 17 maize records marked governance.review_status=not_reviewed. This is not independent expert review, laboratory validation, or Nigerian occurrence surveillance.",
+  "policy": [
+    "A catalogue entry alone does not validate detailed symptoms, differential diagnosis, epidemiology or laboratory protocols.",
+    "No record is promoted to source_checked, expert_reviewed, field_validated or approved by this triage.",
+    "International or regional presence is not evidence of Nigerian occurrence.",
+    "Draft records must not be used as autonomous DiseaseID labels.",
+    "Unresolved taxonomy, host attribution or disease identity must remain on hold rather than be guessed."
+  ],
+  "dispositions": [
+    {
+      "disease_id": "maize_stewarts_wilt",
+      "disposition": "retain_candidate",
+      "supported_claims": "University of Idaho Extension supports maize host, Pantoea stewartii subsp. stewartii, seedling wilt and leaf-blight phases.",
+      "gaps_and_required_actions": "Add claim-level assay sources; no Nigerian occurrence established.",
+      "source_urls": [
+        "https://www.uidaho.edu/extension/food/ipm/ag-pests/stewarts-wilt",
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx"
+      ]
+    },
+    {
+      "disease_id": "maize_holcus_spot",
+      "disposition": "retain_candidate",
+      "supported_claims": "UMN Extension supports maize host, Pseudomonas syringae pv. syringae, lesion progression, wet/warm weather and paraquat-injury differential.",
+      "gaps_and_required_actions": "Replace generic differentials with specific evidence-backed comparisons; no Nigerian occurrence established.",
+      "source_urls": [
+        "https://extension.umn.edu/agriculture/crop-production/corn/holcus-spot-on-corn"
+      ]
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_blight",
+      "disposition": "revise_before_review",
+      "supported_claims": "APS and EPPO support maize bacterial leaf blight association with Acidovorax avenae subsp. avenae under historical nomenclature.",
+      "gaps_and_required_actions": "Resolve current accepted taxonomy/synonymy; current symptom description is too generic; do not promote on catalogue evidence alone.",
+      "source_urls": [
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+        "https://gd.eppo.int/taxon/PSDMAV",
+        "https://www.plantdiseases.org/bacterial-leaf-blight-and-stalk-rot-corn-maize"
+      ]
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_streak",
+      "disposition": "retain_candidate",
+      "supported_claims": "APS review supports Xanthomonas vasicola pv. vasculorum, interveinal streaks, lower-leaf onset and rain/irrigation splash spread; ASTA lists corn host and several African countries.",
+      "gaps_and_required_actions": "Do not infer Nigerian presence; remove unsupported claim that bacterial exudate is routinely visible.",
+      "source_urls": [
+        "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-01-20-0018-PER",
+        "https://phytodatabase.org/detail/pest/828",
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx"
+      ]
+    },
+    {
+      "disease_id": "maize_bacterial_stripe_leaf_spot",
+      "disposition": "retain_candidate",
+      "supported_claims": "APS and a disease narrative support maize bacterial stripe, Pseudomonas andropogonis/Burkholderia andropogonis synonymy and Zea mays host association.",
+      "gaps_and_required_actions": "Resolve current nomenclature; verify whether combined 'stripe and leaf spot' label is one disease entity or multiple presentations.",
+      "source_urls": [
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+        "https://www.plantdiseases.org/sites/default/files/plant_disease/narratives/9.pdf",
+        "https://phytodatabase.org/detail/pest/786"
+      ]
+    },
+    {
+      "disease_id": "maize_chocolate_spot",
+      "disposition": "revise_before_review",
+      "supported_claims": "APS lists chocolate spot of maize with Pseudomonas syringae pv. coronafaciens; EPPO records chocolate spot of corn as a common name.",
+      "gaps_and_required_actions": "Evidence is mostly catalogue/taxonomic; maize-specific symptoms and modern host-pathogen evidence need primary support.",
+      "source_urls": [
+        "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+        "https://gd.eppo.int/taxon/PSDMCO"
+      ]
+    },
+    {
+      "disease_id": "maize_bushy_stunt",
+      "disposition": "revise_before_review",
+      "supported_claims": "A 2022 peer-reviewed Peru study and Argentina's national pest surveillance record support maize bushy-stunt symptoms and phytoplasma association.",
+      "gaps_and_required_actions": "Do not encode one 16SrI-group causal identity as universal; multiple phytoplasmas associate with the syndrome. No Nigerian occurrence established.",
+      "source_urls": [
+        "https://link.springer.com/article/10.1007/s10658-022-02470-5",
+        "https://www.sinavimo.gob.ar/plaga/maize-bushy-stunt-phytoplasma"
+      ]
+    },
+    {
+      "disease_id": "maize_redness",
+      "disposition": "hold_watchlist",
+      "supported_claims": "No adequate claim-level source located in this review.",
+      "gaps_and_required_actions": "Causal taxon and stable symptom criteria remain unresolved; exclude from diagnostic labels pending primary evidence.",
+      "source_urls": []
+    },
+    {
+      "disease_id": "maize_chlorotic_dwarf",
+      "disposition": "retain_candidate",
+      "supported_claims": "NC State and University of Kentucky sources support MCDV maize symptoms including yellowing, stunting, shortened internodes, reddening and reduced ear size.",
+      "gaps_and_required_actions": "Add current virus taxonomy and validated confirmation sources; distinguish from MDMV and corn stunt.",
+      "source_urls": [
+        "https://content.ces.ncsu.edu/major-corn-diseases-in-north-carolina",
+        "https://veggiescout.mgcafe.uky.edu/maize-chlorotic-dwarf-virus"
+      ]
+    },
+    {
+      "disease_id": "maize_mosaic_virus_disease",
+      "disposition": "revise_before_review",
+      "supported_claims": "Lucid/Plant Protection Portal supports maize mosaic nucleorhabdovirus, maize/itch grass hosts, yellow-green stripes, stunting and Peregrinus maidis transmission.",
+      "gaps_and_required_actions": "Update to current ICTV taxon/name; add validated diagnostic confirmation sources.",
+      "source_urls": [
+        "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/maize_mosaic_074.htm"
+      ]
+    },
+    {
+      "disease_id": "maize_rough_dwarf",
+      "disposition": "hold_watchlist",
+      "supported_claims": "No adequate maize-specific authoritative source located in this review.",
+      "gaps_and_required_actions": "Pathogen identity, current taxonomy and symptom set not validated; do not use as diagnostic label pending primary sources.",
+      "source_urls": []
+    },
+    {
+      "disease_id": "maize_white_line_mosaic",
+      "disposition": "hold_watchlist",
+      "supported_claims": "No adequate source located to establish current virus taxonomy, maize host association or reproducible symptoms.",
+      "gaps_and_required_actions": "A historical name/catalogue mention is insufficient for a disease record or model class.",
+      "source_urls": []
+    },
+    {
+      "disease_id": "maize_charcoal_rot",
+      "disposition": "retain_candidate",
+      "supported_claims": "UC IPM and Penn State Extension support maize stalk shredding/pith rot and black Macrophomina phaseolina microsclerotia; water stress is a risk factor.",
+      "gaps_and_required_actions": "Keep maize stalk disease separate from other crop presentations; no Nigerian maize occurrence established.",
+      "source_urls": [
+        "https://ipm.ucanr.edu/agriculture/corn/charcoal-rot/",
+        "https://extension.psu.edu/scouting-for-stalk-rots-in-corn"
+      ]
+    },
+    {
+      "disease_id": "maize_late_wilt",
+      "disposition": "revise_before_review",
+      "supported_claims": "Maize-specific secondary source describes late wilt and uses Magnaporthiopsis maydis.",
+      "gaps_and_required_actions": "Update older Harpophora maydis nomenclature with authoritative synonymy; stronger diagnostic and symptom references required.",
+      "source_urls": [
+        "https://www.plantix.net/en/library/plant-diseases/100295/late-wilt-of-maize/"
+      ]
+    },
+    {
+      "disease_id": "maize_nigrospora_ear_rot",
+      "disposition": "retain_candidate",
+      "supported_claims": "Bayer and PNW handbook support Nigrospora-associated maize ear/cob rot: dark mould/spores, loose/light kernels and tattered cobs.",
+      "gaps_and_required_actions": "Separate visual syndrome from species confirmation; visible mould does not establish mycotoxin concentration or safety.",
+      "source_urls": [
+        "https://www.cropscience.bayer.ca/articles/2021/nigrospora-ear-and-cob-rot",
+        "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots"
+      ]
+    },
+    {
+      "disease_id": "maize_crazy_top",
+      "disposition": "hold_watchlist",
+      "supported_claims": "No adequate maize-specific source located in this review to validate description, pathogen identity or confirmation.",
+      "gaps_and_required_actions": "Retain as research candidate only pending authoritative maize disease guide or primary study.",
+      "source_urls": []
+    },
+    {
+      "disease_id": "maize_penicillium_ear_rot",
+      "disposition": "revise_before_review",
+      "supported_claims": "PNW handbook, Ontario government and Bayer sources support green/blue-green powdery mould associated with Penicillium ear rot; P. oxalicum is one of several reported fungi.",
+      "gaps_and_required_actions": "Do not model as a single species-specific disease caused only by P. oxalicum; distinguish field ear rot from storage mould; species and toxin require lab testing.",
+      "source_urls": [
+        "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+        "https://www.ontario.ca/page/identifying-corn-moulds",
+        "https://www.cropscience.bayer.ca/articles/2023/late-season-corn-diseases-identification"
+      ]
+    }
+  ],
+  "summary": {
+    "retain_candidate": 7,
+    "revise_before_review": 6,
+    "hold_watchlist": 4
+  },
+  "governance": {
+    "status": "desktop_evidence_triage_only",
+    "pack_record_status_changes_authorized": false,
+    "autonomous_diagnosis_authorized": false,
+    "independent_maize_pathologist_review_required": true,
+    "nigeria_occurrence_validation_required": true
+  }
+}
