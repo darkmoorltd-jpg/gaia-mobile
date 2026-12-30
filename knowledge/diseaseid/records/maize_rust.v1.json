@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_rust",
+  "canonical_name": {
+    "common_name": "Maize rust",
+    "scientific_name": null,
+    "scientific_name_status": "not_established",
+    "synonyms": [
+      "Common rust of maize",
+      "Southern rust of maize",
+      "American corn rust",
+      "Tropical rust of maize"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Puccinia species affecting maize, principally Puccinia sorghi (common rust) and Puccinia polysora (southern rust); species identification unresolved unless confirmed",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Cultivar response varies by rust species, pathogen population and environment. Do not assign resistance to a named Nigerian hybrid without current local evidence."
+    }
+  ],
+  "affected_organs": [
+    "leaf_blade",
+    "leaf_sheath",
+    "stem",
+    "midrib"
+  ],
+  "growth_stages": [
+    "vegetative growth",
+    "tasselling",
+    "silking",
+    "grain filling"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "raised_powdery_uredinial_pustules",
+      "description": "Raised, blister-like pustules rupture the epidermis and release powdery orange, cinnamon-brown or reddish-brown spores. Pustules may be scattered or numerous. This is strongly suggestive of rust infection but does not identify the Puccinia species.",
+      "organ": "leaf_blade",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust",
+        "ncstate_corn_rusts"
+      ]
+    },
+    {
+      "symptom_id": "common_rust_distribution",
+      "description": "Puccinia sorghi commonly produces round to oval or irregular brown pustules on both upper and lower leaf surfaces, often in roughly comparable numbers; pustules may also occur on sheaths and other above-ground tissues and darken with age.",
+      "organ": "leaf_blade_and_leaf_sheath",
+      "specificity": "supportive",
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "ncstate_corn_rusts"
+      ]
+    },
+    {
+      "symptom_id": "southern_rust_distribution",
+      "description": "Puccinia polysora commonly produces numerous smaller, round-to-elliptical reddish-brown pustules concentrated predominantly on the upper leaf surface. Pustules on midribs and sheaths may be larger or irregular. These are field clues, not species confirmation.",
+      "organ": "leaf_blade_mid rib_and_leaf_sheath",
+      "specificity": "supportive",
+      "source_ids": [
+        "lucid_maize_southern_rust",
+        "lucid_maize_common_rust",
+        "maize_disease_imaging_review_2024"
+      ]
+    },
+    {
+      "symptom_id": "leaf_chlorosis_and_early_senescence",
+      "description": "Heavy infection can be associated with yellowing, premature drying and death of affected leaves, reducing functional green leaf area. This outcome is not unique to rust.",
+      "organ": "leaf_blade",
+      "specificity": "non_specific",
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust",
+        "ncstate_corn_rusts"
+      ]
+    },
+    {
+      "symptom_id": "coexisting_rust_morphologies",
+      "description": "Common and southern rust may occur on the same plant or in the same field. Mixed infections mean that a single visual pattern or one photographed pustule must not be used to assign a single pathogen to the whole plant.",
+      "organ": "leaf_blade",
+      "specificity": "supportive",
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Common rust (Puccinia sorghi)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Often rounder, darker brown pustules distributed on both leaf surfaces, rather than the strong upper-surface concentration often seen with southern rust.",
+        "Morphology overlaps and both species can co-occur; field appearance alone is not definitive."
+      ],
+      "tests": [
+        "Microscopic examination of urediniospores and teliospore features by a qualified plant mycologist; validated species-specific molecular assay where available."
+      ],
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust"
+      ]
+    },
+    {
+      "condition": "Southern rust (Puccinia polysora)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Often smaller, more numerous, orange-red to reddish-brown pustules concentrated on upper leaf surfaces, especially in warm tropical conditions.",
+        "These clues cannot confirm P. polysora; co-occurrence with P. sorghi is documented."
+      ],
+      "tests": [
+        "Microscopy and validated species-specific molecular identification."
+      ],
+      "source_ids": [
+        "lucid_maize_southern_rust",
+        "lucid_maize_common_rust",
+        "maize_disease_imaging_review_2024"
+      ]
+    },
+    {
+      "condition": "Northern leaf blight (Exserohilum turcicum)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Typically produces elongated cigar-shaped necrotic lesions rather than discrete raised, powdery uredinial pustules.",
+        "Inspect lesion surface and margins for fungal sporulation; do not label flat necrotic lesions as rust pustules."
+      ],
+      "tests": [
+        "Microscopy or fungal isolation/molecular testing when field signs are ambiguous."
+      ],
+      "source_ids": [
+        "farm_africa_maize_manual",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "condition": "Gray leaf spot (Cercospora species)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Usually presents as elongated rectangular or vein-bounded necrotic lesions, not rupturing powdery pustules.",
+        "Co-infection is possible; assess each lesion type separately."
+      ],
+      "tests": [
+        "Plant pathologist examination and microscopy or appropriate laboratory diagnostics."
+      ],
+      "source_ids": [
+        "farm_africa_maize_manual"
+      ]
+    },
+    {
+      "condition": "Other fungal or bacterial leaf spots and blights",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Flat, water-soaked, angular, concentric or necrotic lesions without powdery raised pustules suggest alternative causes.",
+        "Look for bacterial exudate, lesion geometry and signs of sporulation; symptoms may overlap."
+      ],
+      "tests": [
+        "Microscopy, isolation or targeted molecular testing selected by a plant pathologist."
+      ],
+      "source_ids": [
+        "naerls_maize_disease",
+        "farm_africa_maize_manual"
+      ]
+    },
+    {
+      "condition": "Nutrient deficiency or toxicity",
+      "condition_type": "nutrient_disorder",
+      "distinguishing_evidence": [
+        "Often produces patterned chlorosis, marginal scorch or interveinal discoloration rather than discrete epidermis-breaking pustules.",
+        "Nutrient stress may coexist with rust and should not be used to dismiss visible pustules."
+      ],
+      "tests": [
+        "Soil and plant tissue analysis interpreted against locally valid maize reference ranges."
+      ],
+      "source_ids": [
+        "farm_africa_maize_manual"
+      ]
+    },
+    {
+      "condition": "Drought, waterlogging or other environmental stress",
+      "condition_type": "water_stress",
+      "distinguishing_evidence": [
+        "Often follows soil moisture, topography or exposure patterns and can cause leaf rolling, scorch or premature senescence.",
+        "Abiotic stress does not itself produce powdery uredinial pustules, although it may coexist with infection."
+      ],
+      "tests": [
+        "Field history, soil moisture and drainage assessment; laboratory diagnosis of suspected rust separately."
+      ],
+      "source_ids": [
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "condition": "Herbicide injury or other phytotoxicity",
+      "condition_type": "chemical_injury",
+      "distinguishing_evidence": [
+        "May follow spray swaths, drift gradients or application timing and cause chlorosis, flecking or necrosis.",
+        "Spray injury does not establish Puccinia infection; inspect whether raised pustules are actually present."
+      ],
+      "tests": [
+        "Review application records, product, rate, tank mix, weather and exposure pattern."
+      ],
+      "source_ids": [
+        "naerls_maize_disease"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Maize rust is a syndrome name for rust disease caused by more than one Puccinia species. The principal pathogens covered here are P. sorghi (common rust) and P. polysora (southern rust). P. sorghi has an alternate host stage on Oxalis species; P. polysora does not have the Oxalis alternate-host stage. Both produce wind-dispersed urediniospores that can drive repeated infection cycles. Do not infer pathogen species, strain or mixed infection from symptoms alone.",
+    "transmission": [
+      "Urediniospores are dispersed by wind and can move between maize crops over substantial distances.",
+      "Repeated cycles can occur where susceptible maize crops overlap in time and infected living hosts remain available.",
+      "Puccinia sorghi uses Oxalis species for alternate sexual stages; this host relationship must not be transferred to P. polysora.",
+      "Puccinia polysora is associated with tropical and warmer production environments more often than P. sorghi in some regions; this is a broad ecological tendency, not a Nigerian diagnostic rule."
+    ],
+    "environmental_conditions": "Warm, humid or wet conditions favour rust development. Published guidance gives different temperature associations for P. sorghi and P. polysora, but no Nigeria-validated temperature, humidity or leaf-wetness threshold is included. Do not turn broad climatic associations into a local forecast.",
+    "nigeria_evidence": "The Nigerian NAERLS extension resource lists maize rust, but the curated evidence available for this draft does not establish current state-by-state distribution, the relative occurrence of P. sorghi versus P. polysora, or present-day prevalence. African and tropical distribution evidence for P. polysora is regional context, not proof of a particular Nigerian farm or state infection. Species-specific Nigerian surveillance and expert-confirmed isolates remain required.",
+    "risk_factors": [
+      "Susceptible maize genotype and locally present Puccinia population",
+      "Warm, humid or wet periods conducive to infection",
+      "Nearby infected maize and overlapping crop cycles that maintain inoculum",
+      "Crop stage and duration of green leaf tissue exposed to repeated infection"
+    ],
+    "unknowns": [
+      "Current Nigerian state-level distribution and prevalence of each maize rust species",
+      "Species composition and population/strain diversity in Nigerian maize production zones",
+      "Current resistance status of named Nigerian commercial hybrids against local isolates",
+      "Locally validated severity scale, yield-loss function and action thresholds",
+      "Validated Nigerian weather-based rust forecasting thresholds"
+    ],
+    "uncertainty": [
+      "Common and southern rust can occur together on one plant; do not force a single-species label.",
+      "Upper/lower leaf surface distribution and pustule colour/shape are clues only and can be altered by age, environment and image quality.",
+      "The Nigerian extension listing does not resolve pathogen species or current prevalence.",
+      "A selected photo cannot estimate farm incidence or disease severity across a field."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "Raised powdery pustules support a rust-syndrome candidate, but image-only analysis cannot reliably distinguish P. sorghi from P. polysora in all cases.",
+      "Both rust species may co-occur on the same plant; separate pustule morphologies may need separate sampling and laboratory identification.",
+      "Pustule colour and distribution vary with lesion age, lighting, cultivar and environment. Phone images may not resolve spore morphology.",
+      "Do not infer pathogen species, strain, severity, yield loss, field incidence or prevalence from a single photograph."
+    ],
+    "field_methods": [
+      "Capture the whole plant and representative canopy, then close-ups of multiple pustules on both upper and lower leaf surfaces; include a scale and neutral lighting.",
+      "Record pustule shape, size, colour, density, whether epidermis is ruptured and powdery spores are present, and distribution on upper versus lower leaf surfaces.",
+      "Inspect leaf sheaths, midribs and stems where symptoms occur; photograph each distinct pustule morphology separately.",
+      "Record crop stage, variety/hybrid if known, planting date, location with consent, date, recent weather and whether neighbouring maize crops are present.",
+      "Sample several plants across a defined field sampling design. Record symptomatic plants and total plants inspected separately; do not infer incidence from submitted images.",
+      "Collect representative infected leaf material according to the receiving plant pathology laboratory's sampling, packaging, preservation and chain-of-custody instructions. If both morphologies occur, sample them separately and label precisely."
+    ],
+    "laboratory_methods": [
+      "Microscopically examine urediniospores and, where available, teliospores using validated keys and a qualified rust mycologist; compare spore size and morphology and relevant teliospore wall characteristics.",
+      "Use a validated species-specific PCR or other molecular assay capable of distinguishing P. sorghi from P. polysora. Confirm assay specificity, controls and reference sequence/database coverage before operational use.",
+      "Where results are consequential, sequence an appropriate diagnostic locus or genomic region and compare with curated, authenticated reference material; report identification resolution and accession details.",
+      "Use microscopy and molecular evidence together when morphology is ambiguous or mixed infection is suspected. A positive result for one species does not exclude the other.",
+      "Laboratory reports must include sample provenance, plant tissue, pustule morphotype, assay target, controls, identification resolution and limitations."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "resistant_variety",
+      "recommendation": "Prefer maize varieties with documented resistance to the relevant rust species demonstrated in Nigerian or comparable West African environments. Verify the named hybrid, target pathogen species, current seed identity and local trial evidence; resistance to one Puccinia species must not be assumed to confer resistance to the other.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust",
+        "ncstate_corn_rusts"
+      ]
+    },
+    {
+      "category": "monitoring",
+      "recommendation": "Scout maize regularly, especially during warm and humid periods. Inspect both leaf surfaces and record pustule morphology and canopy distribution. Escalate ambiguous, severe or unusual cases for microscopy or molecular confirmation; retain a defined field sampling denominator for incidence estimates.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Manage volunteer maize and overlapping infected crops as part of locally appropriate integrated crop management. Do not recommend blanket removal of Oxalis for all maize rust: Oxalis is relevant to the alternate host stage of P. sorghi, not P. polysora, and local epidemiological relevance must be assessed.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust"
+      ]
+    },
+    {
+      "category": "prevention",
+      "recommendation": "Use clean, correctly identified seed and locally recommended planting windows. Seed is not treated as the principal rust transmission route in this record; do not claim seed treatment prevents airborne Puccinia infection.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "lucid_maize_common_rust",
+        "lucid_maize_southern_rust"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "lucid_maize_common_rust",
+      "title": "Maize common rust (225)",
+      "publisher": "Pacific Pests, Pathogens & Weeds / Lucid",
+      "url": "https://apps.lucidcentral.org/pppw_v13/pdf/web_full/maize_common_rust_225.pdf",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Comparison of Puccinia sorghi and P. polysora, host range, pustule distribution, environmental associations, microscopy and management context."
+    },
+    {
+      "source_id": "lucid_maize_southern_rust",
+      "title": "Maize American corn rust (042)",
+      "publisher": "Pacific Pests, Pathogens & Weeds / Lucid",
+      "url": "https://apps.lucidcentral.org/pppw_v13/pdf/web_full/maize_american_corn_rust_042.pdf",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Southern rust caused by Puccinia polysora; tropical distribution, symptoms, overlap with common rust and diagnostic limitations."
+    },
+    {
+      "source_id": "ncstate_corn_rusts",
+      "title": "Corn Rusts: Common and Southern Rust",
+      "publisher": "North Carolina State University Extension",
+      "url": "https://content.ces.ncsu.edu/corn-rusts-common-and-southern-rust",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Comparative field symptoms and disease biology for common and southern rust; non-Nigerian extension context."
+    },
+    {
+      "source_id": "maize_disease_imaging_review_2024",
+      "title": "A review on detection and differentiation of maize diseases and pests by imaging sensors",
+      "publisher": "Journal of Plant Diseases and Protection / Springer Nature",
+      "url": "https://link.springer.com/article/10.1007/s41348-024-01019-4",
+      "source_type": "review",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Image-based symptom comparison; upper-surface concentration and pustule morphology of southern rust versus common rust; supports caution on visual species assignment."
+    },
+    {
+      "source_id": "naerls_maize_disease",
+      "title": "NAERLS National Farmers' Helpline crop disease resources",
+      "publisher": "National Agricultural Extension and Research Liaison Services",
+      "url": "https://nfhl.naerls.gov.ng/index.php?action=overview",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Nigerian extension resource listing maize rust; does not resolve Puccinia species, current distribution or prevalence."
+    },
+    {
+      "source_id": "farm_africa_maize_manual",
+      "title": "Maize production training manual",
+      "publisher": "Farm Africa",
+      "url": "https://www.farmafrica.org/wp-content/uploads/2025/11/Farm-Africa-Maize-Production-Training-Manual.pdf",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "General maize rust symptom context; not sufficient to establish Nigerian Puccinia species composition."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Research draft only; not expert-approved and not suitable as an autonomous final diagnosis or treatment authority.",
+      "Maize rust is not a single confirmed pathogen. This record covers P. sorghi (common rust) and P. polysora (southern rust); other rust taxa or unusual isolates require specialist review.",
+      "Common and southern rust can co-occur; visual morphology is a triage clue, not definitive species identification.",
+      "Nigerian extension material lists maize rust but does not resolve current species composition or state-level prevalence. No current Nigerian species-confirmed surveillance dataset is included.",
+      "No Nigerian-validated severity scale, image-based severity calibration, yield-loss function or action threshold is included.",
+      "No expert-labelled Nigerian rust image dataset with provenance, rights and independent labels has been assembled.",
+      "No named Nigerian hybrid is endorsed as resistant to either species; current local trial evidence is required.",
+      "No fungicide product, active ingredient, rate or spray schedule is recommended. Any future chemical advice requires current Nigerian registration, label verification and local efficacy evidence.",
+      "Field incidence requires representative sampling and a documented denominator; it must not be inferred from selected photographs."
+    ]
+  }
+}
