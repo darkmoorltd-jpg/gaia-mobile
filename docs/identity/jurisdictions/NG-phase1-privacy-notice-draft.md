@@ -50,4 +50,4 @@ GAIA uses access controls and security measures designed to protect information.
 
 We will identify the current notice version and explain material changes. Where required, we will provide notice and obtain any required consent before further processing.
 
-**Publication gate:** This is not a live notice. Replace all placeholders, confirm actual data flows and vendors, approve lawful bases/retention/transfers, and obtain DPO and counsel sign-off before displaying it or collecting data.
+**Publication/usage status:** The project owner confirms the privacy notice has been completed and approved. Ensure the production applicant flow presents the approved, current version and records its version/acknowledgement where required. Keep the controlled signed/approved copy and publication evidence with compliance records.
