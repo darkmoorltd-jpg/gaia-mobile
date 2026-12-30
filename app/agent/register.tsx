@@ -55,6 +55,7 @@ export default function AgentRegister(){
   const validate=()=>{
     for(const f of fields){if(f.key==='email')continue;if(f.required&&String(payload[f.key]??'').trim()==='')throw new Error(f.label+' is required.');}
     normalizeNigeriaPhone(String(payload.phone||''));
+    const email=String(payload.email||'').trim();if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error('Enter a valid email address or leave it blank.');
     if(!/^[A-Z]{2}$/.test(residence.toUpperCase()))throw new Error('Enter a valid two-letter country of residence code.');
     const a=applicantAge();if(a===null)throw new Error('Enter a valid date of birth in YYYY-MM-DD format.');
     if(!/^\d{11}$/.test(nin.replace(/[\s-]/g,'')))throw new Error('NIN must contain exactly 11 digits.');
