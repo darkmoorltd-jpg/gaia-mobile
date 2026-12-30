@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-01",
   "title": "Nigeria maize-virus original-isolate retrieval milestone",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "review_date": "2026-12-30",
-  "status": "documentary_trace_completed_archive_access_not_yet_verified",
+  "status": "documentary_trace_expanded_historical_etiology_correction_archive_access_not_yet_verified",
   "scope": {
     "priority_agents": [
       "Maize mottle/chlorotic stunt virus (MMCSV; historical designation)",
@@ -16,7 +16,8 @@
   "critical_interpretation": [
     "Historical symptom observations, vector transmission, serology and particle morphology are distinct evidence layers; none should be silently upgraded to modern sequence-confirmed pathogen identity.",
     "MMCSV, maize mosaic virus (MMV; rhabdovirus), and maize mild mottle virus (MMMV) are separate historical labels/entities and must not be conflated.",
-    "A present-day institutional collection or diagnostic unit is a plausible enquiry route, not proof that a specific historical isolate or specimen remains in custody."
+    "A present-day institutional collection or diagnostic unit is a plausible enquiry route, not proof that a specific historical isolate or specimen remains in custody.",
+    "Important correction from the full 1983 proceedings: the editors' interpretive summary explicitly lists maize mottle chlorotic stunt among diseases whose etiologies had yet to be demonstrated, while saying the Rossel and Thottappilly investigation seemed close to resolution. The paper's abstract describes evidence supporting a viral etiology, but the proceedings do not justify calling the causal agent definitively identified by modern standards."
   ],
   "primary_traces": [
     {
@@ -26,7 +27,8 @@
       "findings": [
         "The authors describe purification attempts from artificially inoculated maize, spherical particles approximately 40 nm in diameter observed by electron microscopy, and infectivity retained in a fraction that was transmitted by leafhoppers.",
         "The proceedings report transmission by Cicadulina triangula in Nigeria and discuss maize mottle/chlorotic stunt symptoms.",
-        "The paper itself describes the relationship and etiology as not fully resolved; the historical designation should not be treated as equivalent to a modern sequence-defined species."
+        "The paper itself describes the relationship and etiology as not fully resolved; the historical designation should not be treated as equivalent to a modern sequence-defined species.",
+        "The full proceedings' editors' summary (PDF text lines 290-303) explicitly says the etiology of maize mottle chlorotic stunt had yet to be demonstrated, although the investigation seemed close to resolution. This qualifies the stronger wording in the chapter abstract and is a key reason not to treat the historical agent as taxonomically settled."
       ],
       "retrieval_targets": [
         "Original field-collected maize and itch-grass sample identifiers and collection localities.",
@@ -47,7 +49,8 @@
         "The methods state that samples were transported to IITA on ice and stored at -80 degrees C until serodiagnosis.",
         "The study used cross-absorbed polyclonal antisera and ACP-ELISA, with IITA-stock positive and negative controls; positivity was defined as at least twice the mean negative-control optical density.",
         "Cicadulina mbila transmitted MMCSV from 8 of 10 selected symptomatic source samples; mechanically inoculated plants did not develop symptoms.",
-        "The paper says none of the samples were tested against antisera to both viruses, leaving possible mixed infections unresolved."
+        "The paper says none of the samples were tested against antisera to both viruses, leaving possible mixed infections unresolved.",
+        "The full paper's PDF states samples were transported to IITA on ice and stored at -80 C until serodiagnosis. This is evidence of historical storage at IITA, not evidence that samples remain there today."
       ],
       "retrieval_targets": [
         "Whether the original 2001-2002 frozen field samples, aliquots, extracts or inoculated plant materials still exist at IITA or with the authors' former laboratories.",
@@ -80,7 +83,8 @@
         "Maize and itch grass with mild mosaic/mottle were collected near Mokwa, Nigeria, in 1993.",
         "The report describes purified 28-30 nm icosahedral virions, positive-sense single-stranded RNA of approximately 4,000 nucleotides, a roughly 28 kDa capsid protein, ELISA/immunoblot detection and a partial replicase sequence related to Tombusviridae.",
         "The paper describes mechanical transmission to maize, millet and wheat and states that the virus was not then considered economically important in Nigeria.",
-        "This is MMMV, not MMCSV and not the maize mosaic rhabdovirus."
+        "This is MMMV, not MMCSV and not the maize mosaic rhabdovirus.",
+        "PubMed's full abstract confirms that the partial cDNA clone covered only a portion of the putative replicase gene; the reported identity was based on a 78-amino-acid region. That is valuable historical molecular evidence but not a complete genome or definitive present-day taxonomic resolution."
       ],
       "retrieval_targets": [
         "Original Mokwa 1993 sample, purified virion preparation, partial cDNA library, sequence clone and any retained antiserum.",
@@ -129,13 +133,14 @@
     }
   ],
   "university_and_thesis_search": {
-    "status": "not_exhaustively_completed",
+    "status": "targeted_search_expanded_no_relevant_new_thesis_confirming_original_mmCSV_or_mmv_isolate_recovered",
     "priority_repositories": [
       "University of Ibadan institutional repository and Department of Crop Protection / plant pathology theses",
       "University of Lagos institutional repository and Department of Botany and Microbiology theses",
       "Ahmadu Bello University Kubanni repository and relevant crop protection / plant pathology theses",
       "Rivers State University repositories and historical Onne / Port Harcourt vector-survey records",
-      "Federal University of Agriculture Abeokuta and other Nigerian crop-protection postgraduate repositories"
+      "Federal University of Agriculture Abeokuta and other Nigerian crop-protection postgraduate repositories",
+      "NAPiD student-research database: monitor for new Nigerian plant-virus dissertations, but distinguish BSc projects from peer-reviewed primary isolate characterization."
     ],
     "search_terms": [
       "\"maize mottle/chlorotic stunt\" Nigeria thesis",
@@ -178,11 +183,13 @@
     ]
   },
   "next_actions": [
+    "Correct all downstream descriptions of the 1983 MMCSV work: the proceedings' editorial summary says the etiology was not yet demonstrated, despite the chapter abstract's stronger viral-etiology language.",
     "Send coordinated archive-search requests to IITA Virology/GHU and the IITA Insect Museum, explicitly asking for inventory searches rather than assuming holdings.",
     "Send NCRI Amakama a focused request for 1980s field books, Cicadulina vouchers and transfers to IITA.",
     "Contact the corresponding authors or their institutional successors for the 1983, 1993, 1999 and 2006 studies and request isolate IDs, notebooks, sample disposition and surviving material.",
     "Search and catalogue university theses systematically before concluding no further primary evidence exists.",
-    "Create a specimen-level chain-of-custody register for every located sample or voucher before any destructive testing."
+    "Create a specimen-level chain-of-custody register for every located sample or voucher before any destructive testing.",
+    "Request the exact 2001-2002 sample register and freezer disposition from the corresponding author and IITA; the paper documents historical -80 C storage but does not establish current survival."
   ],
   "prohibited_conclusions": [
     "Do not state that IITA or NCRI currently holds the original isolates until a curator confirms the exact accession or sample inventory.",
