@@ -168,7 +168,8 @@
       "The Nigerian studies are purposive/local studies or selected research isolate collections; they do not establish current national prevalence or statewide incidence.",
       "Do not pool the 22 Ebonyi isolates, six-location Dada/Fawole isolates, 33 Nigeria-coded Mutiga isolates, four PRJEB27419 BioSamples or four Lee dissertation isolate rows as independent collections. The Lee and PRJEB records are exact-ID subsets of the Mutiga 122-isolate collection.",
       "The 2023 eight-isolate ILRI panel includes one Nigerian-origin isolate, but its isolate code is not identified in the accessible article; current custody and viability are unconfirmed.",
-      "No current Nigerian isolate distribution, pathotype frequency or population structure can be inferred from these selected datasets."
+      "No current Nigerian isolate distribution, pathotype frequency or population structure can be inferred from these selected datasets.",
+      "Mutiga et al. (2017) reports Nigerian VCG groups NG-1 (n=13) and NG-2 (n=4) within the 65-isolate VCG subset. These are vegetative-compatibility groups, not SNP clades; do not confuse them with the 78-isolate GBS/SNP analysis or the full 33 Nigeria-coded pathotyped isolates."
     ]
   },
   "transmission": [
@@ -346,7 +347,8 @@
       "The 33 Nigeria-coded isolates in Mutiga et al. are not a representative sample of Nigeria and cannot support current prevalence, state distribution or pathotype frequency.",
       "The Nigerian Jigawa and Ebonyi studies use purposive/local sampling; sampling frames and diagnostic methods do not support national extrapolation.",
       "The record has no validated Nigerian reference image set, image model performance metrics, field sensitivity/specificity, or expert sign-off.",
-      "No pesticide or fungicide recommendations are supplied; any future chemical guidance requires current Nigerian registration and label review."
+      "No pesticide or fungicide recommendations are supplied; any future chemical guidance requires current Nigerian registration and label review.",
+      "Mutiga et al. (2017) distinguishes the 122-isolate pathotyped collection, 78-isolate GBS subset and 65-isolate VCG subset. Nigerian VCG NG-1 (n=13) and NG-2 (n=4) are VCG counts, not SNP clade counts. Supplementary Table S1 remains unparsed, so full isolate-level site/date and subset-membership reconciliation is incomplete."
     ]
   }
 }
