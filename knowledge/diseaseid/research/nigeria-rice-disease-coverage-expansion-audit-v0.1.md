@@ -429,3 +429,67 @@ A separate 2013 paper titled “Genetic Analysis and Molecular Identification of
 | Xoo pathotypes | Five Nigerian isolate codes and Pta3/Ptb1/Ptb2 assignments recovered | Original Nigerian collection sites/date/collector and 2013 panel overlap |
 
 Priority 1E improves source resolution but does not close rice Priority 1, validate a diagnostic model, establish current national distribution, or authorize pesticide/nematicide advice.
+
+
+## 15. Priority 1F — isolate crosswalk, retraction screening and unresolved source access (30 December 2026)
+
+### 15.1 Additional Nigerian rice-blast isolates recovered from Lee (2019) dissertation
+
+Dayoung Lee's 2019 Ohio State University dissertation, *Towards a Multifaceted Understanding of Host Resistance and Pathogenicity in Rice Sheath Blight and Blast Diseases*, provides a primary isolate table (Chapter 5, Table 5.1, printed p. 142). It identifies four Nigeria-origin *Magnaporthe oryzae* isolates with city, collection year and source cultivar:
+
+| Isolate | City | Year | Cultivar/source |
+|---|---|---:|---|
+| NG-0176 | Ibadan | 2009 | IRBLKP-K60 |
+| NG-0092 | Ikenne | 2009 | IRBLI-F5 |
+| NG-0102 | Ibadan | 2010 | RBLTA2-PI |
+| NG-0199 | Ibadan | 2009 | Not determined |
+
+The dissertation challenged 27 rice cultivars/accessions with ten West African isolates, including these four Nigerian isolates. Table 5.4 reports isolate-specific blast disease scores; the thesis reports 75-1-127 as resistant control and CO-39 as susceptible control. The Nigeria isolates were included in resistance-spectrum testing, but the experiment does not provide Nigerian national disease prevalence.
+
+This is a separate isolate set from the four Nigeria-origin BioSamples in BioProject PRJEB27419:
+- PRJEB27419 set: NG0104, NG0110, NG0135, NG0153 (BioSamples SAMEA4753521–SAMEA4753524).
+- Lee (2019) set: NG-0176, NG-0092, NG-0102, NG-0199.
+
+The naming patterns differ and no accession/culture crosswalk was located. Do not merge or deduplicate these sets based on numeric similarity. The four Lee isolates have no sequence accession identified in Table 5.1. Their collection years and cities are documented; exact collection dates, GPS, field IDs, collectors and current culture custody are not.
+
+### 15.2 Xoo 2009 pathotyping: individual Nigerian isolate assignments verified in article text
+
+The complete 2009 Onasanya et al. article text explicitly maps Nigerian-coded isolates to operational pathotype clusters:
+- XNG-13, XNG-14 and XNG-15: Pta3.
+- XNG-12: Ptb1.
+- XNG-16: Ptb2.
+
+The article describes 50 isolates from seven West African countries obtained from the Africa Rice Center (WARDA) Plant Pathology Unit in Cotonou; identity had been confirmed there using oxidative biochemical tests. Pathotyping was conducted in a Cotonou screenhouse from February to May 2007 using 18 cultivars, three replications, clipping inoculation, and lesion-length scoring 14 days after inoculation. The authors classify lesion length greater than 15% as virulent. XNG-16 is specifically among the five isolates described as less virulent; its Ptb2 placement is the authors' clustering result.
+
+The paper gives country-level Nigerian occurrence of Pta3, Ptb1 and Ptb2. It does not give the five Nigerian isolates' individual state, farm, exact collection date, original collector or current culture location. The pathotype names are study-specific operational clusters based on differential-host lesion response; they are not genome-defined lineages and should not be represented as globally standardized Xoo races.
+
+### 15.3 Retraction screen: 2013 Xoo molecular-identification article excluded
+
+A separate 2013 article titled *Genetic Analysis and Molecular Identification of Virulence in Xanthomonas oryzae pv. oryzae Isolates* has a retraction notice indexed in PubMed (PMID 27335673). Search indexing exposes a table with Nigerian-coded XNG isolates and cultivar labels, but the article is excluded from evidentiary use because it is retracted.
+
+The table is not used to assign source cultivars or collection locations to XNG-12 through XNG-16 in GAIA. It may be a lead for an independent query to the original authors or custodian, but any metadata must be re-established from original field notebooks, authenticated culture records or an independent non-retracted publication. Do not copy its molecular findings, isolate metadata or conclusions into diagnostic training labels.
+
+### 15.4 RYMV molecular thesis: file exists, but sequence appendix still not extracted
+
+The ABU repository record confirms the 2012 Alkali PhD dissertation file is available (7.08 MB). The repository abstract reports field/screenhouse research from 2008–2010 and northern Nigerian strain labels S1, S2 and SX, with S2 reported in Gombe, Kaduna and Niger and SX in swamp sites in Borno, Gombe, Kaduna, Kano and Zamfara.
+
+The thesis file could not be opened or downloaded through the available web retrieval path during this pass. No new GenBank accessions, sequence accession table, primer details or isolate-level crosswalk were recovered. Therefore the earlier statement that molecular characterization was performed remains an abstract-level claim; the strain labels must not be treated as independently sequence-verified lineages until the dissertation's methods, results tables and sequence appendix are inspected.
+
+### 15.5 Ahonsi (1995) thesis and Babatola (1984) paper: full primary tables still not obtained
+
+The ABU Ahonsi repository continues to expose the 1995 thesis abstract and an accessible PDF URL, but text extraction in this pass still does not expose the survey tables or full experimental tables. No sample denominator or raw table values have been added.
+
+Babatola (1984) remains abstract-only. ResearchGate's record explicitly says no full text is available. No sample frame, denominator, extraction/identification method or original table has been recovered. These tasks remain open; do not mark them complete.
+
+### 15.6 Evidence controls and remaining work
+
+1. Keep the two Nigerian blast isolate datasets separate until a crosswalk is demonstrated.
+2. Preserve exact isolate IDs and hyphenation as published; do not normalize NG0104 and NG-0102 into a single ID scheme.
+3. Keep public sequence accessions distinct from isolate names and from culture collection accessions.
+4. Treat Xoo Pta/Ptb labels as 2009 experimental virulence clusters, not contemporary Nigerian population frequencies.
+5. Exclude the retracted 2013 Xoo molecular-identification article from evidence synthesis and model labels.
+6. Obtain the Alkali dissertation via direct institutional or author request for sequence accessions and molecular methods.
+7. Obtain Ahonsi's thesis tables and Babatola's 1984 article through ABU library, author or publisher request; no request has been sent.
+8. Request original custody records for the Nigerian Xoo isolates from AfricaRice/WARDA only after confirming current institutional contact and appropriate material-transfer conditions.
+
+Priority 1F has improved provenance resolution but does not close the six research tracks, establish national prevalence, confirm present-day isolate viability/custody, or approve GAIA diagnostic labels.
