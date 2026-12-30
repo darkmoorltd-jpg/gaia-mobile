@@ -1,0 +1,299 @@
+{
+  "programme_id": "ndkp_01_stage_1",
+  "title": "Nigerian Disease Knowledge Programme — Stage 1",
+  "version": "0.1.0",
+  "jurisdiction": "NG",
+  "status": "research_inventory_not_expert_approved",
+  "scope": {
+    "crops": [
+      {
+        "common_name": "Maize",
+        "scientific_name": "Zea mays",
+        "priority": 1
+      },
+      {
+        "common_name": "Cassava",
+        "scientific_name": "Manihot esculenta",
+        "priority": 1
+      }
+    ]
+  },
+  "rules": [
+    "Inventory inclusion is not a claim of current prevalence in every Nigerian state.",
+    "A disease record is not diagnostic-ready until symptoms, differentials, confirmation, severity and management have been sourced and reviewed.",
+    "Do not infer Nigerian presence for a disease from regional or international evidence alone.",
+    "Do not output pathogen confirmation from an image-only model result."
+  ],
+  "diseases": [
+    {
+      "disease_id": "maize_gray_leaf_spot",
+      "crop": "maize",
+      "name": "Gray leaf spot",
+      "pathogen": "Cercospora zeae-maydis and related Cercospora species; species-level reconciliation required",
+      "pathogen_status": "provisional",
+      "nigeria_status": "Nigeria relevance requires crop-health expert confirmation; source cited for African/Nigerian maize diagnostic context does not establish state-level prevalence",
+      "priority": "high",
+      "diagnostic_focus": [
+        "narrow elongated lesions aligned with leaf veins",
+        "lower leaves may show initial symptoms",
+        "distinguish from northern leaf blight, other leaf spots, nutrient stress and physical injury"
+      ],
+      "record_status": "existing_seed_incomplete",
+      "source_ids": [
+        "iita_disease_diagnostics",
+        "maize_training_manual"
+      ]
+    },
+    {
+      "disease_id": "maize_streak_disease",
+      "crop": "maize",
+      "name": "Maize streak disease",
+      "pathogen": "Maize streak virus complex; exact virus identification requires validated diagnostics",
+      "pathogen_status": "provisional",
+      "nigeria_status": "reported in Nigerian national agricultural knowledge resources; state-level distribution not curated",
+      "priority": "high",
+      "diagnostic_focus": [
+        "chlorotic streaking on leaves",
+        "stunting and deformation may occur",
+        "differentiate from nutrient chlorosis and other viral symptoms"
+      ],
+      "record_status": "inventory_only",
+      "source_ids": [
+        "naerls_maize_disease",
+        "infonet_maize"
+      ]
+    },
+    {
+      "disease_id": "maize_rust",
+      "crop": "maize",
+      "name": "Maize rust",
+      "pathogen": "Puccinia species; species-level identification required",
+      "pathogen_status": "provisional",
+      "nigeria_status": "listed in NAERLS maize disease resources; current distribution and species composition not curated",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "raised powdery rust pustules on leaf surfaces",
+        "record pustule colour, distribution and leaf surface",
+        "differentiate from other leaf spots and abiotic flecking"
+      ],
+      "record_status": "inventory_only",
+      "source_ids": [
+        "naerls_maize_disease",
+        "maize_training_manual"
+      ]
+    },
+    {
+      "disease_id": "maize_northern_leaf_blight",
+      "crop": "maize",
+      "name": "Northern leaf blight",
+      "pathogen": "Exserohilum turcicum",
+      "pathogen_status": "reported_taxon_needs_current_taxonomic_review",
+      "nigeria_status": "Nigeria-specific distribution requires confirmation; include as differential and surveillance target pending expert review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "large elongated cigar-shaped lesions",
+        "lesion progression and sporulation require close inspection",
+        "differentiate from gray leaf spot"
+      ],
+      "record_status": "inventory_only",
+      "source_ids": [
+        "infonet_maize",
+        "maize_production_guide"
+      ]
+    },
+    {
+      "disease_id": "maize_smut",
+      "crop": "maize",
+      "name": "Maize smut complex",
+      "pathogen": "Ustilago maydis (common smut) and Sporisorium reilianum (head smut) must be treated as separate disease entities",
+      "pathogen_status": "requires_split_records",
+      "nigeria_status": "NAERLS records corn smut; species and disease form not resolved in source",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "galls or sori on ears, tassels or other aerial tissues",
+        "black powdery spore masses at maturity",
+        "distinguish common smut from head smut"
+      ],
+      "record_status": "inventory_only_split_required",
+      "source_ids": [
+        "naerls_maize_disease",
+        "maize_training_manual"
+      ]
+    },
+    {
+      "disease_id": "cassava_mosaic_disease",
+      "crop": "cassava",
+      "name": "Cassava mosaic disease",
+      "pathogen": "African cassava mosaic begomoviruses; virus species/complex requires molecular identification",
+      "pathogen_status": "provisional_complex",
+      "nigeria_status": "documented as widespread in Nigeria in CABI Nigeria crop-protection report",
+      "priority": "critical",
+      "diagnostic_focus": [
+        "mosaic or mottled green-yellow leaf pattern",
+        "leaflet distortion, twisting and reduced leaf size",
+        "compare young expanding leaves and whole-plant pattern",
+        "differentiate from nutrient deficiency and other viral diseases"
+      ],
+      "record_status": "inventory_only",
+      "source_ids": [
+        "cabi_nigeria_crop_protection",
+        "apsnet_cassava_mosaic"
+      ]
+    },
+    {
+      "disease_id": "cassava_bacterial_blight",
+      "crop": "cassava",
+      "name": "Cassava bacterial blight",
+      "pathogen": "Xanthomonas phaseoli pv. manihotis; older literature uses Xanthomonas axonopodis pv. manihotis and Xanthomonas campestris pv. manihotis",
+      "pathogen_status": "taxonomy_reconciliation_required",
+      "nigeria_status": "documented as widespread/major constraint in CABI Nigeria crop-protection report",
+      "priority": "critical",
+      "diagnostic_focus": [
+        "angular water-soaked leaf lesions",
+        "leaf blight, wilting and defoliation",
+        "gummy exudate on petioles or shoots",
+        "vascular discolouration and shoot dieback"
+      ],
+      "record_status": "existing_seed_incomplete",
+      "source_ids": [
+        "cabi_nigeria_crop_protection",
+        "iita_cassava_manual",
+        "ispp_cassava_diseases"
+      ]
+    },
+    {
+      "disease_id": "cassava_anthracnose_disease",
+      "crop": "cassava",
+      "name": "Cassava anthracnose disease",
+      "pathogen": "Colletotrichum/Glomerella complex; current accepted taxonomy requires specialist reconciliation",
+      "pathogen_status": "provisional",
+      "nigeria_status": "described in IITA cassava field literature; current Nigerian distribution and importance require local expert review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "oval cankers or lesions on young green stems",
+        "lesions at leaf axils and petiole bases",
+        "older lesions may become sunken or fibrous",
+        "differentiate from mechanical damage and other stem cankers"
+      ],
+      "record_status": "inventory_only",
+      "source_ids": [
+        "iita_cassava_manual",
+        "iita_starting_cassava_farm",
+        "ispp_cassava_diseases"
+      ]
+    },
+    {
+      "disease_id": "cassava_brown_streak_disease",
+      "crop": "cassava",
+      "name": "Cassava brown streak disease",
+      "pathogen": "Cassava brown streak virus and Ugandan cassava brown streak virus",
+      "pathogen_status": "provisional_complex",
+      "nigeria_status": "surveillance_watchlist_only; regional threat and Nigeria surveillance references do not establish endemic Nigerian occurrence",
+      "priority": "watchlist_high_consequence",
+      "diagnostic_focus": [
+        "yellow chlorosis or blotches often associated with leaf veins",
+        "dark stem streaks may occur",
+        "brown corky root necrosis is an important distinguishing sign",
+        "must distinguish from cassava mosaic disease and other root rots"
+      ],
+      "record_status": "watchlist_not_nigeria_confirmed",
+      "source_ids": [
+        "cabi_cbsd_fact_sheet",
+        "cbsd_review_2023"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "cabi_nigeria_crop_protection",
+      "title": "State of science on crop protection — Nigeria",
+      "publisher": "CABI",
+      "url": "https://www.cabi.org/wp-content/uploads/Country-report-Nigeria.pdf",
+      "claim_scope": "Nigeria-specific cassava mosaic disease and bacterial blight context; management claims require current local review."
+    },
+    {
+      "source_id": "iita_disease_diagnostics",
+      "title": "Disease surveillance, diagnostics and management",
+      "publisher": "IITA",
+      "url": "https://biblio.iita.org/documents/S19InbkKumarDiseaseNothomNodev.pdf",
+      "claim_scope": "Limits of symptom-based diagnosis; gray leaf spot cited as requiring higher diagnostic expertise."
+    },
+    {
+      "source_id": "iita_cassava_manual",
+      "title": "Cassava in tropical Africa: a reference manual",
+      "publisher": "IITA",
+      "url": "https://biblio.iita.org/documents/U90ManIitaCassavaNothomNodev.pdf",
+      "claim_scope": "Cassava disease symptom descriptions and historical severity scoring protocols."
+    },
+    {
+      "source_id": "iita_starting_cassava_farm",
+      "title": "Starting a cassava farm — IPM field guide",
+      "publisher": "IITA",
+      "url": "https://www.iita.org/wp-content/uploads/2016/06/Starting_a_cassava_farm.pdf",
+      "claim_scope": "Cassava anthracnose and mosaic symptom descriptions."
+    },
+    {
+      "source_id": "ispp_cassava_diseases",
+      "title": "Cassava diseases",
+      "publisher": "International Society for Plant Pathology",
+      "url": "https://www.isppweb.org/foodsecurity_casava_diseases.asp",
+      "claim_scope": "Cassava bacterial blight and anthracnose symptom descriptions."
+    },
+    {
+      "source_id": "apsnet_cassava_mosaic",
+      "title": "Cassava Mosaic Disease: A Curse to Food Security in Sub-Saharan Africa",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/apsnetfeatures/Pages/cassava.aspx",
+      "claim_scope": "CMD symptoms and sub-Saharan disease context; not a current Nigerian prevalence survey."
+    },
+    {
+      "source_id": "naerls_maize_disease",
+      "title": "NAERLS National Farmers' Helpline crop disease resources",
+      "publisher": "NAERLS",
+      "url": "https://nfhl.naerls.gov.ng/index.php?action=overview",
+      "claim_scope": "Maize streak disease, rust and smut entries; coarse descriptions, not sufficient alone for diagnosis."
+    },
+    {
+      "source_id": "infonet_maize",
+      "title": "Maize (Revised)",
+      "publisher": "Infonet Biovision",
+      "url": "https://infonet-biovision.org/crops-fruits-vegetables/maize-revised",
+      "claim_scope": "Maize streak virus and northern leaf blight symptom descriptions and management context."
+    },
+    {
+      "source_id": "maize_training_manual",
+      "title": "Maize production training manual",
+      "publisher": "Farm Africa",
+      "url": "https://www.farmafrica.org/wp-content/uploads/2025/11/Farm-Africa-Maize-Production-Training-Manual.pdf",
+      "claim_scope": "Maize smut, gray leaf spot and rust symptom descriptions; requires Nigeria-specific expert corroboration."
+    },
+    {
+      "source_id": "maize_production_guide",
+      "title": "Maize production guide",
+      "publisher": "Agricultural Nigeria / IITA source cited in guide",
+      "url": "https://agrinigeriaprodsa.blob.core.windows.net/agrifarmer/ac6c4faf-04c0-42a1-9fe0-e7a9b5e7d652.pdf",
+      "claim_scope": "Northern leaf blight and ear rot symptom context; verify exact source attribution and taxonomy."
+    },
+    {
+      "source_id": "cabi_cbsd_fact_sheet",
+      "title": "Cassava brown streak disease fact sheet",
+      "publisher": "CABI / Plantwise",
+      "url": "https://apps.lucidcentral.org/ppp_v13/pdf/web_full/cassava_brown_streak_disease_439.pdf",
+      "claim_scope": "CBSD symptom and surveillance information; not evidence of endemic Nigerian occurrence."
+    },
+    {
+      "source_id": "cbsd_review_2023",
+      "title": "Cassava brown streak: A deadly virus on the move",
+      "publisher": "Plant Pathology",
+      "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/ppa.13807",
+      "claim_scope": "CBSD symptom differentiation and regional spread context."
+    }
+  ],
+  "next_work": [
+    "Create separate full-schema records for maize gray leaf spot, maize streak disease, maize rust, cassava mosaic disease, cassava bacterial blight and cassava anthracnose.",
+    "Split common maize smut and head smut into distinct records after taxonomic review.",
+    "Build a differential-condition library for nutrient deficiencies, drought, waterlogging, herbicide injury, insect damage and normal senescence.",
+    "Obtain Nigerian plant pathologist review and a documented source/licence review before publication.",
+    "Keep cassava brown streak disease as a high-consequence surveillance watchlist item unless current Nigerian surveillance confirms occurrence."
+  ]
+}
