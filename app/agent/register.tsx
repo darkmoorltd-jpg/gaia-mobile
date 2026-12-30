@@ -35,7 +35,8 @@ export default function AgentRegister(){
   const [config,setConfig]=useState<any>(null);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);
   const [payload,setPayload]=useState<Record<string,any>>({});const [nin,setNin]=useState('');const [bvn,setBvn]=useState('');
   const [docs,setDocs]=useState<Record<string,string>>({});const [intakeId,setIntakeId]=useState<string|null>(null);
-  const [intakeStatus,setIntakeStatus]=useState('');const [residence,setResidence]=useState('NG');const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');const [farmerEmail,setFarmerEmail]=useState('');const [initialPassword,setInitialPassword]=useState('');const [accountCreated,setAccountCreated]=useState(false);
+  const [intakeStatus,setIntakeStatus]=useState('');const [residence,setResidence]=useState('NG');
+  const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');
   const fields:Field[]=config?.configuration?.registration_form?.fields||[];
   const documentRequirements:DocRequirement[]=config?.configuration?.registration_form?.required_documents||[];
 
@@ -48,18 +49,17 @@ export default function AgentRegister(){
 
   const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
   const applicantAge=()=>{const value=String(payload.date_of_birth||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime())||d.getFullYear()!==Number(value.slice(0,4))||d.getMonth()+1!==Number(value.slice(5,7))||d.getDate()!==Number(value.slice(8,10)))return null;const now=new Date();let a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a;};
-  const normalizedPayload=()=>({...payload,phone:normalizeNigeriaPhone(String(payload.phone||''))});
+  const normalizedPayload=():Record<string,any>=>({...payload,phone:normalizeNigeriaPhone(String(payload.phone||''))});
 
   const validate=()=>{
     for(const f of fields){if(f.required&&String(payload[f.key]??'').trim()==='')throw new Error(f.label+' is required.');}
     normalizeNigeriaPhone(String(payload.phone||''));
+    if(!/^[A-Z]{2}$/.test(residence.toUpperCase()))throw new Error('Enter a valid two-letter country of residence code.');
     const a=applicantAge();if(a===null)throw new Error('Enter a valid date of birth in YYYY-MM-DD format.');
     if(!/^\d{11}$/.test(nin.replace(/[\s-]/g,'')))throw new Error('NIN must contain exactly 11 digits.');
     if(a>=18&&!/^\d{11}$/.test(bvn.replace(/[\s-]/g,'')))throw new Error('BVN must contain exactly 11 digits for adults.');
     if(a<18&&bvn.trim())throw new Error('BVN must not be collected for applicants under 18.');
-    for(const d of documentRequirements.filter(x=>x.required!==false)){
-      if(!docs[d.type])throw new Error((d.label||d.type)+' is required.');
-    }
+    for(const d of documentRequirements.filter(x=>x.required!==false)){if(!docs[d.type])throw new Error((d.label||d.type)+' is required.');}
   };
 
   const createIntake=async()=>{
@@ -71,7 +71,7 @@ export default function AgentRegister(){
       p_farmer_authorized:true,p_consent_version:'NG-AGENT-ASSISTED-PHASE1-1.0',p_residence_country_code:residence.toUpperCase()
     });
     if(error)throw error;
-    setIntakeId(data.intake_id);setIntakeStatus(data.status||'draft');setPayload(clean);
+    setIntakeId(data.intake_id);setIntakeStatus(data.status||'draft');setPayload(clean);setFarmerAuthorized(true);
     return data.intake_id as string;
   };
 
@@ -115,7 +115,7 @@ export default function AgentRegister(){
     try{
       const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:id});
       if(error)throw error;
-      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setFarmerEmail(String(data.payload?.email||''));setDocs(data.documents||{});setResidence(data.residence_country_code||'NG');
+      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setDocs(data.documents||{});setResidence(data.residence_country_code||'NG');setFarmerAuthorized(true);
       setNotice('Assisted intake restored. Re-enter NIN and BVN before saving or submitting; they are never returned by the resume endpoint.');
     }catch(e:any){Alert.alert('Could not load intake',e.message||'Check that this intake belongs to your Agent account.');}
     finally{setBusy(false);}
@@ -124,20 +124,9 @@ export default function AgentRegister(){
   const refreshStatus=async()=>{
     if(!intakeId)return;setBusy(true);
     try{const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:intakeId});if(error)throw error;
-      setPayload(data.payload||{});setDocs(data.documents||{});setIntakeStatus(data.status||'');setNotice('Latest intake and document scan statuses loaded.');
+      setPayload(data.payload||{});setDocs(data.documents||{});setIntakeStatus(data.status||'');setResidence(data.residence_country_code||'NG');setNotice('Latest intake and document scan statuses loaded.');
     }catch(e:any){Alert.alert('Refresh failed',e.message||'Could not refresh.');}
     finally{setBusy(false);}
-  };
-
-  const createFarmerAccount=async()=>{
-    if(!intakeId)throw new Error('Create and submit the identity intake before creating the farmer account.');
-    const clean:any=normalizedPayload();
-    if(!farmerAuthorized)throw new Error('Farmer consent is required.');
-    if(initialPassword.length<12)throw new Error('Initial password must contain at least 12 characters.');
-    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{intake_id:intakeId,phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true,first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''}});
-    if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Account creation failed.');
-    setAccountCreated(true);setInitialPassword('');
-    return data;
   };
 
   const submit=async()=>{
@@ -147,8 +136,7 @@ export default function AgentRegister(){
       validate();await saveDraft();
       const {data,error}=await supabase.rpc('identity_agent_intake_submit',{p_intake_id:intakeId});if(error)throw error;
       setIntakeStatus(data.status||'awaiting_farmer_claim');
-      await createFarmerAccount();
-      Alert.alert('Farmer account created','The farmer must verify their Nigerian phone number, verify email if supplied, change the initial password at first login, then sign in and claim the Phase 1 application. Admin review remains a separate step.',[{text:'Done'}]);
+      Alert.alert('Assisted intake submitted','The farmer must create their own GAIA account, verify this same Nigerian phone number, and claim the application in Phase 1 Verification. After claiming, the farmer reviews the draft, waits for document scanning to clear, and submits it for Admin review. The Agent cannot claim or approve it.',[{text:'Done'}]);
     }catch(e:any){Alert.alert('Submission blocked',e.message||'Could not submit.');}
     finally{setBusy(false);}
   };
@@ -156,33 +144,31 @@ export default function AgentRegister(){
   const cancelIntake=async()=>{
     if(!intakeId)return;Alert.alert('Cancel draft?','This will cancel the current draft. It cannot be claimed.',[
       {text:'Keep draft',style:'cancel'},
-      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setFarmerEmail('');setInitialPassword('');setAccountCreated(false);setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
+      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setFarmerAuthorized(false);setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
     ]);
   };
-
-
 
   if(!agent)return <View style={styles.center}><Text style={styles.title}>Agent sign-in required</Text></View>;
   return <KeyboardAvoidingView style={styles.container} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
     <Pressable onPress={()=>router.back()}><Text style={styles.back}>← BACK</Text></Pressable>
     <Text style={styles.eyebrow}>GAIA · NIGERIA ONLY · PHASE 01</Text><Text style={styles.title}>Agent-assisted farmer registration</Text>
-    <Text style={styles.copy}>Nigeria-only Agent workflow. With the farmer's express consent, the Agent creates the farmer's GAIA login using a fixed +234 number, optional email and an initial password. The farmer must verify their phone, verify email if supplied, change the initial password and claim the identity application. The Agent cannot approve identity.</Text>
+    <Text style={styles.copy}>The Agent uses the same Nigeria Phase 1 configuration, fields, NIN/BVN rules and document requirements as farmer self-registration. The Agent creates a pending encrypted intake, not a farmer account. The farmer creates their own GAIA account, verifies the same phone number, claims the intake, reviews the draft, and submits it through the normal farmer Phase 1 screen. The Agent cannot approve identity. Phone-based Supabase Auth login is disabled, so the farmer must use GAIA's existing account signup and verified-phone workflow.</Text>
     {loading?<ActivityIndicator color={palette.neon} style={{margin:24}}/>:null}
     {!loading&&config?.registration_enabled!==true?<View style={styles.notice}><Text style={styles.noticeTitle}>REGISTRATION DISABLED</Text><Text style={styles.copy}>Nigeria has no activated Phase 1 configuration. No intake can be created until the configuration is legally reviewed and activated. This workflow will not bypass that gate.</Text><Text style={styles.copy}>Platform: {config?.platform_status||'unknown'} · Legal: {config?.legal_requirements_status||'not configured'} · Provider: {config?.provider_integration_status||'deferred'}</Text></View>:null}
     {config?.registration_enabled===true?<>
-      <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly authorised this assisted registration and account creation, understands the data and credentials being collected, and agrees to complete phone verification and first-login password change.</Text></Pressable></View>
+      <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly authorised this assisted registration, understands the information being submitted, and agrees that the application will be linked only after they create their own GAIA account and verify this phone number.</Text></Pressable></View>
       {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
-      <Text style={styles.label}>COUNTRY OF RESIDENCE</Text><View style={[styles.input,{opacity:0.75}]}><Text style={{color:palette.text,fontWeight:'900'}}>🇳🇬 Nigeria · NG (locked)</Text></View><Text style={styles.label}>FARMER MOBILE NUMBER</Text><View style={{flexDirection:'row',alignItems:'center',gap:8}}><View style={[styles.input,{paddingVertical:13}]}><Text style={{color:palette.text,fontWeight:'900'}}>🇳🇬 +234 🔒</Text></View><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(payload.phone||'')} onChangeText={v=>setField('phone',v.replace(/[^0-9]/g,'').replace(/^0/,''))} keyboardType="phone-pad" placeholder="8012345678" placeholderTextColor={palette.textDim} style={[styles.input,{flex:1}]}/></View><Text style={styles.label}>FARMER EMAIL (OPTIONAL)</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={farmerEmail} onChangeText={v=>{setFarmerEmail(v);setField('email',v);}} placeholder="farmer@example.com" placeholderTextColor={palette.textDim} autoCapitalize="none" keyboardType="email-address" style={styles.input}/><Text style={styles.label}>INITIAL GAIA PASSWORD · MINIMUM 12 CHARACTERS</Text><TextInput editable={!accountCreated} value={initialPassword} onChangeText={setInitialPassword} secureTextEntry placeholder="Set initial password" placeholderTextColor={palette.textDim} style={styles.input}/>
-      <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>{<PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn','phone','email'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />}
+      <Text style={styles.label}>COUNTRY OF RESIDENCE (ISO ALPHA-2)</Text><TextInput editable={!intakeId} value={residence} onChangeText={v=>setResidence(v.toUpperCase().slice(0,2))} placeholder="NG" placeholderTextColor={palette.textDim} autoCapitalize="characters" style={styles.input}/>
+      <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>
+      <PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
       {applicantAge()!==null&&applicantAge()!>=18?<View style={styles.field}><Text style={styles.label}>BVN · REQUIRED FOR ADULTS</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={bvn} onChangeText={setBvn} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit BVN" placeholderTextColor={palette.textDim}/></View>:<Text style={styles.copy}>BVN is not collected for applicants under 18. NIN remains required.</Text>}
-      <Text style={styles.copy}>NIN and BVN are encrypted server-side and excluded from the general application payload. The +234 phone number is used for the farmer account and to match the verified number during claim. Entry is not government verification.</Text>
+      <Text style={styles.copy}>NIN and BVN are encrypted server-side and excluded from the general application payload. Entry is not government verification.</Text>
       <Text style={styles.section}>DOCUMENTS & EVIDENCE</Text>
       {documentRequirements.map(d=><View key={d.type} style={styles.doc}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} · {d.required===false?'OPTIONAL':'REQUIRED'}</Text>{d.description?<Text style={styles.copy}>{d.description}</Text>:null}<Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!intakeId||intakeStatus!=='draft'||busy} onPress={()=>uploadDocument(d)} style={[styles.upload,(!intakeId||intakeStatus!=='draft'||busy)&&{opacity:0.45}]}><Text style={styles.uploadText}>UPLOAD</Text></Pressable></View>)}
-      {intakeId&&!accountCreated&&intakeStatus!=='draft'?<Pressable disabled={busy||initialPassword.length<12} onPress={async()=>{setBusy(true);try{await createFarmerAccount();Alert.alert('Account created','Farmer must verify phone/email and change the initial password.');}catch(e:any){Alert.alert('Account creation failed',e.message);}finally{setBusy(false);}}} style={styles.primary}><Text style={styles.primaryText}>CREATE FARMER GAIA ACCOUNT</Text></Pressable>:null}
-      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'Give this reference to the farmer. They must sign up, verify this same phone number, then claim the application in Phase 1 Verification. The farmer must review and submit the claimed draft before it becomes visible to Admins.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it. Documents remain unapproved until the canonical scanner clears them after claim.'}</Text></View>:null}
-      {!intakeId?<Pressable disabled={busy||!farmerAuthorized} onPress={async()=>{setBusy(true);try{const id=await createIntake();Alert.alert('Assisted draft created','Sensitive identifiers have been encrypted. Upload the mandatory NIN slip and any optional evidence.');}catch(e:any){Alert.alert('Could not create draft',e.message||'Try again.');}finally{setBusy(false);}}} style={[styles.primary,(!farmerAuthorized||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>CREATE ENCRYPTED ASSISTED DRAFT</Text>}</Pressable>:null}
+      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'Give this reference to the farmer. They must sign up, verify this same phone number, then claim the application in Phase 1 Verification. The farmer must review and submit the claimed draft before it becomes visible to Admins.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it.'}</Text></View>:null}
+      {!intakeId?<Pressable disabled={busy||!farmerAuthorized} onPress={async()=>{setBusy(true);try{await createIntake();Alert.alert('Assisted draft created','Sensitive identifiers have been encrypted. Upload the mandatory NIN slip and any optional evidence.');}catch(e:any){Alert.alert('Could not create draft',e.message||'Try again.');}finally{setBusy(false);}}} style={[styles.primary,(!farmerAuthorized||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>CREATE ENCRYPTED ASSISTED DRAFT</Text>}</Pressable>:null}
       {intakeId&&intakeStatus==='draft'?<>
         <Pressable disabled={busy} onPress={async()=>{setBusy(true);try{await saveDraft();Alert.alert('Draft saved','Fields and encrypted identity credentials updated.');}catch(e:any){Alert.alert('Save failed',e.message);}finally{setBusy(false);}}} style={styles.secondary}><Text style={styles.buttonText}>SAVE DRAFT</Text></Pressable>
         <Pressable disabled={busy} onPress={refreshStatus} style={styles.secondary}><Text style={styles.buttonText}>REFRESH DOCUMENT SCAN STATUS</Text></Pressable>
