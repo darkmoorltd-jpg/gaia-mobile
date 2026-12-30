@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_corn_stunt",
+  "canonical_name": {
+    "common_name": "Corn stunt disease complex",
+    "scientific_name": "Spiroplasma kunkelii; 'Candidatus Phytoplasma' species; maize-infecting viruses such as maize rayado fino virus (agent composition varies by region)",
+    "scientific_name_status": "provisional",
+    "synonyms": []
+  },
+  "taxonomy": {
+    "pathogen_group": "complex",
+    "pathogen_name": "Spiroplasma kunkelii; 'Candidatus Phytoplasma' species; maize-infecting viruses such as maize rayado fino virus (agent composition varies by region)",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+    }
+  ],
+  "affected_organs": [
+    "leaf_blade",
+    "stalk",
+    "nodes",
+    "ear",
+    "whole_plant"
+  ],
+  "growth_stages": [
+    "seedling",
+    "vegetative growth",
+    "tasselling",
+    "silking",
+    "grain filling"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "shortened_internodes",
+      "description": "Plants may be markedly stunted with shortened internodes; this is not specific to corn stunt.",
+      "organ": "stalk",
+      "specificity": "non_specific",
+      "source_ids": [
+        "cornstunt_ucipm",
+        "cornstunt_psu"
+      ]
+    },
+    {
+      "symptom_id": "leaf_chlorosis_reddening",
+      "description": "Upper leaves may show yellowing, chlorotic stripes or later reddish/purplish discoloration depending on pathogen and genotype.",
+      "organ": "leaf_blade",
+      "specificity": "supportive",
+      "source_ids": [
+        "cornstunt_ucipm",
+        "cornstunt_psu"
+      ]
+    },
+    {
+      "symptom_id": "excess_tillers_and_abnormal_ears",
+      "description": "Infected plants may produce excess tillers and small or poorly filled ears; signs vary by causal agent and infection timing.",
+      "organ": "whole_plant",
+      "specificity": "supportive",
+      "source_ids": [
+        "cornstunt_ucipm",
+        "cornstunt_psu"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Maize streak disease",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "MSV streaking is generally fine and continuous; corn stunt complex includes multiple distinct pathogens and vector relationships."
+      ],
+      "tests": [
+        "Molecular/serological assays for MSV and relevant corn-stunt agents."
+      ],
+      "source_ids": [
+        "cornstunt_psu"
+      ]
+    },
+    {
+      "condition": "Nutrient deficiency, drought or root damage",
+      "condition_type": "nutrient_disorder",
+      "distinguishing_evidence": [
+        "Stunting, purpling and poor ear development can be abiotic."
+      ],
+      "tests": [
+        "Soil/tissue tests, root inspection and pathogen-specific laboratory panel."
+      ],
+      "source_ids": [
+        "cornstunt_ucipm",
+        "cornstunt_psu"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Corn stunt is not a single pathogen diagnosis. Current technical sources describe a multi-agent complex that may include Spiroplasma kunkelii, maize bushy stunt phytoplasma and viruses; some agents are transmitted by Dalbulus maidis in the Americas. Do not assume the same agent/vector ecology in Nigeria.",
+    "transmission": [
+      "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+    ],
+    "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+    "nigeria_evidence": "Nigerian occurrence of the named corn stunt complex agents and their vectors was not established by sources reviewed. Do not infer local presence from African or American reports.",
+    "risk_factors": [
+      "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+    ],
+    "unknowns": [
+      "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+      "Local pathogen/virus/nematode species or strain composition.",
+      "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+      "Expert-labelled Nigerian field dataset and diagnostic performance."
+    ],
+    "uncertainty": [
+      "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+      "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+      "Selected photographs cannot establish field incidence or prevalence."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+      "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+      "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+    ],
+    "field_methods": [
+      "Capture whole plant, internode lengths, young leaves, tillers and ears; record crop stage and field pattern.",
+      "Inspect and photograph leafhopper-like insects only as insect observations; do not identify vectors from crop symptom images.",
+      "Collect leaf tissue and any suspected vectors separately for specialist testing."
+    ],
+    "laboratory_methods": [
+      "Use pathogen-specific molecular/serological assays for Spiroplasma, phytoplasma and candidate viruses; test each agent separately.",
+      "Confirm vector species by entomological methods; do not assume Dalbulus maidis is present.",
+      "Use appropriate phytoplasma sequencing/typing and validated controls."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "monitoring",
+      "recommendation": "Treat as a differential complex; refer suspected cases for multi-agent pathogen testing and independent vector identification.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "cornstunt_okstate",
+        "cornstunt_psu"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "cornstunt_ucipm",
+      "title": "Corn Stunt",
+      "publisher": "UC Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/corn-stunt/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Spiroplasma kunkelii symptoms and Dalbulus maidis vector; Americas context."
+    },
+    {
+      "source_id": "cornstunt_okstate",
+      "title": "Integrated Management of Corn Stunt",
+      "publisher": "Oklahoma State University Extension",
+      "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "2026 description of multi-agent corn stunt complex including spiroplasma, phytoplasma and viruses; Americas context."
+    },
+    {
+      "source_id": "cornstunt_psu",
+      "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Corn stunt symptom complex and pathogen/vector differential."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Draft source-checked watchlist; Nigerian occurrence not established.",
+      "Corn stunt taxonomy is a complex; individual causal agents and vectors must be confirmed.",
+      "Do not label Spiroplasma infection or vector presence from images alone."
+    ]
+  }
+}
