@@ -131,7 +131,7 @@ export default function AgentRegister(){
 
   const createFarmerAccount=async()=>{
     if(!intakeId)throw new Error('Create and submit the identity intake before creating the farmer account.');
-    const clean=normalizedPayload();
+    const clean:any=normalizedPayload();
     if(!farmerAuthorized)throw new Error('Farmer consent is required.');
     if(initialPassword.length<12)throw new Error('Initial password must contain at least 12 characters.');
     const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{intake_id:intakeId,phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true,first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''}});
