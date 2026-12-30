@@ -42,7 +42,7 @@ export default function AgentRegister(){
   const [config,setConfig]=useState<any>(null);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);
   const [payload,setPayload]=useState<Record<string,any>>({});const [nin,setNin]=useState('');const [bvn,setBvn]=useState('');
   const [docs,setDocs]=useState<Record<string,string>>({});const [intakeId,setIntakeId]=useState<string|null>(null);
-  const [intakeStatus,setIntakeStatus]=useState('');const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');
+  const [intakeStatus,setIntakeStatus]=useState('');const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');
   const fields:Field[]=config?.configuration?.registration_form?.fields||[];
   const documentRequirements:DocRequirement[]=config?.configuration?.registration_form?.required_documents||[];
 
@@ -116,6 +116,19 @@ export default function AgentRegister(){
     }catch(e:any){Alert.alert('Upload failed',e.message||'Could not upload evidence.');}
   };
 
+  const resumeIntake=async()=>{
+    const id=resumeRef.trim();
+    if(!/^[0-9a-f-]{36}$/i.test(id))return Alert.alert('Invalid reference','Enter the complete intake reference UUID.');
+    setBusy(true);
+    try{
+      const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:id});
+      if(error)throw error;
+      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setDocs(data.documents||{});
+      setNotice('Assisted intake restored. Re-enter NIN and BVN before saving or submitting; they are never returned by the resume endpoint.');
+    }catch(e:any){Alert.alert('Could not load intake',e.message||'Check that this intake belongs to your Agent account.');}
+    finally{setBusy(false);}
+  };
+
   const refreshStatus=async()=>{
     if(!intakeId)return;setBusy(true);
     try{const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:intakeId});if(error)throw error;
@@ -158,6 +171,7 @@ export default function AgentRegister(){
     {!loading&&config?.registration_enabled!==true?<View style={styles.notice}><Text style={styles.noticeTitle}>REGISTRATION DISABLED</Text><Text style={styles.copy}>Nigeria has no activated Phase 1 configuration. No intake can be created until the configuration is legally reviewed and activated. This workflow will not bypass that gate.</Text><Text style={styles.copy}>Platform: {config?.platform_status||'unknown'} · Legal: {config?.legal_requirements_status||'not configured'} · Provider: {config?.provider_integration_status||'deferred'}</Text></View>:null}
     {config?.registration_enabled===true?<>
       <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly requested or authorised this assisted registration, understands the data being collected, and agrees that the application will be linked only after they create their own GAIA account and verify this phone number.</Text></Pressable></View>
+      {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
       <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>{fields.filter(f=>!['nin','bvn'].includes(f.key)).map(renderField)}
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
