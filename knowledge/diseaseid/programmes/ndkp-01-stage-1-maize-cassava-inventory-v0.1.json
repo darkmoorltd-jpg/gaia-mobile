@@ -228,6 +228,30 @@
         "icrisat_nigeria_sorghum_smut_1992",
         "naerls_maize_disease"
       ]
+    },
+    {
+      "disease_id": "maize_southern_leaf_blight",
+      "crop": "maize",
+      "name": "Southern corn leaf blight",
+      "pathogen": "Bipolaris maydis (sexual morph name in literature: Cochliobolus heterostrophus; historical names include Helminthosporium maydis and Drechslera maydis)",
+      "pathogen_status": "provisional_taxonomic_synonyms_and_race_identity_unresolved",
+      "nigeria_status": "reported in a Nigerian 2017–2018 rainy-season field trial on 14 maize genotypes; this is historical, study-bounded evidence and not current national prevalence or state-wide distribution",
+      "priority": "high",
+      "diagnostic_focus": [
+        "tan to light-brown oval, elliptical or irregularly rectangular lesions, sometimes with reddish-brown margins",
+        "often begins on lower leaves but canopy position is not diagnostic alone",
+        "distinguish from northern leaf blight, gray leaf spot, northern corn leaf spot and Curvularia leaf spot",
+        "lesion morphology overlaps; early RGB-only diagnosis must remain provisional",
+        "confirm species using qualified mycology and validated laboratory methods; do not infer physiological race from images"
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "sclb_nigeria_2019_field_trial",
+        "maize_foliar_pathogens_africa_2024",
+        "lucid_maize_sclb",
+        "ncstate_leaf_spot_key",
+        "uf_ifas_sweetcorn_foliar_diseases"
+      ]
     }
   ],
   "sources": [
@@ -342,9 +366,45 @@
       "publisher": "ICRISAT",
       "url": "https://oar.icrisat.org/3116/",
       "claim_scope": "Historical Nigerian sorghum head-smut report; not evidence of maize infection."
+    },
+    {
+      "source_id": "sclb_nigeria_2019_field_trial",
+      "title": "Host reaction and yield of maize cultivars infected with southern leaf blight disease caused by Cochliobolus heterostrophus under natural field conditions",
+      "publisher": "International Journal of Agricultural Research",
+      "url": "https://ijar.org.ng/wp-content/uploads/2021/12/Dania-and-Nurudeen-IJAR-Vol-15-No-1-2019.pdf",
+      "claim_scope": "Nigerian rainy-season field trial in 2017 and 2018 assessing southern leaf blight on 14 maize genotypes; supports occurrence in the trial context, not current national prevalence or state-wide distribution."
+    },
+    {
+      "source_id": "maize_foliar_pathogens_africa_2024",
+      "title": "Recent advances in the population biology and management of maize foliar fungal pathogens Exserohilum turcicum, Cercospora zeina and Bipolaris maydis in Africa",
+      "publisher": "Frontiers in Plant Science",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11324496/",
+      "claim_scope": "African research synthesis on NLB, GLS and SCLB population biology and management; highlights overlap and visual misidentification, especially early disease."
+    },
+    {
+      "source_id": "lucid_maize_sclb",
+      "title": "Maize southern leaf blight (080)",
+      "publisher": "Pacific Pests, Pathogens & Weeds / Lucid",
+      "url": "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/maize_southern_leaf_blight_080.htm",
+      "claim_scope": "Bipolaris maydis/Cochliobolus heterostrophus nomenclature, host range, symptoms, lesion development, spread and survival."
+    },
+    {
+      "source_id": "ncstate_leaf_spot_key",
+      "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+      "publisher": "North Carolina State University Extension",
+      "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+      "claim_scope": "Comparative visual clues for distinguishing SCLB, NLB, GLS, rust and other maize leaf spot disorders; field triage only, not pathogen confirmation."
+    },
+    {
+      "source_id": "uf_ifas_sweetcorn_foliar_diseases",
+      "title": "Identification and Management of Foliar Diseases Associated with Sweet Corn in Florida",
+      "publisher": "University of Florida IFAS Extension",
+      "url": "https://ask.ifas.ufl.edu/publication/PP391",
+      "claim_scope": "SCLB symptom description, lesion dimensions and environmental associations; non-Nigerian extension context."
     }
   ],
   "next_work": [
+    "Expand the maize disease catalogue across fungal, bacterial, viral, phytoplasma, nematode, parasitic-plant, ear/stalk/root rot, seedling disease and abiotic lookalike conditions; classify each item as Nigeria-confirmed, Nigeria-reported, surveillance watchlist or global differential, and create sourced records incrementally.",
     "Create separate full-schema records for maize gray leaf spot, maize streak disease, maize rust, cassava mosaic disease, cassava bacterial blight and cassava anthracnose.",
     "Split common maize smut and head smut into distinct records after taxonomic review.",
     "Build a differential-condition library for nutrient deficiencies, drought, waterlogging, herbicide injury, insect damage and normal senescence.",
