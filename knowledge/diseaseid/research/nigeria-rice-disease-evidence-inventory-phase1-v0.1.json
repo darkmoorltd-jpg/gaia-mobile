@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "review_date": "2026-12-30",
-  "status": "initial_research_inventory_created_pending_primary_source_audit_taxonomy_review_and_expert_validation",
+  "status": "priority_1_primary_source_audit_started_four_priority_diseases_evidence_records_added_full_text_verification_pending",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -83,6 +83,123 @@
       "url": "https://www.nfhl.naerls.gov.ng/index.php?action=overview",
       "scope": "Extension descriptions of bacterial leaf blight and bacterial leaf streak.",
       "limits": "No study sampling frame or laboratory validation reported on referenced page."
+    },
+    {
+      "id": "dada_fawole_nigeria_blast_molecular",
+      "title": "Morphological and Molecular Characterization of Magnaporthe oryzae Isolates Causing Blast Disease of Rice in Nigeria",
+      "publisher": "Nigerian Journal of Plant Protection",
+      "year": "2017 issue / article page published 2024",
+      "doi": null,
+      "url": "https://www.journal.nsppnigeria.org/index.php/1/article/view/77",
+      "scope": "Isolates from Epe, Edozhigi, Abeokuta, Badeggi, Ikenne and Ibadan; morphology, ITS and actin sequence analysis.",
+      "limitations": "Abstract omits isolate count, GenBank accessions, sampling dates, sequence coverage and pathogenicity details; full text required."
+    },
+    {
+      "id": "yekini_ebonyi_blast_2024",
+      "title": "Rice blast incidence and morphological variation of Magnaporthe oryzae in Ebonyi State, Nigeria",
+      "publisher": "Annals of Tropical Research",
+      "year": 2024,
+      "doi": "10.32945/atr4621.2024",
+      "url": "https://atr.vsu.edu.ph/index.php/ATR/article/view/506",
+      "scope": "26 farms in nine LGAs, 2017; 22 isolates and pathogenicity testing reported.",
+      "limitations": "Purposive/local survey; abstract does not provide plant denominators, isolate-to-farm mapping, molecular identification or complete inoculation methods."
+    },
+    {
+      "id": "hadiza_jigawa_blast_2022",
+      "title": "Occurrence of rice blast disease caused by Magnaporthe oryzae in Jigawa State, Nigeria",
+      "publisher": "Dutse Journal of Pure and Applied Sciences",
+      "year": 2022,
+      "doi": "10.4314/dujopas.v8i1a.8",
+      "url": "https://www.ajol.info/index.php/dujopas/article/view/224751",
+      "scope": "Purposive surveys in Hadejia, Kaugama and Auyo during 2020 wet/dry seasons.",
+      "limitations": "Accessible abstract does not establish molecular pathogen confirmation; purposive sampling is not statewide prevalence."
+    },
+    {
+      "id": "alkali_abu_rymv_2012",
+      "title": "Epidemiology, molecular characterization and yield loss assessment of rice due to Rice yellow mottle sobemovirus in Northern Nigeria",
+      "publisher": "Ahmadu Bello University repository, PhD dissertation",
+      "year": 2012,
+      "url": "https://kubanni.abu.edu.ng/handle/123456789/1815",
+      "scope": "2008–2010 field/screenhouse work; reports serological profiles and molecular strains across seven northern states, weed hosts and cultivar yield-loss experiments.",
+      "limitations": "Repository abstract does not disclose molecular targets, sequence accessions, controls or detailed sample denominators; dissertation methods need audit."
+    },
+    {
+      "id": "abo_ukwungwu_onasanya_rymv_2002",
+      "title": "The distribution, incidence, natural reservoir hosts and insect vectors of RYMV in Northern Nigeria",
+      "publisher": "Tropicultura",
+      "year": 2002,
+      "url": "https://www.researchgate.net/publication/45266467_The_Distribution_Incidence_Natural_Reservoir_Hosts_and_Insect_Vectors_of_Rice_Yellow_Mottle_Virus_RYMV_Genus_Sobemovirus_in_Northern_Nigeria",
+      "scope": "2000–2001 field surveys in Niger, Kano, Bauchi and Gombe using visual assessment and ELISA.",
+      "limitations": "Historical limited survey; serology is not sequence confirmation; current prevalence not established."
+    },
+    {
+      "id": "alkali_rymv_serology_2015",
+      "title": "Analysis of Serological Variability and Hierarchical Distribution of Rice yellow mottle Sobemovirus Isolates in Northern Nigeria",
+      "publisher": "International Letters of Natural Sciences",
+      "year": 2015,
+      "doi": "10.18052/www.scipress.com/ILNS.37.1",
+      "url": "https://agro.icm.edu.pl/agro/element/bwmeta1.element.agro-90e78d1f-c5d9-4e5c-9607-76353ff63ea5/c/ILNS.37.1.pdf",
+      "scope": "Four monoclonal antibodies applied to 35 representative isolates from seven northern states; three serogroups and six subgroups reported.",
+      "limitations": "Serological groups are not necessarily genetic strains; reconcile isolate overlap with 2012 dissertation."
+    },
+    {
+      "id": "awoderu_bacterial_rice_west_africa_1991",
+      "title": "Incidence, distribution and severity of bacterial diseases on rice in West Africa",
+      "publisher": "Tropical Pest Management",
+      "year": 1991,
+      "doi": "10.1080/09670879109371553",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/09670879109371553",
+      "scope": "West African survey reports bacterial leaf blight and bacterial leaf streak and ecological-zone differences.",
+      "limitations": "Abstract does not identify Nigerian sampling sites or country-specific denominators; do not infer Nigeria-specific distribution without full text."
+    },
+    {
+      "id": "onasanya_xoo_isozyme_2008",
+      "title": "Enzyme polymorphism and genetic diversity in Xanthomonas oryzae pv. oryzae isolates causing rice bacterial leaf blight disease in West Africa",
+      "publisher": "International Journal of Agricultural Research",
+      "year": 2008,
+      "doi": "10.3923/ijar.2008.227.236",
+      "url": "https://scialert.net/abstract/?doi=ijar.2008.227.236",
+      "scope": "30 West African Xoo isolates characterized by isozyme PAGE; 23 loci and two major groups reported.",
+      "limitations": "Accessible abstract does not state Nigeria-specific isolate count/provenance; isozyme groups are not modern genomic lineages."
+    },
+    {
+      "id": "onasanya_xoo_pathotypes_2009",
+      "title": "Two pathotypes of Xanthomonas oryzae pv. oryzae virulence identified in West Africa",
+      "publisher": "Current Research in Bacteriology",
+      "year": 2009,
+      "doi": "10.3923/crb.2009.22.35",
+      "url": "https://scialert.net/fulltext/?doi=crb.2009.22.35",
+      "scope": "50 isolates from seven West African countries tested against 18 cultivars; Nigeria included in country-level pathotype groups.",
+      "limitations": "Abstract omits Nigeria isolate count and collection sites; differential virulence groups are assay-specific, not necessarily stable formal races."
+    },
+    {
+      "id": "maji_imolehin_blb_resistance_2024",
+      "title": "Assessment of the Resistance of Selected Rice Genotypes to Xanthomonas oryzae pv. oryzae",
+      "publisher": "NCRI/BJARE",
+      "year": 2024,
+      "doi": "10.35849/BJARE202402/154/001",
+      "url": "https://www.ncribjare.org/portal/index.php/bjare/article/view/154",
+      "scope": "Abstract reports 40 rice varieties screened against Xoo.",
+      "limitations": "Reported response categories sum to 39 not 40; inoculation method, isolate provenance and controls require full-text audit."
+    },
+    {
+      "id": "aluko_brownspot_yield_1975",
+      "title": "Crop losses caused by the brown leaf spot disease of rice in Nigeria",
+      "publisher": "Plant Disease Reporter",
+      "year": 1975,
+      "url": "https://eurekamag.com/research/000/053/000053304.php",
+      "scope": "Western Nigeria upland rice field experiment; severe brown spot associated with 30–43% yield loss and moderate with 12%.",
+      "limitations": "Abstract-only secondary record; full methods, sample size, site and pathogen confirmation need inspection."
+    },
+    {
+      "id": "maji_imolehin_warri_fungal_2003",
+      "title": "Studies on the behaviour of some fungal diseases of rice in the mangrove swamp ecology at Warri, south eastern Nigeria",
+      "publisher": "Acta Agronomica Academiae Scientiarum Hungaricae",
+      "year": 2003,
+      "doi": "10.1556/AAgr.51.2003.4.8",
+      "url": "https://agris.fao.org/search/en/providers/122535/records/65deb4110f3e94b9e5d099bf",
+      "scope": "Warri tidal mangrove field experiment over 1997/98–1999/2000; brown spot, leaf scald and leaf smut incidence under transplanting dates and nitrogen treatments.",
+      "limitations": "AGRIS abstract lacks plot counts, full scoring protocol, isolate methods and numerical effect sizes."
     }
   ],
   "candidate_diseases": [
@@ -119,6 +236,12 @@
       "limits": [
         "image cannot establish species, race or pathotype",
         "representative field sampling required for incidence/prevalence"
+      ],
+      "nigeria_evidence_status": "multiple_nigerian_field_surveys_and_isolate_level_morphology_two_locus_sequence_evidence_located",
+      "evidence_source_ids": [
+        "dada_fawole_nigeria_blast_molecular",
+        "yekini_ebonyi_blast_2024",
+        "hadiza_jigawa_blast_2022"
       ]
     },
     {
@@ -151,6 +274,12 @@
       "limits": [
         "RGB symptoms cannot confirm virus or strain",
         "historical distribution is not current surveillance"
+      ],
+      "nigeria_evidence_status": "northern_nigeria_elisa_survey_and_abu_dissertation_reporting_serological_and_molecular_characterization",
+      "evidence_source_ids": [
+        "abo_ukwungwu_onasanya_rymv_2002",
+        "alkali_abu_rymv_2012",
+        "alkali_rymv_serology_2015"
       ]
     },
     {
@@ -213,6 +342,13 @@
       ],
       "limits": [
         "visual overlap; amber exudate is supportive, not definitive"
+      ],
+      "nigeria_evidence_status": "multi_country_xoo_isolate_and_pathotype_studies_include_nigeria_but_country_specific_sample_provenance_requires_full_text_audit",
+      "evidence_source_ids": [
+        "awoderu_bacterial_rice_west_africa_1991",
+        "onasanya_xoo_isozyme_2008",
+        "onasanya_xoo_pathotypes_2009",
+        "maji_imolehin_blb_resistance_2024"
       ]
     },
     {
@@ -276,6 +412,11 @@
       ],
       "limits": [
         "lesions are nonspecific; grain discoloration may be a complex"
+      ],
+      "nigeria_evidence_status": "direct_historical_nigerian_field_yield_loss_and_warri_multi_season_ecology_studies",
+      "evidence_source_ids": [
+        "aluko_brownspot_yield_1975",
+        "maji_imolehin_warri_fungal_2003"
       ]
     },
     {
@@ -525,12 +666,14 @@
     "Create differential diagnostic cards with abstention logic.",
     "Independent specialist review.",
     "Field validation against reference testing before performance claims or diagnostic release.",
-    "Validate JSON Schema and cross-file references with a compliant validator."
+    "Validate JSON Schema and cross-file references with a compliant validator.",
+    "Complete Priority 1 full-text audit and country-specific sampling reconciliation for blast, RYMV, BLB and brown spot."
   ],
   "explicit_nonclaims": [
     "Not a complete national rice disease catalogue.",
     "Does not prove current state-by-state distribution or national prevalence.",
     "Does not establish molecular confirmation of every listed agent in Nigeria.",
     "No entry is expert-approved or production-ready."
-  ]
+  ],
+  "primary_source_audit_path": "knowledge/diseaseid/research/nigeria-rice-priority-1-primary-source-audit-blast-rymv-blb-brown-spot-v0.1.md"
 }
