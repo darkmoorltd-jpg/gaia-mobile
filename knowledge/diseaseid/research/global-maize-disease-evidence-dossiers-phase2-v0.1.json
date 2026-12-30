@@ -12267,18 +12267,21 @@
       "entry_type": "new_research_candidate",
       "common_name": "Maize striate mosaic virus",
       "current_record_status": "new_dossier_research_candidate",
-      "provisional_agent_as_inventory": "Maize striate mosaic virus (MSMV); provisional taxonomic placement and species demarcation must be checked against current ICTV taxonomy and primary sequence literature.",
-      "nigeria_claim_as_inventory": "No Nigerian maize detection located in the sources reviewed. The retrieved 2026 extension review describes recent reports in Brazil and Argentina and explicitly says it has not been detected in the United States as of that publication; this does not establish absence from Nigeria.",
+      "provisional_agent_as_inventory": "Maize striate mosaic virus (MSMV), a distinct mastrevirus (genus Mastrevirus; family Geminiviridae). Current accepted taxon/species name should be checked against ICTV MSL; the Argentine paper's isolate OP811251 is a 2,746-bp genome.",
+      "nigeria_claim_as_inventory": "No Nigerian maize detection located in reviewed primary studies or searchable records. Nigerian surveillance reviewed targeted other viruses and vectors, but none of the cited surveys establishes MSMV presence or absence.",
       "research_priority": "medium",
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
           "value": "Maize striate mosaic virus (MSMV)",
-          "authority": "Common virus name used in recent extension/research literature; current ICTV taxon and species status not independently reconciled.",
+          "authority": "Virus name introduced for a novel maize-infecting mastrevirus in Fontenele et al. (2018); Argentina isolate independently reported by Ruiz Posse et al. (2023). Current ICTV species/taxon reconciliation remains required.",
           "source_ids": [
-            "oklahoma_state_corn_stunt_2026"
+            "fontenele_2018_msmv_discovery",
+            "vilanova_2022_msmv_transmission",
+            "ruiz_posse_2023_msmv_argentina",
+            "batista_2021_msmv_sugarcane"
           ],
-          "status": "provisional_name_taxonomy_pending"
+          "status": "primary_literature_supported_current_ictv_taxonomy_check_pending"
         },
         "synonyms_and_historical_names": {
           "values": [
@@ -12290,48 +12293,59 @@
           "status": "limited"
         },
         "taxonomic_resolution": {
-          "value": "Virus; precise current taxonomic placement requires ICTV and primary genome-paper verification.",
-          "complex_or_species_uncertainty": "Do not confuse MSMV with maize stripe virus, maize rayado fino virus or maize streak virus. Recent review describes MSMV as a recently reported corn-stunt-associated virus in Brazil and Argentina.",
+          "value": "Mastrevirus, family Geminiviridae; distinct from maize yellow striate virus (MYSV), a cytorhabdovirus in family Rhabdoviridae.",
+          "complex_or_species_uncertainty": "MSMV and MYSV are different viruses. The Argentine MSMV report is Ruiz Posse et al. (2023), not the 2018 Argentine MYSV complete-genome paper. Do not merge these records.",
           "source_ids": [
-            "oklahoma_state_corn_stunt_2026"
+            "fontenele_2018_msmv_discovery",
+            "ruiz_posse_2023_msmv_argentina",
+            "maurino_2018_mysv_argentina"
           ],
-          "status": "pending"
+          "status": "lineage_distinction_supported_species_taxonomy_check_pending"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": "Recent review reports MSMV associated with corn-stunt symptoms in Brazil and Argentina.",
-          "primary_study_ids": [],
-          "experimental_or_field_context": "The extension review is secondary evidence; primary Brazilian and Argentine sequence reports must be retrieved before scientific promotion.",
-          "status": "secondary_source_host_association_primary_studies_needed"
+          "evidence_type": "Primary Brazilian report recovered a 2,746-nt circular mastrevirus genome from maize and a matching genome from Dalbulus maidis; ten of 17 maize leaf samples from the same field were positive. Primary Argentine report sequenced a 2,746-bp isolate from symptomatic sweet corn.",
+          "primary_study_ids": [
+            "fontenele_2018_msmv_discovery",
+            "vilanova_2022_msmv_transmission",
+            "ruiz_posse_2023_msmv_argentina"
+          ],
+          "experimental_or_field_context": "Brazil: 17 maize leaf samples, 10 positive; genome from leafhopper and maize isolates >99% pairwise identity. Vilanova et al. demonstrated transmission by D. maidis and fulfilled Koch's postulates. Argentina: ten symptomatic sweet corn plants from Helvecia, Santa Fe; one isolate OP811251 sequenced after rolling-circle amplification and MinION sequencing.",
+          "status": "primary_field_and_transmission_evidence"
         },
         "geographic_distribution": {
           "global": {
-            "status": "recent_reports_in_south_america_secondary_source",
+            "status": "primary_reports_in_brazil_and_argentina",
             "countries_or_regions": [
               "Brazil",
               "Argentina"
             ],
             "source_ids": [
-              "oklahoma_state_corn_stunt_2026"
+              "fontenele_2018_msmv_discovery",
+              "vilanova_2022_msmv_transmission",
+              "ruiz_posse_2023_msmv_argentina"
             ]
           },
           "africa": {
-            "status": "not_established",
+            "status": "no_african_primary_report_located",
             "countries_or_regions": [],
             "source_ids": []
           },
           "west_africa": {
-            "status": "not_established",
+            "status": "no_west_african_primary_report_located",
             "countries_or_regions": [],
             "source_ids": []
           },
           "nigeria": {
-            "status": "no_nigerian_maize_detection_located_in_reviewed_sources",
+            "status": "no_nigerian_maize_or_leafhopper_detection_located_in_reviewed_sources",
             "states_or_locations": [],
             "study_years": [],
             "diagnostic_basis": null,
             "source_ids": [
-              "oklahoma_state_corn_stunt_2026"
+              "fajinmi_2019_ekiti_maize_virus_survey",
+              "taiwo_2006_lagos_maize_virus_survey",
+              "mesfin_1992_nigerian_msv_isolates",
+              "alegbejo_banwo_2005_northern_nigeria_msv_vectors"
             ]
           }
         },
@@ -12369,29 +12383,35 @@
         },
         "laboratory_confirmation": {
           "methods": [
-            "Retrieve validated MSMV-specific RT-PCR/RT-qPCR or sequencing methods from primary genome/diagnostic studies before specifying a protocol."
+            "PCR detection of MSMV followed by sequencing; primary Brazilian study recovered complete 2,746-nt circular genome using abutting primers after metagenomic discovery in Dalbulus maidis.",
+            "Rolling-circle amplification of circular viral DNA, long-read sequencing and assembly; Argentine isolate OP811251 (2,746 bp).",
+            "PCR on maize and leafhopper material; transmission experiment with D. maidis and non-viruliferous controls."
           ],
           "validated_protocol_ids": [],
           "limitations": [
-            "No validated protocol was established in this research pass.",
-            "No Nigerian isolate or sequence accession identified.",
-            "Secondary extension review alone is insufficient for diagnostic method specification."
+            "Published diagnostic methods are research assays; no independently validated Nigerian diagnostic protocol identified.",
+            "ELISA cross-reaction with MSV was reported in Argentina; coat-protein amino-acid identity 96.6% explains mild serological cross-reaction. Do not rely on MSV ELISA alone for MSMV.",
+            "No Nigerian samples or vectors have been tested with MSMV-specific molecular assay in reviewed records."
           ],
           "source_ids": [
-            "oklahoma_state_corn_stunt_2026"
+            "fontenele_2018_msmv_discovery",
+            "vilanova_2022_msmv_transmission",
+            "ruiz_posse_2023_msmv_argentina"
           ],
-          "status": "not_established"
+          "status": "primary_research_methods_available_nigeria_validation_absent"
         },
         "image_diagnostic_suitability": {
-          "suitability": "not_suitable_for_agent_specific_image_diagnosis_visual_triage_only",
+          "suitability": "visual_triage_only_not_species_confirmation",
           "observable_features": [
-            "Generic corn-stunt symptoms may be visible but are not specific to MSMV."
+            "Mild striation and mosaic symptoms; Argentina report describes dwarfism, leaf deformation, vein/interveinal yellowing, chlorotic rings, marginal chlorosis and vein thickening in symptomatic plants, but mixed infections occurred."
           ],
           "non_image_confirmation_required": [
-            "Agent-specific molecular testing and sequence confirmation."
+            "MSMV-specific PCR and sequence confirmation; test for co-infecting pathogens."
           ],
           "abstention_conditions": [
-            "Any attempt to distinguish MSMV from other corn-stunt agents by RGB image alone."
+            "Mosaic or streaking alone",
+            "Potential MSV cross-reaction or mixed infection",
+            "No molecular confirmation"
           ]
         },
         "independent_review": {
@@ -12404,34 +12424,89 @@
         }
       },
       "evidence_gaps": [
-        "Retrieve original Brazilian and Argentine primary reports and genome accessions.",
-        "Verify current ICTV taxonomic placement and species demarcation.",
-        "Identify validated diagnostic assays and analytical specificity.",
-        "Search African and Nigerian maize virus surveillance records, including archived samples and sequence repositories.",
-        "Obtain independent maize virologist review."
+        "Reconcile current ICTV MSL species taxonomy and accepted binomial for MSMV.",
+        "Obtain and archive primary sequence accessions MF167297–MF167307 (Brazil maize), MN535988–MN535989 (Brazil sugarcane), OP811251 (Argentina maize), and relevant leafhopper sequence records.",
+        "Determine whether published PCR primer sets are transferable and analytically specific in West African maize germplasm and local mastrevirus background.",
+        "No Nigerian maize/leafhopper sample-level MSMV detection found in searched archives; conduct targeted surveillance before any Nigeria occurrence claim."
       ],
       "next_actions": [
-        "Keep research_candidate; do not label as Nigerian.",
-        "Locate primary genome and field reports from Brazil and Argentina.",
-        "Search Nigeria-specific maize virus surveillance and public sequence accessions.",
-        "Do not merge with MRFV, MSV or maize stripe virus."
+        "Maintain research_candidate; global maize host association is supported in Brazil and Argentina but Nigeria occurrence is unestablished.",
+        "Develop or adapt a sequence-confirmed MSMV PCR assay with MSV cross-reactivity controls.",
+        "Survey maize and leafhoppers in Nigeria with paired plant/vector sampling and retain vouchers, GPS, dates, host cultivar and sequence data.",
+        "Keep MSMV distinct from maize yellow striate virus (MYSV), which is a cytorhabdovirus reported in Argentina."
       ],
       "sources": [
         {
-          "source_id": "oklahoma_state_corn_stunt_2026",
-          "citation": "Duffeck, M. R., Lofton, J. & Faris, A. (2026). Integrated Management of Corn Stunt. Oklahoma State University Extension, EPP-7109.",
-          "doi": null,
-          "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
-          "source_type": "extension_review_secondary",
-          "evidence_extracted": "Describes corn stunt complex as including S. kunkelii, maize bushy stunt phytoplasma, MRFV and MSMV; states MSMV was recently reported in Brazil and Argentina and had not been detected in the United States at publication. Secondary source; primary genome studies still required."
+          "source_id": "fontenele_2018_msmv_discovery",
+          "citation": "Fontenele et al. (2018). Discovery of the first maize-infecting mastrevirus in the Americas using a vector-enabled metagenomics approach. Archives of Virology. DOI: 10.1007/s00705-017-3655-z.",
+          "doi": "10.1007/s00705-017-3655-z",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28956174/",
+          "source_type": "primary_research_article",
+          "evidence_extracted": "High-throughput sequencing of viral DNA from D. maidis revealed mastrevirus contigs; 2,746-nt circular genome recovered with abutting primers. Ten of 17 maize leaf samples from the same field were positive; maize and leafhopper genomes >99% pairwise identity."
         },
         {
-          "source_id": "crop_protection_network_corn_stunt_2026",
-          "citation": "Crop Protection Network. Corn Stunt Pathogens.",
+          "source_id": "vilanova_2022_msmv_transmission",
+          "citation": "Vilanova et al. (2022). First Report of a Mastrevirus (Geminiviridae) Transmitted by the Corn Leafhopper. Plant Disease 106:1330–1333. DOI: 10.1094/PDIS-09-21-1882-SC.",
+          "doi": "10.1094/PDIS-09-21-1882-SC",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-09-21-1882-SC",
+          "source_type": "primary_transmission_study",
+          "evidence_extracted": "Brazilian maize plants from Piracicaba were tested for MSMV, MBSP, S. kunkelii and MRFV; study demonstrated D. maidis transmission and addressed Koch's postulates."
+        },
+        {
+          "source_id": "ruiz_posse_2023_msmv_argentina",
+          "citation": "Ruiz Posse et al. (2023). First report of Maize striate mosaic virus, a mastrevirus infecting Zea mays in Argentina. New Disease Reports 47(2):e12186. DOI: 10.1002/ndr2.12186.",
+          "doi": "10.1002/ndr2.12186",
+          "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/full/10.1002/ndr2.12186",
+          "source_type": "primary_first_report",
+          "evidence_extracted": "Ten symptomatic sweet corn plants sampled in Helvecia, Santa Fe in 2021. One isolate sequenced by rolling-circle amplification and MinION; 2,746-bp genome OP811251, 99% identity to previously described MSMV. Mild ELISA cross-reaction with MSV reported."
+        },
+        {
+          "source_id": "batista_2021_msmv_sugarcane",
+          "citation": "Batista et al. (2021). First report of maize striate mosaic virus in sugarcane in Brazil.",
           "doi": null,
-          "url": "https://cropprotectionnetwork.org/maps/corn-stunt-pathogens",
-          "source_type": "extension_research_network",
-          "evidence_extracted": "Summarizes corn stunt agents and overlapping symptoms; states PCR or ELISA is required because symptoms are not pathogen-specific."
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-10-20-2265-PDN",
+          "source_type": "primary_first_report",
+          "evidence_extracted": "Reports MSMV in sugarcane; supporting non-maize host evidence. Sequence accessions MN535988 and MN535989."
+        },
+        {
+          "source_id": "maurino_2018_mysv_argentina",
+          "citation": "Maurino et al. (2018). Complete genome sequence of maize yellow striate virus, a new cytorhabdovirus infecting maize and wheat crops in Argentina. Archives of Virology 163:291–295. DOI: 10.1007/s00705-017-3579-7.",
+          "doi": "10.1007/s00705-017-3579-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29052058/",
+          "source_type": "primary_genome_article",
+          "evidence_extracted": "Maize yellow striate virus (MYSV) is a cytorhabdovirus, not MSMV. Complete genomes of two isolates obtained by NGS; do not conflate names."
+        },
+        {
+          "source_id": "fajinmi_2019_ekiti_maize_virus_survey",
+          "citation": "Fajinmi et al. (2019). Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria. Nigerian Journal of Biotechnology 36(1):152–158. DOI: 10.4314/njb.v36i1.20.",
+          "doi": "10.4314/njb.v36i1.20",
+          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
+          "source_type": "primary_nigeria_survey",
+          "evidence_extracted": "Survey of 16 LGAs; only MSV and MCMV targeted; MSV PCR positive and MCMV negative. Does not test MSMV, MRFV, MMV, S. kunkelii or MBSP."
+        },
+        {
+          "source_id": "taiwo_2006_lagos_maize_virus_survey",
+          "citation": "Taiwo, Hughes & Oke (2006). Studies on Maize streak virus and Maize mottle/chlorotic stunt virus in Lagos, Nigeria. Plant Disease 90:199–202. DOI: 10.1094/PD-90-0199.",
+          "doi": "10.1094/PD-90-0199",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30786412/",
+          "source_type": "primary_nigeria_survey",
+          "evidence_extracted": "Surveyed maize in 18 LGAs in and around Lagos; MSV and MMCSV targeted by serology/vector transmission/host range. Does not test MSMV, MRFV, MMV, S. kunkelii or MBSP."
+        },
+        {
+          "source_id": "mesfin_1992_nigerian_msv_isolates",
+          "citation": "Mesfin et al. (1992). Studies of Maize Streak Virus Isolates from Grass and Cereal Hosts in Nigeria. Plant Disease 76:789–795.",
+          "doi": null,
+          "url": "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1992Articles/PlantDisease76n08_789.pdf",
+          "source_type": "primary_nigeria_virus_host_study",
+          "evidence_extracted": "Characterized MSV isolates from maize, other cereals and 18 grass species in Nigeria; Cicadulina storeyi transmission. Not evidence for Dalbulus maidis or the five agents in this dossier."
+        },
+        {
+          "source_id": "alegbejo_banwo_2005_northern_nigeria_msv_vectors",
+          "citation": "Alegbejo & Banwo (2005). Relationship between some weather factors, Maize streak virus incidence and vector populations in Northern Nigeria. Journal of Plant Protection Research 45(2):99–105.",
+          "doi": null,
+          "url": "https://www.plantprotection.pl/Relationship-between-some-weather-factors-Maize-streak-virus-genus-Mastrevirus-incidence%2C90213%2C0%2C2.html",
+          "source_type": "primary_nigeria_vector_survey",
+          "evidence_extracted": "2000–2002 Samaru field work; leafhoppers caught were Cicadulina arachidis, C. mbila, C. triangula and C. similis. Does not document D. maidis."
         }
       ],
       "last_reviewed": "2026-12-30"
