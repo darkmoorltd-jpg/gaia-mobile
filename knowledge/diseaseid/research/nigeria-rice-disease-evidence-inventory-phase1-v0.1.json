@@ -596,6 +596,10 @@
       ],
       "limits": [
         "historical taxonomy varies; do not assign species from image"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "iita_northern_rice_guide"
       ]
     },
     {
@@ -667,6 +671,10 @@
       ],
       "limits": [
         "do not infer Xoc from symptom image; distinguish from Xoo"
+      ],
+      "evidence_source_ids": [
+        "naerls_rice_guide",
+        "naerls_nfhl"
       ]
     },
     {
@@ -704,7 +712,8 @@
       "nigeria_evidence_status": "direct_historical_nigerian_field_yield_loss_and_warri_multi_season_ecology_studies",
       "evidence_source_ids": [
         "aluko_brownspot_yield_1975",
-        "maji_imolehin_warri_fungal_2003"
+        "maji_imolehin_warri_fungal_2003",
+        "iwuagwu_se_rice_fungal_2010"
       ]
     },
     {
@@ -737,6 +746,12 @@
       ],
       "limits": [
         "regional evidence alone does not establish Nigerian occurrence"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "aps_rice_blast_resistance",
+        "maji_imolehin_sheath_blight_jigawa_2024",
+        "tijjani_sheath_blight_salinity_2022"
       ]
     },
     {
@@ -769,6 +784,12 @@
       ],
       "limits": [
         "symptoms overlap; image cannot identify causal agent"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "aps_rice_blast_resistance",
+        "fusarium_sarocladium_sheath_rot_2023",
+        "afolabi_2023_nigeria_sheath_rot_genbank_isolates"
       ]
     },
     {
@@ -799,6 +820,11 @@
       ],
       "limits": [
         "historical review is not current state-level occurrence evidence"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "ahonsi_abu_false_smut_1995",
+        "ahonsi_adeoti_false_smut_2001"
       ]
     },
     {
@@ -829,6 +855,10 @@
       ],
       "limits": [
         "elongation is nonspecific"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "awoderu_rice_diseases_nigeria_1974"
       ]
     },
     {
@@ -861,6 +891,12 @@
       ],
       "limits": [
         "syndrome/complex, not a single pathogen; separate field infection from storage contamination"
+      ],
+      "evidence_source_ids": [
+        "longtau_2002",
+        "appeals_ipmp_2017",
+        "naerls_2024_aps",
+        "iwuagwu_se_rice_fungal_2010"
       ]
     },
     {
@@ -888,6 +924,10 @@
       ],
       "limits": [
         "regional disease context is not proof of Nigerian occurrence"
+      ],
+      "evidence_source_ids": [
+        "aps_rice_blast_resistance",
+        "awoderu_rice_diseases_nigeria_1974"
       ]
     },
     {
@@ -914,6 +954,9 @@
       ],
       "limits": [
         "project list does not establish prevalence or individual-grain causation"
+      ],
+      "evidence_source_ids": [
+        "appeals_ipmp_2017"
       ]
     },
     {
@@ -946,7 +989,11 @@
         "RGB cannot identify nematodes",
         "quarantine interception is not proof of field establishment"
       ],
-      "nigeria_evidence_status": "historical Nigeria survey reports A. besseyi in rice seed and fields; full methods and current surveillance absent"
+      "nigeria_evidence_status": "historical Nigeria survey reports A. besseyi in rice seed and fields; full methods and current surveillance absent",
+      "evidence_source_ids": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "nigeria_rice_seed_quarantine_health"
+      ]
     },
     {
       "id": "rice_root_nematode_complex",
@@ -961,8 +1008,7 @@
       "priority": "high",
       "sources": [
         "babatola_rice_nematodes_nigeria_1984",
-        "eche_makurdi_rice_nematodes_2025",
-        "akpheokhai_ui_heterodera_sacchari_rice_2013"
+        "eche_makurdi_rice_nematodes_2025"
       ],
       "visual": [
         "root cortical lesions or necrosis",
@@ -985,8 +1031,7 @@
       "nigeria_evidence_status": "historical Nigerian swamp-rice reports for H. spinicaudata and H. oryzae; H. imamuri cited in Nigerian rice nematode literature; site-specific 2025 Makurdi H. oryzae report is morphology-based and experimental",
       "evidence_source_ids": [
         "babatola_rice_nematodes_nigeria_1984",
-        "eche_makurdi_rice_nematodes_2025",
-        "akpheokhai_ui_heterodera_sacchari_rice_2013"
+        "eche_makurdi_rice_nematodes_2025"
       ]
     },
     {
@@ -1018,7 +1063,11 @@
         "root galls are not species-specific",
         "species identity cannot be inferred from canopy images"
       ],
-      "nigeria_evidence_status": "M. incognita reported from southern Nigerian upland rice surveys and cultivar screening; full original methods need audit"
+      "nigeria_evidence_status": "M. incognita reported from southern Nigerian upland rice surveys and cultivar screening; full original methods need audit",
+      "evidence_source_ids": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "babatola_meloidogyne_rice_1980"
+      ]
     },
     {
       "id": "rice_root_lesion_nematode",
@@ -1047,7 +1096,10 @@
       "limits": [
         "symptoms are nonspecific; historical association needs modern confirmation"
       ],
-      "nigeria_evidence_status": "reported in historical Nigeria rice nematode survey; contemporary distribution unknown"
+      "nigeria_evidence_status": "reported in historical Nigeria rice nematode survey; contemporary distribution unknown",
+      "evidence_source_ids": [
+        "babatola_rice_nematodes_nigeria_1984"
+      ]
     },
     {
       "id": "rice_cyst_nematode",
@@ -1110,7 +1162,10 @@
         "Nigerian quarantine concern/interception does not establish endemic occurrence",
         "never label a Nigerian field case from image alone"
       ],
-      "nigeria_evidence_status": "listed as a seed-transmitted quarantine threat; no verified Nigerian field establishment evidence in reviewed source"
+      "nigeria_evidence_status": "listed as a seed-transmitted quarantine threat; no verified Nigerian field establishment evidence in reviewed source",
+      "evidence_source_ids": [
+        "nigeria_rice_seed_quarantine_health"
+      ]
     },
     {
       "id": "rice_stackburn",
@@ -1141,7 +1196,11 @@
         "seed isolation alone does not prove disease causation",
         "historical synonymy requires current taxonomic reconciliation"
       ],
-      "nigeria_evidence_status": "Trichoconis padwickii reported among fungal isolates in a southeastern Nigeria dissertation; needs full-text and causal audit"
+      "nigeria_evidence_status": "Trichoconis padwickii reported among fungal isolates in a southeastern Nigeria dissertation; needs full-text and causal audit",
+      "evidence_source_ids": [
+        "iwuagwu_se_rice_fungal_2010",
+        "nigeria_rice_seed_quarantine_health"
+      ]
     },
     {
       "id": "rice_leaf_smut",
@@ -1168,7 +1227,10 @@
       "limits": [
         "seed-health listing does not prove field occurrence"
       ],
-      "nigeria_evidence_status": "listed in historical seed-health table as Ephelis oryzae; modern taxonomic reconciliation and Nigerian field evidence needed"
+      "nigeria_evidence_status": "listed in historical seed-health table as Ephelis oryzae; modern taxonomic reconciliation and Nigerian field evidence needed",
+      "evidence_source_ids": [
+        "nigeria_rice_seed_quarantine_health"
+      ]
     },
     {
       "id": "rice_kernel_smut",
@@ -1195,7 +1257,10 @@
       "limits": [
         "quarantine/seed-health listing does not establish endemic Nigerian disease"
       ],
-      "nigeria_evidence_status": "listed in historical Nigerian seed-health/quarantine table; field occurrence and current taxonomy require audit"
+      "nigeria_evidence_status": "listed in historical Nigerian seed-health/quarantine table; field occurrence and current taxonomy require audit",
+      "evidence_source_ids": [
+        "nigeria_rice_seed_quarantine_health"
+      ]
     },
     {
       "id": "rice_bacterial_grain_rot",
@@ -1224,7 +1289,10 @@
         "no Nigeria-specific primary confirmation located in this tranche",
         "do not infer from grain discoloration alone"
       ],
-      "nigeria_evidence_status": "retained as an international differential/watchlist only; no verified Nigerian occurrence source"
+      "nigeria_evidence_status": "retained as an international differential/watchlist only; no verified Nigerian occurrence source",
+      "evidence_source_ids": [
+        "naerls_2024_aps"
+      ]
     },
     {
       "id": "rice_bacterial_sheath_brown_rot",
@@ -1252,7 +1320,10 @@
         "no Nigerian primary occurrence evidence located",
         "visual symptoms overlap fungal sheath rots"
       ],
-      "nigeria_evidence_status": "international differential only; Nigerian establishment unverified"
+      "nigeria_evidence_status": "international differential only; Nigerian establishment unverified",
+      "evidence_source_ids": [
+        "naerls_2024_aps"
+      ]
     },
     {
       "id": "rice_viral_disease_watchlist",
@@ -1286,7 +1357,10 @@
         "do not import global disease lists as Nigerian occurrence evidence",
         "symptoms are not virus-specific"
       ],
-      "nigeria_evidence_status": "retained only as differential/quarantine surveillance watchlist; no confirmed Nigerian cases established by reviewed sources"
+      "nigeria_evidence_status": "retained only as differential/quarantine surveillance watchlist; no confirmed Nigerian cases established by reviewed sources",
+      "evidence_source_ids": [
+        "nigeria_rice_seed_quarantine_health"
+      ]
     }
   ],
   "next_tracks": [
