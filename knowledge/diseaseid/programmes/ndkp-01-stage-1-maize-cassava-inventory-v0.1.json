@@ -379,34 +379,41 @@
       "disease_id": "maize_gibberella_stalk_rot",
       "crop": "maize",
       "name": "Gibberella stalk rot",
-      "pathogen": "Fusarium graminearum (sexual morph historically Gibberella zeae)",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence and species confirmation require source review",
-      "priority": "medium",
+      "pathogen": "Fusarium graminearum species complex (sexual morph historically called Gibberella zeae)",
+      "pathogen_status": "provisional_requires_laboratory_confirmation",
+      "nigeria_status": "Nigeria-specific maize occurrence was not established by the sources reviewed; retain as a differential/watchlist item until Nigerian maize isolates are documented.",
+      "priority": "medium_watchlist",
       "diagnostic_focus": [
-        "stalk pith decay and premature plant death; pink to reddish fungal growth may occur",
-        "differentiate from Fusarium, charcoal and Diplodia stalk rots"
+        "identify tissue-specific phenotype but do not confirm pathogen from image alone",
+        "differentiate from other maize stalk or ear rots",
+        "confirm fungal structures and species with qualified laboratory"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "gibberella_stalk_pennstate",
+        "gibberella_stalk_uky",
+        "fusarium_stalk_africa_review"
       ]
     },
     {
       "disease_id": "maize_stenocarpella_ear_rot",
       "crop": "maize",
-      "name": "Diplodia (Stenocarpella) ear rot",
-      "pathogen": "Stenocarpella maydis",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence and importance require source review",
-      "priority": "medium",
+      "name": "Stenocarpella (Diplodia) ear rot",
+      "pathogen": "Stenocarpella maydis (synonyms in older literature include Diplodia maydis and Diplodia zeae)",
+      "pathogen_status": "provisional_requires_laboratory_confirmation",
+      "nigeria_status": "Nigeria-specific occurrence not established by the sources reviewed; retain as a differential/watchlist item, not a confirmed Nigerian disease claim.",
+      "priority": "medium_watchlist",
       "diagnostic_focus": [
-        "bleached husks and white fungal growth may occur on ears",
-        "inspect ear and kernels; distinguish from Fusarium and Aspergillus ear rots"
+        "identify tissue-specific phenotype but do not confirm pathogen from image alone",
+        "differentiate from other maize stalk or ear rots",
+        "confirm fungal structures and species with qualified laboratory"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
       ]
     },
     {
@@ -938,6 +945,55 @@
       "publisher": "NAERLS",
       "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/MAIZE-Production-Marketing-Processing-Utilization-In-Nigeria.pdf",
       "claim_scope": "Nigerian extension bulletin depicting maize downy mildew symptoms and production context; not a pathogen-specific diagnostic assay."
+    },
+    {
+      "source_id": "stenocarpella_efsa_2022",
+      "title": "Pest categorisation of Stenocarpella maydis",
+      "publisher": "EFSA Journal",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/full/10.2903/j.efsa.2022.7626",
+      "claim_scope": "Authoritative taxonomy, biology, symptomatology and identification review; global evidence, not Nigerian prevalence."
+    },
+    {
+      "source_id": "stenocarpella_eppo",
+      "title": "EPPO Global Database: Stenocarpella maydis",
+      "publisher": "EPPO",
+      "url": "https://gd.eppo.int/taxon/DIPDMA/datasheet",
+      "claim_scope": "Preferred name, synonyms and host range; global taxonomic resource."
+    },
+    {
+      "source_id": "stenocarpella_uky",
+      "title": "Stenocarpella (Diplodia) Ear Rot",
+      "publisher": "University of Kentucky IPM",
+      "url": "https://ipm.mgcafe.uky.edu/content/stenocarpella-diplodia-ear-rot",
+      "claim_scope": "Ear symptom pattern, pycnidia, field scouting and management; non-Nigerian extension guidance."
+    },
+    {
+      "source_id": "stenocarpella_ontario",
+      "title": "Identifying corn moulds",
+      "publisher": "Ontario Ministry of Agriculture",
+      "url": "https://www.ontario.ca/page/identifying-corn-moulds",
+      "claim_scope": "Comparative ear mould clues; non-Nigerian extension guidance."
+    },
+    {
+      "source_id": "gibberella_stalk_pennstate",
+      "title": "Scouting for Stalk Rots in Corn",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "claim_scope": "Comparative stalk-rot symptoms, internal pith appearance and perithecia; non-Nigerian extension guidance."
+    },
+    {
+      "source_id": "gibberella_stalk_uky",
+      "title": "Stalk Rots of Corn",
+      "publisher": "University of Kentucky IPM",
+      "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+      "claim_scope": "Comparative symptoms of Gibberella, Fusarium and Diplodia stalk rots; non-Nigerian extension guidance."
+    },
+    {
+      "source_id": "fusarium_stalk_africa_review",
+      "title": "Cereal production in Africa: the threat of current plant pathogens in changing climate—a review",
+      "publisher": "Discover Agriculture / Springer",
+      "url": "https://link.springer.com/article/10.1007/s44279-024-00040-3",
+      "claim_scope": "African context for Fusarium stalk/ear rot pathogens; does not establish Nigeria-specific G. zeae prevalence."
     }
   ],
   "next_work": [
