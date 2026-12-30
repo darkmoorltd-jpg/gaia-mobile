@@ -187,3 +187,17 @@ CBSD remains a watchlist; cassava Congo sequivirus remains a single-study serolo
 
 No performance thresholds are fabricated and no card is promoted by this programme design alone. Controlled field-pilot approval, field validation and production release are separate gates. The programme is not costed pending sample-size calculations, site selection, assay requirements and partner quotations.
 
+
+## Cassava research closure gate and transition to rice
+
+Cassava currently has 10 biotic research dossiers, 10 abiotic differential categories, 20 draft diagnostic cards, the Priority 8 independent-validation programme, desk investigation, primary-source audit and isolate traceability enquiry pack. These are research artifacts, not a completed national disease catalogue or validated diagnostic product.
+
+**Cassava closure is not declared.** Remaining gates: primary-source audit and taxonomy reconciliation for all 20 cards; complete source-to-claim traceability; actual JSON Schema and referential-integrity validation; independent specialist reviews and conflict declarations; explicit resolution or retention of CBSD, CCSV and bacterial-necrosis watchlists; expert-approved field protocol and statistician-calculated sample size; site, ethics and biosafety approvals; field validation against reference standards; independent performance analysis; and separate controlled-pilot and production release decisions.
+
+Priority 8F protocol: knowledge/diseaseid/research/nigeria-cassava-priority-8F-isolate-registry-and-identification-protocol-v0.1.md.
+
+**Rice Phase 1 opened.** Initial inventory: knowledge/diseaseid/research/nigeria-rice-disease-evidence-inventory-phase1-v0.1.json. Candidate diseases include blast, RYMV, leaf scald, bacterial leaf blight, bacterial leaf streak, brown spot, sheath blight, sheath rot, false smut, bakanae, grain-discoloration complex, narrow brown leaf spot and Curvularia-associated black kernel. Each remains subject to primary-source audit. Regional evidence is not treated as Nigerian occurrence evidence.
+
+Rice baseline sources include NAERLS 2024 Wet Season Agricultural Performance Survey, IITA's northern Nigeria rice guide, the historical Nigeria rice production systems review, NAERLS rice production guide and the Nigeria APPEALS IPM plan. Survey and extension references are not treated as laboratory confirmation.
+
+Next rice workstream: source-level dossiers, then abiotic and nematode differential tracks, then diagnostic cards and independent review. No entry in the starter inventory is approved for production diagnosis.
