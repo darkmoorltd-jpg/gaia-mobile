@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaia.darkmoor.ng/schemas/diseaseid-disease-record-v1.schema.json",
+  "title": "GAIA DiseaseID Crop-Specific Disease Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "disease_id",
+    "crop_id",
+    "canonical_name",
+    "taxonomy",
+    "disease_class",
+    "affected_organs",
+    "growth_stages",
+    "symptoms",
+    "differentials",
+    "epidemiology",
+    "transmission",
+    "diagnostic_confirmation",
+    "image_evidence_requirements",
+    "management",
+    "sources",
+    "governance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "disease_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,100}$"
+    },
+    "crop_id": {
+      "type": "string",
+      "pattern": "^crop_[a-z0-9_]+$"
+    },
+    "canonical_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common_name",
+        "scientific_name",
+        "scientific_name_status",
+        "synonyms"
+      ],
+      "properties": {
+        "common_name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "scientific_name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "scientific_name_status": {
+          "enum": [
+            "accepted",
+            "provisional",
+            "species_complex",
+            "unresolved",
+            "not_applicable"
+          ]
+        },
+        "synonyms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pathogen_group",
+        "pathogen_name",
+        "pathogen_name_status"
+      ],
+      "properties": {
+        "pathogen_group": {
+          "enum": [
+            "fungal",
+            "oomycete",
+            "bacterial",
+            "viral",
+            "viroid",
+            "phytoplasma",
+            "nematode",
+            "parasitic_plant",
+            "protist",
+            "complex_or_mixed",
+            "other",
+            "unresolved"
+          ]
+        },
+        "pathogen_name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "pathogen_name_status": {
+          "enum": [
+            "accepted",
+            "provisional",
+            "species_complex",
+            "unresolved"
+          ]
+        }
+      }
+    },
+    "disease_class": {
+      "const": "infectious_disease"
+    },
+    "affected_organs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "growth_stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "symptoms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symptom_id",
+          "description",
+          "organ",
+          "specificity",
+          "source_ids"
+        ],
+        "properties": {
+          "symptom_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 30
+          },
+          "organ": {
+            "type": "string"
+          },
+          "specificity": {
+            "enum": [
+              "pathognomonic_rare",
+              "highly_discriminating",
+              "supportive",
+              "non_specific"
+            ]
+          },
+          "progression": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "differentials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition",
+          "condition_type",
+          "distinguishing_evidence",
+          "source_ids"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "condition_type": {
+            "enum": [
+              "other_disease",
+              "nutrient_deficiency",
+              "abiotic_disorder",
+              "pest_damage",
+              "physical_damage",
+              "unknown"
+            ]
+          },
+          "distinguishing_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "epidemiology": {
+      "type": "object",
+      "required": [
+        "risk_factors",
+        "geographic_evidence",
+        "uncertainty"
+      ],
+      "properties": {
+        "risk_factors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "geographic_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "jurisdiction",
+              "source_ids"
+            ],
+            "properties": {
+              "jurisdiction": {
+                "type": "string"
+              },
+              "agroecological_zone": {
+                "type": "string"
+              },
+              "observation_period": {
+                "type": "string"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transmission": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "route",
+          "source_ids"
+        ],
+        "properties": {
+          "route": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "diagnostic_confirmation": {
+      "type": "object",
+      "required": [
+        "visual_limits",
+        "field_methods",
+        "laboratory_methods"
+      ],
+      "properties": {
+        "visual_limits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "laboratory_methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "image_evidence_requirements": {
+      "type": "object",
+      "required": [
+        "required_views",
+        "capture_metadata",
+        "quality_gates"
+      ],
+      "properties": {
+        "required_views": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "capture_metadata": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quality_gates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "management": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "recommendation",
+          "evidence_grade",
+          "jurisdiction_scope",
+          "source_ids"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "prevention",
+              "cultural",
+              "sanitation",
+              "host_resistance",
+              "biological",
+              "monitoring",
+              "chemical",
+              "integrated"
+            ]
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 20
+          },
+          "evidence_grade": {
+            "enum": [
+              "primary_research",
+              "authoritative_technical_guidance",
+              "expert_consensus",
+              "limited_evidence",
+              "unverified"
+            ]
+          },
+          "jurisdiction_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "regulatory_check_required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "title",
+          "publisher",
+          "url",
+          "source_type",
+          "retrieved_on",
+          "claim_scope"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_type": {
+            "enum": [
+              "primary_research",
+              "peer_reviewed_review",
+              "government_extension",
+              "international_organization",
+              "diagnostic_standard"
+            ]
+          },
+          "retrieved_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "publication_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "claim_scope": {
+            "type": "string",
+            "minLength": 20
+          },
+          "licence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "record_status",
+        "review_status",
+        "reviewer",
+        "reviewed_at",
+        "known_limitations"
+      ],
+      "properties": {
+        "record_status": {
+          "enum": [
+            "draft",
+            "source_checked",
+            "expert_reviewed",
+            "field_validated",
+            "approved"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "source_checked",
+            "expert_reviewed",
+            "field_validated"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
