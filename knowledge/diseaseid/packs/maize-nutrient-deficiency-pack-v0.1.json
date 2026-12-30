@@ -1,0 +1,1004 @@
+{
+  "schema_version": "1.0",
+  "knowledge_pack_id": "maize_nutrient_deficiencies_v0_1",
+  "status": "research_seed",
+  "jurisdiction_focus": [
+    "NG",
+    "AFRICA"
+  ],
+  "crop": {
+    "crop_id": "crop_maize",
+    "common_name": "Maize",
+    "scientific_name": "Zea mays L."
+  },
+  "records": [
+    {
+      "deficiency_id": "maize_nitrogen_deficiency",
+      "canonical_name": "Nitrogen deficiency",
+      "nutrient": {
+        "symbol": "N"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "nitrogen_visual_pattern",
+          "description": "Older/lower leaves become pale green; chlorosis starts at the tip and advances down the midrib in an inverted V, while outer margins may remain greener. Severe cases produce spindly, stunted plants.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_maize_sammaZ63",
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Older leaves first; mobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Disease lesions are discrete or expanding spots with lesion margins; N deficiency is usually a patterned chlorosis on older leaves. Confirm with soil and tissue analysis."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_maize_sammaZ63",
+          "title": "Symptoms of Nutrient Deficiency – SAMMAZ 63 maize production guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "national_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Nigeria-facing descriptions for N, P, K and Mg deficiency symptoms in maize; cultivar and location context is SAMMAZ 63."
+        },
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_phosphorus_deficiency",
+      "canonical_name": "Phosphorus deficiency",
+      "nutrient": {
+        "symbol": "P"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "phosphorus_visual_pattern",
+          "description": "Young maize may be stunted with dark green foliage and reddish-purple coloration, often most visible on older leaves or leaf margins. Expression is stronger in some genotypes and under cool, wet, compacted or root-restricting soil conditions.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_maize_sammaZ63",
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Older leaves/whole young plant; mobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Purple colour alone is not diagnostic: cold soil, compaction, waterlogging, root injury and genotype can produce similar symptoms. Confirm soil/tissue P and root-zone conditions."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_maize_sammaZ63",
+          "title": "Symptoms of Nutrient Deficiency – SAMMAZ 63 maize production guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "national_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Nigeria-facing descriptions for N, P, K and Mg deficiency symptoms in maize; cultivar and location context is SAMMAZ 63."
+        },
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_potassium_deficiency",
+      "canonical_name": "Potassium deficiency",
+      "nutrient": {
+        "symbol": "K"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "potassium_visual_pattern",
+          "description": "Yellowing begins at tips and margins of older leaves and progresses to brown marginal scorch or necrosis; midrib and central tissue may remain green longer. Plants may have weak stalks and increased lodging risk.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_maize_sammaZ63",
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Older leaves first; mobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Leaf blights produce lesions within the blade; K deficiency follows leaf margins on older leaves. Check soil K, moisture stress and root health."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_maize_sammaZ63",
+          "title": "Symptoms of Nutrient Deficiency – SAMMAZ 63 maize production guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "national_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Nigeria-facing descriptions for N, P, K and Mg deficiency symptoms in maize; cultivar and location context is SAMMAZ 63."
+        },
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_magnesium_deficiency",
+      "canonical_name": "Magnesium deficiency",
+      "nutrient": {
+        "symbol": "Mg"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "magnesium_visual_pattern",
+          "description": "Older leaves develop interveinal chlorosis with veins remaining greener; streaking may progress to yellow-white bands and later reddish or necrotic tissue.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_maize_sammaZ63",
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Older leaves first; mobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Zinc and iron deficiencies usually affect younger leaves first; Mg symptoms begin on older leaves. Confirm with tissue and soil tests."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_maize_sammaZ63",
+          "title": "Symptoms of Nutrient Deficiency – SAMMAZ 63 maize production guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "national_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Nigeria-facing descriptions for N, P, K and Mg deficiency symptoms in maize; cultivar and location context is SAMMAZ 63."
+        },
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_sulfur_deficiency",
+      "canonical_name": "Sulfur deficiency",
+      "nutrient": {
+        "symbol": "S"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "sulfur_visual_pattern",
+          "description": "Newer leaves or the upper canopy become uniformly pale green to yellow, sometimes with interveinal striping; plants are generally small and slow-growing.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Younger leaves/upper canopy; limited mobility.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Nitrogen deficiency generally starts on older leaves with a V-shaped midrib pattern; S deficiency is more evident on younger leaves. Soil/tissue analysis is required."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_zinc_deficiency",
+      "canonical_name": "Zinc deficiency",
+      "nutrient": {
+        "symbol": "Zn"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "zinc_visual_pattern",
+          "description": "Broad pale-yellow or white bands develop on upper leaves, commonly around the leaf base and alongside the midrib; shortened internodes and stunting may accompany severe deficiency.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Young/upper leaves; immobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Herbicide injury, viral streaking and other micronutrient deficiencies can resemble striping. Check field pattern, soil pH and tissue Zn."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_iron_deficiency",
+      "canonical_name": "Iron deficiency",
+      "nutrient": {
+        "symbol": "Fe"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "iron_visual_pattern",
+          "description": "Youngest leaves show interveinal chlorosis: tissue between veins turns pale yellow while veins remain relatively green; severe cases may become nearly white.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Youngest leaves; immobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Zinc deficiency tends to form broad bands or stripes; Fe deficiency more often produces fine interveinal chlorosis across young leaves. Confirm tissue Fe and soil conditions."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_manganese_deficiency",
+      "canonical_name": "Manganese deficiency",
+      "nutrient": {
+        "symbol": "Mn"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "manganese_visual_pattern",
+          "description": "Newly emerged leaves may show pale interveinal chlorosis or olive-green streaking; severity and pattern vary with soil pH and growing conditions.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Young leaves; limited mobility.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Iron deficiency can also cause interveinal chlorosis. Tissue analysis and soil pH are needed to distinguish them."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_copper_deficiency",
+      "canonical_name": "Copper deficiency",
+      "nutrient": {
+        "symbol": "Cu"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "copper_visual_pattern",
+          "description": "Young leaves may emerge pale or yellow, become twisted, and develop dead or withered tips; plants may be stunted and reproductive development impaired.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Youngest leaves; low mobility.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Whorl injury, drought, herbicide injury and other micronutrient disorders can resemble Cu deficiency. Confirm by tissue analysis."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_boron_deficiency",
+      "canonical_name": "Boron deficiency",
+      "nutrient": {
+        "symbol": "B"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "boron_visual_pattern",
+          "description": "New growth may be distorted or stunted, with pale or whitish spots/bands; reproductive growth and ear development can be affected in severe cases.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Young growing points and reproductive tissues; low mobility.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Calcium deficiency and physical injury can cause distorted young leaves. Confirm with tissue/soil tests; avoid blind boron application because the margin between deficiency and toxicity is narrow."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    },
+    {
+      "deficiency_id": "maize_calcium_deficiency",
+      "canonical_name": "Calcium deficiency",
+      "nutrient": {
+        "symbol": "Ca"
+      },
+      "symptoms": [
+        {
+          "symptom_id": "calcium_visual_pattern",
+          "description": "Young leaves may be distorted, curled or wrinkled, with pale tips or marginal necrosis; growing points and root tips can be affected under severe deficiency.",
+          "organ": "leaf_and_or_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "uga_maize_diagnostic_guide",
+            "sdstate_corn_nutrients",
+            "ndsu_corn_soil_fertility"
+          ]
+        }
+      ],
+      "leaf_age_pattern": "Young leaves and growing points; immobile nutrient.",
+      "differentials": [
+        {
+          "condition": "Infectious foliar disease or pest/chemical injury",
+          "distinguishing_evidence": [
+            "Boron deficiency and herbicide/whorl injury may produce distorted new growth. Soil/tissue tests and root-zone assessment are required."
+          ],
+          "tests": [
+            "Compare symptom distribution across the field and plant age classes.",
+            "Collect paired soil and plant tissue samples from affected and healthy areas.",
+            "Inspect roots and whorl for pest, herbicide or mechanical injury."
+          ]
+        }
+      ],
+      "confirmation": {
+        "field_checks": [
+          "Record leaf age, canopy position, soil moisture, field pattern and recent fertilizer/herbicide history."
+        ],
+        "laboratory_checks": [
+          "Soil test using locally calibrated methods.",
+          "Plant tissue analysis interpreted against crop stage and locally appropriate sufficiency ranges."
+        ]
+      },
+      "management_guardrails": [
+        "Do not prescribe a nutrient rate from a photograph alone.",
+        "Use soil/tissue results, yield target, soil type and locally calibrated recommendations before fertilizer decisions.",
+        "For boron and other micronutrients, avoid blind application because toxicity can occur."
+      ],
+      "sources": [
+        {
+          "source_id": "uga_maize_diagnostic_guide",
+          "title": "Georgia Corn Diagnostic Guide",
+          "publisher": "University of Georgia Cooperative Extension",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1221/georgia-corn-diagnostic-guide/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Visual symptom key for maize nutrient deficiencies including N, P, K, Mg, Zn, Fe, Cu, B, Mn, Mo and S; regional applicability is not Nigeria-specific."
+        },
+        {
+          "source_id": "sdstate_corn_nutrients",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Mobile versus immobile nutrient symptom patterns and caution that herbicide injury, compaction, root pruning and pests can mimic nutrient deficiencies; recommends tissue and soil tests."
+        },
+        {
+          "source_id": "ndsu_corn_soil_fertility",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "N, P, K, S and Zn maize deficiency symptom descriptions and limitations of visual-only diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed; not independently reviewed by a Nigerian maize nutrition specialist.",
+          "Visual appearance is not sufficient to diagnose a nutrient deficiency.",
+          "Some symptom patterns are derived from non-Nigerian extension sources and require local calibration.",
+          "This is a nutrient-disorder pack, not an infectious-disease pack and must not be routed as DiseaseID."
+        ]
+      }
+    }
+  ],
+  "governance": {
+    "autonomous_diagnosis_enabled": false,
+    "review_required": true,
+    "notes": [
+      "Deficiency records are intentionally separate from infectious disease records.",
+      "All diagnoses must retain disease, pest, abiotic and nutrient differential hypotheses.",
+      "No fertilizer rates are supplied."
+    ]
+  }
+}
