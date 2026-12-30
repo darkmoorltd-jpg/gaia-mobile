@@ -810,7 +810,7 @@ const makeStyles = (p: any) =>
     mapLiveDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: p.neon },
     mapLiveText: { color: p.neon, fontSize: 7, fontWeight: '900', letterSpacing: 0.8 },
     mapViewport: { height: 176, borderRadius: 12, overflow: 'hidden', backgroundColor: p.obsidian },
-    mapPlaceholder: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: p.surfaceHi },
+    mapPlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', backgroundColor: p.surfaceHi },
     mapPlaceholderGlyph: { color: p.neon, fontSize: 28 },
     mapPlaceholderText: { color: p.textMuted, fontSize: 9, marginTop: 5 },
     mapTag: { position: 'absolute', top: 9, left: 9, backgroundColor: 'rgba(3,12,9,0.78)', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 6 },
