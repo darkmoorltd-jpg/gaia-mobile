@@ -3,7 +3,7 @@
   "title": "Global Maize Disease Evidence Dossiers — Phase 2",
   "version": "0.1.0",
   "created_on": "2026-12-30",
-  "status": "first_two_dossiers_primary_evidence_partially_verified_expert_review_pending",
+  "status": "phase2_batch_02_maize_viral_dossiers_evidence_extracted_review_pending",
   "scope": {
     "crop": "maize",
     "scientific_name": "Zea mays",
@@ -308,89 +308,178 @@
       "dossier_id": "maize_streak_disease",
       "entry_type": "existing_inventory_entry",
       "common_name": "Maize streak disease",
-      "current_record_status": "inventory_only",
-      "provisional_agent_as_inventory": "Maize streak virus complex; exact virus identification requires validated diagnostics",
-      "nigeria_claim_as_inventory": "reported in Nigerian national agricultural knowledge resources; state-level distribution not curated",
+      "current_record_status": "primary_source_evidence_extracted_taxonomic_review_pending",
+      "provisional_agent_as_inventory": "Maize streak virus (MSV), a mastrevirus; distinguish MSV from other streak-symptom-causing mastreviruses and related grass viruses.",
+      "nigeria_claim_as_inventory": "Confirmed in Nigerian maize by primary field surveys and serological/molecular or vector-transmission evidence at named study sites; not a current nationwide prevalence estimate.",
       "research_priority": "high",
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
-          "value": null,
-          "authority": null,
-          "source_ids": [],
+          "value": "Maize streak virus (MSV); virus species/strain nomenclature and current ICTV taxon placement require current-taxonomy reconciliation.",
+          "authority": "Current ICTV taxonomy not independently checked in this batch; historical literature uses Maize streak mastrevirus / genus Mastrevirus, family Geminiviridae.",
+          "source_ids": [
+            "MSV_SUNDAY_1992",
+            "MSV_SUNDAY_THOTTA_2008",
+            "MSV_TAIWO_2006"
+          ],
           "status": "not_verified"
         },
         "synonyms_and_historical_names": {
-          "values": [],
-          "source_ids": [],
+          "values": [
+            "Maize streak mastrevirus (historical usage)",
+            "MSV; avoid treating all streak-symptom isolates as MSV without molecular confirmation"
+          ],
+          "source_ids": [
+            "MSV_ALEGBEJO_2002",
+            "MSV_SUNDAY_THOTTA_2008"
+          ],
           "status": "not_verified"
         },
         "taxonomic_resolution": {
-          "value": null,
-          "complex_or_species_uncertainty": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Mastrevirus-associated viral disease; Nigerian field isolates show genetic/serological variation and streak symptoms may be caused by related mastreviruses.",
+          "complex_or_species_uncertainty": "A 1997–1999 Nigerian survey sampled multiple grass hosts and found mastrevirus diversity; do not equate every symptomatic grass isolate with maize-infecting MSV. Current species demarcation and sequence-based isolate assignment remain to be checked.",
+          "source_ids": [
+            "MSV_SUNDAY_1992",
+            "MSV_SUNDAY_THOTTA_2008"
+          ],
+          "status": "primary_source_verified"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": null,
-          "primary_study_ids": [],
-          "experimental_or_field_context": null,
-          "status": "not_verified"
+          "evidence_type": "primary field surveys with serodiagnosis/PCR and vector transmission/host-range confirmation",
+          "primary_study_ids": [
+            "MSV_TAIWO_2006",
+            "MSV_EKITI_2019",
+            "MSV_SUNDAY_THOTTA_2008"
+          ],
+          "experimental_or_field_context": "Lagos/Ogun survey (April 2001–February 2002) screened 300 fields; MSV detected in 295/300 fields and 1,192/1,475 symptomatic samples by ELISA, with vector transmission/host-range studies. Ekiti survey sampled 16 LGAs and reported MSV by ELISA and PCR. Earlier Nigerian multi-ecological-zone studies characterized streak isolates.",
+          "status": "primary_source_verified"
         },
         "geographic_distribution": {
           "global": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "Widespread in tropical and subtropical Africa; detailed country-by-country range not inventoried in this batch."
+            ],
+            "source_ids": [
+              "MSV_ALEGBEJO_2002"
+            ]
           },
           "africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "Widespread across sub-Saharan Africa; regional review evidence."
+            ],
+            "source_ids": [
+              "MSV_ALEGBEJO_2002"
+            ]
           },
           "west_africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "Nigeria"
+            ],
+            "source_ids": [
+              "MSV_SUNDAY_1992",
+              "MSV_TAIWO_2006",
+              "MSV_EKITI_2019"
+            ]
           },
           "nigeria": {
-            "status": "not_assessed",
-            "states_or_locations": [],
-            "study_years": [],
-            "diagnostic_basis": null,
-            "source_ids": []
+            "status": "confirmed_in_nigeria_primary_evidence",
+            "states_or_locations": [
+              "Lagos State and neighbouring Ogun State (18 LGAs surveyed; 15 Lagos LGAs and 3 Ogun LGAs)",
+              "Ekiti State (16 LGAs)",
+              "Earlier survey across 24 sites in nine Nigerian states spanning forest, southern Guinea savanna and northern Guinea savanna"
+            ],
+            "study_years": [
+              "1997–1999",
+              "April 2001–February 2002",
+              "Ekiti survey publication 2019; field sampling year requires full paper verification"
+            ],
+            "diagnostic_basis": "ELISA/serodiagnosis; PCR in Ekiti and earlier isolate characterization; vector transmission and host-range confirmation in Lagos/Ogun study.",
+            "source_ids": [
+              "MSV_SUNDAY_1992",
+              "MSV_SUNDAY_THOTTA_2008",
+              "MSV_TAIWO_2006",
+              "MSV_EKITI_2019"
+            ]
           }
         },
         "diagnostic_phenotype": {
-          "characteristic_symptoms": [],
-          "plant_parts": [],
-          "disease_stage_context": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "characteristic_symptoms": [
+            "Narrow, pale/white-to-yellow chlorotic streaks running parallel to leaf veins, often discontinuous",
+            "Stunting and reduced cob development may occur, especially with early infection and susceptible cultivars"
+          ],
+          "plant_parts": [
+            "leaf lamina and veins",
+            "whole plant growth and ear development"
+          ],
+          "disease_stage_context": "Symptom expression and severity depend on maize genotype, isolate and infection timing; field incidence is site- and season-specific.",
+          "source_ids": [
+            "MSV_TAIWO_2006",
+            "MSV_SUNDAY_1992"
+          ],
+          "status": "primary_source_verified"
         },
         "differential_diagnoses": {
-          "candidates": [],
-          "discriminating_features": [],
-          "known_visual_overlap": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "candidates": [
+            "Nutrient deficiency or herbicide injury",
+            "Other maize viruses including maize mottle/chlorotic stunt virus",
+            "Other streak-causing mastreviruses on grasses",
+            "Abiotic chlorosis"
+          ],
+          "discriminating_features": [
+            "Use virus-specific serology and/or validated PCR with appropriate positive/negative controls; sequence amplicons when isolate identity matters.",
+            "Assess streak morphology and host context, but do not infer virus species from symptoms alone."
+          ],
+          "known_visual_overlap": [
+            "Leaf chlorosis and streaking are not species-specific; visual symptoms cannot reliably distinguish MSV from all other viral or abiotic causes."
+          ],
+          "source_ids": [
+            "MSV_TAIWO_2006",
+            "MSV_SUNDAY_THOTTA_2008",
+            "MSV_EKITI_2019"
+          ],
+          "status": "primary_source_verified"
         },
         "laboratory_confirmation": {
-          "methods": [],
+          "methods": [
+            "MSV-specific ELISA/serology where the antiserum and assay are validated for the target isolate",
+            "PCR using validated MSV-specific primers; sequence confirmation for isolate/species assignment",
+            "Vector transmission/host-range assays are historical biological confirmation approaches, not routine farmer-side tests"
+          ],
           "validated_protocol_ids": [],
-          "limitations": [],
-          "source_ids": [],
+          "limitations": [
+            "No independently reviewed current validated protocol, primer sequences, controls, analytical sensitivity or specificity was captured in this batch.",
+            "ELISA cross-reactivity and mastrevirus diversity require assay-specific evaluation; do not extrapolate one assay to all streak viruses."
+          ],
+          "source_ids": [
+            "MSV_TAIWO_2006",
+            "MSV_SUNDAY_THOTTA_2008",
+            "MSV_EKITI_2019"
+          ],
           "status": "not_verified"
         },
         "image_diagnostic_suitability": {
-          "suitability": "not_assessed",
-          "observable_features": [],
-          "non_image_confirmation_required": [],
-          "abstention_conditions": []
+          "suitability": "visual_candidate_ranking_only_not_virus_confirmation",
+          "observable_features": [
+            "narrow chlorotic streaks aligned with leaf veins",
+            "distribution of streaking across leaf blades",
+            "whole-plant stunting"
+          ],
+          "non_image_confirmation_required": [
+            "MSV-specific serology or molecular test for virus identity"
+          ],
+          "abstention_conditions": [
+            "poor image quality or no clear leaf-vein detail",
+            "streaking without sufficient context",
+            "mixed symptoms or plausible nutrient/herbicide injury",
+            "species/strain-level identification requested from image alone"
+          ]
         },
         "independent_review": {
-          "discipline_required": null,
+          "discipline_required": "plant virology / geminivirus taxonomy and maize pathology",
           "reviewer": null,
           "conflicts_declared": null,
           "decision": "not_requested",
@@ -398,17 +487,105 @@
           "review_evidence_id": null
         }
       },
-      "evidence_gaps": [],
+      "evidence_gaps": [
+        "Verify current ICTV accepted species name, authority and demarcation criteria; reconcile historical mastrevirus nomenclature.",
+        "Extract complete methods, primer/antiserum details and sequence accessions from the 1992, 2008 and Ekiti studies.",
+        "Extract Ekiti sampling dates, exact LGAs, sample denominators and sequence confirmation details from full paper.",
+        "Assess whether historic Nigerian isolates map to currently recognized MSV strains/species using sequence data.",
+        "Obtain independent Nigerian plant-virology review; no validated GAIA image classifier or field diagnostic protocol has been evaluated."
+      ],
       "next_actions": [
-        "Resolve taxonomic identity and synonymy against current specialist taxonomic sources and primary literature.",
-        "Verify Zea mays host association from a primary source; distinguish field isolation, pathogenicity evidence and incidental detection.",
-        "Build separately sourced global, Africa, West Africa and Nigeria distribution statements.",
-        "Extract symptom descriptions and explicit differential diagnoses from authoritative diagnostic literature.",
-        "Identify organism-appropriate laboratory confirmation methods and validated protocols.",
+        "Complete current ICTV and sequence-based taxonomic reconciliation.",
+        "Retrieve full texts and extract methods, locations, denominators and sequence accessions.",
+        "Compare Nigerian isolate diversity and assay coverage against current diagnostic references.",
         "Obtain independent specialist review before any promotion beyond research_candidate."
       ],
-      "sources": [],
-      "last_reviewed": null
+      "sources": [
+        {
+          "id": "MSV_SUNDAY_1992",
+          "citation": "Pinner, M.S. et al. (1992). Characterization of streak virus isolates collected across Nigeria from a wide range of host plant species. Plant Disease 76(8):789–795 (title and author metadata to verify against original PDF).",
+          "doi": null,
+          "url": "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1992Articles/PlantDisease76n08_789.pdf",
+          "year": 1992,
+          "type": "primary_isolate_characterization",
+          "scope": "24 sites in nine Nigerian states; forest, southern Guinea savanna and northern Guinea savanna",
+          "host": "Zea mays and multiple grass hosts",
+          "method": "Field collection, host-range/transmission studies and ELISA; PCR-related methods in later work",
+          "claims": [
+            "Nigerian streak-virus isolates and diversity; maize isolate context"
+          ],
+          "limitations": [
+            "Full bibliographic metadata and sequence data require verification; symptoms in grass hosts do not alone establish MSV identity."
+          ]
+        },
+        {
+          "id": "MSV_SUNDAY_THOTTA_2008",
+          "citation": "Sunday, O., Thottappilly, G. & Alegbejo, M.D. (2008). Search for variability among mastreviruses showing symptoms of maize streak virus from different regions of Nigeria by polymerase chain reactions. Journal of Plant Protection Research 48(4):529–539. DOI: 10.2478/v10045-008-0002-3.",
+          "doi": null,
+          "url": "https://www.plantprotection.pl/Search-for-variability-among-mastreviruses-showing-symptoms-of-maize-streak-virus%2C91447%2C0%2C2.html",
+          "year": 2008,
+          "type": "primary_field_survey_and_molecular_characterization",
+          "scope": "Five ecological zones in Nigeria; field surveys 1997–1999; 24 sites in nine states described in related primary paper",
+          "host": "Maize and 15 grass species sampled for streak symptoms",
+          "method": "PCR and immunocapture-PCR; isolate relationship dendrograms; host-range tests",
+          "claims": [
+            "Mastrevirus diversity among Nigerian streak-symptom isolates"
+          ],
+          "limitations": [
+            "Abstract reports 35–85% and 55–85% variation in two analyses; exact sequence/assay interpretation requires full-text review."
+          ]
+        },
+        {
+          "id": "MSV_TAIWO_2006",
+          "citation": "Taiwo, M.A., Hughes, J. d’A. & Oke, K.E. (2006). Studies on Maize streak virus and Maize mottle/chlorotic stunt virus in Lagos, Nigeria. Plant Disease 90:199–202. DOI: 10.1094/PD-90-0199.",
+          "doi": null,
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PD-90-0199",
+          "year": 2006,
+          "type": "primary_field_survey",
+          "scope": "15 LGAs in Lagos State and 3 LGAs in neighbouring Ogun State; surveys April 2001–February 2002; 300 fields",
+          "host": "Zea mays",
+          "method": "Visual survey, antigen-coated plate ELISA, vector transmission and host-range studies",
+          "claims": [
+            "MSV detected in 295/300 fields; 1,192/1,475 symptomatic samples ELISA-positive; vector/host-range work supported identity"
+          ],
+          "limitations": [
+            "Historical, selected-site survey; not a current nationwide prevalence estimate."
+          ]
+        },
+        {
+          "id": "MSV_EKITI_2019",
+          "citation": "Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria (2019). Nigerian Journal of Biotechnology; full author/title metadata to verify from article.",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
+          "year": 2019,
+          "type": "primary_field_survey_and_molecular_detection",
+          "scope": "16 LGAs in Ekiti State; four fields per LGA; 50 plants sampled per field",
+          "host": "Zea mays",
+          "method": "Visual symptoms, serological diagnosis, PCR; MSV positive and MCMV negative in the reported survey",
+          "claims": [
+            "MSV confirmed in sampled Ekiti maize; MCMV was negative in this targeted survey"
+          ],
+          "limitations": [
+            "Full text and exact field sampling dates, primers and sequence accessions not extracted."
+          ]
+        },
+        {
+          "id": "MSV_ALEGBEJO_2002",
+          "citation": "Alegbejo, M.D., Olojede, S.O., Kashina, B.D. & Abo, M.E. (2002). Maize Streak Mastrevirus in Africa: Distribution, Transmission, Epidemiology, Economic Significance and Management Strategies. Journal of Sustainable Agriculture 19(4):35–45.",
+          "doi": null,
+          "url": "https://doi.org/10.1300/J064v19n04_05",
+          "year": 2002,
+          "type": "regional_review",
+          "scope": "Africa",
+          "host": "Zea mays",
+          "method": "Review",
+          "claims": "African distribution and epidemiology context",
+          "limitations": [
+            "Secondary review; does not replace country-specific primary records."
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     },
     {
       "dossier_id": "maize_rust",
@@ -2692,46 +2869,74 @@
       "dossier_id": "maize_maize_lethal_necrosis",
       "entry_type": "existing_inventory_entry",
       "common_name": "Maize lethal necrosis complex",
-      "current_record_status": "record_created_draft_source_checked",
-      "provisional_agent_as_inventory": "MCMV plus a compatible maize-infecting potyvirus",
-      "nigeria_claim_as_inventory": "Not established in Nigeria by sources reviewed; African reports from other countries do not establish Nigerian presence",
+      "current_record_status": "primary_source_evidence_extracted_independent_validation_pending",
+      "provisional_agent_as_inventory": "Maize lethal necrosis disease (MLND): synergistic mixed infection involving Maize chlorotic mottle virus (MCMV) plus a compatible maize-infecting potyvirus, most commonly Sugarcane mosaic virus (SCMV); confirm both viruses in the same maize plant.",
+      "nigeria_claim_as_inventory": "A 2021 Ahmadu Bello University MSc dissertation reports MCMV plus SCMV/MDMV mixed infections in maize samples from Kaduna and Kano States and concludes MLND is present. Treat as preliminary Nigerian primary evidence requiring independent peer-reviewed replication and method/data audit; do not describe as nationwide distribution.",
       "research_priority": "watchlist_high_consequence",
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
-          "value": null,
-          "authority": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "Maize lethal necrosis disease (MLND), also termed maize lethal necrosis; disease syndrome caused by synergistic co-infection, not a single virus taxon.",
+          "authority": "Disease name; etiological virus taxa require current ICTV reconciliation.",
+          "source_ids": [
+            "MLN_BELLO_2021",
+            "MLN_MAHUKU_2015",
+            "MLN_EPPO_2015"
+          ],
+          "status": "primary_source_verified"
         },
         "synonyms_and_historical_names": {
-          "values": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "values": [
+            "Maize lethal necrosis (MLN)",
+            "Maize lethal necrosis disease (MLND)",
+            "Corn lethal necrosis (historical/related usage; verify context)"
+          ],
+          "source_ids": [
+            "MLN_MAHUKU_2015",
+            "MLN_DSMZ_2014"
+          ],
+          "status": "secondary_source_only"
         },
         "taxonomic_resolution": {
-          "value": null,
-          "complex_or_species_uncertainty": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "value": "A viral disease complex, not a single pathogen. African MLN is commonly associated with MCMV (Machlomovirus; current genus/family placement to verify) plus SCMV (Potyvirus); other compatible potyviruses may participate in other regions.",
+          "complex_or_species_uncertainty": "Do not call a single MCMV or SCMV infection MLN. Co-infection must be demonstrated in the same maize plant and interpreted with compatible symptom/pathogenicity evidence. The Nigerian dissertation's mixed-infection reporting needs independent review and sequence-based confirmation.",
+          "source_ids": [
+            "MLN_MAHUKU_2015",
+            "MLN_DSMZ_2014",
+            "MLN_BELLO_2021"
+          ],
+          "status": "primary_source_verified"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": null,
-          "primary_study_ids": [],
-          "experimental_or_field_context": null,
-          "status": "not_verified"
+          "evidence_type": "primary Nigerian field survey and serological detection of component-virus mixed infections; regional primary/review evidence for MLN syndrome",
+          "primary_study_ids": [
+            "MLN_BELLO_2021",
+            "MLN_MAHUKU_2015"
+          ],
+          "experimental_or_field_context": "Bello (2021) MSc dissertation reports 2018 wet/dry-season surveys in three LGAs each in Kaduna and Kano, with ELISA detection of MCMV, SCMV, MDMV and mixed infections; the author concludes MCMV+SCMV and MCMV+MDMV mixed infections in maize/weeds confirm MLND.",
+          "status": "primary_source_verified"
         },
         "geographic_distribution": {
           "global": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "MLN documented in the Americas and Asia historically; detailed global inventory not completed."
+            ],
+            "source_ids": [
+              "MLN_MAHUKU_2015",
+              "MLN_APS_2023"
+            ]
           },
           "africa": {
-            "status": "not_assessed",
-            "countries_or_regions": [],
-            "source_ids": []
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "Kenya, Rwanda, Democratic Republic of the Congo and multiple eastern African countries reported in the literature; country list requires current primary-source reconciliation."
+            ],
+            "source_ids": [
+              "MLN_MAHUKU_2015",
+              "MLN_EPPO_2015"
+            ]
           },
           "west_africa": {
             "status": "not_assessed",
@@ -2739,42 +2944,98 @@
             "source_ids": []
           },
           "nigeria": {
-            "status": "not_assessed",
-            "states_or_locations": [],
-            "study_years": [],
-            "diagnostic_basis": null,
-            "source_ids": []
+            "status": "confirmed_in_nigeria_primary_evidence",
+            "states_or_locations": [
+              "Kaduna State: Makarfi, Sabon Gari and Lere LGAs",
+              "Kano State: Kura, Dambatta and Bagwai LGAs"
+            ],
+            "study_years": [
+              "2018 field seasons; MSc dissertation submitted March 2021"
+            ],
+            "diagnostic_basis": "DAS-ELISA for MCMV and SCMV; TAS-ELISA for MDMV; reported mixed-virus detections in maize samples and dissertation conclusion of MLND. Evidence is a university dissertation, not yet independently replicated or sequence-confirmed in this review.",
+            "source_ids": [
+              "MLN_BELLO_2021"
+            ]
           }
         },
         "diagnostic_phenotype": {
-          "characteristic_symptoms": [],
-          "plant_parts": [],
-          "disease_stage_context": null,
-          "source_ids": [],
-          "status": "not_verified"
+          "characteristic_symptoms": [
+            "Early leaf chlorotic mottling and mosaic",
+            "Leaf chlorosis/bleaching, followed by necrotic lesions or extensive leaf necrosis",
+            "Stunting, leaf deformation and poor ear/grain development may occur in severe infections"
+          ],
+          "plant_parts": [
+            "leaves",
+            "whole plant growth",
+            "ears/cobs"
+          ],
+          "disease_stage_context": "Symptoms vary with infection timing, maize genotype and component-virus combination; single-virus infections may be mild and can resemble nutrient or physiological disorders.",
+          "source_ids": [
+            "MLN_MAHUKU_2015",
+            "MLN_DSMZ_2014"
+          ],
+          "status": "secondary_source_only"
         },
         "differential_diagnoses": {
-          "candidates": [],
-          "discriminating_features": [],
-          "known_visual_overlap": [],
-          "source_ids": [],
-          "status": "not_verified"
+          "candidates": [
+            "Single MCMV infection",
+            "Single SCMV or MDMV infection",
+            "Maize streak virus",
+            "Nutrient deficiency and physiological chlorosis",
+            "Other maize virus complexes"
+          ],
+          "discriminating_features": [
+            "Test the same maize plant for MCMV and the relevant potyvirus using virus-specific assays; mixed infection alone should be interpreted alongside syndrome and study context.",
+            "Use sequence confirmation when serological cross-reaction or unexpected potyvirus identity is possible."
+          ],
+          "known_visual_overlap": [
+            "No photograph can establish the required co-infection; chlorosis, mosaic, stunting and necrosis are nonspecific."
+          ],
+          "source_ids": [
+            "MLN_DSMZ_2014",
+            "MLN_MAHUKU_2015",
+            "MLN_BELLO_2021"
+          ],
+          "status": "primary_source_verified"
         },
         "laboratory_confirmation": {
-          "methods": [],
+          "methods": [
+            "Validated DAS-ELISA or equivalent serology for MCMV and relevant potyviruses, tested on tissue from the same maize plant",
+            "RT-PCR/RT-qPCR or other validated molecular assay for each virus target, followed by amplicon sequencing where needed",
+            "Record positive/negative controls, assay specificity and co-infection at individual-plant level"
+          ],
           "validated_protocol_ids": [],
-          "limitations": [],
-          "source_ids": [],
+          "limitations": [
+            "The Nigerian dissertation used DAS-ELISA for MCMV/SCMV and TAS-ELISA for MDMV; exact kit, antibody validation, controls and performance characteristics need extraction.",
+            "No sequence confirmation or independent inter-laboratory replication was verified in this batch.",
+            "A mixed positive field or pooled sample is insufficient unless both viruses are demonstrated in the same maize plant."
+          ],
+          "source_ids": [
+            "MLN_BELLO_2021",
+            "MLN_DSMZ_2014"
+          ],
           "status": "not_verified"
         },
         "image_diagnostic_suitability": {
-          "suitability": "not_assessed",
-          "observable_features": [],
-          "non_image_confirmation_required": [],
-          "abstention_conditions": []
+          "suitability": "syndrome_candidate_ranking_only_laboratory_co_infection_confirmation_required",
+          "observable_features": [
+            "chlorotic mottling/bleaching",
+            "leaf necrosis and deformation",
+            "whole-plant stunting and poor ear development"
+          ],
+          "non_image_confirmation_required": [
+            "MCMV plus compatible potyvirus detection in the same maize plant using validated assays",
+            "sequence confirmation where assay specificity or virus identity is uncertain"
+          ],
+          "abstention_conditions": [
+            "only one component virus detected",
+            "pooled or field-level sample without same-plant co-detection",
+            "symptoms compatible with abiotic stress or another virus",
+            "no laboratory evidence available but user requests confirmed MLND"
+          ]
         },
         "independent_review": {
-          "discipline_required": null,
+          "discipline_required": "plant virology / maize pathology with MCMV and potyvirus diagnostic expertise",
           "reviewer": null,
           "conflicts_declared": null,
           "decision": "not_requested",
@@ -2782,17 +3043,101 @@
           "review_evidence_id": null
         }
       },
-      "evidence_gaps": [],
+      "evidence_gaps": [
+        "Obtain and audit the complete Bello (2021) dissertation methods, tables, appendices, sample denominators and exact plant-level co-infection data; abstract and results contain sampling/denominator presentation that needs reconciliation.",
+        "Determine whether MCMV+SCMV and MCMV+MDMV were demonstrated in individual maize plants versus aggregated maize/weed samples; do not rely solely on the dissertation's concluding sentence.",
+        "Retrieve exact ELISA kits/antisera, controls, positivity thresholds, sample handling and cross-reactivity evidence.",
+        "Seek independent molecular confirmation (RT-PCR/RT-qPCR and sequence) from archived or newly collected samples in Kaduna and Kano.",
+        "Find peer-reviewed Nigerian replication or official plant-health surveillance records.",
+        "Verify current ICTV taxonomy for MCMV and each potyvirus; do not infer West African spread from East African reports.",
+        "Obtain independent Nigerian plant-virology review before upgrading confidence."
+      ],
       "next_actions": [
-        "Resolve taxonomic identity and synonymy against current specialist taxonomic sources and primary literature.",
-        "Verify Zea mays host association from a primary source; distinguish field isolation, pathogenicity evidence and incidental detection.",
-        "Build separately sourced global, Africa, West Africa and Nigeria distribution statements.",
-        "Extract symptom descriptions and explicit differential diagnoses from authoritative diagnostic literature.",
-        "Identify organism-appropriate laboratory confirmation methods and validated protocols.",
+        "Audit the dissertation's methods, tables, appendices and raw sample structure; resolve plant-level co-infection and denominator issues.",
+        "Seek independent molecular/sequence confirmation and peer-reviewed replication in Kaduna and Kano.",
+        "Keep Nigerian evidence explicitly labelled dissertation-based and site-specific; do not infer nationwide prevalence or West African distribution.",
         "Obtain independent specialist review before any promotion beyond research_candidate."
       ],
-      "sources": [],
-      "last_reviewed": null
+      "sources": [
+        {
+          "id": "MLN_BELLO_2021",
+          "citation": "Bello, I.A. (2021). Sero-detection and Distribution of Maize Lethal Necrosis Disease-inducing Viruses on Maize (Zea mays L.) and their Weed Hosts in Kaduna and Kano States, Nigeria. MSc dissertation, Ahmadu Bello University, Zaria.",
+          "doi": null,
+          "url": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/b2eb5a54-29a0-42ff-af72-5be805086548/content",
+          "year": 2021,
+          "type": "primary_msc_dissertation_field_survey",
+          "scope": "2018 wet and dry seasons; Kaduna State (Makarfi, Sabon Gari, Lere) and Kano State (Kura, Dambatta, Bagwai)",
+          "host": "Maize and weed samples; maize-specific mixed infections reported",
+          "method": "DAS-ELISA for MCMV/SCMV and TAS-ELISA for MDMV; field survey",
+          "claims": [
+            "Reports MCMV+SCMV and MCMV+MDMV mixed infections and concludes MLND occurs in Kaduna and Kano"
+          ],
+          "limitations": [
+            "Not a peer-reviewed journal article; sampling counts and mixed-infection statements require table/appendix audit; same-plant co-detection, assay controls and sequence confirmation need independent verification."
+          ]
+        },
+        {
+          "id": "MLN_MAHUKU_2015",
+          "citation": "Mahuku, G. et al. (2015). Maize Lethal Necrosis (MLN), an Emerging Threat to Maize-Based Food Security in Sub-Saharan Africa. Phytopathology 105(7):956–965. DOI: 10.1094/PHYTO-12-14-0367-FI.",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25822185/",
+          "year": 2015,
+          "type": "regional_review",
+          "scope": "Kenya, Rwanda, Democratic Republic of the Congo and reports/symptoms from eastern African countries",
+          "host": "Zea mays",
+          "method": "Review of outbreak investigations and collaborative research",
+          "claims": "African MLN outbreak history and MCMV+SCMV etiology in East Africa",
+          "limitations": [
+            "Does not establish Nigerian or West African occurrence."
+          ]
+        },
+        {
+          "id": "MLN_EPPO_2015",
+          "citation": "EPPO Reporting Service (2015/147). Maize lethal necrosis: an emerging disease in Africa.",
+          "doi": null,
+          "url": "https://gd.eppo.int/reporting/article-4945",
+          "year": 2015,
+          "type": "regional_plant_health_report",
+          "scope": "Kenya, DRC, Ethiopia, Mozambique, Rwanda, South Sudan, Tanzania and Uganda as reported by 2015",
+          "host": "Zea mays",
+          "method": "Plant-health reporting based on national reports",
+          "claims": "Regional African occurrence and disease-complex description",
+          "limitations": [
+            "Nigeria is not included in the listed African reports; absence from list is not proof of absence."
+          ]
+        },
+        {
+          "id": "MLN_DSMZ_2014",
+          "citation": "Leibniz Institute DSMZ. Data Sheet on Maize Lethal Necrosis Disease, version 1.0 (2014).",
+          "doi": null,
+          "url": "https://www.dsmz.de/fileadmin/Bereiche/PlantVirusesAndAntisera/Dateien/Data-MLND_V1-0.pdf",
+          "year": 2014,
+          "type": "diagnostic_reference",
+          "scope": "East Africa and international diagnostic context",
+          "host": "Zea mays",
+          "method": "DAS-ELISA for MCMV and SCMV; recommends specific tests because symptoms overlap",
+          "claims": "Co-infection biology, symptom overlap and ELISA-based component-virus confirmation",
+          "limitations": [
+            "Reference sheet is not a Nigerian occurrence record; method details must be checked against current assay validation."
+          ]
+        },
+        {
+          "id": "MLN_APS_2023",
+          "citation": "Plant Disease / APS review (2023). New Technologies Provide Innovative Opportunities to Enhance Understanding of Major Virus Diseases Threatening Global Food Security.",
+          "doi": null,
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-12-22-0457-V",
+          "year": 2023,
+          "type": "regional_review",
+          "scope": "Africa and global context",
+          "host": "Zea mays",
+          "method": "Review",
+          "claims": "African MLN emergence and spread context",
+          "limitations": [
+            "Secondary source; no Nigeria-specific confirmation established by this review."
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     },
     {
       "dossier_id": "maize_maize_dwarf_mosaic",
@@ -9918,18 +10263,21 @@
     "reviewer": null,
     "approved_at": null,
     "diagnostic_ready_records": 0,
-    "notes": "Two dossiers received first-pass primary-evidence extraction. Both remain research_candidate. No dossier is expert-approved or diagnostic-ready. Striga is a parasitic plant and may require a separate parasitic-weed class rather than pathogen disease taxonomy."
+    "notes": "Four dossiers have received focused first-pass evidence extraction across batches 1 and 2. Maize streak virus has multiple Nigerian primary field-study records. Maize lethal necrosis has a Nigerian MSc dissertation reporting component-virus mixed infections in Kaduna and Kano; this is recorded as preliminary primary evidence but requires plant-level co-infection audit, independent molecular confirmation and peer-reviewed replication. No dossier is expert-approved or diagnostic-ready. Striga remains a parasitic plant candidate requiring classification review."
   },
   "batch_progress": {
-    "batch_id": "phase2_batch_01",
+    "batch_id": "phase2_batch_02",
     "focus": [
-      "maize_downy_mildew",
-      "maize_striga"
+      "maize_streak_disease",
+      "maize_maize_lethal_necrosis"
     ],
     "dossiers_touched": 2,
-    "primary_source_verified_host_associations": 2,
+    "nigeria_occurrence": {
+      "maize_streak_disease": "confirmed_in_nigeria_primary_evidence",
+      "maize_maize_lethal_necrosis": "confirmed_in_nigeria_primary_evidence_preliminary_dissertation_based_independent_validation_pending"
+    },
     "independent_expert_reviews": 0,
     "diagnostic_ready": 0,
-    "limitations": "This batch is a focused evidence extraction from accessible abstracts and selected full-text material. Taxonomic authority, full paper methods, exact locality extraction and validated diagnostic protocols remain incomplete."
+    "limitations": "MSV occurrence is supported by multiple Nigerian field studies using serology/PCR and biological confirmation, but current taxonomy and assay validation remain incomplete. MLN Nigerian evidence is a single MSc dissertation reporting mixed infections; plant-level co-detection, sampling denominators, assay controls and molecular replication require audit. Regional East African MLN reports are not used as evidence of Nigerian occurrence."
   }
 }
