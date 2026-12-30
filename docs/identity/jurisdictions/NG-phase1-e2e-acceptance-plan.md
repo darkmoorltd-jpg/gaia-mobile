@@ -1,12 +1,13 @@
 # Nigeria Phase 1 — Self-Registration and Agent-Assisted E2E Acceptance Plan
 
-**Status:** Test specification. No live OTP, physical-device or real-user E2E execution is claimed.  
+**Status:** Test specification. Nigeria privacy notice, DPIA, retention schedule and legal/DPO approval are confirmed complete by the project owner. No live OTP, physical-device or real-user E2E execution is claimed.  
 **Environment:** Dedicated non-production Supabase project, synthetic test data and test SMS/email provider only. Never use real NIN/BVN or production farmer records.
 
 ## Preconditions
 
 - Approved Nigeria configuration is installed in isolated test environment.
-- Test-only identity policy is lawful and documented.
+- Approved Nigeria privacy notice, DPIA, retention schedule and legal/DPO decision are available in the controlled compliance record.
+- The deployed identity policy and NIN/BVN requirements match the approved legal decision; no conflicting backend requirement remains.
 - Auth OTP provider is configured for controlled test numbers.
 - Private storage and malware scanner are actually deployed; ClamAV and signed callback secrets are available only in test environment.
 - Admin and Agent test accounts have least-privilege, country-scoped assignments.
