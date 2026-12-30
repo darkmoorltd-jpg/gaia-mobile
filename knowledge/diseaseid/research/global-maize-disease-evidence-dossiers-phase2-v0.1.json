@@ -11311,6 +11311,215 @@
         }
       ],
       "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_stripe_virus",
+      "entry_type": "new_research_candidate",
+      "common_name": "Maize stripe disease / maize stripe virus",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Maize stripe virus; current ICTV/NCBI taxon name reported as Tenuivirus zeae (legacy literature abbreviation MStpV/MStV); verify current taxonomy against live ICTV Master Species List before release.",
+      "nigeria_claim_as_inventory": "Historical Nigerian maize samples reported positive by distinctive symptomatology and virus-associated needle-shaped crystals in a 1990 diagnostic study; three of three supplied Nigerian samples were positive, but no sequence-based identification was reported and the authors explicitly allow 'MStpV or a similar virus'. Do not treat as modern molecular confirmation or current prevalence.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Tenuivirus zeae (legacy disease-agent name: maize stripe virus; MStpV/MStV)",
+          "authority": "NCBI Taxonomy record cites ICTV acceptance; live ICTV Master Species List reconciliation still required",
+          "source_ids": [
+            "ictv_ncbi_taxonomy_tenuivirus_zeae"
+          ],
+          "status": "provisional_taxonomy_requires_current_ictv_msl_check"
+        },
+        "synonyms_and_historical_names": {
+          "values": [
+            "Maize stripe virus",
+            "Maize stripe tenuivirus",
+            "MStpV",
+            "MStV"
+          ],
+          "source_ids": [
+            "bradfute_tsai_1990"
+          ],
+          "status": "historical_names_recorded_not_fully_reconciled"
+        },
+        "taxonomic_resolution": {
+          "value": "Tenuivirus zeae; family Phenuiviridae, genus Tenuivirus (current NCBI taxonomy presentation)",
+          "complex_or_species_uncertainty": "The 1990 Nigerian material was not sequence-characterized in that paper; authors state that observations support MStpV or a similar virus and caution that needle-shaped crystals may indicate other rice-stripe-group tenuiviruses.",
+          "source_ids": [
+            "ictv_ncbi_taxonomy_tenuivirus_zeae",
+            "bradfute_tsai_1990"
+          ],
+          "status": "provisional"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Field-collected Nigerian maize leaves with characteristic symptoms and needle-shaped crystals; diagnostic microscopy and immunofluorescence association described in the study, but no Nigeria isolate sequence data.",
+          "primary_study_ids": [
+            "bradfute_tsai_1990"
+          ],
+          "experimental_or_field_context": "Nigerian samples supplied by R. C. Muo, National Cereals Research Institute, Moor Plantation, Ibadan; 3/3 maize samples with unique symptoms had needle-shaped crystals.",
+          "status": "historical_field_association_supported_identity_not_molecularly_confirmed"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "reported_in_multiple_tropical_and_subtropical_regions_historical_literature",
+            "countries_or_regions": [
+              "Botswana",
+              "Mauritius",
+              "Nigeria",
+              "Peru",
+              "Venezuela",
+              "southern Florida; other areas require confirmation"
+            ],
+            "source_ids": [
+              "bradfute_tsai_1990"
+            ]
+          },
+          "africa": {
+            "status": "historical_reports",
+            "countries_or_regions": [
+              "Nigeria",
+              "Botswana",
+              "Mauritius"
+            ],
+            "source_ids": [
+              "bradfute_tsai_1990"
+            ]
+          },
+          "west_africa": {
+            "status": "Nigeria_historical_report_only_in_sources_reviewed",
+            "countries_or_regions": [
+              "Nigeria"
+            ],
+            "source_ids": [
+              "bradfute_tsai_1990"
+            ]
+          },
+          "nigeria": {
+            "status": "historical_diagnostic_evidence_not_sequence_confirmed",
+            "states_or_locations": [
+              "Nigeria; sample provenance supplied through National Cereals Research Institute, Moor Plantation, Ibadan; precise collection state/location not specified in the paper"
+            ],
+            "study_years": [
+              "samples examined in study published 1990; collection year not specified in accessible report"
+            ],
+            "diagnostic_basis": "Three of three field-collected Nigerian maize samples exhibiting distinctive MStpV-like symptoms had needle-shaped crystals in sap; study also characterized the crystals' immunofluorescence reaction to MStpV noncapsid-protein antiserum using study materials. The Nigerian sample set itself was not sequence-confirmed.",
+            "source_ids": [
+              "bradfute_tsai_1990"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Chlorotic circular-to-oval spots, often aligned parallel to leaf veins",
+            "Overlapping chlorotic circles with smooth, distinct margins, most evident at 3–10× magnification",
+            "Progression to streaks, stripes, bands or extensive chlorosis"
+          ],
+          "plant_parts": [
+            "Leaf lamina"
+          ],
+          "disease_stage_context": "Symptoms may change from scattered spots to overlapping patterns and broad chlorotic bands as disease progresses.",
+          "source_ids": [
+            "bradfute_tsai_1990"
+          ],
+          "status": "historical_primary_description"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Maize mosaic virus",
+            "Maize rayado fino virus",
+            "Maize streak virus",
+            "Maize dwarf mosaic virus",
+            "Maize chlorotic mottle virus",
+            "Corn stunt spiroplasma",
+            "Maize bushy stunt phytoplasma",
+            "Sorghum downy mildew"
+          ],
+          "discriminating_features": [
+            "Overlapping circular chlorotic spots with smooth distinct margins at 3–10× were reported as distinctive in the 1990 study.",
+            "Needle-shaped crystals in symptomatic leaf sap under phase-contrast microscopy provide supporting evidence but are not absolutely species-specific across the rice-stripe virus group."
+          ],
+          "known_visual_overlap": [
+            "General streaking, striping, banding and chlorosis overlap with multiple viral, mollicute and downy-mildew disorders."
+          ],
+          "source_ids": [
+            "bradfute_tsai_1990"
+          ],
+          "status": "historical_differential_description"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "Phase-contrast light microscopy of expressed sap from symptomatic leaf lamina for needle-shaped crystals",
+            "Indirect immunofluorescence using antiserum to MStpV noncapsid protein (historical research method)",
+            "Virus-specific molecular assay and sequencing of contemporary Nigerian samples required for modern confirmation"
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "The 1990 paper's crystal assay was evaluated against experimentally infected and control plants, but authors caution similar crystals can occur with rice stripe virus and possibly related tenuiviruses.",
+            "No sequence confirmation of the three Nigerian samples was reported.",
+            "Historical microscopy protocol is not a substitute for a currently validated, species-specific molecular assay."
+          ],
+          "source_ids": [
+            "bradfute_tsai_1990"
+          ],
+          "status": "historical_methods_described_no_current_nigeria_validated_molecular_protocol"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "candidate_for_visual_triage_only_not_species_confirmation",
+          "observable_features": [
+            "Leaf chlorotic spots and overlapping circular patterns; macro photography may capture larger lesions but diagnostic margin pattern in source required 3–10× magnification."
+          ],
+          "non_image_confirmation_required": [
+            "Hand-lens examination and laboratory testing; ideally validated virus-specific RT-PCR/RT-qPCR or sequencing."
+          ],
+          "abstention_conditions": [
+            "General chlorosis or streaking without distinctive overlapping circles",
+            "Image resolution insufficient to assess lesion margins",
+            "Possible mixed infection or similar virus in the rice-stripe group",
+            "Any request to infer current Nigerian distribution from this historical report"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Plant virology specialist with cereal-virus and tenuivirus expertise",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Retrieve and inspect the complete 1990 paper's Nigerian sample provenance and any cited earlier Nigeria-specific reports; collection date and state are not stated in the accessible text.",
+        "Locate the original Nigerian samples or contemporary field material and confirm with a validated species-specific molecular assay and sequence.",
+        "Reconcile Tenuivirus zeae nomenclature and taxonomic placement against the current ICTV Master Species List.",
+        "Determine whether current Nigerian field occurrence is supported by post-1990 surveillance; do not infer present-day prevalence.",
+        "Have a cereal plant virologist independently review the diagnostic specificity and historical evidence."
+      ],
+      "next_actions": [
+        "Keep as research_candidate; do not promote to diagnostic_ready.",
+        "Seek contemporary Nigerian maize samples with characteristic symptoms for molecular confirmation.",
+        "Keep maize stripe virus separate from maize mosaic virus, maize rayado fino virus, maize streak virus and corn stunt agents.",
+        "Review ICTV taxonomy and specialist references before any production knowledge release."
+      ],
+      "sources": [
+        {
+          "source_id": "bradfute_tsai_1990",
+          "citation": "Bradfute, O. E. & Tsai, J. H. (1990). Rapid identification of maize stripe virus. Phytopathology 80:715–719.",
+          "doi": null,
+          "url": "https://www.apsnet.org/publications/phytopathology/backissues/Documents/1990Articles/Phyto80n08_715.pdf",
+          "source_type": "primary_research_article",
+          "evidence_extracted": "Reports diagnostic symptoms and needle-shaped crystals; Nigeria sample provenance from National Cereals Research Institute, Ibadan; 3/3 Nigerian samples with distinctive symptoms had crystals; authors caution that crystals may indicate related rice-stripe-group viruses and that positive identification in new regions requires confirmation."
+        },
+        {
+          "source_id": "ictv_ncbi_taxonomy_tenuivirus_zeae",
+          "citation": "NCBI Taxonomy Browser: Tenuivirus zeae (Taxonomy ID 3052767), current name, ICTV accepted.",
+          "doi": null,
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3052767",
+          "source_type": "taxonomy_database",
+          "evidence_extracted": "Current name Tenuivirus zeae; lists maize stripe virus/MStV as equivalent terminology; verify against current ICTV MSL before release."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     }
   ],
   "governance": {
@@ -11321,28 +11530,16 @@
     "notes": "Phase 2 Batch 3 audited the Nigerian MLN dissertation and downgraded the Nigerian MLND occurrence claim to evidence_conflicting/unresolved. The dissertation reports component-virus ELISA detections but contains material sample-total and maize/weed attribution inconsistencies, and lacks molecular sequence confirmation and verified same-plant co-infection evidence. A 2017 four-state survey found all 108 maize samples negative for MCMV, MDMV and SCMV. Additional dossiers now cover historical MMCSV, MaYMV and MMMV. No record is expert-approved or diagnostic-ready. Separate dossiers were also added for SCMV and MCMV. SCMV has Nigerian maize RT-PCR and sequence evidence from the 2015 northern Guinea savanna survey. MCMV Nigerian status remains evidence_conflicting: one 2018 dissertation reports ELISA detections, while a 2017 four-state survey and a 2019 Ekiti study report negative findings; no sequence-confirmed Nigerian maize MCMV isolate was verified."
   },
   "batch_progress": {
-    "batch_id": "phase2_batch_03",
+    "batch_id": "phase2_batch_04",
     "focus": [
-      "maize_maize_lethal_necrosis",
-      "maize_mottle_chlorotic_stunt_virus",
-      "maize_yellow_mosaic_virus",
-      "maize_mild_mottle_virus",
-      "maize_maize_dwarf_mosaic",
-      "maize_sugarcane_mosaic_virus",
-      "maize_chlorotic_mottle_virus"
+      "maize_stripe_virus"
     ],
-    "dossiers_touched": 7,
+    "dossiers_touched": 1,
     "nigeria_occurrence": {
-      "maize_maize_lethal_necrosis": "evidence_conflicting_MLND_unconfirmed",
-      "maize_mottle_chlorotic_stunt_virus": "confirmed_historical_primary_evidence_taxonomic_identity_unresolved",
-      "maize_yellow_mosaic_virus": "confirmed_primary_molecular_sequence_evidence_in_Kaduna_and_Katsina",
-      "maize_mild_mottle_virus": "single_historical_primary_report_near_Mokwa_1993_current_distribution_unknown",
-      "maize_maize_dwarf_mosaic": "evidence_conflicting_serological_reports",
-      "maize_sugarcane_mosaic_virus": "confirmed_primary_molecular_sequence_evidence_in_maize_from_Kaduna_Kano_Katsina",
-      "maize_chlorotic_mottle_virus": "evidence_conflicting_serology_only_no_sequence_confirmed_Nigerian_maize_isolate"
+      "maize_stripe_virus": "historical_primary_diagnostic_evidence_3_of_3_Nigerian_samples_crystal_positive_no_sequence_confirmation_or_current_prevalence_claim"
     },
     "independent_expert_reviews": 0,
     "diagnostic_ready": 0,
-    "limitations": "The MLN dissertation is not accepted as proof of Nigerian MLND: its sampling totals and sample attribution conflict internally; its reported serology lacks molecular sequence confirmation and demonstrable same-plant co-infection validation. Additional virus dossiers distinguish historical MMCSV, sequence-confirmed MaYMV detections in a subset of samples, and a single historical MMMV report. No diagnostic-ready promotion."
+    "limitations": "Added a distinct maize stripe virus dossier from Bradfute & Tsai (1990). Three of three Nigerian samples with characteristic symptoms had needle-shaped crystals, but the paper did not report sequence confirmation of the Nigerian samples and explicitly cautions that crystals may indicate related rice-stripe-group viruses. This supports historical diagnostic evidence, not modern molecular confirmation or current prevalence. No promotion to diagnostic_ready."
   }
 }
