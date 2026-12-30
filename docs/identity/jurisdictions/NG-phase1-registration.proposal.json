@@ -33,7 +33,9 @@
         "label": "Applicant type",
         "type": "select",
         "required": true,
-        "options": ["individual_farmer"],
+        "options": [
+          "individual_farmer"
+        ],
         "validation": {}
       },
       {
@@ -41,21 +43,29 @@
         "label": "First name",
         "type": "text",
         "required": true,
-        "validation": { "min_length": 1, "max_length": 80 }
+        "validation": {
+          "min_length": 1,
+          "max_length": 80
+        }
       },
       {
         "key": "middle_name",
         "label": "Middle name (optional)",
         "type": "text",
         "required": false,
-        "validation": { "max_length": 80 }
+        "validation": {
+          "max_length": 80
+        }
       },
       {
         "key": "last_name",
         "label": "Surname",
         "type": "text",
         "required": true,
-        "validation": { "min_length": 1, "max_length": 80 }
+        "validation": {
+          "min_length": 1,
+          "max_length": 80
+        }
       },
       {
         "key": "date_of_birth",
@@ -65,65 +75,60 @@
         "validation": {}
       },
       {
-        "key": "nin",
-        "label": "National Identification Number (NIN)",
-        "type": "text",
-        "required": true,
-        "sensitive": true,
-        "validation": { "pattern": "^[0-9]{11}$", "min_length": 11, "max_length": 11 },
-        "storage": "encrypted_identifier_vault"
-      },
-      {
-        "key": "bvn",
-        "label": "Bank Verification Number (BVN)",
-        "type": "text",
-        "required": false,
-        "sensitive": true,
-        "required_when": { "field": "date_of_birth", "operator": "age_gte", "value": 18 },
-        "validation": { "pattern": "^[0-9]{11}$", "min_length": 11, "max_length": 11 },
-        "storage": "encrypted_identifier_vault"
-      },
-      {
         "key": "phone",
         "label": "Mobile phone number",
         "type": "phone",
         "required": true,
-        "validation": { "min_length": 7, "max_length": 20 }
+        "validation": {
+          "min_length": 7,
+          "max_length": 20
+        }
       },
       {
         "key": "email",
         "label": "Email address",
         "type": "email",
         "required": false,
-        "validation": { "max_length": 254 }
+        "validation": {
+          "max_length": 254
+        }
       },
       {
         "key": "residence_state",
         "label": "State of residence",
         "type": "text",
         "required": true,
-        "validation": { "max_length": 80 }
+        "validation": {
+          "max_length": 80
+        }
       },
       {
         "key": "residence_lga",
         "label": "Local Government Area",
         "type": "text",
         "required": true,
-        "validation": { "max_length": 100 }
+        "validation": {
+          "max_length": 100
+        }
       },
       {
         "key": "community",
         "label": "Community / town",
         "type": "text",
         "required": true,
-        "validation": { "max_length": 120 }
+        "validation": {
+          "max_length": 120
+        }
       },
       {
         "key": "privacy_notice_version",
         "label": "Privacy notice version acknowledged",
         "type": "text",
         "required": true,
-        "validation": { "min_length": 1, "max_length": 32 }
+        "validation": {
+          "min_length": 1,
+          "max_length": 32
+        }
       }
     ],
     "required_documents": []
@@ -171,6 +176,7 @@
     "This is an engineering proposal, not a legal determination that every private farmer platform must collect both identifiers.",
     "BVN is configured as required for adults; applicants under 18 follow the NIN-only pathway.",
     "No government identity-provider integration is represented as available.",
-    "The policy_requirements array is a proposed platform policy and must receive legal and administrative approval before submission."
+    "The policy_requirements array is a proposed platform policy and must receive legal and administrative approval before submission.",
+    "NIN and BVN are intentionally excluded from the general registration payload and are submitted only through the dedicated encrypted identifier RPC."
   ]
 }
