@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_bacterial_stalk_rot",
+  "canonical_name": {
+    "common_name": "Bacterial whorl and stalk rot of maize",
+    "scientific_name": "Pectobacterium/ Dickeya-associated soft rot complex; historical maize literature includes Erwinia chrysanthemi pv. zeae; current causal taxonomy requires specialist confirmation",
+    "scientific_name_status": "provisional",
+    "synonyms": []
+  },
+  "taxonomy": {
+    "pathogen_group": "bacterial",
+    "pathogen_name": "Pectobacterium/ Dickeya-associated soft rot complex; historical maize literature includes Erwinia chrysanthemi pv. zeae; current causal taxonomy requires specialist confirmation",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+    }
+  ],
+  "affected_organs": [
+    "whorl",
+    "leaf_sheath",
+    "stalk",
+    "lower_stem",
+    "vascular_tissue"
+  ],
+  "growth_stages": [
+    "seedling",
+    "vegetative growth",
+    "six-to-eight leaf stage",
+    "flowering"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "whorl_soft_rot",
+      "description": "Upper leaves may wilt and the whorl base may develop soft, wet, slimy tissue with a strong pungent odour; tissue may collapse. This pattern is suggestive of bacterial soft rot but not species-specific.",
+      "organ": "whorl",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    },
+    {
+      "symptom_id": "stalk_softening",
+      "description": "Stalk or lower stem tissue may become water-soaked, soft and macerated; internal bacterial decay can cause plant collapse.",
+      "organ": "stalk",
+      "specificity": "supportive",
+      "source_ids": [
+        "bstalk_africa",
+        "bstalk_apsnet"
+      ]
+    },
+    {
+      "symptom_id": "rapid_upper_leaf_wilt",
+      "description": "Uppermost leaves may wilt rapidly while lower plant tissue remains temporarily green; drought and vascular diseases remain differentials.",
+      "organ": "whole_plant",
+      "specificity": "non_specific",
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Fusarium/Gibberella stalk rot",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Fungal stalk rots commonly show pith discoloration/shredding rather than wet slimy maceration and pungent odour."
+      ],
+      "tests": [
+        "Bacterial isolation and fungal culture/microscopy from active margins."
+      ],
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    },
+    {
+      "condition": "Waterlogging or physical injury",
+      "condition_type": "environmental_stress",
+      "distinguishing_evidence": [
+        "Waterlogging alone can cause root hypoxia and wilt but does not establish bacterial soft rot."
+      ],
+      "tests": [
+        "Inspect roots, drainage, field pattern and isolate causal bacteria from active lesions."
+      ],
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "African maize technical literature describes bacterial whorl/stalk rot associated historically with Erwinia chrysanthemi pv. zeae, favoured by high rainfall/irrigation and poorly drained soils. Modern taxonomy and causal species should be verified isolate-by-isolate. NAERLS 2020 survey lists a broad 'bacterial stalk rot' category among observed Nigerian maize problems, but does not provide pathogen isolation or species confirmation.",
+    "transmission": [
+      "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+    ],
+    "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+    "nigeria_evidence": "NAERLS 2020 reports a broad bacterial stalk-rot field category in Nigeria. This is a field-survey signal only; it does not confirm a named bacterial species, current prevalence, or laboratory-confirmed cases.",
+    "risk_factors": [
+      "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+    ],
+    "unknowns": [
+      "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+      "Local pathogen/virus/nematode species or strain composition.",
+      "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+      "Expert-labelled Nigerian field dataset and diagnostic performance."
+    ],
+    "uncertainty": [
+      "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+      "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+      "Selected photographs cannot establish field incidence or prevalence."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+      "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+      "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+    ],
+    "field_methods": [
+      "Inspect whorl and stalk base; photograph whole plant, soft tissue and lesion margin.",
+      "Record odour, tissue consistency, rainfall/irrigation, drainage, wounds, insect damage and crop stage.",
+      "Collect fresh lesion-margin tissue aseptically; keep cool and submit promptly; do not sample only fully decomposed tissue."
+    ],
+    "laboratory_methods": [
+      "Bacterial isolation from fresh lesion margins and pathogenicity testing where appropriate.",
+      "Use validated biochemical and molecular methods to distinguish Pectobacterium, Dickeya and other soft-rot bacteria; preserve isolate and metadata.",
+      "Confirm causality and taxonomy; do not infer organism from smell or slime alone."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "monitoring",
+      "recommendation": "Scout poorly drained or heavily irrigated fields for whorl collapse and wet stalk maceration; submit fresh samples promptly for bacterial diagnosis.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Improve drainage and avoid unnecessary wounding where locally feasible; use sanitation and residue practices only where locally validated.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "bstalk_africa"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "bstalk_africa",
+      "title": "Maize in Africa",
+      "publisher": "VIB / IPBO",
+      "url": "https://ipbo.sites.vib.be/sites/ipbo.sites.vib.be/files/2021-01/Maize%20in%20Africa.pdf",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "African maize technical reference: bacterial whorl and stalk rot symptoms, soft slimy whorl rot and wet/poorly drained conditions."
+    },
+    {
+      "source_id": "bstalk_naerls",
+      "title": "Agricultural Performance Survey of 2020 Wet Season in Nigeria",
+      "publisher": "NAERLS",
+      "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2020-Wet-Season-in-Nigeria.pdf",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "National survey reports a broad field category 'bacterial stalk rot' among observed maize problems; it does not establish causal species or laboratory confirmation."
+    },
+    {
+      "source_id": "bstalk_apsnet",
+      "title": "Diseases of Corn (syn. Maize)",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Bacterial stalk rot taxa and historical synonyms; taxonomy requires current specialist review."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Draft source-checked record; independent Nigerian bacteriologist/plant pathologist review required.",
+      "NAERLS survey category is not pathogen-level confirmation; avoid naming a Nigerian causal species without isolate evidence.",
+      "Historical Erwinia names require taxonomic review; no chemical recommendation."
+    ]
+  }
+}
