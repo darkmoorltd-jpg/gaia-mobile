@@ -1,0 +1,1113 @@
+{
+  "report_id": "gaia_maize_global_evidence_verification_phase1",
+  "title": "Global Maize Disease Research and Evidence Verification — Phase 1",
+  "version": "0.1.0",
+  "date": "2026-12-30",
+  "status": "first_pass_reference_crosswalk_not_full_primary_literature_review",
+  "repository_branch": "main",
+  "inputs": {
+    "catalogue_path": "knowledge/diseaseid/catalogues/global-maize-disease-catalogue-gap-analysis-v0.1.json",
+    "programme_inventory_path": "knowledge/diseaseid/programmes/ndkp-01-stage-1-maize-cassava-inventory-v0.1.json",
+    "existing_maize_inventory_count": 31,
+    "candidate_gap_count": 57
+  },
+  "authoritative_reference_review": [
+    {
+      "source_id": "aps_compendium_4e",
+      "publisher": "American Phytopathological Society / APS Press",
+      "title": "Compendium of Corn Diseases, Fourth Edition",
+      "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+      "reviewed_scope": "The public contents listing enumerates bacterial, mollicute, fungal/oomycete, viral, nematode, parasitic-plant, storage-mould, mycotoxin and abiotic disorder groups; book states nearly 90 diseases and disorders.",
+      "limitations": "The public product page is a contents and scope source, not a substitute for full-text chapter review or current taxonomic databases."
+    },
+    {
+      "source_id": "apsnet_corn_index",
+      "publisher": "American Phytopathological Society",
+      "title": "Diseases of Corn (syn. Maize)",
+      "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+      "reviewed_scope": "Public index supplies named disease entries and pathogen names/synonyms for bacteria, mollicutes, nematodes, parasitic plants and viruses.",
+      "limitations": "Index last updated 2017; taxonomy must be reconciled against current specialist sources and primary literature."
+    },
+    {
+      "source_id": "cimmyt_2004_maize_guide",
+      "publisher": "CIMMYT",
+      "title": "Maize diseases: a guide for field identification, 4th edition",
+      "url": "https://knowledgecenter.cimmyt.org/bib/45276",
+      "reviewed_scope": "Field guide covering more than 50 fungal, bacterial, viral and mollicute diseases with symptoms, pathogens, photographs and diagnostic key.",
+      "limitations": "2004 edition; useful foundational field reference, not sufficient alone for current taxonomy or global occurrence."
+    },
+    {
+      "source_id": "ips_2023_maize_compendium",
+      "publisher": "Indian Phytopathological Society",
+      "title": "Compendium of Maize Diseases (2023)",
+      "url": "https://www.ipsdis.org/index.php?book_id=30&route=publications%2Fbooks%2Fviewbook",
+      "reviewed_scope": "Publisher synopsis reports 112 maize diseases globally and 35 reported in India.",
+      "limitations": "The 112 figure is a publisher-reported count; disease list and overlap with APS must be checked in full text before deduplication."
+    },
+    {
+      "source_id": "aps_seed_technologists",
+      "publisher": "American Phytopathological Society / APS Press",
+      "title": "Maize Diseases: A Reference Source for Seed Technologists",
+      "url": "https://my.apsnet.org/APSStore/APSStore/Product-Detail.aspx?WebsiteKey=2661527a-8d44-496c-a730-8cfeb6239be7&iProductCode=4090X",
+      "reviewed_scope": "Reference includes seedborne and seed-transmitted fungal, bacterial, mycoplasma/spiroplasma and viral diseases, with distribution, seed health and transmission fields.",
+      "limitations": "Older reference; use for discovery, then verify modern nomenclature and current distribution."
+    }
+  ],
+  "aps_reference_disease_names": [
+    "Stewart’s bacterial wilt",
+    "Goss’s bacterial wilt and blight",
+    "Holcus spot",
+    "Bacterial leaf blight",
+    "Bacterial stalk rot",
+    "Bacterial leaf streak",
+    "Bacterial stripe and leaf spot",
+    "Chocolate spot",
+    "Corn stunt",
+    "Maize bushy stunt",
+    "Maize redness",
+    "Seed rots and seedling blights",
+    "Pythium root rot",
+    "Rhizoctonia crown and brace root rot",
+    "Fusarium root rot",
+    "Red root rot",
+    "Southern corn leaf blight",
+    "Northern corn leaf blight",
+    "Northern corn leaf spot",
+    "Rostratum leaf spot",
+    "Physoderma brown spot",
+    "Eyespot",
+    "Anthracnose leaf blight",
+    "Gray leaf spot",
+    "Rhizoctonia banded leaf and sheath blight",
+    "Diplodia (Stenocarpella) leaf streak",
+    "Sorghum downy mildew",
+    "Java downy mildew",
+    "Philippine downy mildew",
+    "Sugarcane downy mildew",
+    "Rajasthan downy mildew",
+    "Spontaneum downy mildew",
+    "Leaf splitting downy mildew",
+    "Graminicola downy mildew",
+    "Crazy top",
+    "Brown stripe downy mildew",
+    "Ergot",
+    "Common smut",
+    "Head smut",
+    "False smut",
+    "Common rust",
+    "Southern rust",
+    "Tropical rust",
+    "Gibberella stalk rot",
+    "Diplodia (Stenocarpella) stalk rot",
+    "Anthracnose stalk rot",
+    "Charcoal rot",
+    "Fusarium stalk rot",
+    "Pythium stalk rot",
+    "Late wilt",
+    "Aspergillus ear rot",
+    "Diplodia (Stenocarpella) ear rot",
+    "Fusarium ear rot",
+    "Gibberella ear rot",
+    "Nigrospora ear and cob rot",
+    "Penicillium ear rot and blue eye",
+    "Storage molds",
+    "Aflatoxins and aflatoxicosis",
+    "Fumonisins",
+    "Deoxynivalenol and other trichothecenes",
+    "Zearalenone",
+    "Ochratoxins",
+    "Diplodiosis and diplodiatoxin",
+    "Maize dwarf mosaic",
+    "Maize chlorotic dwarf",
+    "Maize chlorotic mottle",
+    "Maize lethal necrosis",
+    "Maize mosaic",
+    "Maize rayado fino",
+    "Maize streak",
+    "Maize stripe",
+    "High Plains disease",
+    "Maize rough dwarf and other fijivirus diseases",
+    "Wheat streak mosaic",
+    "Root lesion nematodes",
+    "Sting nematodes",
+    "Needle nematode",
+    "Stubby-root nematodes",
+    "Lance nematodes",
+    "Root-knot nematodes",
+    "Awl nematode",
+    "Cyst nematodes",
+    "Dagger nematodes",
+    "Ring nematodes",
+    "Spiral nematodes",
+    "Stunt nematodes",
+    "Witchweed",
+    "Nutrient toxicities",
+    "Nutrient deficiencies",
+    "Herbicide injury",
+    "Environmental factors",
+    "Air pollutants",
+    "Other abnormalities"
+  ],
+  "additional_candidate_review": [
+    {
+      "disease_id": "maize_stewarts_wilt",
+      "common_name": "Stewart's bacterial wilt",
+      "candidate_agent": "Pantoea stewartii subsp. stewartii",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Stewart’s bacterial wilt",
+        "Goss’s bacterial wilt and blight",
+        "Bacterial leaf blight",
+        "Bacterial stalk rot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_goss_wilt",
+      "common_name": "Goss's bacterial wilt and blight",
+      "candidate_agent": "Clavibacter nebraskensis",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Stewart’s bacterial wilt",
+        "Goss’s bacterial wilt and blight",
+        "Bacterial leaf blight",
+        "Bacterial stalk rot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_holcus_spot",
+      "common_name": "Holcus spot",
+      "candidate_agent": "Pseudomonas syringae pv. syringae",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Holcus spot",
+        "Bacterial stripe and leaf spot",
+        "Chocolate spot",
+        "Northern corn leaf spot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_blight",
+      "common_name": "Bacterial leaf blight",
+      "candidate_agent": "Pseudomonas/Acidovorax-associated historical taxonomy; reconcile",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Stewart’s bacterial wilt",
+        "Goss’s bacterial wilt and blight",
+        "Bacterial leaf blight",
+        "Bacterial stalk rot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_bacterial_stripe_leaf_spot",
+      "common_name": "Bacterial stripe and leaf spot",
+      "candidate_agent": "Pseudomonas andropogonis (synonym Burkholderia andropogonis)",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Stewart’s bacterial wilt",
+        "Goss’s bacterial wilt and blight",
+        "Holcus spot",
+        "Bacterial leaf blight"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_chocolate_spot",
+      "common_name": "Chocolate spot",
+      "candidate_agent": "Pseudomonas syringae pathovar reported in older compendia",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Holcus spot",
+        "Bacterial stripe and leaf spot",
+        "Chocolate spot",
+        "Northern corn leaf spot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_bushy_stunt",
+      "common_name": "Maize bushy stunt",
+      "candidate_agent": "Maize bushy stunt phytoplasma",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Corn stunt",
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_redness",
+      "common_name": "Maize redness",
+      "candidate_agent": "‘Candidatus Phytoplasma solani’ group in APSnet list",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_pythium_root_rot",
+      "common_name": "Pythium root rot / feeder-root necrosis",
+      "candidate_agent": "Pythium spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Pythium root rot",
+        "Rhizoctonia crown and brace root rot",
+        "Fusarium root rot",
+        "Red root rot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_rhizoctonia_crown_root_rot",
+      "common_name": "Rhizoctonia crown and brace-root rot",
+      "candidate_agent": "Rhizoctonia solani species complex",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Rhizoctonia crown and brace root rot",
+        "Rhizoctonia banded leaf and sheath blight"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_red_root_rot",
+      "common_name": "Red root rot",
+      "candidate_agent": "Causal complex varies by reference; requires taxonomic review",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Pythium root rot",
+        "Rhizoctonia crown and brace root rot",
+        "Fusarium root rot",
+        "Red root rot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_rostratum_leaf_spot",
+      "common_name": "Rostratum leaf spot",
+      "candidate_agent": "Bipolaris rostrata (historical naming; verify)",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Holcus spot",
+        "Bacterial leaf blight",
+        "Bacterial leaf streak",
+        "Bacterial stripe and leaf spot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_diplodia_leaf_streak",
+      "common_name": "Diplodia / Stenocarpella leaf streak",
+      "candidate_agent": "Stenocarpella spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Bacterial leaf blight",
+        "Bacterial leaf streak",
+        "Bacterial stripe and leaf spot",
+        "Southern corn leaf blight"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_sorghum_downy_mildew",
+      "common_name": "Sorghum downy mildew on maize",
+      "candidate_agent": "Peronosclerospora sorghi",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Sorghum downy mildew",
+        "Java downy mildew"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_java_downy_mildew",
+      "common_name": "Java downy mildew",
+      "candidate_agent": "Peronosclerospora maydis",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_philippine_downy_mildew",
+      "common_name": "Philippine downy mildew",
+      "candidate_agent": "Peronosclerospora philippinensis",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_sugarcane_downy_mildew",
+      "common_name": "Sugarcane downy mildew on maize",
+      "candidate_agent": "Peronosclerospora sacchari",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Sorghum downy mildew",
+        "Java downy mildew"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_rajasthan_downy_mildew",
+      "common_name": "Rajasthan downy mildew",
+      "candidate_agent": "Sclerophthora rayssiae var. zeae (taxonomic verification required)",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_spontaneum_downy_mildew",
+      "common_name": "Spontaneum downy mildew",
+      "candidate_agent": "Sclerophthora macrospora / historical complex; verify",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_leaf_splitting_downy_mildew",
+      "common_name": "Leaf-splitting downy mildew",
+      "candidate_agent": "Peronosclerospora spp.; verify regional taxonomy",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_graminicola_downy_mildew",
+      "common_name": "Graminicola downy mildew",
+      "candidate_agent": "Sclerospora graminicola (host association needs verification)",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Sorghum downy mildew",
+        "Java downy mildew",
+        "Philippine downy mildew",
+        "Sugarcane downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_crazy_top",
+      "common_name": "Crazy top",
+      "candidate_agent": "Sclerophthora macrospora",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Crazy top"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_brown_stripe_downy_mildew",
+      "common_name": "Brown stripe downy mildew",
+      "candidate_agent": "Peronosclerospora spp.; verify",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Bacterial stripe and leaf spot",
+        "Physoderma brown spot",
+        "Sorghum downy mildew",
+        "Java downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_ergot",
+      "common_name": "Maize ergot",
+      "candidate_agent": "Claviceps spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Ergot",
+        "Maize dwarf mosaic"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_false_smut",
+      "common_name": "False smut",
+      "candidate_agent": "Ustilaginoidea / related taxa; verify maize-specific causal identity",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Common smut",
+        "Head smut",
+        "False smut"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_tropical_rust",
+      "common_name": "Tropical rust",
+      "candidate_agent": "Physopella zeae",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Common rust",
+        "Southern rust",
+        "Tropical rust"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_pythium_stalk_rot",
+      "common_name": "Pythium stalk rot",
+      "candidate_agent": "Pythium spp.",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Bacterial stalk rot",
+        "Pythium root rot",
+        "Gibberella stalk rot",
+        "Diplodia (Stenocarpella) stalk rot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_nigrospora_ear_cob_rot",
+      "common_name": "Nigrospora ear and cob rot",
+      "candidate_agent": "Nigrospora oryzae complex",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Nigrospora ear and cob rot"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_penicillium_ear_rot",
+      "common_name": "Penicillium ear rot / blue-eye",
+      "candidate_agent": "Penicillium spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Penicillium ear rot and blue eye"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_gibberella_ear_rot",
+      "common_name": "Gibberella / red ear rot",
+      "candidate_agent": "Fusarium graminearum species complex",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Gibberella stalk rot",
+        "Gibberella ear rot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_rhizopus_ear_rot",
+      "common_name": "Rhizopus ear rot",
+      "candidate_agent": "Rhizopus spp.",
+      "aps_first_pass_status": "not_located_by_name_in_aps_reference_first_pass",
+      "possible_aps_matches": [],
+      "next_action": "Search additional authoritative regional references and primary literature; do not assume valid maize disease."
+    },
+    {
+      "disease_id": "maize_black_bundle_disease",
+      "common_name": "Black bundle disease",
+      "candidate_agent": "Cephalosporium acremonium (historical name; taxonomy review)",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "High Plains disease",
+        "Maize rough dwarf and other fijivirus diseases"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_botryodiplodia_stalk_rot",
+      "common_name": "Botryodiplodia stalk rot",
+      "candidate_agent": "Lasiodiplodia theobromae (historical Botryodiplodia name)",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Bacterial stalk rot",
+        "Gibberella stalk rot",
+        "Diplodia (Stenocarpella) stalk rot",
+        "Anthracnose stalk rot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_chlorotic_dwarf",
+      "common_name": "Maize chlorotic dwarf",
+      "candidate_agent": "Maize chlorotic dwarf virus",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_mosaic",
+      "common_name": "Maize mosaic",
+      "candidate_agent": "Maize mosaic virus",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_rayado_fino",
+      "common_name": "Maize rayado fino",
+      "candidate_agent": "Maize rayado fino virus",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_stripe",
+      "common_name": "Maize stripe",
+      "candidate_agent": "Maize stripe virus",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "Bacterial stripe and leaf spot",
+        "Maize bushy stunt",
+        "Maize redness",
+        "Brown stripe downy mildew"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_rough_dwarf",
+      "common_name": "Maize rough dwarf / fijivirus diseases",
+      "candidate_agent": "Maize rough dwarf virus and related fijiviruses",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_white_line_mosaic",
+      "common_name": "Maize white-line mosaic",
+      "candidate_agent": "Virus identity requires source reconciliation",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_leaf_fleck",
+      "common_name": "Maize leaf fleck",
+      "candidate_agent": "Virus identity requires source reconciliation",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Bacterial leaf blight",
+        "Bacterial leaf streak",
+        "Bacterial stripe and leaf spot",
+        "Maize bushy stunt"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_leaf_spot_viral",
+      "common_name": "Maize leaf spot (virus-associated historical entry)",
+      "candidate_agent": "Unresolved",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Holcus spot",
+        "Bacterial leaf blight",
+        "Bacterial leaf streak",
+        "Bacterial stripe and leaf spot"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_wheat_streak_mosaic",
+      "common_name": "Wheat streak mosaic on maize",
+      "candidate_agent": "Wheat streak mosaic virus",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Bacterial leaf streak",
+        "Maize bushy stunt",
+        "Maize redness",
+        "Diplodia (Stenocarpella) leaf streak"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_high_plains_disease",
+      "common_name": "High Plains disease",
+      "candidate_agent": "Wheat mosaic virus (WMoV; historical High Plains virus)",
+      "aps_first_pass_status": "listed_in_aps_compendium_or_index",
+      "possible_aps_matches": [
+        "High Plains disease",
+        "Maize rough dwarf and other fijivirus diseases"
+      ],
+      "next_action": "Verify causal taxonomy, host range, geography and primary literature."
+    },
+    {
+      "disease_id": "maize_cereal_chlorotic_mottle",
+      "common_name": "Cereal chlorotic mottle",
+      "candidate_agent": "Cereal chlorotic mottle virus",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize chlorotic dwarf",
+        "Maize chlorotic mottle"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_cucumber_mosaic",
+      "common_name": "Cucumber mosaic on maize",
+      "candidate_agent": "Cucumber mosaic virus",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_brome_mosaic",
+      "common_name": "Brome mosaic on maize",
+      "candidate_agent": "Brome mosaic virus",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Maize bushy stunt",
+        "Maize redness",
+        "Maize dwarf mosaic",
+        "Maize chlorotic dwarf"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_sting_nematode",
+      "common_name": "Sting nematode damage",
+      "candidate_agent": "Belonolaimus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_needle_nematode",
+      "common_name": "Needle nematode damage",
+      "candidate_agent": "Longidorus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_stubby_root_nematode",
+      "common_name": "Stubby-root nematode damage",
+      "candidate_agent": "Paratrichodorus / Trichodorus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_lance_nematode",
+      "common_name": "Lance nematode damage",
+      "candidate_agent": "Hoplolaimus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_awl_nematode",
+      "common_name": "Awl nematode damage",
+      "candidate_agent": "Dolichodorus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_dagger_nematode",
+      "common_name": "Dagger nematode damage",
+      "candidate_agent": "Xiphinema spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_ring_nematode",
+      "common_name": "Ring nematode damage",
+      "candidate_agent": "Criconemella / related genera",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_spiral_nematode",
+      "common_name": "Spiral nematode damage",
+      "candidate_agent": "Helicotylenchus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Root lesion nematodes",
+        "Sting nematodes",
+        "Needle nematode",
+        "Stubby-root nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_stunt_nematode",
+      "common_name": "Stunt nematode damage",
+      "candidate_agent": "Tylenchorhynchus spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Corn stunt",
+        "Maize bushy stunt",
+        "Root lesion nematodes",
+        "Sting nematodes"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_striga",
+      "common_name": "Witchweed / Striga parasitism",
+      "candidate_agent": "Striga hermonthica and related Striga spp.",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Witchweed"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    },
+    {
+      "disease_id": "maize_myctoxin_storage_mould_complex",
+      "common_name": "Storage moulds and mycotoxicosis risk",
+      "candidate_agent": "Multiple fungi and mycotoxins; not a single disease",
+      "aps_first_pass_status": "possible_name_or_concept_overlap_requires_manual_resolution",
+      "possible_aps_matches": [
+        "Storage molds"
+      ],
+      "next_action": "Resolve synonym/complex overlap; do not create a separate record yet."
+    }
+  ],
+  "current_31_review": [
+    {
+      "disease_id": "maize_gray_leaf_spot",
+      "name": "Gray leaf spot",
+      "current_record_status": "existing_seed_incomplete",
+      "nigeria_evidence_summary": "Nigeria relevance requires crop-health expert confirmation; source cited for African/Nigerian maize diagnostic context does not establish state-level prevalence",
+      "aps_match": "Gray leaf spot"
+    },
+    {
+      "disease_id": "maize_streak_disease",
+      "name": "Maize streak disease",
+      "current_record_status": "inventory_only",
+      "nigeria_evidence_summary": "reported in Nigerian national agricultural knowledge resources; state-level distribution not curated",
+      "aps_match": "Maize bushy stunt"
+    },
+    {
+      "disease_id": "maize_rust",
+      "name": "Maize rust",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "listed in NAERLS maize disease resources; current distribution and species composition not curated",
+      "aps_match": "Maize bushy stunt"
+    },
+    {
+      "disease_id": "maize_northern_leaf_blight",
+      "name": "Northern leaf blight",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "research-confirmed in sampled locations: Ikenne, Ile-Ife and Zaria (2018/2019 and 2019/2020 collections); not current national prevalence",
+      "aps_match": "Northern corn leaf blight"
+    },
+    {
+      "disease_id": "maize_common_smut",
+      "name": "Common smut",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "NAERLS has a coarse maize smut listing but does not resolve U. maydis; species-confirmed Nigerian maize occurrence and current prevalence are not established by the cited sources",
+      "aps_match": "Common smut"
+    },
+    {
+      "disease_id": "maize_head_smut",
+      "name": "Head smut",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigerian S. reilianum evidence cited here is from sorghum; maize infection in Nigeria is not established. Retain as diagnostic watch item pending maize-specific confirmation",
+      "aps_match": "Head smut"
+    },
+    {
+      "disease_id": "maize_southern_leaf_blight",
+      "name": "Southern corn leaf blight",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "reported in a Nigerian 2017–2018 rainy-season field trial on 14 maize genotypes; this is historical, study-bounded evidence and not current national prevalence or state-wide distribution",
+      "aps_match": "Southern corn leaf blight"
+    },
+    {
+      "disease_id": "maize_physoderma_brown_spot",
+      "name": "Physoderma brown spot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific maize occurrence not established by sources reviewed; retain as a watchlist/diagnostic differential, not confirmed endemic occurrence.",
+      "aps_match": "Physoderma brown spot"
+    },
+    {
+      "disease_id": "maize_northern_corn_leaf_spot",
+      "name": "Northern corn leaf spot",
+      "current_record_status": "catalogue_only_research_required",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established in this inventory",
+      "aps_match": "Northern corn leaf blight"
+    },
+    {
+      "disease_id": "maize_eyespot",
+      "name": "Eyespot",
+      "current_record_status": "catalogue_only_research_required",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established in this inventory",
+      "aps_match": "Eyespot"
+    },
+    {
+      "disease_id": "maize_anthracnose",
+      "name": "Anthracnose leaf blight and stalk rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence and current importance of maize anthracnose stalk rot not established by sources reviewed; local field confirmation required.",
+      "aps_match": "Anthracnose leaf blight"
+    },
+    {
+      "disease_id": "maize_banded_leaf_and_sheath_blight",
+      "name": "Banded leaf and sheath blight",
+      "current_record_status": "catalogue_only_research_required",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established in this inventory",
+      "aps_match": "Rhizoctonia banded leaf and sheath blight"
+    },
+    {
+      "disease_id": "maize_downy_mildew",
+      "name": "Maize downy mildew complex",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "historically reported on maize in Nigeria; current state distribution and prevalence require surveillance",
+      "aps_match": "Maize bushy stunt"
+    },
+    {
+      "disease_id": "maize_fusarium_stalk_rot",
+      "name": "Fusarium stalk and root rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific species and field distribution not established by sources reviewed; retain as a diagnostic differential/watchlist item, not confirmed national occurrence.",
+      "aps_match": "Fusarium root rot"
+    },
+    {
+      "disease_id": "maize_gibberella_stalk_rot",
+      "name": "Gibberella stalk rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific maize occurrence was not established by the sources reviewed; retain as a differential/watchlist item until Nigerian maize isolates are documented.",
+      "aps_match": "Gibberella stalk rot"
+    },
+    {
+      "disease_id": "maize_stenocarpella_ear_rot",
+      "name": "Stenocarpella (Diplodia) ear rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established by the sources reviewed; retain as a differential/watchlist item, not a confirmed Nigerian disease claim.",
+      "aps_match": "Diplodia (Stenocarpella) leaf streak"
+    },
+    {
+      "disease_id": "maize_fusarium_ear_rot",
+      "name": "Fusarium ear rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "documented in historical or bounded Nigerian research; current national prevalence is not established",
+      "aps_match": "Fusarium root rot"
+    },
+    {
+      "disease_id": "maize_aspergillus_ear_rot",
+      "name": "Aspergillus ear rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "documented in historical or bounded Nigerian research; current national prevalence is not established",
+      "aps_match": "Aspergillus ear rot"
+    },
+    {
+      "disease_id": "maize_charcoal_rot",
+      "name": "Charcoal rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific maize occurrence and field distribution not established by sources reviewed; retain as a diagnostic watchlist item.",
+      "aps_match": "Charcoal rot"
+    },
+    {
+      "disease_id": "maize_late_wilt",
+      "name": "Late wilt",
+      "current_record_status": "catalogue_only_research_required",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established in this inventory; retain as global differential/watch item",
+      "aps_match": "Chocolate spot"
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_streak",
+      "name": "Bacterial leaf streak",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established by sources reviewed",
+      "aps_match": "Stewart’s bacterial wilt"
+    },
+    {
+      "disease_id": "maize_bacterial_stalk_rot",
+      "name": "Bacterial stalk rot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "NAERLS 2020 reports a broad bacterial stalk-rot category; no named causal organism confirmed in that survey",
+      "aps_match": "Stewart’s bacterial wilt"
+    },
+    {
+      "disease_id": "maize_maize_lethal_necrosis",
+      "name": "Maize lethal necrosis complex",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Not established in Nigeria by sources reviewed; African reports from other countries do not establish Nigerian presence",
+      "aps_match": "Maize bushy stunt"
+    },
+    {
+      "disease_id": "maize_maize_dwarf_mosaic",
+      "name": "Maize dwarf mosaic",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigerian MDMV occurrence not established; historical maize mottle/chlorotic stunt virus reports must not be conflated with MDMV",
+      "aps_match": "Maize bushy stunt"
+    },
+    {
+      "disease_id": "maize_corn_stunt",
+      "name": "Corn stunt",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Named corn-stunt agents and vectors not established in Nigeria by sources reviewed",
+      "aps_match": "Corn stunt"
+    },
+    {
+      "disease_id": "maize_seedling_damping_off",
+      "name": "Seed rot and seedling damping-off complex",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigerian causal species and incidence not established by sources reviewed",
+      "aps_match": "Seed rots and seedling blights"
+    },
+    {
+      "disease_id": "maize_root_knot_nematode",
+      "name": "Root-knot nematode damage",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigerian maize species/distribution not established by sources reviewed",
+      "aps_match": "Root-knot nematodes"
+    },
+    {
+      "disease_id": "maize_cyst_nematode",
+      "name": "Corn cyst nematode",
+      "current_record_status": "catalogue_only_research_required",
+      "nigeria_evidence_summary": "Nigeria-specific occurrence not established in this inventory",
+      "aps_match": "Corn stunt"
+    },
+    {
+      "disease_id": "maize_curvularia_leaf_spot",
+      "name": "Curvularia leaf spot",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "historically reported in south-western Nigeria in a 1969 pathogenicity study; later Nigerian field assessment scored Curvularia leaf spot, but current species composition and prevalence are unknown",
+      "aps_match": "manual mapping required"
+    },
+    {
+      "disease_id": "maize_root_lesion_nematode",
+      "name": "Root lesion nematode damage",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "A 2024 review reports Pratylenchus spp. associated with Nigerian maize; primary studies and current distribution require verification",
+      "aps_match": "Pythium root rot"
+    },
+    {
+      "disease_id": "maize_abiotic_lookalikes",
+      "name": "Abiotic and nutritional disorders that mimic maize disease",
+      "current_record_status": "record_created_draft_source_checked",
+      "nigeria_evidence_summary": "Nigeria-facing NAERLS nutrient symptom reference available; diagnosis requires soil/tissue tests",
+      "aps_match": "manual mapping required"
+    }
+  ],
+  "key_findings": [
+    "The APS Compendium's contents substantiate that the current 31-entry inventory is not comprehensive: major named bacterial, mollicute, downy mildew, fungal root/foliar/ear/stalk, viral, nematode and parasitic-plant categories remain to be crosswalked.",
+    "Several proposed gap candidates are already included in broader existing GAIA records or appear to be synonyms/overlapping syndromes; these must not become duplicate diagnostic classes.",
+    "Striga (witchweed) is explicitly listed as a maize health problem in APSnet and is a high-priority African agronomic gap, but it is a parasitic plant rather than a microbial pathogen.",
+    "The catalogue needs separate records for mycotoxin hazards only when framed as food/feed safety and lab testing, not image-based disease diagnosis.",
+    "Global reference inclusion is not evidence of African or Nigerian occurrence."
+  ],
+  "nigeria_evidence_policy": [
+    "For each record, label global distribution, Africa distribution, West Africa distribution and Nigeria occurrence separately.",
+    "Nigeria status must cite Nigerian primary studies, official surveillance or credible diagnostic records with crop host and location clearly specified.",
+    "Do not infer maize host status from sorghum, millet or other cereal records.",
+    "Use statuses: confirmed_in_nigeria_primary_evidence; reported_in_nigeria_historical; reported_in_africa_not_nigeria_confirmed; surveillance_watchlist; not_assessed; evidence_conflicting.",
+    "Do not state nationwide prevalence from a small number of sampled sites."
+  ],
+  "taxonomy_policy": [
+    "Store accepted name, authority, synonyms, historical names, taxonomic database/source and date checked.",
+    "Preserve species-complex uncertainty; do not assign species from symptoms alone.",
+    "Do not split disease complexes into multiple records without evidence of distinct diagnostic/epidemiological entities.",
+    "Flag old APS index taxonomy (2017) and older CIMMYT/seed references for modern reconciliation."
+  ],
+  "next_research_actions": [
+    "Resolve each possible overlap and synonym in the 57-candidate list against APS and CIMMYT references.",
+    "Review primary papers and current taxonomic authorities for each candidate that remains distinct.",
+    "Build a global-to-Africa-to-Nigeria distribution evidence table with publication date, study location, crop host and diagnostic method.",
+    "Prioritise Striga, downy mildew species complexes, maize bushy stunt, bacterial diseases, virus diseases and root/ear/stalk disease gaps.",
+    "Only create individual DiseaseID records after identity, host status and distinctness are substantiated."
+  ],
+  "governance": {
+    "review_status": "first_pass_source_crosswalk_complete_primary_source_verification_pending",
+    "expert_reviewer": null,
+    "approved_at": null
+  }
+}
