@@ -1,0 +1,1039 @@
+{
+  "catalogue_id": "gaia_global_maize_disease_catalogue",
+  "title": "GAIA DiseaseID — Global Maize Disease Catalogue and Gap Analysis",
+  "version": "0.1.0",
+  "created_on": "2026-12-30",
+  "status": "research_baseline_not_exhaustive_not_expert_approved",
+  "crop": {
+    "common_name": "Maize",
+    "scientific_name": "Zea mays L."
+  },
+  "purpose": "Establish a systematic global reference baseline and map the current 31 maize entries in NDKP-01 against additional candidate diseases, disease complexes, nematode damage, parasitic plants and post-harvest disorders.",
+  "scope_rules": [
+    "This is a systematic starting catalogue, not a claim that every maize disease worldwide has been enumerated.",
+    "Global catalogue inclusion does not establish occurrence in Africa or Nigeria.",
+    "Candidate names from older references may be synonyms, obsolete taxa, overlapping syndromes or uncertain maize host records; resolve before creating separate disease records.",
+    "Do not split a disease complex into pathogen-specific diagnostic classes without taxonomic and host evidence.",
+    "Mycotoxicosis and storage mould risks are not interchangeable with field disease diagnosis; toxin concentration requires laboratory testing.",
+    "Image-based diagnosis is triage only; pathogen identity requires suitable confirmatory methods.",
+    "Do not issue pesticide or chemical recommendations without current local registration, label and efficacy verification."
+  ],
+  "reference_baselines": [
+    {
+      "source_id": "apsnet_compendium_corn_diseases_4e",
+      "title": "Compendium of Corn Diseases, Fourth Edition",
+      "publisher": "APS Press / American Phytopathological Society",
+      "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+      "scope": "Nearly 90 field and storage diseases/disorders; bacteria, mollicutes, fungi/oomycetes, viruses, nematodes and abiotic disorders."
+    },
+    {
+      "source_id": "apsnet_diseases_of_corn",
+      "title": "Diseases of Corn (syn. Maize)",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+      "scope": "Taxonomic/common-name index for bacterial, mollicute, nematode, parasitic-plant and viral disease entries."
+    },
+    {
+      "source_id": "cimmyt_maize_diseases_2004",
+      "title": "Maize diseases: a guide for field identification, 4th edition",
+      "publisher": "CIMMYT",
+      "url": "https://knowledgecenter.cimmyt.org/bib/45276",
+      "scope": "Field identification guide covering more than 50 fungal, bacterial, viral and mollicute diseases."
+    },
+    {
+      "source_id": "ips_compendium_maize_diseases_2023",
+      "title": "Compendium of Maize Diseases",
+      "publisher": "Indian Phytopathological Society",
+      "url": "https://www.ipsdis.org/index.php?book_id=30&route=publications%2Fbooks%2Fviewbook",
+      "scope": "2023 compendium reports 112 diseases worldwide and 35 reported in India; use as an additional cross-check, not as a deduplicated count."
+    },
+    {
+      "source_id": "apsnet_maize_seed_diseases",
+      "title": "Maize Diseases: A Reference Source for Seed Technologists",
+      "publisher": "APS Press / American Phytopathological Society",
+      "url": "https://my.apsnet.org/APSStore/APSStore/Product-Detail.aspx?WebsiteKey=2661527a-8d44-496c-a730-8cfeb6239be7&iProductCode=4090X",
+      "scope": "Seedborne, seed-transmitted and non-seedborne fungal, bacterial, spiroplasma and viral diseases."
+    }
+  ],
+  "current_31_entry_crosswalk": [
+    {
+      "disease_id": "maize_gray_leaf_spot",
+      "common_name": "Gray leaf spot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria relevance requires crop-health expert confirmation; source cited for African/Nigerian maize diagnostic context does not establish state-level prevalence",
+      "record_status": "existing_seed_incomplete",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_streak_disease",
+      "common_name": "Maize streak disease",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "reported in Nigerian national agricultural knowledge resources; state-level distribution not curated",
+      "record_status": "inventory_only",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_rust",
+      "common_name": "Maize rust",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "listed in NAERLS maize disease resources; current distribution and species composition not curated",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_northern_leaf_blight",
+      "common_name": "Northern leaf blight",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "research-confirmed in sampled locations: Ikenne, Ile-Ife and Zaria (2018/2019 and 2019/2020 collections); not current national prevalence",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_common_smut",
+      "common_name": "Common smut",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "NAERLS has a coarse maize smut listing but does not resolve U. maydis; species-confirmed Nigerian maize occurrence and current prevalence are not established by the cited sources",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_head_smut",
+      "common_name": "Head smut",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigerian S. reilianum evidence cited here is from sorghum; maize infection in Nigeria is not established. Retain as diagnostic watch item pending maize-specific confirmation",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_southern_leaf_blight",
+      "common_name": "Southern corn leaf blight",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "reported in a Nigerian 2017–2018 rainy-season field trial on 14 maize genotypes; this is historical, study-bounded evidence and not current national prevalence or state-wide distribution",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_physoderma_brown_spot",
+      "common_name": "Physoderma brown spot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific maize occurrence not established by sources reviewed; retain as a watchlist/diagnostic differential, not confirmed endemic occurrence.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_northern_corn_leaf_spot",
+      "common_name": "Northern corn leaf spot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "record_status": "catalogue_only_research_required",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_eyespot",
+      "common_name": "Eyespot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "record_status": "catalogue_only_research_required",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_anthracnose",
+      "common_name": "Anthracnose leaf blight and stalk rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence and current importance of maize anthracnose stalk rot not established by sources reviewed; local field confirmation required.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_banded_leaf_and_sheath_blight",
+      "common_name": "Banded leaf and sheath blight",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "record_status": "catalogue_only_research_required",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_downy_mildew",
+      "common_name": "Maize downy mildew complex",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "historically reported on maize in Nigeria; current state distribution and prevalence require surveillance",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_fusarium_stalk_rot",
+      "common_name": "Fusarium stalk and root rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific species and field distribution not established by sources reviewed; retain as a diagnostic differential/watchlist item, not confirmed national occurrence.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_gibberella_stalk_rot",
+      "common_name": "Gibberella stalk rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific maize occurrence was not established by the sources reviewed; retain as a differential/watchlist item until Nigerian maize isolates are documented.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium_watchlist"
+    },
+    {
+      "disease_id": "maize_stenocarpella_ear_rot",
+      "common_name": "Stenocarpella (Diplodia) ear rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established by the sources reviewed; retain as a differential/watchlist item, not a confirmed Nigerian disease claim.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium_watchlist"
+    },
+    {
+      "disease_id": "maize_fusarium_ear_rot",
+      "common_name": "Fusarium ear rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "documented in historical or bounded Nigerian research; current national prevalence is not established",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_aspergillus_ear_rot",
+      "common_name": "Aspergillus ear rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "documented in historical or bounded Nigerian research; current national prevalence is not established",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_charcoal_rot",
+      "common_name": "Charcoal rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific maize occurrence and field distribution not established by sources reviewed; retain as a diagnostic watchlist item.",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_late_wilt",
+      "common_name": "Late wilt",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory; retain as global differential/watch item",
+      "record_status": "catalogue_only_research_required",
+      "priority": "watchlist"
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_streak",
+      "common_name": "Bacterial leaf streak",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established by sources reviewed",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "watchlist"
+    },
+    {
+      "disease_id": "maize_bacterial_stalk_rot",
+      "common_name": "Bacterial stalk rot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "NAERLS 2020 reports a broad bacterial stalk-rot category; no named causal organism confirmed in that survey",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_maize_lethal_necrosis",
+      "common_name": "Maize lethal necrosis complex",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Not established in Nigeria by sources reviewed; African reports from other countries do not establish Nigerian presence",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "watchlist_high_consequence"
+    },
+    {
+      "disease_id": "maize_maize_dwarf_mosaic",
+      "common_name": "Maize dwarf mosaic",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigerian MDMV occurrence not established; historical maize mottle/chlorotic stunt virus reports must not be conflated with MDMV",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "watchlist"
+    },
+    {
+      "disease_id": "maize_corn_stunt",
+      "common_name": "Corn stunt",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Named corn-stunt agents and vectors not established in Nigeria by sources reviewed",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "watchlist"
+    },
+    {
+      "disease_id": "maize_seedling_damping_off",
+      "common_name": "Seed rot and seedling damping-off complex",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigerian causal species and incidence not established by sources reviewed",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_root_knot_nematode",
+      "common_name": "Root-knot nematode damage",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigerian maize species/distribution not established by sources reviewed",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_cyst_nematode",
+      "common_name": "Corn cyst nematode",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "record_status": "catalogue_only_research_required",
+      "priority": "watchlist"
+    },
+    {
+      "disease_id": "maize_curvularia_leaf_spot",
+      "common_name": "Curvularia leaf spot",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "historically reported in south-western Nigeria in a 1969 pathogenicity study; later Nigerian field assessment scored Curvularia leaf spot, but current species composition and prevalence are unknown",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    },
+    {
+      "disease_id": "maize_root_lesion_nematode",
+      "common_name": "Root lesion nematode damage",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "A 2024 review reports Pratylenchus spp. associated with Nigerian maize; primary studies and current distribution require verification",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "medium"
+    },
+    {
+      "disease_id": "maize_abiotic_lookalikes",
+      "common_name": "Abiotic and nutritional disorders that mimic maize disease",
+      "category": "existing_nigeria_programme_entry",
+      "global_catalogue_status": "mapped_existing_entry",
+      "nigeria_status": "Nigeria-facing NAERLS nutrient symptom reference available; diagnosis requires soil/tissue tests",
+      "record_status": "record_created_draft_source_checked",
+      "priority": "high"
+    }
+  ],
+  "additional_candidate_gaps": [
+    {
+      "disease_id": "maize_stewarts_wilt",
+      "category": "bacterial",
+      "common_name": "Stewart's bacterial wilt",
+      "candidate_causal_agent": "Pantoea stewartii subsp. stewartii",
+      "phenotype_or_scope": "bacterial vascular wilt; mainly North American reference disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_goss_wilt",
+      "category": "bacterial",
+      "common_name": "Goss's bacterial wilt and blight",
+      "candidate_causal_agent": "Clavibacter nebraskensis",
+      "phenotype_or_scope": "bacterial leaf blight and systemic wilt",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_holcus_spot",
+      "category": "bacterial",
+      "common_name": "Holcus spot",
+      "candidate_causal_agent": "Pseudomonas syringae pv. syringae",
+      "phenotype_or_scope": "bacterial leaf spot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_blight",
+      "category": "bacterial",
+      "common_name": "Bacterial leaf blight",
+      "candidate_causal_agent": "Pseudomonas/Acidovorax-associated historical taxonomy; reconcile",
+      "phenotype_or_scope": "bacterial leaf blight; taxonomy needs reconciliation",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_bacterial_stripe_leaf_spot",
+      "category": "bacterial",
+      "common_name": "Bacterial stripe and leaf spot",
+      "candidate_causal_agent": "Pseudomonas andropogonis (synonym Burkholderia andropogonis)",
+      "phenotype_or_scope": "bacterial stripe/leaf spot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_chocolate_spot",
+      "category": "bacterial",
+      "common_name": "Chocolate spot",
+      "candidate_causal_agent": "Pseudomonas syringae pathovar reported in older compendia",
+      "phenotype_or_scope": "bacterial leaf spot; validate host/pathovar naming",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_bushy_stunt",
+      "category": "mollicute",
+      "common_name": "Maize bushy stunt",
+      "candidate_causal_agent": "Maize bushy stunt phytoplasma",
+      "phenotype_or_scope": "phytoplasma-associated stunting",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_redness",
+      "category": "mollicute",
+      "common_name": "Maize redness",
+      "candidate_causal_agent": "‘Candidatus Phytoplasma solani’ group in APSnet list",
+      "phenotype_or_scope": "phytoplasma-associated reddening",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_pythium_root_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Pythium root rot / feeder-root necrosis",
+      "candidate_causal_agent": "Pythium spp.",
+      "phenotype_or_scope": "root rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rhizoctonia_crown_root_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Rhizoctonia crown and brace-root rot",
+      "candidate_causal_agent": "Rhizoctonia solani species complex",
+      "phenotype_or_scope": "crown/brace-root rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_red_root_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Red root rot",
+      "candidate_causal_agent": "Causal complex varies by reference; requires taxonomic review",
+      "phenotype_or_scope": "root rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rostratum_leaf_spot",
+      "category": "fungal_oomycete",
+      "common_name": "Rostratum leaf spot",
+      "candidate_causal_agent": "Bipolaris rostrata (historical naming; verify)",
+      "phenotype_or_scope": "foliar leaf spot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_diplodia_leaf_streak",
+      "category": "fungal_oomycete",
+      "common_name": "Diplodia / Stenocarpella leaf streak",
+      "candidate_causal_agent": "Stenocarpella spp.",
+      "phenotype_or_scope": "foliar/stalk-associated disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_sorghum_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Sorghum downy mildew on maize",
+      "candidate_causal_agent": "Peronosclerospora sorghi",
+      "phenotype_or_scope": "downy mildew; distinct host/pathogen record",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_java_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Java downy mildew",
+      "candidate_causal_agent": "Peronosclerospora maydis",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_philippine_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Philippine downy mildew",
+      "candidate_causal_agent": "Peronosclerospora philippinensis",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_sugarcane_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Sugarcane downy mildew on maize",
+      "candidate_causal_agent": "Peronosclerospora sacchari",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rajasthan_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Rajasthan downy mildew",
+      "candidate_causal_agent": "Sclerophthora rayssiae var. zeae (taxonomic verification required)",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_spontaneum_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Spontaneum downy mildew",
+      "candidate_causal_agent": "Sclerophthora macrospora / historical complex; verify",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_leaf_splitting_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Leaf-splitting downy mildew",
+      "candidate_causal_agent": "Peronosclerospora spp.; verify regional taxonomy",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_graminicola_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Graminicola downy mildew",
+      "candidate_causal_agent": "Sclerospora graminicola (host association needs verification)",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_crazy_top",
+      "category": "fungal_oomycete",
+      "common_name": "Crazy top",
+      "candidate_causal_agent": "Sclerophthora macrospora",
+      "phenotype_or_scope": "systemic downy-mildew-like disorder",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_brown_stripe_downy_mildew",
+      "category": "fungal_oomycete",
+      "common_name": "Brown stripe downy mildew",
+      "candidate_causal_agent": "Peronosclerospora spp.; verify",
+      "phenotype_or_scope": "downy mildew",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_ergot",
+      "category": "fungal_oomycete",
+      "common_name": "Maize ergot",
+      "candidate_causal_agent": "Claviceps spp.",
+      "phenotype_or_scope": "floral infection / ergot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_false_smut",
+      "category": "fungal_oomycete",
+      "common_name": "False smut",
+      "candidate_causal_agent": "Ustilaginoidea / related taxa; verify maize-specific causal identity",
+      "phenotype_or_scope": "smut-like ear/tassel disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_tropical_rust",
+      "category": "fungal_oomycete",
+      "common_name": "Tropical rust",
+      "candidate_causal_agent": "Physopella zeae",
+      "phenotype_or_scope": "rust; distinct from common/southern rust",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_pythium_stalk_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Pythium stalk rot",
+      "candidate_causal_agent": "Pythium spp.",
+      "phenotype_or_scope": "stalk rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_nigrospora_ear_cob_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Nigrospora ear and cob rot",
+      "candidate_causal_agent": "Nigrospora oryzae complex",
+      "phenotype_or_scope": "ear/cob rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_penicillium_ear_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Penicillium ear rot / blue-eye",
+      "candidate_causal_agent": "Penicillium spp.",
+      "phenotype_or_scope": "ear and storage mould",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_gibberella_ear_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Gibberella / red ear rot",
+      "candidate_causal_agent": "Fusarium graminearum species complex",
+      "phenotype_or_scope": "ear rot; separate from existing Fusarium ear rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rhizopus_ear_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Rhizopus ear rot",
+      "candidate_causal_agent": "Rhizopus spp.",
+      "phenotype_or_scope": "ear rot; seed/storage relevance",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_black_bundle_disease",
+      "category": "fungal_oomycete",
+      "common_name": "Black bundle disease",
+      "candidate_causal_agent": "Cephalosporium acremonium (historical name; taxonomy review)",
+      "phenotype_or_scope": "vascular/stalk disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_botryodiplodia_stalk_rot",
+      "category": "fungal_oomycete",
+      "common_name": "Botryodiplodia stalk rot",
+      "candidate_causal_agent": "Lasiodiplodia theobromae (historical Botryodiplodia name)",
+      "phenotype_or_scope": "stalk rot",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_chlorotic_dwarf",
+      "category": "virus",
+      "common_name": "Maize chlorotic dwarf",
+      "candidate_causal_agent": "Maize chlorotic dwarf virus",
+      "phenotype_or_scope": "viral chlorosis/stunting",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_mosaic",
+      "category": "virus",
+      "common_name": "Maize mosaic",
+      "candidate_causal_agent": "Maize mosaic virus",
+      "phenotype_or_scope": "viral mosaic",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rayado_fino",
+      "category": "virus",
+      "common_name": "Maize rayado fino",
+      "candidate_causal_agent": "Maize rayado fino virus",
+      "phenotype_or_scope": "viral fine-streak disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_stripe",
+      "category": "virus",
+      "common_name": "Maize stripe",
+      "candidate_causal_agent": "Maize stripe virus",
+      "phenotype_or_scope": "viral stripe disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_rough_dwarf",
+      "category": "virus",
+      "common_name": "Maize rough dwarf / fijivirus diseases",
+      "candidate_causal_agent": "Maize rough dwarf virus and related fijiviruses",
+      "phenotype_or_scope": "viral dwarfing; regional complexes",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_white_line_mosaic",
+      "category": "virus",
+      "common_name": "Maize white-line mosaic",
+      "candidate_causal_agent": "Virus identity requires source reconciliation",
+      "phenotype_or_scope": "reported virus disease name; taxonomy/host confirmation needed",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_leaf_fleck",
+      "category": "virus",
+      "common_name": "Maize leaf fleck",
+      "candidate_causal_agent": "Virus identity requires source reconciliation",
+      "phenotype_or_scope": "reported virus disease name; confirm current taxonomy",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_leaf_spot_viral",
+      "category": "virus",
+      "common_name": "Maize leaf spot (virus-associated historical entry)",
+      "candidate_causal_agent": "Unresolved",
+      "phenotype_or_scope": "legacy catalogue term; verify it is a distinct viral disease",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_wheat_streak_mosaic",
+      "category": "virus",
+      "common_name": "Wheat streak mosaic on maize",
+      "candidate_causal_agent": "Wheat streak mosaic virus",
+      "phenotype_or_scope": "host range/maize relevance varies geographically",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_high_plains_disease",
+      "category": "virus",
+      "common_name": "High Plains disease",
+      "candidate_causal_agent": "Wheat mosaic virus (WMoV; historical High Plains virus)",
+      "phenotype_or_scope": "virus/vector complex; distinct from maize streak",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_cereal_chlorotic_mottle",
+      "category": "virus",
+      "common_name": "Cereal chlorotic mottle",
+      "candidate_causal_agent": "Cereal chlorotic mottle virus",
+      "phenotype_or_scope": "regional virus record; verify maize host evidence",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_cucumber_mosaic",
+      "category": "virus",
+      "common_name": "Cucumber mosaic on maize",
+      "candidate_causal_agent": "Cucumber mosaic virus",
+      "phenotype_or_scope": "occasional host association; requires host-specific evidence",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_brome_mosaic",
+      "category": "virus",
+      "common_name": "Brome mosaic on maize",
+      "candidate_causal_agent": "Brome mosaic virus",
+      "phenotype_or_scope": "reported host association; verify disease significance",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_sting_nematode",
+      "category": "nematode",
+      "common_name": "Sting nematode damage",
+      "candidate_causal_agent": "Belonolaimus spp.",
+      "phenotype_or_scope": "root injury / patchy stunting",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_needle_nematode",
+      "category": "nematode",
+      "common_name": "Needle nematode damage",
+      "candidate_causal_agent": "Longidorus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_stubby_root_nematode",
+      "category": "nematode",
+      "common_name": "Stubby-root nematode damage",
+      "candidate_causal_agent": "Paratrichodorus / Trichodorus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_lance_nematode",
+      "category": "nematode",
+      "common_name": "Lance nematode damage",
+      "candidate_causal_agent": "Hoplolaimus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_awl_nematode",
+      "category": "nematode",
+      "common_name": "Awl nematode damage",
+      "candidate_causal_agent": "Dolichodorus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_dagger_nematode",
+      "category": "nematode",
+      "common_name": "Dagger nematode damage",
+      "candidate_causal_agent": "Xiphinema spp.",
+      "phenotype_or_scope": "root injury; some species vector plant viruses",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_ring_nematode",
+      "category": "nematode",
+      "common_name": "Ring nematode damage",
+      "candidate_causal_agent": "Criconemella / related genera",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_spiral_nematode",
+      "category": "nematode",
+      "common_name": "Spiral nematode damage",
+      "candidate_causal_agent": "Helicotylenchus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_stunt_nematode",
+      "category": "nematode",
+      "common_name": "Stunt nematode damage",
+      "candidate_causal_agent": "Tylenchorhynchus spp.",
+      "phenotype_or_scope": "root injury",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_striga",
+      "category": "parasitic_plant",
+      "common_name": "Witchweed / Striga parasitism",
+      "candidate_causal_agent": "Striga hermonthica and related Striga spp.",
+      "phenotype_or_scope": "parasitic flowering plant; high African relevance",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    },
+    {
+      "disease_id": "maize_myctoxin_storage_mould_complex",
+      "category": "abiotic_postharvest",
+      "common_name": "Storage moulds and mycotoxicosis risk",
+      "candidate_causal_agent": "Multiple fungi and mycotoxins; not a single disease",
+      "phenotype_or_scope": "post-harvest quality/safety risk; toxin tests required",
+      "global_catalogue_status": "candidate_gap_not_yet_individually_researched",
+      "nigeria_occurrence_status": "not_assessed_in_this_global_catalogue",
+      "diagnostic_readiness": "not_diagnostic_ready",
+      "notes": "Candidate derived from authoritative compendia/indexes; verify accepted taxonomy, maize host status, synonyms, distribution and primary evidence before creating a DiseaseID record."
+    }
+  ],
+  "gap_analysis": {
+    "existing_maize_entries": 31,
+    "additional_candidate_entries": 57,
+    "total_crosswalk_rows": 88,
+    "major_gaps": [
+      "Multiple named bacterial diseases are not represented as distinct entries.",
+      "Maize bushy stunt and maize redness are absent as separate mollicute/phytoplasma entries.",
+      "Downy mildew complex needs a species/pathovar-level regional crosswalk; several globally named downy mildews remain candidates.",
+      "Additional foliar, root, stalk, ear and storage fungi/oomycetes are missing or only covered by broad complexes.",
+      "Several viral diseases in global reference lists are not represented as dedicated entries.",
+      "Nematode coverage is incomplete beyond root-knot, root-lesion and cyst nematodes.",
+      "Striga parasitism is a major African maize health gap and should be represented separately from microbial disease.",
+      "Storage mould/mycotoxin risk needs a dedicated post-harvest safety knowledge module, separate from visual disease labels."
+    ],
+    "prioritisation": [
+      {
+        "rank": 1,
+        "workstream": "Africa-relevant and Nigerian surveillance gaps",
+        "items": [
+          "Striga hermonthica",
+          "Sorghum downy mildew on maize",
+          "maize bushy stunt",
+          "additional Nigerian virus surveillance",
+          "locally evidenced bacterial and ear/stalk rots"
+        ]
+      },
+      {
+        "rank": 2,
+        "workstream": "Global diagnostic coverage",
+        "items": [
+          "Bacterial disease catalogue",
+          "Mollicute/phytoplasma diseases",
+          "named viral diseases",
+          "fungal/oomycete root, stalk, ear and foliar diseases"
+        ]
+      },
+      {
+        "rank": 3,
+        "workstream": "Root and post-harvest coverage",
+        "items": [
+          "Additional plant-parasitic nematodes",
+          "storage moulds",
+          "mycotoxin hazards with laboratory-only confirmation"
+        ]
+      },
+      {
+        "rank": 4,
+        "workstream": "Taxonomy and evidence quality",
+        "items": [
+          "Synonym reconciliation",
+          "host-record verification",
+          "primary-source review",
+          "regional distribution mapping",
+          "expert adjudication"
+        ]
+      }
+    ],
+    "next_gates": [
+      "Deduplicate common names, synonyms and causal agents across APSnet, CIMMYT, APS Compendium and regional references.",
+      "For every candidate, retrieve primary research or authoritative diagnostic references and verify maize host status.",
+      "Record geography separately as global, Africa, West Africa and Nigeria, with evidence date and confidence.",
+      "Only then promote candidates into individual DiseaseID knowledge records.",
+      "Obtain independent maize pathologist review before marking any record expert-approved or diagnostic-ready."
+    ]
+  },
+  "governance": {
+    "record_status": "draft",
+    "review_status": "bibliography_seeded_gap_analysis_pending_primary_source_review",
+    "reviewer": null,
+    "approved_at": null
+  }
+}
