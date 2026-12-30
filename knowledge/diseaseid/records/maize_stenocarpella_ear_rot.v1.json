@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_stenocarpella_ear_rot",
+  "canonical_name": {
+    "common_name": "Stenocarpella (Diplodia) ear rot",
+    "scientific_name": "Stenocarpella maydis",
+    "scientific_name_status": "provisional",
+    "synonyms": [
+      "Stenocarpella (Diplodia) ear rot of maize"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Stenocarpella maydis (synonyms in older literature include Diplodia maydis and Diplodia zeae)",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Do not infer species-complex member or pathogen identity from symptoms or images."
+    }
+  ],
+  "affected_organs": [
+    "ear",
+    "ear_husk",
+    "ear_kernels"
+  ],
+  "growth_stages": [
+    "vegetative growth",
+    "tasselling",
+    "silking",
+    "grain filling",
+    "physiological maturity",
+    "harvest"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "white_base_to_tip_mycelium",
+      "description": "Dense white fungal growth commonly begins near the ear base and may progress upward between kernels; severe ears may become extensively covered.",
+      "organ": "ear_kernels",
+      "specificity": "supportive",
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "symptom_id": "bleached_tightly_adhering_husks",
+      "description": "Husks may become bleached or straw-coloured and adhere tightly to the ear due to fungal growth between husks and kernels.",
+      "organ": "ear_husk",
+      "specificity": "supportive",
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "symptom_id": "black_pycnidia",
+      "description": "Small dark, embedded or raised pycnidia may be visible on husks, floral bracts or kernels; confirm structures microscopically because dark specks alone are not diagnostic.",
+      "organ": "ear_husk",
+      "specificity": "supportive",
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "symptom_id": "lightweight_upright_ear",
+      "description": "Severely affected ears may be lightweight and remain upright, but plant architecture and maturity also influence ear position.",
+      "organ": "ear",
+      "specificity": "non_specific",
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "symptom_id": "late_internal_kernel_mould",
+      "description": "Late infections may have limited external signs while white mould is present between kernels after husks are removed.",
+      "organ": "ear_kernels",
+      "specificity": "non_specific",
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Fusarium ear rot (Fusarium verticillioides and related species)",
+      "condition_type": "other_disease_or_disorder",
+      "distinguishing_evidence": [
+        "Fusarium may show white to salmon-pink growth and starburst/pericarp streaking; appearance overlaps and mixed infection can occur."
+      ],
+      "tests": [
+        "Mycology and validated molecular identification; test fumonisins in representative grain lots."
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "condition": "Gibberella ear rot (Fusarium graminearum species complex)",
+      "condition_type": "other_disease_or_disorder",
+      "distinguishing_evidence": [
+        "Often pink/red mould, commonly starting near ear tip; visual distinction from other ear rots is imperfect."
+      ],
+      "tests": [
+        "Mycology and molecular species-complex identification; test DON and zearalenone where indicated."
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "condition": "Aspergillus ear rot (Aspergillus section Flavi)",
+      "condition_type": "other_disease_or_disorder",
+      "distinguishing_evidence": [
+        "May show yellow-green/olive powdery mould, but colour alone cannot identify fungus or aflatoxin concentration."
+      ],
+      "tests": [
+        "Mycology plus representative grain-lot aflatoxin analysis."
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "condition": "Stenocarpella macrospora-associated ear rot",
+      "condition_type": "other_disease_or_disorder",
+      "distinguishing_evidence": [
+        "Similar symptoms can occur; symptomatology alone cannot distinguish S. maydis from S. macrospora."
+      ],
+      "tests": [
+        "Validated molecular identification and mycological examination."
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "condition": "Penicillium and other storage moulds",
+      "condition_type": "other_disease_or_disorder",
+      "distinguishing_evidence": [
+        "Blue-green or other powdery growth may develop after harvest under wet storage conditions."
+      ],
+      "tests": [
+        "Storage history, mycology and relevant mycotoxin analysis."
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Stenocarpella maydis is a maize-associated fungus also called Diplodia maydis in older literature. It can cause seedling blight, stalk rot and white ear rot. In ear rot, infection often starts at the ear base; white mycelium can spread between kernels and husks, with pycnidia on husks or kernels. The pathogen cannot be identified reliably from symptoms alone because S. macrospora and other pathogens can produce similar signs. No Nigeria-specific occurrence or current distribution is established in the sources used for this draft.",
+    "transmission": [
+      "Disease cycle and inoculum sources must be confirmed for the local pathogen population before encoding operational recommendations.",
+      "Do not infer seed transmission, residue survival or vector involvement from generic fungal disease assumptions."
+    ],
+    "environmental_conditions": "No Nigeria-validated weather threshold or forecasting model is included.",
+    "nigeria_evidence": "Nigeria-specific occurrence not established by the sources reviewed; retain as a differential/watchlist item, not a confirmed Nigerian disease claim.",
+    "risk_factors": [
+      "Susceptible genotype and pathogen presence",
+      "Crop stress and environmental conditions described in external references; local risk quantification unavailable",
+      "Infected crop residue may be relevant but local importance is unquantified"
+    ],
+    "unknowns": [
+      "Current Nigerian maize occurrence and state distribution",
+      "Species/lineage composition of any Nigerian isolates",
+      "Nigeria-validated severity scale, yield-loss function and action threshold",
+      "Expert-labelled Nigerian image dataset and diagnostic performance"
+    ],
+    "uncertainty": [
+      "Symptoms overlap with other stalk/ear rots and abiotic injury.",
+      "Global extension descriptions are not Nigerian field validation.",
+      "Selected photos cannot establish incidence, severity or prevalence."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "RGB images may support a symptom-pattern candidate but cannot confirm fungal species or species-complex identity.",
+      "Similar symptoms occur in multiple stalk or ear rot pathogens; do not force a single label when evidence is ambiguous.",
+      "Do not estimate field incidence, severity, yield loss or grain safety from selected photographs."
+    ],
+    "field_methods": [
+      "Capture whole plant and canopy context plus close-ups of affected tissues with a scale; record crop stage and symptom distribution.",
+      "For stalk cases, split lower internodes longitudinally and photograph internal pith, vascular tissue and external fruiting structures.",
+      "For ear cases, photograph whole ear, husks, ear base, kernels and visible fungal structures from multiple sides.",
+      "Record field location with consent, cultivar if known, planting date, crop stress, rotation, residue history, lodging and harvest/storage history.",
+      "Sample multiple plants/ears under a documented sampling design; preserve healthy comparators, denominator and chain of custody."
+    ],
+    "laboratory_methods": [
+      "Examine fungal structures microscopically; distinguish pycnidia, perithecia and acervuli using qualified mycological expertise.",
+      "Culture representative lesion tissue and document colony and reproductive morphology; culture appearance alone is not definitive.",
+      "Use validated PCR/sequencing with authenticated reference material to distinguish F. graminearum species-complex members, Stenocarpella, Colletotrichum and Macrophomina as relevant.",
+      "For ear-rot cases where food/feed risk is relevant, use representative grain sampling and validated mycotoxin analysis appropriate to the suspected pathogen; visual symptoms do not quantify toxins.",
+      "Report taxonomic resolution, assay validation, controls and uncertainty."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "integrated_field_management",
+      "recommendation": "Scout ears from grain development through harvest, peel back husks on a representative sample, and document ear-level incidence using a defined sampling plan. Use locally validated resistant hybrids if evidence exists, rotate away from maize where appropriate, manage infected residue without blanket burning advice, harvest and dry promptly, and maintain clean dry storage. Do not infer food/feed safety from visual appearance; conduct representative grain testing where risk warrants. No chemical recommendation.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "stenocarpella_efsa_2022",
+        "stenocarpella_eppo",
+        "stenocarpella_uky",
+        "stenocarpella_ontario"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "stenocarpella_efsa_2022",
+      "title": "Pest categorisation of Stenocarpella maydis",
+      "publisher": "EFSA Journal",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/full/10.2903/j.efsa.2022.7626",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Authoritative taxonomy, biology, symptomatology and identification review; global evidence, not Nigerian prevalence."
+    },
+    {
+      "source_id": "stenocarpella_eppo",
+      "title": "EPPO Global Database: Stenocarpella maydis",
+      "publisher": "EPPO",
+      "url": "https://gd.eppo.int/taxon/DIPDMA/datasheet",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Preferred name, synonyms and host range; global taxonomic resource."
+    },
+    {
+      "source_id": "stenocarpella_uky",
+      "title": "Stenocarpella (Diplodia) Ear Rot",
+      "publisher": "University of Kentucky IPM",
+      "url": "https://ipm.mgcafe.uky.edu/content/stenocarpella-diplodia-ear-rot",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Ear symptom pattern, pycnidia, field scouting and management; non-Nigerian extension guidance."
+    },
+    {
+      "source_id": "stenocarpella_ontario",
+      "title": "Identifying corn moulds",
+      "publisher": "Ontario Ministry of Agriculture",
+      "url": "https://www.ontario.ca/page/identifying-corn-moulds",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Comparative ear mould clues; non-Nigerian extension guidance."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Draft watchlist record; Nigerian maize occurrence is not established by cited sources.",
+      "Independent Nigerian plant pathologist and mycologist review is required.",
+      "No Nigeria-validated severity scale, yield-loss function, field threshold or labelled image dataset is included.",
+      "No chemical recommendation is provided; future product advice requires current Nigerian registration, label and efficacy verification.",
+      "Images cannot establish pathogen identity, incidence, prevalence or mycotoxin concentration."
+    ]
+  }
+}
