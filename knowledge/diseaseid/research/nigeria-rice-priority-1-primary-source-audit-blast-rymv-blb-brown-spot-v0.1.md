@@ -221,3 +221,49 @@ The NAERLS Extension Bulletin No. 230, revised September 2014, is a synthesis/ex
 4. Obtain the 2005 Sere et al. primary article; separate country-specific incidence and yield-loss denominators.
 5. Obtain Aluko 1975 original article and Maji & Imolehin 2003 full text; abstract/AGRIS summaries remain secondary access points.
 6. Verify all DOI metadata and publication-year discrepancies against journal issue records.
+
+
+## 11. Priority 1B — primary-source table and denominator audit (2026-12-30)
+
+### 11.1 Sere et al. (2005) — decisive geographic correction for BLB
+The publisher's complete HTML article was inspected, including Methods and Results. This paper is **not Nigerian field evidence**. Its 2003 farmer-field survey covered localities in Niger, Burkina Faso and Mali only. It collected 98 infected leaf samples and cultured 60 pure isolates: 34 from Niger, 14 from Burkina Faso and 12 from Mali. No Nigerian field, sample or isolate is reported in the article's survey results. The four isolates selected for pathogenicity testing were all from Mali: MML-X003, MND-X004, MNG-X001 and MST-X005. They were inoculated by leaf clipping onto BG 90-2, Bouaké 189, NERICA 1 and NERICA 4 in a screenhouse. The article says the 60 isolates were preserved at −20°C in 50% glycerol.
+
+The reported 70–85% incidence is therefore a regional survey result from the sampled Niger/Burkina Faso/Mali locations, not a Nigerian estimate. This source must not be used as evidence that BLB occurred in Nigeria, nor as support for Nigerian incidence, isolate counts or yield losses. It remains useful as West African comparator evidence and as a potential historical isolate-collection lead; current custody and viability of the 60 cultures are unverified. The accessible article does not provide isolate-level collection table details in the extracted text sufficient to assign every isolate to a precise field/date.
+
+### 11.2 Onasanya et al. (2008) — isozyme PAGE study, West African collection
+The publisher record confirms 30 Xoo isolates were analysed using isozyme PAGE. Thirteen enzyme systems were evaluated; SKDH, EST and G6PH were selected for adequate resolution/polymorphism. The paper reports 23 isozyme loci and two major groups (Xoo-A and Xoo-B), each with two subgroups. This is biochemical isozyme polymorphism, not DNA sequence-based phylogenomics. The accessible publisher abstract/full-text landing page does not expose isolate-origin tables, Nigerian isolate count, isolate IDs, collection dates, culture accessions or sequence accessions. The Nigerian affiliations of authors do not establish that isolates originated in Nigeria. Do not assign this collection to Nigeria until the article's tables or original collection records prove it.
+
+### 11.3 Maji & Imolehin (2003) — Warri brown spot trial
+The publisher-independent bibliographic record and ResearchGate article record expose the abstract but not the full paper PDF. The abstract confirms:
+- Warri Experimental Farm, tidal mangrove swamp.
+- Split randomised complete block design, four replications.
+- Monthly transplanting dates July–September as main plots; control and N-treated subplots.
+- Three crop seasons: 1997/98, 1998/99 and 1999/2000.
+- Nitrogen treatment: 40 kg N/ha; reported significant reduction in brown spot incidence only in 1997/98, not the next two seasons.
+- Late transplanting increased incidence; late crops had significantly reduced grain yield despite adequate N.
+- Rice cultivar ROK 5, approximately 150-day duration.
+- The same abstract also records leaf scald and leaf smut responses to N.
+
+Not exposed in the accessible record: plot counts, block layout details, number of plants assessed per plot, disease rating scale, raw seasonal incidence/severity table, yield table, pathogen isolation/identification methods, voucher cultures or molecular accessions. Treat the study as field-ecology evidence with pathogen attribution as reported by authors; do not infer modern molecular confirmation.
+
+### 11.4 Dada & Fawole — PDF and sequence accession status
+The publisher article record was accessible, but an original downloadable PDF and GenBank accession list were not retrieved in this pass. Therefore the six named locations and ITS/actin similarity values remain abstract-level evidence. Isolate count, sampling dates, sequence lengths, accession IDs, phylogenetic support and pathogenicity remain unverified. Do not create or infer accession numbers.
+
+### 11.5 Alkali (2012) dissertation — PDF retrieval failure
+The ABU institutional record confirms a 7.08 MB PDF and dissertation metadata, but the direct bitstream download attempt failed in the available retrieval environment. The PDF itself was not inspected. All molecular target, primer, sequence accession, isolate table, sample denominator and detailed yield-table claims remain repository-abstract-level until the original file is obtained. Do not describe this as a completed full-text audit.
+
+### 11.6 Evidence status correction
+- Remove Sere et al. (2005) from any Nigerian BLB occurrence support. It sampled Niger, Burkina Faso and Mali, not Nigeria.
+- Do not treat Onasanya et al. (2008) as Nigerian isolate evidence solely because authors had Nigerian institutional affiliations.
+- Nigeria-specific BLB support still rests on the other country-attributed studies already catalogued, but exact isolate counts and primary collection provenance remain unresolved.
+- Regional West African studies can inform comparative ecology and methods but must remain geographically labelled.
+- No original PDF was successfully downloaded into the working environment in this pass; full-text extraction above is from accessible publisher HTML/article records, not a claim of local PDF inspection.
+
+## 12. Priority 1B outstanding retrieval queue
+1. Obtain Alkali 2012 dissertation through ABU library/repository administrator or a stable institutional mirror; inspect all molecular methods, isolate tables, sequence accession list and yield tables.
+2. Obtain Dada & Fawole original PDF from the journal/editor/authors; reconcile the journal issue year 2017 with online publication date 2024 and extract accessions.
+3. Obtain Maji & Imolehin 2003 PDF from authors/library; extract trial layout, plot/plant denominators, rating methods and raw seasonal tables.
+4. Obtain Aluko 1975 original article; abstract record is insufficient for sample size and methods.
+5. Obtain Onasanya 2008 full paper tables and identify the origin of all 30 Xoo isolates; do not presume Nigeria.
+6. Obtain Onasanya 2009 full paper Table 1 at readable resolution; reconcile the Nigeria-origin isolate count and original field locations.
+7. If pursuing the Sere 2005 isolate archive, contact WARDA/AfricaRice and authors to establish present custodian, accession list, viability and transfer permissions; no culture is currently verified as available.
