@@ -1,16 +1,16 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "review_date": "2026-12-30",
-  "status": "priority_1b_primary_text_audit_in_progress_pdf_retrieval_incomplete_geographic_correction_applied",
+  "status": "expanded_nigeria_evidence_led_disease_and_nematode_inventory_primary_source_audit_in_progress",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
     "scientific_name": "Oryza sativa",
     "scope_note": "Nigeria-focused evidence inventory; historical and purposive surveys do not establish national prevalence."
   },
-  "purpose": "Initial source-traceable Nigerian rice disease inventory with evidence grades, differentials and abstention controls. Not exhaustive or diagnostic-release ready.",
+  "purpose": "Expanded Nigeria-focused, evidence-led rice disease and nematode-associated disease inventory. Includes historical local reports, current research leads, seed-health threats and explicitly non-endemic surveillance differentials. Not exhaustive, expert-approved or diagnostic-release ready.",
   "evidence_policy": [
     "Separate field observation, pathogen isolation, serology, pathogen-specific PCR, sequence confirmation, pathogenicity and expert diagnosis.",
     "NAERLS survey categories are field-reporting evidence, not laboratory-confirmed identities unless methods establish that.",
@@ -20,7 +20,10 @@
     "Separate infectious disease from abiotic disorders, insects, weeds, nematodes and postharvest defects.",
     "No pesticide or seed-treatment prescription without current Nigerian registration, label, efficacy and local-context verification.",
     "Retracted publications are excluded from evidence synthesis and training labels; retain only an exclusion record to prevent accidental reuse.",
-    "Sere et al. (2005) BLB survey is restricted to Niger, Burkina Faso and Mali; it must not support Nigerian occurrence, prevalence or isolate claims."
+    "Sere et al. (2005) BLB survey is restricted to Niger, Burkina Faso and Mali; it must not support Nigerian occurrence, prevalence or isolate claims.",
+    "Separate diseases caused by pathogens from nematode-associated disorders; include nematodes only as a clearly labelled disease/pest-disease track, not as fungal/bacterial pathogens.",
+    "Do not treat seed quarantine interception or seed-health listings as proof of field establishment or endemic status.",
+    "Global viral and bacterial diseases without Nigerian primary occurrence evidence remain surveillance differentials only."
   ],
   "sources": [
     {
@@ -232,6 +235,90 @@
       "url": "https://scialert.net/fulltext/?doi=ajps.2005.577.579",
       "scope": "2003 farmer-field survey in Niger, Burkina Faso and Mali only: 98 infected leaf samples, 60 pure isolates (34 Niger, 14 Burkina Faso, 12 Mali); four Mali isolates used for pathogenicity testing on four rice varieties.",
       "limitations": "Not Nigerian occurrence evidence. No Nigerian sites, samples or isolates reported. Regional comparator only; archive custody/viability unverified."
+    },
+    {
+      "id": "ahonsi_abu_false_smut_1995",
+      "title": "Studies on the false smut of rice, Oryza sativa L., induced by Ustilaginoidea virens",
+      "publisher": "Ahmadu Bello University MSc thesis repository",
+      "year": 1995,
+      "url": "https://kubanni.abu.edu.ng/handle/123456789/5375",
+      "scope": "Edo State survey in 1992, pathogenicity and field experiments in 1993–1994; false smut reported across surveyed major rice-producing areas.",
+      "limitations": "Thesis abstract provides area-level incidence/severity and pathogenicity timing; full thesis tables and sampling denominators require extraction. Historical local evidence, not current prevalence."
+    },
+    {
+      "id": "ahonsi_adeoti_false_smut_2001",
+      "title": "Evaluation of seven rice genotypes for resistance to false smut under upland condition in Ovbiowun-Emai, Edo State, Nigeria",
+      "publisher": "ASSET Series A",
+      "year": 2001,
+      "url": "https://publications.funaab.edu.ng/index.php/Series_A/article/download/497/471",
+      "scope": "Two farm sites in Ovbiowun-Emai, Edo State, 1993 wet season; field screening of seven genotypes.",
+      "limitations": "Resistance-screening experiment, not national distribution; full denominators and assessment details should be extracted."
+    },
+    {
+      "id": "awoderu_rice_diseases_nigeria_1974",
+      "title": "Rice Diseases in Nigeria",
+      "publisher": "PANS Pest Articles & News Summaries",
+      "year": 1974,
+      "url": "https://doi.org/10.1080/09670877409418218",
+      "scope": "Historical Nigeria disease review identifies blast and brown spot as major fungal diseases and lists green smut, basal sheath rot, sheath blight, leaf scald, narrow brown leaf spot and bakanae.",
+      "limitations": "Historical review, not primary sampling; management claims are obsolete unless independently revalidated."
+    },
+    {
+      "id": "babatola_rice_nematodes_nigeria_1984",
+      "title": "Rice nematode problems in Nigeria: Their occurrence, distribution and pathogenesis",
+      "publisher": "Tropical Pest Management",
+      "year": 1984,
+      "doi": "10.1080/09670878409370892",
+      "url": "https://doi.org/10.1080/09670878409370892",
+      "scope": "Nigeria-wide survey reported A. besseyi, Hirschmanniella spp., Heterodera sacchari, Meloidogyne incognita and Pratylenchus brachyurus associated with rice in seed, soil, roots and fields.",
+      "limitations": "Accessible abstract only; sampling frame, denominators, exact site map, diagnostic morphology and species confirmation methods require full-text audit. Historical distribution, not current prevalence."
+    },
+    {
+      "id": "babatola_meloidogyne_rice_1980",
+      "title": "Reactions of some rice cultivars to the root-knot nematode, Meloidogyne incognita",
+      "publisher": "Nematropica",
+      "year": 1980,
+      "url": "https://journals.flvc.org/nematropica/article/view/69559",
+      "scope": "M. incognita reported in surveyed upland rice-growing areas of southern Nigeria; 44 cultivars screened in glasshouse and field.",
+      "limitations": "Accessible AGRIS record/abstract; exact survey sample frame and nematode species confirmation methods require original paper."
+    },
+    {
+      "id": "iwuagwu_se_rice_fungal_2010",
+      "title": "Survey and management of some fungal diseases of rice (Oryza sativa L.) in South Eastern Nigeria",
+      "publisher": "Michael Okpara University of Agriculture repository",
+      "year": 2010,
+      "url": "https://repository.mouau.edu.ng/works/survey-and-management-of-some-fungal-diseases-of-rice-oryza-sativa-l-in-south-eastern-nigeria-iwuagwu-christian-c-7-2",
+      "scope": "2009 and 2010 surveys across selected LGAs in four southeastern states; seed-health and fungal isolation work reported multiple fungal genera/species.",
+      "limitations": "Repository abstract has spelling/taxonomy inconsistencies and an unclear incidence/severity statistic; isolate identity, pathogenicity and denominators need full dissertation audit. Do not treat every seed isolate as causal disease."
+    },
+    {
+      "id": "maji_imolehin_sheath_blight_jigawa_2024",
+      "title": "In vitro and in silico investigation of effects of antimicrobial peptides from Solanaceae plants against rice sheath blight pathogen Rhizoctonia solani",
+      "publisher": "PLOS ONE",
+      "year": 2024,
+      "doi": "10.1371/journal.pone.0302440",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0302440",
+      "scope": "Rice plants showing sheath blight symptoms collected in fields around Dutse, Jigawa State; pathogen inoculum isolated for laboratory work.",
+      "limitations": "A local isolate/research study, not a prevalence survey; symptom-guided collection and isolate identity/pathogenicity details must be assessed from full methods."
+    },
+    {
+      "id": "fusarium_sarocladium_sheath_rot_2023",
+      "title": "Fusarium and Sarocladium Species Associated with Rice Sheath Rot Disease in Sub-Saharan Africa",
+      "publisher": "Diversity",
+      "year": 2023,
+      "doi": "10.3390/d15101090",
+      "url": "https://www.mdpi.com/1424-2818/15/10/1090",
+      "scope": "Sheath-rot symptomatic rice collections from Nigeria, Mali and Rwanda; 70 isolates overall (24 Sarocladium, 46 Fusarium); TEF-1alpha sequencing resolved Fusarium species complexes.",
+      "limitations": "The overall 70-isolate count is multi-country; do not assign all isolates or species proportions to Nigeria without country-stratified tables. Association is not automatically proof of sole causation."
+    },
+    {
+      "id": "nigeria_rice_seed_quarantine_health",
+      "title": "Rice Seed Health and Plant Quarantine System for Rice in Nigeria",
+      "publisher": "USAID/West Africa Rice Development Association technical report",
+      "year": 1980,
+      "url": "https://pdf.usaid.gov/pdf_docs/PNABD498.pdf",
+      "scope": "Historical Nigerian rice seed quarantine records and seed-health testing identify multiple seedborne pathogens and quarantine nematode threats including white tip and ufra; 29,888 rice varieties processed during 1975–1982.",
+      "limitations": "Interceptions on imported seed lots do not establish field establishment or endemic Nigerian disease. Historical tolerance thresholds are not current regulatory advice."
     }
   ],
   "candidate_diseases": [
@@ -425,7 +512,8 @@
       "priority": "high",
       "sources": [
         "aluko_brownspot_yield_1975",
-        "maji_imolehin_warri_fungal_2003"
+        "maji_imolehin_warri_fungal_2003",
+        "iwuagwu_se_rice_fungal_2010"
       ],
       "visual": [
         "oval brown lesions",
@@ -462,7 +550,8 @@
       "priority": "high",
       "sources": [
         "longtau_2002",
-        "aps_rice_blast_resistance"
+        "aps_rice_blast_resistance",
+        "maji_imolehin_sheath_blight_jigawa_2024"
       ],
       "visual": [
         "oval/irregular lesions on leaf sheaths near waterline",
@@ -492,7 +581,8 @@
       "priority": "high",
       "sources": [
         "longtau_2002",
-        "aps_rice_blast_resistance"
+        "aps_rice_blast_resistance",
+        "fusarium_sarocladium_sheath_rot_2023"
       ],
       "visual": [
         "lesions on uppermost sheath enclosing panicle",
@@ -521,7 +611,9 @@
       "nigeria_status": "historically_listed_nigeria_primary_occurrence_audit_needed",
       "priority": "medium",
       "sources": [
-        "longtau_2002"
+        "longtau_2002",
+        "ahonsi_abu_false_smut_1995",
+        "ahonsi_adeoti_false_smut_2001"
       ],
       "visual": [
         "individual grains replaced by conspicuous smut balls",
@@ -549,7 +641,8 @@
       "nigeria_status": "historically_listed_nigeria_primary_occurrence_audit_needed",
       "priority": "medium",
       "sources": [
-        "longtau_2002"
+        "longtau_2002",
+        "awoderu_rice_diseases_nigeria_1974"
       ],
       "visual": [
         "abnormally elongated thin seedlings",
@@ -580,7 +673,8 @@
       "sources": [
         "longtau_2002",
         "appeals_ipmp_2017",
-        "naerls_2024_aps"
+        "naerls_2024_aps",
+        "iwuagwu_se_rice_fungal_2010"
       ],
       "visual": [
         "brown, black, grey or partially discoloured grains"
@@ -609,7 +703,8 @@
       "nigeria_status": "regional_context_nigeria_specific_occurrence_not_verified",
       "priority": "medium",
       "sources": [
-        "aps_rice_blast_resistance"
+        "aps_rice_blast_resistance",
+        "awoderu_rice_diseases_nigeria_1974"
       ],
       "visual": [
         "narrow linear brown lesions parallel to veins"
@@ -651,6 +746,365 @@
       "limits": [
         "project list does not establish prevalence or individual-grain causation"
       ]
+    },
+    {
+      "id": "rice_white_tip_nematode",
+      "name": "Rice white-tip disease",
+      "agents": [
+        "Aphelenchoides besseyi (rice leaf nematode)"
+      ],
+      "nigeria_status": "historical_nigeria_seed_and_field_association_reported; contemporary_distribution_unverified",
+      "priority": "high",
+      "sources": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "whitish or pale distal leaf tips may occur",
+        "leaf distortion and reduced vigour may occur"
+      ],
+      "differentials": [
+        "nutrient stress",
+        "herbicide injury",
+        "leaf blight/scald",
+        "mechanical tip injury"
+      ],
+      "confirmation": [
+        "extract nematodes from seed and leaf tissue using validated methods",
+        "morphological plus molecular identification where species identity matters"
+      ],
+      "limits": [
+        "RGB cannot identify nematodes",
+        "quarantine interception is not proof of field establishment"
+      ],
+      "nigeria_evidence_status": "historical Nigeria survey reports A. besseyi in rice seed and fields; full methods and current surveillance absent"
+    },
+    {
+      "id": "rice_root_nematode_complex",
+      "name": "Rice root nematode disease complex",
+      "agents": [
+        "Hirschmanniella spinicaudata",
+        "Hirschmanniella oryzae",
+        "Hirschmanniella spp."
+      ],
+      "nigeria_status": "historical_nigeria_swamp_rice_association_reported",
+      "priority": "high",
+      "sources": [
+        "babatola_rice_nematodes_nigeria_1984"
+      ],
+      "visual": [
+        "root cortical lesions or necrosis",
+        "poor tillering, chlorosis and reduced growth"
+      ],
+      "differentials": [
+        "iron toxicity",
+        "root rot fungi",
+        "waterlogging",
+        "nutrient deficiency"
+      ],
+      "confirmation": [
+        "extract and identify nematodes from washed roots and soil",
+        "morphological/morphometric and molecular confirmation"
+      ],
+      "limits": [
+        "above-ground symptoms are nonspecific",
+        "species-level claims require specimen-level evidence"
+      ],
+      "nigeria_evidence_status": "historical Nigeria survey reports H. spinicaudata and H. oryzae from swamp rice; exact site denominators need full-text audit"
+    },
+    {
+      "id": "rice_root_knot_nematode",
+      "name": "Rice root-knot nematode disease",
+      "agents": [
+        "Meloidogyne incognita"
+      ],
+      "nigeria_status": "historical_southern_nigeria_upland_rice_occurrence_reported",
+      "priority": "high",
+      "sources": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "babatola_meloidogyne_rice_1980"
+      ],
+      "visual": [
+        "root galls, often near root tips",
+        "poor tillering, chlorosis and stunting"
+      ],
+      "differentials": [
+        "Hirschmanniella root injury",
+        "root rot",
+        "nutrient stress"
+      ],
+      "confirmation": [
+        "recover females/juveniles and eggs from roots/soil",
+        "species-level morphology and validated molecular assay"
+      ],
+      "limits": [
+        "root galls are not species-specific",
+        "species identity cannot be inferred from canopy images"
+      ],
+      "nigeria_evidence_status": "M. incognita reported from southern Nigerian upland rice surveys and cultivar screening; full original methods need audit"
+    },
+    {
+      "id": "rice_root_lesion_nematode",
+      "name": "Rice root-lesion nematode association",
+      "agents": [
+        "Pratylenchus brachyurus"
+      ],
+      "nigeria_status": "historical_nigeria_upland_rice_association_reported",
+      "priority": "medium",
+      "sources": [
+        "babatola_rice_nematodes_nigeria_1984"
+      ],
+      "visual": [
+        "root lesions and necrosis",
+        "poor vigour and reduced tillering"
+      ],
+      "differentials": [
+        "Hirschmanniella",
+        "fungal root rot",
+        "waterlogging"
+      ],
+      "confirmation": [
+        "extract from roots and soil",
+        "morphological and molecular species confirmation"
+      ],
+      "limits": [
+        "symptoms are nonspecific; historical association needs modern confirmation"
+      ],
+      "nigeria_evidence_status": "reported in historical Nigeria rice nematode survey; contemporary distribution unknown"
+    },
+    {
+      "id": "rice_cyst_nematode",
+      "name": "Rice-associated cyst nematode",
+      "agents": [
+        "Heterodera sacchari"
+      ],
+      "nigeria_status": "historical_localized_nigeria_swamp_rice_association_near_sugarcane_estates",
+      "priority": "medium",
+      "sources": [
+        "babatola_rice_nematodes_nigeria_1984"
+      ],
+      "visual": [
+        "root damage, chlorosis and reduced tillering may occur"
+      ],
+      "differentials": [
+        "other root nematodes",
+        "root rots",
+        "nutrient deficiency"
+      ],
+      "confirmation": [
+        "recover cysts and juveniles from soil/roots",
+        "species-level morphological and molecular confirmation"
+      ],
+      "limits": [
+        "reported association was geographically localized; do not generalize nationally"
+      ],
+      "nigeria_evidence_status": "historical report around major sugarcane estates; current location and taxonomic status require verification"
+    },
+    {
+      "id": "rice_ufra_nematode",
+      "name": "Ufra disease (stem nematode)",
+      "agents": [
+        "Ditylenchus angustus"
+      ],
+      "nigeria_status": "quarantine_watchlist_not_confirmed_as_established_in_nigeria",
+      "priority": "surveillance",
+      "sources": [
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "distorted emerging leaves and panicle abnormalities may occur"
+      ],
+      "differentials": [
+        "viral disease",
+        "herbicide injury",
+        "nutrient stress",
+        "other nematodes"
+      ],
+      "confirmation": [
+        "seed/plant extraction and validated morphological plus molecular identification",
+        "official plant-health laboratory confirmation"
+      ],
+      "limits": [
+        "Nigerian quarantine concern/interception does not establish endemic occurrence",
+        "never label a Nigerian field case from image alone"
+      ],
+      "nigeria_evidence_status": "listed as a seed-transmitted quarantine threat; no verified Nigerian field establishment evidence in reviewed source"
+    },
+    {
+      "id": "rice_stackburn",
+      "name": "Stackburn disease",
+      "agents": [
+        "Alternaria padwickii (historical name Trichoconis padwickii)"
+      ],
+      "nigeria_status": "historical_nigeria_seed_health_and_regional_reports_require_taxonomic_review",
+      "priority": "medium",
+      "sources": [
+        "iwuagwu_se_rice_fungal_2010",
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "seedling blight or leaf lesions may occur",
+        "seed discoloration/spotting may occur"
+      ],
+      "differentials": [
+        "Bipolaris brown spot",
+        "Curvularia grain discoloration",
+        "other seedborne fungi"
+      ],
+      "confirmation": [
+        "isolation from seed/lesion with morphology and sequence confirmation",
+        "pathogenicity testing before causal attribution"
+      ],
+      "limits": [
+        "seed isolation alone does not prove disease causation",
+        "historical synonymy requires current taxonomic reconciliation"
+      ],
+      "nigeria_evidence_status": "Trichoconis padwickii reported among fungal isolates in a southeastern Nigeria dissertation; needs full-text and causal audit"
+    },
+    {
+      "id": "rice_leaf_smut",
+      "name": "Rice leaf smut",
+      "agents": [
+        "Entyloma oryzae"
+      ],
+      "nigeria_status": "historical_seed_health_quarantine_list_only_in_reviewed_evidence",
+      "priority": "surveillance",
+      "sources": [
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "narrow dark streaks or smut sori on leaves may occur"
+      ],
+      "differentials": [
+        "brown spot",
+        "leaf streak",
+        "other smut fungi"
+      ],
+      "confirmation": [
+        "microscopy of sori/spores and molecular identification"
+      ],
+      "limits": [
+        "seed-health listing does not prove field occurrence"
+      ],
+      "nigeria_evidence_status": "listed in historical seed-health table as Ephelis oryzae; modern taxonomic reconciliation and Nigerian field evidence needed"
+    },
+    {
+      "id": "rice_kernel_smut",
+      "name": "Rice kernel smut",
+      "agents": [
+        "Tilletia barclayana (syn. Neovossia horrida)"
+      ],
+      "nigeria_status": "historical_seed_health_quarantine_list_only_field_occurrence_unverified",
+      "priority": "surveillance",
+      "sources": [
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "black powdery sori replacing or contaminating grain tissue"
+      ],
+      "differentials": [
+        "false smut",
+        "grain discoloration complex",
+        "mechanical/sooty contamination"
+      ],
+      "confirmation": [
+        "microscopy and validated fungal identification from affected grains"
+      ],
+      "limits": [
+        "quarantine/seed-health listing does not establish endemic Nigerian disease"
+      ],
+      "nigeria_evidence_status": "listed in historical Nigerian seed-health/quarantine table; field occurrence and current taxonomy require audit"
+    },
+    {
+      "id": "rice_bacterial_grain_rot",
+      "name": "Bacterial grain rot",
+      "agents": [
+        "Burkholderia glumae"
+      ],
+      "nigeria_status": "global_differential_watchlist_nigerian_occurrence_not_verified",
+      "priority": "surveillance",
+      "sources": [
+        "naerls_2024_aps"
+      ],
+      "visual": [
+        "grain discoloration, empty or partially filled grains may occur"
+      ],
+      "differentials": [
+        "fungal grain discoloration",
+        "false smut",
+        "sterility from heat or water stress"
+      ],
+      "confirmation": [
+        "isolate from symptomatic panicles/grains",
+        "validated B. glumae-specific molecular assay and sequence confirmation"
+      ],
+      "limits": [
+        "no Nigeria-specific primary confirmation located in this tranche",
+        "do not infer from grain discoloration alone"
+      ],
+      "nigeria_evidence_status": "retained as an international differential/watchlist only; no verified Nigerian occurrence source"
+    },
+    {
+      "id": "rice_bacterial_sheath_brown_rot",
+      "name": "Bacterial sheath brown rot",
+      "agents": [
+        "Pseudomonas fuscovaginae"
+      ],
+      "nigeria_status": "global_differential_watchlist_nigerian_occurrence_not_verified",
+      "priority": "surveillance",
+      "sources": [
+        "naerls_2024_aps"
+      ],
+      "visual": [
+        "brown sheath lesions and panicle/grain abnormalities may occur"
+      ],
+      "differentials": [
+        "Sarocladium sheath rot",
+        "Fusarium-associated sheath rot",
+        "abiotic sheath injury"
+      ],
+      "confirmation": [
+        "isolation and validated species-specific testing; sequence confirmation"
+      ],
+      "limits": [
+        "no Nigerian primary occurrence evidence located",
+        "visual symptoms overlap fungal sheath rots"
+      ],
+      "nigeria_evidence_status": "international differential only; Nigerian establishment unverified"
+    },
+    {
+      "id": "rice_viral_disease_watchlist",
+      "name": "Other rice viral diseases (surveillance watchlist)",
+      "agents": [
+        "Rice tungro bacilliform virus",
+        "Rice tungro spherical virus",
+        "Rice grassy stunt virus",
+        "Rice ragged stunt virus",
+        "Rice stripe virus"
+      ],
+      "nigeria_status": "not_confirmed_in_nigeria_in_reviewed_sources;_surveillance_watchlist_only",
+      "priority": "surveillance",
+      "sources": [
+        "nigeria_rice_seed_quarantine_health"
+      ],
+      "visual": [
+        "stunting, yellowing, orange discoloration, twisting or ragged leaves depending on virus"
+      ],
+      "differentials": [
+        "RYMV",
+        "nutrient deficiency",
+        "herbicide injury",
+        "planthopper injury"
+      ],
+      "confirmation": [
+        "virus-specific validated ELISA/RT-PCR and sequence confirmation",
+        "vector and epidemiological investigation"
+      ],
+      "limits": [
+        "do not import global disease lists as Nigerian occurrence evidence",
+        "symptoms are not virus-specific"
+      ],
+      "nigeria_evidence_status": "retained only as differential/quarantine surveillance watchlist; no confirmed Nigerian cases established by reviewed sources"
     }
   ],
   "next_tracks": [
