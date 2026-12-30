@@ -137,7 +137,7 @@ export default function AgentRegister(){
       validate();await saveDraft();
       const {data,error}=await supabase.rpc('identity_agent_intake_submit',{p_intake_id:intakeId});if(error)throw error;
       setIntakeStatus(data.status||'awaiting_farmer_claim');
-      Alert.alert('Assisted intake submitted','The farmer must create their own GAIA account, verify this same Nigerian phone number, and claim the application in Phase 1 Verification. After claiming, the farmer reviews the draft, waits for document scanning to clear, and submits it for Admin review. The Agent cannot claim or approve it.');
+      Alert.alert('Phase 1 intake submitted','This is NOT yet Phase 1 verification. The farmer must sign in, verify the same Nigerian phone number, and claim the assisted application. The farmer then reviews and submits it for Admin review. The Profile must remain PENDING ADMIN APPROVAL until an authorised Admin makes the final approval decision. Agent submission, farmer claim, document scanning, and reviewer recommendations do not verify Phase 1.');
     }catch(e:any){Alert.alert('Submission blocked',e.message||'Could not submit.');}
     finally{setBusy(false);}
   };
