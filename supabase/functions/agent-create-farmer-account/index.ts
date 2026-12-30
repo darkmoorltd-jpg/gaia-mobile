@@ -30,7 +30,7 @@ Deno.serve(async (req: Request) => {
 
   let input: any;
   try { input = await req.json(); } catch { return response({ error: "INVALID_JSON" }, 400); }
-  const phone = String(input?.phone || "").trim();
+  const rawPhone = String(input?.phone || "").trim();\n  const phoneDigits = rawPhone.replace(/\\D/g, "");\n  const phone = rawPhone.startsWith("+234") && phoneDigits.length === 13 ? rawPhone :\n    phoneDigits.length === 11 && phoneDigits.startsWith("0") ? "+234" + phoneDigits.slice(1) :\n    phoneDigits.length === 10 && /^[789]/.test(phoneDigits) ? "+234" + phoneDigits :\n    phoneDigits.length === 13 && phoneDigits.startsWith("234") ? "+" + phoneDigits : "";
   const email = input?.email ? String(input.email).trim().toLowerCase() : undefined;
   if (!/^\+[1-9]\d{7,14}$/.test(phone)) return response({ error: "PHONE_MUST_BE_E164" }, 400);
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return response({ error: "EMAIL_INVALID" }, 400);
