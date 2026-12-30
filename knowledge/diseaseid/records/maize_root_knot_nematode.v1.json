@@ -188,6 +188,16 @@
       "retrieved_on": "2026-12-30",
       "licence": null,
       "claim_scope": "Review mentions Pratylenchus spp. and maize in Nigeria; does not establish Meloidogyne species distribution."
+    },
+    {
+      "source_id": "lesion_ncstate",
+      "title": "Lesion Nematode in Corn",
+      "publisher": "NC State Extension",
+      "url": "https://content.ces.ncsu.edu/lesion-nematode-in-corn",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Comparative root lesion nematode symptoms to distinguish from root-knot galling."
     }
   ],
   "governance": {
