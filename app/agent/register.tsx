@@ -43,7 +43,7 @@ export default function AgentRegister(){
   const [config,setConfig]=useState<any>(null);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);
   const [payload,setPayload]=useState<Record<string,any>>({});const [nin,setNin]=useState('');const [bvn,setBvn]=useState('');
   const [docs,setDocs]=useState<Record<string,string>>({});const [intakeId,setIntakeId]=useState<string|null>(null);
-  const [intakeStatus,setIntakeStatus]=useState('');const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');
+  const [intakeStatus,setIntakeStatus]=useState('');const [residence,setResidence]=useState('NG');const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');
   const fields:Field[]=config?.configuration?.registration_form?.fields||[];
   const documentRequirements:DocRequirement[]=config?.configuration?.registration_form?.required_documents||[];
 
@@ -73,9 +73,10 @@ export default function AgentRegister(){
   const createIntake=async()=>{
     if(!farmerAuthorized)throw new Error('Confirm that the farmer expressly authorised this assisted registration.');
     const clean=normalizedPayload();
+    if(!/^[A-Z]{2}$/.test(residence.toUpperCase()))throw new Error('Enter the two-letter country of residence code.');
     const {data,error}=await supabase.rpc('identity_agent_intake_create',{
       p_phone_e164:clean.phone,p_payload:clean,p_nin:nin,p_bvn:bvn||null,
-      p_farmer_authorized:true,p_consent_version:'NG-AGENT-ASSISTED-PHASE1-1.0'
+      p_farmer_authorized:true,p_consent_version:'NG-AGENT-ASSISTED-PHASE1-1.0',p_residence_country_code:residence.toUpperCase()
     });
     if(error)throw error;
     setIntakeId(data.intake_id);setIntakeStatus(data.status||'draft');setPayload(clean);
@@ -167,6 +168,7 @@ export default function AgentRegister(){
     {config?.registration_enabled===true?<>
       <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly requested or authorised this assisted registration, understands the data being collected, and agrees that the application will be linked only after they create their own GAIA account and verify this phone number.</Text></Pressable></View>
       {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
+      <Text style={styles.label}>COUNTRY OF RESIDENCE (ISO ALPHA-2)</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={residence} onChangeText={v=>setResidence(v.toUpperCase().slice(0,2))} placeholder="NG" placeholderTextColor={palette.textDim} autoCapitalize="characters" style={styles.input}/>
       <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>{<PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />}
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
