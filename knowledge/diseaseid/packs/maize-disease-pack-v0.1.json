@@ -7293,6 +7293,1116 @@
           "No Nigerian prevalence claim or pesticide recommendation is made."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_goss_wilt",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Goss's bacterial wilt and leaf blight",
+        "scientific_name": "Clavibacter nebraskensis (historically C. michiganensis subsp. nebraskensis)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Clavibacter nebraskensis (historically C. michiganensis subsp. nebraskensis)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "vascular_tissue"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_goss_wilt_symptom_1",
+          "description": "Elongated tan-to-gray water-soaked lesions with irregular or wavy margins, often parallel to veins and associated with wounds.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        },
+        {
+          "symptom_id": "maize_goss_wilt_symptom_2",
+          "description": "Dark green to black discontinuous water-soaked flecks ('freckles') may occur near expanding lesion margins; some appear translucent when backlit.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        },
+        {
+          "symptom_id": "maize_goss_wilt_symptom_3",
+          "description": "Shiny dried bacterial exudate may form a varnish-like film. Systemic infection can cause vascular discoloration, wilt and plant death.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Northern corn leaf blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "NCLB forms cigar-shaped lesions with more even margins and lacks characteristic bacterial freckles and streaming."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        },
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gray leaf spot lesions are rectangular and vein-bounded; they lack bacterial ooze and diagnostic freckles."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        },
+        {
+          "condition": "Abiotic scorch or hail injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess injury pattern and weather history; physical injury lacks bacterial streaming and pathogen confirmation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Leaf wounds from hail, wind, sand-blasting and storms favour infection; warm conditions and infested residue increase risk.",
+          "Corn residue is an inoculum reservoir in documented production systems; grasses and sorghum may be hosts."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References do not establish current prevalence or confirmed occurrence in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Bacteria survive in infested residue; rain splash and wind-driven rain spread inoculum; entry occurs through wounds and natural openings.",
+          "conditions": "Validate local vector species, host range and transmission importance before regional risk scoring.",
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are supportive only; related viruses and nutrient/abiotic disorders overlap.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Inspect lesion margins for freckles and shiny dried exudate; backlight lesions and record wound association.",
+          "Sample fresh lesion margins before senescence; disinfect tools between plants."
+        ],
+        "laboratory_methods": [
+          "Bacterial streaming plus isolation and validated molecular identification by a plant diagnostic laboratory.",
+          "Confirm current taxonomic identity; freckles alone do not establish the pathogen."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "leaf_lesion_with_freckles_backlit",
+          "dried_bacterial_ooze_close_up",
+          "split_stalk_vascular_tissue"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "field distribution and recent weather",
+          "vector observations, if any"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "capture youngest and older leaves where relevant",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use locally appropriate resistant hybrids, crop rotation and residue management where agronomically suitable. Avoid fungicide treatment for bacterial disease.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "umn_gosss_wilt_2018",
+            "crop_protection_network_gosss_overview"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "umn_gosss_wilt_2018",
+          "title": "Goss's bacterial wilt and leaf blight on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/gosss-bacterial-wilt-and-leaf-blight-on-corn",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Pathogen, freckles, bacterial ooze, vascular symptoms, wound entry and residue survival."
+        },
+        {
+          "source_id": "crop_protection_network_gosss_overview",
+          "title": "An Overview of Goss's Bacterial Wilt and Blight",
+          "publisher": "Crop Protection Network",
+          "url": "https://cropprotectionnetwork.org/publications/an-overview-of-gosss-bacterial-wilt-and-blight",
+          "source_type": "extension_research_network",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Diagnostic confirmation, bacterial streaming and differentials."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Cited distribution is principally North American; sources do not establish occurrence in Nigeria.",
+          "Taxonomic naming differs across older and newer sources; verify current nomenclature.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_maize_dwarf_mosaic",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize dwarf mosaic",
+        "scientific_name": "Maize dwarf mosaic virus (MDMV)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize dwarf mosaic virus (MDMV)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "leaf_sheaths",
+        "husks",
+        "whole_plant",
+        "ears"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_maize_dwarf_mosaic_symptom_1",
+          "description": "Young leaves develop light-green to yellow narrow streaks or mosaic patterns, commonly following veins and beginning near the base of the youngest unfolding leaf.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_dwarf_mosaic_symptom_2",
+          "description": "Early infection may cause stunting, shortened internodes and excessive tillering; symptoms can be more apparent on newly emerging foliage.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_dwarf_mosaic_symptom_3",
+          "description": "Plants may produce multiple ear shoots, delayed or poor seed set and ears with missing kernels; foliar mosaic can become less conspicuous as plants age.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSV produces fine white-yellow vein-parallel streaks; MDMV commonly produces light/dark green mosaic or broader chlorotic streaking."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        },
+        {
+          "condition": "Maize chlorotic mottle virus",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MCMV may progress from chlorotic specks/stripes to necrosis; test MCMV and MDMV separately."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        },
+        {
+          "condition": "Nitrogen deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "N deficiency commonly begins on older leaves with V-shaped midrib chlorosis rather than mosaic patterning on young leaves."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Aphid vectors and susceptible maize genotypes influence risk.",
+          "Johnsongrass is a major reservoir in documented US systems; do not assume it is the dominant Nigerian reservoir."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References do not establish current prevalence or confirmed occurrence in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Non-persistent transmission by several aphid species during probing and feeding; infected grasses can act as reservoirs.",
+          "conditions": "Validate local vector species, host range and transmission importance before regional risk scoring.",
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are supportive only; related viruses and nutrient/abiotic disorders overlap.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Capture youngest unfolding and older leaves; record mosaic, tillering and plant height.",
+          "Survey nearby grass hosts and aphids but do not infer virus presence from vector sightings."
+        ],
+        "laboratory_methods": [
+          "Validated RT-PCR or ELISA for MDMV; test related potyviruses when mixed infection is suspected.",
+          "Use sequencing or strain-specific assays where needed to resolve related sugarcane mosaic virus complex members."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "youngest_unfolding_leaf",
+          "mosaic_leaf_close_up",
+          "ear_and_tillering_context"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "field distribution and recent weather",
+          "vector observations, if any"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "capture youngest and older leaves where relevant",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use resistant varieties where locally validated and manage confirmed reservoir hosts and aphid risk through integrated crop management. Insecticide is not a stand-alone cure for a non-persistent aphid-transmitted virus.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "uc_ipm_maize_dwarf_mosaic",
+            "tamu_corn_disease_handbook_mdmv"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "uc_ipm_maize_dwarf_mosaic",
+          "title": "Maize Dwarf Mosaic",
+          "publisher": "University of California Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/maize-dwarf-mosaic/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MDMV symptoms, aphid transmission, grass hosts and management."
+        },
+        {
+          "source_id": "tamu_corn_disease_handbook_mdmv",
+          "title": "Corn: Texas Plant Disease Handbook",
+          "publisher": "Texas A&M AgriLife Extension",
+          "url": "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MDMV foliar mosaic, stunting, tillering and aphid transmission."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Sources describe US production systems and do not establish MDMV occurrence or reservoir-host importance in Nigeria.",
+          "Strains overlap historically with the sugarcane mosaic virus complex; use molecular confirmation.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_maize_chlorotic_mottle",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize chlorotic mottle",
+        "scientific_name": "Maize chlorotic mottle virus (MCMV)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize chlorotic mottle virus (MCMV)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "tassel",
+        "ear",
+        "seed",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_maize_chlorotic_mottle_symptom_1",
+          "description": "Early symptoms may begin as tiny chlorotic specks on young leaves, developing into narrow chlorotic stripes from the base of youngest leaves toward tips.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_chlorotic_mottle_symptom_2",
+          "description": "Stripes may coalesce into irregular light-green or yellow mottling; severe infections may cause leaf necrosis and plant death, especially after early infection.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_chlorotic_mottle_symptom_3",
+          "description": "Plants may be stunted with shortened or abnormal tassels and fewer, malformed or poorly filled ears; MCMV alone is generally milder than MCMV plus a potyvirus causing MLN.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize lethal necrosis",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MLN requires MCMV plus a maize-infecting potyvirus; detect both agents rather than labelling severe MCMV symptoms MLN."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        },
+        {
+          "condition": "Maize dwarf mosaic",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MDMV commonly produces mosaic and vein-associated streaks; pathogen-specific RT-PCR or ELISA is needed."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        },
+        {
+          "condition": "Nitrogen or sulfur deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "N and S deficiencies produce age-related chlorosis but do not establish virus infection; combine tissue/soil tests with virus assays."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        },
+        {
+          "condition": "Herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Check spray history and spatial exposure pattern; virus confirmation requires laboratory assay."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Severity varies with genotype and infection stage; early infection can be more damaging.",
+          "MCMV is documented in East Africa and elsewhere, but this pack does not establish Nigerian presence."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References do not establish current prevalence or confirmed occurrence in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Mechanical transmission and transmission by thrips and chrysomelid beetles are documented; low-frequency seed contamination/transmission has been reported.",
+          "conditions": "Validate local vector species, host range and transmission importance before regional risk scoring.",
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are supportive only; related viruses and nutrient/abiotic disorders overlap.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Record chlorotic specks, stripe direction and progression from youngest leaves; inspect tassels and ears.",
+          "Do not infer MLN from necrosis without evidence of potyvirus co-infection."
+        ],
+        "laboratory_methods": [
+          "Validated ELISA or RT-PCR for MCMV; test separately for maize-infecting potyviruses when MLN is suspected.",
+          "Test multiple symptomatic plants with appropriate controls."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "youngest_leaf_base",
+          "chlorotic_streaks_close_up",
+          "tassel_and_ear_symptoms"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "field distribution and recent weather",
+          "vector observations, if any"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "capture youngest and older leaves where relevant",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material and locally validated tolerant varieties; follow hygiene and vector guidance based on confirmed local epidemiology.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "cimmyt_mln_manual_2021",
+            "hawaii_mcmv_fact_sheet"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cimmyt_mln_manual_2021",
+          "title": "Maize Lethal Necrosis Disease Management: Technical Manual",
+          "publisher": "CIMMYT",
+          "url": "https://mln.cimmyt.org/wp-content/uploads/sites/39/2021/10/MLN-Disease-Management_Technical-Manual.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MCMV-alone symptoms, distinction from MLN, tissues and transmission."
+        },
+        {
+          "source_id": "hawaii_mcmv_fact_sheet",
+          "title": "Maize Chlorotic Mottle",
+          "publisher": "University of Hawaii CTAHR / Hawaii Department of Agriculture",
+          "url": "https://dab.hawaii.gov/wp-content/uploads/2018/05/PA-MCMV-corteva-2-15-23-All-Docs.pdf",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MCMV symptoms, ELISA/PCR and differential cautions."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "MCMV alone and the synergistic MLN complex are separate DiseaseID entities.",
+          "Sources do not establish current MCMV prevalence in Nigeria.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_maize_rayado_fino",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize rayado fino",
+        "scientific_name": "Maize rayado fino virus (MRFV)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize rayado fino virus (MRFV)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "roots",
+        "ears",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_maize_rayado_fino_symptom_1",
+          "description": "Small pale or chlorotic spots first appear near bases and along veins of young leaves, often within weeks after infection.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_rayado_fino_symptom_2",
+          "description": "As leaves expand, spots increase and may coalesce into fine stipple-like short stripes along veins; susceptible cultivars may show extensive stippling and chlorosis.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_rayado_fino_symptom_3",
+          "description": "Severe cases may show stunting, leaf blade holes or necrosis, wilting, reduced roots and ears with few or no kernels.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSV produces more continuous fine vein-parallel streaks; MRFV is classically described as rows of small chlorotic spots merging into short stripes."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        },
+        {
+          "condition": "Corn stunt spiroplasma",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Spiroplasma-associated stunt commonly causes short internodes, reddening and abnormal ears; MRFV may present fine stipple-striping."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "Micronutrient deficiencies can cause interveinal chlorosis but do not establish virus-associated stippling; combine tissue tests and virus assay."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Published DPV reference describes MRFV as distributed in tropical areas of the Americas; it does not establish African or Nigerian occurrence.",
+          "Cultivar and infection stage affect symptom severity."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References do not establish current prevalence or confirmed occurrence in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Persistent transmission by leafhopper vectors; DPV describes no sap transmission and a host range apparently restricted to grasses.",
+          "conditions": "Validate local vector species, host range and transmission importance before regional risk scoring.",
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are supportive only; related viruses and nutrient/abiotic disorders overlap.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Photograph youngest leaves, especially basal exposed portions, and successive emerging leaves.",
+          "Record stipple distribution, short stripe formation and plant/ear development."
+        ],
+        "laboratory_methods": [
+          "Validated MRFV-specific RT-PCR or other molecular assay; test for MSV and corn stunt-associated agents where symptoms overlap.",
+          "Confirm identity with a plant virology laboratory; vector presence alone is not confirmation."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "young_leaf_base_stippling",
+          "leaf_vein_stipple_stripes_close_up",
+          "ear_and_root_context"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "field distribution and recent weather",
+          "vector observations, if any"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "capture youngest and older leaves where relevant",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use locally validated resistant germplasm and integrated vector surveillance only where MRFV is confirmed. Avoid insecticide recommendations based solely on symptoms.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "dpv_maize_rayado_fino_220",
+            "tamu_corn_leafhopper_red_stunt"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dpv_maize_rayado_fino_220",
+          "title": "Maize rayado fino virus: Description of Plant Viruses No. 220",
+          "publisher": "Descriptions of Plant Viruses",
+          "url": "https://www.dpvweb.net/dpv/showdpv/?dpvno=220",
+          "source_type": "scientific_reference",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MRFV taxonomy, stippling, stripe symptoms, host range and leafhopper transmission."
+        },
+        {
+          "source_id": "tamu_corn_leafhopper_red_stunt",
+          "title": "Corn Leafhopper and the Red Stunt Disease Complex",
+          "publisher": "Texas A&M AgriLife Extension",
+          "url": "https://mytexas.ag.tamu.edu/publications/corn-leafhopper-and-the-red-stunt-disease-complex/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MRFV symptoms differentiated from Spiroplasma and phytoplasma stunt."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "The cited description reports tropical American distribution; it does not support MRFV occurrence in Nigeria or Africa.",
+          "MRFV is not maize streak virus (MSV); they are different viruses.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_corn_stunt",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Corn stunt (Spiroplasma-associated)",
+        "scientific_name": "Spiroplasma kunkelii",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "other",
+        "pathogen_name": "Spiroplasma kunkelii",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "internodes",
+        "tassel",
+        "ears"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_corn_stunt_symptom_1",
+          "description": "Early infected plants may be severely stunted with shortened internodes; upper leaves may show chlorosis or yellow streaking along veins.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        },
+        {
+          "symptom_id": "maize_corn_stunt_symptom_2",
+          "description": "Leaves may develop red or reddish-purple margins, veins or midribs as plants mature, although expression varies with genotype and environment.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        },
+        {
+          "symptom_id": "maize_corn_stunt_symptom_3",
+          "description": "Plants may produce excessive tillers, multiple small ears, poorly filled ears and loose kernels; early infection generally causes more severe symptoms.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize bushy stunt phytoplasma",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Phytoplasma-associated stunt can mimic Spiroplasma; pathogen-specific molecular tests are required."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        },
+        {
+          "condition": "Maize rayado fino virus",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MRFV is associated with fine chlorotic stippling and short vein stripes; it may occur with other stunt agents."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        },
+        {
+          "condition": "Maize striate mosaic virus",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSMV can cause interveinal chlorosis, rings, vein thickening and stunting; molecular tests distinguish it."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Stress can cause chlorosis, reddening or stunting but does not establish Spiroplasma infection."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue for validated pathogen-specific laboratory assays; do not diagnose from symptoms alone."
+          ],
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Severity depends on infection timing, genotype, environment and pathogen combinations.",
+          "Corn leafhopper vector presence may indicate risk where vector and pathogen occur; cited evidence is principally from the Americas."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "References do not establish current prevalence or confirmed occurrence in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Spiroplasma kunkelii is transmitted by corn leafhopper Dalbulus maidis during feeding; insects acquire pathogen from infected plants.",
+          "conditions": "Validate local vector species, host range and transmission importance before regional risk scoring.",
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are supportive only; related viruses and nutrient/abiotic disorders overlap.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Record internode length, upper-canopy chlorosis, leaf reddening, tillering and ear abnormalities.",
+          "Survey leafhoppers but do not treat their presence as confirmation; sample symptomatic and asymptomatic controls."
+        ],
+        "laboratory_methods": [
+          "PCR or validated molecular assays for S. kunkelii; differential testing for maize bushy stunt phytoplasma and relevant viruses.",
+          "Collect leaf tissue near base of symptomatic leaves/midrib and preserve per diagnostic laboratory instructions."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "upper_canopy_leaf_symptoms",
+          "internode_length_comparison",
+          "ear_kernel_fill_and_tillers"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "field distribution and recent weather",
+          "vector observations, if any"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "capture youngest and older leaves where relevant",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use resistant varieties where locally validated and manage vector/volunteer-host risks through integrated local measures. Do not apply insecticides solely on symptom appearance.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "uc_ipm_corn_stunt",
+            "okstate_integrated_corn_stunt_2026",
+            "bayer_red_stunt_complex"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "uc_ipm_corn_stunt",
+          "title": "Corn Stunt",
+          "publisher": "University of California Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/corn-stunt/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Spiroplasma symptoms and Dalbulus maidis transmission."
+        },
+        {
+          "source_id": "okstate_integrated_corn_stunt_2026",
+          "title": "Integrated Management of Corn Stunt",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Pathogen complex, symptoms, vector acquisition and molecular diagnosis."
+        },
+        {
+          "source_id": "bayer_red_stunt_complex",
+          "title": "Corn Stunt Spiroplasma Disease and Red Stunt Disease Complex",
+          "publisher": "Bayer Crop Science",
+          "url": "https://www.cropscience.bayer.us/articles/bayer/corn-stunt-spiroplasma-disease-and-red-stunt-disease-complex",
+          "source_type": "technical_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Differentials among Spiroplasma, phytoplasma and viral stunt agents."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Corn stunt is a pathogen complex in some regions; this record routes Spiroplasma kunkelii and must not absorb phytoplasma or viral diagnoses.",
+          "Sources do not establish current Nigerian occurrence of S. kunkelii or D. maidis.",
+          "Do not infer one causal agent from reddening, stunting or leafhopper presence.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or chemical recommendation is made."
+        ]
+      }
     }
   ],
   "governance": {
@@ -7735,6 +8845,116 @@
       "retrieved_on": "2026-12-30",
       "publication_date": null,
       "claim_scope": "Supports head smut attack on tassels and ears, black spore masses, malformed ears lacking normal cob/kernels."
+    },
+    {
+      "source_id": "umn_gosss_wilt_2018",
+      "title": "Goss's bacterial wilt and leaf blight on corn",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/gosss-bacterial-wilt-and-leaf-blight-on-corn",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Pathogen, freckles, bacterial ooze, vascular symptoms, wound entry and residue survival."
+    },
+    {
+      "source_id": "crop_protection_network_gosss_overview",
+      "title": "An Overview of Goss's Bacterial Wilt and Blight",
+      "publisher": "Crop Protection Network",
+      "url": "https://cropprotectionnetwork.org/publications/an-overview-of-gosss-bacterial-wilt-and-blight",
+      "source_type": "extension_research_network",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Diagnostic confirmation, bacterial streaming and differentials."
+    },
+    {
+      "source_id": "uc_ipm_maize_dwarf_mosaic",
+      "title": "Maize Dwarf Mosaic",
+      "publisher": "University of California Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/maize-dwarf-mosaic/",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MDMV symptoms, aphid transmission, grass hosts and management."
+    },
+    {
+      "source_id": "tamu_corn_disease_handbook_mdmv",
+      "title": "Corn: Texas Plant Disease Handbook",
+      "publisher": "Texas A&M AgriLife Extension",
+      "url": "https://plantdiseasehandbook.tamu.edu/food-crops/cereal-crops/corn/",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MDMV foliar mosaic, stunting, tillering and aphid transmission."
+    },
+    {
+      "source_id": "cimmyt_mln_manual_2021",
+      "title": "Maize Lethal Necrosis Disease Management: Technical Manual",
+      "publisher": "CIMMYT",
+      "url": "https://mln.cimmyt.org/wp-content/uploads/sites/39/2021/10/MLN-Disease-Management_Technical-Manual.pdf",
+      "source_type": "international_organization",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MCMV-alone symptoms, distinction from MLN, tissues and transmission."
+    },
+    {
+      "source_id": "hawaii_mcmv_fact_sheet",
+      "title": "Maize Chlorotic Mottle",
+      "publisher": "University of Hawaii CTAHR / Hawaii Department of Agriculture",
+      "url": "https://dab.hawaii.gov/wp-content/uploads/2018/05/PA-MCMV-corteva-2-15-23-All-Docs.pdf",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MCMV symptoms, ELISA/PCR and differential cautions."
+    },
+    {
+      "source_id": "dpv_maize_rayado_fino_220",
+      "title": "Maize rayado fino virus: Description of Plant Viruses No. 220",
+      "publisher": "Descriptions of Plant Viruses",
+      "url": "https://www.dpvweb.net/dpv/showdpv/?dpvno=220",
+      "source_type": "scientific_reference",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MRFV taxonomy, stippling, stripe symptoms, host range and leafhopper transmission."
+    },
+    {
+      "source_id": "tamu_corn_leafhopper_red_stunt",
+      "title": "Corn Leafhopper and the Red Stunt Disease Complex",
+      "publisher": "Texas A&M AgriLife Extension",
+      "url": "https://mytexas.ag.tamu.edu/publications/corn-leafhopper-and-the-red-stunt-disease-complex/",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "MRFV symptoms differentiated from Spiroplasma and phytoplasma stunt."
+    },
+    {
+      "source_id": "uc_ipm_corn_stunt",
+      "title": "Corn Stunt",
+      "publisher": "University of California Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/corn-stunt/",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Spiroplasma symptoms and Dalbulus maidis transmission."
+    },
+    {
+      "source_id": "okstate_integrated_corn_stunt_2026",
+      "title": "Integrated Management of Corn Stunt",
+      "publisher": "Oklahoma State University Extension",
+      "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
+      "source_type": "university_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Pathogen complex, symptoms, vector acquisition and molecular diagnosis."
+    },
+    {
+      "source_id": "bayer_red_stunt_complex",
+      "title": "Corn Stunt Spiroplasma Disease and Red Stunt Disease Complex",
+      "publisher": "Bayer Crop Science",
+      "url": "https://www.cropscience.bayer.us/articles/bayer/corn-stunt-spiroplasma-disease-and-red-stunt-disease-complex",
+      "source_type": "technical_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Differentials among Spiroplasma, phytoplasma and viral stunt agents."
     }
   ]
 }
