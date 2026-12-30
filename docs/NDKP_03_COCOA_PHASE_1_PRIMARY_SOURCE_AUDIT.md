@@ -150,4 +150,49 @@ A secondary technical source lists Nigeria in the historical distribution of cac
 
 ## 14. Expanded inventory position
 
-Inventory v0.3.0 now contains additional primary-source records for nursery *Phytophthora* dieback, *M. incognita* root-knot disease, a six-state CSSV PCR survey, CRIN cocoa-associated fungi and historical disease-control observations. Disease tracks distinguish infectious diseases, insect–fungus injury complexes, physiological conditions and unverified watchlist topics. The catalogue remains incomplete and not diagnostic-release ready. 
+Inventory v0.3.0 now contains additional primary-source records for nursery *Phytophthora* dieback, *M. incognita* root-knot disease, a six-state CSSV PCR survey, CRIN cocoa-associated fungi and historical disease-control observations. Disease tracks distinguish infectious diseases, insect–fungus injury complexes, physiological conditions and unverified watchlist topics. The catalogue remains incomplete and not diagnostic-release ready.
+
+## 15. Six-state CSSV survey — denominators, state counts and vectors
+
+Obok et al. (2021) sampled cacao-growing areas in Abia, Akwa Ibom, Cross River, Edo, Ondo and Oyo during 2012, 2013 and 2016. The paper reports **1,052 trees inspected** and **2,568 leaf samples** (477 symptomatic; 2,091 asymptomatic). ORF1 PCR detected 166 leaf samples: 124/477 symptomatic leaves and 42/2,091 asymptomatic leaves. The overall leaf-sample positivity is therefore 166/2,568 (6.46%), not 166/1,052 trees. The 124/477 and 42/2,091 fractions are also leaf-level denominators, not tree-level incidence.
+
+| State | PCR-positive symptomatic leaves | PCR-positive asymptomatic leaves | Positive leaves | Share of all 166 positive leaves | Surveyed areas | Positive areas | Area prevalence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ondo | 41 | 12 | 53 | 31.9% | 6 | 5 | 83.3% |
+| Oyo | 34 | 8 | 42 | 25.4% | 8 | 6 | 75.0% |
+| Cross River | 16 | 10 | 26 | 15.7% | 8 | 4 | 50.0% |
+| Abia | 13 | 6 | 19 | 11.4% | 3 | 1 | 33.3% |
+| Akwa Ibom | 11 | 4 | 15 | 9.0% | 6 | 2 | 33.3% |
+| Edo | 9 | 2 | 11 | 6.6% | 3 | 1 | 33.3% |
+| **Total** | **124** | **42** | **166** | **100%** | **34** | **19** | — |
+
+The area-prevalence metric is the proportion of surveyed areas in a state with at least one PCR-positive sample. It is not the proportion of infected trees or farms. The study used a degenerate ORF1 primer pair designed from published CSSV genomes and sequenced representative products. Five Nigerian sequence labels appear in the phylogeny (951_Nigeria, 989_Nigeria, 950_Nigeria, 1004_Nigeria and 1007_Nigeria), but their accession identifiers and sample crosswalk were not captured in the accessible extraction. The 166 PCR-positive leaves must not be represented as 166 sequence-confirmed genomes or merged with the CRVBV/CSSGMV full-genome records.
+
+The study collected 526 mealybugs: 295 from leaves, 156 from pods and 75 from trunks/stems. Morphology/COI results listed *Planococcus citri* (297), *Formicococcus njalensis* (118), *Planococcus minor* (43), *Paracoccus marginatus* (15), *Pseudococcus jackbeardsleyi* (13), *Ferrisia virgata* (12) and *Paraputo loranthi* (11); 17 COI sequences did not match the compared pseudococcid sequences. Presence on cacao is not equivalent to demonstrated vector competence. The paper identifies *P. jackbeardsleyi* as a first documented cacao record in Nigeria and calls for further study of its putative vector role. Keep the virus PCR and insect COI datasets as separate evidence streams. citeturn385859search2
+
+## 16. Root-knot nematode, additional Phytophthora diversity and biocontrol leads
+
+### Okeniyi et al. (2009) — *Meloidogyne incognita* clone trial
+
+The full paper describes a CRIN Ibadan screenhouse experiment and a separate nursery re-validation. Twelve genotypes were included: ten candidate clones plus F3 Amazon and Amelonado as susceptible checks. Inoculated seedlings received 5,000 *M. incognita* eggs; root gall index, egg/juvenile populations, reproduction factor and growth/dry matter were assessed. The reported categories are:
+
+- **Resistant:** LCTEEN, T12/11 and AMAZ 15-15.
+- **Tolerant:** T65/7 and ICS1.
+- **Susceptible:** MXC67, T86/2, PA150, T101/15, T53/5, F3 Amazon and Amelonado.
+
+The paper has two internal reporting issues that must not be silently normalized. First, the abstract and methods identify clone T101/15, but Table 1 labels the corresponding row T101/11. Second, the methods state that 192 pots were used, but also state eight pots per genotype for 12 genotypes, which arithmetically totals 96; a separate nursery re-validation is then described. The source needs author clarification before clone-code or pot-denominator data are treated as canonical. The controlled inoculation supports host-response evidence; it does not establish national field prevalence. citeturn695319view1turn695319view0
+
+### Bello et al. — *Phytophthora* from 18 farms
+
+A Nigerian study sampled cocoa pods and pod husks from 18 farms across Ondo, Osun, Ogun and Ekiti and compared V8 tomato-based, cocoa-bean and cocoa pod/bean media. The authors report morphologically identified *P. palmivora* at ten locations, *P. megakarya* at four and *P. tropicalis* at four. V8 medium performed best for isolation in the study. The located report identifies species by sporangial morphology; sequence confirmation, isolate counts and pathogenicity evidence are not established by the abstract. Do not elevate these names to sequence-confirmed case labels without full-text audit. citeturn660595search40
+
+### Ayanwole et al. (2025) — endophyte antagonism
+
+A 2025 Nigerian paper screened fungi isolated from cocoa pods and leaves against a *P. megakarya* isolate in dual culture. Reported inhibition was 83.92% for *Trichoderma asperellum* and 75.35% for *T. harzianum*; several other isolates showed much lower inhibition. This is an in-vitro antagonism screen only. It does not demonstrate field efficacy, suppression on living trees, product safety, formulation stability or a validated treatment recommendation. citeturn660595search1
+
+## 17. Evidence classification and remaining closure work
+
+The inventory now distinguishes: (a) CSSV ORF1 leaf-PCR screening from sequence-defined CRVBV/CSSGMV genomes; (b) tree, leaf and surveyed-area denominators; (c) mealybug presence from vector competence; (d) *M. incognita* controlled host-response trials from field prevalence; (e) morphologically assigned *Phytophthora* species from sequence-confirmed species; and (f) in-vitro antagonism from field-tested biological control.
+
+Still open: obtain the five CSSV sequence accessions and sample crosswalk; seek author clarification for the 2009 clone-code and pot-count inconsistencies; audit complete tables and isolate metadata for Bello et al.; and extract the full 2025 biocontrol methods, replication and statistics. The 2017 32/49 versus 33/49 discrepancy, exact pod-severity denominators, seven CRVBV accession-to-isolate mappings, and nursery dieback trial denominators also remain unresolved. No national prevalence claim, diagnostic release or treatment recommendation follows from these additions.
+
