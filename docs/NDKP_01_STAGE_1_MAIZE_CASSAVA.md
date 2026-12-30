@@ -1,7 +1,7 @@
 # NDKP-01 — Stage 1: Maize and Cassava
 
-**Version:** 0.1.0  
-**Status:** Research inventory; not expert-approved or diagnostic-production-ready  
+**Version:** 0.2.0  
+**Status:** Maize research baseline frozen; cassava Phase 1 active; neither crop expert-approved or diagnostic-production-ready  
 **Jurisdiction:** Nigeria (NG)  
 **Scope:** Maize (*Zea mays*) and cassava (*Manihot esculenta*)
 
@@ -96,3 +96,30 @@ Stage 1 is complete only when:
 ## Current implementation boundary
 
 The Stage 1 inventory is a research seed. It is not yet a DiseaseID runtime service, vector index, model integration, approved treatment database or production diagnostic capability. No disease record in this programme should be marked expert-approved until an actual qualified reviewer has completed and documented the review.
+
+
+## Maize tranche disposition — 30 December 2026
+
+The current maize research tranche is frozen as a traceable baseline to allow the programme to move to cassava. This is not a claim that the global maize catalogue is exhaustive or that maize diagnostics are approved.
+
+- 31 maize entries remain in the Stage 1 inventory.
+- The global maize gap analysis contains 57 candidate concepts requiring synonym, host and distinctness reconciliation; these are not 57 confirmed additional diseases.
+- The Phase 2 research register contains 99 evidence dossiers.
+- No dossier is promoted to diagnostic-ready by this closeout; independent expert review and diagnostic evaluation remain outstanding.
+- Nigerian MLN/MCMV status remains evidence-conflicting; historical MMV rhabdovirus identity remains unresolved.
+- The original Nigerian isolate recovery milestone remains open; archive requests are drafted, not sent.
+
+See `knowledge/diseaseid/research/ndkp-01-maize-research-tranche-closeout-v0.1.md`.
+
+## Cassava Phase 1 — active research baseline
+
+The cassava evidence dossier register is `knowledge/diseaseid/research/nigeria-cassava-disease-evidence-dossiers-phase1-v0.1.json`.
+
+Initial dossiers:
+1. Cassava mosaic disease — Nigerian occurrence supported by multiple field surveys and molecular testing for ACMV/EACMV/EACMCV.
+2. Cassava bacterial blight — Nigerian field/PCR evidence; current pathogen nomenclature and assay resolution require review.
+3. Cassava anthracnose — Nigerian field and pathogenicity evidence; historical Colletotrichum forma specialis taxonomy requires modern multilocus reassessment.
+4. Cassava root rot complex — multiple fungi isolated from Nigerian cassava root rot; isolate-level pathogenicity and taxonomic attribution are essential.
+5. Cassava brown streak disease — high-consequence surveillance watchlist only; not confirmed as endemic in Nigeria by the evidence reviewed.
+
+Cassava inventory expanded from four to five disease entries by adding the root rot complex. These records remain research candidates, not approved diagnostic cards.
