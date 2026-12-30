@@ -8,7 +8,8 @@
   "counts": {
     "target_crop_count": 100,
     "registered_crop_count": 100,
-    "diagnosis_enabled_count": 0
+    "diagnosis_enabled_count": 0,
+    "research_seed_crop_count": 1
   },
   "routing_contract": {
     "sequence": [
@@ -4139,15 +4140,141 @@
       "diseaseid": {
         "specialist_id": "DiseaseID",
         "route_key": "diseaseid:tomato",
-        "knowledge_pack_id": "tomato_disease_pack",
-        "status": "registered_not_diagnosis_enabled",
-        "diseases": [],
+        "knowledge_pack_id": "ng_tomato_disease_seed_v0_1",
+        "status": "research_seed_not_expert_approved",
+        "diseases": [
+          {
+            "disease_id": "tomato_anthracnose_fruit_rot",
+            "canonical_name": "Tomato anthracnose fruit rot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_bacterial_canker",
+            "canonical_name": "Tomato bacterial canker",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_bacterial_speck",
+            "canonical_name": "Tomato bacterial speck",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_bacterial_spot",
+            "canonical_name": "Tomato bacterial spot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_bacterial_wilt",
+            "canonical_name": "Tomato bacterial wilt",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_black_leaf_mold",
+            "canonical_name": "Tomato black leaf mold",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_blossom_end_rot",
+            "canonical_name": "Tomato blossom-end rot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_buckeye_rot",
+            "canonical_name": "Tomato buckeye rot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_early_blight",
+            "canonical_name": "Tomato early blight",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_fusarium_wilt",
+            "canonical_name": "Tomato Fusarium wilt",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_gray_mold",
+            "canonical_name": "Tomato gray mold",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_late_blight",
+            "canonical_name": "Tomato late blight",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_leaf_curl_virus_disease",
+            "canonical_name": "Tomato leaf curl virus disease complex",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_leaf_mold",
+            "canonical_name": "Tomato leaf mold",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_postharvest_fruit_rot_complex",
+            "canonical_name": "Tomato post-harvest fruit rot complex",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_powdery_mildew",
+            "canonical_name": "Tomato powdery mildew",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_root_knot_nematode_disease",
+            "canonical_name": "Tomato root-knot nematode disease",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_seedling_damping_off",
+            "canonical_name": "Tomato seedling damping-off complex",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_septoria_leaf_spot",
+            "canonical_name": "Tomato Septoria leaf spot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_southern_blight",
+            "canonical_name": "Tomato southern blight",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_spotted_wilt",
+            "canonical_name": "Tomato spotted wilt disease",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_sunscald",
+            "canonical_name": "Tomato sunscald",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_target_spot",
+            "canonical_name": "Tomato target spot",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_verticillium_wilt",
+            "canonical_name": "Tomato Verticillium wilt",
+            "record_status": "draft"
+          },
+          {
+            "disease_id": "tomato_viral_mosaic_complex",
+            "canonical_name": "Tomato viral mosaic and distortion complex",
+            "record_status": "draft"
+          }
+        ],
         "visual_symptom_ontology": {
-          "ontology_id": "tomato_visual_symptom_ontology",
-          "status": "not_curated",
+          "ontology_id": "gaia_tomato_visual_symptom_ontology",
+          "status": "research_seed_not_expert_approved",
           "classes": []
         },
-        "note": "Empty disease arrays mean not yet curated; they do not mean disease-free. Do not infer pathogens from crop identity."
+        "note": "Links to the existing 25-record tomato research seed. This is not an expert-approved or production-enabled diagnostic pack."
       },
       "insect_pests": {
         "records": [],
