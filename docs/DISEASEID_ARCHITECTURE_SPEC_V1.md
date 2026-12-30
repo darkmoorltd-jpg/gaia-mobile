@@ -422,6 +422,16 @@ Split by farm/site and preferably season, not merely random images, to reduce le
 
 Thresholds must be agreed per disease and risk profile before evaluation. Do not choose thresholds after seeing test results.
 
+### Maize smut class-specific evaluation
+
+The NDKP-01 common-smut and head-smut evaluation must use separate target labels and disease records:
+- `maize_common_smut` — localized gall formation associated with *Ustilago maydis*.
+- `maize_head_smut` — systemic ear and/or tassel replacement associated with *Sporisorium reilianum*.
+
+Do not collapse these into a generic `maize_smut` model class. Include explicit control outcomes for other maize disease/disorder, healthy/no target symptom, insufficient evidence and out-of-distribution inputs. Separate visible phenotype labels from pathogen identity; RGB images alone cannot confirm either pathogen. Group all images from the same plant and farm/site in one dataset partition, and lock an independently adjudicated test set. Head-smut Nigerian field claims require maize-specific Nigerian evidence; sorghum-only records are not sufficient.
+
+The protocol is maintained at `knowledge/diseaseid/evaluation/ndkp-01-maize-smut-evaluation-protocol-v0.1.json`. It is a protocol only: it does not represent an assembled dataset, trained model, measured performance or operational capability.
+
 ## 16. Product experience
 
 Video Agronomist should show:
