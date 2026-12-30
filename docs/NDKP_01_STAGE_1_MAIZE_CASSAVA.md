@@ -274,3 +274,18 @@ The 2009 Onasanya et al. Xoo paper's full text confirms individual Nigerian isol
 The 2012 Alkali RYMV thesis file is confirmed in the ABU repository, but sequence accessions and methods were not extracted in this pass. Ahonsi's full thesis tables and Babatola's 1984 full paper remain outstanding.
 
 Detailed evidence and limitations are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Rice Priority 1 remains open.
+
+
+## Rice Priority 1G — primary-source crosswalk and correction (30 December 2026)
+
+Rice inventory updated to v0.9.0 with 46 source records and 25 candidates.
+
+**Rice blast:** Mutiga et al. (2017) assessed 122 *M. oryzae* isolates from nine African countries, including 33 Nigerian isolate codes. The four Nigerian isolates in Lee's 2019 dissertation (NG-0176, NG-0092, NG-0102, NG-0199) and the four Nigerian PRJEB27419 genome samples (NG0104, NG0110, NG0135, NG0153) are now crosswalked as exact-ID members of the same broader 122-isolate collection, not separate Nigerian collections. Five Nigerian isolates had 0% virulence across the 43-genotype panel; only NG0104 and NG0110 are explicitly named in the article text as further investigated. Do not guess the other three IDs.
+
+**RYMV:** Alkali's 2012 ABU thesis abstract gives state distributions for serological profiles Sep A–F and molecular strain labels S1, S2 and SX. These are distinct classification layers. The accessible abstract provides no sequence accession numbers or isolate-level crosswalk. A 2008 WARDA Nigeria Station experiment also documents use of a highly virulent Nigerian RYMV isolate, but no isolate code/accession is given.
+
+**Rice nematodes:** Akpheokhai's 2013 University of Ibadan PhD thesis provides controlled pathogenicity and cultivar-screening evidence for *Heterodera sacchari* in NERICA rice. Its experimental yield reductions are not national loss estimates or field prevalence.
+
+**Xoo:** The full Onasanya et al. (2013) IJGMB paper (DOI 10.5897/IJGMB2013.0070) confirms it reuses the 2009 50-isolate panel. It identifies XNG-12/13 as WITA9, XNG-14/15 as WITA4 and XNG-16 as WITA8; RAPD analysis reports country-level Mta1 and Mtb molecular types in Nigeria. This valid article is distinct from a separate 2013 ISRN Molecular Biology article with a retraction notice; only the latter is excluded.
+
+Detailed methods, crosswalks, isolate identifiers and limitations are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Rice Priority 1 remains open; no current national prevalence, culture custody, viability or diagnostic validation is established.
