@@ -14,7 +14,7 @@ Phase 1 is deliberately narrow: (1) cacao swollen shoot disease (CSSD) and its b
 
 - Material: 80 leaf samples from CRIN Ibadan and two farmers' plots at Offa-Igbo, Oyo State; 72 symptomatic and eight symptomless.
 - Assay: ACP-ELISA and PAS-ELISA using antisera against mild and severe reference strains.
-- Result: ACP-ELISA detected reactivity in 48/72 symptomatic samples (reported as 60%); PAS-ELISA detected none. Eight symptomless samples were negative.
+- Result: ACP-ELISA detected reactivity in 48/80 total samples (reported as 60%); PAS-ELISA detected none. The study sampled 72 symptomatic and eight symptomless leaves, so 48/72 is not the correct denominator for the paper's reported 60%. Eight symptomless samples were negative.
 - Interpretation: a historically important Nigerian serological detection report. It is not sequence confirmation, not a national prevalence estimate and not evidence that the detected material was CRVBV.
 - Audit concern: the marked disagreement between ACP-ELISA and PAS-ELISA must remain visible in any evidence summary; do not collapse the result to an unqualified “CSSV confirmed” label. citeturn106558search32turn106558search1
 
@@ -29,14 +29,14 @@ Phase 1 is deliberately narrow: (1) cacao swollen shoot disease (CSSD) and its b
 
 - The peer-reviewed *Plant Disease* paper reports 18 symptomatic leaf samples collected in 2017 from Osun and Oyo and nine complete badnaviral genomes; it identifies Cacao red vein-banding virus (CRVBV) as a divergent species associated with CSSD symptoms.
 - This is the strongest sequence-level lead in the current Nigerian cocoa inventory. It remains a two-state, symptom-selected study, not a current national distribution survey.
-- Required extraction: corrected article, full methods, all sequence accessions, isolate/sample IDs, collection sites and the crosswalk to the 2017 proceedings. Keep CRVBV distinct from legacy CSSV terminology and from the wider CSSD-associated badnavirus complex. citeturn906878search1turn906878search3turn906878search12
+- Resolved from the corrected article: nine Nigerian complete-genome accessions are MH029281 (NIG5), MH029282 (NIG18), and MH785297–MH785303 (seven other isolates). The exact NIG-number mapping for those seven accessions remains open. The Ghana isolate MF642724 is not one of the nine Nigerian genomes. The 2024 surveillance paper reports the ICTV working-group species name Cacao swollen shoot Ghana M virus (CSSGMV), formerly CRVBV; preserve CRVBV as the 2019 paper's historical name. Keep CRVBV distinct from legacy CSSV terminology and from the wider CSSD-associated badnavirus complex. citeturn906878search1turn906878search3turn906878search12
 
 ## 3. Black pod evidence
 
 ### Etaware & Adedeji (2019) — 12-station outbreak assessment
 
 - Publisher record describes 12 stations in four cocoa-producing southwestern states, with periodic monitoring and recurrent black pod outbreak at all stations.
-- The abstract reports station/month percentages, but the accessible abstract does not expose enough information to reconstruct all denominators, sampling units, station-to-state mapping or pathogen identification methods.
+- The study separately scored pod severity on a 0–5 scale corresponding to 0, 20, 40, 60, 80 and 100% of an individual pod affected. The headline 100%, 96.7%, 85.7% etc. are severity/damage percentages, not tree-incidence percentages. The exact pod counts underlying each severity percentage are not exposed in the extracted methods. The paper describes morphological identification of P. megakarya, not modern sequence-confirmed species identification.
 - Disposition: include as Nigerian field-monitoring evidence only. Do not turn the abstract percentages into national prevalence or species-level pathogen records. Full PDF and tables are required. citeturn906878search2
 
 ### Etaware (2019) and Etaware et al. (2020) — ETAPOD
@@ -74,3 +74,47 @@ Phase 1 is deliberately narrow: (1) cacao swollen shoot disease (CSSD) and its b
 ## 7. Explicit non-completion statement
 
 No institution has been contacted. No samples, cultures, DNA, raw reads or private datasets have been obtained. No laboratory testing, field validation or independent expert review has been performed. The inventory has not been integrated into GAIA runtime or a released model.
+
+
+## 8. Resolution update — CRVBV accession register and taxonomy
+
+The corrected 2019 Plant Disease article identifies nine Nigerian complete-genome accessions:
+
+| Isolate | GenBank accession | Status |
+|---|---|---|
+| NIG5 | MH029281 | Explicitly mapped in article |
+| NIG18 | MH029282 | Explicitly mapped in article |
+| Other seven Nigerian isolates | MH785297–MH785303 | Accessions confirmed; one-to-one NIG isolate mapping still open |
+
+The Ghana isolate ‘M’ is MF642724. The erratum explicitly says it is from Ghana and was determined exclusively by Illumina sequencing; it is not a tenth Nigerian isolate. The nine Nigerian genomes grouped into two subclades. citeturn203741search0turn203741search3
+
+**Taxonomy update:** the 2024 molecular-surveillance paper reports that the ICTV Badnavirus Working Group revised the species name to *Cacao swollen shoot Ghana M virus* (CSSGMV), formerly CRVBV. Keep CRVBV as the historical/source synonym for traceability. citeturn682316search1turn682316search2
+
+## 9. 2017 proceedings denominator discrepancy — status
+
+The proceedings remain internally inconsistent: abstract 32/49, results 33/49 (65.0%). The published proceedings alone do not resolve the count. The 2019 paper is a separate sample frame: 18 trees (nine each in Oyo and Osun), nine near-complete genomes, and 16/18 positive with a new CRVBV-specific 1,068-bp assay. This does not settle the 32/49 versus 33/49 count. Keep unresolved pending author records or explicit correction. citeturn525765search50turn525765search4turn203741search3
+
+## 10. Black-pod denominator and metric audit — Etaware & Adedeji (2019)
+
+- **Tree incidence:** 100 trees at each of 12 stations, assessed monthly. A tree was counted infected if at least one inspected green or ripe pod showed symptoms. Station-level monthly incidence denominator = 100 trees.
+- **Pod severity:** separately scored on a 0–5 scale corresponding to 0, 20, 40, 60, 80 and 100% of an individual pod affected.
+- **Interpretation:** August station percentages (e.g. 30%, 23%, 16%) are described as tree incidence; September percentages (e.g. 100%, 96.7%, 85.7%) are pod severity/damage. They are not interchangeable prevalence measures.
+- **Remaining limitation:** exact pod counts underlying each severity percentage are not exposed in extracted method text. Sites were purposively selected; results are not national prevalence. citeturn682316view1turn683831view0
+
+## 11. Additional Nigerian cocoa disease and pathogen evidence added
+
+### Phytophthora diversity and population structure
+
+The CRIN 2016 annual report records sampling from Ondo (22 farms, 27 trees, 30 pods, five isolates) and CRIN headquarters in Oyo (one farm, 14 trees, 31 pods, 15 isolates). Detached-pod pathogenicity testing was reported. Morphological delineation assigned the five Ondo isolates to *P. megakarya* and the ten CRIN-HQ isolates to *P. megakarya* (7), *P. palmivora* (2), and *P. capsici* (1). Crucially, the report says molecular analysis was still needed to validate the morpho-cultural identifications. Treat *P. capsici* as provisional, not sequence-confirmed. citeturn683831view1
+
+A 2015 APS meeting abstract reports genotyping-by-sequencing of 95 *P. megakarya* isolates from southern Nigeria and three clonal lineages. This remains a conference-abstract lead; retrieve the full paper, sample register and raw sequence data before reproducible use. citeturn113891search6
+
+### Mirid-associated dieback / stagheadedness
+
+Nigerian historical and 2015 research describes brown cocoa mirid (*Sahlbergella singularis*) feeding injury with secondary fungal colonization and dieback. A 1960 Nigerian report names *Colletotrichia rigiduscula* in necrotic mirid-feeding lesions; a 2015 study evaluates fungi associated with lesions on pods, twigs and feeding punctures. Classify this as an **insect–fungus injury complex**, not a single-agent fungal disease. Extract isolate taxa and pathogenicity evidence before promoting fungal species labels. citeturn113891search1turn113891search57
+
+Cherelle wilt is retained as a separately recorded physiological/fruit-abscission condition, not automatically an infectious disease. Thread blight, pink disease, witches' broom, vascular streak dieback and anthracnose remain watchlist topics until Nigerian primary evidence is recovered; regional/global occurrence alone does not prove Nigerian occurrence.
+
+## 12. Updated release position
+
+The inventory is broader but not complete. Open items: (1) exact NIG isolate mapping for MH785297–MH785303; (2) 32/49 versus 33/49 proceedings discrepancy, requiring author/source records; (3) pod-level denominators behind severity values; (4) full methods and isolate-level data for mirid-associated fungi; and (5) independent taxonomy/pathology review. No runtime integration or diagnostic release is implied.
