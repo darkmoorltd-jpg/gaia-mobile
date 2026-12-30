@@ -47,6 +47,17 @@ Deno.serve(async (req: Request) => {
     .select("id,status").eq("id", activation.configuration_id).eq("status", "approved").maybeSingle();
   if (configError || !config) return response({ error: "NIGERIA_PHASE1_NOT_ACTIVATED" }, 409);
 
+  const digestBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(phone));
+  const phoneDigest = Array.from(new Uint8Array(digestBytes)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const { error: reservationError } = await admin.rpc("identity_agent_reserve_farmer_account_creation", {
+    p_agent_user_id: authData.user.id,
+    p_phone_digest: phoneDigest,
+  });
+  if (reservationError) {
+    const limited = String(reservationError.message || "").includes("RATE_LIMITED");
+    return response({ error: limited ? "AGENT_ACCOUNT_CREATION_RATE_LIMITED" : "FARMER_ACCOUNT_CREATION_NOT_ALLOWED", message: limited ? "This Agent has reached the account creation limit. Try again later." : "An account creation attempt for this phone number was already made recently, or the request is not authorised." }, limited ? 429 : 409);
+  }
+
   // Create a passwordless farmer account. The farmer controls access by completing phone OTP sign-in.
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     phone,
