@@ -493,3 +493,93 @@ Babatola (1984) remains abstract-only. ResearchGate's record explicitly says no 
 8. Request original custody records for the Nigerian Xoo isolates from AfricaRice/WARDA only after confirming current institutional contact and appropriate material-transfer conditions.
 
 Priority 1F has improved provenance resolution but does not close the six research tracks, establish national prevalence, confirm present-day isolate viability/custody, or approve GAIA diagnostic labels.
+
+
+## 16. Priority 1G — isolate crosswalk resolved, RYMV dissertation abstract audited, Xoo molecular paper distinction corrected (30 December 2026)
+
+### 16.1 Rice blast: the previously separate isolate records are now crosswalked to one 122-isolate African collection
+
+Mutiga et al. (2017), *Phytopathology* 107(7):852–863, DOI 10.1094/PHYTO-08-16-0319-R, assessed 122 *Magnaporthe oryzae* isolates from nine sub-Saharan African countries using 43 rice genotypes, including differential lines carrying 24 blast resistance genes.
+
+The Nigerian isolate register contains 33 codes:
+`NG0012, NG0026, NG0054, NG0092, NG0095, NG0102, NG0103, NG0104, NG0110, NG0121, NG0123, NG0126, NG0133, NG0134, NG0135, NG0149, NG0152, NG0153, NG0155, NG0159, NG0176, NG0177, NG0179, NG0190, NG0191, NG0192, NG0197, NG0199, NG0240, NG0245, NG0248, NG0253, NG0264`.
+
+The 2017 article reports five Nigerian isolates with 0% virulence across the entire 43-genotype panel. It explicitly names NG0104 and NG0110 as two of the five; these were followed up by inoculation on wounded leaves, appressorium-development assays and whole-genome sequencing. Both failed to infect in those tested conditions and formed hyphopodia-like structures rather than normal appressoria. The main article text does not identify the remaining three completely avirulent Nigerian isolates. Do not infer their identities from a separate Piz-t reaction table.
+
+**Crosswalk correction:** the four Nigerian isolates in Lee's 2019 Ohio State dissertation (NG-0176, NG-0092, NG-0102, NG-0199) are members of this same 122-isolate collection. Their city/year/cultivar metadata are: NG-0176 (Ibadan, 2009, IRBLKP-K60); NG-0092 (Ikenne, 2009, IRBLI-F5); NG-0102 (Ibadan, 2010, RBLTA2-PI); NG-0199 (Ibadan, 2009, cultivar not determined). They are not a separate Nigerian collection.
+
+The four Nigerian isolate IDs in BioProject PRJEB27419 (NG0104, NG0110, NG0135, NG0153) are also exact-code members of this broader collection. Thus the two groups are different subsets of the same 122-isolate research collection, not unrelated collections:
+- NG0104 and NG0110: two of the five isolates with 0% virulence across the 43-genotype panel; further pathogenicity/appressorium work reported.
+- NG0135 and NG0153: exact-code members of the same collection and represented in the genomic sequence subset.
+- NG-0176, NG-0092, NG-0102 and NG-0199: same collection, with city/year/cultivar metadata reported in Lee (2019).
+
+The 2017 paper reports 78 isolates in SNP phylogeny and seven clades; Nigerian isolates represented in two clades in that subset (NG-1 n=13 and NG-2 n=4). These 17 are not the full Nigerian collection of 33. The VCG analysis used a subset of 65 isolates. Neither clade frequencies nor virulence results are national prevalence estimates. The two NG0104/NG0110 assay results do not establish that those isolates are universally nonpathogenic under all host/environment conditions.
+
+### 16.2 RYMV: Alkali (2012) dissertation abstract yields explicit serotype-state map
+
+The ABU repository abstract for Goni Alkali's 2012 PhD thesis is now fully reviewed at abstract level. Field and screenhouse studies ran from 2008 to 2010. The abstract reports six serological profiles (Sep A–F) and their state distributions:
+
+| Serological profile | States reported |
+|---|---|
+| Sep A | Gombe, Kaduna, Kano, Niger, Sokoto, Zamfara |
+| Sep B | Borno, Gombe, Kaduna, Kano |
+| Sep C | Gombe |
+| Sep D | Borno, Sokoto, Zamfara |
+| Sep E | Borno, Zamfara |
+| Sep F | Kano, Niger, Sokoto |
+
+The same abstract reports molecular characterization labels:
+- S1: Borno, Gombe, Kaduna, Kano, Niger, Sokoto and Zamfara.
+- S2: Gombe, Kaduna and Niger.
+- SX: swamp sites in Borno, Gombe, Kaduna, Kano and Zamfara.
+
+The thesis also reports 16 weed species that tested serologically positive in infected areas and screenhouse yield-loss ranges of 6.59–79.11% in rainy season and 3.65–81.67% in dry season across tested cultivars.
+
+**Critical nomenclature control:** Sep A–F are serological profiles; S1/S2/SX are the thesis's molecular strain labels. They are not interchangeable. The accessible abstract does not provide isolate-to-state crosswalks, sample denominators, molecular target/primer details, GenBank accessions or phylogenetic support. No accession numbers are claimed from this thesis. Yield-loss ranges are experimental and cultivar-specific, not national loss factors.
+
+A separate 2008 WARDA Nigeria Station screenhouse study used a highly virulent Nigerian RYMV isolate propagated on BG90-2 and compared mechanical inoculation with transmission by *Oxya hyla*, *Locris rubra* and *Chnootriba similis*. It used eight differential genotypes, three replications and ELISA viral-content assessment. The isolate has no public code or sequence accession in the inspected article.
+
+The Alkali 2014 Borno first-report and 2014 northern Nigeria molecular-characterization papers were confirmed as bibliographic references in a 2017 review, but the original 2014 articles were not independently retrieved. They remain retrieval leads, not newly verified primary data. The older Nigerian Nia, Ni1 and Ni2 sequence accessions remain the independently sequence-backed historical records already listed in this audit.
+
+### 16.3 Rice nematodes: University of Ibadan thesis adds controlled pathogenicity evidence for Heterodera sacchari
+
+Akpheokhai (2013), University of Ibadan PhD thesis, *Pathogenicity of Heterodera sacchari (Luc and Merny) and its interaction with Botryodiplodia theobromae on some NERICA rice cultivars*, was inspected from the institutional repository PDF.
+
+Abstract-level design:
+- 24 upland rice cultivars screened using three-week-old seedlings inoculated with 0 or 5,000 *H. sacchari* eggs.
+- Pathogenicity assessed on NERICA 1, 2, 3, 8 and 14 in pot and field experiments over two cropping seasons.
+- Pot inoculum levels 0, 5,000 and 10,000 eggs per pot; four replicates; RCBD.
+- Field experiment used a split-plot design.
+- 21 cultivars were rated susceptible; NERICA 6 and NERICA 8 moderately resistant; CG14 most resistant.
+- Thesis reports reductions under its experimental conditions: growth 41.8%, root weight 55.4%, yield 67.7% following *H. sacchari* inoculation.
+- Combined nematode/fungus treatment produced additional reductions.
+
+These are controlled experimental outcomes, not field prevalence or general expected farm losses. The thesis cites Babatola (1984) as reporting 25 rice-associated nematode species in 11 genera and includes *Hirschmanniella imamuri* among economically important taxa. This is a secondary citation until Babatola's original full article is obtained. The existing root-nematode complex record now includes *H. imamuri* with that provenance caveat.
+
+### 16.4 Xoo: 2013 RAPD paper is valid and distinct from the separate retracted 2013 paper
+
+The full text of Onasanya et al. (2013), *Two genotypes of Xanthomonas oryzae pv. oryzae virulence identified in West Africa*, DOI 10.5897/IJGMB2013.0070, was inspected from the Afe Babalola University repository.
+
+The paper explicitly says its 50 Xoo isolates were the same isolates used in Onasanya et al. (2009). Its Table 1 gives Nigerian isolate host-cultivar labels:
+- XNG-12 — WITA9
+- XNG-13 — WITA9
+- XNG-14 — WITA4
+- XNG-15 — WITA4
+- XNG-16 — WITA8
+
+The 2013 paper screened 60 RAPD primers and selected 12, generating 210 bands of which 136 (64.8%) were polymorphic. It reports two molecular types, Mta and Mtb, with Mta subgroups Mta1 and Mta2. At country level, Nigeria had Mta1 (virulent) and Mtb (mildly virulent). The study does not assign each Nigerian isolate individually to a molecular subgroup in its textual table; do not infer per-isolate Mta/Mtb assignments from the country-level counts.
+
+This 2013 IJGMB article is **not** the separate 2013 ISRN Molecular Biology article with a PubMed-indexed retraction notice (DOI 10.1155/2013/160157). They are distinct publications. The IJGMB RAPD paper is retained as historical evidence with marker limitations; the separate retraction-noticed article remains excluded. The 2013 RAPD paper is explicitly a reanalysis of the 2009 50-isolate panel, not a second independent collection.
+
+RAPD molecular types are anonymous dominant-marker clusters, not genome phylogeny or formal pathovar taxonomy. The country-level presence of Mta1 and Mtb in Nigeria does not establish current population frequencies or present-day distribution.
+
+### 16.5 Priority 1G disposition
+
+| Track | New finding | Remaining limitation |
+|---|---|---|
+| Blast | 33 Nigerian codes in the 122-isolate collection; Lee and PRJEB records crosswalked into same collection | Full culture custody and exact five avirulent isolate IDs still unresolved |
+| RYMV | Alkali thesis abstract gives Sep A–F state map and S1/S2/SX state distribution | Molecular methods, isolate IDs, sequence accessions and primary 2014 papers still outstanding |
+| Nematodes | UI 2013 thesis gives experimental H. sacchari pathogenicity and cultivar response | Not prevalence; Babatola 1984 full text still unavailable |
+| Xoo | Valid 2013 RAPD article reuses 2009 panel; Nigerian host cultivars and country-level Mta1/Mtb evidence | No exact farm/state/collection-date or current culture custody; RAPD is not genome taxonomy |
+
+No culture material has been requested, obtained or tested. No institutional or author contact has been made. No isolate is confirmed viable or currently held at a named repository. Rice Priority 1 remains open.
