@@ -274,3 +274,32 @@ The paper reports *Aspergillus flavus*, *A. niger*, *Botryodiplodia theobromae*,
 ## 30. Updated cocoa evidence closure position
 
 The inventory now contains 24 source records and remains at 10 candidate tracks; the Ekiti study strengthens the existing postharvest stored-bean mould track rather than creating a new field disease. Its 20-store/1,000-bean sampling frame is now recorded, with the eight-versus-nine taxa inconsistency and missing affected-bean prevalence explicitly flagged. Priority unresolved work remains the swollen-shoot PCR discrepancy and sequence accession crosswalks, black-pod pod-severity denominators, nematode trial inconsistencies, CRIN isolate-to-sequence mapping, and full-text nursery dieback trial data. Do not transition to timber yet.
+
+
+## 31. 2017 swollen-shoot PCR count — source-internal discrepancy adjudicated
+
+The full ICCO proceedings PDF has now been audited beyond the abstract. The abstract reports **32/49 (65.3%)** positive, but the full “Results and Discussion” section explicitly reports **33/49 (65.0%)** positive and 16/49 negative for the 577-bp intergenic-region PCR assay. The methods describe 49 symptomatic leaf samples from Ondo, Osun and Oyo; the results text is the more detailed primary-results statement. For GAIA's evidence record, the operationally transcribed result should therefore be **33/49**, while retaining **32/49** as the abstract's conflicting value and flagging it as an internal publication error. No raw laboratory worksheet, sample-level PCR sheet or formal erratum was located, so this resolves the published-text conflict, not the underlying laboratory truth. citeturn561699view0
+
+**Do not conflate the sample frames.** The same proceedings separately describe **18 additional samples** from Oyo and Osun for full-genome work; nine apparently complete genomes were obtained. The 49-sample 577-bp screening denominator and the 18-sample genome-selection denominator are not interchangeable. The 2019 *Plant Disease* paper likewise reports 18 symptomatic samples and nine complete genomes. The available sources do not prove a sample-by-sample identity crosswalk between the 49-screen and 18-genome frames. citeturn561699view0turn678181search0
+
+## 32. CRVBV genome isolate labels and accession crosswalk — partial closure
+
+The 2017 proceedings' RT-RNase H pairwise matrix names the nine Nigerian full-genome isolates in sequence order as **NIG1, NIG9, NIG5, NIG7, NIG12, NIG13, NIG6, NIG16 and NIG18**. Its full-genome tree places those nine labels in the Nigerian CRVBV clade. The 2019 *Plant Disease* article explicitly maps **NIG5 → MH029281** and **NIG18 → MH029282**, and states that **MH785297–MH785303** are the other seven Nigerian genomes. Thus, the nine accessions and nine isolate labels are now both established, but the seven remaining one-to-one links are not published in the accessible article text. Do not assign the remaining accession IDs to NIG1/NIG9/NIG7/NIG12/NIG13/NIG6/NIG16 by order or by guessed sequence length. citeturn272269view0turn272269search2
+
+The 2019 supplementary Table S2 groups MH785297–MH785303, MH029281 and MH029282 in a row labelled “Cacao swollen shoot Ghana M virus” (CSSGMV), together with **MF642724**, which is a separate Ghana accession. A footnote to the supplementary identity matrix states that CRVBV isolates belong to the accepted species CSSGMV. This is a taxonomic/species-label reclassification of the Nigerian CRVBV lineage; it is **not** evidence that MF642724 is Nigerian, nor does the grouped row provide isolate-by-isolate accession mapping. Keep original source nomenclature (“CRVBV”) and later accepted species label (“CSSGMV”) as separate fields/aliases in GAIA's reference model. citeturn252882view2turn272269search8
+
+### Crosswalk status for reference ingestion
+
+| Genome isolate label | GenBank accession | Evidence status |
+|---|---|---|
+| NIG5 | MH029281 | Explicitly mapped in 2019 primary article |
+| NIG18 | MH029282 | Explicitly mapped in 2019 primary article |
+| NIG1 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG9 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG7 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG12 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG13 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG6 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+| NIG16 | MH785297–MH785303, one of seven | Isolate-specific accession unresolved |
+
+For GAIA, accession-level records may be created for all nine verified Nigerian complete genomes, but the seven unresolved isolate labels must remain null/unknown rather than guessed. The source-level sequence set is strong enough to support a species-level reference set; it is not yet sufficient to connect every genome accession to the paper's isolate code, collection tree, exact locality or symptom record. A final crosswalk requires original sequence submission metadata, GenBank flat-file source qualifiers/submitter records, the authors' sequence manifest or laboratory sample register. The 2017 49-sample PCR result should be stored as an aggregate study observation, not as a list of 49 individually verified infected farmer records.
