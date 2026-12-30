@@ -156,7 +156,7 @@ export default function AgentRegister(){
   const cancelIntake=async()=>{
     if(!intakeId)return;Alert.alert('Cancel draft?','This will cancel the current draft. It cannot be claimed.',[
       {text:'Keep draft',style:'cancel'},
-      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
+      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setFarmerEmail('');setInitialPassword('');setAccountCreated(false);setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
     ]);
   };
 
