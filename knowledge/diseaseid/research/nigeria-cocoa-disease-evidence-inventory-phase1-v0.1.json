@@ -1,15 +1,15 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "review_date": "2026-12-30",
-  "status": "research_inventory_primary_sources_located_pending_full_audit_taxonomy_review_and_expert_validation",
+  "status": "expanded_primary_source_audit_with_crvbv_accessions_and_black_pod_denominators; broader_taxonomy_and_expert_review_pending",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
     "jurisdiction": "Nigeria"
   },
-  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready.",
+  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback.",
   "evidence_rules": [
     "Keep historical CSSV serology, CSSD-associated badnavirus PCR, and sequence-defined CRVBV evidence distinct.",
     "Do not infer virus species from swollen-shoot symptoms or from legacy ELISA strain reactivity.",
@@ -18,7 +18,8 @@
     "Distinguish pathogen isolation, morphology, molecular identification, sequence confirmation and pathogenicity.",
     "Do not infer pathogen identity from RGB images; photo triage can only rank visual differentials.",
     "Do not make chemical-control recommendations without current Nigerian registration, product label, efficacy and local-context review.",
-    "A published report is not proof of current prevalence, current distribution or available viable isolate material."
+    "A published report is not proof of current prevalence, current distribution or available viable isolate material.",
+    "Use current ICTV species nomenclature where verified, while preserving historical names and synonyms exactly as used in original sources."
   ],
   "sources": [
     {
@@ -30,7 +31,7 @@
       "doi": "10.5897/AJB2007.000-2317",
       "url": "https://crin.gov.ng/wp-content/uploads/2021/10/Dongo-and-Orisajo-Status-of-cocoa-swollen-shoot-virus-disease-in-Nigeria-2007.pdf",
       "source_type": "primary_field_sampling_and_serology",
-      "scope": "80 leaf samples from CRIN Ibadan and two farmers’ plots at Offa-Igbo, Oyo State; 72 symptomatic and eight symptomless. ACP-ELISA detected CSSV reactivity in 48/72 symptomatic samples (reported as 60%); PAS-ELISA detected none. Antisera represented mild and severe reference strains.",
+      "scope": "80 leaf samples from CRIN Ibadan and two farmers’ plots at Offa-Igbo, Oyo State; 72 symptomatic and eight symptomless. ACP-ELISA was positive in 48/80 total samples (60%); PAS-ELISA detected none. The 60% denominator is all 80 samples, not 72 symptomatic samples.",
       "limits": "Small, geographically restricted and symptom-selected sample set; ELISA result depends on antisera and assay format. Not a national prevalence estimate, genome identification or evidence that every CSSD case is caused by the same virus species."
     },
     {
@@ -41,7 +42,7 @@
       "year": 2017,
       "url": "https://www.icco.org/wp-content/uploads/2019/07/T3.89.MOLECULAR-GENOMIC-DIVERSITY-OF-PREVIOUSLY-UNDESCRIBED-CACAO-SWOLLEN-SHOOT-BADNAVIRUSES-IN-NIGERIA-1.pdf",
       "source_type": "conference_primary_research_abstract_and_proceedings",
-      "scope": "49 symptomatic leaf samples from Oyo, Osun and Ondo; 32/49 reported PCR-positive for a 577 bp intergenic region. The proceedings report phylogenetic analysis and full-length genome sequencing of selected isolates.",
+      "scope": "49 symptomatic leaf samples from Oyo, Osun and Ondo; proceedings abstract reports 32/49 PCR-positive for a 577 bp intergenic-region target, while results text reports 33/49 (65.0%). Nine selected apparently complete genomes were sequenced. Discrepancy remains unresolved; no evidence establishes that the 2019 18-sample frame is an identical resample.",
       "limits": "Conference proceedings evidence; reconcile the abstract's 32/49 and later results text's 33/49 before using a precise positive fraction. Selected full genomes do not imply all field positives were species-resolved. Extract isolate-level accessions and methods from the full proceedings/article."
     },
     {
@@ -53,7 +54,7 @@
       "doi": "10.1094/PDIS-09-18-1561-RE",
       "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-09-18-1561-RE",
       "source_type": "primary_field_sampling_pcr_and_genome_sequence",
-      "scope": "18 symptomatic cacao leaf samples collected in 2017 from Osun and Oyo; paper reports nine complete badnaviral genomes and describes CRVBV as a previously unidentified species associated with CSSD symptoms.",
+      "scope": "18 symptomatic cacao leaf samples collected March 2017 from nine trees each in Oyo and Osun. Nine yielded approximately 7.0-kbp products and complete genomes. GenBank accessions: MH029281 (NIG5), MH029282 (NIG18), and MH785297–MH785303 (seven other Nigerian isolates; exact isolate-to-accession mapping for these seven not established here). A CRVBV-specific 1,068-bp assay amplified 16/18 field samples. The 2024 surveillance paper reports the ICTV working-group species name Cacao swollen shoot Ghana M virus (CSSGMV) for the species formerly called CRVBV; preserve CRVBV as the historical paper name/synonym.",
       "limits": "Two-state, symptom-selected sampling; association does not establish that CRVBV explains every CSSD-like case or all historical CSSV reports. Review corrected article, full methods, accession list and isolate-level metadata before building reference labels."
     },
     {
@@ -64,7 +65,7 @@
       "year": 2019,
       "url": "https://jara.org.in/archive/assessment-of-black-pod-disease-outbreak-in-southwest-nigeria",
       "source_type": "primary_multisite_field_monitoring",
-      "scope": "12 stations in four cocoa-producing southwestern states monitored periodically; publisher abstract reports recurrent outbreak at all stations and describes monthly station-specific destruction/outbreak percentages.",
+      "scope": "Full PDF audited. Twelve purposively selected stations across Ondo, Osun, Ogun and Oyo were monitored for 13 months (May 2015–May 2016). At each station, 100 trees were assessed monthly; a tree counted infected if any inspected green or ripe pod showed BPD symptoms, so station-level incidence denominator was 100 trees/month. Pod severity was scored separately on a 0–5 scale (0, 20, 40, 60, 80, 100% affected pod portion). Reported 100%, 96.7%, etc. are pod-severity/damage estimates, not tree-incidence percentages. Paper describes morphological P. megakarya identification; taxonomic validation remains limited.",
       "limits": "Sampling frame, denominators, site-to-state mapping, disease diagnosis method and raw tables require full-PDF audit. Abstract percentages must not be treated as national prevalence or independently verified pathogen identity."
     },
     {
@@ -101,7 +102,63 @@
       "url": "https://digitalcommons.unl.edu/plantpathpapers/558/",
       "source_type": "primary_isolation_and_morphological_identification",
       "scope": "Study in five cocoa-producing LGAs spanning Ondo State's three senatorial districts; evaluates locally formulated clarified tomato juice agar and cocoa pod agar for Phytophthora isolation and reports four morphologically identified Botryosphaeriaceae species from cocoa-associated and other orchard hosts.",
-      "limits": "Morphology-based identifications require modern taxonomic reassessment; association/isolation is not sufficient alone to establish causal contribution to black pod or canker. Retrieve full methods, isolate names, host-by-isolate mapping and any pathogenicity results."
+      "limits": "Morphology-based identifications require modern taxonomic reassessment; association/isolation is not sufficient alone to establish causal contribution to black pod or canker. Full isolate-by-host and pathogenicity details remain to be verified."
+    },
+    {
+      "id": "crin_annual_report_2016_phytophthora_diversity",
+      "title": "Annual Report of the Cocoa Research Institute of Nigeria, 2016 — Evaluation of the Diversity of Phytophthora Species causing Theobroma cacao Pod Rot in Nigeria",
+      "authors": "Otuonye AH",
+      "publisher": "Cocoa Research Institute of Nigeria Annual Report 2016 (compiled in 2016–2018 report)",
+      "year": 2016,
+      "url": "https://crin.gov.ng/wp-content/uploads/2023/05/CRIN-Annual-Report-2016-2018.pdf",
+      "source_type": "institutional_primary_sampling_morphocultural_and_pathogenicity_report",
+      "scope": "CRIN report describes 2016 sampling from Ondo (Idanre and Odigbo) and CRIN headquarters, Ibadan. Table reports 22 Ondo farms, 27 trees, 30 pods and five isolates; Oyo/CRIN HQ reports one farm, 14 trees, 31 pods and 15 isolates. Detached-pod pathogenicity tests were conducted. Morphological delineation reported five Ondo isolates as P. megakarya and ten CRIN-HQ isolates as P. megakarya (7), P. palmivora (2), and P. capsici (1).",
+      "limits": "Report states molecular results were intended/further work and concludes molecular analysis would be needed to validate morphology. Treat species assignments as morpho-cultural provisional, not sequence-confirmed. Sampling is small and non-national."
+    },
+    {
+      "id": "kolawole_goss_2015_pm_megakarya_population",
+      "title": "Three clonal lineages of the cocoa pathogen Phytophthora megakarya in Nigeria",
+      "authors": "Kolawole OO; Goss EM",
+      "publisher": "American Phytopathological Society Annual Meeting abstract",
+      "year": 2015,
+      "url": "https://www.apsnet.org/meetings/annual/meetingarchives/2015annual/Pages/2015abstracts.aspx?LID=120",
+      "source_type": "primary_population_genomics_conference_abstract",
+      "scope": "Abstract reports genotyping-by-sequencing of 95 P. megakarya isolates collected from cocoa pods in southern Nigeria; two genetically divergent groups (80 and 15 isolates) and three clonal lineages were described, with the minor group concentrated in southeastern cocoa-growing areas near Cameroon.",
+      "limits": "Conference abstract only in the located source. Obtain full paper, sample register, isolate provenance, SNP dataset and sequence/read accessions before use as a reproducible population-genomics reference."
+    },
+    {
+      "id": "anikwe_otuonye_2015_mirid_dieback",
+      "title": "Dieback of cocoa (Theobroma cacao L.) plant tissues caused by the brown cocoa mirid Sahlbergella singularis Haglund and associated pathogenic fungi",
+      "authors": "Anikwe JC; Otuonye HA",
+      "publisher": "International Journal of Tropical Insect Science 35(4):193–200",
+      "year": 2015,
+      "doi": "10.1017/S1742758415000120",
+      "url": "https://www.cambridge.org/core/journals/international-journal-of-tropical-insect-science/article/abs/dieback-of-cocoa-theobroma-cacao-l-plant-tissues-caused-by-the-brown-cocoa-mirid-sahlbergella-singularis-haglund-hemiptera-miridae-and-associated-pathogenic-fungi/FCBFD07F068566E0DC34F1D913610C0E",
+      "source_type": "primary_field_insect_damage_and_associated_fungi",
+      "scope": "Nigerian-affiliated study evaluates dieback in cocoa tissues associated with brown cocoa mirid Sahlbergella singularis injury and fungi isolated from lesions on pods, twigs and feeding punctures. Describes blast, stagheadedness and mirid-pocket injury syndromes and secondary fungal colonization.",
+      "limits": "Do not label this as a single fungal disease or infer fungal primary causation. Full paper needed to extract taxa, sample counts, pathogenicity evidence and host-tissue mapping; distinguish mirid injury from secondary colonization."
+    },
+    {
+      "id": "dada_agulanna_blackpod_crin",
+      "title": "Blackpod disease and its threat to cocoa yields in southwestern Nigeria: A case study of the Cocoa Research Institute of Nigeria, Ibadan",
+      "authors": "Dada BM; Agulanna FT",
+      "publisher": "Journal of Multidisciplinary and Current Studies; AJOL record",
+      "year": 2026,
+      "url": "https://www.ajol.info/index.php/jmcs/article/view/328550",
+      "source_type": "primary_longitudinal_climate_disease_case_study",
+      "scope": "AJOL abstract reports analysis of black-pod incidence alongside temperature, rainfall and relative humidity at CRIN Ibadan over 1986–2015.",
+      "limits": "Retrieve full paper to verify publication year, incidence definition, source records, missingness, statistical methods and causal interpretation. Single-institution longitudinal case study is not a national survey."
+    },
+    {
+      "id": "kay_longworth_thresh_1960_mirid_colletotrichia",
+      "title": "The interaction between swollen shoot disease and mirids on cocoa in Nigeria",
+      "authors": "Kay D; Longworth JF; Thresh JM",
+      "publisher": "8th Inter-American Cacao Conference proceedings",
+      "year": 1960,
+      "url": "https://www.isppweb.org/icpve/thresh/KayetalProc8thinterAmcacaoConf1960%20The%20interaction%20between%20swollen%20shoot%20disease%20and%20mirids%20on%20cocoa%20in%20Nigeria.pdf",
+      "source_type": "historical_primary_field_and_pathology_report",
+      "scope": "Historical Nigerian report describes Sahlbergella singularis feeding injury on young shoots and secondary invasion of necrotic patches by Colletotrichia rigiduscula, with possible canopy dieback and tree death.",
+      "limits": "Historical taxonomic names and diagnostic methods require modern reassessment. Treat as a mirid-injury/secondary-fungus complex, not proof of a currently prevalent standalone Colletotrichia disease."
     }
   ],
   "candidate_diseases": [
@@ -220,9 +277,92 @@
         "The 2014 study reports multiple orchard hosts; cocoa-specific isolate mapping must be checked.",
         "Causal role in black pod progression is not established by co-occurrence alone."
       ]
+    },
+    {
+      "id": "cocoa_mirid_associated_dieback",
+      "name": "Mirid-associated cocoa dieback / stagheadedness (insect injury with secondary fungal colonization)",
+      "agents": [
+        "Sahlbergella singularis (brown cocoa mirid; primary insect injury agent)",
+        "Colletotrichia rigiduscula (historical Nigerian report of secondary invasion)",
+        "Other opportunistic fungi reported from mirid-associated lesions; taxa require full-paper extraction and validation"
+      ],
+      "priority": "research",
+      "nigeria_status": "historical_nigerian_field_and_pathology_reports_plus_2015_nigerian_affiliated_study; current distribution_and_fungal_causality_not_established",
+      "evidence_source_ids": [
+        "anikwe_otuonye_2015_mirid_dieback",
+        "kay_longworth_thresh_1960_mirid_colletotrichia"
+      ],
+      "visual": [
+        "necrotic feeding punctures and lesions on shoots/twigs",
+        "twig dieback or stagheaded canopy",
+        "localized cankers around feeding injury",
+        "possible secondary fungal growth; not pathogen-specific"
+      ],
+      "differentials": [
+        "CSSD-associated shoot swelling and decline",
+        "Phytophthora stem canker",
+        "other fungal cankers",
+        "drought or root stress",
+        "mechanical injury and other insect borers"
+      ],
+      "confirmation": [
+        "document mirid presence and feeding punctures separately from fungal lesions",
+        "sample advancing lesion margins for isolation",
+        "identify fungi with multilocus sequencing",
+        "conduct pathogenicity and re-isolation before assigning primary fungal causation"
+      ],
+      "limits": [
+        "This is an insect–fungus injury complex, not a single-agent disease label.",
+        "A photograph cannot distinguish primary mirid injury from secondary fungal colonization.",
+        "Do not label Colletotrichia species without current taxonomic confirmation.",
+        "Pest management and fungicide advice require separate current Nigerian regulatory and label review."
+      ]
+    },
+    {
+      "id": "cocoa_phytophthora_pod_rot_species_complex",
+      "name": "Phytophthora pod rot / black pod species complex (including provisional species-level records)",
+      "agents": [
+        "Phytophthora megakarya",
+        "Phytophthora palmivora",
+        "Phytophthora capsici (provisional Nigerian CRIN morphology-based report)"
+      ],
+      "priority": "critical",
+      "nigeria_status": "Nigerian field, institutional isolation, detached-pod pathogenicity and population-genomics reports; species-level confidence varies by source",
+      "evidence_source_ids": [
+        "crin_annual_report_2016_phytophthora_diversity",
+        "kolawole_goss_2015_pm_megakarya_population",
+        "etaware_adedeji_2019_black_pod_outbreak",
+        "etaware_et_al_2020_etapod_plos"
+      ],
+      "visual": [
+        "water-soaked brown lesions expanding across pod surface",
+        "dark brown to black pod rot",
+        "white downy sporulation under humid conditions",
+        "pod mummification and bean damage"
+      ],
+      "differentials": [
+        "other pod rots",
+        "mechanical injury with secondary decay",
+        "sun scorch and physiological pod disorders"
+      ],
+      "confirmation": [
+        "isolate oomycete from advancing lesion margin",
+        "morpho-cultural characterization with appropriate controls",
+        "species-discriminating molecular assay or sequencing",
+        "pathogenicity and re-isolation; preserve isolate provenance"
+      ],
+      "limits": [
+        "P. capsici in the CRIN report is morphology-based and explicitly awaits molecular validation.",
+        "Do not merge pod-incidence, tree-incidence, pod-severity and pod-loss metrics.",
+        "A visual black-pod phenotype does not identify Phytophthora species."
+      ]
     }
   ],
   "next_tracks": [
+    "Resolve exact isolate-to-accession mapping for MH785297–MH785303 using corrected supplementary material and NCBI records; NIG5=MH029281 and NIG18=MH029282 are explicit in the article.",
+    "Update taxonomy mapping: CRVBV is the historical name used in the 2019 paper; the 2024 surveillance paper reports the ICTV Badnavirus Working Group species name Cacao swollen shoot Ghana M virus (CSSGMV). Do not confuse Ghana isolate MF642724 with the nine Nigerian genomes.",
+    "Reconcile 2017 proceedings 32/49 versus 33/49 against source worksheets or author correction; 2019 paper independently reports 16/18 positives using a new 1,068-bp assay, but this does not correct the 49-sample count.",
+    "Audit 2019 black-pod metrics separately: 100 trees/station/month for tree incidence; separate 0–5 pod severity scale. Reconstruct raw pod denominators from figures/tables or author data.",
     "Retrieve and audit full text, supplementary files, tables, figures and sequence accessions for every source.",
     "Reconcile 2017 symposium proceedings sample-positive denominator (32/49 in abstract versus 33/49 in results text) and link selected genomes to sample identifiers.",
     "Extract the 2019 CRVBV article's complete accession table, corrected version and sample/isolate crosswalk.",
@@ -245,7 +385,10 @@
     "No institution has been contacted and no samples, cultures, DNA, raw reads or private datasets have been obtained.",
     "No laboratory testing, field validation or independent expert review has been performed.",
     "No chemical-control recommendation is approved.",
-    "This inventory is not integrated into GAIA runtime or a released diagnostic model."
+    "This inventory is not integrated into GAIA runtime or a released diagnostic model.",
+    "The seven accessions MH785297–MH785303 are identified as Nigerian CRVBV genomes, but their one-to-one mapping to NIG isolate numbers is not fully resolved in this audit.",
+    "The CRIN 2016 Phytophthora species assignments are morpho-cultural provisional; the report itself states molecular validation remains necessary.",
+    "The 2015 Phytophthora megakarya population-genomics record is currently represented by a conference abstract, not an audited full paper or recovered raw dataset."
   ],
   "primary_source_audit_path": "docs/NDKP_03_COCOA_PHASE_1_PRIMARY_SOURCE_AUDIT.md"
 }
