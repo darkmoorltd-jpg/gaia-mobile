@@ -115,7 +115,7 @@ export default function AgentRegister(){
     try{
       const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:id});
       if(error)throw error;
-      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setFarmerEmail(String(data.payload?.email||''));setDocs(data.documents||{});setResidence('NG');setFarmerAuthorized(true);
+      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setDocs(data.documents||{});setResidence(data.residence_country_code||'NG');setFarmerAuthorized(true);
       setNotice('Assisted intake restored. Re-enter NIN and BVN before saving or submitting; they are never returned by the resume endpoint.');
     }catch(e:any){Alert.alert('Could not load intake',e.message||'Check that this intake belongs to your Agent account.');}
     finally{setBusy(false);}
