@@ -115,7 +115,14 @@ function RootNavigator() {
       router.replace('/(auth)/login' as any);
       return;
     }
-    
+
+    // Agent-created farmer accounts must replace the temporary password before
+    // any authenticated route can redirect them into the main app.
+    if (user?.app_metadata?.must_change_password === true && !['first-login-password', 'phone-login-verify'].includes(seg0)) {
+      router.replace('/first-login-password' as any);
+      return;
+    }
+
     if (user && inAuth) {
       const effContext = loginContext || (role === 'agent' ? 'agent' : 'user');
       const dest = effContext === 'agent' ? '/agent/home' : '/(tabs)';
