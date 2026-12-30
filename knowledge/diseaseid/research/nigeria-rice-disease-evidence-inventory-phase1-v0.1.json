@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "review_date": "2026-12-30",
-  "status": "expanded_nigeria_evidence_led_disease_and_nematode_inventory_primary_source_audit_in_progress",
+  "status": "expanded_with_nigeria_strain_level_sheath_rot_evidence_primary_source_audit_in_progress",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -319,6 +319,17 @@
       "url": "https://pdf.usaid.gov/pdf_docs/PNABD498.pdf",
       "scope": "Historical Nigerian rice seed quarantine records and seed-health testing identify multiple seedborne pathogens and quarantine nematode threats including white tip and ufra; 29,888 rice varieties processed during 1975–1982.",
       "limitations": "Interceptions on imported seed lots do not establish field establishment or endemic Nigerian disease. Historical tolerance thresholds are not current regulatory advice."
+    },
+    {
+      "id": "afolabi_2023_nigeria_sheath_rot_genbank_isolates",
+      "title": "Fusarium and Sarocladium Species Associated with Rice Sheath Rot Disease in Sub-Saharan Africa",
+      "authors": "Afolabi et al.",
+      "year": 2023,
+      "doi": "10.3390/d15101090",
+      "url": "https://oar.icrisat.org/12493/1/Diversity_15_10_1-22_2023.pdf",
+      "publisher": "Diversity 15(10), 1090; full open-access article",
+      "scope": "2017 rice samples from two Nigerian locations: Ibadan, Oyo State and Katcha near Badeggi, Niger State. Fifteen Nigerian Fusarium isolates and sixteen Nigerian Sarocladium isolates are itemized in tables with isolate codes and GenBank accession numbers. Fusarium identified with partial EF-1alpha; Sarocladium with concatenated ITS and actin. Twenty-nine isolates selected for pathogenicity assays; three trays x six plants per treatment (n=18), one experiment.",
+      "limitations": "Sampling denominator of plants/fields and selection procedure per site not stated in the extracted methods. Study sample is not prevalence sampling. Pathogenicity assay performed once. Mycotoxin assays were in vitro culture assays, not rice-grain contamination or food-safety tests. One accession appears reused in Table 2 for two isolate rows (MN539091); verify original sequence table before relying on that accession mapping."
     }
   ],
   "candidate_diseases": [
@@ -582,7 +593,8 @@
       "sources": [
         "longtau_2002",
         "aps_rice_blast_resistance",
-        "fusarium_sarocladium_sheath_rot_2023"
+        "fusarium_sarocladium_sheath_rot_2023",
+        "afolabi_2023_nigeria_sheath_rot_genbank_isolates"
       ],
       "visual": [
         "lesions on uppermost sheath enclosing panicle",
