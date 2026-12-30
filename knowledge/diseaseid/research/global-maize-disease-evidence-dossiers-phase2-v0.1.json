@@ -11520,6 +11520,747 @@
         }
       ],
       "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_rayado_fino_virus",
+      "entry_type": "new_research_candidate",
+      "common_name": "Maize rayado fino virus",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Maize rayado fino marafivirus (Marafivirus maydis; verify current ICTV taxonomy)",
+      "nigeria_claim_as_inventory": "No primary Nigerian maize detection located. A maize-virus review lists the virus among globally relevant maize viruses but does not establish Nigerian occurrence. A seed-pest host database lists distribution in the Americas, not Nigeria.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Maize rayado fino marafivirus (Marafivirus maydis; verify current ICTV taxonomy)",
+          "authority": "Provisional working identification; reconcile current ICTV/NCBI/EPPO taxonomy before release.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "provisional"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "requires_taxonomic_and_historical_reconciliation"
+        },
+        "taxonomic_resolution": {
+          "value": "Maize rayado fino marafivirus (Marafivirus maydis; verify current ICTV taxonomy)",
+          "complex_or_species_uncertainty": "Keep distinct from other maize viruses and corn stunt agents; resolve current accepted taxon and historical synonyms.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "provisional"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Zea mays is the principal host in established literature; no direct Nigerian maize-host detection located in this search.",
+          "primary_study_ids": [],
+          "experimental_or_field_context": "No Nigerian maize sample-level primary evidence established in this research pass.",
+          "status": "international_host_context_only_nigeria_unverified"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "not_fully_assessed",
+            "countries_or_regions": [],
+            "source_ids": [
+              "eppo_corn_stunt_complex_2008",
+              "asta_marafivirus_maydis_host"
+            ]
+          },
+          "africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "no_direct_nigerian_maize_evidence_located",
+            "states_or_locations": [],
+            "study_years": [],
+            "diagnostic_basis": null,
+            "source_ids": [
+              "eppo_corn_stunt_complex_2008",
+              "asta_marafivirus_maydis_host"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Fine chlorotic stippling or narrow chlorotic lines along leaf veins; symptoms can be subtle and cultivar-dependent."
+          ],
+          "plant_parts": [
+            "Leaf and whole-plant symptoms"
+          ],
+          "disease_stage_context": "Symptoms are variable and may overlap with other viral, mollicute, phytoplasma or abiotic disorders.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "literature_summary_not_nigeria_validated"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Maize streak virus",
+            "Maize stripe virus",
+            "Maize mosaic virus",
+            "Maize dwarf mosaic virus",
+            "Nutrient or herbicide injury"
+          ],
+          "discriminating_features": [
+            "Agent-specific molecular testing is required; visual symptoms alone are not species-level evidence."
+          ],
+          "known_visual_overlap": [
+            "Streaking, chlorosis, mosaic, reddening and stunting overlap across maize pathogens and abiotic disorders."
+          ],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "provisional"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "Virus-specific RT-PCR/RT-qPCR and sequencing; vector/biological assays may support epidemiology."
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "No Nigeria-validated protocol or Nigerian isolate demonstrated in this pass.",
+            "Do not use visual symptoms to confirm agent identity.",
+            "Assay specificity, controls and sequence confirmation must be reviewed by a specialist."
+          ],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "asta_marafivirus_maydis_host"
+          ],
+          "status": "candidate_methods_not_validated_for_nigeria"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "visual_triage_only_not_agent_confirmation",
+          "observable_features": [
+            "Fine chlorotic stippling or narrow chlorotic lines along leaf veins; symptoms can be subtle and cultivar-dependent."
+          ],
+          "non_image_confirmation_required": [
+            "Virus-specific RT-PCR/RT-qPCR and sequencing; vector/biological assays may support epidemiology."
+          ],
+          "abstention_conditions": [
+            "Symptoms nonspecific or overlapping",
+            "No agent-specific laboratory result",
+            "No Nigerian sample-level evidence"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Cereal plant virology / phytoplasma / mollicute specialist as applicable",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Find primary Nigerian maize studies or archived sample records with agent-specific detection.",
+        "Separate maize host evidence from sorghum, sugarcane, itch grass or other grass-host reports.",
+        "Obtain sequence-confirmed Nigerian isolates and record state, LGA, sampling date, sample denominator and assay controls.",
+        "Reconcile current taxonomy and synonyms with current authoritative taxonomic lists.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "next_actions": [
+        "Keep as research_candidate; no Nigerian occurrence confirmation.",
+        "Search primary Nigerian maize and vector surveillance studies, theses and diagnostic archives.",
+        "Require agent-specific PCR/RT-PCR and sequence confirmation on maize and, where relevant, vectors.",
+        "Do not merge with other maize viruses or corn stunt agents."
+      ],
+      "sources": [
+        {
+          "source_id": "eppo_corn_stunt_complex_2008",
+          "citation": "EPPO Reporting Service 2008/012: Corn stunt complex overview",
+          "doi": null,
+          "url": "https://gd.eppo.int/reporting/article-497",
+          "source_type": "authoritative phytosanitary overview",
+          "evidence_extracted": "Identifies Maize rayado fino virus as one of three distinct corn-stunt-complex agents; does not establish Nigerian occurrence."
+        },
+        {
+          "source_id": "asta_marafivirus_maydis_host",
+          "citation": "ASTA Pest Database for Seeds: Marafivirus maydis host record",
+          "doi": null,
+          "url": "https://phytodatabase.org/detail/host/12063",
+          "source_type": "host/distribution database",
+          "evidence_extracted": "Lists maize as main host and distribution in the Americas; no Nigerian distribution."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_mosaic_virus_rhabdovirus",
+      "entry_type": "new_research_candidate",
+      "common_name": "Maize mosaic virus (MMV; rhabdovirus)",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
+      "nigeria_claim_as_inventory": "Nigeria occurrence on sorghum is mentioned in a 2017 sorghum-virus review citing earlier literature; this is not evidence of infection in Nigerian maize. No Nigerian maize-specific molecular or diagnostic confirmation established here.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
+          "authority": "Provisional working identification; reconcile current ICTV/NCBI/EPPO taxonomy before release.",
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "provisional"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "requires_taxonomic_and_historical_reconciliation"
+        },
+        "taxonomic_resolution": {
+          "value": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
+          "complex_or_species_uncertainty": "Keep distinct from other maize viruses and corn stunt agents; resolve current accepted taxon and historical synonyms.",
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "provisional"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Maize is a recognized host internationally. Nigerian literature retrieved in this pass reports MMV in sorghum reviews, but no primary Nigerian maize sample-level evidence was located.",
+          "primary_study_ids": [],
+          "experimental_or_field_context": "No Nigerian maize sample-level primary evidence established in this research pass.",
+          "status": "international_host_context_only_nigeria_unverified"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "not_fully_assessed",
+            "countries_or_regions": [],
+            "source_ids": [
+              "muhammad_etal_2017_sorghum_virus_review",
+              "fajinmi_etal_2019_ekiti_maize_virus_survey"
+            ]
+          },
+          "africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "no_direct_nigerian_maize_evidence_located",
+            "states_or_locations": [],
+            "study_years": [],
+            "diagnostic_basis": null,
+            "source_ids": [
+              "muhammad_etal_2017_sorghum_virus_review",
+              "fajinmi_etal_2019_ekiti_maize_virus_survey"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Chlorotic mosaic, mottling, streaking and stunting can occur; phenotype alone is nonspecific."
+          ],
+          "plant_parts": [
+            "Leaf and whole-plant symptoms"
+          ],
+          "disease_stage_context": "Symptoms are variable and may overlap with other viral, mollicute, phytoplasma or abiotic disorders.",
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "literature_summary_not_nigeria_validated"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Maize mottle/chlorotic stunt virus",
+            "Maize mild mottle virus",
+            "Maize dwarf mosaic virus",
+            "Maize yellow mosaic virus",
+            "Maize stripe virus",
+            "Maize streak virus"
+          ],
+          "discriminating_features": [
+            "Agent-specific molecular testing is required; visual symptoms alone are not species-level evidence."
+          ],
+          "known_visual_overlap": [
+            "Streaking, chlorosis, mosaic, reddening and stunting overlap across maize pathogens and abiotic disorders."
+          ],
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "provisional"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "Virus-specific RT-PCR/RT-qPCR targeting rhabdovirus genome followed by amplicon sequencing; electron microscopy or vector transmission only as supporting evidence."
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "No Nigeria-validated protocol or Nigerian isolate demonstrated in this pass.",
+            "Do not use visual symptoms to confirm agent identity.",
+            "Assay specificity, controls and sequence confirmation must be reviewed by a specialist."
+          ],
+          "source_ids": [
+            "muhammad_etal_2017_sorghum_virus_review",
+            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+          ],
+          "status": "candidate_methods_not_validated_for_nigeria"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "visual_triage_only_not_agent_confirmation",
+          "observable_features": [
+            "Chlorotic mosaic, mottling, streaking and stunting can occur; phenotype alone is nonspecific."
+          ],
+          "non_image_confirmation_required": [
+            "Virus-specific RT-PCR/RT-qPCR targeting rhabdovirus genome followed by amplicon sequencing; electron microscopy or vector transmission only as supporting evidence."
+          ],
+          "abstention_conditions": [
+            "Symptoms nonspecific or overlapping",
+            "No agent-specific laboratory result",
+            "No Nigerian sample-level evidence"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Cereal plant virology / phytoplasma / mollicute specialist as applicable",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Find primary Nigerian maize studies or archived sample records with agent-specific detection.",
+        "Separate maize host evidence from sorghum, sugarcane, itch grass or other grass-host reports.",
+        "Obtain sequence-confirmed Nigerian isolates and record state, LGA, sampling date, sample denominator and assay controls.",
+        "Reconcile current taxonomy and synonyms with current authoritative taxonomic lists.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "next_actions": [
+        "Keep as research_candidate; no Nigerian occurrence confirmation.",
+        "Search primary Nigerian maize and vector surveillance studies, theses and diagnostic archives.",
+        "Require agent-specific PCR/RT-PCR and sequence confirmation on maize and, where relevant, vectors.",
+        "Do not merge with other maize viruses or corn stunt agents."
+      ],
+      "sources": [
+        {
+          "source_id": "muhammad_etal_2017_sorghum_virus_review",
+          "citation": "Muhammad et al. (2017). Prevalence of Viruses Infecting Sorghum in Nigeria—A Review. International Journal of Plant & Soil Science 17(2):1–11. DOI 10.9734/IJPSS/2017/33722.",
+          "doi": null,
+          "url": "https://www.journalijpss.com/index.php/IJPSS/article/view/241",
+          "source_type": "secondary_review",
+          "evidence_extracted": "Lists maize mosaic virus among viruses reported on Nigerian sorghum; does not establish Nigerian maize host infection. Treat as adjacent-host lead only."
+        },
+        {
+          "source_id": "fajinmi_etal_2019_ekiti_maize_virus_survey",
+          "citation": "Bamiteko et al. (2019). Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria. Nigerian Journal of Biotechnology 36(1):152–158.",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
+          "source_type": "primary_field_survey",
+          "evidence_extracted": "Targeted MSV and MCMV, finding MSV and negative MCMV; does not test MMV and therefore cannot establish its presence or absence."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_corn_stunt_spiroplasma",
+      "entry_type": "new_research_candidate",
+      "common_name": "Corn stunt spiroplasma disease",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Spiroplasma kunkelii (wall-less mollicute bacterium); distinct from maize bushy stunt phytoplasma and Maize rayado fino virus.",
+      "nigeria_claim_as_inventory": "No Nigerian maize-specific S. kunkelii molecular, serological or culture confirmation located. International phytosanitary sources describe distribution as American; do not infer Nigerian occurrence from generic stunting.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Spiroplasma kunkelii (wall-less mollicute bacterium); distinct from maize bushy stunt phytoplasma and Maize rayado fino virus.",
+          "authority": "Provisional working identification; reconcile current ICTV/NCBI/EPPO taxonomy before release.",
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "provisional"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "requires_taxonomic_and_historical_reconciliation"
+        },
+        "taxonomic_resolution": {
+          "value": "Spiroplasma kunkelii (wall-less mollicute bacterium); distinct from maize bushy stunt phytoplasma and Maize rayado fino virus.",
+          "complex_or_species_uncertainty": "Keep distinct from other maize viruses and corn stunt agents; resolve current accepted taxon and historical synonyms.",
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "provisional"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Zea mays is the principal host in the Americas; pathogen is primarily transmitted by Dalbulus maidis. No direct Nigerian maize detection located in this search.",
+          "primary_study_ids": [],
+          "experimental_or_field_context": "No Nigerian maize sample-level primary evidence established in this research pass.",
+          "status": "international_host_context_only_nigeria_unverified"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "not_fully_assessed",
+            "countries_or_regions": [],
+            "source_ids": [
+              "barros_etal_2001_spiroplasma_specific_pcr",
+              "eppo_corn_stunt_complex_2008",
+              "ncbi_spiroplasma_kunkelii"
+            ]
+          },
+          "africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "no_direct_nigerian_maize_evidence_located",
+            "states_or_locations": [],
+            "study_years": [],
+            "diagnostic_basis": null,
+            "source_ids": [
+              "barros_etal_2001_spiroplasma_specific_pcr",
+              "eppo_corn_stunt_complex_2008",
+              "ncbi_spiroplasma_kunkelii"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Chlorotic stripes from leaf base toward apex or margins",
+            "Red-purple streaking",
+            "Shortened internodes and stunting"
+          ],
+          "plant_parts": [
+            "Leaf and whole-plant symptoms"
+          ],
+          "disease_stage_context": "Symptoms are variable and may overlap with other viral, mollicute, phytoplasma or abiotic disorders.",
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "literature_summary_not_nigeria_validated"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Maize bushy stunt phytoplasma",
+            "Maize rayado fino virus",
+            "Maize streak virus",
+            "Maize stripe virus",
+            "Nutrient deficiency and root damage"
+          ],
+          "discriminating_features": [
+            "Agent-specific molecular testing is required; visual symptoms alone are not species-level evidence."
+          ],
+          "known_visual_overlap": [
+            "Streaking, chlorosis, mosaic, reddening and stunting overlap across maize pathogens and abiotic disorders."
+          ],
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "provisional"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "S. kunkelii-specific PCR targeting spiralin gene with validated positive/negative controls; sequencing confirmation; test maize and suspected leafhopper vectors separately."
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "No Nigeria-validated protocol or Nigerian isolate demonstrated in this pass.",
+            "Do not use visual symptoms to confirm agent identity.",
+            "Assay specificity, controls and sequence confirmation must be reviewed by a specialist."
+          ],
+          "source_ids": [
+            "barros_etal_2001_spiroplasma_specific_pcr",
+            "eppo_corn_stunt_complex_2008",
+            "ncbi_spiroplasma_kunkelii"
+          ],
+          "status": "candidate_methods_not_validated_for_nigeria"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "visual_triage_only_not_agent_confirmation",
+          "observable_features": [
+            "Chlorotic stripes from leaf base toward apex or margins",
+            "Red-purple streaking",
+            "Shortened internodes and stunting"
+          ],
+          "non_image_confirmation_required": [
+            "S. kunkelii-specific PCR targeting spiralin gene with validated positive/negative controls; sequencing confirmation; test maize and suspected leafhopper vectors separately."
+          ],
+          "abstention_conditions": [
+            "Symptoms nonspecific or overlapping",
+            "No agent-specific laboratory result",
+            "No Nigerian sample-level evidence"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Cereal plant virology / phytoplasma / mollicute specialist as applicable",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Find primary Nigerian maize studies or archived sample records with agent-specific detection.",
+        "Separate maize host evidence from sorghum, sugarcane, itch grass or other grass-host reports.",
+        "Obtain sequence-confirmed Nigerian isolates and record state, LGA, sampling date, sample denominator and assay controls.",
+        "Reconcile current taxonomy and synonyms with current authoritative taxonomic lists.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "next_actions": [
+        "Keep as research_candidate; no Nigerian occurrence confirmation.",
+        "Search primary Nigerian maize and vector surveillance studies, theses and diagnostic archives.",
+        "Require agent-specific PCR/RT-PCR and sequence confirmation on maize and, where relevant, vectors.",
+        "Do not merge with other maize viruses or corn stunt agents."
+      ],
+      "sources": [
+        {
+          "source_id": "barros_etal_2001_spiroplasma_specific_pcr",
+          "citation": "Barros et al. (2001). Design of a Polymerase Chain Reaction for Specific Detection of Corn Stunt Spiroplasma. Plant Disease 85:475–480. DOI 10.1094/PDIS.2001.85.5.475.",
+          "doi": null,
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS.2001.85.5.475",
+          "source_type": "primary_diagnostic_method",
+          "evidence_extracted": "Describes spiralin-gene PCR specific to S. kunkelii and shows discrimination from maize bushy stunt phytoplasma; not Nigerian occurrence evidence."
+        },
+        {
+          "source_id": "eppo_corn_stunt_complex_2008",
+          "citation": "EPPO Reporting Service 2008/012: Corn stunt complex overview",
+          "doi": null,
+          "url": "https://gd.eppo.int/reporting/article-497",
+          "source_type": "authoritative_phytosanitary_overview",
+          "evidence_extracted": "Describes S. kunkelii as one distinct component of corn stunt complex, mainly in the Americas."
+        },
+        {
+          "source_id": "ncbi_spiroplasma_kunkelii",
+          "citation": "NCBI Taxonomy: Spiroplasma kunkelii, Taxonomy ID 47834",
+          "doi": null,
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=47834&mode=Info",
+          "source_type": "taxonomy_database",
+          "evidence_extracted": "Current taxonomic name and placement."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_bushy_stunt_phytoplasma",
+      "entry_type": "new_research_candidate",
+      "common_name": "Maize bushy stunt phytoplasma disease",
+      "current_record_status": "new_dossier_research_candidate",
+      "provisional_agent_as_inventory": "Maize bushy stunt phytoplasma (MBSP; phytoplasma taxon nomenclature requires current specialist/ICTV-style taxonomic reconciliation); not Spiroplasma kunkelii.",
+      "nigeria_claim_as_inventory": "No Nigerian maize-specific phytoplasma detection located. Do not equate Nigerian maize stunting or yellowing with MBSP; no Nigerian host/geographic claim is justified by evidence retrieved.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Maize bushy stunt phytoplasma (MBSP; phytoplasma taxon nomenclature requires current specialist/ICTV-style taxonomic reconciliation); not Spiroplasma kunkelii.",
+          "authority": "Provisional working identification; reconcile current ICTV/NCBI/EPPO taxonomy before release.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "provisional"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "requires_taxonomic_and_historical_reconciliation"
+        },
+        "taxonomic_resolution": {
+          "value": "Maize bushy stunt phytoplasma (MBSP; phytoplasma taxon nomenclature requires current specialist/ICTV-style taxonomic reconciliation); not Spiroplasma kunkelii.",
+          "complex_or_species_uncertainty": "Keep distinct from other maize viruses and corn stunt agents; resolve current accepted taxon and historical synonyms.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "provisional"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "Zea mays is a recognized host internationally. No direct Nigerian maize MBSP molecular detection located in this search.",
+          "primary_study_ids": [],
+          "experimental_or_field_context": "No Nigerian maize sample-level primary evidence established in this research pass.",
+          "status": "international_host_context_only_nigeria_unverified"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "not_fully_assessed",
+            "countries_or_regions": [],
+            "source_ids": [
+              "eppo_corn_stunt_complex_2008",
+              "corn_stunt_disease_review_2020"
+            ]
+          },
+          "africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "not_established_in_this_pass",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "no_direct_nigerian_maize_evidence_located",
+            "states_or_locations": [],
+            "study_years": [],
+            "diagnostic_basis": null,
+            "source_ids": [
+              "eppo_corn_stunt_complex_2008",
+              "corn_stunt_disease_review_2020"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Bushy growth and shortened internodes",
+            "Small or reddish leaves; red midribs",
+            "Chlorotic or yellow stripes; symptoms overlap with S. kunkelii"
+          ],
+          "plant_parts": [
+            "Leaf and whole-plant symptoms"
+          ],
+          "disease_stage_context": "Symptoms are variable and may overlap with other viral, mollicute, phytoplasma or abiotic disorders.",
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "literature_summary_not_nigeria_validated"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Spiroplasma kunkelii",
+            "Maize rayado fino virus",
+            "Maize streak virus",
+            "Maize stripe virus",
+            "Abiotic stunting"
+          ],
+          "discriminating_features": [
+            "Agent-specific molecular testing is required; visual symptoms alone are not species-level evidence."
+          ],
+          "known_visual_overlap": [
+            "Streaking, chlorosis, mosaic, reddening and stunting overlap across maize pathogens and abiotic disorders."
+          ],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "provisional"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "Phytoplasma-specific 16S rRNA PCR/nested PCR followed by sequencing and phylogenetic placement; use validated controls and consider mixed infection."
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "No Nigeria-validated protocol or Nigerian isolate demonstrated in this pass.",
+            "Do not use visual symptoms to confirm agent identity.",
+            "Assay specificity, controls and sequence confirmation must be reviewed by a specialist."
+          ],
+          "source_ids": [
+            "eppo_corn_stunt_complex_2008",
+            "corn_stunt_disease_review_2020"
+          ],
+          "status": "candidate_methods_not_validated_for_nigeria"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "visual_triage_only_not_agent_confirmation",
+          "observable_features": [
+            "Bushy growth and shortened internodes",
+            "Small or reddish leaves; red midribs",
+            "Chlorotic or yellow stripes; symptoms overlap with S. kunkelii"
+          ],
+          "non_image_confirmation_required": [
+            "Phytoplasma-specific 16S rRNA PCR/nested PCR followed by sequencing and phylogenetic placement; use validated controls and consider mixed infection."
+          ],
+          "abstention_conditions": [
+            "Symptoms nonspecific or overlapping",
+            "No agent-specific laboratory result",
+            "No Nigerian sample-level evidence"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "Cereal plant virology / phytoplasma / mollicute specialist as applicable",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Find primary Nigerian maize studies or archived sample records with agent-specific detection.",
+        "Separate maize host evidence from sorghum, sugarcane, itch grass or other grass-host reports.",
+        "Obtain sequence-confirmed Nigerian isolates and record state, LGA, sampling date, sample denominator and assay controls.",
+        "Reconcile current taxonomy and synonyms with current authoritative taxonomic lists.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "next_actions": [
+        "Keep as research_candidate; no Nigerian occurrence confirmation.",
+        "Search primary Nigerian maize and vector surveillance studies, theses and diagnostic archives.",
+        "Require agent-specific PCR/RT-PCR and sequence confirmation on maize and, where relevant, vectors.",
+        "Do not merge with other maize viruses or corn stunt agents."
+      ],
+      "sources": [
+        {
+          "source_id": "eppo_corn_stunt_complex_2008",
+          "citation": "EPPO Reporting Service 2008/012: Corn stunt complex overview",
+          "doi": null,
+          "url": "https://gd.eppo.int/reporting/article-497",
+          "source_type": "authoritative_phytosanitary_overview",
+          "evidence_extracted": "Identifies maize bushy stunt phytoplasma as distinct from S. kunkelii and Maize rayado fino virus."
+        },
+        {
+          "source_id": "corn_stunt_disease_review_2020",
+          "citation": "Corn Stunt Disease: An Ideal Insect–Microbial–Plant Pathosystem for Comprehensive Studies of Vector-Borne Plant Diseases of Corn (2020).",
+          "doi": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7356856/",
+          "source_type": "peer_reviewed_review",
+          "evidence_extracted": "Describes overlapping symptoms of S. kunkelii and maize bushy stunt phytoplasma; supports differential and need for agent-specific testing."
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     }
   ],
   "governance": {
@@ -11530,16 +12271,22 @@
     "notes": "Phase 2 Batch 3 audited the Nigerian MLN dissertation and downgraded the Nigerian MLND occurrence claim to evidence_conflicting/unresolved. The dissertation reports component-virus ELISA detections but contains material sample-total and maize/weed attribution inconsistencies, and lacks molecular sequence confirmation and verified same-plant co-infection evidence. A 2017 four-state survey found all 108 maize samples negative for MCMV, MDMV and SCMV. Additional dossiers now cover historical MMCSV, MaYMV and MMMV. No record is expert-approved or diagnostic-ready. Separate dossiers were also added for SCMV and MCMV. SCMV has Nigerian maize RT-PCR and sequence evidence from the 2015 northern Guinea savanna survey. MCMV Nigerian status remains evidence_conflicting: one 2018 dissertation reports ELISA detections, while a 2017 four-state survey and a 2019 Ekiti study report negative findings; no sequence-confirmed Nigerian maize MCMV isolate was verified."
   },
   "batch_progress": {
-    "batch_id": "phase2_batch_04",
+    "batch_id": "phase2_batch_05",
     "focus": [
-      "maize_stripe_virus"
+      "maize_rayado_fino_virus",
+      "maize_mosaic_virus_rhabdovirus",
+      "maize_corn_stunt_spiroplasma",
+      "maize_bushy_stunt_phytoplasma"
     ],
-    "dossiers_touched": 1,
+    "dossiers_touched": 4,
     "nigeria_occurrence": {
-      "maize_stripe_virus": "historical_primary_diagnostic_evidence_3_of_3_Nigerian_samples_crystal_positive_no_sequence_confirmation_or_current_prevalence_claim"
+      "maize_rayado_fino_virus": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
+      "maize_mosaic_virus_rhabdovirus": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
+      "maize_corn_stunt_spiroplasma": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass",
+      "maize_bushy_stunt_phytoplasma": "no_direct_nigerian_maize_sample_level_agent_specific_evidence_established_in_this_pass"
     },
     "independent_expert_reviews": 0,
     "diagnostic_ready": 0,
-    "limitations": "Added a distinct maize stripe virus dossier from Bradfute & Tsai (1990). Three of three Nigerian samples with characteristic symptoms had needle-shaped crystals, but the paper did not report sequence confirmation of the Nigerian samples and explicitly cautions that crystals may indicate related rice-stripe-group viruses. This supports historical diagnostic evidence, not modern molecular confirmation or current prevalence. No promotion to diagnostic_ready."
+    "limitations": "Added four separate research-candidate dossiers: maize rayado fino virus, maize mosaic virus (rhabdovirus), Spiroplasma kunkelii, and maize bushy stunt phytoplasma. No direct Nigerian maize sample-level agent-specific evidence was established for these four in this pass. A Nigerian sorghum-virus review mentioning maize mosaic virus is not accepted as Nigerian maize host evidence. No dossier promoted to diagnostic_ready."
   }
 }
