@@ -146,3 +146,34 @@ Images should be rejected for blur, glare, compression, absent scale or missing 
 7. Conduct a prospective Nigerian field validation with blinded expert labels and laboratory reference results before reporting model sensitivity, specificity, confidence or diagnostic accuracy.
 
 **Status decision:** Priority 2A has produced a structured research draft and an explicit isolate-provenance audit. It has **not** completed full accession reconciliation, independent expert review, field validation or diagnostic release. Keep the disease record in `draft`.
+
+
+## Priority 2A.1 — primary-source re-audit update (30 December 2026)
+
+A further full-text inspection of Mutiga et al. (2017) exposed a classification issue that must be preserved in the evidence register:
+
+- The 122-isolate pathotyped collection comprised 85 isolates supplied by CIRAD from a previously assembled West African collection and 37 additional isolates collected by project collaborators during 2012–2014. The 2012–2014 project period is **not** the collection date for all 122 isolates.
+- The 65-isolate vegetative-compatibility (VCG) subset includes Nigerian VCG NG-1 (**n=13**) and NG-2 (**n=4**), totalling 17 Nigerian isolates with VCG assignments. These counts are from the VCG table, not the 78-isolate genotyping-by-sequencing (GBS) subset and not the full 33 Nigeria-coded pathotyped isolates.
+- The study's 78-isolate GBS subset and its seven SNP clades are a separate analysis. Do not label NG-1/NG-2 as SNP clades. The terms VCG and SNP clade are not interchangeable.
+- Five Nigerian isolates were avirulent across the tested rice panel. The main article names NG0104 and NG0110 for additional wounded-leaf and appressorium assays; the other three identities remain unresolved from the inspected main-text narrative.
+- The article's 2023 follow-on resistance panel includes one Nigerian-origin isolate selected from the 2017 collection, but its identity is not given in the accessible text. Do not create a new Nigerian isolate record or assign it an NG code.
+
+### Dada/Fawole source metadata clarified
+
+The journal page identifies the issue as **Vol. 31 No. 1 (2017)** while the current OJS page displays **Published 2024-05-03**. Both values are retained as distinct issue/page metadata. The abstract explicitly reports at least 95.7% ITS-rDNA similarity and 99.1% actin-gene similarity to GenBank *M. oryzae* sequences, but still omits the isolate count, exact isolate labels, site-to-isolate mapping, collection dates and accession IDs. The journal page is indexed, but its full-text/download route was not retrievable in this audit. Therefore, the original accession-reconciliation gate remains open.
+
+### Supplementary Table S1 status
+
+Mutiga et al. explicitly identifies Supplementary Table S1 as the isolate register containing site metadata and the subset participation flags for pathotyping, GBS and VCG analyses. The article landing page exposes the supplement's description, but the actual supplementary file has not yet been retrieved and parsed. Accordingly, isolate-level site/date reconciliation for all 33 Nigerian codes is **not complete**. The VCG group counts above are verified from the article's main-text Table 5, not from an inferred reading of Supplementary Table S1.
+
+### Corrected evidence interpretation
+
+The main-text evidence now supports these separate denominators:
+- Pathotyped African collection: 122 total; 33 Nigeria-coded.
+- GBS genotyping subset: 78 African isolates (plus eight external reference isolates in the reported 86-isolate SNP analysis).
+- VCG subset: 65 total; Nigeria VCG NG-1 n=13 and NG-2 n=4.
+- Completely avirulent Nigerian isolates: five; only NG0104 and NG0110 named in the main text.
+
+These are nested analytical subsets and must never be summed. The 33 Nigerian isolates are not a national prevalence sample. No isolate custody, present viability or transfer permission is established by publication-era storage statements.
+
+**Priority 2A.1 status:** source interpretation corrected; supplementary file and Dada/Fawole primary sequence metadata remain outstanding. Disease record remains `draft` / `not_reviewed`.
