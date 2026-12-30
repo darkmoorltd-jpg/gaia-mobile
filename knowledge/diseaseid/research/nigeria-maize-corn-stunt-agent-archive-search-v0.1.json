@@ -1,0 +1,151 @@
+{
+  "programme_id": "NDKP-01",
+  "title": "Nigeria maize corn-stunt and leafhopper archive search",
+  "version": "0.1",
+  "review_date": "2026-12-30",
+  "scope": {
+    "agents": [
+      "Maize rayado fino virus (MRFV)",
+      "Maize mosaic virus (MMV; rhabdovirus)",
+      "Spiroplasma kunkelii",
+      "Maize bushy stunt phytoplasma (MBSP)",
+      "Maize striate mosaic virus (MSMV)"
+    ],
+    "jurisdiction": "Nigeria",
+    "host_scope": "Zea mays and maize-associated leafhopper vectors",
+    "purpose": "Targeted literature and searchable archive review; not a systematic review and not proof of pathogen absence."
+  },
+  "findings": [
+    {
+      "agent": "Maize striate mosaic virus (MSMV)",
+      "nigeria_status": "no_nigerian_maize_or_vector_detection_located",
+      "evidence_reviewed": [
+        "Fajinmi et al. 2019 Ekiti survey tested MSV and MCMV only.",
+        "Taiwo et al. 2006 Lagos survey tested MSV and MMCSV.",
+        "Mesfin et al. 1992 characterized Nigerian MSV isolates and Cicadulina vectors.",
+        "Alegbejo & Banwo 2005 documented Cicadulina species and MSV at Samaru."
+      ],
+      "interpretation": "None of these studies tested MSMV. They cannot be used as negative MSMV surveys."
+    },
+    {
+      "agent": "Maize rayado fino virus (MRFV)",
+      "nigeria_status": "no_nigerian_maize_or_vector_detection_located",
+      "evidence_reviewed": [
+        "The Nigerian surveys retrieved above did not include MRFV-specific assays."
+      ],
+      "interpretation": "No direct Nigerian maize or vector detection located in this search."
+    },
+    {
+      "agent": "Maize mosaic virus (MMV; rhabdovirus)",
+      "nigeria_status": "no_nigerian_maize_sample_level_detection_located",
+      "evidence_reviewed": [
+        "A 2019 Ekiti survey literature review lists MMV among viruses previously summarized as affecting maize in Nigeria, citing Thottappilly et al. (2007), but the Ekiti field survey itself did not assay MMV.",
+        "A 2017 Nigerian sorghum-virus review is not evidence of Nigerian maize host infection."
+      ],
+      "interpretation": "The older secondary summary is a lead to retrieve Thottappilly et al. (2007) and its underlying primary sources; do not promote to confirmed without original Nigerian maize sample evidence."
+    },
+    {
+      "agent": "Spiroplasma kunkelii",
+      "nigeria_status": "no_nigerian_maize_or_vector_detection_located",
+      "evidence_reviewed": [
+        "Nigeria maize virus surveys retrieved did not report S. kunkelii-specific PCR or serology.",
+        "Alegbejo & Banwo 2005 reports Cicadulina leafhoppers, not D. maidis.",
+        "ISF pest database describes S. kunkelii distribution as North and South America."
+      ],
+      "interpretation": "No direct Nigerian pathogen detection. Presence of other leafhopper genera or maize stunting is not evidence of S. kunkelii."
+    },
+    {
+      "agent": "Maize bushy stunt phytoplasma (MBSP)",
+      "nigeria_status": "no_nigerian_maize_or_vector_detection_located",
+      "evidence_reviewed": [
+        "Nigeria maize virus/vector studies retrieved did not report phytoplasma 16S rRNA PCR or sequence confirmation.",
+        "No D. maidis record located in the targeted Nigeria search."
+      ],
+      "interpretation": "No direct Nigerian MBSP detection. A phytoplasma-specific assay and sequence/phylogenetic placement are required."
+    }
+  ],
+  "nigeria_archive_leads": [
+    {
+      "study": "Taiwo, Hughes & Oke (2006)",
+      "geography": "18 LGAs in and around Lagos",
+      "sampling": "2001–2002 maize field surveys",
+      "agents_assayed": [
+        "MSV",
+        "MMCSV"
+      ],
+      "agents_not_assayed_in_reported_scope": [
+        "MSMV",
+        "MRFV",
+        "MMV rhabdovirus",
+        "S. kunkelii",
+        "MBSP"
+      ],
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30786412/"
+    },
+    {
+      "study": "Fajinmi et al. (2019)",
+      "geography": "16 LGAs, Ekiti State",
+      "sampling": "four fields per LGA, 50 plants per field",
+      "agents_assayed": [
+        "MSV",
+        "MCMV"
+      ],
+      "agents_not_assayed_in_reported_scope": [
+        "MSMV",
+        "MRFV",
+        "MMV rhabdovirus",
+        "S. kunkelii",
+        "MBSP"
+      ],
+      "source": "https://www.ajol.info/index.php/njb/article/view/189243"
+    },
+    {
+      "study": "Alegbejo & Banwo (2005)",
+      "geography": "Samaru, northern Nigeria",
+      "sampling": "field experiments 2000–2002",
+      "vectors_reported": [
+        "Cicadulina arachidis",
+        "Cicadulina mbila",
+        "Cicadulina triangula",
+        "Cicadulina similis"
+      ],
+      "not_detected_or_not_reported": [
+        "Dalbulus maidis"
+      ],
+      "source": "https://www.plantprotection.pl/Relationship-between-some-weather-factors-Maize-streak-virus-genus-Mastrevirus-incidence%2C90213%2C0%2C2.html"
+    },
+    {
+      "study": "Mesfin et al. (1992)",
+      "geography": "Nigeria, multiple ecological zones",
+      "sampling": "MSV isolates from maize, cereals and 18 grass species",
+      "vectors_reported": [
+        "Cicadulina storeyi"
+      ],
+      "not_assayed": [
+        "MSMV",
+        "MRFV",
+        "MMV rhabdovirus",
+        "S. kunkelii",
+        "MBSP"
+      ],
+      "source": "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1992Articles/PlantDisease76n08_789.pdf"
+    }
+  ],
+  "critical_taxonomic_correction": "Maize striate mosaic virus (MSMV) is a mastrevirus (Geminiviridae). Maize yellow striate virus (MYSV) is a distinct cytorhabdovirus (Rhabdoviridae) reported in Argentina. Do not confuse them because both names contain 'striate'.",
+  "surveillance_design_recommendations": [
+    "Sample maize symptomatic and asymptomatic plants across ecological zones, recording GPS, LGA, date, cultivar, growth stage, symptoms, and field-level denominator.",
+    "Collect leafhoppers from maize and adjacent grasses using sweep nets/aspirators; identify morphologically and confirm representative vouchers with COI barcoding.",
+    "Do not assume D. maidis is present in Nigeria. Identify all leafhopper specimens; screen D. maidis separately if found.",
+    "Preserve plant tissue and individual insects separately in validated nucleic-acid-preserving conditions; retain duplicate frozen/dried vouchers and chain-of-custody metadata.",
+    "Run distinct tests: MSMV DNA PCR plus sequence; MRFV RT-PCR; MMV rhabdovirus-specific RT-PCR; S. kunkelii spiralin-gene PCR; MBSP 16S rRNA nested PCR/sequencing.",
+    "Include extraction blanks, no-template controls, positive controls, inhibition controls, duplicate testing and sequence confirmation. Test for mixed infections rather than assuming a single causal agent.",
+    "Do not report national prevalence from convenience or symptomatic-only samples; use a pre-specified stratified sampling design and transparent denominators."
+  ],
+  "limitations": [
+    "Search was targeted to accessible indexed literature and online repositories; it is not exhaustive of unpublished theses, IITA/NCRI archives, state agricultural records, or non-digitized collections.",
+    "No claim of national pathogen absence is justified.",
+    "Historical secondary mention of MMV in Nigeria needs retrieval of its underlying primary source and precise host attribution.",
+    "No evidence of D. maidis in Nigeria was located in this search; absence from retrieved records is not proof of biological absence."
+  ],
+  "promotion_decision": "No Nigeria occurrence status promoted to confirmed for any of the five agents."
+}
