@@ -184,3 +184,40 @@ Field experiment at Warri Experimental Farm in tidal mangrove swamp ecology. Spl
 - Brown spot: direct Nigerian field/ecology and yield-loss studies located; full methods and current distribution remain unresolved.
 
 No disease in this audit is approved for autonomous diagnosis, treatment advice or production release.
+
+
+## 9. Priority 1A — full-text evidence extraction update (2026-12-30)
+
+### 9.1 Dada & Fawole blast paper: accessible article record audited
+The publisher page confirms publication online 3 May 2024, while the journal issue metadata is Vol. 31 No. 1 (2017). Preserve both dates as displayed; do not silently resolve the bibliographic discrepancy. The abstract explicitly identifies six collection locations: Epe, Edozhigi, Abeokuta, Badeggi, Ikenne and Ibadan; laboratories at University of Ibadan and IITA, Ibadan; morphology, ITS rDNA and actin sequence analysis; reported similarity of at least 95.7% (ITS) and 99.1% (actin) to GenBank *M. oryzae* sequences. The publisher's accessible record does not expose isolate counts, sequence accessions, sequence lengths/coverage, sampling dates, phylogenetic support values or pathogenicity methods. Article-level claims remain abstract-level pending full text. Do not infer that all six locations were sampled in the same season or with equal sample numbers.
+
+### 9.2 RYMV — ABU dissertation repository record audited
+The ABU repository page identifies the dissertation as Goni Alkali, submitted December 2012 for a PhD in Crop Protection, with the PDF listed at 7.08 MB. The abstract describes field and screenhouse experiments from 2008–2010. Screenhouse work used a strip-plot design with three replicates; reported critical infection period for most cultivars was 4–8 weeks after sowing. The reported paddy yield-loss ranges were 6.59–79.11% (rainy season) and 3.65–81.67% (dry season) across tested cultivars/conditions. These are experimental ranges, not farmer-field or national loss estimates.
+
+The repository abstract reports RYMV serological testing of weed hosts and describes strains S1, S2 and SX. It reports S2 in Gombe, Kaduna and Niger; SX in swampy sites in Borno, Gombe, Kaduna, Kano and Zamfara. This wording is retained as the dissertation's abstract-level report. The abstract does not provide molecular targets, primer sequences, sequence accessions, sequence phylogeny, isolate-level denominators, assay validation or sufficient details to equate S1/S2/SX with current formal phylogenetic lineages. Full PDF methods, tables and appendices remain required. Reconcile sample/isolate IDs with Alkali et al. (2015) before aggregating counts.
+
+### 9.3 Xoo / BLB — Onasanya et al. (2009) full-text page audited
+The accessible full-text page reports 50 Xoo isolates from seven West African countries, screened against 18 rice cultivars. Crucially, methods state that the isolates were obtained from the Africa Rice Center (WARDA) Plant Pathology Unit in Cotonou and that identity had been confirmed by oxidative biochemical test. Screening took place in a screenhouse at WARDA, Cotonou, February–May 2007, with three replications. The reported country-origin mean lesion length for Nigerian-origin isolates was 20.5%; the Nigerian-origin range shown in the text was 9.3–28.3%. These are controlled screenhouse virulence measurements on the tested differential cultivars, not field disease incidence or prevalence in Nigeria.
+
+The abstract assigns Nigeria the pathotype groups Pta3, Ptb1 and Ptb2. The full-text HTML extraction did not expose the isolate-origin table image (Table 1), so the number and identity of Nigerian isolates remain unresolved. Do not infer the Nigerian isolate count from the 50 total. The methods' oxidative biochemical confirmation is not equivalent to modern pathovar-specific PCR or genome-based identification. The study's pathotype labels are assay-specific phenotypic groups; avoid treating them as universally stable races or contemporary genomic lineages.
+
+A related 2013 Onasanya et al. paper titled “Two genotypes of Xanthomonas oryzae pv. oryzae virulence identified in West Africa” is available in an Afe Babalola University repository. Its abstract reports 60 Operon primers screened, 12 selected, and 50 isolates from seven West African countries; molecular typing divided the collection into Mta/Mtb groups and subgroups. It is a distinct 2013 paper, not interchangeable with the 2009 phenotypic pathotyping paper. A separate PubMed record for an Onasanya et al. 2013 article in ISRN Molecular Biology is explicitly marked **retracted** (PMID 27335673; DOI 10.1155/2013/160157); do not use that retracted article as evidence or as a GAIA source.
+
+### 9.4 NAERLS rice bulletin — extension description only
+The NAERLS Extension Bulletin No. 230, revised September 2014, is a synthesis/extension source, not primary pathogen-confirmation research. It describes bacterial leaf blight as a vascular disease with yellow, water-soaked, undulate lesions beginning at leaf tips or margins, and mentions bacterial exudates and kresek. It separately describes bacterial leaf streak and attributes it to *X. oryzae* pv. *oryzicola*. The bulletin uses older BLB nomenclature (*X. campestris* pv. *oryzae*). Retain as farmer-facing symptom/differential context only; do not use it to prove pathogen occurrence, pathovar identity or contemporary distribution.
+
+### 9.5 Primary-source evidence corrections and controls
+- BLB pathotype study: Nigeria is explicitly listed among country-origin groups, but isolate count and exact Nigerian sampling sites remain unresolved because the table is embedded as an inaccessible image.
+- Do not quote 70–85% incidence or 50–90% yield loss from Sere et al. (2005) as Nigerian-specific results until the primary paper's country-level sampling and calculations are examined. The 2009 article repeats these as a multi-country West African statement.
+- The 2009 Onasanya paper's controlled inoculation measurements cannot be represented as farm prevalence.
+- Do not use the retracted 2013 ISRN Molecular Biology article.
+- Dada & Fawole's two loci provide stronger evidence than morphology alone, but the accessible abstract does not permit accession-level sequence audit.
+- ABU repository abstract is valuable institutional evidence; however, its reported strain names and yield-loss ranges must remain explicitly attributed to the dissertation's experimental conditions.
+
+## 10. Remaining Priority 1A retrieval tasks
+1. Obtain and inspect the ABU dissertation PDF, especially molecular methods, primer/target, sample tables, sequence accessions, strain definitions, host lists and yield tables.
+2. Obtain Dada & Fawole full article PDF and accession list; verify ITS/actin sequences and phylogenetic methods.
+3. Obtain Onasanya 2009 Table 1 at readable resolution to extract Nigerian isolate IDs/count and their original source locations; determine whether source records identify Nigeria or merely a country-of-origin label.
+4. Obtain the 2005 Sere et al. primary article; separate country-specific incidence and yield-loss denominators.
+5. Obtain Aluko 1975 original article and Maji & Imolehin 2003 full text; abstract/AGRIS summaries remain secondary access points.
+6. Verify all DOI metadata and publication-year discrepancies against journal issue records.
