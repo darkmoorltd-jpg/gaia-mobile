@@ -232,3 +232,102 @@ A historical report of isolation is not equivalent to a confirmed disease record
 - DSMZ/LPSN X. cassavae species record and type-strain identifiers: https://lpsn.dsmz.de/species/xanthomonas-cassavae
 
 **Revised scientific conclusion:** CBB and CBN are genuinely distinct pathosystems in the international literature. Nigeria has strong historical evidence for CBB/Xpm, including the 1972 first African report and later surveys. For CBN/Xc, the only Nigerian lead in the dossier is the unresolved Port Harcourt historical isolation paper, while the 2021 pathogen profile lists Xc reports only from East African countries. GAIA must not represent Nigerian CBN as established until the original evidence is recovered and the organism is independently re-identified.
+
+## 9. Priority 8C — Nigerian Xpm population-variation evidence audit
+**Audit date: 2026-12-30.** Public publisher, PubMed/PMC, institutional bibliography and repository records were checked for the Ogunjobi-led Nigerian CBB population studies. This is a structured literature audit; it is not a reanalysis of original isolate collections or raw band matrices.
+
+### A. Ogunjobi, Fagade & Dixon (2006) — south-eastern Nigeria
+Citation: “Molecular variation in population structure of Xanthomonas axonopodis pv manihotis in the south eastern Nigeria.” African Journal of Biotechnology 5(20):1868–1872. DOI 10.5897/AJB2006.000-5077.
+
+What the publisher abstract establishes:
+- 17 putative Xam strains plus two reference strains.
+- Four RAPD primers.
+- Five major clusters at an 80% similarity coefficient; four strains were not grouped with the others in the dendrogram.
+- PCA grouped the strains into three groups.
+- Isolates are reported from south-eastern Nigeria; the accessible abstract does not enumerate the complete site-by-site sampling frame.
+
+Methodological interpretation:
+- RAPD is a fingerprinting method that can reveal polymorphism among tested DNA samples, but it is not a species/pathovar identification assay.
+- Cluster count depends on marker choice, band scoring, similarity coefficient and clustering method. The 80% threshold is an analytical choice, not a natural taxonomic boundary.
+- The study's designation of strains as Xam depends on upstream isolation/identification procedures. The accessible abstract alone does not expose the complete identification, pathogenicity, culture-deposit or sequence-confirmation evidence.
+- Four strains not joining the main dendrogram groups are not thereby proven to be different pathovars or species.
+
+**Audit status:** Abstract-level method/sample audit; retrieve and inspect publisher PDF for isolate provenance, biochemical tests, pathogenicity, DNA extraction, primer sequences, PCR conditions, band reproducibility and raw scoring matrix before stronger claims.
+
+### B. Ogunjobi et al. (2007) — pathological/virulence variation
+Citation: “Pathological variation in Cassava Bacterial Blight (CBB) isolates in Nigeria.” World Applied Sciences Journal 2(6):587–593.
+
+What the accessible abstract record states:
+- 72 strains from a described nationwide disease survey.
+- Greenhouse inoculation against six cassava cultivars: Isu, 96/0037, 60142, 30572, 4(2)1425 and 92/0430.
+- Reported distribution: 12.9% highly virulent, 71.9% virulent, 12.5% less virulent and 2.8% non-pathogenic.
+- Authors suggested possible cultivar/strain specificity based on differential host reactions.
+
+Methodological interpretation:
+- Greenhouse inoculation is stronger functional evidence of pathogenicity than symptom observation or RAPD banding alone, provided inoculum identity, inoculation controls, replication and re-isolation are adequately documented.
+- These percentages classify the 72 tested strains under the authors' scoring system; they are not national strain frequencies, disease prevalence or current population proportions.
+- The accessible abstract does not supply exact isolate origins, numbers per state/zone, inoculation method, replication, controls, scoring rubric details, re-isolation results or molecular confirmation of each strain.
+- “Non-pathogenic” in this assay means no qualifying symptoms under the reported test conditions; it does not automatically mean the strain was not Xpm or was a different species.
+- This paper supports variation in pathogenic response among tested isolates/cultivars, not stable genetically defined Xpm subgroups.
+
+**Audit status:** Abstract-level; obtain full article before accepting the virulence classifications as validated reference phenotypes.
+
+### C. Ogunjobi, Fagade & Dixon (2010 issue) — western Nigeria RAPD/AFLP
+Citation: “Comparative analysis of genetic variation among Xanthomonas axonopodis pv manihotis isolated from the western states of Nigeria using RAPD and AFLP.” Indian Journal of Microbiology 50(2):132–138. DOI 10.1007/s12088-010-0037-6. PMCID PMC3450319.
+
+What the PMC/PubMed abstract establishes:
+- 13 strains designated Xam plus two reference strains.
+- Four RAPD primers and eight AFLP primer combinations.
+- RAPD analysis: four major clusters at 80% similarity; two strains did not cluster; Kwa76A and Ond48A were separated in PCA.
+- AFLP analysis: four clusters at 66% similarity, with two strains separately grouped; PCA grouped four and singled out one strain.
+- Authors interpret RAPD and AFLP as complementary evidence about the genomic structure of the sampled western Nigerian population.
+
+Methodological interpretation:
+- RAPD/AFLP provide anonymous multilocus fingerprints, not sequence-based phylogeny or current pathovar confirmation.
+- Different clustering cutoffs (80% RAPD; 66% AFLP) and separate marker systems mean cluster labels are not directly interchangeable.
+- The same or related isolate collection may have been used in more than one Ogunjobi-led publication. Do not add strain counts across papers as if they were independent isolates without checking strain IDs and provenance.
+- No genome-wide SNP phylogeny, core-genome MLST, whole-genome average nucleotide identity, or publicly linked sequence accession set is established by the abstract.
+- The evidence supports fingerprint diversity among the tested strains; it does not establish stable, geographically discrete, epidemiologically meaningful Nigerian Xpm lineages.
+
+**Audit status:** Stronger access: full article is available through PMC (PMCID PMC3450319). Full-text methods and tables should be transcribed into a structured isolate-level ledger before final evidence grading.
+
+### D. Related 2010 northern Nigeria record — separate publication, not interchangeable
+A 2011 edited conference volume contains a contribution titled “Molecular diversity among cassava bacterial blight caused by Xanthomonas axonopodis pv manihotis isolated from the Northern region of Nigeria” by Ogunjobi, Fagade, Oyelade, Ogunkanmi and Dixon. Its abstract states that AFLP was used on isolates from the Middle Belt and Northern States. The accessible excerpt does not establish the exact number of Xam isolates, reference strains, marker combinations, isolate collection dates or full validation procedures.
+
+Do not conflate this northern-region contribution with:
+- the 2010 western Nigeria RAPD/AFLP paper (13 strains + 2 references);
+- the 2010 screenhouse cassava-accession resistance paper (a host-resistance experiment, not a pathogen population-genetics paper);
+- the 2007 virulence-variation paper (72 strains tested against six cultivars).
+
+### E. What the combined studies do and do not establish
+**Supported, with historical-study qualifiers**
+1. Nigerian cassava-associated Xanthomonas collections designated Xam showed phenotypic/pathogenic-response variation in greenhouse tests.
+2. RAPD and AFLP fingerprints showed polymorphism among selected south-eastern and western Nigerian strain collections.
+3. The studies provide a historical foundation for investigating CBB pathogen diversity and cultivar-by-isolate interactions.
+
+**Not established**
+1. A current, nationally representative Xpm population structure.
+2. Stable Nigerian Xpm subgroups or pathotypes defined by sequence/genome data.
+3. A validated mapping from RAPD/AFLP clusters to virulence, host range, geography or epidemiological behaviour.
+4. That each legacy “Xam” isolate would be identified as Xpm under current taxonomy using whole-genome or validated discriminatory methods.
+5. That the reported strain collections are independent across the 2006, 2007, 2010 and northern-region publications.
+
+### F. GAIA disposition
+- Keep CBB as a Nigerian disease-level record.
+- Add a qualified note: “Historical Nigerian studies report virulence variation and RAPD/AFLP fingerprint polymorphism among isolates designated Xam.”
+- Do not create Nigerian strain/subgroup labels from dendrogram clusters.
+- Do not use RAPD/AFLP cluster membership as a diagnostic class or as a photo-model label.
+- Keep cultivar-specific resistance observations separate from pathogen identity and disease diagnosis.
+- If isolates or DNA are recoverable, prioritize strain-ID reconciliation across papers, authenticated culture provenance, validated Xpm/Xc differential PCR, housekeeping-gene/multilocus sequence analysis and whole-genome sequencing of representative isolates. Link every sequence to a preserved isolate, collection location/date, host cultivar, symptoms, pathogenicity record and accession.
+- For new surveillance, use stratified sampling across cassava-growing agroecological zones and record sampling denominators; do not infer national frequencies from purposive collections.
+
+### G. Sources
+- Ogunjobi et al. (2006), publisher abstract/full-text access: https://academicjournals.org/journal/AJB/article-abstract/6E5F2458907
+- Ogunjobi et al. (2007), University of Ibadan publication bibliography: https://sci.ui.edu.ng/Ogunjobi-publications
+- Ogunjobi et al. (2007), abstract record with 72-isolate virulence results: https://bastion.eurekamag.com/research/023/337/023337143.php
+- Ogunjobi et al. (2010), full PMC article: https://pmc.ncbi.nlm.nih.gov/articles/PMC3450319/
+- Ogunjobi et al. (2010), PubMed record: https://pubmed.ncbi.nlm.nih.gov/23100819/
+- Northern-region AFLP contribution, 2011 conference-volume PDF: https://cuvillier.de/get/ebook/445/9783869556192.pdf#page=93
+- Ogunjobi et al. (2010), cassava accession screenhouse resistance study (distinct host-resistance paper): https://cgspace.cgiar.org/items/9fd926af-604d-412a-bd60-33189a797006
+
+**Revised conclusion:** Historical Nigerian research supports within-collection phenotypic and fingerprint variation among cassava bacterial-blight isolates designated Xam. It does not yet justify named Nigerian molecular lineages, strain-specific image diagnoses, or current nationwide population claims. The immediate scientific priority is isolate-level reconciliation and modern sequence-based re-identification, not creating more disease labels.
