@@ -241,3 +241,14 @@ The selected pathogenicity subset comprised 29 isolates; the FARO44 assay used t
 Additional sources now include a 2022 controlled sheath-blight-by-salinity experiment and a 2025 Makurdi field study of plant-parasitic nematodes associated with rice. The 2024 southwest Nigeria farmer-awareness questionnaire is retained as social/extension evidence only, not nematode specimen occurrence evidence.
 
 The detailed isolate register, molecular methods, sampling limitations and follow-up tasks are recorded in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. No national prevalence is inferred. Primary-source audit for blast, RYMV, bacterial diseases, nematode taxa and other rice disease groups remains open. This remains a research register, not expert-approved or production-ready diagnostic content.
+
+
+## Rice Priority 1D — false-smut, nematode and sheath-blight source audit (30 December 2026)
+
+The rice evidence inventory is now version 0.6.2. The original Ahonsi (1995) ABU false-smut thesis PDF has been located and its abstract extracted. It reports a 1992 Edo State survey, heading-stage pathogenicity in 1993, and 1993–1994 field experiments. The extracted source does not yet expose full sampling denominators or experimental tables; these remain unverified.
+
+Babatola (1980) FAO AGRIS abstract reports *Meloidogyne incognita* in surveyed upland rice-growing areas of Southern Nigeria and screening of 44 rice cultivars in glasshouse and field conditions. Babatola (1984) national rice-nematode survey remains abstract-only in this audit; its species/site claims require original tables and diagnostic-method review.
+
+A methodological correction was made to the 2024 Jigawa sheath-blight paper: the inspected methods use culture isolation, hyphal-tip purification, colony morphology and microscopy. No molecular identification, isolate accession, field denominator or pathogenicity/re-isolation test was found in the inspected methods. It is not to be represented as a molecularly confirmed field isolate or a prevalence survey.
+
+Detailed findings and limits are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Inventory records were corrected accordingly. Rice Priority 1 remains open; these findings do not establish national prevalence or production-ready diagnosis.
