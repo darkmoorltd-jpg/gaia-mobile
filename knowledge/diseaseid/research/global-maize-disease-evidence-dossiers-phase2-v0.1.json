@@ -3,7 +3,7 @@
   "title": "Global Maize Disease Evidence Dossiers — Phase 2",
   "version": "0.1.0",
   "created_on": "2026-12-30",
-  "status": "phase2_batch_03_mln_dissertation_audit_and_additional_maize_virus_dossiers",
+  "status": "phase2_batch_03_mln_audit_and_seven_distinct_viral_dossiers",
   "scope": {
     "crop": "maize",
     "scientific_name": "Zea mays",
@@ -10893,6 +10893,424 @@
         }
       ],
       "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_sugarcane_mosaic_virus",
+      "entry_type": "candidate_gap",
+      "common_name": "Sugarcane mosaic virus (SCMV) on maize",
+      "current_record_status": "first_pass_primary_evidence_extracted",
+      "provisional_agent_as_inventory": "Sugarcane mosaic virus (SCMV), genus Potyvirus; distinguish SCMV infection from maize lethal necrosis, which requires co-infection with MCMV and a compatible potyvirus.",
+      "nigeria_claim_as_inventory": "See separately sourced Nigerian evidence assessment; no geographic extrapolation.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Sugarcane mosaic virus (SCMV).",
+          "authority": "The 2019 Nigerian paper identifies SCMV as genus Potyvirus; current ICTV taxon authority should be checked at final release.",
+          "source_ids": [
+            "SCMV_YAHAYA_2019"
+          ],
+          "status": "primary_source_verified"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [],
+          "status": "not_verified"
+        },
+        "taxonomic_resolution": {
+          "value": "Potyvirus; a single virus taxon, not synonymous with maize lethal necrosis or generic maize mosaic.",
+          "complex_or_species_uncertainty": "SCMV can infect multiple Poaceae hosts. Do not infer MLND from SCMV alone; distinguish other potyviruses and mixed infections.",
+          "source_ids": [
+            "SCMV_YAHAYA_2019",
+            "MLN_BELLO_2021"
+          ],
+          "status": "primary_source_verified"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "field survey, RT-PCR, cloning and sequencing",
+          "primary_study_ids": [
+            "SCMV_YAHAYA_2019"
+          ],
+          "experimental_or_field_context": "2015 survey in the northern Guinea savanna: potyvirus infection detected by RT-PCR in 42/141 maize samples; sequences from nine maize samples among a 45-sample subset were confirmed as SCMV. Complete/near-complete polyprotein sequences of representative maize and sugarcane isolates were also analysed.",
+          "status": "primary_source_verified"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "not_assessed",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "africa": {
+            "status": "not_assessed",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "west_africa": {
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "Nigeria"
+            ],
+            "source_ids": [
+              "SCMV_YAHAYA_2019"
+            ]
+          },
+          "nigeria": {
+            "status": "confirmed_in_nigeria_primary_evidence",
+            "states_or_locations": [
+              "Kaduna State",
+              "Kano State",
+              "Katsina State; northern Guinea savanna"
+            ],
+            "study_years": [
+              "June–July 2015; published 2019"
+            ],
+            "diagnostic_basis": "RT-PCR potyvirus detection in maize; cloning and Sanger sequencing confirmed SCMV in selected maize samples; representative maize isolate genome characterized.",
+            "source_ids": [
+              "SCMV_YAHAYA_2019"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Mosaic and chlorotic patterns reported in field-associated sugarcane mosaic disease; symptoms vary by host and cultivar."
+          ],
+          "plant_parts": [
+            "leaves"
+          ],
+          "disease_stage_context": "The Nigerian study focused on virus detection and molecular characterization; symptoms alone are not specific to SCMV.",
+          "source_ids": [
+            "SCMV_YAHAYA_2019"
+          ],
+          "status": "secondary_source_only"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "Maize dwarf mosaic virus",
+            "Sorghum mosaic virus",
+            "Johnsongrass mosaic virus",
+            "Maize yellow mosaic virus",
+            "MMCSV",
+            "MLND when MCMV co-infection occurs"
+          ],
+          "discriminating_features": [
+            "SCMV-specific RT-PCR/RT-qPCR or sequencing; distinguish potyvirus genus-level amplification from SCMV species-level identification.",
+            "Test MCMV separately if MLND is suspected; SCMV alone is not MLND."
+          ],
+          "known_visual_overlap": [
+            "Mosaic and chlorosis overlap with many viruses and abiotic disorders."
+          ],
+          "source_ids": [
+            "SCMV_YAHAYA_2019"
+          ],
+          "status": "primary_source_verified"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "RT-PCR with potyvirus primers followed by cloning/Sanger sequencing was used in the Nigerian study",
+            "Use validated SCMV-specific RT-PCR/RT-qPCR or sequence diagnostic amplicons; retain controls and isolate metadata"
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "Genus-specific primers initially detect potyviruses, not SCMV alone; species assignment requires sequence evidence.",
+            "Only a subset of field samples was sequenced; 42/141 is potyvirus-positive maize, not automatically SCMV-confirmed prevalence.",
+            "No GAIA image classifier validation."
+          ],
+          "source_ids": [
+            "SCMV_YAHAYA_2019"
+          ],
+          "status": "not_verified"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "mosaic_symptom_candidate_ranking_only",
+          "observable_features": [
+            "leaf mosaic and chlorotic pattern"
+          ],
+          "non_image_confirmation_required": [
+            "SCMV-specific molecular confirmation or sequence identification"
+          ],
+          "abstention_conditions": [
+            "symptoms alone",
+            "genus-level potyvirus result without species identification",
+            "MLND claim based on SCMV detection without MCMV co-infection"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "plant virology / maize pathology",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Extract exact state-wise maize sample counts and isolate accessions from the full article.",
+        "Verify current ICTV accepted taxonomy and diagnostic primer validation.",
+        "Distinguish SCMV-positive maize from sugarcane and itch-grass detections; do not merge crop denominators.",
+        "Establish any co-infection only with same-plant paired assays; SCMV alone is not MLND.",
+        "Independent expert review required."
+      ],
+      "next_actions": [
+        "Verify current taxonomic identity and maize host association.",
+        "Keep virus detection separate from disease-complex diagnosis.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "sources": [
+        {
+          "id": "SCMV_YAHAYA_2019",
+          "citation": "Yahaya, A. et al. (2019). Prevalence and Genome Characterization of Field Isolates of Sugarcane Mosaic Virus (SCMV) in Nigeria. Plant Disease 103:818–824. DOI: 10.1094/PDIS-08-18-1445-RE.",
+          "doi": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30806574/",
+          "year": 2019,
+          "type": "primary_field_survey_RT-PCR_sequence_characterization",
+          "scope": "Northern Guinea savanna; Kaduna, Kano and Katsina States; field survey June–July 2015",
+          "host": "Zea mays, Saccharum officinarum and itch grass; crop denominators separately reported",
+          "method": "RT-PCR with genus-specific primers; cloning and Sanger sequencing; near-complete polyprotein sequence of representative isolates",
+          "claims": [
+            "Potyvirus detected in 42/141 maize samples; SCMV sequence confirmed in nine maize samples within the 45-sample sequence subset; representative maize isolate genome characterized"
+          ],
+          "limitations": [
+            "42/141 is genus-targeted potyvirus detection, not SCMV species prevalence; only subset sequenced."
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
+    },
+    {
+      "dossier_id": "maize_chlorotic_mottle_virus",
+      "entry_type": "candidate_gap",
+      "common_name": "Maize chlorotic mottle virus (MCMV)",
+      "current_record_status": "first_pass_primary_evidence_extracted",
+      "provisional_agent_as_inventory": "Maize chlorotic mottle virus (MCMV), a virus taxon; distinguish single MCMV infection from maize lethal necrosis syndrome requiring compatible potyvirus co-infection.",
+      "nigeria_claim_as_inventory": "See separately sourced Nigerian evidence assessment; no geographic extrapolation.",
+      "research_priority": "high",
+      "promotion_status": "research_candidate",
+      "evidence_assessment": {
+        "accepted_name": {
+          "value": "Maize chlorotic mottle virus (MCMV).",
+          "authority": "Current ICTV family/genus placement to be verified; older papers use Machlomovirus and Tombusviridae.",
+          "source_ids": [
+            "MCMV_BELLO_2021",
+            "MCMV_SALAUDEEN_2017"
+          ],
+          "status": "not_verified"
+        },
+        "synonyms_and_historical_names": {
+          "values": [],
+          "source_ids": [],
+          "status": "not_verified"
+        },
+        "taxonomic_resolution": {
+          "value": "Single maize-infecting virus; MCMV alone is not synonymous with maize lethal necrosis.",
+          "complex_or_species_uncertainty": "MLND is a synergistic disease complex involving MCMV plus a compatible potyvirus. Do not label MCMV-positive samples as MLND without same-plant co-infection and syndrome evidence.",
+          "source_ids": [
+            "MCMV_BELLO_2021",
+            "MCMV_SALAUDEEN_2017",
+            "MLN_MAHUKU_2015"
+          ],
+          "status": "secondary_source_only"
+        },
+        "maize_host_association": {
+          "host": "Zea mays",
+          "evidence_type": "conflicting Nigerian serological field reports",
+          "primary_study_ids": [
+            "MCMV_BELLO_2021",
+            "MCMV_SALAUDEEN_2017"
+          ],
+          "experimental_or_field_context": "Bello (2021) MSc dissertation reports MCMV ELISA-positive maize samples from Kaduna/Kano in 2018; Salaudeen et al. (2017) reports all 108 maize samples from Akwa Ibom, Cross River, Kano and Katsina negative for MCMV. Ekiti survey in 2019 also reported MCMV negative in the tested samples.",
+          "status": "conflicting_evidence"
+        },
+        "geographic_distribution": {
+          "global": {
+            "status": "secondary_source_only",
+            "countries_or_regions": [
+              "MCMV and MLN documented in multiple regions; global distribution not inventoried here."
+            ],
+            "source_ids": [
+              "MLN_MAHUKU_2015"
+            ]
+          },
+          "africa": {
+            "status": "primary_source_verified",
+            "countries_or_regions": [
+              "East African MLN outbreak countries; MCMV component virus documented in regional literature."
+            ],
+            "source_ids": [
+              "MLN_MAHUKU_2015"
+            ]
+          },
+          "west_africa": {
+            "status": "not_assessed",
+            "countries_or_regions": [],
+            "source_ids": []
+          },
+          "nigeria": {
+            "status": "evidence_conflicting",
+            "states_or_locations": [
+              "Kaduna and Kano States: positive ELISA reports in 2018 MSc dissertation",
+              "Akwa Ibom, Cross River, Kano and Katsina: 2017 survey all negative for MCMV",
+              "Ekiti State: 2019 survey targeted MCMV but reported negative serology"
+            ],
+            "study_years": [
+              "2017",
+              "2018",
+              "2019 publication; sampling date needs full-paper confirmation"
+            ],
+            "diagnostic_basis": "2018 dissertation DAS-ELISA positive report; 2017 ACP-ELISA negative survey; Ekiti study reports MCMV negative. No sequence-confirmed Nigerian maize MCMV isolate was verified in this batch.",
+            "source_ids": [
+              "MCMV_BELLO_2021",
+              "MCMV_SALAUDEEN_2017",
+              "MCMV_EKITI_2019"
+            ]
+          }
+        },
+        "diagnostic_phenotype": {
+          "characteristic_symptoms": [
+            "Chlorotic mottling and mosaic may occur; field symptoms are nonspecific and do not establish MCMV."
+          ],
+          "plant_parts": [
+            "leaves"
+          ],
+          "disease_stage_context": "MCMV single infection and MLND co-infection may have different severity; symptoms alone cannot identify MCMV or MLND.",
+          "source_ids": [
+            "MCMV_BELLO_2021",
+            "MLN_DSMZ_2014"
+          ],
+          "status": "secondary_source_only"
+        },
+        "differential_diagnoses": {
+          "candidates": [
+            "MLND (MCMV plus compatible potyvirus)",
+            "MMCSV",
+            "MaYMV",
+            "SCMV/MDMV",
+            "MSV",
+            "Abiotic chlorosis"
+          ],
+          "discriminating_features": [
+            "Use validated MCMV-specific molecular/serological test and sequence confirmation where possible.",
+            "For MLND, independently detect MCMV and compatible potyvirus in the same plant."
+          ],
+          "known_visual_overlap": [
+            "Mottling, chlorosis and necrosis are not MCMV-specific."
+          ],
+          "source_ids": [
+            "MLN_DSMZ_2014",
+            "MCMV_BELLO_2021"
+          ],
+          "status": "not_verified"
+        },
+        "laboratory_confirmation": {
+          "methods": [
+            "MCMV-specific DAS-ELISA was used in Bello (2021) dissertation",
+            "Independent RT-PCR/RT-qPCR and sequence confirmation required for Nigerian occurrence adjudication"
+          ],
+          "validated_protocol_ids": [],
+          "limitations": [
+            "Nigerian evidence currently conflicts across surveys.",
+            "No sequence-confirmed MCMV isolate from Nigerian maize was verified in this review.",
+            "Dissertation sampling totals and assay controls require audit."
+          ],
+          "source_ids": [
+            "MCMV_BELLO_2021",
+            "MCMV_SALAUDEEN_2017"
+          ],
+          "status": "not_verified"
+        },
+        "image_diagnostic_suitability": {
+          "suitability": "visual_symptom_candidate_only_not_MCMV_or_MLND_confirmation",
+          "observable_features": [
+            "chlorotic mottling",
+            "mosaic",
+            "leaf necrosis"
+          ],
+          "non_image_confirmation_required": [
+            "MCMV-specific serology/molecular assay",
+            "same-plant compatible potyvirus test if MLND is suspected"
+          ],
+          "abstention_conditions": [
+            "symptoms alone",
+            "single MCMV result presented as MLND",
+            "contradictory assay results without independent confirmation"
+          ]
+        },
+        "independent_review": {
+          "discipline_required": "plant virology / maize pathology",
+          "reviewer": null,
+          "conflicts_declared": null,
+          "decision": "not_requested",
+          "review_date": null,
+          "review_evidence_id": null
+        }
+      },
+      "evidence_gaps": [
+        "Resolve conflicting Nigerian reports with archived tissue or new representative samples and independent sequence confirmation.",
+        "Audit Bello (2021) raw sample records, plate data, denominators and plant-level results.",
+        "Review Salaudeen et al. (2017) assay kits, sampling frame and controls; compare with the 2018 dissertation.",
+        "Extract full Ekiti study methods and exact MCMV assay details.",
+        "Do not use ecological niche suitability models as occurrence confirmation.",
+        "Independent expert review required."
+      ],
+      "next_actions": [
+        "Verify current taxonomic identity and maize host association.",
+        "Keep virus detection separate from disease-complex diagnosis.",
+        "Obtain independent specialist review before promotion."
+      ],
+      "sources": [
+        {
+          "id": "MCMV_BELLO_2021",
+          "citation": "Bello, I.A. (2021). Sero-detection and Distribution of Maize Lethal Necrosis Disease-inducing Viruses on Maize and their Weed Hosts in Kaduna and Kano States, Nigeria. MSc dissertation, Ahmadu Bello University.",
+          "doi": null,
+          "url": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/b2eb5a54-29a0-42ff-af72-5be805086548/content",
+          "year": 2021,
+          "type": "primary_serological_field_survey",
+          "scope": "Kaduna and Kano; 2018 wet/dry seasons",
+          "host": "Maize and weed samples; sample totals require audit",
+          "method": "DAS-ELISA for MCMV",
+          "claims": [
+            "Reports MCMV detections in maize and weed samples"
+          ],
+          "limitations": [
+            "No molecular sequence confirmation; sample-total and maize/weed attribution conflicts."
+          ]
+        },
+        {
+          "id": "MCMV_SALAUDEEN_2017",
+          "citation": "Salaudeen, M.T. et al. (2017). Status and pre-emptive management strategies of maize lethal necrosis disease in Nigeria. Nigerian Journal of Agriculture, Food and Environment 13(4):35–39.",
+          "doi": null,
+          "url": "https://www.researchgate.net/publication/326368245_Status_and_pre-emptive_management_strategies_of_maize_lethal_necrosis_disease_in_Nigeria",
+          "year": 2017,
+          "type": "primary_serological_surveillance",
+          "scope": "Akwa Ibom, Cross River, Kano and Katsina",
+          "host": "108 maize leaf samples",
+          "method": "ACP-ELISA",
+          "claims": [
+            "All 108 maize samples negative for MCMV"
+          ],
+          "limitations": [
+            "Limited sample and serology-only survey; does not prove national absence."
+          ]
+        },
+        {
+          "id": "MCMV_EKITI_2019",
+          "citation": "Bamiteko, M.O. et al. (2019). Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria. Nigerian Journal of Biotechnology.",
+          "doi": null,
+          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
+          "year": 2019,
+          "type": "primary_field_survey_serology_PCR",
+          "scope": "16 LGAs in Ekiti State",
+          "host": "Maize",
+          "method": "Targeted MSV and MCMV; serology and PCR; only MSV detected, MCMV negative",
+          "claims": [
+            "MCMV not detected in targeted Ekiti survey"
+          ],
+          "limitations": [
+            "Negative result in sampled sites does not establish national absence."
+          ]
+        }
+      ],
+      "last_reviewed": "2026-12-30"
     }
   ],
   "governance": {
@@ -10900,7 +11318,7 @@
     "reviewer": null,
     "approved_at": null,
     "diagnostic_ready_records": 0,
-    "notes": "Phase 2 Batch 3 audited the Nigerian MLN dissertation and downgraded the Nigerian MLND occurrence claim to evidence_conflicting/unresolved. The dissertation reports component-virus ELISA detections but contains material sample-total and maize/weed attribution inconsistencies, and lacks molecular sequence confirmation and verified same-plant co-infection evidence. A 2017 four-state survey found all 108 maize samples negative for MCMV, MDMV and SCMV. Additional dossiers now cover historical MMCSV, MaYMV and MMMV. No record is expert-approved or diagnostic-ready."
+    "notes": "Phase 2 Batch 3 audited the Nigerian MLN dissertation and downgraded the Nigerian MLND occurrence claim to evidence_conflicting/unresolved. The dissertation reports component-virus ELISA detections but contains material sample-total and maize/weed attribution inconsistencies, and lacks molecular sequence confirmation and verified same-plant co-infection evidence. A 2017 four-state survey found all 108 maize samples negative for MCMV, MDMV and SCMV. Additional dossiers now cover historical MMCSV, MaYMV and MMMV. No record is expert-approved or diagnostic-ready. Separate dossiers were also added for SCMV and MCMV. SCMV has Nigerian maize RT-PCR and sequence evidence from the 2015 northern Guinea savanna survey. MCMV Nigerian status remains evidence_conflicting: one 2018 dissertation reports ELISA detections, while a 2017 four-state survey and a 2019 Ekiti study report negative findings; no sequence-confirmed Nigerian maize MCMV isolate was verified."
   },
   "batch_progress": {
     "batch_id": "phase2_batch_03",
@@ -10909,15 +11327,19 @@
       "maize_mottle_chlorotic_stunt_virus",
       "maize_yellow_mosaic_virus",
       "maize_mild_mottle_virus",
-      "maize_maize_dwarf_mosaic"
+      "maize_maize_dwarf_mosaic",
+      "maize_sugarcane_mosaic_virus",
+      "maize_chlorotic_mottle_virus"
     ],
-    "dossiers_touched": 5,
+    "dossiers_touched": 7,
     "nigeria_occurrence": {
       "maize_maize_lethal_necrosis": "evidence_conflicting_MLND_unconfirmed",
       "maize_mottle_chlorotic_stunt_virus": "confirmed_historical_primary_evidence_taxonomic_identity_unresolved",
       "maize_yellow_mosaic_virus": "confirmed_primary_molecular_sequence_evidence_in_Kaduna_and_Katsina",
       "maize_mild_mottle_virus": "single_historical_primary_report_near_Mokwa_1993_current_distribution_unknown",
-      "maize_maize_dwarf_mosaic": "evidence_conflicting_serological_reports"
+      "maize_maize_dwarf_mosaic": "evidence_conflicting_serological_reports",
+      "maize_sugarcane_mosaic_virus": "confirmed_primary_molecular_sequence_evidence_in_maize_from_Kaduna_Kano_Katsina",
+      "maize_chlorotic_mottle_virus": "evidence_conflicting_serology_only_no_sequence_confirmed_Nigerian_maize_isolate"
     },
     "independent_expert_reviews": 0,
     "diagnostic_ready": 0,
