@@ -88,19 +88,23 @@
       "disease_id": "maize_northern_leaf_blight",
       "crop": "maize",
       "name": "Northern leaf blight",
-      "pathogen": "Exserohilum turcicum",
-      "pathogen_status": "reported_taxon_needs_current_taxonomic_review",
-      "nigeria_status": "Nigeria-specific distribution requires confirmation; include as differential and surveillance target pending expert review",
+      "pathogen": "Exserohilum turcicum (also Setosphaeria turcica in taxonomic literature; historically Helminthosporium turcicum)",
+      "pathogen_status": "provisional_taxonomic_synonyms_and_isolate_variation",
+      "nigeria_status": "research-confirmed in sampled locations: Ikenne, Ile-Ife and Zaria (2018/2019 and 2019/2020 collections); not current national prevalence",
       "priority": "medium",
       "diagnostic_focus": [
-        "large elongated cigar-shaped lesions",
-        "lesion progression and sporulation require close inspection",
-        "differentiate from gray leaf spot"
+        "long elliptical or cigar-shaped tan to grey lesions, often beginning on lower leaves",
+        "dark fungal sporulation may be visible in humid conditions",
+        "differentiate from gray leaf spot, southern leaf blight, rust and abiotic injury",
+        "Nigerian isolates show morphological/effector variation; do not infer race from images"
       ],
-      "record_status": "inventory_only",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "infonet_maize",
-        "maize_production_guide"
+        "nclb_nigeria_2023",
+        "nclb_nigeria_2021_resistance",
+        "udel_nclb_2025",
+        "lucid_nclb_226",
+        "infonet_nclb"
       ]
     },
     {
