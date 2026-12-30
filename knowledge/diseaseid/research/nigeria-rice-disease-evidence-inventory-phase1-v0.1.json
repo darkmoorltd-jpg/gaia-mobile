@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "review_date": "2026-12-30",
-  "status": "primary_source_audit_in_progress_priority_1F",
+  "status": "primary_source_audit_in_progress_priority_1G",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -125,8 +125,9 @@
       "publisher": "Ahmadu Bello University repository, PhD dissertation",
       "year": 2012,
       "url": "https://kubanni.abu.edu.ng/handle/123456789/1815",
-      "scope": "ABU doctoral thesis repository abstract confirms 2008–2010 field/screenhouse work, serotype determination and molecular characterization of RYMV strains across northern Nigerian states. Abstract-level report includes serological profiles and molecular strain labels S1, S2 and SX.",
-      "limitations": "Full molecular methods, primer/amplicon details, sequence accessions, isolate-to-state mapping, sample denominators and phylogenetic support have not yet been extracted. Do not treat S1/S2/SX labels as sequence-confirmed lineage names without inspecting the thesis tables and sequence records."
+      "scope": "ABU PhD dissertation, 2012, based on field/screenhouse studies in 2008–2010. Abstract explicitly reports six serological profiles/serotypes Sep A–F and their state distributions: A in Gombe, Kaduna, Kano, Niger, Sokoto, Zamfara; B in Borno, Gombe, Kaduna, Kano; C in Gombe; D in Borno, Sokoto, Zamfara; E in Borno, Zamfara; F in Kano, Niger, Sokoto. Molecular characterization reports S1 in Borno, Gombe, Kaduna, Kano, Niger, Sokoto and Zamfara; S2 in Gombe, Kaduna and Niger; SX in swamp sites in Borno, Gombe, Kaduna, Kano and Zamfara. Also reports screenhouse yield losses of 6.59–79.11% rainy season and 3.65–81.67% dry season across tested cultivars, and ELISA-positive weed hosts.",
+      "limitations": "Full molecular methods, primer/amplicon details, sequence accessions, isolate-to-state mapping, sample denominators and phylogenetic support have not yet been extracted. Do not treat S1/S2/SX labels as sequence-confirmed lineage names without inspecting the thesis tables and sequence records.",
+      "limits": "The accessible repository abstract does not expose exact isolate-to-state mapping, sample denominators, molecular targets, primer sequences, sequence accessions, accession-to-strain crosswalk or phylogenetic support. Serological profiles A–F are not equivalent to sequence-defined strains S1/S2/SX. The reported yield-loss range is experimental and cultivar/treatment-specific, not a national loss estimate. Keep S1/S2/SX as thesis-reported molecular strain labels pending full methods/sequence appendix review."
     },
     {
       "id": "abo_ukwungwu_onasanya_rymv_2002",
@@ -213,8 +214,8 @@
       "year": 2013,
       "doi": "10.5897/IJGMB2013.0070",
       "url": "https://eprints.abuad.edu.ng/348/",
-      "scope": "A separate 2013 publication reports 50 West African Xoo isolates from seven countries and molecular fingerprinting with selected Operon RAPD primers, classifying two molecular types Mta/Mtb and subgroups. Nigeria is among the countries represented in the study.",
-      "limitations": "The accessible abstract does not provide Nigerian isolate count, isolate IDs, collection localities or accession numbers. It is not established whether this panel is independent of, overlaps with, or reuses the 2007/2009 50-isolate collection. RAPD fingerprints are not whole-genome phylogeny or stable formal pathotype labels. Reconcile isolate provenance before treating the study as independent evidence."
+      "scope": "Full 2013 article inspected (DOI 10.5897/IJGMB2013.0070). It explicitly states that the same 50 Xoo isolates used by Onasanya et al. (2009) were reused, and Table 1 lists Nigeria isolates XNG-12 (WITA9), XNG-13 (WITA9), XNG-14 (WITA4), XNG-15 (WITA4), XNG-16 (WITA8). RAPD analysis: 60 primers screened, 12 selected, 210 bands with 136 polymorphic; two molecular types Mta/Mtb, with Mta subgroups Mta1/Mta2. At country level Nigeria had Mta1 (virulent) and Mtb (mildly virulent). This is a valid distinct article, not the separate retraction-noticed 2013 ISRN Molecular Biology paper.",
+      "limitations": "RAPD fingerprints are anonymous dominant markers, not genome phylogeny or modern taxonomic/pathovar confirmation. Country-level grouping does not resolve each XNG isolate's molecular type unless the original isolate-level figure/data are independently read. The 50-isolate panel is explicitly reused from Onasanya et al. 2009, not an independent collection. No Nigerian state/farm/date or current culture custody was reported in the inspected article."
     },
     {
       "id": "onasanya_retracted_isrn_2013",
@@ -369,8 +370,9 @@
       "year": 2019,
       "doi": null,
       "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJEB27419",
-      "scope": "Public BioProject contains rice blast fungus field-isolate genome records. Four Nigerian isolate sample names were individually verified in public BioSample records: NG0104 (SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1), NG0110 (SAMEA4753522; ERS2573621; GCA_905114715.1), NG0135 (SAMEA4753523; ERS2573622) and NG0153 (SAMEA4753524; ERS2573623; GCA_905114735.1). This is distinct from the four Nigeria-origin isolates (NG-0176, NG-0092, NG-0102, NG-0199) reported in Lee (2019); no isolate crosswalk or equivalence has been demonstrated.",
-      "limitations": "The four are a verified subset, not necessarily the complete Nigerian subset of the 28-isolate project. BioSample description says isolated in Nigeria but the public summary inspected does not expose Nigerian state, host cultivar, collection date or field coordinates. These genomic resources are not proven to be the same isolates as Dada & Fawole's six-location ITS/actin study. Do not infer Nigerian pathogen population frequencies from this selected genome set."
+      "scope": "Public BioProject contains rice blast fungus field-isolate genome records. Four Nigerian isolate sample names were individually verified in public BioSample records: NG0104 (SAMEA4753521; SRA ERS2573620; assembly GCA_905114705.1), NG0110 (SAMEA4753522; ERS2573621; GCA_905114715.1), NG0135 (SAMEA4753523; ERS2573622) and NG0153 (SAMEA4753524; ERS2573623; GCA_905114735.1). This is distinct from the four Nigeria-origin isolates (NG-0176, NG-0092, NG-0102, NG-0199) reported in Lee (2019); no isolate crosswalk or equivalence has been demonstrated. Crosswalk corrected: these four exact isolate codes are members of the broader 122-isolate African collection analyzed by Mutiga et al. (2017), not a separate Nigerian collection. NG0104 and NG0110 were two of the five Nigerian isolates with 0% virulence across the full rice panel and were further examined for pathogenicity/appressorium formation; NG0135 and NG0153 appear in the sequenced subset. Four exact BioSamples: SAMEA4753521–SAMEA4753524; assemblies verified for NG0104, NG0110 and NG0153.",
+      "limitations": "The four are a verified subset, not necessarily the complete Nigerian subset of the 28-isolate project. BioSample description says isolated in Nigeria but the public summary inspected does not expose Nigerian state, host cultivar, collection date or field coordinates. These genomic resources are not proven to be the same isolates as Dada & Fawole's six-location ITS/actin study. Do not infer Nigerian pathogen population frequencies from this selected genome set.",
+      "limits": "undefined The five completely avirulent Nigerian isolates are not all named in the accessible article text. NG0104/NG0110 inability to infect in the tested assays is not proof of universal nonpathogenicity."
     },
     {
       "id": "hebrard_rymv_evolution_2004_nigeria_accessions",
@@ -398,8 +400,8 @@
       "publisher": "The Ohio State University, PhD dissertation",
       "year": 2019,
       "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1555510608170391&disposition=inline",
-      "scope": "Chapter 5 Table 5.1 gives four Nigeria-origin M. oryzae isolates with collection city, year and source cultivar: NG-0176 (IRBLKP-K60, Ibadan, 2009); NG-0092 (IRBLI-F5, Ikenne, 2009); NG-0102 (RBLTA2-PI, Ibadan, 2010); NG-0199 (cultivar not determined, Ibadan, 2009). The dissertation reports resistance-screening results for these four Nigerian isolates as part of a ten-isolate West African panel. Chapter 5 Table 5.4 contains individual 0–9 blast scores for each cultivar-isolate combination; Table 5.5 classifies resistance. Controls: 75-1-127 resistant and CO-39 susceptible. The dissertation reports 24 selected accessions, with 12 resistant to at least 9/10 West African isolates and two African cultivars resistant to all ten. These are host-resistance screening results, not pathogen population prevalence.",
-      "limits": "The thesis does not provide public sequence accession identifiers for these four isolates in the inspected table. Do not assume they overlap with PRJEB27419 samples NG0104/NG0110/NG0135/NG0153; naming conventions and collections differ. Table 5.1 provides location/year/cultivar but not field coordinates, collection date within year or isolate deposit location."
+      "scope": "Chapter 5 Table 5.1 gives four Nigeria-origin M. oryzae isolates with collection city, year and source cultivar: NG-0176 (IRBLKP-K60, Ibadan, 2009); NG-0092 (IRBLI-F5, Ikenne, 2009); NG-0102 (RBLTA2-PI, Ibadan, 2010); NG-0199 (cultivar not determined, Ibadan, 2009). The dissertation reports resistance-screening results for these four Nigerian isolates as part of a ten-isolate West African panel. Chapter 5 Table 5.4 contains individual 0–9 blast scores for each cultivar-isolate combination; Table 5.5 classifies resistance. Controls: 75-1-127 resistant and CO-39 susceptible. The dissertation reports 24 selected accessions, with 12 resistant to at least 9/10 West African isolates and two African cultivars resistant to all ten. These are host-resistance screening results, not pathogen population prevalence. Crosswalk corrected: NG-0176, NG-0092, NG-0102 and NG-0199 are four isolate IDs within the same broader Mutiga et al. 2017 122-isolate African collection, not an independent isolate collection. Dissertation Table 5.1 gives city/year/cultivar and Chapter 5 tests resistance of 27 rice cultivars using 0–9 disease scoring, approximately 15 seedlings per cultivar, repeated at least twice.",
+      "limits": "The thesis does not provide public sequence accession identifiers for these four isolates in the inspected table. Do not assume they overlap with PRJEB27419 samples NG0104/NG0110/NG0135/NG0153; naming conventions and collections differ. Table 5.1 provides location/year/cultivar but not field coordinates, collection date within year or isolate deposit location. These four isolates are not separate from the 2017 Mutiga collection. The dissertation is a secondary experimental use of the same isolates, not a new Nigerian field survey."
     },
     {
       "id": "onwughalu_rymv_niger_2018",
@@ -418,6 +420,51 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/27335673/",
       "scope": "A retraction notice is indexed for this 2013 article. The article must be marked retracted and excluded from evidence synthesis, disease confirmation, population claims and GAIA training labels. Search indexing exposes an isolate table with Nigerian XN-2 through XN-6 / XNG-12 through XNG-16 details, but these are not accepted as evidence because the paper is retracted.",
       "limits": "Do not use its isolate origins, cultivar associations, genetic analyses or conclusions as validated facts. It may be used only as a bibliographic lead to ask authors/institutions whether original isolate metadata exist independently. Reason and scope of retraction must be read from the notice before any further characterization."
+    },
+    {
+      "id": "mutiga_2017_african_rice_blast_122_isolates",
+      "title": "Assessment of the Virulence Spectrum and Its Association with Genetic Diversity in Magnaporthe oryzae Populations from Sub-Saharan Africa",
+      "publisher": "Phytopathology 107(7):852–863; DOI 10.1094/PHYTO-08-16-0319-R; ILRI repository record",
+      "year": 2017,
+      "url": "https://www.ilri.org/knowledge/publications/assessment-virulence-spectrum-and-its-association-genetic-diversity",
+      "scope": "Primary study of 122 M. oryzae isolates from nine sub-Saharan African countries, including Nigeria. 43 rice genotypes carrying 24 blast resistance genes used for pathotyping. Nigeria had five isolates with 0% virulence across the entire panel. Two of those, NG0104 and NG0110, were further tested on wounded leaves and assessed for appressorium formation; they failed to infect and formed hyphopodia-like structures instead of normal appressoria. SNP genotyping-by-sequencing subset n=78 resolved seven clades; Nigeria represented in NG-1 (n=13) and NG-2 (n=4) in that subset. VCG subset n=65. The 2019 Lee dissertation's NG-0176, NG-0092, NG-0102 and NG-0199 are the same isolate IDs from this broader collection; PRJEB27419 Nigerian genome samples NG0104, NG0110, NG0135 and NG0153 are also exact-ID members of this collection series.",
+      "limits": "The 122-isolate collection is not a probability sample of Nigeria; no national prevalence inference. Five Nigerian isolates were completely avirulent in the panel, but the article text names only NG0104 and NG0110 among those five; do not infer the remaining three IDs. NG0104/NG0110 failure to infect in tested conditions does not prove they are universally nonpathogenic or non-pathogens. Only 78/122 were included in SNP phylogeny and 65/122 in VCG tests; do not generalize subset clade frequencies to all isolates. Preserve isolate codes exactly; hyphenated and unhyphenated forms map by exact numeric code only when supported by source records."
+    },
+    {
+      "id": "akpheokhai_ui_heterodera_sacchari_rice_2013",
+      "title": "Pathogenicity of Heterodera sacchari (Luc and Merny) and its interaction with Botryodiplodia theobromae on some NERICA rice cultivars",
+      "publisher": "University of Ibadan PhD thesis, Department of Crop Protection and Environmental Biology",
+      "year": 2013,
+      "url": "https://repository.ui.edu.ng/bitstreams/237537a1-fe69-49ae-97f3-bf52e77aa396/download",
+      "scope": "Full thesis abstract inspected. Twenty-four upland cultivars screened by inoculating three-week-old seedlings with zero or 5,000 H. sacchari eggs. Pathogenicity tested on NERICA 1, 2, 3, 8 and 14 in pot and field experiments across two cropping seasons; pot inoculum 0, 5,000 or 10,000 eggs per pot, four replicates, RCBD; field split-plot. Thesis reports 21 cultivars susceptible, NERICA 6 and NERICA 8 moderately resistant, CG14 most resistant. H. sacchari alone reduced NERICA growth 41.8%, root weight 55.4% and yield 67.7% under the thesis experiments. Combined H. sacchari and B. theobromae treatments reduced growth/yield further.",
+      "limits": "These are controlled pot/field experiment outcomes and not national incidence or expected farm yield losses. The thesis abstract describes experimental inoculation and histopathology but this is not a national survey. Do not infer H. sacchari species identity solely from symptoms or use the reported percentages as general loss factors."
+    },
+    {
+      "id": "sere_onasanya_nwilene_abo_2008_rymv_nigerian_isolate",
+      "title": "Potential of Insect Vector Screening Method for Development of Durable Resistant Cultivars to Rice Yellow Mottle Virus Disease",
+      "publisher": "International Journal of Virology 4(2):41–47; DOI 10.3923/ijv.2008.41.47",
+      "year": 2008,
+      "url": "https://scialert.net/fulltext/?doi=ijv.2008.41.47",
+      "scope": "Controlled screenhouse study at WARDA Nigeria Station, Ibadan, 2006–2007, using a highly virulent Nigerian RYMV isolate propagated on BG90-2. Eight differential rice genotypes were compared under mechanical inoculation and transmission by Oxya hyla, Locris rubra and Chnootriba similis. Three replications in separate insect-proof screenhouses; disease incidence and viral content assessed by ELISA.",
+      "limits": "The Nigerian isolate is not assigned a named isolate code, state of field origin, collection date or sequence accession in the inspected text. It is an experimental isolate, not evidence of prevalence or contemporary strain distribution."
+    },
+    {
+      "id": "alkali_2014a_borno_rymv_first_report",
+      "title": "First report of Rice yellow mottle virus genus Sobemovirus in Borno State, Nigeria",
+      "publisher": "Nigerian Journal of Experimental and Applied Biology 15:87–91 (2014)",
+      "year": 2014,
+      "url": "https://www.ftstjournal.com/uploads/docs/22Article%201.pdf",
+      "scope": "Bibliographic citation confirmed in Alkali et al. 2017 review. A distinct Borno State occurrence report, to be treated as a primary-source retrieval lead.",
+      "limits": "Full original article and its methods, sample denominator, diagnostic assay and any sequence accessions were not independently inspected in this pass. Do not upgrade it beyond a bibliographic lead until the original paper is obtained."
+    },
+    {
+      "id": "alkali_2014b_northern_nigeria_rymv_molecular",
+      "title": "Molecular characterization and distribution of Rice yellow mottle sobemovirus isolates in northern Nigeria",
+      "publisher": "Nigerian Journal of Experimental and Applied Biology 15:93–99 (2014)",
+      "year": 2014,
+      "url": "https://www.ftstjournal.com/uploads/docs/22Article%201.pdf",
+      "scope": "Bibliographic citation confirmed in Alkali et al. 2017 review and associated with the northern Nigeria molecular-characterization work reported in the 2012 ABU dissertation.",
+      "limits": "Full original article, molecular methods, isolate accession table and sequence accessions were not independently retrieved. The review citation does not substitute for the primary paper. No GenBank accession is claimed from this record."
     }
   ],
   "candidate_diseases": [
@@ -434,7 +481,8 @@
         "yekini_ebonyi_blast_2024",
         "hadiza_jigawa_blast_2022",
         "ng_rice_blast_genomes_prjeb27419",
-        "lee_osu_2019_west_african_blast_isolates"
+        "lee_osu_2019_west_african_blast_isolates",
+        "mutiga_2017_african_rice_blast_122_isolates"
       ],
       "visual": [
         "spindle/diamond-shaped leaf lesions may occur",
@@ -463,7 +511,8 @@
         "yekini_ebonyi_blast_2024",
         "hadiza_jigawa_blast_2022",
         "ng_rice_blast_genomes_prjeb27419",
-        "lee_osu_2019_west_african_blast_isolates"
+        "lee_osu_2019_west_african_blast_isolates",
+        "mutiga_2017_african_rice_blast_122_isolates"
       ]
     },
     {
@@ -480,7 +529,10 @@
         "alkali_rymv_serology_2015",
         "hebrard_rymv_evolution_2004_nigeria_accessions",
         "hebrard_rymv_capsid_serotype_2005_nigeria",
-        "onwughalu_rymv_niger_2018"
+        "onwughalu_rymv_niger_2018",
+        "sere_onasanya_nwilene_abo_2008_rymv_nigerian_isolate",
+        "alkali_2014a_borno_rymv_first_report",
+        "alkali_2014b_northern_nigeria_rymv_molecular"
       ],
       "visual": [
         "mosaic/mottling",
@@ -508,7 +560,10 @@
         "alkali_rymv_serology_2015",
         "hebrard_rymv_evolution_2004_nigeria_accessions",
         "hebrard_rymv_capsid_serotype_2005_nigeria",
-        "onwughalu_rymv_niger_2018"
+        "onwughalu_rymv_niger_2018",
+        "sere_onasanya_nwilene_abo_2008_rymv_nigerian_isolate",
+        "alkali_2014a_borno_rymv_first_report",
+        "alkali_2014b_northern_nigeria_rymv_molecular"
       ]
     },
     {
@@ -579,7 +634,8 @@
         "awoderu_bacterial_rice_west_africa_1991",
         "onasanya_xoo_isozyme_2008",
         "onasanya_xoo_pathotypes_2009",
-        "maji_imolehin_blb_resistance_2024"
+        "maji_imolehin_blb_resistance_2024",
+        "onasanya_west_africa_xoo_genotypes_2013"
       ]
     },
     {
@@ -896,13 +952,15 @@
       "agents": [
         "Hirschmanniella spinicaudata",
         "Hirschmanniella oryzae",
-        "Hirschmanniella spp."
+        "Hirschmanniella spp.",
+        "Hirschmanniella imamuri"
       ],
       "nigeria_status": "historical_nigeria_swamp_rice_association_reported",
       "priority": "high",
       "sources": [
         "babatola_rice_nematodes_nigeria_1984",
-        "eche_makurdi_rice_nematodes_2025"
+        "eche_makurdi_rice_nematodes_2025",
+        "akpheokhai_ui_heterodera_sacchari_rice_2013"
       ],
       "visual": [
         "root cortical lesions or necrosis",
@@ -922,7 +980,12 @@
         "above-ground symptoms are nonspecific",
         "species-level claims require specimen-level evidence"
       ],
-      "nigeria_evidence_status": "historical Nigeria survey reports H. spinicaudata and H. oryzae from swamp rice; exact site denominators need full-text audit"
+      "nigeria_evidence_status": "historical Nigerian swamp-rice reports for H. spinicaudata and H. oryzae; H. imamuri cited in Nigerian rice nematode literature; site-specific 2025 Makurdi H. oryzae report is morphology-based and experimental",
+      "evidence_source_ids": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "eche_makurdi_rice_nematodes_2025",
+        "akpheokhai_ui_heterodera_sacchari_rice_2013"
+      ]
     },
     {
       "id": "rice_root_knot_nematode",
@@ -993,7 +1056,8 @@
       "nigeria_status": "historical_localized_nigeria_swamp_rice_association_near_sugarcane_estates",
       "priority": "medium",
       "sources": [
-        "babatola_rice_nematodes_nigeria_1984"
+        "babatola_rice_nematodes_nigeria_1984",
+        "akpheokhai_ui_heterodera_sacchari_rice_2013"
       ],
       "visual": [
         "root damage, chlorosis and reduced tillering may occur"
@@ -1010,7 +1074,11 @@
       "limits": [
         "reported association was geographically localized; do not generalize nationally"
       ],
-      "nigeria_evidence_status": "historical report around major sugarcane estates; current location and taxonomic status require verification"
+      "nigeria_evidence_status": "historical localized rice association around sugarcane estates plus 2013 University of Ibadan controlled pot/field pathogenicity and cultivar-screening thesis",
+      "evidence_source_ids": [
+        "babatola_rice_nematodes_nigeria_1984",
+        "akpheokhai_ui_heterodera_sacchari_rice_2013"
+      ]
     },
     {
       "id": "rice_ufra_nematode",
