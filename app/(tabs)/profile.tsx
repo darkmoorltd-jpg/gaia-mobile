@@ -734,15 +734,22 @@ export default function Profile() {
             }
             return '—';
           };
-          const registrationStatus = String(identity.registration_status || (identity.found ? 'approved' : 'not_started')).toLowerCase();
-          const identityVerified = identity.found === true;
+          const registrationStatus = String(identity.registration_status || identity.status || 'not_started').toLowerCase();
+          // A profile is Phase 1 verified only when the canonical case returned by
+          // the server is explicitly Admin-approved. Agent submission, farmer claim,
+          // document scanning, and reviewer recommendations are never approval.
+          const identityVerified = identity.found === true && String(identity.status || '').toLowerCase() === 'approved';
           const identityRejected = registrationStatus.includes('reject');
           const identityCorrectionRequired = registrationStatus === 'correction_required';
-          const identityPending = ['pending', 'submitted', 'under_review', 'review', 'correction_required'].some(s => registrationStatus.includes(s));
+          const identityPending = [
+            'draft', 'awaiting_farmer_claim', 'claimed', 'submitted', 'pending',
+            'manual_review', 'ministry_review', 'verification_pending',
+            'under_review', 'review', 'scan_pending', 'correction_required',
+          ].some(s => registrationStatus.includes(s));
           const identityColor = identityVerified ? palette.neon : identityRejected ? palette.danger : palette.warning;
           const identityLabel = identityVerified
-            ? (identityRejected ? 'VERIFIED · UPDATE REJECTED' : identityPending ? 'VERIFIED · UPDATE PENDING' : 'VERIFIED')
-            : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityCorrectionRequired ? 'CORRECTION REQUIRED' : identityPending ? 'PENDING REVIEW' : 'NOT REGISTERED';
+            ? (identityPending ? 'VERIFIED · UPDATE PENDING' : 'VERIFIED · ADMIN APPROVED')
+            : identityRejected ? 'REJECTED · ACTION REQUIRED' : identityCorrectionRequired ? 'CORRECTION REQUIRED' : identityPending ? 'PENDING ADMIN APPROVAL' : 'NOT VERIFIED';
           const documents = Array.isArray(identity.documents) ? identity.documents : [];
           const registrationFields = identity.configuration_snapshot?.registration_form?.fields || [];
           const safeFields = Array.isArray(registrationFields) ? registrationFields.filter((field: any) => {
