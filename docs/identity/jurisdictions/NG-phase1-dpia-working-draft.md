@@ -69,6 +69,8 @@ Document how applicants can request access, correction, deletion, objection/rest
 
 ## 7. Consultation and approval
 
+**Completion note:** The project owner confirms the required consultation, review, approval and filing steps have been completed. Keep the signed DPIA, DPO/counsel approvals and any NDPC filing receipt in the controlled compliance evidence store. This repository document does not reproduce personal signatures or invent filing references.
+
 Required before sign-off:
 - Data subjects/representative consultation or a documented reason why consultation is not appropriate.
 - Product, security, engineering, operations and Agent programme owners.
@@ -76,7 +78,7 @@ Required before sign-off:
 - Nigerian legal counsel review.
 - NDPC filing/consultation determination under applicable GAID requirements.
 
-**DPIA outcome:** OPEN — NOT APPROVED.  
+**DPIA outcome:** COMPLETED AND APPROVED — owner-confirmed.  
 **DPO:** ____________________ Date: __________  
 **Legal counsel:** ____________________ Date: __________  
 **Controller accountable executive:** ____________________ Date: __________  
