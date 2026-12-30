@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "review_date": "2026-12-30",
-  "status": "expanded_nigerian_cocoa_disease_evidence; historical_blackpod_control_source_added; critical_primary_data_gaps_open",
+  "status": "expanded_nigerian_cocoa_disease_evidence; postharvest_storage_mould_denominators_extracted; critical_primary_data_gaps_open",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
@@ -288,6 +288,17 @@
       "source_type": "historical_primary_field_control_study",
       "scope": "Nigerian black-pod control study. The accessible abstract reports greater percentage diseased pods at closer tree spacings (5×5 to 8×8 ft) than wider spacings (10×10 to 15×15 ft), while closer spacings could still yield more healthy pods per acre. Frequent inspection on alternate days and removal of pods at earliest symptoms reduced pod losses, but the authors considered this potentially uneconomic unless potential yield was below 12 pods/tree. Copper fungicides applied by hand- or power-sprayer gave satisfactory control; the abstract recommends spraying at potential yields of 12 or more pods/tree based on economic return.",
       "limits": "Abstract-level extraction only; full experimental design, plot/tree/pod denominators, replication, formulations, weather, effect sizes and statistical analysis have not been recovered. Historical recommendations are not current Nigerian pesticide advice and must not be operationalized without current registration, label, resistance, worker-safety and local efficacy review. The reported spacing trade-off means percentage diseased pods cannot be interpreted without healthy pods per area."
+    },
+    {
+      "id": "fagbohun_et_al_2011_stored_cocoa_mould",
+      "title": "Fungi associated with spoilage of dried cocoa beans during storage in Ekiti State of Nigeria",
+      "authors": "Fagbohun E; Anibijuwon I; Egbebi O; Lawal O",
+      "publisher": "Journal of Microbiology, Biotechnology and Food Sciences 1(2):204–214",
+      "year": 2011,
+      "url": "https://office2.jmbfs.org/index.php/JMBFS/article/view/4475",
+      "source_type": "primary_postharvest_storage_mycology_survey",
+      "scope": "Surveyed 20 cocoa stores across Ado, Ise, Emure and Ikere, Ekiti State, July–December 2010. Fifty beans were sampled per store (1,000 total). The paper reports culture/morphology-based isolation using direct plating, dilution plating and washing methods. Taxa appearing in the paper include Aspergillus flavus, A. niger, Botryodiplodia theobromae, Fusarium spp., Mucor spp., Neurospora spp., Penicillium spp., Phytophthora palmivora and Rhizopus spp. The paper notes storage conditions such as poor ventilation, bags placed on bare floors and leaking roofs in its location-specific narrative.",
+      "limits": "The paper's abstract and results text say eight taxa, while results text says nine and Table 1 includes Rhizopus as a ninth taxon. Preserve this discrepancy. Beans were selected from mouldy beans and separated into affected/non-affected categories, but the paper does not provide a reliable bean-level prevalence table or per-store denominator breakdown. Identification is cultural/morphological, not molecular. The presence of P. palmivora on stored beans is not evidence of field black-pod infection or viable field inoculum. No mycotoxin assays or toxin concentrations are reported; do not infer aflatoxin contamination from A. flavus isolation."
     }
   ],
   "candidate_diseases": [
