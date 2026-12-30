@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "review_date": "2026-12-30",
-  "status": "primary_source_audit_in_progress_priority_1G",
+  "status": "priority_1H_primary_source_and_collection_provenance_audit_in_progress",
   "jurisdiction": "NG",
   "crop": {
     "common_name": "Rice",
@@ -467,6 +467,33 @@
       "url": "https://www.ftstjournal.com/uploads/docs/22Article%201.pdf",
       "scope": "Bibliographic citation confirmed in Alkali et al. 2017 review and associated with the northern Nigeria molecular-characterization work reported in the 2012 ABU dissertation.",
       "limits": "Full original article, molecular methods, isolate accession table and sequence accessions were not independently retrieved. The review citation does not substitute for the primary paper. No GenBank accession is claimed from this record."
+    },
+    {
+      "id": "mutiga_2023_ilri_blast_biobank_eight_isolates",
+      "title": "Characterization of blast resistance in a diverse rice panel from sub-Saharan Africa",
+      "publisher": "Phytopathology 113(7); DOI 10.1094/PHYTO-10-22-0379-R",
+      "year": 2023,
+      "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-10-22-0379-R",
+      "scope": "Controlled resistance-screening study using eight M. oryzae isolates representing diversity from nine sub-Saharan African countries: Kenya (4), Tanzania (2), Benin (1), Nigeria (1). The article explicitly states the isolates are stored at -20°C on dry filter papers in a Biobank at the ILRI Biosciences Facility; cultures were maintained on dry filter papers in 2-ml vials. The study used the panel to inoculate 56 rice genotypes, with 10–15 seedlings per genotype and 0–9 blast scoring.",
+      "limits": "The article's accessible main text does not identify the Nigerian isolate code. It therefore establishes that a Nigerian-origin isolate was in the ILRI biobank and that the eight-isolate working panel was stored there, but does not establish that NG0104, NG0110, NG0135, NG0153 or the Lee 2019 isolate codes are the Nigerian isolate held in that panel. It is not evidence that every isolate in the 122-isolate collection is currently held or viable. Storage statements are published historical evidence, not a fresh 2026 custody/viability confirmation."
+    },
+    {
+      "id": "onwughalu_2020_nigerian_rymv_six_isolates_pathogenicity",
+      "title": "Determination of pathogenicity relationships of Rice yellow mottle virus (RYMV) isolates on near isogenic lines (NILs) and some released Oryza species in Nigeria",
+      "publisher": "Research Journal of Applied Sciences 15(1):27–35, 2020",
+      "year": 2020,
+      "url": "https://makhillpublications.co/files/published-files/mak-rjas/2020/1-27-35.pdf",
+      "scope": "Six Nigerian RYMV isolates collected in 2016 from named villages: Mararaba-Obi (Nasarawa), Gulu, Wuya and Edozhigi (Niger), Makurdi (Benue), and Obubu-Ofu (Kogi). Screenhouse experiment at NCRI Badeggi, May–October 2016, with six isolates, eight rice genotypes and three inoculation regimes in a replicated split-split plot design. ACP-ELISA and TAS-ELISA using monoclonal antibodies A, G and D; back-inoculation to susceptible FKR 28. Four isolates (Obubu-Ofu, Wuya, Makurdi, Mararaba-Obi) classified as serogroup/strain 1; two (Edozhigi, Gulu) as serogroup/strain 2. Study reports isolate-dependent disease and yield responses; NIL 54 showed symptomless/high resistance phenotype but leaf extract could infect FKR 28.",
+      "limits": "Serological strain grouping is not sequence-defined phylogenetic lineage. No RT-PCR sequence confirmation or GenBank accessions reported in the inspected article. The six isolates were experimentally tested at one screenhouse site; not a representative prevalence survey. The paper has inconsistent use of strain/pathotype/serogroup terminology; GAIA should preserve the authors' operational serological classification and not equate it automatically to the thesis's S1/S2 molecular labels."
+    },
+    {
+      "id": "quibod_2026_african_xoo_population_genomics_ird_cix",
+      "title": "Two domesticated species of rice shaped the population structure of Xanthomonas oryzae pv. oryzae in Africa",
+      "publisher": "PLOS Pathogens 22(9):e1014015; DOI 10.1371/journal.ppat.1014015",
+      "year": 2026,
+      "url": "https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1014015",
+      "scope": "Peer-reviewed population-genomics study published 17 September 2026. Mines the IRD Xanthomonas collection (CIX), described as containing Xoo strains from rice or rice relatives sampled from the late 1970s to the present. The study MLVA-genotyped 333 strains from nine African countries; 56 were selected for new long-read sequencing and combined with public genomes to analyse 87 African Xoo genomes. Core-genome/SNP phylogeny and BAPS analyses identified five populations (three monophyletic, one recombinant/polyphyletic and one single-strain lineage). Data availability: ENA project PRJEB100987; supplementary S1 Dataset contains MLVA strain register, S2 Dataset genome metadata; genome annotations in Zenodo record 21804197.",
+      "limits": "The accessible article text does not provide a country-by-country isolate table or show that Nigeria is among the nine countries. The supplementary S1/S2 datasets must be inspected before asserting Nigeria is represented. No match between XNG-12–XNG-16 and CIX strain codes has been established. IRD CIX is a distinct collection; its existence does not establish custody of the historical WARDA XNG isolates. Do not transfer its live-culture status to XNG codes without an isolate-level match and custodian confirmation."
     }
   ],
   "candidate_diseases": [
@@ -484,7 +511,8 @@
         "hadiza_jigawa_blast_2022",
         "ng_rice_blast_genomes_prjeb27419",
         "lee_osu_2019_west_african_blast_isolates",
-        "mutiga_2017_african_rice_blast_122_isolates"
+        "mutiga_2017_african_rice_blast_122_isolates",
+        "mutiga_2023_ilri_blast_biobank_eight_isolates"
       ],
       "visual": [
         "spindle/diamond-shaped leaf lesions may occur",
@@ -514,7 +542,8 @@
         "hadiza_jigawa_blast_2022",
         "ng_rice_blast_genomes_prjeb27419",
         "lee_osu_2019_west_african_blast_isolates",
-        "mutiga_2017_african_rice_blast_122_isolates"
+        "mutiga_2017_african_rice_blast_122_isolates",
+        "mutiga_2023_ilri_blast_biobank_eight_isolates"
       ]
     },
     {
@@ -534,7 +563,8 @@
         "onwughalu_rymv_niger_2018",
         "sere_onasanya_nwilene_abo_2008_rymv_nigerian_isolate",
         "alkali_2014a_borno_rymv_first_report",
-        "alkali_2014b_northern_nigeria_rymv_molecular"
+        "alkali_2014b_northern_nigeria_rymv_molecular",
+        "onwughalu_2020_nigerian_rymv_six_isolates_pathogenicity"
       ],
       "visual": [
         "mosaic/mottling",
@@ -565,7 +595,8 @@
         "onwughalu_rymv_niger_2018",
         "sere_onasanya_nwilene_abo_2008_rymv_nigerian_isolate",
         "alkali_2014a_borno_rymv_first_report",
-        "alkali_2014b_northern_nigeria_rymv_molecular"
+        "alkali_2014b_northern_nigeria_rymv_molecular",
+        "onwughalu_2020_nigerian_rymv_six_isolates_pathogenicity"
       ]
     },
     {
@@ -615,7 +646,8 @@
         "onasanya_xoo_isozyme_2008",
         "onasanya_xoo_pathotypes_2009",
         "maji_imolehin_blb_resistance_2024",
-        "onasanya_west_africa_xoo_genotypes_2013"
+        "onasanya_west_africa_xoo_genotypes_2013",
+        "quibod_2026_african_xoo_population_genomics_ird_cix"
       ],
       "visual": [
         "water-soaked yellow lesions from tips/margins",
@@ -641,7 +673,8 @@
         "onasanya_xoo_isozyme_2008",
         "onasanya_xoo_pathotypes_2009",
         "maji_imolehin_blb_resistance_2024",
-        "onasanya_west_africa_xoo_genotypes_2013"
+        "onasanya_west_africa_xoo_genotypes_2013",
+        "quibod_2026_african_xoo_population_genomics_ird_cix"
       ]
     },
     {
