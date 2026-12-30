@@ -554,9 +554,9 @@ export default function Profile() {
 
   if (!user) return null;
 
-  const phase1Status = String(phase1Identity?.registration_status || 'not_started').toLowerCase();
-  const verified = phase1Identity?.found === true;
-  const pending = ['pending', 'submitted', 'under_review', 'review'].some(s => phase1Status.includes(s));
+  const phase1Status = String(phase1Identity?.registration_status || phase1Identity?.status || 'not_started').toLowerCase();
+  const verified = phase1Identity?.found === true && String(phase1Identity?.status || '').toLowerCase() === 'approved';
+  const pending = ['draft', 'awaiting_farmer_claim', 'claimed', 'submitted', 'pending', 'manual_review', 'ministry_review', 'verification_pending', 'under_review', 'review', 'scan_pending', 'correction_required'].some(s => phase1Status.includes(s));
   const rejected = !verified && phase1Status.includes('reject');
   const verifColor = verified ? palette.neon : rejected ? palette.danger : palette.warning;
   const verifLabel = verified ? 'IDENTITY VERIFIED' : rejected ? 'IDENTITY ACTION NEEDED' : pending ? 'IDENTITY PENDING' : 'IDENTITY NOT VERIFIED';
