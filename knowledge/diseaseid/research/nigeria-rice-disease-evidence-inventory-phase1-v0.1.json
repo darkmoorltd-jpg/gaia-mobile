@@ -225,7 +225,8 @@
       "doi": "10.1155/2013/160157",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27335673/",
       "scope": "Bibliographic exclusion record only.",
-      "limitations": "PubMed marks this publication as retracted. Excluded from evidence synthesis, training labels and performance claims."
+      "limitations": "PubMed marks this publication as retracted. Excluded from evidence synthesis, training labels and performance claims.",
+      "limits": "This is the separate ISRN Molecular Biology 2013 article (DOI 10.1155/2013/160157) with a retraction notice indexed in PubMed. It must not be confused with Onasanya et al., International Journal of Genetics and Molecular Biology 5(3):28–36 (2013), DOI 10.5897/IJGMB2013.0070, which is a distinct non-retracted RAPD paper that reuses the Onasanya 2009 50-isolate Xoo panel. Exclude only the retraction-noticed ISRN article; the separate IJGMB article is retained with RAPD limitations."
     },
     {
       "id": "sere_onasanya_west_africa_blb_2005",
@@ -272,7 +273,8 @@
       "doi": "10.1080/09670878409370892",
       "url": "https://doi.org/10.1080/09670878409370892",
       "scope": "Nigeria-wide survey reported A. besseyi, Hirschmanniella spp., Heterodera sacchari, Meloidogyne incognita and Pratylenchus brachyurus associated with rice in seed, soil, roots and fields.",
-      "limitations": "Accessible abstract only; sampling frame, denominators, exact site map, diagnostic morphology and species confirmation methods require full-text audit. Historical distribution, not current prevalence."
+      "limitations": "Accessible abstract only; sampling frame, denominators, exact site map, diagnostic morphology and species confirmation methods require full-text audit. Historical distribution, not current prevalence.",
+      "limits": "undefined A later University of Ibadan thesis (Akpheokhai, 2013) cites Babatola (1984) as reporting 25 nematode species in 11 genera associated with Nigerian rice and lists H. imamuri among economically important taxa; this is a secondary citation until Babatola's original full paper is inspected."
     },
     {
       "id": "babatola_meloidogyne_rice_1980",
@@ -427,7 +429,7 @@
       "publisher": "Phytopathology 107(7):852–863; DOI 10.1094/PHYTO-08-16-0319-R; ILRI repository record",
       "year": 2017,
       "url": "https://www.ilri.org/knowledge/publications/assessment-virulence-spectrum-and-its-association-genetic-diversity",
-      "scope": "Primary study of 122 M. oryzae isolates from nine sub-Saharan African countries, including Nigeria. 43 rice genotypes carrying 24 blast resistance genes used for pathotyping. Nigeria had five isolates with 0% virulence across the entire panel. Two of those, NG0104 and NG0110, were further tested on wounded leaves and assessed for appressorium formation; they failed to infect and formed hyphopodia-like structures instead of normal appressoria. SNP genotyping-by-sequencing subset n=78 resolved seven clades; Nigeria represented in NG-1 (n=13) and NG-2 (n=4) in that subset. VCG subset n=65. The 2019 Lee dissertation's NG-0176, NG-0092, NG-0102 and NG-0199 are the same isolate IDs from this broader collection; PRJEB27419 Nigerian genome samples NG0104, NG0110, NG0135 and NG0153 are also exact-ID members of this collection series.",
+      "scope": "Primary study of 122 M. oryzae isolates from nine sub-Saharan African countries, including Nigeria. 43 rice genotypes carrying 24 blast resistance genes used for pathotyping. Nigeria had five isolates with 0% virulence across the entire panel. Two of those, NG0104 and NG0110, were further tested on wounded leaves and assessed for appressorium formation; they failed to infect and formed hyphopodia-like structures instead of normal appressoria. SNP genotyping-by-sequencing subset n=78 resolved seven clades; Nigeria represented in NG-1 (n=13) and NG-2 (n=4) in that subset. VCG subset n=65. The 2019 Lee dissertation's NG-0176, NG-0092, NG-0102 and NG-0199 are the same isolate IDs from this broader collection; PRJEB27419 Nigerian genome samples NG0104, NG0110, NG0135 and NG0153 are also exact-ID members of this collection series. The Nigerian isolate codes listed in the collection's isolate register are NG0012, NG0026, NG0054, NG0092, NG0095, NG0102, NG0103, NG0104, NG0110, NG0121, NG0123, NG0126, NG0133, NG0134, NG0135, NG0149, NG0152, NG0153, NG0155, NG0159, NG0176, NG0177, NG0179, NG0190, NG0191, NG0192, NG0197, NG0199, NG0240, NG0245, NG0248, NG0253 and NG0264 (33 codes in the collection table). Four exact-code members are linked to PRJEB BioSamples (NG0104, NG0110, NG0135, NG0153); four exact-code members are also documented with city/year/cultivar in Lee's dissertation (NG-0176, NG-0092, NG-0102, NG-0199).",
       "limits": "The 122-isolate collection is not a probability sample of Nigeria; no national prevalence inference. Five Nigerian isolates were completely avirulent in the panel, but the article text names only NG0104 and NG0110 among those five; do not infer the remaining three IDs. NG0104/NG0110 failure to infect in tested conditions does not prove they are universally nonpathogenic or non-pathogens. Only 78/122 were included in SNP phylogeny and 65/122 in VCG tests; do not generalize subset clade frequencies to all isolates. Preserve isolate codes exactly; hyphenated and unhyphenated forms map by exact numeric code only when supported by source records."
     },
     {
