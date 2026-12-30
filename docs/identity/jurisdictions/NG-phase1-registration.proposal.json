@@ -94,6 +94,18 @@
         }
       },
       {
+        "key": "sex",
+        "label": "Sex",
+        "type": "select",
+        "required": false,
+        "options": [
+          "male",
+          "female",
+          "other"
+        ],
+        "validation": {}
+      },
+      {
         "key": "residence_state",
         "label": "State of residence",
         "type": "text",
@@ -109,6 +121,24 @@
         "required": true,
         "validation": {
           "max_length": 100
+        }
+      },
+      {
+        "key": "ward",
+        "label": "Ward",
+        "type": "text",
+        "required": false,
+        "validation": {
+          "max_length": 100
+        }
+      },
+      {
+        "key": "address",
+        "label": "Residential address",
+        "type": "textarea",
+        "required": false,
+        "validation": {
+          "max_length": 300
         }
       },
       {
@@ -199,6 +229,7 @@
     "No government identity-provider integration is represented as available.",
     "The policy_requirements array is a proposed platform policy and must receive legal and administrative approval before submission.",
     "NIN and BVN are intentionally excluded from the general registration payload and are submitted only through the dedicated encrypted identifier RPC.",
-    "NIN slip upload is mandatory for Nigeria Phase 1. A bank account statement and other government-issued documents are optional supporting evidence, not substitutes for the NIN credential or BVN requirement. Applicants should redact unrelated financial and third-party information."
+    "NIN slip upload is mandatory for Nigeria Phase 1. A bank account statement and other government-issued documents are optional supporting evidence, not substitutes for the NIN credential or BVN requirement. Applicants should redact unrelated financial and third-party information.",
+    "Nigeria self-service Phase 1 includes the same core personal and residence fields as the former Agent intake: name (split into first/middle/last), date of birth, sex, phone, email, state, LGA, ward, community and residential address. Farm GPS, farm size, crops, bank payout details and farm enterprise verification belong in Phase 2 and are not collected as Phase 1 identity requirements."
   ]
 }
