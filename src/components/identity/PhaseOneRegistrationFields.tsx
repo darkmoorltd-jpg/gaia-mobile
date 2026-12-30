@@ -8,6 +8,7 @@ export type PhaseOneField = {
   required?: boolean;
   options?: string[];
   placeholder?: string;
+  locked?: boolean;
 };
 
 type Props = {
@@ -41,13 +42,13 @@ export default function PhaseOneRegistrationFields({
 
   return <>{fields.map((field) => {
     const value = payload[field.key] ?? '';
-    const editable = editableForField ? editableForField(field.key) : true;
+    const editable = field.locked === true ? false : (editableForField ? editableForField(field.key) : true);
     const meta = fieldMeta ? fieldMeta(field.key) : {};
     const suffix = meta.suffix ? ' · ' + meta.suffix : '';
     const instruction = meta.instruction;
     if (field.type === 'select') {
       return <View key={field.key} style={[styles.field, !editable && { opacity: 0.65 }]}>
-        <Text style={styles.label}>{field.label}{field.required ? ' *' : ''}{suffix}</Text>
+        <Text style={styles.label}>{field.label}{field.required ? ' *' : ''}{field.locked ? ' · LOCKED TO SIGNUP ACCOUNT' : ''}{suffix}</Text>
         <View style={styles.options}>{(field.options || []).map((option) =>
           <Pressable key={option} disabled={!editable} onPress={() => setField(field.key, option)}
             style={[styles.option, value === option && styles.optionOn, !editable && { opacity: 0.7 }]}>
