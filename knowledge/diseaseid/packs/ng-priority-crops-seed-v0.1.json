@@ -11,172 +11,468 @@
       "disease_id": "cassava_bacterial_blight",
       "canonical_name": {
         "common_name": "Cassava bacterial blight",
-        "scientific_name": "Xanthomonas axonopodis pv. manihotis",
-        "scientific_name_status": "provisional",
-        "synonyms": []
+        "scientific_name": "Xanthomonas phaseoli pv. manihotis",
+        "scientific_name_status": "accepted",
+        "synonyms": [
+          "Xanthomonas axonopodis pv. manihotis",
+          "Xanthomonas campestris pv. manihotis",
+          "Cassava bacterial blight (CBB)"
+        ]
       },
       "taxonomy": {
         "pathogen_group": "bacterial",
-        "pathogen_name": "Xanthomonas axonopodis pv. manihotis",
-        "pathogen_name_status": "provisional"
+        "pathogen_name": "Xanthomonas phaseoli pv. manihotis (Xpm); formerly Xanthomonas axonopodis pv. manihotis",
+        "pathogen_name_status": "accepted"
       },
       "hosts": [
         {
           "crop_common_name": "Cassava",
-          "crop_scientific_name": "Manihot esculenta",
-          "host_status": "reported_host",
-          "variety_notes": null
+          "crop_scientific_name": "Manihot esculenta Crantz",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar susceptibility and quantitative resistance vary. Do not label a Nigerian cultivar resistant or susceptible without named-variety evidence from relevant environments."
         }
       ],
       "affected_organs": [
-        "leaf",
-        "young_shoot",
-        "stem_or_vascular_tissue"
+        "leaf_blade",
+        "leaf_veins",
+        "petiole",
+        "young_stem",
+        "stem_vascular_tissue",
+        "growing_point"
       ],
-      "growth_stages": [],
+      "growth_stages": [
+        "establishment from stem cuttings",
+        "vegetative growth",
+        "canopy development",
+        "all stages; systemic infection can affect shoots emerging from infected planting material"
+      ],
       "symptoms": [
         {
-          "symptom_id": "leaf_spot",
-          "description": "Leaf spots are listed among field-monitoring symptoms in the cited Nigeria crop-protection report.",
-          "organ": "leaf",
-          "specificity": "non_specific",
+          "symptom_id": "angular_water_soaked_leaf_spots",
+          "description": "Early lesions are translucent, water-soaked, angular spots, often delimited by leaf veins and more apparent on the lower leaf surface. They may initially be small and later become brown or dark brown. This pattern is strongly suggestive in the appropriate symptom complex but is not by itself pathogen confirmation.",
+          "organ": "leaf_blade",
+          "specificity": "highly_suggestive",
           "source_ids": [
-            "cabi_nigeria_crop_protection"
+            "xpm_profile_2021",
+            "cabi_nigeria_crop_protection",
+            "iita_cbb_africa"
           ]
         },
         {
-          "symptom_id": "wilting",
-          "description": "Wilting is listed among field-monitoring symptoms in the cited report.",
-          "organ": "whole_plant_or_shoot",
-          "specificity": "non_specific",
-          "source_ids": [
-            "cabi_nigeria_crop_protection"
-          ]
-        },
-        {
-          "symptom_id": "shoot_dieback",
-          "description": "Dieback is listed among field-monitoring symptoms in the cited report.",
-          "organ": "young_shoot",
+          "symptom_id": "chlorotic_halo_and_vein_discolouration",
+          "description": "Lesions may develop a chlorotic margin or halo, while nearby veins and tissues may become discoloured. Halo and vein discolouration are supportive observations, not unique to Xpm.",
+          "organ": "leaf_blade_and_veins",
           "specificity": "supportive",
           "source_ids": [
+            "xpm_profile_2021",
             "cabi_nigeria_crop_protection"
           ]
         },
         {
-          "symptom_id": "gummy_exudate",
-          "description": "Gummy exudate on young shoots is listed among field-monitoring symptoms.",
-          "organ": "young_shoot",
+          "symptom_id": "lesion_coalescence_and_leaf_blight",
+          "description": "Spots can enlarge and coalesce into extensive brown necrotic areas; affected leaflets may curl, dry, blight and eventually abscise. Severe leaf blight can resemble superficial scorching.",
+          "organ": "leaf_blade",
           "specificity": "supportive",
           "source_ids": [
+            "xpm_profile_2021",
+            "iita_cbb_africa",
             "cabi_nigeria_crop_protection"
+          ]
+        },
+        {
+          "symptom_id": "bacterial_exudate",
+          "description": "Creamy-white to yellow or yellow-orange bacterial exudate may appear on lesions, leaf undersides, petioles or young stems, particularly under humid conditions. Exudate colour and visibility vary with lesion age and environment; do not identify the pathogen from colour alone.",
+          "organ": "leaf_underside_petioles_and_young_stems",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "xpm_profile_2021",
+            "iita_cbb_africa",
+            "cabi_nigeria_crop_protection"
+          ]
+        },
+        {
+          "symptom_id": "petiole_wilting_and_collapse",
+          "description": "Infection may progress from leaf tissue through petioles into vascular tissues. Petioles can discolour, wilt or collapse, followed by wilting of the attached leaf or shoot.",
+          "organ": "petiole",
+          "specificity": "supportive",
+          "source_ids": [
+            "xpm_profile_2021",
+            "iita_cbb_africa"
+          ]
+        },
+        {
+          "symptom_id": "shoot_dieback_and_growing_point_necrosis",
+          "description": "Systemic infection can cause necrosis of young shoots and growing points, tip dieback and death of affected branches. Shoot dieback is not specific and requires inspection for the broader bacterial-blight symptom pattern.",
+          "organ": "young_stem_and_growing_point",
+          "specificity": "supportive",
+          "source_ids": [
+            "xpm_profile_2021",
+            "cabi_nigeria_crop_protection",
+            "iita_cbb_africa"
           ]
         },
         {
           "symptom_id": "vascular_discolouration",
-          "description": "Discolouration of vascular tissue is listed among field-monitoring symptoms.",
-          "organ": "vascular_tissue",
+          "description": "Longitudinally split stems may show brown to dark vascular discolouration or necrosis. This supports vascular involvement but is not a stand-alone field confirmation; compare with other stem canker and wilt causes.",
+          "organ": "stem_vascular_tissue",
           "specificity": "supportive",
           "source_ids": [
-            "cabi_nigeria_crop_protection"
+            "xpm_profile_2021",
+            "cabi_nigeria_crop_protection",
+            "iita_cbb_africa"
+          ]
+        },
+        {
+          "symptom_id": "defoliation_and_candle_stem",
+          "description": "Severe disease may cause extensive leaf loss, leaving bare stems with dead or blackened terminal growth and occasional lower regrowth, sometimes described as a candle-like appearance. This is a late, non-specific whole-plant outcome.",
+          "organ": "whole_plant_and_stem",
+          "specificity": "supportive",
+          "source_ids": [
+            "cabi_nigeria_crop_protection",
+            "iita_cbb_africa",
+            "lucid_cbb_fact_sheet"
           ]
         }
       ],
       "differentials": [
         {
-          "condition": "Other causes of leaf spots, wilting or shoot dieback",
+          "condition": "Cassava bacterial necrosis caused by Xanthomonas cassavae",
           "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Do not diagnose from a single non-specific symptom; require the combined symptom pattern and appropriate confirmation."
+            "X. cassavae is a separate cassava-associated bacterial pathogen and is generally described as causing a nonvascular disease; CBB caused by Xpm is systemic and vascular.",
+            "The two pathogens can produce overlapping foliar symptoms. Vascular discolouration, systemic wilt and dieback support Xpm but do not conclusively separate them.",
+            "Do not combine CBB and cassava bacterial necrosis into one disease label."
           ],
           "tests": [
-            "Qualified plant-health assessment; laboratory confirmation where needed."
+            "Use a validated differential molecular assay, such as the published duplex-PCR approach designed to distinguish X. phaseoli pv. manihotis from X. cassavae, in a suitably equipped plant pathology laboratory.",
+            "Interpret isolation, colony and biochemical observations with molecular results and sample provenance."
           ],
           "source_ids": [
-            "iita_disease_diagnostics"
+            "xpm_profile_2021",
+            "duplex_pcr_2019"
           ]
         },
         {
-          "condition": "Water stress or other abiotic injury",
-          "condition_type": "environmental_stress",
+          "condition": "Cassava anthracnose",
+          "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Assess field distribution, soil moisture, recent weather and whether characteristic bacterial-blight signs are present."
+            "Anthracnose commonly presents with stem cankers, lesions, shoot dieback and distortion; these can overlap with late CBB symptoms.",
+            "Look for characteristic canker morphology and distribution, and whether angular water-soaked leaf lesions, bacterial exudate and vascular progression are also present.",
+            "A stem lesion or dieback alone is insufficient to diagnose CBB."
           ],
           "tests": [
-            "Field context and soil-moisture assessment."
+            "Plant pathologist assessment and appropriate fungal isolation or molecular diagnostics where consequential."
           ],
           "source_ids": [
+            "iita_cassava_diseases_1979",
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Cassava fungal leaf spots and blights (including Cercospora-associated diseases)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fungal leaf spots may be discrete, differently shaped or associated with visible fungal structures; they do not establish bacterial streaming or systemic Xpm vascular infection.",
+            "Assess lesion margins, sporulation, distribution and whether petiole/stem vascular symptoms are present."
+          ],
+          "tests": [
+            "Microscopy or fungal isolation by a plant-health laboratory when field morphology is inconclusive."
+          ],
+          "source_ids": [
+            "iita_cassava_diseases_1979",
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Cassava mosaic disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "CMD is a begomovirus disease typically associated with mosaic/mottling, chlorosis and leaf distortion; it does not cause the characteristic bacterial ooze of CBB.",
+            "Mixed infections are possible. A plant with mosaic symptoms should not be assumed free of bacterial blight if angular water-soaked lesions, exudate or vascular symptoms are also present."
+          ],
+          "tests": [
+            "Virus-specific molecular testing for CMD where indicated; bacterial culture/PCR for suspected Xpm. These are different diagnostic targets."
+          ],
+          "source_ids": [
+            "iita_cmd_guide",
+            "xpm_profile_2021"
+          ]
+        },
+        {
+          "condition": "Cassava brown streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "CBSD is a virus disease associated with foliar symptoms and, importantly, root necrosis; it is not caused by Xpm.",
+            "Root inspection and virus-specific testing are needed where CBSD is suspected; leaf symptoms alone can be ambiguous."
+          ],
+          "tests": [
+            "Validated RT-PCR or other appropriate CBSD virus assay; inspect storage roots from representative plants when appropriate."
+          ],
+          "source_ids": [
+            "iita_cmd_guide",
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or toxicity",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Nutrient disorders may cause chlorosis, marginal scorch, necrosis or stunting but do not demonstrate bacterial exudate or bacterial streaming.",
+            "Assess whether symptoms follow soil zones, leaf age or a consistent nutrient pattern rather than progressive angular water-soaked lesions and vascular wilt.",
+            "Nutrient stress may coexist with disease."
+          ],
+          "tests": [
+            "Soil and, where appropriate, leaf-tissue testing interpreted against locally valid cassava reference ranges."
+          ],
+          "source_ids": [
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Drought, waterlogging or other environmental stress",
+          "condition_type": "water_stress",
+          "distinguishing_evidence": [
+            "Abiotic stress may cause generalized wilting, leaf loss, scorch or dieback and often follows drainage, topography, soil moisture or exposure patterns.",
+            "Environmental stress does not explain bacterial streaming or a consistent water-soaked angular lesion-to-vascular symptom sequence."
+          ],
+          "tests": [
+            "Inspect soil moisture, drainage, roots, recent weather and spatial pattern across affected and unaffected plants."
+          ],
+          "source_ids": [
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Herbicide or pesticide phytotoxicity",
+          "condition_type": "chemical_injury",
+          "distinguishing_evidence": [
+            "Look for spray swaths, drift gradients, field-edge patterns, application timing and similar injury on other exposed species.",
+            "Chemical injury may cause leaf scorch, necrosis or shoot distortion but does not establish Xpm infection or bacterial ooze."
+          ],
+          "tests": [
+            "Review application product, rate, tank mix, weather and timing; obtain agronomist or plant pathologist assessment where uncertain."
+          ],
+          "source_ids": [
+            "plantwise_diagnostic_field_guide"
+          ]
+        },
+        {
+          "condition": "Mechanical injury, wind damage or pruning injury",
+          "condition_type": "physical_damage",
+          "distinguishing_evidence": [
+            "Physical damage usually corresponds to tears, abrasions, broken stems, pruning points or exposed surfaces and does not by itself explain progressive angular leaf lesions and bacterial exudate.",
+            "Wounds can provide entry sites for bacteria, so physical injury and CBB are not mutually exclusive."
+          ],
+          "tests": [
+            "Inspect damage pattern, field operations and progression; test for Xpm if the broader symptom complex is present."
+          ],
+          "source_ids": [
+            "xpm_profile_2021",
             "plantwise_diagnostic_field_guide"
           ]
         }
       ],
       "epidemiology": {
-        "source_supported_notes": [
-          "The cited Nigeria report states that the disease thrives in wet conditions and is often most prevalent during the wet season or beginning of the dry season."
+        "pathogen_biology": "Xpm is a Gram-negative bacterial pathogen that can colonise leaf tissues and, in susceptible interactions, progress into vascular tissues. Cassava bacterial blight is a systemic vascular disease; this distinguishes it from cassava bacterial necrosis associated with Xanthomonas cassavae, which is described as nonvascular.",
+        "transmission": [
+          "Infected stem cuttings are an important means of introducing and moving the pathogen between fields and planting cycles.",
+          "Rain splash is an important short-distance dispersal mechanism, particularly during wet weather.",
+          "Bacteria can enter through natural openings such as stomata and through wounds; contaminated tools and field operations may contribute to spread.",
+          "Movement through wet crops and handling of infected plants can increase opportunities for mechanical dissemination; exact contribution depends on field conditions."
         ],
-        "not_yet_curated": [
-          "Quantitative temperature and humidity thresholds",
-          "Regional incidence estimates",
-          "Varietal susceptibility rankings"
+        "environmental_conditions": "Disease development is favoured by wet and humid conditions. CABI's Nigeria crop-protection report describes higher disease activity during the wet season or early dry season. Do not use unvalidated temperature, rainfall or leaf-wetness thresholds as Nigerian prediction rules.",
+        "nigeria_evidence": "Nigeria has historical reports of severe CBB outbreaks dating to the early 1970s; these are historical outbreak records, not current prevalence evidence. A Nigerian study surveyed 60 farmers' fields across 10 LGAs in Osun State during the 2016 rainy season and reported visual incidence/severity assessment and PCR detection in samples from eight LGAs. This is useful state-specific evidence but does not establish current national distribution, present-day prevalence or pathogen population structure.",
+        "risk_factors": [
+          "Planting infected or unverified stem cuttings",
+          "Wet-season conditions and frequent rain splash",
+          "Wounding during field operations or movement through wet crops",
+          "Susceptible cultivar or genotype",
+          "Poor sanitation of tools and handling equipment",
+          "Repeated planting from infected fields"
+        ],
+        "unknowns": [
+          "Current state-by-state Nigerian incidence and prevalence",
+          "Current Xpm population diversity and distribution across Nigerian agroecological zones",
+          "Contemporary susceptibility/resistance rankings for named Nigerian cassava varieties",
+          "Locally validated weather thresholds and disease forecasting models",
+          "Current quantitative impact estimates for Nigerian farms"
         ]
       },
       "diagnostic_confirmation": {
         "visual_diagnosis_limitations": [
-          "Symptoms are not individually unique; visual evidence alone should not be represented as pathogen confirmation."
+          "Angular water-soaked lesions, exudate, wilt and dieback form a characteristic symptom complex but cannot independently establish Xpm identity.",
+          "Cassava bacterial necrosis caused by X. cassavae can overlap in foliar appearance; visual diagnosis may not separate the pathogens.",
+          "Exudate may be absent, inconspicuous or altered by lesion age and weather; its absence does not exclude CBB.",
+          "A single leaf image cannot demonstrate systemic vascular infection, field incidence, pathogen population identity or yield loss.",
+          "Historical Nigerian outbreaks and the Osun 2016 study do not prove current prevalence in a particular state or farm."
         ],
         "field_methods": [
-          "Assess the combination and distribution of reported symptoms on young shoots, leaves and vascular tissue."
+          "Inspect multiple plants across representative field locations; include symptomatic and apparently healthy plants and record the sampling design.",
+          "Capture whole-plant and canopy context, close-ups of both leaf surfaces, lesion margins, petioles, young stems and shoot tips. Photograph any exudate without touching or transferring plant material between plants.",
+          "Record crop age, cultivar if known, planting-cutting source, planting date, recent rainfall, field operations, pruning/tool use and symptom progression.",
+          "Where appropriate and safe, inspect a stem longitudinally for vascular discolouration; disinfect tools between plants and follow local plant-health sampling guidance.",
+          "Keep CBB suspicion, bacterial streaming observation, laboratory confirmation and field incidence as separate data fields.",
+          "Collect representative symptomatic tissue and, where requested by the laboratory, comparator samples. Confirm sample type, packaging, preservation, labelling and transport requirements with the receiving laboratory before collection."
         ],
         "laboratory_methods": [
-          "Not yet curated; must be specified and reviewed by a plant pathology specialist."
+          "Bacterial isolation from lesion margins or affected vascular tissue on suitable bacteriological media, followed by validated identification; colony appearance alone is not definitive.",
+          "PCR using validated Xpm-specific targets and positive/negative controls. The Osun State study reports PCR detection using 16S-targeting primers; a 16S result alone should not be assumed to resolve all closely related Xanthomonas taxa without assay-specific validation.",
+          "Where X. cassavae is a differential, use a validated discriminatory assay. A published duplex-PCR was developed and experimentally assessed to distinguish X. phaseoli pv. manihotis from X. cassavae.",
+          "Sequence informative loci or use genome-level methods for isolate characterisation, taxonomy or epidemiological investigations when required.",
+          "Laboratory reports should state sample provenance, assay target, primer/protocol reference, controls, identification resolution and limitations."
         ]
       },
       "severity_methods": [],
       "management": [
         {
           "category": "prevention",
-          "recommendation": "Use healthy, disease-free planting material from appropriately certified sources, subject to current local guidance.",
+          "recommendation": "Establish fields with healthy, traceable cassava stem cuttings from a quality-assured source. Avoid taking planting material from plants with suspected CBB symptoms. Where available, use a recognised clean-planting-material programme with field inspection and laboratory testing according to programme standards.",
           "recommendation_status": "source_checked",
           "evidence_grade": "authoritative_technical_guidance",
           "jurisdiction_scope": [
             "NG"
           ],
           "source_ids": [
-            "cabi_nigeria_crop_protection"
+            "cabi_nigeria_crop_protection",
+            "xpm_profile_2021",
+            "iita_cbb_africa"
           ]
         },
         {
           "category": "resistant_variety",
-          "recommendation": "Use resistant or tolerant varieties where locally available and officially recommended.",
+          "recommendation": "Use cassava varieties with documented CBB resistance or quantitative tolerance only where the named variety has relevant Nigerian or comparable agroecological evaluation. Do not infer resistance from CMD resistance or from an unverified variety name.",
           "recommendation_status": "source_checked",
           "evidence_grade": "authoritative_technical_guidance",
           "jurisdiction_scope": [
             "NG"
           ],
           "source_ids": [
-            "cabi_nigeria_crop_protection"
+            "cabi_nigeria_crop_protection",
+            "xpm_profile_2021",
+            "iita_cbb_africa"
           ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout regularly, particularly during wet and early dry-season conditions. Record angular water-soaked lesions, exudate, wilting, dieback and vascular symptoms separately; map observations using a defined sampling design and escalate suspected first reports, severe cases and unusual symptoms for laboratory confirmation.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "cabi_nigeria_crop_protection",
+            "xpm_profile_2021"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Remove confirmed diseased plants and manage infected residues and volunteer regrowth under locally approved plant-health guidance. Use clean tools and disinfect them between plants/blocks; avoid pruning or handling wet infected plants where this can spread contaminated sap or material. Disposal method must follow local environmental and extension guidance.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "cabi_nigeria_crop_protection",
+            "xpm_profile_2021",
+            "iita_cbb_africa"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use crop rotation and field sanitation as components of integrated management where agronomically suitable. The duration and residue treatment should be determined by local extension advice; do not treat a universal rotation duration or burning instruction as validated for every Nigerian production system.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "cabi_nigeria_crop_protection",
+            "iita_cbb_africa"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
         }
       ],
       "sources": [
         {
+          "source_id": "xpm_profile_2021",
+          "title": "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae",
+          "publisher": "Molecular Plant Pathology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Current taxonomic usage, distinction between systemic vascular CBB caused by Xpm and nonvascular cassava bacterial necrosis caused by X. cassavae, symptomatology, epidemiology and management review."
+        },
+        {
           "source_id": "cabi_nigeria_crop_protection",
           "title": "State of science on crop protection — Nigeria",
           "publisher": "CABI",
-          "url": "https://www.cabi.org/wp-content/uploads/Country-report-Nigeria.pdf",
+          "url": "https://content.cabi.org/Uploads/CABI/projects/GIZ/Giz%20Country%20Report%20Nigeria%20Final.pdf",
           "source_type": "authoritative_technical_guidance",
           "retrieved_on": "2026-12-30",
           "licence": null,
-          "claim_scope": "Cassava bacterial blight symptom monitoring, wet-condition context and management statements. Confirm taxonomy and current local recommendations before publication."
+          "claim_scope": "Nigeria crop-protection context, CBB wet-season association, symptom monitoring and reported prevention/cultural management recommendations. Taxonomic naming predates the current Xpm combination."
         },
         {
-          "source_id": "iita_disease_diagnostics",
-          "title": "Disease surveillance, diagnostics and management",
+          "source_id": "osun_cbb_2016",
+          "title": "Prevalence and polymerase chain reaction detection of Xanthomonas axonopodis pv. manihotis causal agent of cassava bacterial blight disease in Osun state, Southwestern Nigeria",
+          "publisher": "Nigerian Journal of Biotechnology / AJOL",
+          "url": "https://www.ajol.info/index.php/njb/article/view/189244",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Osun State field survey during the 2016 rainy season across 60 farmers' fields in 10 LGAs; visual incidence/severity assessment and PCR detection. Not current national prevalence evidence."
+        },
+        {
+          "source_id": "iita_cbb_africa",
+          "title": "Cassava Bacterial Blight in Africa",
           "publisher": "International Institute of Tropical Agriculture",
-          "url": "https://biblio.iita.org/documents/S19InbkKumarDiseaseNothomNodev.pdf",
+          "url": "https://biblio.iita.org/documents/S76ProcTerryCassavaNothomNodev.pdf-c074f9315ab5bdbe3d55162bd34e0896.pdf",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Historical African CBB symptomatology, transmission, Nigeria outbreak history and management observations. Historical outbreak data must not be represented as current Nigerian prevalence."
+        },
+        {
+          "source_id": "duplex_pcr_2019",
+          "title": "Development of a duplex-PCR for differential diagnosis of Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae in cassava (Manihot esculenta)",
+          "publisher": "Physiological and Molecular Plant Pathology",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0885576517303259",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Development and experimental validation of a duplex-PCR assay to detect and distinguish Xpm from X. cassavae; use of the assay in a Nigerian laboratory requires protocol verification and local validation."
+        },
+        {
+          "source_id": "lucid_cbb_fact_sheet",
+          "title": "Cassava bacterial blight fact sheet",
+          "publisher": "Plant Protection Knowledge Bank / Lucid",
+          "url": "https://apps.lucidcentral.org/ppp_v10/text/web_full/entities/cassava_bacterial_blight_173.htm",
           "source_type": "authoritative_technical_guidance",
           "retrieved_on": "2026-12-30",
           "licence": null,
-          "claim_scope": "General limits of symptom-based diagnosis and need for laboratory confirmation in selected cases."
+          "claim_scope": "Field symptom descriptions including angular lesions, defoliation and candle-like stems; page taxonomy label should be reconciled with current Xpm nomenclature."
+        },
+        {
+          "source_id": "iita_cassava_diseases_1979",
+          "title": "A review of the epidemiology and control of cassava diseases",
+          "publisher": "International Institute of Tropical Agriculture",
+          "url": "https://biblio.iita.org/documents/S79ArtHahnCassavaInthomNodev.pdf-f6505b9b897aad2ea3a8e26ebab2be85.pdf",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Historical differentiation of cassava bacterial blight, X. cassavae-associated symptoms and other cassava foliar diseases; historical evidence only."
         },
         {
           "source_id": "plantwise_diagnostic_field_guide",
@@ -186,22 +482,38 @@
           "source_type": "authoritative_technical_guidance",
           "retrieved_on": "2026-12-30",
           "licence": null,
-          "claim_scope": "General diagnostic approach, symptom vocabulary, differential diagnosis and IPM principles."
+          "claim_scope": "General field diagnosis, differential diagnosis and consideration of biotic and abiotic causes."
+        },
+        {
+          "source_id": "xpm_taxonomy_2016",
+          "title": "Taxonomic reassessment of Xanthomonas axonopodis pv. manihotis as Xanthomonas phaseoli pv. manihotis",
+          "publisher": "International Journal of Systematic and Evolutionary Microbiology / taxonomy literature cited in Xpm profile",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34227737/",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Current accepted pathovar combination used in the 2021 pathogen profile; confirm nomenclatural authority and current database record before publication."
         }
       ],
       "governance": {
         "record_status": "draft",
         "review_status": "source_checked",
-        "version": "0.1.0",
-        "author": "GAIA DiseaseID knowledge seed",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
         "reviewer": null,
         "reviewed_at": null,
         "known_limitations": [
-          "This is a source-extracted research seed, not an expert-approved diagnostic card.",
-          "Taxonomic naming must be reconciled with a current authoritative taxonomy before release.",
-          "Differential list is incomplete.",
-          "No validated severity scale or laboratory protocol is included.",
-          "Management content must be checked against current Nigerian extension and regulatory guidance."
+          "Research draft only; not expert-approved and not suitable as an autonomous final diagnosis or treatment authority.",
+          "Current taxonomic name Xanthomonas phaseoli pv. manihotis (Xpm) replaces the older X. axonopodis pv. manihotis usage found in many Nigerian and extension publications; nomenclature should be checked against an authoritative live taxonomy before release.",
+          "CBB must be distinguished from cassava bacterial necrosis caused by Xanthomonas cassavae; foliar symptoms can overlap and molecular differentiation may be required.",
+          "The Osun State study is a 2016 rainy-season survey in 10 LGAs and 60 farmers' fields; it is not a current nationwide surveillance dataset.",
+          "Historical reports of severe Nigerian outbreaks in the 1970s are not evidence of current incidence or prevalence.",
+          "No current state-by-state Nigerian CBB distribution, isolate population structure or named-variety resistance ranking is established by this record.",
+          "No Nigerian-validated severity protocol or image-based severity calibration is included; severity scoring is intentionally withheld.",
+          "The published duplex-PCR assay requires local laboratory verification, controls and validation before use as a GAIA operational test.",
+          "No expert-labelled Nigerian image dataset with provenance, rights and independent labels has been assembled.",
+          "No chemical product, active ingredient, rate or spray schedule is recommended; current Nigerian registration, label and efficacy evidence would be required before any chemical advice.",
+          "Field incidence requires representative sampling and a documented denominator; it must not be inferred from selected photographs or symptomatic plants alone."
         ]
       }
     },
