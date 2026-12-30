@@ -9,13 +9,13 @@
 - Applicant type (required: individual or organisation)
 - Full name (required; one full-name field, not separate first/middle/last-name assumptions)
 - Date of birth (required in the product baseline)
-- Phone number (required display from the authenticated GAIA signup account; locked/read-only)
-- Email address (display from the authenticated GAIA signup account; locked/read-only; blank if no signup email exists)
+- Phone number (displayed from the authenticated GAIA signup account; locked/read-only)
+- Email address (displayed from the authenticated GAIA signup account; locked/read-only; blank if no signup email exists)
 - Preferred language (required)
 - Country of residence (required)
 - Residential address (required)
 - Privacy-notice acknowledgement (required before any future submission)
-- Country of registration is inherited from the selected jurisdiction and is not user-editable.
+- At least one signup contact must exist on the authenticated GAIA account; neither contact field can be edited from this form.\n- Country of registration is inherited from the selected jurisdiction and is not user-editable.
 
 ## Evidence and uploads
 
