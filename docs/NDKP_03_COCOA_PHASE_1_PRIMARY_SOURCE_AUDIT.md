@@ -226,3 +226,23 @@ The University of the West Indies journal records confirm the two 1959 papers an
 
 This pass corrects a previously overstated *Phytophthora* source and extracts CRIN's named cocoa isolate labels. The following are still not closed: the five CSSV sequence labels' GenBank accession mapping; the 2017 32/49 versus 33/49 count; the 2009 *M. incognita* clone-code and experimental-unit clarification; the black-pod pod-severity raw denominators; CRIN isolate-to-sequence accessions and sample denominators; and the 1959 nursery dieback full-text data. The 1959 journal's current access gate prevents claiming that its full-text audit is complete. No diagnostic release or timber transition is authorized by this evidence update.
 
+## 22. Postharvest cocoa-bean mould — five-state storage survey
+
+Ogundeji and Olufolaji (2015) sampled healthy and infected stored cocoa beans from three randomly selected stores in each of Oyo, Ondo, Osun, Ekiti and Ogun States. Samples were collected in the November–January dry-season period and examined using direct plating, dilution plating and standard blotter-paper methods. Eleven fungi were isolated from healthy as well as infected beans: *Aspergillus flavus*, *A. ochraceous*, *A. versicolor*, *Rhizopus* sp., *Pythium* sp., *Fusarium solani*, *A. terreus*, *A. niger*, *A. fumigatus*, *Lasiodiplodia theobromae* and *Penicillium digitatum*. Reported average occurrence across the five states included *A. flavus* 26.56%, *A. ochraceous* 21.59%, *A. versicolor* 15.13% and *Rhizopus* sp. 12.26%. The study identifies *Aspergillus* spp. as dominant storage fungi.
+
+**Interpretation limits:** three stores per state is the store-level sampling frame; the extracted methods do not give a complete bean-level denominator. Fungi were recovered from healthy and infected beans, and identification was cultural/microscopic. No mycotoxin assay or toxin concentration is reported. This is a postharvest quality and food-safety surveillance lead, not a field disease label or evidence of aflatoxin contamination in a particular lot. citeturn745705view1turn759154view4
+
+## 23. Cocoa trunk/branch dry white-patch syndrome — mixed-host fungal association
+
+Akinde, Lamidi and Ayeni (2019) studied dry, scaly whitish patches on trunks and branches of cocoa, kola nut and sweet orange at Osogbo, Ife, Ejigbo and Ilesha in Osun State. The design describes three farms × three tree types × three replicates at each of four sites, for 108 samples in total across all host crops. Cocoa patch scrapings had a reported mean viable fungal count of 1.90 × 10^4 CFU/g. The paper lists ten fungi in the cocoa column of Table 4, including *Chaetomium globosum*, *Emmonsia crescens*, *Candida parapsilosis*, *Aspergillus nidulans*, *Helminthosporium* sp., *Aspergillus niger*, *Penicillium verrucosum*, *Geotrichum candidum*, *Acremonium murorum* and *Nigrospora* sp. The authors report absence of pods on areas of cocoa covered by patches.
+
+The source contains an internal count inconsistency: its abstract refers to seven fungal taxa from cocoa, while its results text and Table 4 indicate ten cocoa-associated species. The identifications were morphological; no causal pathogenicity test or multilocus sequence validation is reported. The 108 samples cover three crops and must not be represented as 108 cocoa samples. Some reported taxa require specialist re-evaluation. Classification is therefore a **provisional bark-patch syndrome with mixed fungal association**, not a confirmed single-agent canker or pathogen-specific disease. citeturn745705view0turn759154view0turn515160view0
+
+## 24. New cocoa tracks and diagnostic boundary
+
+The inventory now includes two additional research tracks: (1) postharvest stored-bean mould/mycoflora and (2) cocoa trunk/branch dry white-patch syndrome. They must remain separate from black pod, canker and seedling dieback. For stored beans, fungal presence is not a mycotoxin test. For white patches, fungal isolation is not proof of causation. Neither track supports species identification from photographs alone.
+
+## 25. Current cocoa evidence closure status
+
+The evidence catalogue now has 22 source records and 10 candidate research/disease tracks. It remains a structured literature inventory, not a complete national disease register. The most consequential open items remain the 2017 swollen-shoot denominator discrepancy; CSSV representative-sequence accession mapping; black-pod pod-severity denominators; Okeniyi et al. clone-code and experimental-unit clarification; CRIN isolate-to-sequence accessions and sample denominators; and full-text data for the 1959 nursery dieback papers. Independent Nigerian cocoa pathology review remains a release gate.
+
