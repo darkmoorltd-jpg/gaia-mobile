@@ -42,7 +42,7 @@ export default function Verification() {
   const [countries,setCountries]=useState<any[]>([]); const [country,setCountry]=useState('NG'); const [residence,setResidence]=useState('NG');
   const [config,setConfig]=useState<any>(null); const [caseId,setCaseId]=useState<string|null>(null);
   const [payload,setPayload]=useState<Record<string,any>>({}); const [docs,setDocs]=useState<Record<string,string>>({}); const [privateNin,setPrivateNin]=useState(''); const [privateBvn,setPrivateBvn]=useState('');
-  const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [status,setStatus]=useState(''); const [caseStatus,setCaseStatus]=useState(''); const [correctionRequest,setCorrectionRequest]=useState<any>(null); const [phase2Gate,setPhase2Gate]=useState<any>(null);
+  const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [claimBusy,setClaimBusy]=useState(false); const [status,setStatus]=useState(''); const [caseStatus,setCaseStatus]=useState(''); const [correctionRequest,setCorrectionRequest]=useState<any>(null); const [phase2Gate,setPhase2Gate]=useState<any>(null);
   const fields:Field[]=config?.configuration?.registration_form?.fields||[];
   const configuredDocs:DocRequirement[]=config?.configuration?.registration_form?.required_documents||[];
   const allDocs:DocRequirement[]=[...configuredDocs,...(correctionRequest?.requested_document_types||[]).filter((type:string)=>!configuredDocs.some(d=>d.type===type)).map((type:string)=>({type,label:type,required:false}))];
@@ -59,6 +59,17 @@ export default function Verification() {
     if(error)throw error;setCaseId(data.case_id);return data.case_id as string;
   };
   const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
+  const claimAgentAssistedApplication=async()=>{
+    setClaimBusy(true);
+    try{
+      const {data,error}=await supabase.rpc('identity_farmer_claim_agent_assisted_intake');
+      if(error)throw error;
+      if(data?.claimed!==true){Alert.alert('No pending application','No submitted Agent-assisted Nigeria Phase 1 application was found for your verified Nigerian phone number. Confirm that you have verified the same number the Agent entered.');return;}
+      Alert.alert('Application claimed','The Agent-assisted application is now linked to your GAIA account and is awaiting authorised Admin review.');
+      setCountry('NG');setResidence('NG');await loadConfig('NG');
+    }catch(e:any){Alert.alert('Could not claim application',e.message||'Verify your Nigerian phone number and try again.');}
+    finally{setClaimBusy(false);}
+  };
   const isCorrection=caseStatus==='correction_required';
   const registrationEditable=!caseStatus||caseStatus==='draft'||caseStatus==='rejected'||isCorrection;
   const requestedFields:string[]=Array.isArray(correctionRequest?.requested_field_keys)?correctionRequest.requested_field_keys:[];
@@ -101,6 +112,7 @@ export default function Verification() {
     <Pressable onPress={()=>router.back()}><Text style={styles.back}>← BACK</Text></Pressable>
     <Text style={styles.eyebrow}>GAIA GLOBAL IDENTITY · PHASE 01</Text><Text style={styles.title}>Farmer Registration</Text>
     <Text style={styles.copy}>Nigeria Phase 1 self-registration uses the same personal and residence details as the Agent intake: name, date of birth, sex, phone, email, state, LGA, ward, community and residential address. Farm GPS, farm size, crops and banking are handled separately during Phase 2. Requirements are loaded from the jurisdiction configuration; entering NIN/BVN does not imply government verification.</Text>
+    {country.toUpperCase()==='NG'?<View style={styles.notice}><Text style={styles.noticeTitle}>AGENT-ASSISTED APPLICATION?</Text><Text style={styles.copy}>If an Agent prepared a Nigeria Phase 1 application for you, first sign in to your own GAIA account and complete Nigerian phone verification for the same number used on that application. Then claim it here. The Agent cannot claim it for you.</Text><Pressable disabled={claimBusy} onPress={claimAgentAssistedApplication} style={styles.secondary}>{claimBusy?<ActivityIndicator color={palette.neon}/>:<Text style={styles.buttonText}>FIND & CLAIM MY AGENT-ASSISTED APPLICATION</Text>}</Pressable></View>:null}
     {phase2Gate?.phase2_unlocked?<View style={styles.notice}><Text style={styles.noticeTitle}>PHASE 1 APPROVED · PHASE 2 UNLOCKED</Text><Text style={styles.copy}>Your registration has been approved by an authorised Admin. You can now complete farm and agricultural verification.</Text><Pressable onPress={()=>router.push(('/agent/verify?farmerId='+user.id+'&selfService=1') as any)} style={styles.primary}><Text style={styles.primaryText}>CONTINUE TO FARM VERIFICATION →</Text></Pressable></View>:null}
     {phase2Gate&&!phase2Gate.phase2_unlocked?<Text style={styles.copy}>Phase 2 status: {phase2Gate.phase1_status||'not started'}. Farm verification unlocks only after Phase 1 Admin approval.</Text>:null}
     <Text style={styles.label}>NATIONALITY / REGISTRATION JURISDICTION</Text>
