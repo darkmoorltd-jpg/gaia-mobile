@@ -1,0 +1,2066 @@
+{
+  "schema_version": "1.0",
+  "knowledge_pack_id": "ng_tomato_disease_seed_v0_1",
+  "status": "research_seed_not_expert_approved",
+  "jurisdiction_focus": [
+    "NG"
+  ],
+  "records": [
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_bacterial_wilt",
+      "canonical_name": {
+        "common_name": "Tomato bacterial wilt",
+        "scientific_name": "Ralstonia solanacearum species complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Ralstonia solanacearum species complex",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "roots",
+        "stem",
+        "vascular_tissue",
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "rapid_permanent_wilting",
+          "description": "Terminal or upper leaves may wilt first, followed by rapid, persistent whole-plant wilt; foliage may remain green initially.",
+          "organ": "leaves_and_whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "vascular_browning",
+          "description": "Cut stems may show brown vascular tissue; vascular discoloration is supportive but not unique to bacterial wilt.",
+          "organ": "stem_vascular_tissue",
+          "specificity": "supportive",
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "bacterial_ooze",
+          "description": "A milky bacterial stream may emerge from a freshly cut stem placed in clean water; perform as a field screening observation only, not definitive species identification.",
+          "organ": "cut_stem",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium wilt often develops progressive yellowing and vascular discoloration; bacterial wilt may produce more rapid wilt and bacterial streaming. These patterns overlap."
+          ],
+          "tests": [
+            "Laboratory isolation and validated molecular identification."
+          ],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Water stress or root injury",
+          "condition_type": "water_stress",
+          "distinguishing_evidence": [
+            "Check soil moisture, irrigation distribution and root damage; symptoms may affect plants in spatial patterns linked to irrigation or soil conditions."
+          ],
+          "tests": [],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Southern blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Inspect stem base for white mycelium and mustard-seed-like sclerotia; these support southern blight rather than bacterial wilt."
+          ],
+          "tests": [],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "A phone image cannot confirm bacterial streaming, pathogen identity or species-complex member.",
+          "Wilt alone is not diagnostic; avoid recommending fungicides for a bacterial disease."
+        ],
+        "field_methods": [
+          "whole-plant pattern and field distribution; inspect roots and lower stem; record irrigation and recent field history.",
+          "Use a clean knife and disinfect tools between plants; avoid moving soil or water from affected to clean areas."
+        ],
+        "laboratory_methods": [
+          "Culture and identification from vascular tissue by a plant pathology laboratory.",
+          "Validated PCR or other validated molecular assay for Ralstonia solanacearum species complex; report assay target and limitations."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use clean transplants, avoid moving contaminated soil and irrigation water, sanitize tools, and manage drainage.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Remove severely affected plants with roots where practical and dispose of them safely; avoid replanting susceptible solanaceous crops immediately in heavily infested sites without a rotation plan validated for the local pathogen.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Map affected patches and monitor nearby plants; submit representative symptomatic samples for laboratory confirmation.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "adebayo_ekpo_2005",
+            "naerls_tomato_diseases",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_diseases",
+          "title": "National Farmers' Helpline: Tomato disease guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing symptom descriptions for Septoria leaf spot, anthracnose, Fusarium wilt, root-knot nematode and bacterial wilt."
+        },
+        {
+          "source_id": "adebayo_ekpo_2005",
+          "title": "Biovar of Ralstonia solanacearum Causing Bacterial Wilt of Tomato in Nigeria",
+          "publisher": "Plant Disease",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30791289/",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigerian surveys reporting bacterial wilt in tomato production areas and symptom progression; use for Nigeria occurrence context, not current prevalence."
+        },
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "A phone image cannot confirm bacterial streaming, pathogen identity or species-complex member.",
+          "Wilt alone is not diagnostic; avoid recommending fungicides for a bacterial disease."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_early_blight",
+      "canonical_name": {
+        "common_name": "Tomato early blight",
+        "scientific_name": "Alternaria solani",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Alternaria solani",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "older_leaves",
+        "stems",
+        "petioles",
+        "fruit"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "concentric_target_spots",
+          "description": "Brown to dark-brown leaf lesions may develop concentric rings or a target-board appearance, often first on older/lower leaves.",
+          "organ": "older_leaves",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "lower_leaf_yellowing_and_defoliation",
+          "description": "Lesions may enlarge and coalesce, causing yellowing and premature loss of lower leaves.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "stem_canker",
+          "description": "Dark, elongated lesions may occur on stems and petioles, especially on young plants.",
+          "organ": "stems_and_petiole",
+          "specificity": "supportive",
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "fruit_stem_end_lesion",
+          "description": "Fruit lesions may be dark, sunken and leathery, often near the stem attachment.",
+          "organ": "fruit",
+          "specificity": "supportive",
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Septoria leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Septoria usually has many small circular spots with pale gray/tan centres and tiny black pycnidia; early blight has larger lesions with concentric rings."
+          ],
+          "tests": [
+            "Hand lens examination and laboratory confirmation if uncertain."
+          ],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Bacterial spot or speck",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial lesions generally lack the concentric target pattern; fruit lesions and bacterial testing can help distinguish them."
+          ],
+          "tests": [],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or leaf senescence",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Check whether symptoms follow older leaves uniformly or form discrete expanding lesions; review crop nutrition and plant age."
+          ],
+          "tests": [],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Target-like lesions are suggestive, not definitive; image-only identification cannot establish Alternaria species or exclude mixed infection."
+        ],
+        "field_methods": [
+          "Photograph multiple leaves from lower, middle and upper canopy, both surfaces, plus stems and fruit; record crop stage and recent weather.",
+          "Inspect lesion progression on several plants rather than diagnosing from one isolated spot."
+        ],
+        "laboratory_methods": [
+          "Microscopy and fungal isolation from lesion margins; molecular identification where needed.",
+          "Pathogenicity testing may be required to establish causal identity where mixed fungi are isolated."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use clean seed/transplants, rotate away from tomato and other susceptible solanaceous crops where practical, and remove infected crop debris.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Stake or space plants to improve airflow, avoid prolonged leaf wetness and use irrigation practices that limit foliage wetting.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower leaves regularly, record disease progression and seek local extension advice before any fungicide decision.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "gwary_nahunnaro_1998",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "gwary_nahunnaro_1998",
+          "title": "Epiphytotics of early blight of tomatoes in Northeastern Nigeria",
+          "publisher": "Crop Protection",
+          "url": "https://doi.org/10.1016/S0261-2194(98)00033-7",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Alternaria solani early blight observed in Maiduguri and Mubi; rainfall and relative humidity influenced severity."
+        },
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        },
+        {
+          "source_id": "falade_alabi_2025",
+          "title": "The Incidence and Severity of Pathogenic Fungal Diseases on Tomato Plants in Irasa Farm Cluster, Ado-Ekiti, Nigeria",
+          "publisher": "International Journal of Plant & Soil Science",
+          "url": "https://doi.org/10.9734/ijpss/2025/v37i55424",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Local survey reporting early blight, Fusarium wilt, Septoria leaf spot, powdery mildew and Sclerotium rot in eight farms; findings are site-specific."
+        },
+        {
+          "source_id": "umn_tomato_leafspots",
+          "title": "Tomato leaf spot diseases",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-leaf-spot-diseases",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Visual differential features and general sanitation/airflow practices for Septoria, early blight and bacterial spot; not evidence of Nigerian occurrence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Target-like lesions are suggestive, not definitive; image-only identification cannot establish Alternaria species or exclude mixed infection."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_fusarium_wilt",
+      "canonical_name": {
+        "common_name": "Tomato Fusarium wilt",
+        "scientific_name": "Fusarium oxysporum f. sp. lycopersici",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium oxysporum f. sp. lycopersici",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "roots",
+        "lower_stem",
+        "vascular_tissue",
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "progressive_lower_leaf_yellowing",
+          "description": "Yellowing commonly begins on older/lower leaves and progresses upward as affected foliage wilts and dies.",
+          "organ": "older_leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "symptom_id": "one_sided_wilt",
+          "description": "Some plants may show one-sided or uneven yellowing and wilting before whole-plant decline.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "symptom_id": "vascular_browning",
+          "description": "Longitudinally split lower stems may show brown vascular discoloration; this is supportive but shared with other vascular wilts.",
+          "organ": "stem_vascular_tissue",
+          "specificity": "supportive",
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "symptom_id": "stunting_and_dieback",
+          "description": "Affected plants may become stunted, wilt progressively and eventually die.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Bacterial wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial streaming from cut stems and rapid permanent wilt support bacterial wilt; confirm in laboratory."
+          ],
+          "tests": [
+            "Validated bacterial isolation or molecular testing."
+          ],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "condition": "Verticillium wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Symptoms overlap substantially; pathogen-specific laboratory testing is needed."
+          ],
+          "tests": [
+            "Fungal isolation and validated molecular identification."
+          ],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "condition": "Waterlogging or drought",
+          "condition_type": "water_stress",
+          "distinguishing_evidence": [
+            "Assess soil moisture, drainage and spatial distribution; abiotic stress may affect plants in irrigation or soil-patterned patches."
+          ],
+          "tests": [],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Fusarium oxysporum species complex includes non-pathogenic strains; isolation alone does not establish F. oxysporum f. sp. lycopersici.",
+          "A visual image cannot determine pathogen race or cultivar resistance."
+        ],
+        "field_methods": [
+          "Inspect lower leaves and split lower stems longitudinally; compare symptomatic and apparently healthy plants.",
+          "Record cultivar, seed source, field history, soil drainage and crop rotation."
+        ],
+        "laboratory_methods": [
+          "Isolate fungus from vascular tissue and identify using validated morphological/molecular methods.",
+          "Use validated assays capable of distinguishing F. oxysporum f. sp. lycopersici from non-pathogenic or other pathogenic Fusarium isolates."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use clean seed and transplants, avoid moving infested soil, and select varieties only where resistance is verified for the relevant race and local conditions.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and sanitation as components of integrated management; persistence of soilborne inoculum means rotation duration must be locally advised.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Map wilted plants and confirm the cause before removing large areas or applying inputs.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "akaeze_aduramigba_2017",
+            "naerls_tomato_diseases",
+            "falade_alabi_2025"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_diseases",
+          "title": "National Farmers' Helpline: Tomato disease guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing symptom descriptions for Septoria leaf spot, anthracnose, Fusarium wilt, root-knot nematode and bacterial wilt."
+        },
+        {
+          "source_id": "akaeze_aduramigba_2017",
+          "title": "Fusarium wilt disease of tomato: screening for resistance and in-vitro evaluation of botanicals for control; the Nigeria case",
+          "publisher": "Journal of Microbiology, Biotechnology and Food Sciences",
+          "url": "https://doi.org/10.15414/jmbfs.2017.7.1.32-36",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": "CC BY 4.0",
+          "claim_scope": "Nigerian research identifying Fusarium oxysporum f. sp. lycopersici as tomato Fusarium-wilt agent and screening varieties; botanical findings are in vitro and not field recommendations."
+        },
+        {
+          "source_id": "falade_alabi_2025",
+          "title": "The Incidence and Severity of Pathogenic Fungal Diseases on Tomato Plants in Irasa Farm Cluster, Ado-Ekiti, Nigeria",
+          "publisher": "International Journal of Plant & Soil Science",
+          "url": "https://doi.org/10.9734/ijpss/2025/v37i55424",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Local survey reporting early blight, Fusarium wilt, Septoria leaf spot, powdery mildew and Sclerotium rot in eight farms; findings are site-specific."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Fusarium oxysporum species complex includes non-pathogenic strains; isolation alone does not establish F. oxysporum f. sp. lycopersici.",
+          "A visual image cannot determine pathogen race or cultivar resistance."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_late_blight",
+      "canonical_name": {
+        "common_name": "Tomato late blight",
+        "scientific_name": "Phytophthora infestans",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "oomycete",
+        "pathogen_name": "Phytophthora infestans",
+        "pathogen_name_status": "accepted"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "leaves",
+        "petioles",
+        "stems",
+        "fruit"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "rapid_water_soaked_leaf_lesions",
+          "description": "Irregular pale-green to dark-brown water-soaked lesions can enlarge rapidly, especially under cool, wet or persistently humid conditions.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "symptom_id": "white_marginal_sporulation",
+          "description": "White sporulation may appear at lesion margins on the underside of leaves during humid conditions.",
+          "organ": "leaf_underside",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "symptom_id": "stem_blight",
+          "description": "Dark lesions can develop on petioles and stems and may girdle or kill affected tissue.",
+          "organ": "stems_and_petiole",
+          "specificity": "supportive",
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "symptom_id": "firm_brown_fruit_rot",
+          "description": "Fruit may develop firm brown lesions, often with irregular margins; confirm against other fruit rots.",
+          "organ": "fruit",
+          "specificity": "supportive",
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Early blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Early blight tends to form dry brown lesions with concentric rings; late blight lesions are often water-soaked, irregular and rapidly expanding."
+          ],
+          "tests": [
+            "Microscopy or laboratory pathogen testing."
+          ],
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "condition": "Bacterial spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial spot typically forms smaller discrete lesions and does not produce the characteristic white oomycete sporulation at lesion margins."
+          ],
+          "tests": [
+            "Laboratory bacterial isolation or molecular assay."
+          ],
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Late blight symptoms can be confused with other blights and rots; the Niger State study reported multiple organisms from symptomatic samples, so laboratory confirmation is important.",
+          "Do not label a lesion Phytophthora infestans solely from a phone image."
+        ],
+        "field_methods": [
+          "Photograph lesion margins and leaf undersides promptly; record recent rainfall, humidity, irrigation and rate of spread.",
+          "Inspect multiple plants and stems; avoid transporting wet infected foliage between fields."
+        ],
+        "laboratory_methods": [
+          "Microscopy and isolation using oomycete-appropriate methods.",
+          "Validated molecular detection for Phytophthora infestans when field diagnosis is uncertain."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use healthy transplants and avoid moving infected plant material between farms.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Improve airflow, avoid prolonged leaf wetness and manage irrigation to reduce canopy humidity.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Treat suspected rapidly spreading late blight as urgent: isolate the diagnostic sample and contact local extension or plant-health personnel promptly.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "abubakar_mohammed_2026",
+            "naerls_tomato_survey_2023",
+            "psu_tomato_diseases"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        },
+        {
+          "source_id": "abubakar_mohammed_2026",
+          "title": "Isolation and identification of microorganisms associated with late blight disease of tomato in Niger State, Nigeria",
+          "publisher": "Science World Journal",
+          "url": "https://www.ajol.info/index.php/swj/article/view/330602",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Niger State sampling of plants with late-blight-like symptoms; Phytophthora infestans was isolated, but mixed isolates mean association must not be treated as proof that every isolate caused the syndrome."
+        },
+        {
+          "source_id": "psu_tomato_diseases",
+          "title": "Scouting and Identifying Tomato Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/scouting-and-identifying-tomato-diseases",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Visual diagnostic features and differential limitations for bacterial, fungal and oomycete tomato diseases; not evidence of Nigerian occurrence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Late blight symptoms can be confused with other blights and rots; the Niger State study reported multiple organisms from symptomatic samples, so laboratory confirmation is important.",
+          "Do not label a lesion Phytophthora infestans solely from a phone image."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_septoria_leaf_spot",
+      "canonical_name": {
+        "common_name": "Tomato Septoria leaf spot",
+        "scientific_name": "Septoria lycopersici",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Septoria lycopersici",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "older_leaves",
+        "leaves",
+        "petioles",
+        "stems"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "small_round_leaf_spots",
+          "description": "Numerous small, roughly circular spots develop on older/lower leaves; centres become pale gray or tan with darker margins.",
+          "organ": "older_leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        },
+        {
+          "symptom_id": "pycnidia_in_lesion_centres",
+          "description": "Tiny dark pinpoint fungal structures may be visible in pale lesion centres with a hand lens.",
+          "organ": "leaf_blade",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        },
+        {
+          "symptom_id": "upward_defoliation",
+          "description": "Severe spotting can cause yellowing, drying and defoliation that progresses from lower leaves upward.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Early blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Early blight lesions are generally larger and show concentric target-like rings; Septoria lesions are smaller and may contain dark pycnidia."
+          ],
+          "tests": [
+            "Hand lens microscopy and laboratory identification."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        },
+        {
+          "condition": "Bacterial spot or speck",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial lesions can resemble early Septoria lesions; inspect for pycnidia and use laboratory testing when uncertain."
+          ],
+          "tests": [
+            "Bacterial isolation or molecular testing."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Visual spots overlap with bacterial spot and early blight; a hand lens or laboratory examination may be needed to observe pycnidia."
+        ],
+        "field_methods": [
+          "Inspect older leaves first; use macro photography or a hand lens to document lesion centres and margins.",
+          "Record canopy wetness, plant spacing and whether lesions begin on lower leaves."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination of pycnidia and spores; isolate from active lesion margins.",
+          "Molecular identification where morphology is inconclusive or species-level certainty is required."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use clean transplants and remove or manage infected crop debris between production cycles.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Improve spacing and airflow, stake plants where appropriate and use irrigation methods that reduce leaf wetness.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower canopy regularly and avoid moving wet foliage or contaminated tools between fields.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "falade_alabi_2025",
+            "umn_tomato_leafspots"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_diseases",
+          "title": "National Farmers' Helpline: Tomato disease guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing symptom descriptions for Septoria leaf spot, anthracnose, Fusarium wilt, root-knot nematode and bacterial wilt."
+        },
+        {
+          "source_id": "falade_alabi_2025",
+          "title": "The Incidence and Severity of Pathogenic Fungal Diseases on Tomato Plants in Irasa Farm Cluster, Ado-Ekiti, Nigeria",
+          "publisher": "International Journal of Plant & Soil Science",
+          "url": "https://doi.org/10.9734/ijpss/2025/v37i55424",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Local survey reporting early blight, Fusarium wilt, Septoria leaf spot, powdery mildew and Sclerotium rot in eight farms; findings are site-specific."
+        },
+        {
+          "source_id": "umn_tomato_leafspots",
+          "title": "Tomato leaf spot diseases",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-leaf-spot-diseases",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Visual differential features and general sanitation/airflow practices for Septoria, early blight and bacterial spot; not evidence of Nigerian occurrence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Visual spots overlap with bacterial spot and early blight; a hand lens or laboratory examination may be needed to observe pycnidia."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_anthracnose_fruit_rot",
+      "canonical_name": {
+        "common_name": "Tomato anthracnose fruit rot",
+        "scientific_name": "Colletotrichum species complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Colletotrichum species complex",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "fruit",
+        "leaves",
+        "stems"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "sunken_circular_fruit_lesions",
+          "description": "Ripe or ripening fruit may develop circular, sunken lesions that enlarge; concentric zones or dark acervuli may appear under humid conditions.",
+          "organ": "fruit",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "dark_acervuli_or_spore_masses",
+          "description": "Dark fruiting structures or salmon-pink to orange spore masses may develop within lesions under moist conditions; appearance varies by species and environment.",
+          "organ": "fruit_surface",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "latent_fruit_infection",
+          "description": "Fruit may appear healthy while immature and develop symptoms during ripening or after harvest.",
+          "organ": "fruit",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Bacterial soft rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Soft watery tissue breakdown and bacterial ooze differ from initially firm, sunken anthracnose lesions."
+          ],
+          "tests": [
+            "Culture and pathogen identification from lesion margin."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Alternaria or other dry fruit rots",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Dark lesions overlap; inspect lesion morphology and use microscopy or laboratory identification."
+          ],
+          "tests": [
+            "Fungal isolation and molecular identification."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Physical injury and sunscald",
+          "condition_type": "physical_damage",
+          "distinguishing_evidence": [
+            "Lesions correspond to impact, cracking or exposed sun-facing surfaces and lack consistent fungal structures."
+          ],
+          "tests": [],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Anthracnose-like fruit lesions are not species-diagnostic; Colletotrichum species-level identification requires laboratory work.",
+          "Do not infer a specific Colletotrichum species from visual appearance alone."
+        ],
+        "field_methods": [
+          "Photograph fruit at first symptom and during progression; record maturity, harvest handling, rainfall and storage conditions.",
+          "Sample lesion margin rather than only fully decomposed tissue."
+        ],
+        "laboratory_methods": [
+          "Microscopy for acervuli/conidia and fungal isolation from active lesion margins.",
+          "Molecular identification is needed for reliable species-level assignment within Colletotrichum complexes."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use healthy planting material and reduce fruit injury during field operations and harvest.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Harvest carefully, remove decayed fruit and maintain clean harvest containers and handling surfaces.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Inspect ripening and stored fruit; separate affected lots and seek laboratory confirmation for recurring losses.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases",
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_diseases",
+          "title": "National Farmers' Helpline: Tomato disease guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing symptom descriptions for Septoria leaf spot, anthracnose, Fusarium wilt, root-knot nematode and bacterial wilt."
+        },
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        },
+        {
+          "source_id": "fajola_1979",
+          "title": "The post-harvest fruit rots of tomato (Lycopersicum esculentum) in Nigeria",
+          "publisher": "Die Nahrung",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/471028/",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Historical Nigerian post-harvest survey distinguishing soft and dry fruit rots and reporting associated organisms; taxonomy and current relevance require review."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Anthracnose-like fruit lesions are not species-diagnostic; Colletotrichum species-level identification requires laboratory work.",
+          "Do not infer a specific Colletotrichum species from visual appearance alone."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_leaf_curl_virus_disease",
+      "canonical_name": {
+        "common_name": "Tomato leaf curl virus disease complex",
+        "scientific_name": "Tomato leaf curl-associated begomoviruses (species/strain not established in this record)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Tomato leaf curl-associated begomoviruses (species/strain not established in this record)",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "young_leaves",
+        "leaf_veins",
+        "petioles",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "upward_or_downward_leaf_curl",
+          "description": "Young leaves may curl, crinkle or become distorted; direction and severity vary with virus, cultivar and infection stage.",
+          "organ": "young_leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "leaf_thickening_and_yellowing",
+          "description": "Leaves may become thickened, leathery or show yellowing along margins or veins.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "severe_stunting",
+          "description": "Plants may become markedly stunted with shortened internodes and reduced fruit set.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "whitefly_association",
+          "description": "Whiteflies may be present on affected plants, but their presence alone does not prove viral infection.",
+          "organ": "leaf_underside",
+          "specificity": "non_specific",
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Physiological leaf roll",
+          "condition_type": "environmental_stress",
+          "distinguishing_evidence": [
+            "Physiological leaf roll may follow heat, water stress or pruning and often lacks progressive yellowing, severe stunting and vector-linked spread."
+          ],
+          "tests": [
+            "Review irrigation, temperature and field distribution."
+          ],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Herbicide injury",
+          "condition_type": "chemical_injury",
+          "distinguishing_evidence": [
+            "Distorted new growth may follow herbicide drift or exposure; assess nearby crops, spray records and exposure pattern."
+          ],
+          "tests": [],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Other viral diseases",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Several viruses cause mosaic, distortion or stunting; symptoms alone cannot identify the virus species."
+          ],
+          "tests": [
+            "Validated virus-specific PCR/ELISA or sequencing through a plant virology laboratory."
+          ],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "The Nigerian sources support tomato leaf-curl occurrence but do not establish a specific begomovirus species or strain for this record.",
+          "Leaf curl alone is not sufficient for virus diagnosis; whitefly presence is not proof of infection."
+        ],
+        "field_methods": [
+          "Photograph youngest leaves, whole plant and nearby plants; inspect leaf undersides for whiteflies and map patch distribution.",
+          "Record seedling source, planting date, nearby host plants and recent whitefly pressure."
+        ],
+        "laboratory_methods": [
+          "ELISA or validated nucleic-acid tests appropriate to the suspected virus group.",
+          "PCR and sequencing or validated species-specific assays are required for virus species/strain identification."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use healthy seedlings and remove confirmed infected plants where advised by local plant-health specialists.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use integrated whitefly management, weed-host management and physical exclusion in nurseries; avoid relying on insecticides alone to prevent virus transmission.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout nurseries and young crops frequently for early symptoms and whitefly populations.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "ng_moh_homestead_2024",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ng_moh_homestead_2024",
+          "title": "Generic Homestead Garden Manual — Tomato Diseases",
+          "publisher": "Federal Ministry of Agriculture and Food Security, Nigeria",
+          "url": "https://agriculture.gov.ng/wp-content/uploads/2024/06/GENERIC-HOMESTEAD-GARDEN-MANUAL.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing list of tomato bacterial, fungal and viral disease categories; several scientific names are typographically corrupted and are not used as definitive taxonomy."
+        },
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "The Nigerian sources support tomato leaf-curl occurrence but do not establish a specific begomovirus species or strain for this record.",
+          "Leaf curl alone is not sufficient for virus diagnosis; whitefly presence is not proof of infection."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_root_knot_nematode_disease",
+      "canonical_name": {
+        "common_name": "Tomato root-knot nematode disease",
+        "scientific_name": "Meloidogyne species",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "nematode",
+        "pathogen_name": "Meloidogyne species",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "roots",
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "root_galls",
+          "description": "Roots develop swellings or galls of variable size; inspect washed roots carefully for galling and branching changes.",
+          "organ": "roots",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "symptom_id": "patchy_stunting_and_yellowing",
+          "description": "Plants may be stunted, chlorotic and uneven in growth, often in patches corresponding to infested soil.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "symptom_id": "wilting_under_heat_or_water_stress",
+          "description": "Affected root systems may be unable to supply adequate water, causing midday wilt or poor recovery under stress.",
+          "organ": "leaves_and_whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Bacterial wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Bacterial wilt can cause rapid permanent wilt and vascular discoloration; root galls are not a typical bacterial-wilt sign."
+          ],
+          "tests": [
+            "Nematode extraction and identification; bacterial wilt testing if suspected."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "condition": "Fusarium wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium wilt is a vascular disease; root galling points toward nematodes but mixed infections can occur."
+          ],
+          "tests": [
+            "Root-knot nematode extraction and vascular pathogen testing."
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "condition": "Root injury or nutrient stress",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Inspect root structure and soil conditions; nutrient stress does not produce characteristic nematode galls."
+          ],
+          "tests": [],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Root galling is suggestive but cannot identify Meloidogyne species.",
+          "Do not recommend a nematicide or dose without local registration, diagnosis and label review."
+        ],
+        "field_methods": [
+          "Carefully excavate and wash roots from symptomatic and nearby healthy plants; photograph galls with scale.",
+          "Collect soil and fine-root samples from the active root zone using laboratory sampling instructions."
+        ],
+        "laboratory_methods": [
+          "Extract nematodes or eggs from soil and roots; identify genus/species using morphology and validated molecular methods.",
+          "Quantify population density using a documented extraction method; interpret against locally validated thresholds."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use clean transplants and avoid moving infested soil on tools, footwear, containers or machinery.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and non-host cover crops only after identifying the Meloidogyne species and confirming host status; crop rotation is species-dependent.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Submit roots and soil for nematode identification before choosing resistant cultivars or soil treatments.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_tomato_diseases"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_diseases",
+          "title": "National Farmers' Helpline: Tomato disease guidance",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing symptom descriptions for Septoria leaf spot, anthracnose, Fusarium wilt, root-knot nematode and bacterial wilt."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "Root galling is suggestive but cannot identify Meloidogyne species.",
+          "Do not recommend a nematicide or dose without local registration, diagnosis and label review."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "tomato_postharvest_fruit_rot_complex",
+      "canonical_name": {
+        "common_name": "Tomato post-harvest fruit rot complex",
+        "scientific_name": null,
+        "scientific_name_status": "not_established",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "complex",
+        "pathogen_name": null,
+        "pathogen_name_status": "not_established"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Tomato",
+          "crop_scientific_name": "Solanum lycopersicum L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar resistance and pathogen races vary; do not infer resistance from variety name without locally relevant evidence.",
+          "host_type": "crop"
+        }
+      ],
+      "affected_organs": [
+        "fruit"
+      ],
+      "growth_stages": [
+        "nursery",
+        "vegetative growth",
+        "flowering",
+        "fruit development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "soft_watery_decay",
+          "description": "Fruit may develop soft, watery tissue breakdown during handling, transport or storage.",
+          "organ": "fruit",
+          "specificity": "non_specific",
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "dry_sunken_decay",
+          "description": "Some rots remain relatively dry with sunken, discoloured lesions; multiple fungi may be involved.",
+          "organ": "fruit",
+          "specificity": "non_specific",
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "symptom_id": "wound_associated_rot",
+          "description": "Rot frequently develops at cracks, bruises, punctures or other damaged surfaces; secondary organisms may colonise damaged fruit.",
+          "organ": "fruit_surface",
+          "specificity": "supportive",
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Anthracnose fruit rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Anthracnose often begins as firm, sunken circular lesions and may show acervuli; post-harvest soft rot can be much more watery."
+          ],
+          "tests": [
+            "Culture and microscopy from advancing lesion margin."
+          ],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Bacterial soft rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rapid watery maceration and bacterial ooze support bacterial soft rot but require laboratory confirmation."
+          ],
+          "tests": [
+            "Bacterial isolation and identification."
+          ],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "condition": "Mechanical injury",
+          "condition_type": "physical_damage",
+          "distinguishing_evidence": [
+            "Bruising or crushing may precede decay; inspect handling and packaging chain."
+          ],
+          "tests": [],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "jurisdiction_observations": "Nigeria evidence is cited where available; these sources do not establish current national prevalence.",
+        "risk_factors": [],
+        "unknowns": [
+          "Current state-by-state prevalence and pathogen race/strain distribution are not established by this record.",
+          "No GAIA-labelled Nigerian image dataset or validated image-model performance is available."
+        ],
+        "uncertainty": [
+          "Visual symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "This is a syndrome/complex record, not a single-pathogen diagnosis.",
+          "Historical Nigerian pathogen lists require modern taxonomic and pathogenicity review; do not infer the causal species from a fruit photo."
+        ],
+        "field_methods": [
+          "Record harvest maturity, temperature, humidity, packaging, transit duration and visible injury.",
+          "Sample newly affected fruit and lesion margins; avoid identifying causal organisms from fully decomposed fruit alone."
+        ],
+        "laboratory_methods": [
+          "Culture and identification of fungi or bacteria from advancing lesion margins.",
+          "Molecular identification when species-level resolution is needed; interpret isolates alongside pathogenicity evidence."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Reduce bruising, punctures and cuts during harvest and transport; use clean containers and handling surfaces.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Separate damaged and rotting fruit from healthy lots; maintain appropriate clean, ventilated storage conditions.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Track losses by farm, harvest date, packaging and storage interval; confirm recurrent disease complexes in a laboratory.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "fajola_1979",
+            "naerls_tomato_survey_2023"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "naerls_tomato_survey_2023",
+          "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "State-level field reports of tomato wilt, bacterial wilt, early blight, late blight and leaf curl; reported observations are not a nationally representative prevalence estimate."
+        },
+        {
+          "source_id": "fajola_1979",
+          "title": "The post-harvest fruit rots of tomato (Lycopersicum esculentum) in Nigeria",
+          "publisher": "Die Nahrung",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/471028/",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Historical Nigerian post-harvest survey distinguishing soft and dry fruit rots and reporting associated organisms; taxonomy and current relevance require review."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "0.1.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not expert-approved and not enabled for autonomous production diagnosis.",
+          "No chemical product, dose, spray interval or pesticide prescription is included.",
+          "Expert Nigerian plant pathologist review and image-dataset validation are required.",
+          "This is a syndrome/complex record, not a single-pathogen diagnosis.",
+          "Historical Nigerian pathogen lists require modern taxonomic and pathogenicity review; do not infer the causal species from a fruit photo."
+        ]
+      }
+    }
+  ]
+}
