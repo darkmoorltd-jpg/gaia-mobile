@@ -91,7 +91,7 @@ export default function AuthCallback() {
           if (data.session && data.user) {
             setAuth(data.user, data.session);
             await Promise.all([refreshScans(), refreshRole()]);
-            router.replace(type === 'recovery' ? '/reset-password' : '/(tabs)');
+            router.replace(type === 'recovery' ? '/reset-password' : (data.user.app_metadata?.must_change_password === true ? '/first-login-password' as any : '/(tabs)'));
             return;
           }
         }
