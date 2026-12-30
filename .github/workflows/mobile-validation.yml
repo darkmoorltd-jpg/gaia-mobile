@@ -18,6 +18,8 @@ on:
       - "scripts/**"
       - "supabase/functions/gaia-phone-verification/**"
       - "supabase/migrations/**"
+      - "infra/identity-scanner/**"
+      - "render.identity-scanner.yaml"
       - ".github/workflows/mobile-validation.yml"
   pull_request:
     branches: [main]
@@ -36,6 +38,8 @@ on:
       - "scripts/**"
       - "supabase/functions/gaia-phone-verification/**"
       - "supabase/migrations/**"
+      - "infra/identity-scanner/**"
+      - "render.identity-scanner.yaml"
       - ".github/workflows/mobile-validation.yml"
 
 concurrency:
@@ -89,3 +93,21 @@ jobs:
         run: npx tsc --noEmit
       - name: Expo Android bundle export
         run: npx expo export --platform android --output-dir /tmp/gaia-export
+
+  identity-scanner-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scanner worker unit tests
+        working-directory: infra/identity-scanner
+        env:
+          SUPABASE_URL: https://example.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: test-service-key
+          IDENTITY_SCAN_CALLBACK_URL: https://example.supabase.co/functions/v1/identity-scan-callback
+          IDENTITY_SCAN_CALLBACK_SECRET: test-callback-secret
+        run: python -m unittest -v test_worker.py
+      - name: Build scanner image and run image-build tests
+        run: docker build -f infra/identity-scanner/Dockerfile infra/identity-scanner
