@@ -252,6 +252,354 @@
         "ncstate_leaf_spot_key",
         "uf_ifas_sweetcorn_foliar_diseases"
       ]
+    },
+    {
+      "disease_id": "maize_physoderma_brown_spot",
+      "crop": "maize",
+      "name": "Physoderma brown spot",
+      "pathogen": "Physoderma maydis",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "small yellow to brown spots on leaves and sheaths, sometimes in bands",
+        "inspect midrib and sheath lesions; distinguish from rust and other leaf spots"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_northern_corn_leaf_spot",
+      "crop": "maize",
+      "name": "Northern corn leaf spot",
+      "pathogen": "Bipolaris zeicola (syn. Cochliobolus carbonum)",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "small tan to brown lesions; some forms show a chain-of-beads appearance",
+        "differentiate from GLS, SCLB and NLB"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_eyespot",
+      "crop": "maize",
+      "name": "Eyespot",
+      "pathogen": "Aureobasidium zeae (syn. Kabatiella zeae)",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "small circular lesions with pale centres and darker margins",
+        "distinguish from Physoderma brown spot and other small leaf spots"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_anthracnose",
+      "crop": "maize",
+      "name": "Anthracnose leaf blight and stalk rot",
+      "pathogen": "Colletotrichum graminicola",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence and importance require local source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "leaf lesions and stalk discoloration/rot may occur",
+        "inspect stalk pith and vascular tissues; visual leaf symptoms alone are insufficient"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_banded_leaf_and_sheath_blight",
+      "crop": "maize",
+      "name": "Banded leaf and sheath blight",
+      "pathogen": "Rhizoctonia solani species complex",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "banded lesions on leaf sheaths and lower leaves near canopy contact",
+        "inspect sheath, stalk base and canopy humidity context"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_downy_mildew",
+      "crop": "maize",
+      "name": "Maize downy mildew complex",
+      "pathogen": "Peronosclerospora, Sclerospora and related oomycete genera",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "NAERLS 2023 survey reports downy mildew among maize disease issues; causal species and state-level confirmation require source review",
+      "priority": "high",
+      "diagnostic_focus": [
+        "chlorotic striping, leaf shredding or downy growth may occur depending on species and stage",
+        "differentiate systemic symptoms from viral streaking and nutrient stress; species identification requires lab methods"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "naerls_aps_2023"
+      ]
+    },
+    {
+      "disease_id": "maize_fusarium_stalk_rot",
+      "crop": "maize",
+      "name": "Fusarium stalk and root rot",
+      "pathogen": "Fusarium verticillioides and related Fusarium species",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific species and field distribution require source review",
+      "priority": "high",
+      "diagnostic_focus": [
+        "premature senescence, stalk weakening and internal discoloration may occur",
+        "split stalk longitudinally; do not infer Fusarium species from external appearance"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_gibberella_stalk_rot",
+      "crop": "maize",
+      "name": "Gibberella stalk rot",
+      "pathogen": "Fusarium graminearum (sexual morph historically Gibberella zeae)",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence and species confirmation require source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "stalk pith decay and premature plant death; pink to reddish fungal growth may occur",
+        "differentiate from Fusarium, charcoal and Diplodia stalk rots"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_stenocarpella_ear_rot",
+      "crop": "maize",
+      "name": "Diplodia (Stenocarpella) ear rot",
+      "pathogen": "Stenocarpella maydis",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence and importance require source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "bleached husks and white fungal growth may occur on ears",
+        "inspect ear and kernels; distinguish from Fusarium and Aspergillus ear rots"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_fusarium_ear_rot",
+      "crop": "maize",
+      "name": "Fusarium ear rot",
+      "pathogen": "Fusarium verticillioides and related Fusarium species",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific species-level occurrence requires source review",
+      "priority": "high",
+      "diagnostic_focus": [
+        "white to pink fungal growth and kernel discoloration may occur",
+        "laboratory testing needed for species and mycotoxin assessment"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_aspergillus_ear_rot",
+      "crop": "maize",
+      "name": "Aspergillus ear rot",
+      "pathogen": "Aspergillus flavus and related Aspergillus species",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence and aflatoxin risk require local surveillance evidence",
+      "priority": "high",
+      "diagnostic_focus": [
+        "yellow-green to olive mould may occur on kernels, often under heat or drought stress",
+        "visual mould does not quantify aflatoxin; representative grain sampling and validated toxin testing required"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_charcoal_rot",
+      "crop": "maize",
+      "name": "Charcoal rot",
+      "pathogen": "Macrophomina phaseolina",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence requires source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "stalk and root tissues may show dry rot and numerous tiny black microsclerotia",
+        "differentiate from other stalk rots; inspect internal tissues"
+      ],
+      "record_status": "catalogue_only_research_required",
+      "source_ids": [
+        "apsnet_corn_diseases"
+      ]
+    },
+    {
+      "disease_id": "maize_late_wilt",
+      "crop": "maize",
+      "name": "Late wilt",
+      "pathogen": "Magnaporthiopsis maydis (syn. Harpophora maydis)",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory; retain as global differential/watch item",
+      "priority": "watchlist",
+      "diagnostic_focus": [
+        "rapid wilt and vascular discoloration, often around reproductive stages"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "field history and vascular examination; pathogen confirmation requires laboratory testing"
+      ]
+    },
+    {
+      "disease_id": "maize_bacterial_leaf_streak",
+      "crop": "maize",
+      "name": "Bacterial leaf streak",
+      "pathogen": "Xanthomonas vasicola pv. vasculorum",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "watchlist",
+      "diagnostic_focus": [
+        "narrow translucent or water-soaked streaks between veins, often visible with backlighting"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "differentiate from fungal leaf spots and abiotic streaking; bacterial testing required"
+      ]
+    },
+    {
+      "disease_id": "maize_bacterial_stalk_rot",
+      "crop": "maize",
+      "name": "Bacterial stalk rot",
+      "pathogen": "Pectobacterium carotovorum and related soft-rot bacteria",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific causal agent and occurrence require source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "soft, water-soaked stalk tissue, collapse and possible unpleasant odour"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "inspect internal stalk tissue; laboratory isolation/identification needed"
+      ]
+    },
+    {
+      "disease_id": "maize_maize_lethal_necrosis",
+      "crop": "maize",
+      "name": "Maize lethal necrosis complex",
+      "pathogen": "Maize chlorotic mottle virus plus a compatible potyvirus, commonly Sugarcane mosaic virus",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific confirmation not established in this inventory; high-consequence surveillance item",
+      "priority": "watchlist_high_consequence",
+      "diagnostic_focus": [
+        "severe chlorosis, mottling, necrosis and plant decline may occur"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "cannot identify virus combination from symptoms; validated multiplex molecular testing required"
+      ]
+    },
+    {
+      "disease_id": "maize_maize_dwarf_mosaic",
+      "crop": "maize",
+      "name": "Maize dwarf mosaic",
+      "pathogen": "Maize dwarf mosaic virus",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "watchlist",
+      "diagnostic_focus": [
+        "mosaic, chlorotic striping and stunting may occur"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "differentiate from maize streak and nutrient disorders; molecular confirmation required"
+      ]
+    },
+    {
+      "disease_id": "maize_corn_stunt",
+      "crop": "maize",
+      "name": "Corn stunt",
+      "pathogen": "Spiroplasma kunkelii",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "watchlist",
+      "diagnostic_focus": [
+        "stunting, leaf reddening or yellowing and abnormal ear development may occur"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "symptoms overlap with other systemic disorders; molecular confirmation required"
+      ]
+    },
+    {
+      "disease_id": "maize_seedling_damping_off",
+      "crop": "maize",
+      "name": "Seed rot and seedling damping-off complex",
+      "pathogen": "Pythium, Fusarium and Rhizoctonia species",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific causal agents and prevalence require source review",
+      "priority": "high",
+      "diagnostic_focus": [
+        "poor emergence, seed decay, pre- or post-emergence seedling death and root/collar lesions"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "inspect seed, roots and collar; isolate/assay pathogen rather than infer from stand gaps"
+      ]
+    },
+    {
+      "disease_id": "maize_root_knot_nematode",
+      "crop": "maize",
+      "name": "Root-knot nematode damage",
+      "pathogen": "Meloidogyne species",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific maize species and distribution require source review",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "root galls, stunting and patchy poor growth"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "wash roots and examine galls; extract and identify nematodes to species where needed"
+      ]
+    },
+    {
+      "disease_id": "maize_cyst_nematode",
+      "crop": "maize",
+      "name": "Corn cyst nematode",
+      "pathogen": "Heterodera zeae",
+      "pathogen_status": "provisional; specialist taxonomic review required",
+      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "priority": "watchlist",
+      "diagnostic_focus": [
+        "patchy stunting and reduced root function; cysts are microscopic/small and not reliably visible in phone images"
+      ],
+      "record_status": "apsnet_corn_diseases",
+      "source_ids": [
+        "soil/root extraction and specialist nematode identification required"
+      ]
     }
   ],
   "sources": [
@@ -401,14 +749,41 @@
       "publisher": "University of Florida IFAS Extension",
       "url": "https://ask.ifas.ufl.edu/publication/PP391",
       "claim_scope": "SCLB symptom description, lesion dimensions and environmental associations; non-Nigerian extension context."
+    },
+    {
+      "source_id": "apsnet_corn_diseases",
+      "title": "Diseases of Corn (syn. Maize)",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+      "claim_scope": "Taxonomic and categorical index of maize bacterial, fungal, mollicute, nematode and abiotic disorders; not evidence of Nigerian occurrence."
+    },
+    {
+      "source_id": "apsnet_corn_compendium",
+      "title": "Compendium of Corn Diseases, Fourth Edition",
+      "publisher": "American Phytopathological Society",
+      "url": "https://my.apsnet.org/APSStore/Product-Detail.aspx?WebsiteKey=2661527A-8D44-496C-A730-8CFEB6239BE7&iProductCode=44921",
+      "claim_scope": "Reference taxonomy and disease-category coverage across maize growth stages; detailed claims require access to and review of the relevant chapters."
+    },
+    {
+      "source_id": "naerls_aps_2023",
+      "title": "Agricultural Performance Survey of 2023 Wet Season in Nigeria",
+      "publisher": "National Agricultural Extension and Research Liaison Services",
+      "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2023-Wet-Season-in-Nigeria.pdf",
+      "claim_scope": "National survey lists maize disease issues including downy mildew, smut, bacterial blight, maize streak and leafy blight; categories are not pathogen-level confirmations."
+    },
+    {
+      "source_id": "frontiers_africa_2024",
+      "title": "Recent advances in the population biology and management of maize foliar fungal pathogens Exserohilum turcicum, Cercospora zeina and Bipolaris maydis in Africa",
+      "publisher": "Frontiers in Plant Science",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1404483/full",
+      "claim_scope": "African distribution and research context for NLB, GLS and SCLB; reports SCLB from Nigeria among other countries, but does not establish current state-level prevalence."
     }
   ],
   "next_work": [
-    "Expand the maize disease catalogue across fungal, bacterial, viral, phytoplasma, nematode, parasitic-plant, ear/stalk/root rot, seedling disease and abiotic lookalike conditions; classify each item as Nigeria-confirmed, Nigeria-reported, surveillance watchlist or global differential, and create sourced records incrementally.",
-    "Create separate full-schema records for maize gray leaf spot, maize streak disease, maize rust, cassava mosaic disease, cassava bacterial blight and cassava anthracnose.",
-    "Split common maize smut and head smut into distinct records after taxonomic review.",
-    "Build a differential-condition library for nutrient deficiencies, drought, waterlogging, herbicide injury, insect damage and normal senescence.",
-    "Obtain Nigerian plant pathologist review and a documented source/licence review before publication.",
-    "Keep cassava brown streak disease as a high-consequence surveillance watchlist item unless current Nigerian surveillance confirms occurrence."
+    "Expand maize disease coverage across seed, seedling, root, stalk, leaf, ear and kernel stages, including fungal, oomycete, bacterial, viral, mollicute and nematode causes.",
+    "Create full-schema records for catalogue entries only after source review, taxonomy reconciliation, Nigeria evidence grading, differential design and diagnostic confirmation requirements.",
+    "Build a separate maize abiotic and non-infectious differential library covering nutrient disorders, drought, waterlogging, heat/cold injury, herbicide injury, lodging, insects and senescence.",
+    "Obtain independent Nigerian plant pathologist and relevant laboratory specialist review before any record is marked expert-approved.",
+    "Do not interpret global catalogue inclusion or historical Nigerian reports as current state-level prevalence."
   ]
 }
