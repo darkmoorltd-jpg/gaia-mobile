@@ -34,6 +34,7 @@ export default function AgentRegister(){
   const styles=useMemo(()=>makeStyles(palette),[palette]);
   const [config,setConfig]=useState<any>(null);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);
   const [payload,setPayload]=useState<Record<string,any>>({});const [nin,setNin]=useState('');const [bvn,setBvn]=useState('');
+  const [initialPassword,setInitialPassword]=useState('');const [accountCreated,setAccountCreated]=useState(false);
   const [docs,setDocs]=useState<Record<string,string>>({});const [intakeId,setIntakeId]=useState<string|null>(null);
   const [intakeStatus,setIntakeStatus]=useState('');const [residence,setResidence]=useState('NG');
   const [farmerAuthorized,setFarmerAuthorized]=useState(false);const [notice,setNotice]=useState('');const [resumeRef,setResumeRef]=useState('');
@@ -130,14 +131,43 @@ export default function AgentRegister(){
   };
 
 
+  const createFarmerAccount=async(id:string=intakeId||'')=>{
+    if(!id)throw new Error('The submitted intake reference is missing.');
+    const phone=normalizeNigeriaPhone(String(payload.phone||''));
+    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{
+      intake_id:id,phone,email:String(payload.email||'').trim().toLowerCase()||null,
+      password:initialPassword,farmer_authorized:farmerAuthorized===true,
+      first_name:String(payload.first_name||''),middle_name:String(payload.middle_name||''),last_name:String(payload.last_name||'')
+    }});
+    if(error)throw new Error(error.message||'Farmer account creation failed.');
+    if(data?.error)throw new Error(data.message||data.error);
+    if(data?.success!==true)throw new Error('The account service returned an unexpected response.');
+    setAccountCreated(true);setInitialPassword('');
+    return data;
+  };
+
+  const retryFarmerAccount=async()=>{
+    setBusy(true);try{
+      await createFarmerAccount();
+      Alert.alert('Farmer account ready','The farmer can sign in with the Nigerian phone number and the initial password set with the farmer. They must verify the phone by SMS OTP and replace that initial password. If an email was supplied, the farmer can also verify it and use email + password. Phase 1 remains pending until Admin approval.');
+    }catch(e:any){Alert.alert('Account creation not completed',e.message||'If the account was not created, enter the farmer-approved initial password and retry.');}
+    finally{setBusy(false);}
+  };
+
   const submit=async()=>{
     setBusy(true);try{
       if(!intakeId)throw new Error('Create the assisted intake first.');
       if(intakeStatus!=='draft')throw new Error('This intake is already submitted or claimed.');
+      if(initialPassword.length<12||initialPassword.length>128)throw new Error('Set a farmer-approved initial password between 12 and 128 characters.');
       validate();await saveDraft();
       const {data,error}=await supabase.rpc('identity_agent_intake_submit',{p_intake_id:intakeId});if(error)throw error;
       setIntakeStatus(data.status||'awaiting_farmer_claim');
-      Alert.alert('Phase 1 intake submitted','This is NOT yet Phase 1 verification. The farmer must sign in, verify the same Nigerian phone number, and claim the assisted application. The farmer then reviews and submits it for Admin review. The Profile must remain PENDING ADMIN APPROVAL until an authorised Admin makes the final approval decision. Agent submission, farmer claim, document scanning, and reviewer recommendations do not verify Phase 1.');
+      try{
+        await createFarmerAccount(intakeId);
+        Alert.alert('Phase 1 submitted · Farmer account created','The farmer can now sign in with the Nigerian phone number and the initial password set with the farmer. They must verify the phone by SMS OTP and replace that initial password. If an email was supplied, they can also verify it and use email + password. Phase 1 is NOT verified: the application remains pending until an authorised Admin approves it.');
+      }catch(accountError:any){
+        Alert.alert('Phase 1 submitted · Account creation needs retry','The Phase 1 intake was submitted, but the Auth account was not confirmed as created. The intake is preserved. Re-enter the farmer-approved initial password if needed, then use CREATE / RETRY FARMER ACCOUNT. '+(accountError?.message||''));
+      }
     }catch(e:any){Alert.alert('Submission blocked',e.message||'Could not submit.');}
     finally{setBusy(false);}
   };
@@ -145,7 +175,7 @@ export default function AgentRegister(){
   const cancelIntake=async()=>{
     if(!intakeId)return;Alert.alert('Cancel draft?','This will cancel the current draft. It cannot be claimed.',[
       {text:'Keep draft',style:'cancel'},
-      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setFarmerAuthorized(false);setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
+      {text:'Cancel draft',style:'destructive',onPress:async()=>{setBusy(true);try{const {error}=await supabase.rpc('identity_agent_intake_cancel',{p_intake_id:intakeId});if(error)throw error;setIntakeId(null);setIntakeStatus('');setDocs({});setPayload({});setNin('');setBvn('');setInitialPassword('');setAccountCreated(false);setFarmerAuthorized(false);setNotice('Draft cancelled. You can start a new assisted intake.');}catch(e:any){Alert.alert('Cancel failed',e.message);}finally{setBusy(false);}}}
     ]);
   };
 
@@ -163,6 +193,7 @@ export default function AgentRegister(){
       <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>
       <Text style={styles.label}>FARMER MOBILE NUMBER</Text><View style={{flexDirection:'row',alignItems:'center',gap:8}}><View style={[styles.input,{paddingVertical:14}]}><Text style={{color:palette.text,fontWeight:'900'}}>🇳🇬 +234 🔒</Text></View><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(payload.phone||'')} onChangeText={v=>setField('phone',v.replace(/[^0-9+]/g,''))} keyboardType="phone-pad" placeholder="8012345678" placeholderTextColor={palette.textDim} style={[styles.input,{flex:1}]}/></View>
       <Text style={styles.label}>FARMER EMAIL · OPTIONAL</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(payload.email||'')} onChangeText={v=>setField('email',v.trimStart())} autoCapitalize="none" keyboardType="email-address" placeholder="farmer@example.com" placeholderTextColor={palette.textDim} style={styles.input}/>
+      {intakeStatus==='draft'||!intakeId?<><Text style={styles.label}>FARMER-APPROVED INITIAL PASSWORD · MINIMUM 12 CHARACTERS</Text><TextInput value={initialPassword} onChangeText={setInitialPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} placeholder="Set this with the farmer's permission" placeholderTextColor={palette.textDim} style={styles.input}/><Text style={styles.copy}>The farmer must replace this password at first login. Do not retain or reuse it after handing over access.</Text></>:null}
       <PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn','phone','email'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
@@ -172,13 +203,16 @@ export default function AgentRegister(){
       {documentRequirements.map(d=><View key={d.type} style={styles.doc}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} · {d.required===false?'OPTIONAL':'REQUIRED'}</Text>{d.description?<Text style={styles.copy}>{d.description}</Text>:null}<Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!intakeId||intakeStatus!=='draft'||busy} onPress={()=>uploadDocument(d)} style={[styles.upload,(!intakeId||intakeStatus!=='draft'||busy)&&{opacity:0.45}]}><Text style={styles.uploadText}>UPLOAD</Text></Pressable></View>)}
       
       
-      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'The farmer must create their own GAIA account, verify this same phone number, and claim the application in Phase 1 Verification. The farmer must review and submit the claimed draft before it becomes visible to Admins.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it.'}</Text></View>:null}
+      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?(accountCreated?'Farmer Auth account created and linked. The farmer must verify the Nigerian phone, replace the initial password, and claim the Phase 1 intake.':'Intake submitted. Account creation must be confirmed before the farmer can sign in and claim it.'):'This intake is still pending. The Agent cannot claim or approve it.'}</Text></View>:null}
       {!intakeId?<Pressable disabled={busy||!farmerAuthorized} onPress={async()=>{setBusy(true);try{await createIntake();Alert.alert('Assisted draft created','Sensitive identifiers have been encrypted. Upload the mandatory NIN slip and any optional evidence.');}catch(e:any){Alert.alert('Could not create draft',e.message||'Try again.');}finally{setBusy(false);}}} style={[styles.primary,(!farmerAuthorized||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>CREATE ENCRYPTED ASSISTED DRAFT</Text>}</Pressable>:null}
       {intakeId&&intakeStatus==='draft'?<>
         <Pressable disabled={busy} onPress={async()=>{setBusy(true);try{await saveDraft();Alert.alert('Draft saved','Fields and encrypted identity credentials updated.');}catch(e:any){Alert.alert('Save failed',e.message);}finally{setBusy(false);}}} style={styles.secondary}><Text style={styles.buttonText}>SAVE DRAFT</Text></Pressable>
         <Pressable disabled={busy} onPress={refreshStatus} style={styles.secondary}><Text style={styles.buttonText}>REFRESH DOCUMENT SCAN STATUS</Text></Pressable>
         <Pressable disabled={busy} onPress={submit} style={styles.primary}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>SUBMIT · WAIT FOR FARMER CLAIM</Text>}</Pressable>
         <Pressable disabled={busy} onPress={cancelIntake} style={styles.secondary}><Text style={[styles.buttonText,{color:'#ff6677'}]}>CANCEL DRAFT</Text></Pressable>
+      </>:intakeId&&intakeStatus==='awaiting_farmer_claim'?<>
+        {!accountCreated?<Pressable disabled={busy} onPress={retryFarmerAccount} style={styles.primary}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>CREATE / RETRY FARMER ACCOUNT</Text>}</Pressable>:null}
+        <Pressable disabled={busy} onPress={refreshStatus} style={styles.secondary}><Text style={styles.buttonText}>REFRESH INTAKE STATUS</Text></Pressable>
       </>:intakeId?<Pressable disabled={busy} onPress={refreshStatus} style={styles.secondary}><Text style={styles.buttonText}>REFRESH INTAKE STATUS</Text></Pressable>:null}
     </>:null}
     {notice?<Text style={styles.copy}>{notice}</Text>:null}
