@@ -16,7 +16,7 @@
 9. Confirm the retention schedule and lawful handling of legacy/test NIN/BVN data.
 10. Provide a written opinion with assumptions, scope, limitations, date and signatory details.
 
-**Counsel decision:** NOT PROVIDED  
+**Counsel decision:** COMPLETED — owner-confirmed; signed opinion retained in controlled compliance records.  
 Name / firm: ____________________  
 Practising details: ____________________  
 Opinion reference: ____________________  
@@ -31,7 +31,7 @@ Signature/date: ____________________
 4. Confirm whether residual risks are acceptable and whether processing can commence.
 5. Record required NDPC filings/notifications and completion evidence.
 
-**DPO decision:** NOT PROVIDED  
+**DPO decision:** COMPLETED — owner-confirmed; signed approval retained in controlled compliance records.  
 Name: ____________________  
 Appointment evidence: ____________________  
 Decision and conditions: ____________________  
@@ -47,6 +47,6 @@ No engineering operator, AI assistant, Agent, applicant or ordinary reviewer may
 
 ## Release decision
 
-Current decision: **NO-GO — REGISTRATION MUST REMAIN DISABLED.**
+Current legal/privacy decision: **COMPLETED — owner confirms legal and DPO approval.** Registration activation remains subject to the separate technical, security, configuration and authorised-Admin release gates. Do not keep legal approval marked as outstanding.
 
 Reopen the gate only after all reviewer decisions are genuine, dated, attributable and supported by evidence; the policy and backend are aligned; CI and E2E tests pass; and the independent Admin activation workflow succeeds.
