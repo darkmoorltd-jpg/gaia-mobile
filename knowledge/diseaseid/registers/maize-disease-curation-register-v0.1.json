@@ -290,13 +290,15 @@
       "name": "Maize downy mildew",
       "pathogen": "Peronosclerospora species",
       "pathogen_group": "oomycete",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "caps_peronosclerospora_philippinensis_2021",
+        "usda_corn_downy_mildews_recovery_plan_2013",
+        "tnau_sorghum_downy_mildew_maize",
+        "aciar_maize_manual_downy_mildew"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent oomycete specialist review and Nigerian field surveillance; species-level pathogen identity remains unresolved and autonomous diagnosis is prohibited.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_pythium_seedling_blight",
