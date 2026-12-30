@@ -1,9 +1,9 @@
 {
   "programme_id": "ndkp_01_stage_1",
   "title": "Nigerian Disease Knowledge Programme — Stage 1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "jurisdiction": "NG",
-  "status": "research_inventory_not_expert_approved",
+  "status": "research_inventory_expanded_cassava_phase1_maize_baseline_frozen_pending_expert_review",
   "scope": {
     "crops": [
       {
@@ -16,6 +16,13 @@
         "scientific_name": "Manihot esculenta",
         "priority": 1
       }
+    ],
+    "cassava_phase1_focus": [
+      "cassava_mosaic_disease",
+      "cassava_bacterial_blight",
+      "cassava_anthracnose_disease",
+      "cassava_root_rot_complex",
+      "cassava_brown_streak_disease_watchlist"
     ]
   },
   "rules": [
@@ -706,6 +713,28 @@
         "abiotic_manitoba",
         "abiotic_ndsu",
         "abiotic_sdsu"
+      ]
+    },
+    {
+      "disease_id": "cassava_root_rot_complex",
+      "crop": "cassava",
+      "name": "Cassava root rot complex",
+      "pathogen": "Multiple fungi reported from Nigerian cassava root rot, including Lasiodiplodia (historically Botryodiplodia) theobromae, Fusarium oxysporum and F. solani species complexes, Nattrassia mangiferae and other fungi; causal contribution must be established isolate by isolate.",
+      "pathogen_status": "polymicrobial_complex_taxonomy_and_pathogenicity_require_isolate_level_review",
+      "nigeria_status": "documented in Nigerian cassava surveys and pathogen-isolation/pathogenicity studies; causal composition varies by agroecological zone and sample; do not assign a single pathogen from root appearance.",
+      "priority": "high",
+      "diagnostic_focus": [
+        "internal storage-root discoloration and tissue breakdown; distinguish dry and soft rot phenotypes",
+        "record root tissue colour, texture, odour, lesion margin and extent of decay",
+        "inspect feeder roots and stem base; photograph cut surface with scale",
+        "differentiate fungal root rot from bacterial soft rot, waterlogging injury, physical damage and post-harvest deterioration",
+        "image findings cannot identify the causal fungus or prove pathogenicity"
+      ],
+      "record_status": "new_research_seed_source_checked_not_diagnostic_ready",
+      "source_ids": [
+        "nigeria_cassava_root_rot_survey_277_fields",
+        "bandyopadhyay_2006_fusarium_root_rot_west_africa",
+        "onyeka_2005_botryodiplodia_virulence"
       ]
     }
   ],
