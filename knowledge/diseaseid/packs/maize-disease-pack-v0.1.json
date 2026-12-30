@@ -8403,6 +8403,2696 @@
           "No Nigerian prevalence claim or chemical recommendation is made."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_stewarts_wilt",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Stewart's wilt",
+        "scientific_name": "Pantoea stewartii subsp. stewartii",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Pantoea stewartii subsp. stewartii",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "seedlings"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_stewarts_wilt_symptom_1",
+          "description": "Seedling wilt may begin as pale green to yellow linear streaks with wavy margins parallel to veins; systemic seedlings can wilt, become necrotic and die. Older plants may show elongated chlorotic streaks that become straw-coloured and necrotic.",
+          "organ": "leaves, stalk",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "uidaho_stewarts_wilt"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Goss's wilt, bacterial leaf blight, maize streak and nutrient or drought stress can resemble streaking; confirm pathogen with validated bacterial isolation or molecular assay."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "uidaho_stewarts_wilt"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "uidaho_stewarts_wilt"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Corn flea beetle feeding wounds and vascular colonization are central to the classic disease cycle; North American vector ecology must not be presumed in Nigeria."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "uidaho_stewarts_wilt"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "uidaho_stewarts_wilt"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "uidaho_stewarts_wilt",
+          "title": "Stewart's wilt of corn",
+          "publisher": "University of Idaho Extension",
+          "url": "https://www.uidaho.edu/extension/food/ipm/ag-pests/stewarts-wilt",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Stewart's wilt host association, symptom phases, flea beetle transmission and geographic distribution; does not establish Nigerian presence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_holcus_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Holcus spot",
+        "scientific_name": "Pseudomonas syringae pv. syringae",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Pseudomonas syringae pv. syringae",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_holcus_spot_symptom_1",
+          "description": "Water-soaked dark-green lesions near lower-leaf tips can become round or elliptical tan-to-white spots, sometimes with reddish-brown margins and yellow halos.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "umn_holcus_spot_corn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Paraquat or other contact injury can produce superficially similar spotting; spray history, lesion distribution and bacterial diagnostics are needed."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "umn_holcus_spot_corn"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "umn_holcus_spot_corn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Often follows wind, thunderstorms and prolonged wet weather; lesions are usually localized and may be minor."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "umn_holcus_spot_corn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "umn_holcus_spot_corn"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "umn_holcus_spot_corn",
+          "title": "Holcus spot on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/holcus-spot-on-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Holcus spot symptom morphology, causal bacterium Pseudomonas syringae pv. syringae, weather association and differential from paraquat injury."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_bacterial_leaf_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Bacterial leaf blight",
+        "scientific_name": "Acidovorax avenae subsp. avenae",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Acidovorax avenae subsp. avenae",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "upper_stalk"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_bacterial_leaf_blight_symptom_1",
+          "description": "Leaf lesions may occur as water-soaked or haloed spots and long vein-limited streaks; lesion length and severity vary with moisture and host genotype.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "isf_acidovorax_maize"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from Xanthomonas bacterial leaf streak, Stewart's wilt, Goss's wilt and fungal leaf blights; laboratory identification is required."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "isf_acidovorax_maize"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "isf_acidovorax_maize"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Seed-associated inoculum and entry through stomata or wounds are reported; warm wet weather favours disease development."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "isf_acidovorax_maize"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "isf_acidovorax_maize"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "isf_acidovorax_maize",
+          "title": "Regulated Pest List: Acidovorax avenae",
+          "publisher": "International Seed Federation",
+          "url": "https://isfpestlist.worldseed.org/exportpdf/export.php?box=all&idc=0&idp=9&ids=9&kind=pest&str=Acidovorax+avenae",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Acidovorax avenae maize host association, bacterial leaf blight symptoms, seed pathway and detection information."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_bacterial_leaf_streak",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Bacterial leaf streak",
+        "scientific_name": "Xanthomonas vasicola pv. vasculorum",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Xanthomonas vasicola pv. vasculorum",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_bacterial_leaf_streak_symptom_1",
+          "description": "Fine elongated interveinal lesions with irregular margins may appear yellow to brown and expand along the leaf blade; yellow bacterial exudate may be visible under humid conditions.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "sinavimo_xanthomonas_maize"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from Acidovorax bacterial leaf blight, Goss's wilt, gray leaf spot and chemical injury; confirm by culture and molecular testing."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "sinavimo_xanthomonas_maize"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "sinavimo_xanthomonas_maize"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Rain splash, crop residue and warm humid conditions are reported; documented African distribution is not evidence of presence in every African country."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "sinavimo_xanthomonas_maize"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "sinavimo_xanthomonas_maize"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sinavimo_xanthomonas_maize",
+          "title": "Xanthomonas vasicola pv. vasculorum",
+          "publisher": "SENASA Argentina / SINAVIMO",
+          "url": "https://www.sinavimo.gob.ar/plaga/xanthomonas-vasicola-pv-vasculorum",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Bacterial leaf streak symptoms, leaf tissue colonization and conducive weather; Argentina-specific phytosanitary record."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_bacterial_stripe_leaf_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Bacterial stripe and leaf spot",
+        "scientific_name": "Pseudomonas andropogonis (syn. Burkholderia andropogonis)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Pseudomonas andropogonis (syn. Burkholderia andropogonis)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_bacterial_stripe_leaf_spot_symptom_1",
+          "description": "Reported maize symptoms include elongated narrow leaf lesions or stripes; exact symptom expression and pathogen nomenclature require primary-source review before image-model use.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differential includes Acidovorax and Xanthomonas bacterial streaks, Stewart's wilt and fungal leaf streaks; require isolation and molecular identification."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Disease is listed in historical maize pathology catalogues; epidemiological importance and current distribution are uncertain."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_chocolate_spot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Chocolate spot of maize",
+        "scientific_name": "Pseudomonas syringae pv. coronafaciens",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Pseudomonas syringae pv. coronafaciens",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_chocolate_spot_symptom_1",
+          "description": "Small leaf spots are reported under this historical maize disease name; reliable maize-specific lesion morphology and current host-pathogen attribution need primary-source verification.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Do not infer this pathogen from brown spotting; compare with Holcus spot, fungal leaf spots and abiotic injury and require laboratory confirmation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The pathogen name is also associated with halo blight of oat; maize host-specific evidence must be independently checked."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_bushy_stunt",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize bushy stunt",
+        "scientific_name": "Maize bushy stunt phytoplasma (16SrI group association reported)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "phytoplasma",
+        "pathogen_name": "Maize bushy stunt phytoplasma (16SrI group association reported)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "shoots",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_bushy_stunt_symptom_1",
+          "description": "Reported syndrome includes stunting, excessive axillary shoot or tiller proliferation and small chlorotic leaves; exact symptoms overlap with other maize stunt syndromes.",
+          "organ": "leaves, shoots",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from corn stunt caused by Spiroplasma kunkelii, nutrient stress and herbicide injury; use phytoplasma-specific PCR and sequencing."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Phytoplasma transmission is associated with leafhopper vectors in the broader disease group; local vector and phytoplasma identity remain unverified."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_redness",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize redness",
+        "scientific_name": "Maize redness-associated phytoplasma (identity unresolved)",
+        "scientific_name_status": "unresolved",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "phytoplasma",
+        "pathogen_name": "Maize redness-associated phytoplasma (identity unresolved)",
+        "pathogen_name_status": "unresolved"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_redness_symptom_1",
+          "description": "The disease name is listed in maize mollicute references; a stable, source-verified visual symptom description and causal taxon are not established in this draft.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Do not classify from reddening alone; phosphorus stress, senescence, drought, virus infection and other phytoplasmas are differentials. Molecular confirmation is essential."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Vector biology and geographic range are not asserted pending primary literature review."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition: Infectious Diseases",
+          "publisher": "American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/9780890544945.002",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Authoritative disease catalogue and diagnostic reference contents for maize pathogens; catalogue listing is not a substitute for claim-level symptom evidence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_chlorotic_dwarf",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize chlorotic dwarf",
+        "scientific_name": "Maize chlorotic dwarf virus (MCDV)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize chlorotic dwarf virus (MCDV)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_chlorotic_dwarf_symptom_1",
+          "description": "Reported symptoms include chlorotic mottling or streaking, stunting and reduced plant vigour; symptom severity varies with host and infection timing.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from maize dwarf mosaic, maize streak, MCMV and nutrient deficiency; use virus-specific ELISA or RT-PCR/PCR as validated for the virus."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Virus-vector relationships and geographic relevance require region-specific verification; do not infer Nigerian vector presence."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_mosaic_virus_disease",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize mosaic disease",
+        "scientific_name": "Maize mosaic virus (MMV; nucleorhabdovirus)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize mosaic virus (MMV; nucleorhabdovirus)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_mosaic_virus_disease_symptom_1",
+          "description": "Mosaic or chlorotic streaking and stunting are described in maize virus catalogues; visual signs overlap with other viral diseases and abiotic chlorosis.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from maize dwarf mosaic, maize streak, MCDV and nutrient disorders; confirm with virus-specific molecular or serological assays."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The disease is listed in global maize pathology references; current Nigerian occurrence and vector species require surveillance evidence."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_rough_dwarf",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize rough dwarf disease",
+        "scientific_name": "Maize rough dwarf virus (MRDV)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize rough dwarf virus (MRDV)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "stalk",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_rough_dwarf_symptom_1",
+          "description": "Reported symptoms can include stunting, shortened internodes, leaf rigidity or roughness and vein-associated enations; local strain-specific phenotype requires verification.",
+          "organ": "leaves, stalk",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from maize bushy stunt, corn stunt, nutrient stress and other dwarfing viruses; confirm by validated virus assay and sequencing."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Fijivirus diseases are commonly vector-associated; do not infer local vector or distribution without country-specific evidence."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition: Infectious Diseases",
+          "publisher": "American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/9780890544945.002",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Authoritative disease catalogue and diagnostic reference contents for maize pathogens; catalogue listing is not a substitute for claim-level symptom evidence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_white_line_mosaic",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize white line mosaic",
+        "scientific_name": "Maize white line mosaic virus (provisional taxonomic assignment)",
+        "scientific_name_status": "unresolved",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize white line mosaic virus (provisional taxonomic assignment)",
+        "pathogen_name_status": "unresolved"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_white_line_mosaic_symptom_1",
+          "description": "White-line mosaic is listed as a maize virus disease name in seed-health references; specific symptom criteria and current virus taxonomy require direct source review.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Do not diagnose from pale leaf lines; distinguish from maize streak, nutrient chlorosis and herbicide injury using virus-specific tests after taxonomic confirmation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Distribution, vector and seed-transmission status are not established by this draft."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_corn_disease_catalogue_2017"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_charcoal_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Charcoal rot",
+        "scientific_name": "Macrophomina phaseolina",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Macrophomina phaseolina",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "lower_stalk",
+        "stalk"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_charcoal_rot_symptom_1",
+          "description": "Late-season stalks may shred as pith rots, leaving vascular strands with numerous tiny black microsclerotia that impart a charcoal-grey appearance; premature ripening and lodging can follow.",
+          "organ": "lower_stalk, stalk",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "ucipm_charcoal_rot_corn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from Fusarium, Gibberella and Diplodia stalk rots by internal tissue appearance and pathogen structures; confirm by microscopy or molecular assay."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "ucipm_charcoal_rot_corn"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "ucipm_charcoal_rot_corn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "High temperature and plant water stress predispose plants; microsclerotia persist in soil and residues."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "ucipm_charcoal_rot_corn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "ucipm_charcoal_rot_corn"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ucipm_charcoal_rot_corn",
+          "title": "Charcoal Rot: Corn Pest Management Guidelines",
+          "publisher": "UC Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/charcoal-rot/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Macrophomina phaseolina maize stalk symptoms, sclerotia, water-stress predisposition and management."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_late_wilt",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Late wilt of maize",
+        "scientific_name": "Harpophora maydis (syn. Cephalosporium maydis)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Harpophora maydis (syn. Cephalosporium maydis)",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "stalk",
+        "leaves",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_late_wilt_symptom_1",
+          "description": "Late-season wilt and drying, vascular discoloration and premature plant collapse are reported; symptom expression depends on infection timing and cultivar.",
+          "organ": "roots, stalk",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from drought, root rots, charcoal rot and Fusarium wilt/stalk rot; examine vascular tissues and use culture or molecular confirmation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Soil- and seed-associated inoculum has been reported in affected regions; Nigerian prevalence is not established by this record."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition: Infectious Diseases",
+          "publisher": "American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/9780890544945.002",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Authoritative disease catalogue and diagnostic reference contents for maize pathogens; catalogue listing is not a substitute for claim-level symptom evidence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_nigrospora_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Nigrospora ear and cob rot",
+        "scientific_name": "Nigrospora oryzae",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Nigrospora oryzae",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ear",
+        "kernels",
+        "cob"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_nigrospora_ear_rot_symptom_1",
+          "description": "At or near harvest, ears may show dark grey to black mould and small black spores, loose or lightweight kernels, bleached kernel streaks and a brown, shredded or tattered cob.",
+          "organ": "ear, kernels",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_nigrospora_ear_rot"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from Diplodia, Fusarium, Aspergillus and other ear rots; identify fungal structures or use laboratory culture/molecular methods. Mould appearance does not establish mycotoxin safety."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "bayer_nigrospora_ear_rot"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "bayer_nigrospora_ear_rot"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "The fungus survives on maize residue; symptoms may become conspicuous late and can be missed during vegetative scouting."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "bayer_nigrospora_ear_rot"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "bayer_nigrospora_ear_rot"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "bayer_nigrospora_ear_rot",
+          "title": "Identifying and managing Nigrospora ear and cob rot in corn",
+          "publisher": "Bayer Crop Science Canada",
+          "url": "https://www.cropscience.bayer.ca/articles/2021/nigrospora-ear-and-cob-rot",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Nigrospora ear/cob rot visible symptoms and harvest-stage recognition."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_crazy_top",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Crazy top of maize",
+        "scientific_name": "Sclerophthora macrospora",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "oomycete",
+        "pathogen_name": "Sclerophthora macrospora",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "tassel",
+        "ear",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_crazy_top_symptom_1",
+          "description": "Systemic infection may produce excessive leafy proliferation, malformed tassels or ears, leaf twisting and abnormal growth; expression varies with infection stage.",
+          "organ": "leaves, tassel, ear",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from other downy mildews, herbicide injury and developmental abnormalities; confirm oomycete structures or pathogen DNA in laboratory."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Associated with saturated soils, flooding or prolonged standing water; oomycete biology differs from true fungi."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "aps_compendium_corn_4e"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "aps_compendium_corn_4e",
+          "title": "Compendium of Corn Diseases, Fourth Edition: Infectious Diseases",
+          "publisher": "American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/9780890544945.002",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Authoritative disease catalogue and diagnostic reference contents for maize pathogens; catalogue listing is not a substitute for claim-level symptom evidence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_penicillium_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Penicillium ear and kernel rot",
+        "scientific_name": "Penicillium oxalicum and other Penicillium spp. (species unresolved)",
+        "scientific_name_status": "unresolved",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Penicillium oxalicum and other Penicillium spp. (species unresolved)",
+        "pathogen_name_status": "unresolved"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ear",
+        "kernels"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling",
+        "post_harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_penicillium_ear_rot_symptom_1",
+          "description": "Infected kernels may develop green to bluish-green powdery mould; extent and colour vary with species, moisture and storage conditions.",
+          "organ": "ear, kernels",
+          "specificity": "supportive",
+          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "source_ids": [
+            "pnw_corn_ear_rots_2026"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Differentiate from Aspergillus, Fusarium and other blue-green moulds; species-level identification requires laboratory methods. Visible mould does not quantify mycotoxins or food safety."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+          ],
+          "source_ids": [
+            "pnw_corn_ear_rots_2026"
+          ]
+        },
+        {
+          "condition": "Abiotic injury or nutrient disorder",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+          ],
+          "source_ids": [
+            "pnw_corn_ear_rots_2026"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Ear injury, high grain moisture and poor drying/storage favour colonization; several Penicillium species can occur."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
+          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Transmission route not asserted beyond the source-supported disease biology.",
+          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "source_ids": [
+            "pnw_corn_ear_rots_2026"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visual symptoms are overlapping and cannot establish causal species or strain.",
+          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+        ],
+        "field_methods": [
+          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
+          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
+          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "affected_organ_close_up",
+          "healthy_and_affected_tissue_comparison",
+          "leaf_upper_and_lower_surface"
+        ],
+        "capture_metadata": [
+          "crop stage",
+          "cultivar if known",
+          "date and geolocation",
+          "recent rainfall/irrigation",
+          "field and crop protection history"
+        ],
+        "quality_gates": [
+          "sharp lesion detail",
+          "neutral daylight without glare",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple plants and affected organs"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "evidence_grade": "limited_evidence",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "pnw_corn_ear_rots_2026"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "pnw_corn_ear_rots_2026",
+          "title": "Corn (Zea mays)-Ear Rots",
+          "publisher": "Pacific Northwest Pest Management Handbooks",
+          "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "claim_scope": "Comparative ear-rot symptoms including Nigrospora and other fungal ear rots; regional management context."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "not_reviewed",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft discovery record only; not a source-checked diagnostic record.",
+          "No Nigerian prevalence or distribution claim is made.",
+          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Not approved for autonomous diagnosis."
+        ]
+      }
     }
   ],
   "governance": {
