@@ -146,52 +146,56 @@
       "name": "Anthracnose stalk rot",
       "pathogen": "Colletotrichum graminicola",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "psu_stalk_rot_scouting_2026",
+        "udel_stalk_rots_corn",
+        "uky_stalk_rots_corn"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and laboratory confirmation protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_fusarium_stalk_rot",
       "name": "Fusarium stalk rot",
       "pathogen": "Fusarium verticillioides and related species",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "psu_stalk_rot_scouting_2026",
+        "udel_stalk_rots_corn",
+        "uky_stalk_rots_corn"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and laboratory confirmation protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_gibberella_stalk_rot",
       "name": "Gibberella stalk rot",
       "pathogen": "Fusarium graminearum species complex",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "psu_stalk_rot_scouting_2026",
+        "udel_stalk_rots_corn",
+        "umd_ear_stalk_rots_2024"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and laboratory confirmation protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_diplodia_stalk_rot",
       "name": "Diplodia stalk rot",
       "pathogen": "Stenocarpella maydis",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "psu_stalk_rot_scouting_2026",
+        "udel_stalk_rots_corn",
+        "uky_stalk_rots_corn"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and laboratory confirmation protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_diplodia_ear_rot",
@@ -224,13 +228,14 @@
       "name": "Fusarium ear rot",
       "pathogen": "Fusarium verticillioides and related species",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "umn_corn_ear_rots_mycotoxins",
+        "pnw_corn_ear_rots_2026",
+        "umd_ear_stalk_rots_2024"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, local epidemiological verification and laboratory confirmation protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_aspergillus_ear_rot",
@@ -455,7 +460,8 @@
       "No diagnosis may be enabled from this register.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
-      "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation."
+      "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation.",
+      "Five further candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation."
     ]
   }
 }
