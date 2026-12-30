@@ -108,7 +108,7 @@
         "Use the receiving laboratory's validated virus-specific serological or molecular assays; request a panel where mixed infection is suspected."
       ],
       "source_ids": [
-        "lagos_msv_mm csv_survey_2006",
+        "lagos_msv_mm_csv_survey_2006",
         "ekiti_msv_survey_2019"
       ]
     },
@@ -199,7 +199,7 @@
       "source_ids": [
         "iita_streak_resistance_germplasm",
         "msv_review_2009",
-        "lagos_msv_mm csv_survey_2006"
+        "lagos_msv_mm_csv_survey_2006"
       ]
     },
     {
@@ -285,7 +285,7 @@
       "claim_scope": "2019 Ekiti State survey in 16 LGAs; ELISA and PCR confirmed MSV among targeted viruses. Historical regional evidence, not current national prevalence."
     },
     {
-      "source_id": "lagos_msv_mm csv_survey_2006",
+      "source_id": "lagos_msv_mm_csv_survey_2006",
       "title": "Studies on Maize streak virus and Maize mottle/chlorotic stunt virus in Lagos, Nigeria",
       "publisher": "Plant Disease / American Phytopathological Society",
       "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PD-90-0199",
