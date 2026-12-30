@@ -1,0 +1,251 @@
+{
+  "programme_id": "NDKP-03-COCOA-PHASE-1",
+  "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
+  "version": "0.1.0",
+  "review_date": "2026-12-30",
+  "status": "research_inventory_primary_sources_located_pending_full_audit_taxonomy_review_and_expert_validation",
+  "crop": {
+    "common_name": "Cocoa",
+    "scientific_name": "Theobroma cacao",
+    "jurisdiction": "Nigeria"
+  },
+  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready.",
+  "evidence_rules": [
+    "Keep historical CSSV serology, CSSD-associated badnavirus PCR, and sequence-defined CRVBV evidence distinct.",
+    "Do not infer virus species from swollen-shoot symptoms or from legacy ELISA strain reactivity.",
+    "Keep black-pod disease-level field observations separate from Phytophthora species identification and pathogenicity evidence.",
+    "Do not interpret purposive sites or selected symptomatic samples as national prevalence.",
+    "Distinguish pathogen isolation, morphology, molecular identification, sequence confirmation and pathogenicity.",
+    "Do not infer pathogen identity from RGB images; photo triage can only rank visual differentials.",
+    "Do not make chemical-control recommendations without current Nigerian registration, product label, efficacy and local-context review.",
+    "A published report is not proof of current prevalence, current distribution or available viable isolate material."
+  ],
+  "sources": [
+    {
+      "id": "dongo_orisajo_2007_cssv_elisa",
+      "title": "Status of cocoa swollen shoot virus disease in Nigeria",
+      "authors": "Dongo LN; Orisajo SB",
+      "publisher": "African Journal of Biotechnology 6(17):2054–2061",
+      "year": 2007,
+      "doi": "10.5897/AJB2007.000-2317",
+      "url": "https://crin.gov.ng/wp-content/uploads/2021/10/Dongo-and-Orisajo-Status-of-cocoa-swollen-shoot-virus-disease-in-Nigeria-2007.pdf",
+      "source_type": "primary_field_sampling_and_serology",
+      "scope": "80 leaf samples from CRIN Ibadan and two farmers’ plots at Offa-Igbo, Oyo State; 72 symptomatic and eight symptomless. ACP-ELISA detected CSSV reactivity in 48/72 symptomatic samples (reported as 60%); PAS-ELISA detected none. Antisera represented mild and severe reference strains.",
+      "limits": "Small, geographically restricted and symptom-selected sample set; ELISA result depends on antisera and assay format. Not a national prevalence estimate, genome identification or evidence that every CSSD case is caused by the same virus species."
+    },
+    {
+      "id": "dongo_chingandu_brown_2017_iscr",
+      "title": "Molecular genomic diversity of previously undescribed cacao swollen-shoot badnaviruses in Nigeria",
+      "authors": "Dongo L; Chingandu N; Brown JK",
+      "publisher": "2017 International Symposium on Cocoa Research, Lima",
+      "year": 2017,
+      "url": "https://www.icco.org/wp-content/uploads/2019/07/T3.89.MOLECULAR-GENOMIC-DIVERSITY-OF-PREVIOUSLY-UNDESCRIBED-CACAO-SWOLLEN-SHOOT-BADNAVIRUSES-IN-NIGERIA-1.pdf",
+      "source_type": "conference_primary_research_abstract_and_proceedings",
+      "scope": "49 symptomatic leaf samples from Oyo, Osun and Ondo; 32/49 reported PCR-positive for a 577 bp intergenic region. The proceedings report phylogenetic analysis and full-length genome sequencing of selected isolates.",
+      "limits": "Conference proceedings evidence; reconcile the abstract's 32/49 and later results text's 33/49 before using a precise positive fraction. Selected full genomes do not imply all field positives were species-resolved. Extract isolate-level accessions and methods from the full proceedings/article."
+    },
+    {
+      "id": "chingandu_et_al_2019_crvbv",
+      "title": "The Previously Unidentified, Divergent Badnavirus Species Cacao red vein-banding virus is Associated with Cacao Swollen Shoot Disease in Nigeria",
+      "authors": "Chingandu N; Dongo L; Gutierrez OA; Brown JK",
+      "publisher": "Plant Disease 103(6):1302–1308",
+      "year": 2019,
+      "doi": "10.1094/PDIS-09-18-1561-RE",
+      "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-09-18-1561-RE",
+      "source_type": "primary_field_sampling_pcr_and_genome_sequence",
+      "scope": "18 symptomatic cacao leaf samples collected in 2017 from Osun and Oyo; paper reports nine complete badnaviral genomes and describes CRVBV as a previously unidentified species associated with CSSD symptoms.",
+      "limits": "Two-state, symptom-selected sampling; association does not establish that CRVBV explains every CSSD-like case or all historical CSSV reports. Review corrected article, full methods, accession list and isolate-level metadata before building reference labels."
+    },
+    {
+      "id": "etaware_adedeji_2019_black_pod_outbreak",
+      "title": "Assessment of black pod disease outbreak in Southwest, Nigeria",
+      "authors": "Etaware PM; Adedeji AR",
+      "publisher": "Journal of Agricultural Research Advances 1(3):38–45",
+      "year": 2019,
+      "url": "https://jara.org.in/archive/assessment-of-black-pod-disease-outbreak-in-southwest-nigeria",
+      "source_type": "primary_multisite_field_monitoring",
+      "scope": "12 stations in four cocoa-producing southwestern states monitored periodically; publisher abstract reports recurrent outbreak at all stations and describes monthly station-specific destruction/outbreak percentages.",
+      "limits": "Sampling frame, denominators, site-to-state mapping, disease diagnosis method and raw tables require full-PDF audit. Abstract percentages must not be treated as national prevalence or independently verified pathogen identity."
+    },
+    {
+      "id": "etaware_2019_etapod",
+      "title": "Plant disease forecast and modern dynamism in black pod disease management in Nigeria",
+      "authors": "Etaware PM",
+      "publisher": "African Journal of Plant Science 13(10):273–278",
+      "year": 2019,
+      "doi": "10.5897/AJPS2019.1846",
+      "url": "https://academicjournals.org/journal/AJPS/article-full-text/B1C27C361873",
+      "source_type": "primary_field_monitoring_and_forecast_model",
+      "scope": "12 research locations across four southwestern states; ETAPOD forecast performance varied by state/location, and the paper states that input-data credibility affected performance.",
+      "limits": "Model performance is dataset- and validation-frame-specific; not a pathogen diagnostic assay, current operational forecast validation or national prevalence estimate."
+    },
+    {
+      "id": "etaware_et_al_2020_etapod_plos",
+      "title": "ETAPOD: A forecast model for prediction of black pod disease outbreak in Nigeria",
+      "authors": "Etaware PM; Adedeji AR; Osowole OI; Odebode AC",
+      "publisher": "PLOS ONE 15(1)",
+      "year": 2020,
+      "doi": "10.1371/journal.pone.0209306",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209306",
+      "source_type": "primary_model_development_and_validation",
+      "scope": "Develops and compares eight models, selecting ETAPOD; reports year/location-specific model performance across southwestern Nigerian locations.",
+      "limits": "Forecasting performance does not validate image diagnosis or prove pathogen species. Reconstruct training/test split, temporal validation, input provenance and denominators before considering reuse."
+    },
+    {
+      "id": "jaiyeola_et_al_2014_bot_canker",
+      "title": "Bot canker pathogens could complicate the management of Phytophthora black pod of cocoa",
+      "authors": "Jaiyeola I et al.",
+      "publisher": "African Journal of Microbiology Research 8(33):3094–3100",
+      "year": 2014,
+      "doi": "10.5897/AJMR2014.6941",
+      "url": "https://digitalcommons.unl.edu/plantpathpapers/558/",
+      "source_type": "primary_isolation_and_morphological_identification",
+      "scope": "Study in five cocoa-producing LGAs spanning Ondo State's three senatorial districts; evaluates locally formulated clarified tomato juice agar and cocoa pod agar for Phytophthora isolation and reports four morphologically identified Botryosphaeriaceae species from cocoa-associated and other orchard hosts.",
+      "limits": "Morphology-based identifications require modern taxonomic reassessment; association/isolation is not sufficient alone to establish causal contribution to black pod or canker. Retrieve full methods, isolate names, host-by-isolate mapping and any pathogenicity results."
+    }
+  ],
+  "candidate_diseases": [
+    {
+      "id": "cocoa_swollen_shoot_disease",
+      "name": "Cacao swollen shoot disease (CSSD) / historical cocoa swollen shoot virus disease (CSSVD)",
+      "agents": [
+        "Cacao red vein-banding virus (CRVBV; badnavirus species)",
+        "Other CSSD-associated badnaviruses; exact composition varies and requires isolate-level evidence",
+        "Historical CSSV terminology in older literature; do not assume one-to-one equivalence with CRVBV"
+      ],
+      "priority": "critical",
+      "nigeria_status": "historical_nigerian_serological_detection_and_2019_crvbv_genome_sequence_evidence_in_two_states",
+      "evidence_source_ids": [
+        "dongo_orisajo_2007_cssv_elisa",
+        "dongo_chingandu_brown_2017_iscr",
+        "chingandu_et_al_2019_crvbv"
+      ],
+      "visual": [
+        "shoot/stem swelling",
+        "red vein-banding on leaves",
+        "leaf chlorosis, interveinal chlorosis and mottling",
+        "variable mosaic, mottling or fern-like patterns reported in symptomatic trees"
+      ],
+      "differentials": [
+        "nutrient deficiency and chlorosis",
+        "herbicide injury",
+        "other viral or virus-like disorders",
+        "insect feeding injury",
+        "age-related decline and unrelated stem disorders"
+      ],
+      "confirmation": [
+        "record whole-tree and young-leaf symptoms with site and cultivar context",
+        "validated badnavirus-specific PCR/RT-PCR strategy with controls",
+        "sequence informative genomic regions; use full-genome evidence for species-level claims",
+        "retain isolate/sample accession and chain of custody"
+      ],
+      "limits": [
+        "Symptoms cannot identify CRVBV or distinguish badnavirus species.",
+        "2007 ACP-ELISA reactivity is not sequence confirmation and differed by assay format.",
+        "2017 proceedings and 2019 paper have different sample frames; reconcile denominators and isolate crosswalks.",
+        "Do not assume every historic CSSV record is CRVBV."
+      ]
+    },
+    {
+      "id": "cocoa_black_pod_disease",
+      "name": "Cocoa black pod disease",
+      "agents": [
+        "Phytophthora megakarya (important West African agent; Nigerian case-level identity needs direct evidence)",
+        "Phytophthora palmivora and other Phytophthora taxa where supported by Nigerian isolate evidence"
+      ],
+      "priority": "critical",
+      "nigeria_status": "nigerian_multisite_field_outbreak_reports_and_ondostate_isolation_research; species_level_case_evidence_requires_audit",
+      "evidence_source_ids": [
+        "etaware_adedeji_2019_black_pod_outbreak",
+        "etaware_2019_etapod",
+        "etaware_et_al_2020_etapod_plos",
+        "jaiyeola_et_al_2014_bot_canker"
+      ],
+      "visual": [
+        "brown to dark water-soaked lesions on pods",
+        "lesions may expand and become covered by white sporulation under humid conditions",
+        "pod mummification or premature pod loss may occur"
+      ],
+      "differentials": [
+        "other pod rots",
+        "mechanical injury followed by secondary decay",
+        "sun scorch and physiological pod disorders",
+        "mixed infections and opportunistic colonizers"
+      ],
+      "confirmation": [
+        "field diagnosis with pod age, orchard conditions and lesion progression recorded",
+        "isolation using validated selective media and microscopy",
+        "species-discriminating PCR or sequencing with controls where species attribution matters",
+        "pathogenicity and re-isolation for causal claims"
+      ],
+      "limits": [
+        "Field outbreak percentages are not national prevalence.",
+        "Visual pod lesions do not establish Phytophthora species.",
+        "Forecast model output is not a pathogen test.",
+        "Do not prescribe fungicide from a photo alone."
+      ]
+    },
+    {
+      "id": "cocoa_botryosphaeriaceae_canker_association",
+      "name": "Cocoa canker / Botryosphaeriaceae-associated canker complex",
+      "agents": [
+        "Botryosphaeriaceae taxa reported morphologically from cocoa-associated material in Ondo State; species-level names require extraction and modern validation"
+      ],
+      "priority": "research",
+      "nigeria_status": "single_ondostate_primary_isolation_and_morphology_report_located_taxonomic_and_causal_validation_pending",
+      "evidence_source_ids": [
+        "jaiyeola_et_al_2014_bot_canker"
+      ],
+      "visual": [
+        "localized bark or branch necrosis",
+        "sunken or cracked canker-like lesions",
+        "dieback distal to affected woody tissue",
+        "possible gum/exudate or secondary colonization; not specific"
+      ],
+      "differentials": [
+        "Phytophthora-associated lesions",
+        "mechanical wounds",
+        "other fungal cankers",
+        "borer damage",
+        "water stress and vascular disorders"
+      ],
+      "confirmation": [
+        "sample lesion margin and internal woody tissue separately",
+        "culture and preserve isolates with voucher identifiers",
+        "molecular multilocus identification",
+        "pathogenicity testing with appropriate controls and re-isolation"
+      ],
+      "limits": [
+        "Do not assign a Botryosphaeriaceae species from photographs or morphology-only legacy claims.",
+        "The 2014 study reports multiple orchard hosts; cocoa-specific isolate mapping must be checked.",
+        "Causal role in black pod progression is not established by co-occurrence alone."
+      ]
+    }
+  ],
+  "next_tracks": [
+    "Retrieve and audit full text, supplementary files, tables, figures and sequence accessions for every source.",
+    "Reconcile 2017 symposium proceedings sample-positive denominator (32/49 in abstract versus 33/49 in results text) and link selected genomes to sample identifiers.",
+    "Extract the 2019 CRVBV article's complete accession table, corrected version and sample/isolate crosswalk.",
+    "Audit full Etaware & Adedeji 2019 paper: station names, state mapping, sampling unit, monthly denominators, disease definition and pathogen confirmation.",
+    "Audit ETAPOD model papers for raw input provenance, temporal split, validation design and reproducibility.",
+    "Extract Jaiyeola et al. 2014 isolate taxa, host mapping, media recipes, molecular methods and pathogenicity evidence; avoid species-level promotion if morphology-only.",
+    "Search Nigerian institutional repositories and journals for cocoa disease records beyond these initial leads, including nursery, root, leaf, flower and postharvest disorders.",
+    "Obtain independent Nigerian cocoa pathology expert review before diagnostic knowledge-base promotion."
+  ],
+  "release_gates": [
+    "No disease inventory completeness claim before systematic literature and repository search.",
+    "No CRVBV species label without validated sequence-backed evidence and sample-to-accession mapping.",
+    "No Phytophthora species-level claim without case-level discriminatory identification.",
+    "No canker causal-agent label without isolate identity and suitable pathogenicity evidence.",
+    "No national prevalence, outbreak forecast or farm-level incidence inference from purposive/selected study samples.",
+    "No diagnostic training labels until source images, labels, licensing, expert review and sample provenance are verified."
+  ],
+  "explicit_nonclaims": [
+    "No current national cocoa disease prevalence is established by this inventory.",
+    "No institution has been contacted and no samples, cultures, DNA, raw reads or private datasets have been obtained.",
+    "No laboratory testing, field validation or independent expert review has been performed.",
+    "No chemical-control recommendation is approved.",
+    "This inventory is not integrated into GAIA runtime or a released diagnostic model."
+  ],
+  "primary_source_audit_path": "docs/NDKP_03_COCOA_PHASE_1_PRIMARY_SOURCE_AUDIT.md"
+}
