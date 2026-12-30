@@ -7583,6 +7583,1947 @@
           "No chemical recommendation; verify current Nigerian registration and local efficacy before any future product advice."
         ]
       }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_bacterial_leaf_streak",
+      "canonical_name": {
+        "common_name": "Bacterial leaf streak of maize",
+        "scientific_name": "Xanthomonas vasicola pv. vasculorum",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Xanthomonas vasicola pv. vasculorum",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_sheath"
+      ],
+      "growth_stages": [
+        "vegetative growth",
+        "tasselling",
+        "grain filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "narrow_interveinal_streaks",
+          "description": "Long, narrow tan, brown or orange lesions develop between leaf veins; margins may be wavy and lesions may extend along the blade. Backlighting may reveal translucent or yellow halos. These signs are suggestive, not species-confirmatory.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "bls_bayer",
+            "bls_apsnet"
+          ]
+        },
+        {
+          "symptom_id": "leaf_streak_coalescence",
+          "description": "Multiple streaks may coalesce and blight substantial leaf area; lesion appearance overlaps with fungal leaf spots and other bacterial diseases.",
+          "organ": "leaf_blade",
+          "specificity": "non_specific",
+          "source_ids": [
+            "bls_bayer"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gray leaf spot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gray leaf spot lesions are often more rectangular and vein-limited; bacterial leaf streak may have wavier margins and translucent halos, but visual overlap is substantial."
+          ],
+          "tests": [
+            "Microscopy/culture and validated bacterial identification; fungal examination as indicated."
+          ],
+          "source_ids": [
+            "bls_bayer",
+            "bls_apsnet"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or herbicide injury",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Pattern across plant age, field edges, spray history and nutrient mobility may point to abiotic injury rather than bacterial infection."
+          ],
+          "tests": [
+            "Soil/tissue testing, spray history review and laboratory bacterial diagnosis if indicated."
+          ],
+          "source_ids": [
+            "bls_bayer"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Bacterial leaf streak is associated with Xanthomonas vasicola pv. vasculorum in maize disease references. Narrow interveinal lesions may resemble fungal leaf spots; bacterial confirmation requires laboratory work. The cited distribution and management references are largely North American and must not be extrapolated to Nigeria.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Sources reviewed do not establish Nigerian maize occurrence. Keep as an international watchlist differential, not confirmed Nigerian disease.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Photograph full leaf from both sides, backlit lesion, lesion margin and whole-plant distribution with scale.",
+          "Record cultivar, crop stage, recent rain/overhead irrigation, wind injury and field pattern.",
+          "Collect fresh symptomatic leaf margins and asymptomatic controls using clean tools and documented chain of custody."
+        ],
+        "laboratory_methods": [
+          "Bacterial isolation from active lesion margins with appropriate controls.",
+          "Validated species/pathovar identification using appropriate molecular assays; distinguish from other Xanthomonas and bacterial taxa.",
+          "Do not use a positive generic bacterial culture alone to assign X. vasicola pv. vasculorum."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Flag suspected fields and submit samples to a plant diagnostic laboratory; avoid assigning bacterial leaf streak from image-only symptoms.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "bls_bayer",
+            "bls_apsnet"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "bls_umn",
+          "title": "Goss's bacterial wilt and leaf blight on corn",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/gosss-bacterial-wilt-and-leaf-blight-on-corn",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Bacterial leaf streak is not covered; source used only for comparative bacterial leaf lesion and confirmation principles."
+        },
+        {
+          "source_id": "bls_apsnet",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Bacterial leaf streak taxonomy and disease catalogue entry."
+        },
+        {
+          "source_id": "bls_bayer",
+          "title": "Late Season Corn Diseases Identification",
+          "publisher": "Bayer Crop Science Canada",
+          "url": "https://www.cropscience.bayer.ca/articles/2023/late-season-corn-diseases-identification",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Interveinal narrow lesions, wavy margins, yellow halos, comparison with gray leaf spot."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked record; Nigerian expert review and local occurrence verification required.",
+          "No Nigerian confirmed isolate or state distribution established.",
+          "No fungicide recommendation; fungicides do not control bacterial pathogens."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_bacterial_stalk_rot",
+      "canonical_name": {
+        "common_name": "Bacterial whorl and stalk rot of maize",
+        "scientific_name": "Pectobacterium/ Dickeya-associated soft rot complex; historical maize literature includes Erwinia chrysanthemi pv. zeae; current causal taxonomy requires specialist confirmation",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Pectobacterium/ Dickeya-associated soft rot complex; historical maize literature includes Erwinia chrysanthemi pv. zeae; current causal taxonomy requires specialist confirmation",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "whorl",
+        "leaf_sheath",
+        "stalk",
+        "lower_stem",
+        "vascular_tissue"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "six-to-eight leaf stage",
+        "flowering"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "whorl_soft_rot",
+          "description": "Upper leaves may wilt and the whorl base may develop soft, wet, slimy tissue with a strong pungent odour; tissue may collapse. This pattern is suggestive of bacterial soft rot but not species-specific.",
+          "organ": "whorl",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        },
+        {
+          "symptom_id": "stalk_softening",
+          "description": "Stalk or lower stem tissue may become water-soaked, soft and macerated; internal bacterial decay can cause plant collapse.",
+          "organ": "stalk",
+          "specificity": "supportive",
+          "source_ids": [
+            "bstalk_africa",
+            "bstalk_apsnet"
+          ]
+        },
+        {
+          "symptom_id": "rapid_upper_leaf_wilt",
+          "description": "Uppermost leaves may wilt rapidly while lower plant tissue remains temporarily green; drought and vascular diseases remain differentials.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium/Gibberella stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fungal stalk rots commonly show pith discoloration/shredding rather than wet slimy maceration and pungent odour."
+          ],
+          "tests": [
+            "Bacterial isolation and fungal culture/microscopy from active margins."
+          ],
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        },
+        {
+          "condition": "Waterlogging or physical injury",
+          "condition_type": "environmental_stress",
+          "distinguishing_evidence": [
+            "Waterlogging alone can cause root hypoxia and wilt but does not establish bacterial soft rot."
+          ],
+          "tests": [
+            "Inspect roots, drainage, field pattern and isolate causal bacteria from active lesions."
+          ],
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "African maize technical literature describes bacterial whorl/stalk rot associated historically with Erwinia chrysanthemi pv. zeae, favoured by high rainfall/irrigation and poorly drained soils. Modern taxonomy and causal species should be verified isolate-by-isolate. NAERLS 2020 survey lists a broad 'bacterial stalk rot' category among observed Nigerian maize problems, but does not provide pathogen isolation or species confirmation.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "NAERLS 2020 reports a broad bacterial stalk-rot field category in Nigeria. This is a field-survey signal only; it does not confirm a named bacterial species, current prevalence, or laboratory-confirmed cases.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Inspect whorl and stalk base; photograph whole plant, soft tissue and lesion margin.",
+          "Record odour, tissue consistency, rainfall/irrigation, drainage, wounds, insect damage and crop stage.",
+          "Collect fresh lesion-margin tissue aseptically; keep cool and submit promptly; do not sample only fully decomposed tissue."
+        ],
+        "laboratory_methods": [
+          "Bacterial isolation from fresh lesion margins and pathogenicity testing where appropriate.",
+          "Use validated biochemical and molecular methods to distinguish Pectobacterium, Dickeya and other soft-rot bacteria; preserve isolate and metadata.",
+          "Confirm causality and taxonomy; do not infer organism from smell or slime alone."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Scout poorly drained or heavily irrigated fields for whorl collapse and wet stalk maceration; submit fresh samples promptly for bacterial diagnosis.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Improve drainage and avoid unnecessary wounding where locally feasible; use sanitation and residue practices only where locally validated.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "bstalk_africa"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "bstalk_africa",
+          "title": "Maize in Africa",
+          "publisher": "VIB / IPBO",
+          "url": "https://ipbo.sites.vib.be/sites/ipbo.sites.vib.be/files/2021-01/Maize%20in%20Africa.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "African maize technical reference: bacterial whorl and stalk rot symptoms, soft slimy whorl rot and wet/poorly drained conditions."
+        },
+        {
+          "source_id": "bstalk_naerls",
+          "title": "Agricultural Performance Survey of 2020 Wet Season in Nigeria",
+          "publisher": "NAERLS",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2020-Wet-Season-in-Nigeria.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "National survey reports a broad field category 'bacterial stalk rot' among observed maize problems; it does not establish causal species or laboratory confirmation."
+        },
+        {
+          "source_id": "bstalk_apsnet",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Bacterial stalk rot taxa and historical synonyms; taxonomy requires current specialist review."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked record; independent Nigerian bacteriologist/plant pathologist review required.",
+          "NAERLS survey category is not pathogen-level confirmation; avoid naming a Nigerian causal species without isolate evidence.",
+          "Historical Erwinia names require taxonomic review; no chemical recommendation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_maize_lethal_necrosis",
+      "canonical_name": {
+        "common_name": "Maize lethal necrosis (MLN) disease complex",
+        "scientific_name": "Maize chlorotic mottle virus (MCMV) co-infecting with a maize-infecting potyvirus, commonly Sugarcane mosaic virus (SCMV); other combinations are documented",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "complex",
+        "pathogen_name": "Maize chlorotic mottle virus (MCMV) co-infecting with a maize-infecting potyvirus, commonly Sugarcane mosaic virus (SCMV); other combinations are documented",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_sheath",
+        "stalk",
+        "ear",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "tasselling",
+        "silking",
+        "grain filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "mosaic_chlorosis",
+          "description": "Initial symptoms may include chlorotic mottling, mosaic, yellow streaking and leaf deformation; these symptoms are not specific to MLN.",
+          "organ": "leaf_blade",
+          "specificity": "non_specific",
+          "source_ids": [
+            "mln_cimmyt",
+            "mln_eppo"
+          ]
+        },
+        {
+          "symptom_id": "progressive_leaf_necrosis",
+          "description": "Severe cases may develop extensive leaf necrosis, leaf death and plant decline.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "mln_eppo",
+            "mln_cimmyt"
+          ]
+        },
+        {
+          "symptom_id": "ear_failure",
+          "description": "Severely affected plants may form small ears with poor or absent grain fill; this is a non-specific outcome of severe stress and virus disease.",
+          "organ": "ear",
+          "specificity": "non_specific",
+          "source_ids": [
+            "mln_eppo"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSV commonly causes fine continuous chlorotic streaks; MLN requires MCMV plus a compatible second virus, not just streaking."
+          ],
+          "tests": [
+            "Separate validated molecular/serological assays for MCMV and candidate potyviruses."
+          ],
+          "source_ids": [
+            "mln_review",
+            "mln_eppo"
+          ]
+        },
+        {
+          "condition": "Maize dwarf mosaic or other viral mosaic",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Mosaic and chlorosis overlap; co-infection status cannot be determined visually."
+          ],
+          "tests": [
+            "Virus-specific ELISA/PCR or sequencing panel."
+          ],
+          "source_ids": [
+            "mln_cimmyt",
+            "mln_review"
+          ]
+        },
+        {
+          "condition": "Nutrient stress or herbicide injury",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Field pattern, leaf age, spray history and tissue/soil analysis may support abiotic cause."
+          ],
+          "tests": [
+            "Soil/tissue testing and herbicide history; viral assays if suspicion persists."
+          ],
+          "source_ids": [
+            "mln_eppo"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "MLN is a disease complex caused by synergistic infection of maize chlorotic mottle virus with a compatible cereal-infecting potyvirus, commonly SCMV. Reported African outbreaks have included countries in eastern and southern Africa. Visual symptoms cannot establish the required co-infection.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Sources reviewed document MLN in several African countries but do not establish Nigerian occurrence. Keep as a high-consequence biosecurity watchlist, not a confirmed Nigerian disease. Any suspected case should be referred to competent plant-health authorities and a qualified laboratory.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Photograph whole plant, young and old leaves, leaf sheaths and ears; record crop stage and field pattern.",
+          "Collect multiple symptomatic and asymptomatic plants separately; preserve chain of custody and avoid cross-contamination.",
+          "Record seed source, recent movement of seed/plant material, and presence of potential insect vectors without assuming vector identity."
+        ],
+        "laboratory_methods": [
+          "Test MCMV and candidate potyviruses separately using validated RT-PCR/RT-qPCR, ELISA or sequencing.",
+          "Confirm co-infection in the same plant using validated assays; a single-virus positive result does not establish MLN.",
+          "Follow applicable national plant-health reporting and sample-handling procedures."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Treat suspected MLN as a referral case requiring prompt laboratory confirmation; do not label MLN from leaf images alone.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "mln_cimmyt",
+            "mln_eppo"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "mln_cimmyt",
+          "title": "MLN Overview",
+          "publisher": "CIMMYT MLN Portal",
+          "url": "https://mln.cimmyt.org/mln-overview/",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "MLN caused by synergistic interaction of MCMV and a cereal-infecting potyvirus; African occurrence background."
+        },
+        {
+          "source_id": "mln_eppo",
+          "title": "Maize lethal necrosis: an emerging disease in Africa",
+          "publisher": "EPPO Reporting Service",
+          "url": "https://gd.eppo.int/reporting/article-4945",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "MLN causal combinations, symptoms and countries reported in Africa; Nigeria not listed in the source."
+        },
+        {
+          "source_id": "mln_review",
+          "title": "Plant Viruses of Agricultural Importance: Current and Future Perspectives of Virus Disease Management Strategies",
+          "publisher": "Phytopathology",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-05-22-0167-RVW",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Maize virus disease overview and African MSV context."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked watchlist; Nigeria occurrence not established.",
+          "A single virus infection does not constitute MLN; co-infection is required.",
+          "No Nigerian diagnostic dataset or local epidemiological thresholds included.",
+          "No pesticide or vector-control prescription is included."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_maize_dwarf_mosaic",
+      "canonical_name": {
+        "common_name": "Maize dwarf mosaic",
+        "scientific_name": "Maize dwarf mosaic virus (MDMV; Potyvirus)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize dwarf mosaic virus (MDMV; Potyvirus)",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_sheath",
+        "husk",
+        "whole_plant",
+        "ear"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "tasselling",
+        "silking"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "vein_aligned_chlorotic_streaks",
+          "description": "Narrow light-green to yellow streaks may occur along leaf veins, leaf sheaths and husks; symptom expression can vary with temperature and plant age.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "mdm_ucipm"
+          ]
+        },
+        {
+          "symptom_id": "stunting_and_tillering",
+          "description": "Plants may be stunted and produce excess tillers, with poor seed set or poorly developed ears.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "mdm_ucipm"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSV produces characteristic fine chlorotic streaks; MDMV often produces mosaic/vein-associated streaks. Visual distinction is unreliable."
+          ],
+          "tests": [
+            "Virus-specific molecular or serological testing for MSV and MDMV."
+          ],
+          "source_ids": [
+            "mdm_ucipm",
+            "mln_review"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or herbicide injury",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Leaf chlorosis and stunting can arise from nutrient, root or chemical injury."
+          ],
+          "tests": [
+            "Soil/tissue analysis and spray history; virus-specific assay."
+          ],
+          "source_ids": [
+            "mdm_ucipm"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "MDMV is an aphid-transmitted potyvirus in the technical guidance consulted. The cited symptom and reservoir-host information is based primarily on non-Nigerian production systems; local reservoir hosts and aphid species must not be assumed.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Historical Nigerian studies have reported maize mottle/chlorotic stunt virus terminology and MSV in Lagos, but those results do not establish MDMV. Nigerian occurrence of MDMV was not established by sources reviewed.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Photograph young leaves, older leaves, sheaths and whole plant; document mosaic distribution and stunting.",
+          "Record aphid presence without inferring vector species; document nearby grass hosts and field history.",
+          "Collect fresh leaf tissue for virus testing and maintain individual plant identity."
+        ],
+        "laboratory_methods": [
+          "Use validated virus-specific ELISA and/or RT-PCR/sequencing; distinguish MDMV from SCMV and other potyviruses.",
+          "Do not use visual symptoms or aphid presence as confirmation."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Refer suspected virus mosaic cases for virus-specific testing before assigning MDMV.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "mdm_ucipm"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "mdm_ucipm",
+          "title": "Maize Dwarf Mosaic",
+          "publisher": "UC Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/maize-dwarf-mosaic/",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Symptoms, aphid transmission and host reservoir described for MDMV in US context."
+        },
+        {
+          "source_id": "mdm_apsnet",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Maize virus disease catalogue context."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked watchlist; Nigerian MDMV occurrence not established.",
+          "Do not conflate MDMV with historically reported maize mottle/chlorotic stunt virus labels without taxonomic evidence.",
+          "No Nigerian strain distribution or diagnostic dataset included."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_corn_stunt",
+      "canonical_name": {
+        "common_name": "Corn stunt disease complex",
+        "scientific_name": "Spiroplasma kunkelii; 'Candidatus Phytoplasma' species; maize-infecting viruses such as maize rayado fino virus (agent composition varies by region)",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "complex",
+        "pathogen_name": "Spiroplasma kunkelii; 'Candidatus Phytoplasma' species; maize-infecting viruses such as maize rayado fino virus (agent composition varies by region)",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "stalk",
+        "nodes",
+        "ear",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "tasselling",
+        "silking",
+        "grain filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "shortened_internodes",
+          "description": "Plants may be markedly stunted with shortened internodes; this is not specific to corn stunt.",
+          "organ": "stalk",
+          "specificity": "non_specific",
+          "source_ids": [
+            "cornstunt_ucipm",
+            "cornstunt_psu"
+          ]
+        },
+        {
+          "symptom_id": "leaf_chlorosis_reddening",
+          "description": "Upper leaves may show yellowing, chlorotic stripes or later reddish/purplish discoloration depending on pathogen and genotype.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "cornstunt_ucipm",
+            "cornstunt_psu"
+          ]
+        },
+        {
+          "symptom_id": "excess_tillers_and_abnormal_ears",
+          "description": "Infected plants may produce excess tillers and small or poorly filled ears; signs vary by causal agent and infection timing.",
+          "organ": "whole_plant",
+          "specificity": "supportive",
+          "source_ids": [
+            "cornstunt_ucipm",
+            "cornstunt_psu"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize streak disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MSV streaking is generally fine and continuous; corn stunt complex includes multiple distinct pathogens and vector relationships."
+          ],
+          "tests": [
+            "Molecular/serological assays for MSV and relevant corn-stunt agents."
+          ],
+          "source_ids": [
+            "cornstunt_psu"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency, drought or root damage",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Stunting, purpling and poor ear development can be abiotic."
+          ],
+          "tests": [
+            "Soil/tissue tests, root inspection and pathogen-specific laboratory panel."
+          ],
+          "source_ids": [
+            "cornstunt_ucipm",
+            "cornstunt_psu"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Corn stunt is not a single pathogen diagnosis. Current technical sources describe a multi-agent complex that may include Spiroplasma kunkelii, maize bushy stunt phytoplasma and viruses; some agents are transmitted by Dalbulus maidis in the Americas. Do not assume the same agent/vector ecology in Nigeria.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Nigerian occurrence of the named corn stunt complex agents and their vectors was not established by sources reviewed. Do not infer local presence from African or American reports.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Capture whole plant, internode lengths, young leaves, tillers and ears; record crop stage and field pattern.",
+          "Inspect and photograph leafhopper-like insects only as insect observations; do not identify vectors from crop symptom images.",
+          "Collect leaf tissue and any suspected vectors separately for specialist testing."
+        ],
+        "laboratory_methods": [
+          "Use pathogen-specific molecular/serological assays for Spiroplasma, phytoplasma and candidate viruses; test each agent separately.",
+          "Confirm vector species by entomological methods; do not assume Dalbulus maidis is present.",
+          "Use appropriate phytoplasma sequencing/typing and validated controls."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Treat as a differential complex; refer suspected cases for multi-agent pathogen testing and independent vector identification.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "cornstunt_okstate",
+            "cornstunt_psu"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cornstunt_ucipm",
+          "title": "Corn Stunt",
+          "publisher": "UC Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/corn-stunt/",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Spiroplasma kunkelii symptoms and Dalbulus maidis vector; Americas context."
+        },
+        {
+          "source_id": "cornstunt_okstate",
+          "title": "Integrated Management of Corn Stunt",
+          "publisher": "Oklahoma State University Extension",
+          "url": "https://extension.okstate.edu/fact-sheets/integrated-management-of-corn-stunt",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "2026 description of multi-agent corn stunt complex including spiroplasma, phytoplasma and viruses; Americas context."
+        },
+        {
+          "source_id": "cornstunt_psu",
+          "title": "Not Every Spot Is the Same: Identifying Corn Leaf Diseases",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/not-every-spot-is-the-same-identifying-corn-leaf-diseases",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Corn stunt symptom complex and pathogen/vector differential."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked watchlist; Nigerian occurrence not established.",
+          "Corn stunt taxonomy is a complex; individual causal agents and vectors must be confirmed.",
+          "Do not label Spiroplasma infection or vector presence from images alone."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_seedling_damping_off",
+      "canonical_name": {
+        "common_name": "Maize seed rot and seedling damping-off complex",
+        "scientific_name": "Pythium spp., Fusarium spp., Rhizoctonia spp., Penicillium spp. and other seed/soil-associated organisms; causal agent is case-dependent",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "complex",
+        "pathogen_name": "Pythium spp., Fusarium spp., Rhizoctonia spp., Penicillium spp. and other seed/soil-associated organisms; causal agent is case-dependent",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "seed",
+        "radicle",
+        "coleoptile",
+        "mesocotyl",
+        "roots",
+        "stem_base",
+        "seedling"
+      ],
+      "growth_stages": [
+        "sowing",
+        "germination",
+        "emergence",
+        "early seedling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "pre_emergence_seed_rot",
+          "description": "Seeds may decay before emergence; affected seed tissue may be water-soaked, white/pink or bluish depending on causal organism. Colour alone is not diagnostic.",
+          "organ": "seed",
+          "specificity": "supportive",
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        },
+        {
+          "symptom_id": "post_emergence_damping_off",
+          "description": "Seedlings may collapse or die soon after emergence, often with brown, soft stem tissue near the soil line and root decay.",
+          "organ": "stem_base",
+          "specificity": "supportive",
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        },
+        {
+          "symptom_id": "seedling_stunting_yellowing",
+          "description": "Surviving seedlings may be uneven, stunted, yellow or wilted; these symptoms overlap with nutrient, temperature, moisture and insect injury.",
+          "organ": "whole_seedling",
+          "specificity": "non_specific",
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Cold/wet soil, waterlogging or compaction",
+          "condition_type": "environmental_stress",
+          "distinguishing_evidence": [
+            "Poor emergence and seedling death may occur without a pathogen; assess soil temperature, drainage, compaction and planting depth."
+          ],
+          "tests": [
+            "Dig seeds and seedlings; assess soil moisture/temperature and compare field pattern."
+          ],
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        },
+        {
+          "condition": "Wireworm or other soil insect injury",
+          "condition_type": "physical_damage",
+          "distinguishing_evidence": [
+            "Chewed seed, hollowed seedlings or discrete feeding injury supports insect damage."
+          ],
+          "tests": [
+            "Inspect seed and mesocotyl for feeding injury; identify larvae where present."
+          ],
+          "source_ids": [
+            "seed_bayer"
+          ]
+        },
+        {
+          "condition": "Fertilizer/salt or herbicide injury",
+          "condition_type": "chemical_injury",
+          "distinguishing_evidence": [
+            "Injury may follow fertilizer bands, application patterns or spray overlaps."
+          ],
+          "tests": [
+            "Review input placement and spray records; compare affected and unaffected rows."
+          ],
+          "source_ids": [
+            "seed_bayer"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Seed and seedling disease is a complex involving several soil- and seed-associated organisms. UC IPM identifies Pythium, Fusarium and Penicillium among causes; other technical references include Rhizoctonia. Cool/wet soils, poor drainage, compaction, seed quality, planting depth and mechanical injury can predispose seedlings or mimic disease.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Nigerian field-level causal species and incidence were not established by sources reviewed. The complex is a diagnostic framework, not a claim that every listed organism is present in a particular Nigerian field.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Map emergence gaps and affected rows; photograph whole seedlings and seedbed context.",
+          "Carefully excavate intact symptomatic seedlings with roots, seed remnants and surrounding soil; do not pull and sever roots.",
+          "Record seed lot, treatment, planting depth, soil moisture/temperature, rainfall, fertilizer placement, herbicide use and insect damage."
+        ],
+        "laboratory_methods": [
+          "Submit intact seedlings, seeds and soil to a plant diagnostic laboratory; isolate organisms from active lesion margins and compare healthy controls.",
+          "Use microscopy, culture and validated molecular assays to identify Pythium/oomycetes, Fusarium, Rhizoctonia and Penicillium as appropriate.",
+          "Distinguish pathogenic recovery from incidental colonization of already-dead seed tissue; use pathogenicity evidence when necessary."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Assess emergence and excavate symptomatic seedlings early, before secondary organisms overrun dead tissue.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use quality seed, suitable planting depth, well-prepared seedbed and locally appropriate drainage/moisture management; avoid applying seed treatments without locally approved label and evidence.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "seed_ucipm",
+            "seed_bayer"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "seed_ucipm",
+          "title": "Seed Rot and Damping-Off",
+          "publisher": "UC Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/seed-rot-and-damping-off/",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Pythium, Fusarium, Penicillium, seed rot and damping-off symptoms and predisposing conditions."
+        },
+        {
+          "source_id": "seed_bayer",
+          "title": "Corn Seedling Disease Identification and Management",
+          "publisher": "Bayer Crop Science US",
+          "url": "https://www.cropscience.bayer.us/articles/bayer/seedling-diseases-corn",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Pythium, Fusarium, Rhizoctonia and Penicillium seedling disease complex; abiotic and insect mimics."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked complex; local species and relative importance require Nigerian lab surveys.",
+          "Visual colour cannot identify causal genus or species.",
+          "Abiotic and insect causes are common mimics; sample early and intact.",
+          "No chemical recommendation; verify current Nigerian registration and label before any future seed-treatment advice."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_root_knot_nematode",
+      "canonical_name": {
+        "common_name": "Root-knot nematode damage in maize",
+        "scientific_name": "Meloidogyne spp.; species identity not established",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "nematode",
+        "pathogen_name": "Meloidogyne spp.; species identity not established",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "roots",
+        "root_tips",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "reproductive growth"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "root_galls",
+          "description": "Irregular swellings or galls may occur on roots; gall appearance varies by nematode species and host and is not enough for species identification.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "source_ids": [
+            "rk_bayer"
+          ]
+        },
+        {
+          "symptom_id": "patchy_stunting",
+          "description": "Infested plants may be stunted in irregular patches, with chlorosis, uneven growth or reduced ear development; above-ground symptoms are non-specific.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "rk_bayer"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Root lesion nematodes (Pratylenchus spp.)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Lesion nematodes cause necrotic root lesions rather than typical Meloidogyne galls; mixed infestations can occur."
+          ],
+          "tests": [
+            "Extract nematodes from soil and roots; identify morphologically and/or molecularly."
+          ],
+          "source_ids": [
+            "rk_bayer",
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "condition": "Nitrogen or other nutrient deficiency",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Nutrient deficiency can cause chlorosis and stunting without root galls."
+          ],
+          "tests": [
+            "Soil and tissue analysis plus nematode extraction."
+          ],
+          "source_ids": [
+            "rk_bayer"
+          ]
+        },
+        {
+          "condition": "Root rot or waterlogging",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Root decay and hypoxia can cause poor root systems and patchy stunting."
+          ],
+          "tests": [
+            "Root pathogen testing, soil moisture and nematode extraction."
+          ],
+          "source_ids": [
+            "rk_bayer"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Root-knot nematodes in maize are associated with Meloidogyne species in technical guidance. Root galls and patchy stunting are suggestive but do not identify nematode species. Reliable diagnosis requires root and soil sampling and nematode extraction.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Nigerian maize-specific Meloidogyne species and distribution were not established by sources reviewed. Do not infer local species occurrence from reports of other nematode genera or other crops.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Excavate entire root systems from symptomatic and nearby healthy plants; gently wash roots and photograph galls with scale.",
+          "Collect paired soil and root samples from the active root zone using a documented sampling design; avoid drying or overheating samples.",
+          "Record patch distribution, crop history, soil texture, cultivar and previous nematode diagnoses."
+        ],
+        "laboratory_methods": [
+          "Extract nematodes from soil and roots using validated methods; quantify population density with sample volume/mass recorded.",
+          "Identify Meloidogyne to species using morphology and validated molecular assays; distinguish from Pratylenchus and other genera.",
+          "Report assay method, life stage, population density and uncertainty; root galls alone do not confirm species."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Use paired soil/root sampling and laboratory extraction where patchy stunting or root galls are observed; do not diagnose from canopy images.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "rk_bayer"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use crop rotation and resistant/tolerant cultivars only where nematode species and host response are locally established.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "rk_bayer"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "rk_bayer",
+          "title": "Parasitic Nematodes in Corn",
+          "publisher": "Bayer Crop Science US",
+          "url": "https://www.cropscience.bayer.us/articles/bayer/parasitic-nematodes-corn",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Root-knot galls, patchy symptoms, above-ground symptom ambiguity and soil/root sampling requirement."
+        },
+        {
+          "source_id": "rk_springer",
+          "title": "Cereal production in Africa: the threat of current plant pathogens in changing climate—a review",
+          "publisher": "Discover Agriculture",
+          "url": "https://link.springer.com/article/10.1007/s44279-024-00040-3",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Review mentions Pratylenchus spp. and maize in Nigeria; does not establish Meloidogyne species distribution."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked record; Nigerian maize Meloidogyne species occurrence not established.",
+          "Root galls do not identify nematode species or prove that nematodes caused all above-ground symptoms.",
+          "No Nigeria-validated economic threshold or chemical recommendation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_root_lesion_nematode",
+      "canonical_name": {
+        "common_name": "Root lesion nematode damage in maize",
+        "scientific_name": "Pratylenchus spp.; species identity not established",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "nematode",
+        "pathogen_name": "Pratylenchus spp.; species identity not established",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "roots",
+        "root_tips",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative growth",
+        "reproductive growth"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "root_necrotic_lesions",
+          "description": "Roots may show reddish-brown to dark necrotic lesions, initially discrete and later coalescing; lesions are not unique to nematodes.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "symptom_id": "reduced_fine_roots",
+          "description": "Root systems may be stunted with reduced fine-root development and branching; root damage can resemble fungal root rot or compaction.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "symptom_id": "patchy_chlorosis_stunting",
+          "description": "Above-ground growth may be uneven, stunted and chlorotic, particularly under stress; plants may show no obvious symptoms at low nematode density.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium/Pythium root rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fungal/oomycete root rots can cause necrosis and reduced roots; nematodes may coexist."
+          ],
+          "tests": [
+            "Nematode extraction plus fungal/oomycete diagnostics from root lesion margins."
+          ],
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "condition": "Drought, compaction or nutrient deficiency",
+          "condition_type": "environmental_stress",
+          "distinguishing_evidence": [
+            "Patchy stunting and poor root growth can arise from soil constraints without nematodes."
+          ],
+          "tests": [
+            "Soil physical/chemical tests, root inspection and nematode extraction."
+          ],
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Pratylenchus species are migratory endoparasitic root lesion nematodes. NC State Extension describes necrotic root lesions, reduced fine roots and above-ground symptoms that resemble nutrient deficiency or drought. A 2024 review reports Pratylenchus spp. associated with maize losses in Nigeria, but the primary Nigerian studies, species, locations and current distribution require verification.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "A published 2024 review reports Pratylenchus spp. in association with Nigerian maize; this is secondary evidence and does not establish current national prevalence or species-level distribution. Verify underlying Nigerian primary studies before operational claims.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Excavate and preserve complete root systems from symptomatic and comparator plants; wash gently and photograph lesions with scale.",
+          "Collect soil and roots from the active root zone; label plant and soil samples as paired units.",
+          "Record patch pattern, crop history, soil moisture, compaction, nutrient status and root-rot symptoms."
+        ],
+        "laboratory_methods": [
+          "Extract nematodes from roots and soil using validated procedures; quantify and identify to genus/species where possible.",
+          "Use morphology and validated molecular markers for species-level identification; consider mixed Pratylenchus populations.",
+          "Test for co-occurring root pathogens; do not attribute all necrosis to nematodes based on lesions alone."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Use soil and root sampling with laboratory nematode extraction when root lesions and patchy stunting are observed.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Rotation and cultivar choices require locally identified nematode species, host-range information and Nigerian field validation.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "lesion_ncstate"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "lesion_ncstate",
+          "title": "Lesion Nematode in Corn",
+          "publisher": "NC State Extension",
+          "url": "https://content.ces.ncsu.edu/lesion-nematode-in-corn",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Root lesion symptoms, above-ground mimics, sampling and diagnosis."
+        },
+        {
+          "source_id": "lesion_springer",
+          "title": "Cereal production in Africa: the threat of current plant pathogens in changing climate—a review",
+          "publisher": "Discover Agriculture",
+          "url": "https://link.springer.com/article/10.1007/s44279-024-00040-3",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Review reports Pratylenchus spp. associated with maize yield loss in Nigeria; underlying primary field evidence should be independently checked."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked record; Nigerian evidence currently relies on a secondary review whose primary citations require verification.",
+          "Root lesions are non-specific and can reflect mixed infections or abiotic injury.",
+          "No Nigerian species distribution, threshold or yield-loss function independently verified."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_abiotic_lookalikes",
+      "canonical_name": {
+        "common_name": "Abiotic and nutritional disorders that mimic maize disease",
+        "scientific_name": null,
+        "scientific_name_status": "not_applicable",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "unknown",
+        "pathogen_name": null,
+        "pathogen_name_status": "not_established"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Symptom appearance is not proof of pathogen identity, species, or causal status."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_margin",
+        "leaf_tip",
+        "roots",
+        "stem",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "germination",
+        "seedling",
+        "vegetative growth",
+        "tasselling",
+        "silking",
+        "grain filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "nitrogen_deficiency_v_pattern",
+          "description": "Nitrogen deficiency commonly begins on older lower leaves as yellowing in a V-shaped pattern from the leaf tip along the midrib; confirm with soil/tissue testing.",
+          "organ": "older_leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "abiotic_naerls",
+            "abiotic_manitoba",
+            "abiotic_ndsu"
+          ]
+        },
+        {
+          "symptom_id": "phosphorus_purpling",
+          "description": "Phosphorus stress may produce purpling or reddening, especially in young plants; cold, wet, compacted or root-restricted soil can cause similar temporary symptoms without low soil phosphorus.",
+          "organ": "leaf_blade",
+          "specificity": "non_specific",
+          "source_ids": [
+            "abiotic_naerls",
+            "abiotic_manitoba"
+          ]
+        },
+        {
+          "symptom_id": "potassium_margin_scorch",
+          "description": "Potassium deficiency may cause yellowing and necrosis along margins of older leaves, progressing upward; drought and root injury can alter nutrient uptake.",
+          "organ": "older_leaf_margin",
+          "specificity": "supportive",
+          "source_ids": [
+            "abiotic_naerls",
+            "abiotic_manitoba"
+          ]
+        },
+        {
+          "symptom_id": "magnesium_interveinal_chlorosis",
+          "description": "Magnesium deficiency may produce interveinal chlorosis on older leaves while veins remain greener; other nutrient and root disorders can overlap.",
+          "organ": "older_leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "abiotic_naerls"
+          ]
+        },
+        {
+          "symptom_id": "drought_leaf_rolling_wilt",
+          "description": "Water deficit may cause leaf rolling, loss of turgor, delayed growth and premature senescence; symptoms vary with timing and soil conditions.",
+          "organ": "whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "abiotic_manitoba"
+          ]
+        },
+        {
+          "symptom_id": "waterlogging_chlorosis_stunting",
+          "description": "Waterlogging and poor drainage can cause chlorosis, stunting, root hypoxia and secondary root disease; field topography and soil saturation are important context.",
+          "organ": "roots_and_whole_plant",
+          "specificity": "non_specific",
+          "source_ids": [
+            "abiotic_manitoba",
+            "abiotic_ndsu"
+          ]
+        },
+        {
+          "symptom_id": "herbicide_or_spray_injury",
+          "description": "Herbicide or spray injury may cause chlorosis, bleaching, twisting, striping, necrosis or growth distortion depending on active ingredient, timing and exposure; no single symptom pattern is diagnostic.",
+          "organ": "leaf_and_growing_point",
+          "specificity": "non_specific",
+          "source_ids": [
+            "abiotic_sdsu"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fungal, bacterial or viral disease",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Pathogen signs, lesion progression, spatial spread and laboratory detection may distinguish infection; abiotic patterns often align with soil zones or application overlaps."
+          ],
+          "tests": [
+            "Submit symptomatic tissue for pathogen diagnostics; compare soil/tissue tests and application records."
+          ],
+          "source_ids": [
+            "abiotic_ndsu",
+            "abiotic_sdsu"
+          ]
+        },
+        {
+          "condition": "Nematode or insect root injury",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Root galls, necrotic lesions, feeding scars or larvae may indicate biotic root injury rather than nutrient shortage."
+          ],
+          "tests": [
+            "Excavate roots and submit paired soil/root samples for nematode and insect identification."
+          ],
+          "source_ids": [
+            "abiotic_sdsu"
+          ]
+        },
+        {
+          "condition": "Soil pH, salinity, compaction or nutrient imbalance",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Symptoms may follow soil zones and nutrient mobility; visual symptoms alone cannot diagnose the limiting factor."
+          ],
+          "tests": [
+            "Representative soil and plant tissue tests from affected and healthy zones; assess pH, EC, nutrients and compaction."
+          ],
+          "source_ids": [
+            "abiotic_naerls",
+            "abiotic_ndsu"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "This is a non-infectious differential reference, not a pathogen record. Nutrient mobility, soil pH, moisture, compaction, salinity, temperature and chemical exposure can produce overlapping maize symptoms. Nigerian NAERLS material documents common visual descriptions for N, P, K and Mg deficiency, but symptoms must be confirmed analytically before fertilizer prescriptions.",
+        "transmission": [
+          "Transmission route and reservoir must be established for the specific causal agent; do not infer vector, seed or soil transmission from symptoms alone."
+        ],
+        "environmental_conditions": "No Nigeria-calibrated weather threshold, risk model or action threshold is included.",
+        "nigeria_evidence": "Nigeria-facing NAERLS material supports the use of local nutrient symptom references. It does not justify diagnosing nutrient deficiency from photographs or prescribing fertilizer rates without soil/tissue tests and field context.",
+        "risk_factors": [
+          "Host susceptibility and causal agent presence; local risk factors require Nigerian field evidence."
+        ],
+        "unknowns": [
+          "Current Nigerian state-level occurrence and prevalence unless explicitly supported by cited Nigerian evidence.",
+          "Local pathogen/virus/nematode species or strain composition.",
+          "Nigeria-validated severity scale, yield-loss function and intervention threshold.",
+          "Expert-labelled Nigerian field dataset and diagnostic performance."
+        ],
+        "uncertainty": [
+          "Symptoms overlap with other pathogens, pests, nutrient disorders and environmental injury.",
+          "Non-Nigerian extension guidance is not proof of Nigerian occurrence.",
+          "Selected photographs cannot establish field incidence or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Phone images may support triage but cannot establish causal organism identity or confirm infection.",
+          "Inspect whole plants, roots and field pattern; request laboratory confirmation when differential diagnoses overlap.",
+          "Do not infer field prevalence, severity, yield loss or pathogen identity from selected photographs."
+        ],
+        "field_methods": [
+          "Capture whole-plant pattern and affected/unaffected comparison; photograph older and younger leaves separately, both surfaces, roots and growing point.",
+          "Map symptom distribution against slope, soil type, drainage, fertilizer bands, spray swaths, field edges and irrigation patterns.",
+          "Record planting date, crop stage, seed lot, fertilizer product/rate/timing, pesticide/herbicide products and weather history.",
+          "Collect paired soil and plant tissue samples from affected and healthy areas using laboratory-recommended sampling protocols."
+        ],
+        "laboratory_methods": [
+          "Test soil pH, electrical conductivity, organic matter and relevant macro/micronutrients; test plant tissue for nutrient status using calibrated regional interpretation.",
+          "Assess root health and soil physical condition; request nematode/pathogen/insect diagnostics when root injury or lesions are present.",
+          "Do not convert image-based colour patterns into fertilizer rates; laboratory results and agronomic context are required."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "monitoring",
+          "recommendation": "Use field-pattern mapping and paired soil/tissue sampling before diagnosing a nutrient disorder or recommending fertilizer.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "abiotic_naerls",
+            "abiotic_ndsu"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Correct confirmed soil, drainage, compaction or application problems using locally calibrated agronomic recommendations; do not treat symptom colour alone.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "abiotic_manitoba",
+            "abiotic_sdsu"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "abiotic_naerls",
+          "title": "Symptoms of Nutrient Deficiency - SAMMAZ 63",
+          "publisher": "NAERLS National Farmers' Helpline",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview&lang=en&sid=416980",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigeria-facing maize nutrient symptom reference for N, P, K and Mg."
+        },
+        {
+          "source_id": "abiotic_manitoba",
+          "title": "Corn Trouble Shooting",
+          "publisher": "Manitoba Agriculture",
+          "url": "https://gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-trouble-shooting.html",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "N, P and K deficiency patterns and confounding environmental conditions."
+        },
+        {
+          "source_id": "abiotic_ndsu",
+          "title": "Soil Fertility Recommendations for Corn",
+          "publisher": "North Dakota State University Extension",
+          "url": "https://www.ndsu.edu/agriculture/extension/publications/soil-fertility-recommendations-corn",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nutrient symptoms are not diagnostic alone; soil and tissue testing needed."
+        },
+        {
+          "source_id": "abiotic_sdsu",
+          "title": "Monitoring Corn Nutrient Deficiencies: The Traditional and Precision Ag Approach",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/monitoring-corn-nutrient-deficiencies-traditional-and-precision-ag-approach",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Mobile versus immobile nutrient symptom location; herbicide, compaction, root injury mimics."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Draft source-checked differential record; Nigerian agronomist/soil scientist review required.",
+          "Not an infectious disease and must not be scored as a pathogen-positive class.",
+          "Visual symptoms are non-specific; fertilizer recommendations require soil/tissue testing and local calibration.",
+          "Herbicide injury diagnosis requires product, rate, timing and exposure records.",
+          "No image-only nutrient diagnosis or fertilizer-rate prescription permitted."
+        ]
+      }
     }
   ]
 }
