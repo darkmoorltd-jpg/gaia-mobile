@@ -519,7 +519,7 @@
     },
     {
       "schema_version": "1.0",
-      "disease_id": "cassava_anthracnose",
+      "disease_id": "cassava_anthracnose_disease",
       "canonical_name": {
         "common_name": "Cassava anthracnose disease",
         "scientific_name": "Colletotrichum gloeosporioides f. sp. manihotis (historical name used in the cassava literature)",
