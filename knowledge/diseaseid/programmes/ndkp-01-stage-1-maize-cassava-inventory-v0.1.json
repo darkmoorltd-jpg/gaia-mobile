@@ -508,49 +508,55 @@
       "name": "Bacterial leaf streak",
       "pathogen": "Xanthomonas vasicola pv. vasculorum",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "nigeria_status": "Nigeria-specific occurrence not established by sources reviewed",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "Narrow translucent or water-soaked streaks between veins, sometimes visible with backlighting.",
-        "Differentiate from fungal leaf spots and abiotic streaking; bacterial testing required."
+        "Narrow interveinal streaks, sometimes wavy margins and translucent halos.",
+        "Distinguish from gray leaf spot and abiotic streaking; laboratory bacterial identification required."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "bls_umn",
+        "bls_apsnet",
+        "bls_bayer"
       ]
     },
     {
       "disease_id": "maize_bacterial_stalk_rot",
       "crop": "maize",
       "name": "Bacterial stalk rot",
-      "pathogen": "Pectobacterium carotovorum and related soft-rot bacteria",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific causal agent and occurrence require source review",
+      "pathogen": "Pectobacterium/Dickeya-associated soft rot complex; historical Erwinia chrysanthemi pv. zeae",
+      "pathogen_status": "complex; modern causal taxonomy requires isolate-level confirmation",
+      "nigeria_status": "NAERLS 2020 reports a broad bacterial stalk-rot category; no named causal organism confirmed in that survey",
       "priority": "medium",
       "diagnostic_focus": [
-        "Soft, water-soaked stalk tissue, collapse and possible unpleasant odour.",
-        "Inspect internal stalk tissue; laboratory isolation/identification needed."
+        "Wet, slimy, macerated whorl/stalk tissue and pungent odour are suggestive.",
+        "Confirm bacterial cause and identify isolate; do not infer species from odour or slime."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "bstalk_africa",
+        "bstalk_naerls",
+        "bstalk_apsnet"
       ]
     },
     {
       "disease_id": "maize_maize_lethal_necrosis",
       "crop": "maize",
       "name": "Maize lethal necrosis complex",
-      "pathogen": "Maize chlorotic mottle virus plus a compatible potyvirus, commonly Sugarcane mosaic virus",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific confirmation not established in this inventory; high-consequence surveillance item",
+      "pathogen": "MCMV plus a compatible maize-infecting potyvirus",
+      "pathogen_status": "complex; co-infection required",
+      "nigeria_status": "Not established in Nigeria by sources reviewed; African reports from other countries do not establish Nigerian presence",
       "priority": "watchlist_high_consequence",
       "diagnostic_focus": [
-        "Severe chlorosis, mottling, necrosis and plant decline may occur.",
-        "Cannot identify the virus combination from symptoms; validated multiplex molecular testing required."
+        "Chlorotic mottling may progress to severe necrosis and poor ear fill.",
+        "MLN requires confirmation of MCMV plus a compatible second virus in the same plant."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "mln_cimmyt",
+        "mln_eppo",
+        "mln_review"
       ]
     },
     {
@@ -558,67 +564,72 @@
       "crop": "maize",
       "name": "Maize dwarf mosaic",
       "pathogen": "Maize dwarf mosaic virus",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "pathogen_status": "provisional",
+      "nigeria_status": "Nigerian MDMV occurrence not established; historical maize mottle/chlorotic stunt virus reports must not be conflated with MDMV",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "Mosaic, chlorotic striping and stunting may occur.",
-        "Differentiate from maize streak and nutrient disorders; molecular confirmation required."
+        "Vein-associated chlorotic streaks/mosaic, stunting and excess tillering.",
+        "Virus-specific assays required; visual symptoms cannot identify virus."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "mdm_ucipm",
+        "mdm_apsnet"
       ]
     },
     {
       "disease_id": "maize_corn_stunt",
       "crop": "maize",
       "name": "Corn stunt",
-      "pathogen": "Spiroplasma kunkelii",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "pathogen": "Spiroplasma kunkelii, maize bushy stunt phytoplasma and selected maize viruses; complex composition varies",
+      "pathogen_status": "complex; individual agent confirmation required",
+      "nigeria_status": "Named corn-stunt agents and vectors not established in Nigeria by sources reviewed",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "Stunting, leaf reddening or yellowing and abnormal ear development may occur.",
-        "Symptoms overlap with other systemic disorders; molecular confirmation required."
+        "Shortened internodes, stunting, chlorosis/reddening and poorly developed ears.",
+        "Multi-agent laboratory panel and independent vector identification required."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "cornstunt_ucipm",
+        "cornstunt_okstate",
+        "cornstunt_psu"
       ]
     },
     {
       "disease_id": "maize_seedling_damping_off",
       "crop": "maize",
       "name": "Seed rot and seedling damping-off complex",
-      "pathogen": "Pythium, Fusarium and Rhizoctonia species",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific causal agents and prevalence require source review",
+      "pathogen": "Pythium spp., Fusarium spp., Rhizoctonia spp., Penicillium spp. and other seed/soil organisms",
+      "pathogen_status": "complex; case-dependent",
+      "nigeria_status": "Nigerian causal species and incidence not established by sources reviewed",
       "priority": "high",
       "diagnostic_focus": [
-        "Poor emergence, seed decay, pre- or post-emergence seedling death and root/collar lesions.",
-        "Inspect seed, roots and collar; isolate/assay pathogen rather than infer from stand gaps."
+        "Pre-emergence seed rot or post-emergence collapse with soft stem base/root decay.",
+        "Abiotic, insect and chemical injury must be excluded; sample intact seedlings early."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "seed_ucipm",
+        "seed_bayer"
       ]
     },
     {
       "disease_id": "maize_root_knot_nematode",
       "crop": "maize",
       "name": "Root-knot nematode damage",
-      "pathogen": "Meloidogyne species",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific maize species and distribution require source review",
+      "pathogen": "Meloidogyne spp.",
+      "pathogen_status": "provisional; species not established",
+      "nigeria_status": "Nigerian maize species/distribution not established by sources reviewed",
       "priority": "medium",
       "diagnostic_focus": [
-        "Root galls, stunting and patchy poor growth.",
-        "Wash roots and examine galls; extract and identify nematodes to species where needed."
+        "Root galls and patchy stunting.",
+        "Soil and root extraction with species-level identification where possible."
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "rk_bayer",
+        "rk_springer"
       ]
     },
     {
@@ -657,6 +668,44 @@
         "nigeria_maize_foliar_disease_resistance_2018",
         "apsnet_maize_diseases_2017",
         "ncstate_maize_leaf_spot_key_2024"
+      ]
+    },
+    {
+      "disease_id": "maize_root_lesion_nematode",
+      "crop": "maize",
+      "name": "Root lesion nematode damage",
+      "pathogen": "Pratylenchus spp.",
+      "pathogen_status": "provisional; species not established",
+      "nigeria_status": "A 2024 review reports Pratylenchus spp. associated with Nigerian maize; primary studies and current distribution require verification",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "Necrotic root lesions and reduced fine roots.",
+        "Paired soil/root extraction and species-level identification; assess mixed root pathogens."
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "lesion_ncstate",
+        "lesion_springer"
+      ]
+    },
+    {
+      "disease_id": "maize_abiotic_lookalikes",
+      "crop": "maize",
+      "name": "Abiotic and nutritional disorders that mimic maize disease",
+      "pathogen": null,
+      "pathogen_status": "not_applicable; non-infectious differential reference",
+      "nigeria_status": "Nigeria-facing NAERLS nutrient symptom reference available; diagnosis requires soil/tissue tests",
+      "priority": "high",
+      "diagnostic_focus": [
+        "N, P, K and Mg deficiency patterns; drought, waterlogging, compaction and chemical injury.",
+        "Never classify as pathogen-positive from visual symptoms alone; require soil/tissue and field-context evidence."
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "abiotic_naerls",
+        "abiotic_manitoba",
+        "abiotic_ndsu",
+        "abiotic_sdsu"
       ]
     }
   ],
