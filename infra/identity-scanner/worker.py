@@ -66,7 +66,7 @@ def scan(job):
     try:
         with tempfile.NamedTemporaryFile(prefix="gaia-id-",delete=True) as f:
             download(job,f.name)
-            result=subprocess.run(["clamdscan","--no-summary",f.name],capture_output=True,text=True,timeout=90)
+            result=subprocess.run(["clamdscan","--fdpass","--no-summary",f.name],capture_output=True,text=True,timeout=90)
             outcome=classify_clamav_result(result.returncode)
             if outcome=="clean": callback(job,outcome,engine,signature); return
             if outcome=="infected": callback(job,outcome,engine,signature,"MALWARE_DETECTED"); return
