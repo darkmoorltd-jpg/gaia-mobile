@@ -93,17 +93,39 @@
   ],
   "candidate_entities": [
     {
-      "candidate_id": "maize_southern_corn_leaf_blight",
-      "name": "Southern corn leaf blight",
-      "pathogen": "Bipolaris maydis",
+      "candidate_id": "maize_lethal_necrosis",
+      "name": "Maize lethal necrosis",
+      "pathogen": "Maize chlorotic mottle virus plus a maize-infecting potyvirus",
+      "pathogen_group": "complex_or_mixed",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "cimmyt_mln_manual_2021"
+      ],
+      "next_action": "Independent expert review, Nigerian field evidence and validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
+      "candidate_id": "maize_diplodia_leaf_streak",
+      "name": "Diplodia leaf streak",
+      "pathogen": "Stenocarpella macrospora (syn. Diplodia macrospora)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
-        "cpn_southern_corn_leaf_blight_2018",
-        "uf_ifas_foliar_diseases_sweet_corn_2026",
-        "ncsu_corn_leaf_spot_key_2025"
+        "anderson_diplodia_leaf_streak_2021"
       ],
-      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "next_action": "Independent expert review, Nigerian field evidence and validation; do not enable autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
+      "candidate_id": "maize_tar_spot",
+      "name": "Tar spot of maize",
+      "pathogen": "Phyllachora maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "aps_tar_spot_diagnostic_2022"
+      ],
+      "next_action": "Independent expert review, Nigerian field evidence and validation; do not enable autonomous diagnosis.",
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
@@ -123,7 +145,7 @@
     {
       "candidate_id": "maize_gray_leaf_spot",
       "name": "Gray leaf spot",
-      "pathogen": "Cercospora zeae-maydis / Cercospora zeina complex",
+      "pathogen": "Cercospora zeae-maydis and Cercospora zeina species complex",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -190,6 +212,20 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
+      "candidate_id": "maize_southern_corn_leaf_blight",
+      "name": "Southern corn leaf blight",
+      "pathogen": "Bipolaris maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "cpn_southern_corn_leaf_blight_2018",
+        "uf_ifas_foliar_diseases_sweet_corn_2026",
+        "ncsu_corn_leaf_spot_key_2025"
+      ],
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
       "candidate_id": "maize_anthracnose_leaf_blight",
       "name": "Anthracnose leaf blight",
       "pathogen": "Colletotrichum graminicola",
@@ -201,6 +237,35 @@
         "uaex_corn_diseases_anthracnose"
       ],
       "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
+      "candidate_id": "maize_common_smut",
+      "name": "Common smut (boil smut)",
+      "pathogen": "Ustilago maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "aps_common_smut_corn",
+        "ncsu_common_smut_corn",
+        "umn_common_smut_corn_2018"
+      ],
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
+      "candidate_id": "maize_downy_mildew_peronosclerospora_complex",
+      "name": "Maize downy mildew (Peronosclerospora-associated)",
+      "pathogen": "Peronosclerospora spp.; maize-infecting species may include P. sorghi, P. philippinensis and other regional taxa",
+      "pathogen_group": "oomycete",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "caps_peronosclerospora_philippinensis_2021",
+        "usda_corn_downy_mildews_recovery_plan_2013",
+        "tnau_sorghum_downy_mildew_maize",
+        "aciar_maize_manual_downy_mildew"
+      ],
+      "next_action": "Independent expert review, Nigerian field evidence and validation; do not enable autonomous diagnosis.",
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
@@ -220,7 +285,7 @@
     {
       "candidate_id": "maize_fusarium_stalk_rot",
       "name": "Fusarium stalk rot",
-      "pathogen": "Fusarium verticillioides and related species",
+      "pathogen": "Fusarium verticillioides and related Fusarium species",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -234,7 +299,7 @@
     {
       "candidate_id": "maize_gibberella_stalk_rot",
       "name": "Gibberella stalk rot",
-      "pathogen": "Fusarium graminearum species complex",
+      "pathogen": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -248,7 +313,7 @@
     {
       "candidate_id": "maize_diplodia_stalk_rot",
       "name": "Diplodia stalk rot",
-      "pathogen": "Stenocarpella maydis",
+      "pathogen": "Stenocarpella maydis (syn. Diplodia maydis)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -260,37 +325,9 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
-      "candidate_id": "maize_diplodia_ear_rot",
-      "name": "Diplodia ear rot",
-      "pathogen": "Stenocarpella maydis",
-      "pathogen_group": "fungal",
-      "curation_status": "record_created_source_checked",
-      "source_ids": [
-        "cpn_overview_ear_rots_2024",
-        "sdsu_corn_diseases_management_2019",
-        "ufifas_corn_ear_rot_2025"
-      ],
-      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
-      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
-    },
-    {
-      "candidate_id": "maize_gibberella_ear_rot",
-      "name": "Gibberella ear rot",
-      "pathogen": "Fusarium graminearum species complex",
-      "pathogen_group": "fungal",
-      "curation_status": "record_created_source_checked",
-      "source_ids": [
-        "manitoba_gibberella_ear_rot",
-        "sdsu_gibberella_fusarium_ear_rots_2022",
-        "psu_corn_ear_rots_mycotoxins_2025"
-      ],
-      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
-      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
-    },
-    {
       "candidate_id": "maize_fusarium_ear_rot",
       "name": "Fusarium ear rot",
-      "pathogen": "Fusarium verticillioides and related species",
+      "pathogen": "Fusarium verticillioides and related Fusarium species",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -302,9 +339,37 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
+      "candidate_id": "maize_gibberella_ear_rot",
+      "name": "Gibberella ear rot (red ear rot)",
+      "pathogen": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
+      "pathogen_group": "fungal",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "manitoba_gibberella_ear_rot",
+        "sdsu_gibberella_fusarium_ear_rots_2022",
+        "psu_corn_ear_rots_mycotoxins_2025"
+      ],
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
+      "candidate_id": "maize_diplodia_ear_rot",
+      "name": "Diplodia ear rot",
+      "pathogen": "Stenocarpella maydis and Stenocarpella macrospora",
+      "pathogen_group": "fungal",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "cpn_overview_ear_rots_2024",
+        "sdsu_corn_diseases_management_2019",
+        "ufifas_corn_ear_rot_2025"
+      ],
+      "next_action": "Independent maize pathologist review, local epidemiological verification and diagnostic protocol review; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
       "candidate_id": "maize_aspergillus_ear_rot",
       "name": "Aspergillus ear rot",
-      "pathogen": "Aspergillus flavus species complex",
+      "pathogen": "Aspergillus flavus species complex (other Aspergillus spp. may also occur)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -318,7 +383,7 @@
     {
       "candidate_id": "maize_rhizoctonia_banded_leaf_sheath_blight",
       "name": "Banded leaf and sheath blight",
-      "pathogen": "Rhizoctonia solani species complex",
+      "pathogen": "Rhizoctonia solani species complex (maize-associated AG1-IA; forma specialis sasakii used in some literature)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -330,23 +395,9 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
-      "candidate_id": "maize_common_smut",
-      "name": "Common smut",
-      "pathogen": "Ustilago maydis",
-      "pathogen_group": "fungal",
-      "curation_status": "record_created_source_checked",
-      "source_ids": [
-        "aps_common_smut_corn",
-        "ncsu_common_smut_corn",
-        "umn_common_smut_corn_2018"
-      ],
-      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
-      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
-    },
-    {
       "candidate_id": "maize_head_smut",
       "name": "Head smut",
-      "pathogen": "Sporisorium reilianum",
+      "pathogen": "Sporisorium reilianum (syn. Sphacelotheca reiliana)",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -358,24 +409,9 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
-      "candidate_id": "maize_maize_downy_mildew",
-      "name": "Maize downy mildew",
-      "pathogen": "Peronosclerospora species",
-      "pathogen_group": "oomycete",
-      "curation_status": "record_created_source_checked",
-      "source_ids": [
-        "caps_peronosclerospora_philippinensis_2021",
-        "usda_corn_downy_mildews_recovery_plan_2013",
-        "tnau_sorghum_downy_mildew_maize",
-        "aciar_maize_manual_downy_mildew"
-      ],
-      "next_action": "Independent oomycete specialist review and Nigerian field surveillance; species-level pathogen identity remains unresolved and autonomous diagnosis is prohibited.",
-      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
-    },
-    {
       "candidate_id": "maize_pythium_seedling_blight",
-      "name": "Pythium seedling blight",
-      "pathogen": "Pythium species",
+      "name": "Pythium seedling blight and damping-off",
+      "pathogen": "Pythium species complex",
       "pathogen_group": "oomycete",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -402,8 +438,8 @@
     },
     {
       "candidate_id": "maize_fusarium_root_rot",
-      "name": "Fusarium root rot",
-      "pathogen": "Fusarium species complex",
+      "name": "Fusarium root rot and crown rot",
+      "pathogen": "Fusarium species complex, including Fusarium verticillioides and Fusarium graminearum species complex",
       "pathogen_group": "fungal",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -417,7 +453,7 @@
     {
       "candidate_id": "maize_bacterial_stalk_rot",
       "name": "Bacterial stalk rot",
-      "pathogen": "Pectobacterium and Dickeya species",
+      "pathogen": "Bacterial soft-rot organisms reported on maize, including Dickeya zeae (historically Erwinia chrysanthemi pv. zeae); species requires confirmation",
       "pathogen_group": "bacterial",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -428,22 +464,9 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
-      "candidate_id": "maize_goss_wilt",
-      "name": "Goss's wilt and blight",
-      "pathogen": "Clavibacter nebraskensis",
-      "pathogen_group": "bacterial",
-      "curation_status": "record_created_source_checked",
-      "source_ids": [
-        "umn_gosss_wilt_2018",
-        "crop_protection_network_gosss_overview"
-      ],
-      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
-      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
-    },
-    {
       "candidate_id": "maize_maize_streak_disease",
       "name": "Maize streak disease",
-      "pathogen": "Maize streak virus",
+      "pathogen": "Maize streak virus (MSV), genus Mastrevirus",
       "pathogen_group": "viral",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -455,9 +478,22 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
+      "candidate_id": "maize_goss_wilt",
+      "name": "Goss's bacterial wilt and leaf blight",
+      "pathogen": "Clavibacter nebraskensis (historically C. michiganensis subsp. nebraskensis)",
+      "pathogen_group": "bacterial",
+      "curation_status": "record_created_source_checked",
+      "source_ids": [
+        "umn_gosss_wilt_2018",
+        "crop_protection_network_gosss_overview"
+      ],
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
+    },
+    {
       "candidate_id": "maize_maize_dwarf_mosaic",
       "name": "Maize dwarf mosaic",
-      "pathogen": "Maize dwarf mosaic virus",
+      "pathogen": "Maize dwarf mosaic virus (MDMV)",
       "pathogen_group": "viral",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -468,22 +504,9 @@
       "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
-      "candidate_id": "maize_maize_lethal_necrosis",
-      "name": "Maize lethal necrosis",
-      "pathogen": "Maize chlorotic mottle virus plus a potyvirus",
-      "pathogen_group": "complex_or_mixed",
-      "curation_status": "candidate_not_a_disease_record",
-      "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
-      ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
-    },
-    {
       "candidate_id": "maize_maize_chlorotic_mottle",
       "name": "Maize chlorotic mottle",
-      "pathogen": "Maize chlorotic mottle virus",
+      "pathogen": "Maize chlorotic mottle virus (MCMV)",
       "pathogen_group": "viral",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -496,7 +519,7 @@
     {
       "candidate_id": "maize_maize_rayado_fino",
       "name": "Maize rayado fino",
-      "pathogen": "Maize rayado fino virus",
+      "pathogen": "Maize rayado fino virus (MRFV)",
       "pathogen_group": "viral",
       "curation_status": "record_created_source_checked",
       "source_ids": [
@@ -508,7 +531,7 @@
     },
     {
       "candidate_id": "maize_corn_stunt",
-      "name": "Corn stunt",
+      "name": "Corn stunt (Spiroplasma-associated)",
       "pathogen": "Spiroplasma kunkelii",
       "pathogen_group": "other",
       "curation_status": "record_created_source_checked",
@@ -745,6 +768,9 @@
     "deduplication_policy": "Group organ-specific manifestations under one disease entity when they share the same causal agent and diagnostic identity; retain separate manifestations as syndromes/presentations unless there is evidence supporting distinct disease entities.",
     "evidence_gate": "Do not promote a candidate to source_checked without claim-level evidence for host association, taxonomy, symptoms, differentials and confirmation methods.",
     "geographic_evidence_policy": "Never infer Nigerian occurrence from global or African presence. Maintain separate global, Africa, Nigeria and state-level evidence states.",
-    "autonomous_diagnosis_policy": "No candidate or draft record becomes diagnosis-enabled by record count or catalogue inclusion. Expert review, field validation, evaluation and explicit governance approval remain mandatory."
+    "autonomous_diagnosis_policy": "No candidate or draft record becomes diagnosis-enabled by record count or catalogue inclusion. Expert review, field validation, evaluation and explicit governance approval remain mandatory.",
+    "pack_register_integrity": "Register candidate IDs are synchronized one-to-one with disease_id values in the current maize DiseaseID pack. Synonyms and legacy identifiers must be retained as aliases, not duplicate candidate entities.",
+    "last_integrity_action": "Synchronized candidate register against the pack; removed two orphaned legacy identifiers and added four previously unregistered pack records.",
+    "diagnosis_policy": "Register presence and source_checked status do not authorize autonomous diagnosis; expert review, field validation and explicit governance approval remain separate gates."
   }
 }
