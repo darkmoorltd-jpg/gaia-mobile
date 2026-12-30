@@ -1991,6 +1991,312 @@
           "Field incidence requires a defined representative sampling design; it must not be inferred from submitted photographs or selected symptomatic plants."
         ]
       }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "cassava_brown_streak_disease",
+      "canonical_name": {
+        "common_name": "Cassava brown streak disease",
+        "scientific_name": "Cassava brown streak virus disease complex",
+        "scientific_name_status": "provisional",
+        "synonyms": [
+          "CBSD"
+        ]
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Cassava brown streak virus (CBSV) and Ugandan cassava brown streak virus (UCBSV), genus Ipomovirus, family Potyviridae",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Cassava",
+          "crop_scientific_name": "Manihot esculenta Crantz",
+          "host_status": "confirmed_host",
+          "variety_notes": "Cultivar response varies by virus species/isolate and environment. Do not recommend a variety as CBSD-resistant for Nigeria without current, locally relevant evidence."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_veins",
+        "petiole",
+        "young_stem",
+        "storage_root"
+      ],
+      "growth_stages": [
+        "vegetative growth",
+        "canopy development",
+        "storage-root development",
+        "harvest"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "vein_associated_leaf_chlorosis",
+          "description": "Yellow chlorosis, feathery patterns or blotches may follow secondary and tertiary leaf veins; patterns can vary with virus, cultivar, plant age and environment. This is a suspicion cue, not virus confirmation.",
+          "organ": "leaf_blade_and_veins",
+          "specificity": "supportive",
+          "source_ids": [
+            "cabi_cbsd_fact_sheet",
+            "cbsd_review_2023",
+            "nigerian_cbsd_response_2021"
+          ]
+        },
+        {
+          "symptom_id": "stem_brown_streaks",
+          "description": "Brown, dark or purplish streak-like lesions may occur on green stems, sometimes progressing to dieback in severe infections. Absence of stem streaks does not exclude CBSD.",
+          "organ": "young_stem",
+          "specificity": "supportive",
+          "source_ids": [
+            "cabi_cbsd_fact_sheet",
+            "cbsd_review_2023"
+          ]
+        },
+        {
+          "symptom_id": "storage_root_corky_necrosis",
+          "description": "Dry, brown, corky necrotic lesions or patches may develop within storage-root parenchyma, sometimes with constrictions or internal discoloration. Root symptoms are economically important but may be unevenly distributed among roots and plants.",
+          "organ": "storage_root",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "cabi_cbsd_fact_sheet",
+            "cbsd_review_2023",
+            "cbsd_diagnostic_review_2021"
+          ]
+        },
+        {
+          "symptom_id": "petiole_or_root_constriction_lesions",
+          "description": "Necrotic lesions may occur on petioles and roots; storage roots may show radial constrictions or internal necrosis. These findings require differentiation from other root rots, physical injury and post-harvest deterioration.",
+          "organ": "petiole_and_storage_root",
+          "specificity": "supportive",
+          "source_ids": [
+            "cbsd_review_2023",
+            "cbsd_diagnostic_review_2021"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Cassava mosaic disease (CMD)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "CMD commonly presents with mosaic, chlorosis and leaf distortion; CBSD may show vein-associated chlorosis but is particularly important for corky root necrosis.",
+            "CMD is caused by begomoviruses (Geminiviridae); CBSD is caused by CBSV/UCBSV ipomoviruses (Potyviridae).",
+            "Visual symptoms overlap and co-infection is possible; foliage alone cannot reliably exclude either disease."
+          ],
+          "tests": [
+            "Use virus-specific molecular tests for CBSV and UCBSV and separate CMD begomovirus assays where indicated."
+          ],
+          "source_ids": [
+            "nigerian_cbsd_response_2021",
+            "cbsd_review_2023"
+          ]
+        },
+        {
+          "condition": "Cassava root rots and other storage-root disorders",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "CBSD may produce dry corky internal necrosis; fungal/bacterial root rots may show different wetness, odor, tissue breakdown or pathogen signs, but appearance overlaps.",
+            "Inspect fresh cross-sections from multiple roots and plants; do not infer CBSD from brown discoloration alone."
+          ],
+          "tests": [
+            "Laboratory testing for CBSV/UCBSV; separate pathogen isolation or molecular tests for suspected fungal/bacterial root-rot agents."
+          ],
+          "source_ids": [
+            "cabi_cbsd_fact_sheet",
+            "cbsd_diagnostic_review_2021"
+          ]
+        },
+        {
+          "condition": "Nutrient disorder, drought or natural leaf senescence",
+          "condition_type": "mixed_cause",
+          "distinguishing_evidence": [
+            "Chlorosis can be caused by abiotic stress or senescence; assess pattern across leaf ages, field distribution, soil/water context and presence of stem/root signs.",
+            "Abiotic stress does not establish viral infection; molecular testing is needed when CBSD is suspected."
+          ],
+          "tests": [
+            "Field history and soil/water assessment; CBSV/UCBSV-specific molecular testing if surveillance criteria are met."
+          ],
+          "source_ids": [
+            "cbsd_review_2023",
+            "cbsd_diagnostic_review_2021"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "disease_agent": "CBSD is caused by two recognised virus species: cassava brown streak virus (CBSV) and Ugandan cassava brown streak virus (UCBSV). They are positive-sense single-stranded RNA viruses in genus Ipomovirus, family Potyviridae. Do not infer which virus, mixed infection, strain or sequence variant from symptoms or images.",
+        "transmission": [
+          "Infected cassava stem cuttings can move the viruses over long distances and establish infection in new fields.",
+          "Bemisia tabaci whiteflies transmit CBSV/UCBSV between plants; vector presence alone is not proof of virus infection.",
+          "Symptom expression may be incomplete or delayed; apparently healthy plants or planting material cannot be assumed virus-free solely by visual inspection."
+        ],
+        "nigeria_evidence": "The Stage 1 Nigeria status remains surveillance_watchlist_only. A 2021 study evaluating 1,980 Nigerian cassava seedlings from 106 families explicitly described CBSD as not reported in West Africa at that time and evaluated Nigerian germplasm for preparedness in case of incursion; this is not evidence of Nigerian infection. Regional expansion, including confirmed occurrence in eastern Democratic Republic of Congo, increases the rationale for surveillance but does not establish Nigerian presence or endemicity. No confirmed Nigerian CBSV/UCBSV detection is asserted by this record.",
+        "risk_factors": [
+          "Movement of infected stem cuttings from affected areas",
+          "Proximity and connectivity to regions with confirmed CBSD occurrence",
+          "Presence of competent whitefly vectors",
+          "Unverified planting-material supply chains and inadequate virus indexing"
+        ],
+        "uncertainty": [
+          "This record does not claim confirmed occurrence, endemicity, prevalence or an outbreak in Nigeria.",
+          "Regional reports, border proximity, surveillance submissions or symptom lookalikes are not confirmed Nigerian detections.",
+          "Any suspected Nigerian detection requires documented sample provenance, validated CBSV/UCBSV molecular results, controls, sequence/assay review and notification through the appropriate Nigerian plant-health authority.",
+          "No Nigerian state-level risk map, prevalence estimate or locally validated severity threshold is included."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Leaf chlorosis, stem streaks and root necrosis are not individually pathognomonic; CMD, other root rots, nutrient disorders, senescence and physical damage can mimic parts of the presentation.",
+          "Some infected plants may show weak, variable or no obvious above-ground symptoms; visual inspection alone cannot certify planting material as virus-free.",
+          "A phone photograph cannot confirm CBSV or UCBSV, distinguish the two viruses, establish mixed infection, or establish Nigerian occurrence.",
+          "Do not label a Nigerian farm, state or region as CBSD-positive from an image-only model prediction or unverified farmer report."
+        ],
+        "field_methods": [
+          "Treat any Nigerian suspicion as a surveillance alert, not a confirmed case. Preserve the original reporter, date, farm location (with consent), cultivar if known, planting-material source and chain of custody.",
+          "Inspect and document multiple plants using a defined transect or sampling design; record symptomatic and apparently asymptomatic plants separately.",
+          "Capture whole-plant context, older and younger leaves, both leaf surfaces, green stems and representative storage-root cross-sections at harvest; include scale and avoid glare.",
+          "Sample leaves and, where available, symptomatic storage-root tissue according to the receiving reference laboratory's validated protocol. Do not pool samples unless the protocol permits it.",
+          "Maintain separate statuses for suspected visual case, sample collected, laboratory result pending, CBSV detected, UCBSV detected, mixed infection detected, and officially confirmed occurrence.",
+          "Escalate suspected detections to the competent Nigerian plant-health authority and designated reference laboratory; do not move suspect planting material while awaiting official advice."
+        ],
+        "laboratory_methods": [
+          "Use validated virus-specific RT-PCR or RT-qPCR assays capable of detecting CBSV and UCBSV separately; include extraction, positive, negative and inhibition controls.",
+          "Where a validated field assay such as RT-RPA is used, confirm its validation scope, target coverage, sample matrix, limit of detection and local laboratory acceptance before operational deployment.",
+          "Sequence suitable amplicons or genomic regions when species identity, variant assignment or an unexpected detection requires confirmation; compare with curated reference sequences and document accession identifiers.",
+          "For a first suspected Nigerian detection, require independent repeat testing from a separately extracted aliquot or reference laboratory confirmation under an approved incident protocol.",
+          "A negative result applies only to the tested sample and assay conditions; it does not certify an entire farm, planting-material lot or jurisdiction as free from CBSD."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "prevention",
+          "recommendation": "Use traceable, inspected planting stems from sources with appropriate plant-health assurance. Do not transport or distribute planting material from a suspected case pending advice from the competent plant-health authority. Visual inspection alone cannot rule out latent infection.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "cabi_cbsd_fact_sheet",
+            "cbsd_review_2023"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Maintain a surveillance watchlist in Nigerian cassava-growing areas. Record suspected symptoms, sample provenance and laboratory status; prioritise prompt CBSV/UCBSV testing rather than classifying cases from photographs.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "primary_research",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "nigerian_cbsd_response_2021",
+            "cbsd_review_2023"
+          ]
+        },
+        {
+          "category": "resistant_variety",
+          "recommendation": "Do not publish a Nigerian CBSD-resistant variety recommendation from screening alone. Any candidate must be evaluated against relevant CBSV and UCBSV isolates and in appropriate target environments, with current release and seed availability verified.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "primary_research",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "nigerian_cbsd_response_2021",
+            "cbsd_diagnostic_review_2021"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cabi_cbsd_fact_sheet",
+          "title": "Cassava brown streak disease (439)",
+          "publisher": "CABI / Pacific Pests, Pathogens, Weeds & Pesticides",
+          "url": "https://apps.lucidcentral.org/pppw_v13/pdf/web_full/cassava_brown_streak_disease_439.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "CBSD symptoms, distribution and diagnostic surveillance context; does not establish Nigerian endemicity."
+        },
+        {
+          "source_id": "cbsd_review_2023",
+          "title": "Cassava brown streak: A deadly virus on the move",
+          "publisher": "Plant Pathology",
+          "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/ppa.13807",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Regional spread, symptom expression and surveillance threat context; regional risk is not Nigerian confirmation."
+        },
+        {
+          "source_id": "nigerian_cbsd_response_2021",
+          "title": "Cassava Brown Streak Disease Response and Association With Agronomic Traits in Elite Nigerian Cassava Cultivars",
+          "publisher": "Frontiers in Plant Science",
+          "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.720532/full",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": "CC BY",
+          "claim_scope": "Nigerian germplasm response study; explicitly reports CBSD had not been reported in West Africa at publication and assesses preparedness, not Nigerian infection."
+        },
+        {
+          "source_id": "cbsd_diagnostic_review_2021",
+          "title": "Outlook of Cassava Brown Streak Disease Assessment: Perspectives of the Screening Methods of Breeders and Pathologists",
+          "publisher": "Plants / MDPI",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288188/",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Symptom assessment, root and foliar symptom variability, severity scoring used in breeding/pathology contexts; not a Nigerian validated severity protocol."
+        },
+        {
+          "source_id": "cbsd_rtrpa_2024",
+          "title": "Real-time reverse transcription recombinase polymerase amplification (RT-RPA) assay for detection of cassava brown streak viruses",
+          "publisher": "Scientific Reports",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11139904/",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": "CC BY",
+          "claim_scope": "CBSV/UCBSV molecular detection assay development and rationale for West African surveillance; assay deployment requires local validation."
+        },
+        {
+          "source_id": "cbsd_drc_first_report_2019",
+          "title": "First Report of Mixed Infection of Cassava Brown Streak Virus and Ugandan Cassava Brown Streak Virus on Cassava in North-eastern Democratic Republic of Congo",
+          "publisher": "Plant Disease / APS",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-05-18-0836-PDN",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Molecularly confirmed CBSV and UCBSV in Ituri Province, DRC; regional westward-spread context only, not evidence of Nigerian occurrence."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "High-consequence surveillance watchlist dossier only; it is not a confirmed Nigerian case, endemicity claim, prevalence estimate or approved field diagnosis.",
+          "Nigeria's 2021 germplasm study reported CBSD had not been reported in West Africa at that time. This record does not establish whether any later official Nigerian detection has occurred; check current national surveillance before changing status.",
+          "First suspected Nigerian detection requires validated CBSV/UCBSV molecular testing, independent confirmation, documented chain of custody and competent-authority review.",
+          "Symptoms vary and may be absent or masked; image-only AI must not confirm pathogen identity or Nigerian occurrence.",
+          "CBSV and UCBSV must be separately detectable; do not conflate them with CMD begomoviruses.",
+          "No Nigerian-validated severity protocol, state-level risk map or expert-labelled Nigerian image dataset is included.",
+          "No chemical product or pesticide recommendation is made; chemical control is not a substitute for virus-free planting material and surveillance.",
+          "A negative result from one sample does not establish a farm, planting-material lot or jurisdiction as disease-free."
+        ]
+      }
     }
   ]
 }
