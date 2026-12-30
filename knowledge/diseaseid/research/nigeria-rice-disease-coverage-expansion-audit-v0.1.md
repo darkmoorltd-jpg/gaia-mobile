@@ -239,3 +239,74 @@ It does **not** provide a national prevalence estimate, a representative samplin
 4. Retrieve the 2025 Makurdi nematode study full text and extract taxa, soil/root extraction methods, counts and plot design.
 5. Obtain and audit Babatola's 1984 and 1980 nematode papers.
 6. Continue Priority 1B for rice blast, RYMV and bacterial leaf blight original source tables/accessions.
+
+
+## 13. Priority 1D — original-source extraction and methodological correction (30 December 2026)
+
+### 13.1 Ahonsi (1995) false-smut thesis: original PDF located, abstract extracted
+
+The original ABU repository PDF is available at:
+`https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/6b34a017-7a17-453d-b07c-2027b7d82ba3/content`
+
+The extracted title page confirms an MSc Crop Protection thesis submitted to Ahmadu Bello University in May 1995. The searchable PDF text currently available in this review exposes the title page and abstract, not the full experimental tables or methods.
+
+Abstract-level findings:
+- 1992 survey in major rice-producing areas of Edo State; false smut reported in all surveyed areas, with highest prevalence/severity in Ovbiowun-Emai and Uokha (Owan East).
+- Reported mean incidence/severity: 28.5%/13.9% from mid-August to mid-September; 8.9%/3.4% from late September to mid-October.
+- 1993 pathogenicity trial at University of Benin: panicle spray with chlamydospore or conidial suspension caused disease when inoculated at heading; booting and milk-grain inoculations did not.
+- 1993 and 1994 field trials at Ovbiowun-Emai investigated sowing date, plant density, varietal response and fungicide sprays.
+- Seven varieties were screened at two sites; abstract names ITA 316, Ex-China and IRAT 170 as most resistant.
+- Abstract reports early-rain sowing (early April–early May) was virtually free of false smut, while mid-season sowing (mid-May–early June) had the highest incidence/severity.
+
+**Not extracted / must not be invented:** number of farms, number of fields/plants/panicles, site-by-site denominators, sampling route, disease scoring scale, isolate count, culture/microscopy details, inoculum concentration, control treatment details, replicate counts, ANOVA tables and raw variety-by-site results. The abstract's percentage values cannot be treated as a nationally representative estimate. Older fungicide results are historical experiments, not current Nigerian registration or product advice.
+
+### 13.2 Babatola (1980) root-knot nematode paper: bibliographic abstract audited
+
+The FAO AGRIS record identifies the original paper as *Nematropica* 10(1), April 1980, pp. 5–9. Its abstract states:
+- *Meloidogyne incognita* was found in all surveyed upland rice-growing areas of Southern Nigeria.
+- Forty-four rice cultivars were screened in glasshouse and field conditions.
+- Glasshouse temperature range was 15–35°C.
+- Response classes ranged from very susceptible to resistant based on the proportion of the root system galled.
+- Terminal root galls, chlorosis, poor tillering and occasional wilting were described.
+
+The accessible record does not expose the original survey sample denominator, locations, nematode extraction method, species-identification protocol, inoculum provenance, full cultivar table, replicate counts or statistical analysis. It is a strong historical Nigerian occurrence lead, but not a modern molecularly confirmed distribution dataset.
+
+### 13.3 Babatola (1984) national nematode survey: abstract-only access
+
+The accessible abstract for “Rice nematode problems in Nigeria: their occurrence, distribution and pathogenesis” reports:
+- *Aphelenchoides besseyi* associated with seed/soil and white-tip disease;
+- *Hirschmanniella spinicaudata* and *H. oryzae* from swamp-rice contexts;
+- *Heterodera sacchari* in swamp rice around major sugarcane estates;
+- *Meloidogyne incognita* and *Pratylenchus brachyurus* in upland rice;
+- low-level *A. besseyi* in soils and rice seed described as occurring throughout the country.
+
+The complete article and tables were not available in the retrieved record. No numeric sample denominator, site-by-site distribution, extraction protocol or diagnostic morphology/molecular evidence has been verified. Do not convert “throughout the country” from this historical abstract into a current national distribution claim.
+
+### 13.4 Correction: Jigawa sheath-blight isolate paper was overstated in the earlier inventory narrative
+
+The 2024 PLOS ONE paper by Tijjani et al. does describe a field survey around Dutse, Jigawa State and collection of rice plants showing sheath-blight symptoms. However, the inspected methods show:
+- diseased plant material was surface sterilized with 1% sodium hypochlorite;
+- infected tissue was plated on PDA;
+- a pure culture was obtained through hyphal-tip subculture;
+- identification was based on slide-culture microscopy and colony morphology, including mycelial colour, sclerotia and texture.
+
+The inspected methods do **not** report:
+- number of fields/plants sampled;
+- a field incidence denominator;
+- isolate accession or repository deposit;
+- DNA sequencing or molecular identification;
+- anastomosis group determination;
+- a pathogenicity/re-isolation test linking the isolate to the observed field symptoms.
+
+The article's principal experiment is an in-vitro antimicrobial peptide study against the obtained isolate, with docking and molecular-dynamics analyses. It is therefore evidence of a field-derived, morphology-identified *R. solani*-like isolate used in laboratory bioassays, not molecular confirmation, pathogen population characterization or a prevalence survey. The earlier wording “molecular identity” or any implication of a molecularly confirmed field isolate is withdrawn.
+
+The separate 2022 Tijjani et al. paper on salinity and sheath-blight incidence/severity is a controlled disease-by-salinity experiment. It is not the 2024 field-isolate paper and must remain a separate source.
+
+### 13.5 Revised confidence and next actions
+
+- False smut: Nigeria-specific historical field and pathogenicity evidence; full experimental tables remain to be extracted.
+- Root-knot nematode: historical southern Nigeria occurrence and 44-cultivar screening reported; methods and denominator remain incomplete.
+- Other rice nematodes: historical national survey abstract only; full text and diagnostic methods remain outstanding.
+- Sheath blight: field-derived isolate and morphology-based identification reported in Jigawa; molecular/pathogenicity confirmation and sampling denominator not established by the inspected article.
+
+Priority 1D is therefore a partial source audit, not closure. Continue seeking original full-text tables and institutional copies. Never fill absent denominators, isolate IDs, molecular accessions or experimental replication with assumptions.
