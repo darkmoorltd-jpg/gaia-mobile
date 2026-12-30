@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "jurisdiction": {
+    "country_code": "NG",
+    "country_name": "Nigeria",
+    "jurisdiction_class": "sovereign_state"
+  },
+  "proposal_status": "draft_not_submitted",
+  "activation_eligible": false,
+  "provider_integration_status": "deferred",
+  "privacy_regime": "Nigeria Data Protection Act 2023",
+  "policy_intent": {
+    "nin": {
+      "requirement": "required",
+      "applies_to": "all_individual_applicants",
+      "format": "exactly_11_digits",
+      "verification_status": "unverified_until_authorised_nimc_integration",
+      "storage": "encrypted_server_side_only"
+    },
+    "bvn": {
+      "requirement": "required",
+      "applies_when": "applicant_age_gte_18",
+      "minor_path": "not_required",
+      "format": "exactly_11_digits",
+      "verification_status": "unverified_until_authorised_bvn_verification_partner",
+      "storage": "encrypted_server_side_only"
+    }
+  },
+  "registration_form": {
+    "fields": [
+      {
+        "key": "applicant_type",
+        "label": "Applicant type",
+        "type": "select",
+        "required": true,
+        "options": ["individual_farmer"],
+        "validation": {}
+      },
+      {
+        "key": "first_name",
+        "label": "First name",
+        "type": "text",
+        "required": true,
+        "validation": { "min_length": 1, "max_length": 80 }
+      },
+      {
+        "key": "middle_name",
+        "label": "Middle name (optional)",
+        "type": "text",
+        "required": false,
+        "validation": { "max_length": 80 }
+      },
+      {
+        "key": "last_name",
+        "label": "Surname",
+        "type": "text",
+        "required": true,
+        "validation": { "min_length": 1, "max_length": 80 }
+      },
+      {
+        "key": "date_of_birth",
+        "label": "Date of birth",
+        "type": "date",
+        "required": true,
+        "validation": {}
+      },
+      {
+        "key": "nin",
+        "label": "National Identification Number (NIN)",
+        "type": "text",
+        "required": true,
+        "sensitive": true,
+        "validation": { "pattern": "^[0-9]{11}$", "min_length": 11, "max_length": 11 },
+        "storage": "encrypted_identifier_vault"
+      },
+      {
+        "key": "bvn",
+        "label": "Bank Verification Number (BVN)",
+        "type": "text",
+        "required": false,
+        "sensitive": true,
+        "required_when": { "field": "date_of_birth", "operator": "age_gte", "value": 18 },
+        "validation": { "pattern": "^[0-9]{11}$", "min_length": 11, "max_length": 11 },
+        "storage": "encrypted_identifier_vault"
+      },
+      {
+        "key": "phone",
+        "label": "Mobile phone number",
+        "type": "phone",
+        "required": true,
+        "validation": { "min_length": 7, "max_length": 20 }
+      },
+      {
+        "key": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": false,
+        "validation": { "max_length": 254 }
+      },
+      {
+        "key": "residence_state",
+        "label": "State of residence",
+        "type": "text",
+        "required": true,
+        "validation": { "max_length": 80 }
+      },
+      {
+        "key": "residence_lga",
+        "label": "Local Government Area",
+        "type": "text",
+        "required": true,
+        "validation": { "max_length": 100 }
+      },
+      {
+        "key": "community",
+        "label": "Community / town",
+        "type": "text",
+        "required": true,
+        "validation": { "max_length": 120 }
+      },
+      {
+        "key": "privacy_notice_version",
+        "label": "Privacy notice version acknowledged",
+        "type": "text",
+        "required": true,
+        "validation": { "min_length": 1, "max_length": 32 }
+      }
+    ],
+    "required_documents": []
+  },
+  "identity_types": [
+    "NIN",
+    "BVN"
+  ],
+  "document_types": [
+    "NIN_SUPPORTING_EVIDENCE",
+    "BVN_SUPPORTING_EVIDENCE"
+  ],
+  "verification_methods": [
+    "manual_review",
+    "authorised_provider_verification_when_integrated"
+  ],
+  "manual_review_allowed": true,
+  "data_residency_required": false,
+  "policy_requirements": [
+    {
+      "subject_type": "farmer",
+      "identity_type": "NIN",
+      "requirement": "required",
+      "effective_from": "2026-12-30"
+    },
+    {
+      "subject_type": "farmer",
+      "identity_type": "BVN",
+      "requirement": "required",
+      "effective_from": "2026-12-30"
+    }
+  ],
+  "security_and_release_gates": [
+    "Do not collect or persist raw NIN/BVN in identity_onboarding_cases.payload.",
+    "Implement server-side encryption using a key held in Supabase Vault before enabling identifier entry.",
+    "Create restricted, audited Admin access for authorised identity review; never expose full identifiers in general profile APIs or logs.",
+    "Mask identifiers in all user-facing status and review screens.",
+    "Implement server-side conditional BVN requirement based on date of birth; frontend validation alone is insufficient.",
+    "Implement exact 11-digit server-side format validation for NIN and BVN.",
+    "Obtain legal/privacy approval for purposes, lawful basis, retention, access, correction and deletion handling.",
+    "Do not label NIN or BVN verified until an authorised verification channel returns a positive result.",
+    "Do not activate this proposal until independent configuration review and activation are completed."
+  ],
+  "notes": [
+    "This is an engineering proposal, not a legal determination that every private farmer platform must collect both identifiers.",
+    "BVN is configured as required for adults; applicants under 18 follow the NIN-only pathway.",
+    "No government identity-provider integration is represented as available.",
+    "The policy_requirements array is a proposed platform policy and must receive legal and administrative approval before submission."
+  ]
+}
