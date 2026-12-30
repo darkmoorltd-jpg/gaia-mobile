@@ -123,16 +123,22 @@ export default function Login() {
     setBusy(true); setError('');
     let identifier = email.trim();
 
-    if (!identifier.includes('@')) {
-      setError('Sign in with your email address. Phone numbers are used for verification, not account login.');
-      setBusy(false);
-      return;
+    const isPhone = !identifier.includes('@');
+    if (isPhone) {
+      try { identifier = (await import('../../src/utils/nigeriaPhone')).normalizeNigeriaPhone(identifier); }
+      catch (e: any) { setError(e.message || 'Enter a valid Nigerian phone number.'); setBusy(false); return; }
     }
 
     const err = await signIn(identifier, password);
+    if (err && isPhone && /not confirmed|phone.*confirm|confirm.*phone/i.test(err)) {
+      const { error: otpError } = await supabase.auth.signInWithOtp({ phone: identifier, options: { shouldCreateUser: false } });
+      if (!otpError) { setBusy(false); router.push({ pathname: '/phone-login-verify' as any, params: { phone: identifier } }); return; }
+      setError(otpError.message || err); setBusy(false); return;
+    }
     // Robase phone verification is an independent identity check after email login.
     if (!err) {
       const { data: { user: me } } = await supabase.auth.getUser();
+      if (me?.app_metadata?.must_change_password === true) { setBusy(false); router.replace('/first-login-password' as any); return; }
       const pendingPhone = String(me?.user_metadata?.phone_e164 || '');
       if (me && pendingPhone && me.user_metadata?.phone_verification_skipped !== true) {
         const { data: registered } = await supabase
@@ -343,12 +349,12 @@ export default function Login() {
 
           {tab === 'password' && (
             <View style={styles.form}>
-              <Text style={styles.label}>EMAIL ADDRESS</Text>
+              <Text style={styles.label}>EMAIL ADDRESS OR NIGERIAN PHONE (+234)</Text>
               <View style={styles.inputWrap}>
                 <Text style={styles.inputIcon}>📧</Text>
                 <TextInput
                   value={email} onChangeText={setEmail}
-                  placeholder="you@example.com" placeholderTextColor={palette.textDim}
+                  placeholder="you@example.com or +2348012345678" placeholderTextColor={palette.textDim}
                   style={styles.input} autoCapitalize="none" autoCorrect={false} keyboardType="email-address"
                   editable={!busy}
                 />
