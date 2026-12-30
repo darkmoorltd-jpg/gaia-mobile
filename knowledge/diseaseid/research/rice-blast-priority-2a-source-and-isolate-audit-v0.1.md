@@ -177,3 +177,32 @@ The main-text evidence now supports these separate denominators:
 These are nested analytical subsets and must never be summed. The 33 Nigerian isolates are not a national prevalence sample. No isolate custody, present viability or transfer permission is established by publication-era storage statements.
 
 **Priority 2A.1 status:** source interpretation corrected; supplementary file and Dada/Fawole primary sequence metadata remain outstanding. Disease record remains `draft` / `not_reviewed`.
+
+
+## Priority 2A.2 — supplementary-file retrieval and Dada/Fawole access check (30 December 2026)
+
+A targeted second retrieval attempt searched the APS article DOI, the exact phrase “Supplementary Table S1”, the APS supplementary-material route, and the Nigerian journal article title.
+
+### Mutiga et al. Supplementary Table S1
+
+The APS article's accessible full-text/indexed record confirms that Supplementary Table S1 is intended to list isolates, their collection sites, and which isolates were characterized by differential-line pathotyping, genotyping-by-sequencing and vegetative-compatibility testing. The actual file payload was not exposed by the available retrieval route and was not downloaded or parsed in this pass. Therefore:
+- no additional isolate-level locations, dates or subset flags are asserted;
+- the 33 Nigerian isolate IDs remain the main-text/inventory list;
+- the earlier crosswalk remains valid only to the extent already supported by the main article, dissertation and public BioSample records;
+- the Supplementary Table S1 release gate remains open.
+
+### Dada/Fawole full text and accession records
+
+The Nigerian Journal of Plant Protection article page was rechecked. Its abstract continues to support the six named Nigerian collection locations and the reported ITS-rDNA/actin similarity values, but the accessible page does not provide the missing isolate register or GenBank accession list. The page metadata continues to show issue Vol. 31 No. 1 (2017) and a displayed publication date of 2024-05-03. A separate indexed PDF discovered during the search was a different paper (“from Chhattisgarh”) and was explicitly excluded; it is not evidence for the Nigerian Dada/Fawole study.
+
+Consequently, no Dada/Fawole isolate count, sample-to-location mapping, collection date or sequence accession is newly verified. Do not create accession links or merge these isolates with Mutiga's NG-coded collection based on overlapping locality names alone.
+
+### Evidence status after this pass
+
+- Mutiga main article: accessible and reviewed for the reported collection design, analytical subset sizes and VCG counts.
+- Mutiga Supplementary Table S1: identified and described by the article, but actual table not retrieved/parsed.
+- Dada/Fawole abstract/page: accessible; full text and accession-level records still not retrieved.
+- Nigerian isolate-level provenance reconciliation: **incomplete**.
+- Disease record: remains **draft / not reviewed**.
+
+**Next exact action:** obtain the actual APS Supplementary Table S1 attachment (or an author/institution-provided copy) and the Dada/Fawole full text or sequence accession list; only then populate isolate-level site/date/accession fields.
