@@ -66,7 +66,6 @@ export default function AgentRegister(){
     if(a<18&&bvn.trim())throw new Error('BVN must not be collected for applicants under 18.');
     for(const d of documentRequirements.filter(x=>x.required!==false)){
       if(!docs[d.type])throw new Error((d.label||d.type)+' is required.');
-      if(!['scan_clean','accepted'].includes(docs[d.type]))throw new Error((d.label||d.type)+' has not cleared security scanning. Refresh status after the scan.');
     }
   };
 
