@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-01-CASSAVA-PHASE-1",
   "title": "Nigeria Cassava Disease Evidence Dossiers — Phase 1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "review_date": "2026-12-30",
-  "status": "priority_1_to_4_evidence_expanded_research_only_pending_taxonomy_audit_and_expert_review",
+  "status": "priority_5_expanded_five_distinct_evidence_tracks_research_only_pending_primary_data_audit_and_expert_review",
   "crop": {
     "common_name": "Cassava",
     "scientific_name": "Manihot esculenta",
@@ -343,6 +343,245 @@
         "Suspected cases require validated CBSV/UCBSV molecular or serological testing and confirmatory sequencing."
       ],
       "status": "surveillance_watchlist_not_confirmed"
+    },
+    {
+      "disease_id": "cassava_cercospora_leaf_spots",
+      "name": "Cassava Cercospora leaf spot complex",
+      "priority": "high",
+      "pathogen_complex": [
+        "Cercospora henningsii (brown leaf spot; historical Mycosphaerella henningsii)",
+        "Cercospora caribaea (white leaf spot; historical Phaeoramularia manihotis usage requires reconciliation)",
+        "Cercospora vicosae (Cercospora leaf blight)"
+      ],
+      "nigeria_evidence_status": "historical_and_multizone_field_evidence_confirmed_pathogen_species_attribution_requires_isolate_verification",
+      "evidence": [
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey, ISTRC proceedings",
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "type": "multi_ecozone_field_survey",
+          "details": "Cercospora leaf blight and brown leaf spot were observed in all surveyed agroecological zones; severity generally low in the survey. The available proceedings abstract does not provide species-level isolate confirmation or full field-level denominators for these foliar diseases."
+        },
+        {
+          "source": "Amusa, Dixon & Okechukwu (2002), Evaluation of improved cassava genotypes for reaction to five major diseases in the transitional forest of South-Western Nigeria",
+          "url": "https://application.eurekamag.com/research/004/151/004151584.php",
+          "type": "two_year_field_genotype_trial",
+          "details": "Cassava genotypes were assessed at Ibadan in 1996 and 1997 for Cercospora leaf spot attributed to C. caribaea, C. henningsii and C. vicosae; genotypes were reported moderately resistant. Species assignments in the trial require review of original methods and vouchers."
+        },
+        {
+          "source": "NAERLS Agricultural Performance Survey of 2021 Wet Season in Nigeria",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2021-Wet-Season-in-Nigeria.pdf#page=69",
+          "type": "national_extension_survey",
+          "details": "Reports Cercospora white and brown spots in Ogun and brown leaf spot in Bayelsa in the 2021 wet-season survey. This is field reporting, not pathogen isolation or species confirmation."
+        },
+        {
+          "source": "Hahn et al., Cassava in Africa: a review of production and plant protection (historical IITA review)",
+          "url": "https://biblio.iita.org/documents/S79ArtHahnCassavaInthomNodev.pdf-f6505b9b897aad2ea3a8e26ebab2be85.pdf#page=3",
+          "type": "historical_regional_review",
+          "details": "Summarizes historical reports of brown, white and blight leaf spots in Nigeria. Treat as historical context rather than current prevalence."
+        }
+      ],
+      "diagnostic_focus": [
+        "record lesion colour, shape, margin, vein restriction and distribution by leaf age",
+        "compare upper and lower leaf surfaces and quantify lesion coverage",
+        "separate brown leaf spot, white leaf spot and blight leaf spot as field phenotypes pending pathogen confirmation"
+      ],
+      "limitations": [
+        "Leaf appearance cannot reliably identify Cercospora species.",
+        "Older Phaeoramularia/Mycosphaerella names require taxonomic reconciliation.",
+        "Low severity in one survey does not imply low severity in every locality or season."
+      ],
+      "status": "research_candidate",
+      "open_gaps": [
+        "Retrieve the full 277-field dataset and exact scoring protocol.",
+        "Locate Nigerian voucher cultures or specimens and re-identify using morphology plus multilocus sequencing.",
+        "Build species-specific reference images only from confirmed isolates."
+      ]
+    },
+    {
+      "disease_id": "cassava_other_foliar_fungal_diseases",
+      "name": "Other cassava foliar fungal diseases and blights",
+      "priority": "medium",
+      "pathogen_complex": [
+        "Cercospora-associated leaf blight phenotypes (cross-linked to cassava_cercospora_leaf_spots)",
+        "Other reported leaf-spot fungi pending Nigerian host-specific evidence"
+      ],
+      "nigeria_evidence_status": "field_symptom_reports_exist_agent_level_inventory_incomplete",
+      "evidence": [
+        {
+          "source": "Bamkefa et al., 277-field Nigerian cassava disease survey, ISTRC proceedings",
+          "url": "https://istrc-ab.org/wp-content/uploads/2013/08/ISTRC.pdf#page=113",
+          "type": "multi_ecozone_field_survey",
+          "details": "Reports Cercospora leaf blight and brown leaf spot across the surveyed Nigerian agroecological zones. It does not establish a comprehensive list of fungal agents causing all cassava foliar blights."
+        },
+        {
+          "source": "NAERLS Agricultural Performance Survey of 2021 Wet Season in Nigeria",
+          "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Agricultural-Performance-Survey-of-2021-Wet-Season-in-Nigeria.pdf#page=69",
+          "type": "national_extension_survey",
+          "details": "Records Cercospora white/brown spots in Ogun and brown leaf spot in Bayelsa. Field-level diagnoses are not equivalent to laboratory-confirmed etiologies."
+        },
+        {
+          "source": "APS Diseases of Cassava",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Cassava.aspx",
+          "type": "disease_taxonomy_reference",
+          "details": "Provides a broader disease index for cassava fungal and bacterial diseases; global index only, not Nigerian occurrence evidence."
+        }
+      ],
+      "diagnostic_focus": [
+        "capture leaf age, canopy position, lesion morphology and environmental context",
+        "distinguish fungal leaf spots from bacterial blight, mite injury, nutrient deficiency and herbicide damage"
+      ],
+      "limitations": [
+        "Do not create separate pathogen diagnoses from generic 'leaf blight' labels.",
+        "No unverified global fungal list should be represented as Nigerian endemic disease."
+      ],
+      "status": "research_candidate",
+      "open_gaps": [
+        "Mine Nigerian field trials, herbarium records and extension datasets for named non-Cercospora cassava foliar fungi.",
+        "Require isolate-host linkage and pathogenicity evidence before creating pathogen-specific records."
+      ]
+    },
+    {
+      "disease_id": "cassava_plant_parasitic_nematodes",
+      "name": "Cassava plant-parasitic nematode complex",
+      "priority": "high",
+      "pathogen_complex": [
+        "Meloidogyne spp.",
+        "Pratylenchus spp.",
+        "Helicotylenchus spp.",
+        "Scutellonema spp.",
+        "Gracilacus spp.",
+        "Paratylenchus spp."
+      ],
+      "nigeria_evidence_status": "nigerian_cassava_association_confirmed_by_regional_field_surveys_taxonomic_resolution_mostly_genus_level",
+      "evidence": [
+        {
+          "source": "Asimiea, Tanimola & Bob-Manuel (2015), Nematode Pests of Cassava in Three LGAs of Rivers State",
+          "url": "https://www.aensiweb.com/old/jasa/rjfh/2015/April/68-77.pdf#page=1",
+          "type": "27_farm_soil_and_root_survey",
+          "details": "2013 survey of 27 cassava farms in three Rivers State LGAs identified Helicotylenchus, Meloidogyne, Pratylenchus, Scutellonema and Gracilacus. Gracilacus predominated in soil and Pratylenchus in roots in that sample. Identification was largely genus-level."
+        },
+        {
+          "source": "Tanimola et al. (2016), West Senatorial District, Rivers State cassava nematode survey",
+          "url": "https://repository.ruforum.org/sites/default/files/Tanimola.pdf#page=5",
+          "type": "57_sample_soil_and_root_survey",
+          "details": "Reported Meloidogyne, Gracilacus, Pratylenchus, Helicotylenchus and Scutellonema in soil/root samples. The reported sample frame is local, not nationally representative."
+        },
+        {
+          "source": "Sangoyomi, Amulu & Adekunle (2020), Survey of plant-parasitic nematodes associated with cassava in Osun State",
+          "url": "https://agris.fao.org/search/en/providers/125724/records/688795f178899f28f9b93762",
+          "type": "three_agroecological_zone_survey",
+          "details": "Sampling in 2010 and 2012 across 60 farms identified Meloidogyne, Pratylenchus, Helicotylenchus, Scutellonema and Paratylenchus to genus level."
+        },
+        {
+          "source": "IITA, Nematodes found in Nigeria",
+          "url": "https://biblio.iita.org/documents/U92BkIitaNematologicalNothomNodev.pdf-2facf4a458aaa96d9bf917c5a99bc3a4.pdf#page=9",
+          "type": "national_reference_review",
+          "details": "Lists M. incognita, M. arenaria and M. javanica in Nigeria and notes cassava as a host, but the species-level cassava host association requires direct crop-specific confirmation."
+        }
+      ],
+      "diagnostic_focus": [
+        "inspect feeder-root lesions, pruning, galling and root-system deformation",
+        "pair root samples with rhizosphere soil samples",
+        "record cultivar, soil texture, field history and plant age"
+      ],
+      "limitations": [
+        "Above-ground stunting and chlorosis are nonspecific and overlap with nutrient and water stress.",
+        "Genus-level morphology does not justify species-level labels.",
+        "Association does not establish yield loss or causal importance without population-density and pathogenicity trials."
+      ],
+      "status": "research_candidate",
+      "open_gaps": [
+        "Recover extraction protocols, counts and site metadata from Rivers and Osun studies.",
+        "Confirm species using morphology plus molecular barcoding and curated reference sequences.",
+        "Conduct replicated pathogenicity and yield-impact trials by nematode taxon and cassava cultivar."
+      ]
+    },
+    {
+      "disease_id": "cassava_congo_sequivirus",
+      "name": "Cassava Congo sequivirus infection",
+      "priority": "watchlist_research",
+      "pathogen": "Cassava Congo sequivirus (provisional virus identity; current taxonomy and assay specificity require verification)",
+      "nigeria_evidence_status": "reported_in_nigerian_ELISA_survey_single_study_requires_independent_molecular_confirmation",
+      "evidence": [
+        {
+          "source": "Badamasi et al. (2020), Incidence and Distribution of Viruses Infecting Cassava in Kaduna and Sokoto States, Nigeria",
+          "doi": "10.33003/fjs-2020-0402-221",
+          "url": "https://fjs.fudutsinma.edu.ng/index.php/fjs/article/view/221",
+          "type": "ELISA_survey",
+          "details": "2015 wet-season survey of 18 farms across six LGAs in Kaduna and Sokoto; 180 symptomatic and 90 asymptomatic leaf samples were tested. The paper reports ACMV, EACMV and Cassava Congo sequivirus detected by ELISA. The sequivirus finding needs assay validation, independent replication and sequence confirmation; do not infer prevalence beyond this sample frame."
+        },
+        {
+          "source": "APS Diseases of Cassava",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Cassava.aspx",
+          "type": "global_virus_reference",
+          "details": "Use as a starting taxonomy index only; verify current species status and whether the virus has a validated cassava host association."
+        }
+      ],
+      "diagnostic_focus": [
+        "no reliable image-only diagnosis; symptoms may be absent or nonspecific",
+        "suspected positives require repeat serology with controls and sequence-based confirmation"
+      ],
+      "limitations": [
+        "Single-study ELISA report is not sufficient for a confirmed national virus record.",
+        "Do not confuse a virus serological reaction with complete genome or species confirmation."
+      ],
+      "status": "research_candidate",
+      "open_gaps": [
+        "Obtain full paper, antiserum identity, kit validation, positive/negative controls and raw optical-density cutoffs.",
+        "Recover positive sample IDs and test by RT-PCR or other taxonomically appropriate molecular method followed by sequencing.",
+        "Verify current ICTV taxonomy and cassava host status."
+      ]
+    },
+    {
+      "disease_id": "cassava_bacterial_necrosis",
+      "name": "Cassava bacterial necrosis (bacterial angular leaf spot)",
+      "priority": "research_watchlist",
+      "pathogen": "Xanthomonas cassavae (historical synonym Xanthomonas campestris pv. cassavae)",
+      "nigeria_evidence_status": "historical_port_harcourt_isolation_report_requires_pathogen_disease_pairing_audit",
+      "evidence": [
+        {
+          "source": "Appah, Oduro & Damptey (2004; journal issue 1999), Studies on cassava bacterial blight isolation of Xanthomonas manihotis and Xanthomonas cassavae in Port Harcourt, Nigeria",
+          "doi": "10.4314/gjs.v39i1.15854",
+          "url": "https://www.ajol.info/index.php/gjs/article/view/15854",
+          "type": "historical_bacterial_isolation_report",
+          "details": "The article title and bibliographic record report isolation of both X. manihotis and X. cassavae from cassava in Port Harcourt. Full-text review is required to establish which isolates caused which symptom complex, the identification methods, pathogenicity and controls. This is not yet sufficient to claim confirmed Nigerian bacterial necrosis."
+        },
+        {
+          "source": "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae (2021)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/",
+          "type": "pathosystem_review",
+          "details": "Distinguishes systemic vascular CBB caused by X. phaseoli pv. manihotis from nonvascular cassava bacterial necrosis caused by X. cassavae. Supports keeping these as separate disease records."
+        },
+        {
+          "source": "Development of a duplex-PCR for differential diagnosis of Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae (2019)",
+          "doi": "10.1016/j.pmpp.2018.07.005",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0885576517303259",
+          "type": "differential_molecular_assay",
+          "details": "Describes a duplex-PCR designed to discriminate Xpm and X. cassavae. It provides a candidate confirmatory approach, subject to local validation and controls."
+        },
+        {
+          "source": "Appah et al. historical Port Harcourt isolate report",
+          "url": "https://www.ajol.info/index.php/gjs/article/view/15854",
+          "type": "Nigeria_locality_evidence",
+          "details": "The Port Harcourt report is the key Nigerian lead; do not equate isolation alone with disease causation or current distribution."
+        }
+      ],
+      "diagnostic_focus": [
+        "angular foliar necrotic lesions with possible chlorotic halo",
+        "assess whether infection remains foliar/nonvascular or progresses systemically",
+        "differentiate from systemic CBB, fungal leaf spots and abiotic necrosis"
+      ],
+      "limitations": [
+        "X. cassavae and Xpm can produce similar angular leaf lesions.",
+        "No vascular/systemic symptom pattern should be inferred from leaf images alone.",
+        "Nigerian pathogenicity and modern molecular identity need independent confirmation."
+      ],
+      "status": "research_candidate",
+      "open_gaps": [
+        "Retrieve and audit full Port Harcourt paper, culture IDs, biochemical tests and pathogenicity data.",
+        "Re-identify archived isolates using validated Xpm/X. cassavae duplex-PCR and sequencing.",
+        "Demonstrate nonvascular pathogenicity and reisolation before promoting a Nigerian bacterial-necrosis record."
+      ]
     }
   ],
   "release_gates": [
@@ -363,7 +602,10 @@
     "Do not mark any record diagnostic_ready or expert_approved at this stage.",
     "Priority 5: systematic cassava inventory for Cercospora leaf spots, leaf blights, nematodes and additional viruses, with Nigeria occurrence evidence graded independently.",
     "Priority 6: build abiotic differentials for nutrient disorders, drought, waterlogging, herbicide injury, soil acidity, heat injury, mechanical damage and physiological root necrosis.",
-    "Priority 7: convert only evidence-sufficient records into versioned diagnostic cards; require expert review, laboratory confirmation pathway, image dataset evaluation and abstention testing."
+    "Priority 7: convert only evidence-sufficient records into versioned diagnostic cards; require expert review, laboratory confirmation pathway, image dataset evaluation and abstention testing.",
+    "Priority 5: audit original Nigerian field datasets, isolate vouchers and assay controls for all five new tracks before making species-level or current-distribution claims.",
+    "Cassava Congo sequivirus is an ELISA-reported research lead only; require sequence confirmation and current taxonomy review.",
+    "Cassava bacterial necrosis has a Port Harcourt X. cassavae isolation report, but disease-specific pathogenicity and isolate identity must be audited before confirming Nigerian occurrence."
   ],
   "research_priority_plan": [
     {
@@ -389,7 +631,7 @@
     {
       "priority": 5,
       "topic": "Other leaf spots, blights, nematodes and viral diseases",
-      "status": "queued"
+      "status": "five_distinct_tracks_added_cercospora_other_foliar_nematodes_sequivirus_bacterial_necrosis"
     },
     {
       "priority": 6,
@@ -400,6 +642,21 @@
       "priority": 7,
       "topic": "Diagnostic cards for independent expert review",
       "status": "blocked_until_evidence_and_differential_cards_are_structured"
+    },
+    {
+      "priority": 5,
+      "topic": "Other cassava diseases",
+      "status": "five_distinct_tracks_added; pathogen-level confirmation varies by track"
+    },
+    {
+      "priority": 6,
+      "topic": "Abiotic differential library",
+      "status": "queued"
+    },
+    {
+      "priority": 7,
+      "topic": "Diagnostic cards for independent expert review",
+      "status": "blocked_pending_evidence_audit_and_differential_design"
     }
   ]
 }
