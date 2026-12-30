@@ -11706,18 +11706,19 @@
       "common_name": "Maize mosaic virus (MMV; rhabdovirus)",
       "current_record_status": "new_dossier_research_candidate",
       "provisional_agent_as_inventory": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
-      "nigeria_claim_as_inventory": "Nigeria occurrence on sorghum is mentioned in a 2017 sorghum-virus review citing earlier literature; this is not evidence of infection in Nigerian maize. No Nigerian maize-specific molecular or diagnostic confirmation established here.",
+      "nigeria_claim_as_inventory": "A 1993 tropical-Africa review summarizes maize mosaic rhabdovirus among maize viruses characterized/reported in Nigeria, but primary sample-level Nigerian evidence and modern sequence identity were not verified in this pass. A 1983 Nigeria chlorotic-stunt investigation initially discussed possible maize mottle virus etiology, while later literature identifies maize mottle/chlorotic stunt virus (MMCSV) as a distinct Nigerian disease agent. Do not treat the older syndrome as confirmed MMV rhabdovirus without original isolate re-identification.",
       "research_priority": "high",
       "promotion_status": "research_candidate",
       "evidence_assessment": {
         "accepted_name": {
-          "value": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
-          "authority": "Provisional working identification; reconcile current ICTV/NCBI/EPPO taxonomy before release.",
+          "value": "Maize mosaic virus (MMV), a nucleorhabdovirus; provisional historical name",
+          "authority": "Historical maize rhabdovirus name; current ICTV taxonomy and identity of any Nigerian historical isolate not reconciled.",
           "source_ids": [
-            "muhammad_etal_2017_sorghum_virus_review",
-            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+            "thottappilly_bosque_perez_rossel_1993_review",
+            "rossel_thottappilly_1983_chlorotic_stunt_proceedings",
+            "taiwo_2006_lagos_mm csv"
           ],
-          "status": "provisional"
+          "status": "historical_name_requires_isolate_identity_reconciliation"
         },
         "synonyms_and_historical_names": {
           "values": [],
@@ -11728,20 +11729,23 @@
           "status": "requires_taxonomic_and_historical_reconciliation"
         },
         "taxonomic_resolution": {
-          "value": "Maize mosaic virus, a nucleorhabdovirus; do not confuse with maize yellow mosaic virus (MaYMV), maize dwarf mosaic virus (MDMV), maize stripe virus, or generic mosaic symptoms.",
-          "complex_or_species_uncertainty": "Keep distinct from other maize viruses and corn stunt agents; resolve current accepted taxon and historical synonyms.",
+          "value": "Maize mosaic virus, nucleorhabdovirus (historical usage)",
+          "complex_or_species_uncertainty": "Do not conflate MMV rhabdovirus with maize mottle/chlorotic stunt virus (MMCSV), maize mild mottle virus (MMMV), or the generic symptom 'mosaic'. The 1983 chlorotic-stunt work itself discussed uncertain etiology; later Nigerian surveys identify MMCSV. No Nigerian MMV-rhabdovirus sequence accession located.",
           "source_ids": [
-            "muhammad_etal_2017_sorghum_virus_review",
-            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+            "thottappilly_bosque_perez_rossel_1993_review",
+            "rossel_thottappilly_1983_chlorotic_stunt_proceedings",
+            "taiwo_2006_lagos_mm csv"
           ],
-          "status": "provisional"
+          "status": "unresolved_historical_taxonomic_and_isolate_identity"
         },
         "maize_host_association": {
           "host": "Zea mays",
-          "evidence_type": "Maize is a recognized host internationally. Nigerian literature retrieved in this pass reports MMV in sorghum reviews, but no primary Nigerian maize sample-level evidence was located.",
-          "primary_study_ids": [],
-          "experimental_or_field_context": "No Nigerian maize sample-level primary evidence established in this research pass.",
-          "status": "international_host_context_only_nigeria_unverified"
+          "evidence_type": "Secondary 1993 review lists maize mosaic rhabdovirus among viruses characterized/reported in Nigeria; primary sample-level isolate identity not independently verified.",
+          "primary_study_ids": [
+            "rossel_thottappilly_1983_chlorotic_stunt_proceedings"
+          ],
+          "experimental_or_field_context": "1983 proceedings describe chlorotic stunt disease in Nigerian maize and investigations into its viral etiology, but the title and abstract frame the relation to maize mottle virus as a hypothesis. Later work identifies MMCSV as a distinct pathogen in Nigeria.",
+          "status": "historical_maize_disease_report_agent_identity_unresolved"
         },
         "geographic_distribution": {
           "global": {
@@ -11763,13 +11767,17 @@
             "source_ids": []
           },
           "nigeria": {
-            "status": "no_direct_nigerian_maize_evidence_located",
-            "states_or_locations": [],
-            "study_years": [],
-            "diagnostic_basis": null,
+            "status": "historical_maize_disease_or_review_mention_agent_identity_unresolved",
+            "states_or_locations": [
+              "Nigeria; exact sites for MMV-rhabdovirus not established in reviewed primary source. IITA Ibadan research context is not itself collection provenance."
+            ],
+            "study_years": [
+              "1982 proceedings report investigations conducted earlier; 1993 review"
+            ],
+            "diagnostic_basis": "Historical disease and review references; no verified MMV-rhabdovirus-specific sequence or modern assay result from Nigerian maize samples.",
             "source_ids": [
-              "muhammad_etal_2017_sorghum_virus_review",
-              "fajinmi_etal_2019_ekiti_maize_virus_survey"
+              "thottappilly_bosque_perez_rossel_1993_review",
+              "rossel_thottappilly_1983_chlorotic_stunt_proceedings"
             ]
           }
         },
@@ -11810,19 +11818,19 @@
         },
         "laboratory_confirmation": {
           "methods": [
-            "Virus-specific RT-PCR/RT-qPCR targeting rhabdovirus genome followed by amplicon sequencing; electron microscopy or vector transmission only as supporting evidence."
+            "Historical rhabdovirus identification requires particle morphology, serology and/or agent-specific RT-PCR/RT-qPCR with sequence confirmation; no Nigerian isolate-specific validated assay established."
           ],
           "validated_protocol_ids": [],
           "limitations": [
-            "No Nigeria-validated protocol or Nigerian isolate demonstrated in this pass.",
-            "Do not use visual symptoms to confirm agent identity.",
-            "Assay specificity, controls and sequence confirmation must be reviewed by a specialist."
+            "No Nigerian MMV-rhabdovirus sequence accession located.",
+            "Historical maize chlorotic stunt was initially discussed as possibly related to maize mottle virus; later MMCSV literature requires taxonomic and isolate reconciliation.",
+            "Do not use symptoms or generic rhabdovirus particles to assign MMV species."
           ],
           "source_ids": [
-            "muhammad_etal_2017_sorghum_virus_review",
-            "fajinmi_etal_2019_ekiti_maize_virus_survey"
+            "thottappilly_bosque_perez_rossel_1993_review",
+            "rossel_thottappilly_1983_chlorotic_stunt_proceedings"
           ],
-          "status": "candidate_methods_not_validated_for_nigeria"
+          "status": "no_current_nigerian_agent_specific_protocol_verified"
         },
         "image_diagnostic_suitability": {
           "suitability": "visual_triage_only_not_agent_confirmation",
@@ -11848,34 +11856,41 @@
         }
       },
       "evidence_gaps": [
-        "Find primary Nigerian maize studies or archived sample records with agent-specific detection.",
-        "Separate maize host evidence from sorghum, sugarcane, itch grass or other grass-host reports.",
-        "Obtain sequence-confirmed Nigerian isolates and record state, LGA, sampling date, sample denominator and assay controls.",
-        "Reconcile current taxonomy and synonyms with current authoritative taxonomic lists.",
-        "Obtain independent specialist review before promotion."
+        "Retrieve Thottappilly et al. 1993 review full text and trace each Nigeria MMV-rhabdovirus citation to original isolate records.",
+        "Retrieve Rossel & Thottappilly 1983 full paper pages 158–160 and related 1980 work; determine exact agent and whether later designation MMCSV supersedes the original tentative MMV link.",
+        "Retrieve historical Nigerian maize mosaic rhabdovirus isolates, electron micrographs, antisera and any sequence records from IITA/NCRI collections.",
+        "Do not promote Nigerian MMV rhabdovirus occurrence until the original isolate identity is reconciled with current taxonomy and MMCSV."
       ],
       "next_actions": [
-        "Keep as research_candidate; no Nigerian occurrence confirmation.",
-        "Search primary Nigerian maize and vector surveillance studies, theses and diagnostic archives.",
-        "Require agent-specific PCR/RT-PCR and sequence confirmation on maize and, where relevant, vectors.",
-        "Do not merge with other maize viruses or corn stunt agents."
+        "Keep research_candidate with historical evidence ambiguity explicitly recorded.",
+        "Trace primary Nigerian isolate records cited by the 1993 review.",
+        "Compare historical isolate properties with MMCSV and modern nucleorhabdovirus references.",
+        "Require sequence-based re-identification before assigning a Nigerian MMV rhabdovirus occurrence."
       ],
       "sources": [
         {
-          "source_id": "muhammad_etal_2017_sorghum_virus_review",
-          "citation": "Muhammad et al. (2017). Prevalence of Viruses Infecting Sorghum in Nigeria—A Review. International Journal of Plant & Soil Science 17(2):1–11. DOI 10.9734/IJPSS/2017/33722.",
-          "doi": null,
-          "url": "https://www.journalijpss.com/index.php/IJPSS/article/view/241",
+          "source_id": "thottappilly_bosque_perez_rossel_1993_review",
+          "citation": "Thottappilly, G., Bosque-Pérez, N. A. & Rossel, H. W. (1993). Viruses and virus diseases of maize in tropical Africa. Plant Pathology 42(4):494–509. DOI: 10.1111/j.1365-3059.1993.tb01529.x.",
+          "doi": "10.1111/j.1365-3059.1993.tb01529.x",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1365-3059.1993.tb01529.x",
           "source_type": "secondary_review",
-          "evidence_extracted": "Lists maize mosaic virus among viruses reported on Nigerian sorghum; does not establish Nigerian maize host infection. Treat as adjacent-host lead only."
+          "evidence_extracted": "Review states it summarizes detailed characterization of viruses occurring in Nigeria and lists maize mosaic rhabdovirus among covered diseases; original isolate-level Nigerian evidence still needs tracing."
         },
         {
-          "source_id": "fajinmi_etal_2019_ekiti_maize_virus_survey",
-          "citation": "Bamiteko et al. (2019). Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria. Nigerian Journal of Biotechnology 36(1):152–158.",
+          "source_id": "rossel_thottappilly_1983_chlorotic_stunt_proceedings",
+          "citation": "Rossel, H. W. & Thottappilly, G. (1983). Maize chlorotic stunt in Africa: A manifestation of maize mottle virus? Proceedings International Maize Virus Disease Colloquium and Workshop, pp. 158–160.",
           "doi": null,
-          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
-          "source_type": "primary_field_survey",
-          "evidence_extracted": "Targeted MSV and MCMV, finding MSV and negative MCMV; does not test MMV and therefore cannot establish its presence or absence."
+          "url": "https://pdf.usaid.gov/pdf_docs/PNAAQ487.pdf#page=167",
+          "source_type": "historical_primary_research_report",
+          "evidence_extracted": "Describes chlorotic stunt disease observed in Nigerian maize and investigations into possible maize mottle virus etiology; the proceedings' broader interpretation states etiology of maize mottle chlorotic stunt was not fully resolved at that time. Do not retroactively identify this as modern MMV rhabdovirus without isolate-level evidence."
+        },
+        {
+          "source_id": "taiwo_2006_lagos_mm csv",
+          "citation": "Taiwo, M. A., Hughes, J. d'A. & Oke, K. E. (2006). Studies on Maize streak virus and Maize mottle/chlorotic stunt virus in Lagos, Nigeria. Plant Disease 90:199–202. DOI: 10.1094/PD-90-0199.",
+          "doi": "10.1094/PD-90-0199",
+          "url": "https://apsjournals.apsnet.org/doi/10.1094/PD-90-0199",
+          "source_type": "primary_nigeria_field_survey",
+          "evidence_extracted": "Reports MMCSV in maize in 18 LGAs around Lagos and confirmation by serodiagnosis, vector transmission and host-range work. This supports MMCSV, not automatically MMV rhabdovirus."
         }
       ],
       "last_reviewed": "2026-12-30"
