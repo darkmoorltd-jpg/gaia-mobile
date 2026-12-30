@@ -3,9 +3,8 @@
   "register_id": "maize_disease_curation_register_v0_1",
   "crop_id": "crop_maize",
   "diseaseid_route": "diseaseid:maize",
-  "target_minimum_records": 50,
   "status": "curation_in_progress",
-  "policy": "Only distinct maize-pathogen disease entities count toward the 50-record target. Do not split synonyms, count nutrient disorders, or count abiotic disorders as diseases. A record is eligible for source_checked only when pathogen-host relationship, symptom description and differential claims each have traceable supporting sources. The target is not permission to invent disease entities.",
+  "policy": "There is no fixed minimum or target number of maize diseases. Curate only genuinely distinct, evidence-supported maize disease entities that materially improve diagnosis. Do not invent records to reach a count; do not split synonyms, taxonomic variants, mixed-disease complexes or organ-specific manifestations into separate diseases unless independent disease identity and diagnostic value are established. Keep infectious diseases separate from nutrient deficiencies, abiotic disorders, pests, storage disorders and syndromes. Candidate entries may remain on a watchlist or be rejected when evidence is inadequate. Record counts are descriptive inventory metadata only, never a quality metric or completion gate. A disease record may be marked source_checked only when host-pathogen relationship, accepted/provisional taxonomy, symptom claims, differential claims and diagnostic confirmation each have traceable claim-level sources. Global occurrence, African occurrence and Nigerian/state-level occurrence must be recorded as distinct evidence levels. No entry is approved for autonomous diagnosis solely because it exists in the catalogue or pack.",
   "evidence_sources": [
     {
       "source_id": "iita_african_maize_health_chapter",
@@ -741,6 +740,11 @@
       "Five additional maize candidates now have structured source-checked records; all remain research seeds pending independent expert review and Nigerian field validation.",
       "Five further maize candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation.",
       "Five additional maize diseases have source-checked structured research records. Their references do not establish Nigerian occurrence; all require independent expert review and local field validation."
-    ]
+    ],
+    "count_policy": "No fixed count target. Completeness is assessed by disease relevance, distinctness, source quality, local relevance, differential coverage and diagnostic utility—not number of records.",
+    "deduplication_policy": "Group organ-specific manifestations under one disease entity when they share the same causal agent and diagnostic identity; retain separate manifestations as syndromes/presentations unless there is evidence supporting distinct disease entities.",
+    "evidence_gate": "Do not promote a candidate to source_checked without claim-level evidence for host association, taxonomy, symptoms, differentials and confirmation methods.",
+    "geographic_evidence_policy": "Never infer Nigerian occurrence from global or African presence. Maintain separate global, Africa, Nigeria and state-level evidence states.",
+    "autonomous_diagnosis_policy": "No candidate or draft record becomes diagnosis-enabled by record count or catalogue inclusion. Expert review, field validation, evaluation and explicit governance approval remain mandatory."
   }
 }
