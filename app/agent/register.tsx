@@ -130,22 +130,6 @@ export default function AgentRegister(){
   };
 
 
-  const createFarmerAccount=async()=>{
-    if(!intakeId)throw new Error('Submit the Phase 1 intake before creating the farmer account.');
-    if(!farmerAuthorized)throw new Error('Farmer consent is required.');
-    if(initialPassword.length<12)throw new Error('Set an initial password of at least 12 characters.');
-    const clean=normalizedPayload();
-    const email=String(clean.email||'').trim().toLowerCase();
-    if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error('Enter a valid farmer email address or leave it blank.');
-    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{
-      intake_id:intakeId,phone:clean.phone,email:email||null,password:initialPassword,farmer_authorized:true,
-      first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''
-    }});
-    if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Farmer account creation failed.');
-    setAccountCreated(true);setInitialPassword('');
-    return data;
-  };
-
   const submit=async()=>{
     setBusy(true);try{
       if(!intakeId)throw new Error('Create the assisted intake first.');
@@ -186,7 +170,7 @@ export default function AgentRegister(){
       {documentRequirements.map(d=><View key={d.type} style={styles.doc}><View style={{flex:1}}><Text style={styles.label}>{d.label||d.type} · {d.required===false?'OPTIONAL':'REQUIRED'}</Text>{d.description?<Text style={styles.copy}>{d.description}</Text>:null}<Text style={styles.copy}>{docs[d.type]||'Not uploaded'}</Text></View><Pressable disabled={!intakeId||intakeStatus!=='draft'||busy} onPress={()=>uploadDocument(d)} style={[styles.upload,(!intakeId||intakeStatus!=='draft'||busy)&&{opacity:0.45}]}><Text style={styles.uploadText}>UPLOAD</Text></Pressable></View>)}
       
       
-      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'Farmer account: {accountCreated?'CREATED':'PENDING'}. The farmer must verify this same phone number, verify email if supplied, change the initial password, sign in and claim the application in Phase 1 Verification. The farmer must review and submit the claimed draft before it becomes visible to Admins.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it.'}</Text></View>:null}
+      {intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>ASSISTED INTAKE · {intakeStatus.toUpperCase()}</Text><Text style={styles.copy}>Reference: {intakeId}</Text><Text style={styles.copy}>{intakeStatus==='awaiting_farmer_claim'?'The farmer must create their own GAIA account, verify this same phone number, and claim the application in Phase 1 Verification. The farmer must review and submit the claimed draft before it becomes visible to Admins.':'This pending intake is associated with the verified phone number entered above. The Agent cannot claim or approve it.'}</Text></View>:null}
       {!intakeId?<Pressable disabled={busy||!farmerAuthorized} onPress={async()=>{setBusy(true);try{await createIntake();Alert.alert('Assisted draft created','Sensitive identifiers have been encrypted. Upload the mandatory NIN slip and any optional evidence.');}catch(e:any){Alert.alert('Could not create draft',e.message||'Try again.');}finally{setBusy(false);}}} style={[styles.primary,(!farmerAuthorized||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>CREATE ENCRYPTED ASSISTED DRAFT</Text>}</Pressable>:null}
       {intakeId&&intakeStatus==='draft'?<>
         <Pressable disabled={busy} onPress={async()=>{setBusy(true);try{await saveDraft();Alert.alert('Draft saved','Fields and encrypted identity credentials updated.');}catch(e:any){Alert.alert('Save failed',e.message);}finally{setBusy(false);}}} style={styles.secondary}><Text style={styles.buttonText}>SAVE DRAFT</Text></Pressable>
