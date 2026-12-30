@@ -370,13 +370,13 @@
       "name": "Goss's wilt and blight",
       "pathogen": "Clavibacter nebraskensis",
       "pathogen_group": "bacterial",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "umn_gosss_wilt_2018",
+        "crop_protection_network_gosss_overview"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_maize_streak_disease",
@@ -397,13 +397,13 @@
       "name": "Maize dwarf mosaic",
       "pathogen": "Maize dwarf mosaic virus",
       "pathogen_group": "viral",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "uc_ipm_maize_dwarf_mosaic",
+        "tamu_corn_disease_handbook_mdmv"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_maize_lethal_necrosis",
@@ -423,39 +423,40 @@
       "name": "Maize chlorotic mottle",
       "pathogen": "Maize chlorotic mottle virus",
       "pathogen_group": "viral",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "cimmyt_mln_manual_2021",
+        "hawaii_mcmv_fact_sheet"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_maize_rayado_fino",
       "name": "Maize rayado fino",
       "pathogen": "Maize rayado fino virus",
       "pathogen_group": "viral",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "dpv_maize_rayado_fino_220",
+        "tamu_corn_leafhopper_red_stunt"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_corn_stunt",
       "name": "Corn stunt",
       "pathogen": "Spiroplasma kunkelii",
       "pathogen_group": "other",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "uc_ipm_corn_stunt",
+        "okstate_integrated_corn_stunt_2026",
+        "bayer_red_stunt_complex"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent maize pathologist review, pathogen taxonomy verification and Nigerian surveillance/field validation; not enabled for autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     }
   ],
   "governance": {
@@ -471,7 +472,8 @@
       "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation.",
       "Five further candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation.",
       "Five additional maize candidates now have structured source-checked records; all remain research seeds pending independent expert review and Nigerian field validation.",
-      "Five further maize candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation."
+      "Five further maize candidate entities now have source-checked structured records; all remain research seeds pending independent expert review and Nigerian field validation.",
+      "Five additional maize diseases have source-checked structured research records. Their references do not establish Nigerian occurrence; all require independent expert review and local field validation."
     ]
   }
 }
