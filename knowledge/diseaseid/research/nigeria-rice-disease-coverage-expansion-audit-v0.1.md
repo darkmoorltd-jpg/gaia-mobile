@@ -583,3 +583,71 @@ RAPD molecular types are anonymous dominant-marker clusters, not genome phylogen
 | Xoo | Valid 2013 RAPD article reuses 2009 panel; Nigerian host cultivars and country-level Mta1/Mtb evidence | No exact farm/state/collection-date or current culture custody; RAPD is not genome taxonomy |
 
 No culture material has been requested, obtained or tested. No institutional or author contact has been made. No isolate is confirmed viable or currently held at a named repository. Rice Priority 1 remains open.
+
+
+## 17. Priority 1H — isolate custody and sequence-provenance audit (30 December 2026)
+
+### 17.1 RYMV: Alkali 2012 thesis remains an abstract-level molecular record; no new accessions recovered
+
+The ABU repository confirms the 7.08 MB thesis file exists and exposes an abstract with field/screenhouse work from 2008–2010, six serological profiles (Sep A–F), and molecular strain labels S1, S2 and SX with state-level distributions. However, the repository's file link could not be retrieved in this audit environment and the complete methods, isolate tables, molecular targets/primers, sequence chromatograms, accession numbers and isolate-to-state crosswalk were not inspected. The thesis must therefore remain **abstract-level evidence**, not a sequence-audited molecular dataset.
+
+No GenBank accession is newly attributed to Alkali's S1/S2/SX isolates. Existing historical Nigerian sequence records (Nia U23142; Ni1 AJ608213; Ni2 AJ608214) remain separate records and must not be conflated with Alkali's 2008–2010 isolates without a documented crosswalk.
+
+### 17.2 RYMV: six additional named Nigerian field isolates with controlled pathogenicity evidence
+
+Onwughalu et al. (2020), *Research Journal of Applied Sciences* 15(1):27–35, DOI not identified in the inspected PDF, reports six RYMV isolates collected in 2016:
+- Mararaba-Obi — Nasarawa State.
+- Gulu — Niger State.
+- Wuya — Niger State.
+- Edozhigi — Niger State.
+- Makurdi — Benue State.
+- Obubu-Ofu — Kogi State.
+
+The isolates were tested in a screenhouse at NCRI Badeggi from May to October 2016. The experiment used six isolates, eight rice genotypes and three inoculation regimes in a replicated split-split plot design. Virus detection included ACP-ELISA; strain/serological profiling used TAS-ELISA with monoclonal antibodies A, G and D; a back-inoculation test used susceptible FKR 28.
+
+The authors classified four isolates (Obubu-Ofu, Wuya, Makurdi and Mararaba-Obi) as serogroup/strain 1 and two (Edozhigi and Gulu) as serogroup/strain 2. The paper reports isolate-dependent host responses. This adds named, geographically attributable experimental isolates, but it does not establish molecular sequence lineages: no RT-PCR sequence confirmation or GenBank accessions were reported in the inspected paper. Its serological S1/S2 labels must not automatically be equated with Alkali's molecular S1/S2 labels. The six isolates were tested at one screenhouse site and do not provide a prevalence estimate.
+
+### 17.3 Rice blast: published evidence of an ILRI biobank holding a Nigerian-origin isolate
+
+Mutiga et al. (2023), *Phytopathology* 113(7), DOI 10.1094/PHYTO-10-22-0379-R, reports that an eight-isolate African M. oryzae panel included:
+- Kenya: four isolates.
+- Tanzania: two isolates.
+- Benin: one isolate.
+- Nigeria: one isolate.
+
+The article explicitly states that the isolates were stored at -20°C on dry filter papers in a Biobank at the International Livestock Research Institute (ILRI) Biosciences Facility, in 2-ml vials. The study used the panel for controlled inoculation of a 56-genotype rice panel.
+
+**What this establishes:** published evidence that a Nigerian-origin M. oryzae isolate was included in an eight-isolate working panel reported as stored at the ILRI Biosciences Facility.
+
+**What this does not establish:** the accessible article text does not identify the Nigerian isolate code. It does not prove that NG0104, NG0110, NG0135, NG0153 or any of the four Lee dissertation isolate IDs are the Nigerian isolate in the eight-isolate panel. Nor does a 2023 publication establish current 2026 viability, current inventory, custody authority or availability for transfer. A direct custodian confirmation and isolate-code crosswalk are still required.
+
+The public genome records for NG0104 and NG0110 remain evidence of sequence data, not proof that viable cultures are currently held at ILRI. Public assemblies cannot substitute for live material.
+
+### 17.4 Xoo: 2026 population-genomics study identifies a major IRD culture collection, but does not yet resolve the Nigerian XNG isolates
+
+Quibod et al. (2026), *PLOS Pathogens* 22(9):e1014015, DOI 10.1371/journal.ppat.1014015, published 17 September 2026, reports a population-genomics study based on the IRD (Institut de Recherche pour le Développement) Xanthomonas collection (CIX). The article describes CIX as containing Xoo strains from rice or rice relatives sampled from the late 1970s to the present. It analysed 333 strains from nine African countries by MLVA; 56 were selected for new long-read sequencing and combined with public genomes to analyse 87 AfXoo genomes. Core-genome/SNP phylogeny and BAPS analysis resolved five populations: three monophyletic groups, one polyphyletic/recombinant group and one single-strain lineage.
+
+Data availability is stated as ENA project PRJEB100987, with supplementary S1 Dataset containing the MLVA strain register and S2 Dataset containing genome metadata; annotations are linked to Zenodo record 21804197.
+
+**Critical limitation:** the accessible main article does not list the nine countries or expose the isolate-level supplementary tables in this audit. Nigeria's inclusion in the 333-strain collection has therefore not been verified here. No match has been established between historical WARDA codes XNG-12 through XNG-16 and the IRD CIX isolate codes. The CIX collection is not the same repository as the historically cited WARDA Plant Pathology Unit collection, and its live-culture status cannot be transferred to the XNG codes by inference.
+
+The 2026 paper is a high-value retrieval target: inspect S1/S2 datasets, identify country and isolate-code fields, and only then test whether any Nigerian isolates match the old XNG panel. Even if Nigeria is represented, a match requires explicit isolate identifier/provenance equivalence, not similar country labels or host cultivars.
+
+### 17.5 Priority 1H disposition
+
+| Track | Evidence advanced | Still unresolved |
+|---|---|---|
+| Alkali RYMV thesis | Repository metadata and abstract-level state/strain map reconfirmed | Full thesis tables/methods and molecular sequence accessions inaccessible; no isolate crosswalk |
+| RYMV field isolates | Six 2016 isolates named by village/state; ELISA serogroup and screenhouse pathogenicity reported | No sequence accessions; serological S1/S2 labels cannot be equated with molecular lineages |
+| Rice blast custody | 2023 paper reports one Nigerian-origin isolate in an eight-isolate panel stored in ILRI biobank | Exact Nigerian isolate code, link to NG codes, 2026 custody and viability not confirmed |
+| Xoo custody/genomics | 2026 paper documents IRD CIX, 333 strains, 9 African countries, ENA PRJEB100987 and 87 genomes | Country/isolate-level supplement not inspected; Nigeria membership and XNG-12–16 crosswalk not established; IRD CIX not WARDA |
+
+### 17.6 Required follow-up before any material is treated as available
+
+1. Obtain the full Alkali thesis directly from ABU's repository or author; capture the exact file, pages, methods, accession table and appendices. Do not buy or use third-party thesis copies as an authoritative source when the institutional repository is the source of record.
+2. Request ILRI Biobank's current inventory and written confirmation of the Nigerian isolate's code, source metadata, storage status, viability, access conditions and material-transfer requirements. Ask specifically whether it is any of the NG0104/NG0110/NG0135/NG0153 or Lee NG- codes; do not assume.
+3. Download and inspect the Quibod et al. 2026 S1/S2 supplementary spreadsheets and ENA PRJEB100987 metadata. Record every country, strain name, BioSample, accession, collection date and host. Establish whether Nigeria is represented before creating a Nigeria Xoo genomic evidence claim.
+4. Contact the original Onasanya/Nwilene study authors and the historically named WARDA/AfricaRice custodians for XNG-12 through XNG-16 provenance, original collection site/date/collector, accession numbers, present custodian, live-culture status, DNA availability and permission for re-identification. No contact has been made as part of this audit.
+5. If material is found, require authenticated chain of custody, institutional biosafety and MTA/transfer approvals, re-culture/viability testing, Xoo/Xoc differential assays, sequence-based identity confirmation and pathogenicity evidence before assigning diagnostic ground-truth status.
+
+No samples, cultures or DNA extracts were received or tested in Priority 1H. No custodian, author or institution has confirmed current holdings or granted access. No formal requests were sent. The rice evidence inventory is a literature and public-record evidence map, not a live culture inventory or validated diagnostic dataset.
