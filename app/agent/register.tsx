@@ -6,6 +6,7 @@ import { useTheme } from '../../src/theme';
 import { useAuth } from '../../src/store/auth';
 import { supabase } from '../../src/api/supabase';
 import PhaseOneRegistrationFields from '../../src/components/identity/PhaseOneRegistrationFields';
+import { normalizeNigeriaPhone } from '../../src/utils/nigeriaPhone';
 
 type Field = { key:string; label:string; type?:string; required?:boolean; options?:string[]; placeholder?:string; };
 type DocRequirement = { type:string; label?:string; required?:boolean; description?:string; };
@@ -28,15 +29,6 @@ function sha256(ascii:string) {
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
 }
 
-function normalizeNgPhone(input:string) {
-  const digits=input.replace(/\D/g,'');
-  if(input.trim().startsWith('+234')&&digits.length===13)return input.trim();
-  if(digits.length===11&&digits.startsWith('0'))return '+234'+digits.slice(1);
-  if(digits.length===10&&/^[789]/.test(digits))return '+234'+digits;
-  if(digits.length===13&&digits.startsWith('234'))return '+'+digits;
-  throw new Error('Enter a valid Nigerian mobile number, e.g. 08012345678 or +2348012345678.');
-}
-
 export default function AgentRegister(){
   const router=useRouter();const {palette}=useTheme();const agent=useAuth((s:any)=>s.user);
   const styles=useMemo(()=>makeStyles(palette),[palette]);
@@ -56,7 +48,7 @@ export default function AgentRegister(){
 
   const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
   const applicantAge=()=>{const value=String(payload.date_of_birth||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime())||d.getFullYear()!==Number(value.slice(0,4))||d.getMonth()+1!==Number(value.slice(5,7))||d.getDate()!==Number(value.slice(8,10)))return null;const now=new Date();let a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a;};
-  const normalizedPayload=()=>({...payload,phone:normalizeNgPhone(String(payload.phone||''))});
+  const normalizedPayload=()=>({...payload,phone:normalizeNigeriaPhone(String(payload.phone||''))});
 
   const validate=()=>{
     for(const f of fields){if(f.required&&String(payload[f.key]??'').trim()==='')throw new Error(f.label+' is required.');}
