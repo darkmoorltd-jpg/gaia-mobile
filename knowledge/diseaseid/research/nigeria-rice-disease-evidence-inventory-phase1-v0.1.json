@@ -1,7 +1,7 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "review_date": "2026-12-30",
   "status": "priority_1_primary_source_audit_started_four_priority_diseases_evidence_records_added_full_text_verification_pending",
   "jurisdiction": "NG",
@@ -18,7 +18,8 @@
     "African/regional evidence is not Nigerian occurrence evidence without country-specific support.",
     "Do not infer pathogen species, strain, race or virus identity from RGB images.",
     "Separate infectious disease from abiotic disorders, insects, weeds, nematodes and postharvest defects.",
-    "No pesticide or seed-treatment prescription without current Nigerian registration, label, efficacy and local-context verification."
+    "No pesticide or seed-treatment prescription without current Nigerian registration, label, efficacy and local-context verification.",
+    "Retracted publications are excluded from evidence synthesis and training labels; retain only an exclusion record to prevent accidental reuse."
   ],
   "sources": [
     {
@@ -200,6 +201,26 @@
       "url": "https://agris.fao.org/search/en/providers/122535/records/65deb4110f3e94b9e5d099bf",
       "scope": "Warri tidal mangrove field experiment over 1997/98–1999/2000; brown spot, leaf scald and leaf smut incidence under transplanting dates and nitrogen treatments.",
       "limitations": "AGRIS abstract lacks plot counts, full scoring protocol, isolate methods and numerical effect sizes."
+    },
+    {
+      "id": "onasanya_west_africa_xoo_genotypes_2013",
+      "title": "Two genotypes of Xanthomonas oryzae pv. oryzae virulence identified in West Africa",
+      "publisher": "International Journal of Genetics and Molecular Biology / Afe Babalola University repository",
+      "year": 2013,
+      "doi": "10.5897/IJGMB2013.0070",
+      "url": "https://eprints.abuad.edu.ng/348/",
+      "scope": "Abstract reports 50 isolates from seven West African countries, 12 Operon primers selected after screening 60, and molecular virulence genotype groups Mta/Mtb.",
+      "limitations": "Country-specific isolate count and source locations require full-text tables; anonymous Operon fingerprints are not modern genome phylogeny or formal pathotypes."
+    },
+    {
+      "id": "onasanya_retracted_isrn_2013",
+      "title": "Genetic Analysis and Molecular Identification of Virulence in Xanthomonas oryzae pv. oryzae Isolates",
+      "publisher": "ISRN Molecular Biology / PubMed",
+      "year": 2013,
+      "doi": "10.1155/2013/160157",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27335673/",
+      "scope": "Bibliographic exclusion record only.",
+      "limitations": "PubMed marks this publication as retracted. Excluded from evidence synthesis, training labels and performance claims."
     }
   ],
   "candidate_diseases": [
@@ -325,7 +346,8 @@
         "awoderu_bacterial_rice_west_africa_1991",
         "onasanya_xoo_isozyme_2008",
         "onasanya_xoo_pathotypes_2009",
-        "maji_imolehin_blb_resistance_2024"
+        "maji_imolehin_blb_resistance_2024",
+        "onasanya_west_africa_xoo_genotypes_2013"
       ],
       "visual": [
         "water-soaked yellow lesions from tips/margins",
