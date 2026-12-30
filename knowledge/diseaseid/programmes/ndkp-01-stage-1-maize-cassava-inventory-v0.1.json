@@ -466,11 +466,12 @@
       "nigeria_status": "Nigeria-specific occurrence not established in this inventory; retain as global differential/watch item",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "rapid wilt and vascular discoloration, often around reproductive stages"
+        "Late wilt is reported mainly in specific regions outside Nigeria; retain only as a global differential/watch item pending Nigerian surveillance.",
+        "Field history and vascular examination; pathogen confirmation requires laboratory testing."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "field history and vascular examination; pathogen confirmation requires laboratory testing"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -482,11 +483,12 @@
       "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "narrow translucent or water-soaked streaks between veins, often visible with backlighting"
+        "Narrow translucent or water-soaked streaks between veins, sometimes visible with backlighting.",
+        "Differentiate from fungal leaf spots and abiotic streaking; bacterial testing required."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "differentiate from fungal leaf spots and abiotic streaking; bacterial testing required"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -498,11 +500,12 @@
       "nigeria_status": "Nigeria-specific causal agent and occurrence require source review",
       "priority": "medium",
       "diagnostic_focus": [
-        "soft, water-soaked stalk tissue, collapse and possible unpleasant odour"
+        "Soft, water-soaked stalk tissue, collapse and possible unpleasant odour.",
+        "Inspect internal stalk tissue; laboratory isolation/identification needed."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "inspect internal stalk tissue; laboratory isolation/identification needed"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -514,11 +517,12 @@
       "nigeria_status": "Nigeria-specific confirmation not established in this inventory; high-consequence surveillance item",
       "priority": "watchlist_high_consequence",
       "diagnostic_focus": [
-        "severe chlorosis, mottling, necrosis and plant decline may occur"
+        "Severe chlorosis, mottling, necrosis and plant decline may occur.",
+        "Cannot identify the virus combination from symptoms; validated multiplex molecular testing required."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "cannot identify virus combination from symptoms; validated multiplex molecular testing required"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -530,11 +534,12 @@
       "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "mosaic, chlorotic striping and stunting may occur"
+        "Mosaic, chlorotic striping and stunting may occur.",
+        "Differentiate from maize streak and nutrient disorders; molecular confirmation required."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "differentiate from maize streak and nutrient disorders; molecular confirmation required"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -546,11 +551,12 @@
       "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "stunting, leaf reddening or yellowing and abnormal ear development may occur"
+        "Stunting, leaf reddening or yellowing and abnormal ear development may occur.",
+        "Symptoms overlap with other systemic disorders; molecular confirmation required."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "symptoms overlap with other systemic disorders; molecular confirmation required"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -562,11 +568,12 @@
       "nigeria_status": "Nigeria-specific causal agents and prevalence require source review",
       "priority": "high",
       "diagnostic_focus": [
-        "poor emergence, seed decay, pre- or post-emergence seedling death and root/collar lesions"
+        "Poor emergence, seed decay, pre- or post-emergence seedling death and root/collar lesions.",
+        "Inspect seed, roots and collar; isolate/assay pathogen rather than infer from stand gaps."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "inspect seed, roots and collar; isolate/assay pathogen rather than infer from stand gaps"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -578,11 +585,12 @@
       "nigeria_status": "Nigeria-specific maize species and distribution require source review",
       "priority": "medium",
       "diagnostic_focus": [
-        "root galls, stunting and patchy poor growth"
+        "Root galls, stunting and patchy poor growth.",
+        "Wash roots and examine galls; extract and identify nematodes to species where needed."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "wash roots and examine galls; extract and identify nematodes to species where needed"
+        "apsnet_corn_diseases"
       ]
     },
     {
@@ -594,11 +602,12 @@
       "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
       "priority": "watchlist",
       "diagnostic_focus": [
-        "patchy stunting and reduced root function; cysts are microscopic/small and not reliably visible in phone images"
+        "Patchy stunting and reduced root function; cysts are not reliably visible in phone images.",
+        "Soil/root extraction and specialist nematode identification required."
       ],
-      "record_status": "apsnet_corn_diseases",
+      "record_status": "catalogue_only_research_required",
       "source_ids": [
-        "soil/root extraction and specialist nematode identification required"
+        "apsnet_corn_diseases"
       ]
     }
   ],
