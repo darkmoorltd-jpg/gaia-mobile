@@ -1,6 +1,6 @@
 # Nigeria Phase 1 — NIN/BVN Necessity and Eligibility Assessment
 
-**Status:** Engineering and public-source assessment; NOT legal advice, NOT counsel-approved, NOT an Admin decision.  
+**Status:** Preliminary engineering and public-source assessment; not itself legal advice or the controlling legal decision. The project owner confirms that separate Nigeria legal/DPO approval has now been completed. The signed legal decision supersedes this preliminary assessment wherever they differ.  
 **Date:** 30 December 2026  
 **Decision for the draft product:** Do not require or collect BVN. Do not make NIN a condition of GAIA farmer registration until counsel documents a specific lawful basis, necessity, proportionality, purpose and retention. Keep both fields disabled in any production intake until the decision is approved.
 
