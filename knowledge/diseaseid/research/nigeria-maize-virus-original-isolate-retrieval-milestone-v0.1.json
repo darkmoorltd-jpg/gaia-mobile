@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-01",
   "title": "Nigeria maize-virus original-isolate retrieval milestone",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "review_date": "2026-12-30",
-  "status": "documentary_trace_expanded_historical_etiology_correction_archive_access_not_yet_verified",
+  "status": "archive_enquiry_routes_verified_draft_requests_prepared_no_external_contact_made",
   "scope": {
     "priority_agents": [
       "Maize mottle/chlorotic stunt virus (MMCSV; historical designation)",
@@ -183,6 +183,7 @@
     ]
   },
   "next_actions": [
+    "Send the prepared archive enquiry pack to the verified institutional routes after inserting the sender's identity and contact details; record date sent and responses. No outreach has yet been made.",
     "Correct all downstream descriptions of the 1983 MMCSV work: the proceedings' editorial summary says the etiology was not yet demonstrated, despite the chapter abstract's stronger viral-etiology language.",
     "Send coordinated archive-search requests to IITA Virology/GHU and the IITA Insect Museum, explicitly asking for inventory searches rather than assuming holdings.",
     "Send NCRI Amakama a focused request for 1980s field books, Cicadulina vouchers and transfers to IITA.",
@@ -196,5 +197,52 @@
     "Do not equate MMCSV with maize mosaic rhabdovirus or MMMV.",
     "Do not treat historical vector transmission or particle morphology alone as definitive modern species identity.",
     "Do not call any candidate diagnostic_ready or sequence_confirmed until the required original material and independent molecular evidence are obtained and reviewed."
+  ],
+  "archive_contact_leads": [
+    {
+      "institution": "IITA Virology and Molecular Diagnostics Unit / Germplasm Health Unit",
+      "contact": "Lava Kumar",
+      "email": "l.kumar@cgiar.org",
+      "basis": "Current IITA staff profile identifies him as head of the relevant units.",
+      "source": "https://iita.org/staff/kumar-lava/"
+    },
+    {
+      "institution": "IITA general contact",
+      "email": "iita@cgiar.org",
+      "basis": "Official IITA contact page.",
+      "source": "https://iita.org/contact-us/"
+    },
+    {
+      "institution": "University of Lagos / 2006 study corresponding author",
+      "contact": "M. A. Taiwo",
+      "email": "monitaiwo@yahoo.com",
+      "basis": "Email listed in the 2006 paper's author details.",
+      "source": "https://apsjournals.apsnet.org/doi/10.1094/PD-90-0199"
+    },
+    {
+      "institution": "IITA-Benin insect collection",
+      "contact": "Georg Goergen",
+      "email": "g.goergen@cgiar.org",
+      "basis": "Listed as contact/curator in CGIAR non-plant taxa collection inventory; current role should be reconfirmed.",
+      "source": "https://cgkb.cgiar.croptrust.org/images/file/management/specialized_collections/Non-Plant-Taxa_List-of-Collections.pdf"
+    },
+    {
+      "institution": "NCRI Amakama outstation",
+      "email": "amakama@ncribadeggi.org.ng",
+      "basis": "Listed on NCRI official outstation email page.",
+      "source": "https://ncribadeggi.org.ng/ict-information-communications-technology/"
+    },
+    {
+      "institution": "NCRI headquarters",
+      "email": "info@ncribadeggi.org.ng",
+      "basis": "Listed on NCRI official contact information.",
+      "source": "https://ncribadeggi.org.ng/ict-information-communications-technology/"
+    }
+  ],
+  "documentary_findings_added": [
+    "The 2006 Lagos MMCSV study lists M. A. Taiwo as corresponding author and provides monitaiwo@yahoo.com; this is a direct route for sample provenance and archive disposition questions.",
+    "IITA's current staff profile lists Lava Kumar as Head of the Germplasm Health Unit / Virology and Molecular Diagnostics Unit and gives l.kumar@cgiar.org.",
+    "NCRI's official website lists amakama@ncribadeggi.org.ng for its Amakama outstation.",
+    "The CGIAR collection inventory lists the IITA-Benin Biodiversity Centre insect collection and identifies Georg Goergen as a contact; current role and availability must be reconfirmed."
   ]
 }
