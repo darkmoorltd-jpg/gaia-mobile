@@ -1,15 +1,15 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "review_date": "2026-12-30",
-  "status": "expanded_nigerian_cocoa_disease_evidence; full_text_extraction_and_expert_review_pending",
+  "status": "expanded_nigerian_cocoa_disease_evidence; quantitative_source_extraction_advanced; independent_expert_review_pending",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
     "jurisdiction": "Nigeria"
   },
-  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback. Additional Nigerian evidence tracks added for Phytophthora nursery dieback, root-knot nematode disease, a six-state CSSV PCR survey, and historical disease watchlist topics; these are not all sequence-confirmed or currently distributed.",
+  "purpose": "Initial Nigeria-focused evidence inventory for cocoa swollen shoot disease/badnavirus complex and black pod disease, with a limited canker-associated fungal evidence track. Not exhaustive, nationally representative, expert-approved or diagnostic-release ready. This revision resolves the CRVBV GenBank accession list and extracts black-pod tree-incidence denominator and pod-severity scoring from full-text sources; it adds Nigerian evidence tracks for Phytophthora diversity and mirid-associated dieback. Additional Nigerian evidence tracks added for Phytophthora nursery dieback, root-knot nematode disease, a six-state CSSV PCR survey, and historical disease watchlist topics; these are not all sequence-confirmed or currently distributed. This revision extracts the six-state 2021 CSSV survey's leaf/tree and mealybug denominators, state-level PCR-positive leaf counts, and the 2009 M. incognita clone resistance classifications; it records internal reporting inconsistencies rather than silently resolving them.",
   "evidence_rules": [
     "Keep historical CSSV serology, CSSD-associated badnavirus PCR, and sequence-defined CRVBV evidence distinct.",
     "Do not infer virus species from swollen-shoot symptoms or from legacy ELISA strain reactivity.",
@@ -191,19 +191,19 @@
       "year": 2009,
       "url": "https://www.m.elewa.org/JABS/2009/17/4.pdf",
       "source_type": "primary_greenhouse_and_nursery_pathogenicity_experiment",
-      "scope": "CRIN and University of Agriculture Abeokuta researchers tested 12 cacao clones in screenhouse and nursery experiments with 0 or 5,000 M. incognita eggs per seedling, four replicates, evaluating growth and nematode response. Reports M. incognita as a Nigerian cocoa seedling pathogen and evaluates host response.",
-      "limits": "Controlled inoculation establishes pathogenic potential under experiment, not field prevalence or the cause of any particular field dieback. Extract complete tables and clone-specific resistance statistics before using cultivar rankings."
+      "scope": "CRIN Ibadan screenhouse and nursery experiments, initiated January 2007, used 12 cacao genotypes (ten candidate clones plus F3 Amazon and Amelonado susceptible checks), 0 or 5,000 M. incognita eggs per seedling, four inoculated and four uninoculated pots per genotype in the screenhouse, and a separate nursery re-validation with four replicates per treatment. Root gall index (0–5), eggs/juveniles, reproduction factor (Pf/Pi) and plant growth/dry matter were measured. Reported classifications: resistant—LCTEEN, T12/11, AMAZ 15-15; tolerant—T65/7, ICS1; susceptible—MXC67, T86/2, PA150, T101/15 (called T101/11 in Table 1), T53/5, F3 Amazon and Amelonado. Table 1 reports greenhouse reproduction factors: MXC67 1.35, T86/2 1.53, PA150 1.69, LCTEEN 0.97, T12/11 0.99, T101/11 2.24, T53/5 1.20, T65/7 1.93, ICS1 1.45, AMAZ 15-15 1.00, F3 Amazon 1.62, Amelonado 2.82. Nursery classifications are reported as consistent with the greenhouse categories.",
+      "limits": "Controlled inoculation at CRIN supports host-response/pathogenicity evidence, not field prevalence. The paper contains internal reporting issues requiring caution: abstract/methods identify T101/15, but Table 1 labels the row T101/11; the methods state 192 pots while also describing eight pots per genotype for 12 genotypes (which arithmetically totals 96 pots), with a separate nursery re-validation. Do not silently normalize the clone code or experimental pot denominator. The abstract's 'twelve clones' includes two susceptible checks; the discussion says ten candidate clones. Resistance ratings are experiment-specific, not universal cultivar guarantees."
     },
     {
       "id": "cssv_nigeria_survey_2021",
       "title": "Cacao swollen shoot virus detection and DNA barcoding of its vectors and putative vectors in Theobroma cacao L. by using polymerase chain reaction",
-      "authors": "Primary research team; verify full author list from article",
+      "authors": "Obok EE; Aikpokpodion PO; Ani OC; Allainguillaume J; Wetten A",
       "publisher": "Peer-reviewed article, PubMed Central PMC9645568",
       "year": 2021,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9645568/",
       "source_type": "primary_multistate_molecular_field_survey",
-      "scope": "Survey sampled symptomatic and asymptomatic leaves and female mealybugs in Abia, Akwa Ibom, Cross River, Edo, Ondo and Oyo States. Abstract reports 2,568 cacao leaves from 1,052 trees screened by PCR using CSSV-specific ORF1 primers, with vector barcoding objectives.",
-      "limits": "Extract state-by-state sample counts, PCR positives, sequence accessions, assay specificity, mealybug taxa and tree-level sampling frame from full text before reporting prevalence or species distribution. CSSV primer positivity must not be conflated with CRVBV/CSSGMV genome confirmation."
+      "scope": "Field surveys in Abia, Akwa Ibom, Cross River, Edo, Ondo and Oyo (2012, 2013 and 2016): 1,052 trees inspected; 2,568 leaf samples (477 symptomatic, 2,091 asymptomatic). ORF1 PCR detected 166/2,568 leaves (6.46%): 124/477 symptomatic and 42/2,091 asymptomatic. State positive-leaf counts: Ondo 53 (41 symptomatic, 12 asymptomatic; 31.9% of all positives); Oyo 42 (34+8; 25.4%); Cross River 26 (16+10; 15.7%); Abia 19 (13+6; 11.4%); Akwa Ibom 15 (11+4; 9.0%); Edo 11 (9+2; 6.6%). The paper separately reports 34 areas surveyed and 19 areas with at least one positive sample; state area-prevalence values are Ondo 5/6 (83.3%), Oyo 6/8 (75.0%), Cross River 4/8 (50.0%), Abia 1/3 (33.3%), Akwa Ibom 2/6 (33.3%) and Edo 1/3 (33.3%). These are proportions of surveyed areas, not tree-level prevalence. Mealybug collection: 526 total (295 leaf, 156 pod, 75 trunk/stem); COI/morphology identified Planococcus citri 297, Formicococcus njalensis 118, Planococcus minor 43, Paracoccus marginatus 15, Pseudococcus jackbeardsleyi 13, Ferrisia virgata 12, Paraputo loranthi 11; 17 COI samples had no matching pseudococcid sequence. Five representative Nigerian CSSV PCR sequences are labelled 951_Nigeria, 989_Nigeria, 950_Nigeria, 1004_Nigeria and 1007_Nigeria in the phylogeny; accession numbers were not captured in the accessible extracted text.",
+      "limits": "The study used a degenerate ORF1 primer pair designed from six published CSSV genome sequences and sequenced representative PCR products; do not equate the 166 leaf PCR positives with 166 sequence-confirmed virus genomes or with CRVBV/CSSGMV. The 1,052 denominator is trees inspected, whereas 2,568 is leaf samples and 34/19 is surveyed areas/infected areas; keep these units distinct. The abstract says 2,568 leaves and results/table provide matching totals. Mealybug abundance is not evidence that every species is a competent vector; the authors classify some as putative vectors and specifically call for further vector competence work. Obtain accession numbers and sequence-to-sample crosswalk before sequence-level promotion."
     },
     {
       "id": "crin_annual_report_2021_cocoa_associated_fungi",
@@ -227,6 +227,28 @@
       "source_type": "historical_primary_field_control_observations",
       "scope": "Historical paper reports spraying experiments initiated in Trinidad and continued in Nigeria in 1950, addressing witches' broom, black pod and pink disease. Abstract notes pod losses may include Phytophthora and Diplodia infections in addition to witches' broom disease.",
       "limits": "Abstract alone does not establish Nigerian occurrence, pathogen identity or incidence for each named disease; retrieve full paper and separate Nigerian trial observations from Trinidad work. Witches' broom and pink disease should remain historical watchlist records until Nigerian-specific diagnosis and causal agent evidence are extracted."
+    },
+    {
+      "id": "bello_et_al_phytophthora_species_18_farms",
+      "title": "Identification of Phytophthora species on cocoa pods and pod husks using three culture media",
+      "authors": "Bello MO; Oloye FF; Adejumo TO; Akinbobola A",
+      "publisher": "Pakistan Journal of Scientific and Industrial Research; full-text PDF located",
+      "year": 2012,
+      "url": "https://www.pjsir.org/editorial-process/articles/1041_20061452_IDENTIFICATION-OF-PHYTOPHTHORA-SPECIES-ON-COCOA-PODS-AND-POD-HUSKS-USING-THREE-CULTURE-MEDIA.pdf",
+      "source_type": "primary_multifarm_isolation_and_morphological_identification",
+      "scope": "Cocoa pod/pod-husk material from 18 farms across Ondo, Osun, Ogun and Ekiti was cultured on V8 tomato-based medium, cocoa-bean medium and cocoa pod/bean medium. Authors report morphologically identified P. palmivora at ten locations, P. megakarya at four and P. tropicalis at four. V8 medium yielded the strongest isolation performance among the media tested.",
+      "limits": "Species identification was based on sporangial morphology in the located report; no sequence confirmation or pathogenicity test is established by the abstract. Confirm the full paper's exact isolate counts, farm-to-species mapping and diagnostic criteria before using species-level labels. This is not a national prevalence survey."
+    },
+    {
+      "id": "ayanwole_et_al_2025_cocoa_endophyte_biocontrol",
+      "title": "Biological control of Phytophthora spp. using endophytic fungi isolated from cocoa (Theobroma cacao L.) pods and leaves",
+      "authors": "Ayanwole SA et al.; complete author list to verify from full article",
+      "publisher": "Nigerian Society for Plant Protection journal, 39(1)",
+      "year": 2025,
+      "url": "https://journal.nsppnigeria.org/index.php/1/article/view/223",
+      "source_type": "primary_endophyte_isolation_and_in_vitro_antagonism",
+      "scope": "Cocoa pod and leaf endophytes were isolated and screened in vitro against a Phytophthora megakarya isolate using dual-culture assay. Reported inhibition: Trichoderma asperellum 83.92%, T. harzianum 75.35%; Fusarium solani 17.58%, F. oxysporum 17.55%, Colletotrichum gloeosporioides 17.90%, Curvularia lunata 14.70% and Pythium ultimum 13.60%.",
+      "limits": "In-vitro antagonism does not establish field efficacy, disease suppression in living cacao, safety, formulation performance or causal status of the endophytes. Verify isolate counts, controls, replication, statistical analysis and identity methods from full text before product or treatment recommendations."
     }
   ],
   "candidate_diseases": [
@@ -402,7 +424,9 @@
         "crin_annual_report_2016_phytophthora_diversity",
         "kolawole_goss_2015_pm_megakarya_population",
         "etaware_adedeji_2019_black_pod_outbreak",
-        "etaware_et_al_2020_etapod_plos"
+        "etaware_et_al_2020_etapod_plos",
+        "bello_et_al_phytophthora_species_18_farms",
+        "ayanwole_et_al_2025_cocoa_endophyte_biocontrol"
       ],
       "visual": [
         "water-soaked brown lesions expanding across pod surface",
@@ -496,7 +520,8 @@
       "limits": [
         "Above-ground symptoms are nonspecific; root galling and nematode identification are required.",
         "Greenhouse inoculation does not establish national field prevalence.",
-        "Do not recommend nematicides without current Nigerian registration and label review."
+        "Do not recommend nematicides without current Nigerian registration and label review.",
+        "The 2009 source itself has a T101/15 versus T101/11 clone-code discrepancy and a 192-pot versus 96-pot arithmetic inconsistency in the screenhouse methods; preserve both source statements pending author clarification."
       ]
     },
     {
@@ -530,6 +555,10 @@
     }
   ],
   "next_tracks": [
+    "2021 CSSV survey: retrieve and crosswalk accession numbers for the five representative Nigerian sequences (951_Nigeria, 989_Nigeria, 950_Nigeria, 1004_Nigeria, 1007_Nigeria); do not convert the 166/2,568 leaf PCR result into genome-confirmed cases.",
+    "Obtain the 2009 Okeniyi et al. authors' clarification for T101/15 versus T101/11 and the screenhouse 192-pot versus 96-pot inconsistency; preserve the reported classification table as source data, not as corrected cultivar metadata.",
+    "Audit Bello et al. full text for exact Phytophthora isolate counts, farm-by-species distribution and pathogenicity/sequence evidence; species assignments currently remain morphology-based.",
+    "Audit Ayanwole et al. 2025 full methods and tables; treat reported dual-culture inhibition as in-vitro screening only, not field-validated biocontrol.",
     "Extract the 2021 six-state CSSV survey state-by-state denominators, positive counts, mealybug identities and sequence accessions; maintain CSSV PCR and CRVBV/CSSGMV species evidence separately.",
     "Audit Chant 1957 and Chant & Hall 1959 full texts for nursery sample denominators, causal Phytophthora isolate identity and epidemiological factors.",
     "Extract Okeniyi et al. 2009 clone-by-clone resistance and nematode reproduction tables; separate controlled pathogenicity from field occurrence.",
@@ -564,7 +593,11 @@
     "This inventory is not integrated into GAIA runtime or a released diagnostic model.",
     "The seven accessions MH785297–MH785303 are identified as Nigerian CRVBV genomes, but their one-to-one mapping to NIG isolate numbers is not fully resolved in this audit.",
     "The CRIN 2016 Phytophthora species assignments are morpho-cultural provisional; the report itself states molecular validation remains necessary.",
-    "The 2015 Phytophthora megakarya population-genomics record is currently represented by a conference abstract, not an audited full paper or recovered raw dataset."
+    "The 2015 Phytophthora megakarya population-genomics record is currently represented by a conference abstract, not an audited full paper or recovered raw dataset.",
+    "The 2021 six-state CSSV survey's 166/2,568 are leaf-level PCR positives; they are not 166 confirmed viral genomes, infected trees, or CRVBV/CSSGMV cases.",
+    "The 2009 root-knot clone study contains unresolved source inconsistencies in clone code and screenhouse pot count; no silent correction has been made.",
+    "The 2012 Phytophthora species assignments in Bello et al. are morphology-based in the located source; no sequence confirmation is asserted.",
+    "The 2025 endophyte antagonism percentages are in-vitro dual-culture results, not evidence of field control efficacy."
   ],
   "primary_source_audit_path": "docs/NDKP_03_COCOA_PHASE_1_PRIMARY_SOURCE_AUDIT.md"
 }
