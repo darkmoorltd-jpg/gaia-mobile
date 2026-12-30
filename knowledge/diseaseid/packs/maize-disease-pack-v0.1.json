@@ -8725,80 +8725,103 @@
       "disease_id": "maize_bacterial_leaf_blight",
       "crop_id": "crop_maize",
       "canonical_name": {
-        "common_name": "Bacterial leaf blight",
-        "scientific_name": "Acidovorax avenae subsp. avenae",
+        "common_name": "Bacterial leaf blight of maize",
+        "scientific_name": "Acidovorax avenae",
         "scientific_name_status": "provisional",
-        "synonyms": []
+        "synonyms": [
+          "Acidovorax avenae subsp. avenae",
+          "Pseudomonas avenae subsp. avenae (historical combination)"
+        ]
       },
       "taxonomy": {
         "pathogen_group": "bacterial",
-        "pathogen_name": "Acidovorax avenae subsp. avenae",
+        "pathogen_name": "Acidovorax avenae",
         "pathogen_name_status": "provisional"
       },
       "disease_class": "infectious_disease",
       "affected_organs": [
         "leaves",
-        "upper_stalk"
+        "stalk"
       ],
       "growth_stages": [
         "seedling",
         "vegetative",
         "tasseling",
         "silking",
-        "grain_filling",
-        "post_harvest"
+        "grain_filling"
       ],
       "symptoms": [
         {
           "symptom_id": "maize_bacterial_leaf_blight_symptom_1",
-          "description": "Leaf lesions may occur as water-soaked or haloed spots and long vein-limited streaks; lesion length and severity vary with moisture and host genotype.",
+          "description": "Reported maize symptoms include brownish-red streaks or blotches on husk/leaf tissues; affected leaves may become brown and later gray or whitish. Published descriptions note variation with maize genotype. This limited description should not be generalized to all Acidovorax-associated maize syndromes.",
           "organ": "leaves",
           "specificity": "supportive",
-          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "progression": "Document whether lesions are streaks/blotches, their position and progression; do not infer the bacterium from colour or streaking alone.",
           "source_ids": [
-            "isf_acidovorax_maize"
+            "plantsdb_acidovorax_maize",
+            "eppo_acidovorax_avenae",
+            "aps_corn_disease_catalogue_2017"
           ]
         }
       ],
       "differentials": [
         {
-          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition": "Bacterial leaf streak of maize",
           "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Differentiate from Xanthomonas bacterial leaf streak, Stewart's wilt, Goss's wilt and fungal leaf blights; laboratory identification is required."
+            "Bacterial leaf streak is associated in APS references with Xanthomonas vasicola pv. vasculorum; do not collapse it into Acidovorax bacterial leaf blight based on linear lesions alone.",
+            "Compare lesion pattern and submit tissue for bacterial isolation and pathogen-specific molecular identification."
           ],
           "tests": [
-            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+            "Culture bacteria from lesion margins and use validated species/pathovar-specific PCR or sequencing; include appropriate controls."
           ],
           "source_ids": [
-            "isf_acidovorax_maize"
+            "aps_corn_disease_catalogue_2017",
+            "aps_acidovorax_leaf_stripe_2014"
           ]
         },
         {
-          "condition": "Abiotic injury or nutrient disorder",
-          "condition_type": "abiotic_disorder",
+          "condition": "Holcus spot or other bacterial leaf spots",
+          "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+            "Holcus spot is a distinct maize disease associated with Pseudomonas syringae pv. syringae; lesion appearance overlaps and is not sufficient for identification."
+          ],
+          "tests": [
+            "Submit fresh lesion-margin tissue for bacterial isolation and validated molecular identification."
           ],
           "source_ids": [
-            "isf_acidovorax_maize"
+            "aps_corn_disease_catalogue_2017"
+          ]
+        },
+        {
+          "condition": "Fungal leaf blights or abiotic injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess lesion morphology, field pattern, crop protection history and weather; visual appearance alone cannot establish bacterial etiology."
+          ],
+          "tests": [
+            "Use microscopy/culture and appropriate molecular tests; investigate nutrient or chemical injury separately where indicated."
+          ],
+          "source_ids": [
+            "plantsdb_acidovorax_maize"
           ]
         }
       ],
       "epidemiology": {
         "risk_factors": [
-          "Seed-associated inoculum and entry through stomata or wounds are reported; warm wet weather favours disease development."
+          "The International Seed Federation pest listing identifies seed association/pathway information for Acidovorax avenae; this does not establish the relative importance of seed transmission in every maize production system."
         ],
         "geographic_evidence": [],
         "uncertainty": [
-          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
-          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+          "EPPO currently lists Acidovorax avenae as the preferred species name and Acidovorax avenae subsp. avenae among other scientific names; older maize literature uses the subspecies combination.",
+          "The available symptom description is limited and does not establish a single invariant syndrome across isolates or maize genotypes.",
+          "No current Nigerian occurrence, prevalence or state-level distribution is established."
         ]
       },
       "transmission": [
         {
-          "route": "Transmission route not asserted beyond the source-supported disease biology.",
-          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "route": "Seed association/pathway has been reported for Acidovorax avenae.",
+          "conditions": "Treat seed transmission as a documented pathway requiring context-specific confirmation; do not infer field prevalence or vector transmission from this record.",
           "source_ids": [
             "isf_acidovorax_maize"
           ]
@@ -8806,16 +8829,17 @@
       ],
       "diagnostic_confirmation": {
         "visual_limits": [
-          "Visual symptoms are overlapping and cannot establish causal species or strain.",
-          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+          "Streaks, blotches and necrosis are nonspecific; photographs cannot identify Acidovorax to species or subspecies.",
+          "Do not merge this record with bacterial leaf streak caused by Xanthomonas or with other bacterial leaf spot diseases."
         ],
         "field_methods": [
-          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
-          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+          "Record cultivar, growth stage, affected organ, lesion distribution, recent rainfall/irrigation, seed source and field history.",
+          "Collect fresh tissue from advancing lesion margins and retain asymptomatic comparison material."
         ],
         "laboratory_methods": [
-          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
-          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+          "Isolate bacteria from surface-disinfected lesion margins using a plant bacteriology laboratory protocol.",
+          "Confirm identity using validated Acidovorax-specific molecular assays and/or sequence suitable diagnostic loci; report resolution at species/subspecies/pathovar level only when assay supports it.",
+          "Use pathogenicity testing and re-isolation when establishing causal association in a new host/geographic context."
         ]
       },
       "image_evidence_requirements": {
@@ -8842,7 +8866,7 @@
       "management": [
         {
           "category": "integrated",
-          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "recommendation": "Use tested planting seed and sanitation practices where supported. Do not prescribe a chemical treatment from this draft; base interventions on confirmed pathogen identity and locally validated extension advice.",
           "evidence_grade": "limited_evidence",
           "jurisdiction_scope": [
             "global_research_context",
@@ -8856,13 +8880,54 @@
       ],
       "sources": [
         {
+          "source_id": "eppo_acidovorax_avenae",
+          "title": "Acidovorax avenae (PSDMAV)",
+          "publisher": "EPPO Global Database",
+          "url": "https://gd.eppo.int/taxon/PSDMAV",
+          "source_type": "taxonomic_database",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Preferred name Acidovorax avenae; lists Acidovorax avenae subsp. avenae as another scientific name and maize bacterial leaf blight among common names."
+        },
+        {
+          "source_id": "aps_corn_disease_catalogue_2017",
+          "title": "Diseases of Corn (syn. Maize)",
+          "publisher": "American Phytopathological Society",
+          "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Maize disease catalogue lists bacterial leaf blight under Pseudomonas avenae subsp. avenae with Acidovorax avenae subsp. avenae synonymy; catalogue-level association, not detailed symptom proof."
+        },
+        {
+          "source_id": "plantsdb_acidovorax_maize",
+          "title": "Bacterial leaf blight and stalk rot (Corn/Maize)",
+          "publisher": "Plant Diseases Database",
+          "url": "https://www.plantdiseases.org/bacterial-leaf-blight-and-stalk-rot-corn-maize",
+          "source_type": "diagnostic_reference",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Reports maize host, Acidovorax avenae, brownish-red streaks/blotches on husk leaves and leaves becoming brown then gray/white; symptoms vary by genotype."
+        },
+        {
           "source_id": "isf_acidovorax_maize",
           "title": "Regulated Pest List: Acidovorax avenae",
           "publisher": "International Seed Federation",
           "url": "https://isfpestlist.worldseed.org/exportpdf/export.php?box=all&idc=0&idp=9&ids=9&kind=pest&str=Acidovorax+avenae",
           "source_type": "diagnostic_standard",
           "retrieved_on": "2026-12-30",
-          "claim_scope": "Acidovorax avenae maize host association, bacterial leaf blight symptoms, seed pathway and detection information."
+          "publication_date": null,
+          "claim_scope": "Seed association/pathway and detection information for Acidovorax avenae; does not establish local prevalence."
+        },
+        {
+          "source_id": "aps_acidovorax_leaf_stripe_2014",
+          "title": "First Report of Corn Bacterial Leaf Stripe Caused by Acidovorax avenae in Guangdong Province, China",
+          "publisher": "Plant Disease / APS",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-03-14-0334-PDN",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Reports a separate Acidovorax-associated bacterial leaf stripe syndrome on maize in China, with pathogenicity testing, re-isolation and molecular identification; used here to caution against conflating leaf stripe and leaf blight."
         }
       ],
       "governance": {
@@ -8871,9 +8936,10 @@
         "reviewer": null,
         "reviewed_at": null,
         "known_limitations": [
-          "Draft discovery record only; not a source-checked diagnostic record.",
-          "No Nigerian prevalence or distribution claim is made.",
-          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Evidence-led revision only; not independent expert review.",
+          "Current preferred EPPO name is Acidovorax avenae; historical subspecies/pathovar usage requires taxonomic specialist confirmation before finer taxon claims.",
+          "Symptom source is limited; do not treat this as a visually definitive DiseaseID class.",
+          "No Nigerian occurrence or prevalence claim is made.",
           "Not approved for autonomous diagnosis."
         ]
       }
@@ -9198,13 +9264,15 @@
       "crop_id": "crop_maize",
       "canonical_name": {
         "common_name": "Chocolate spot of maize",
-        "scientific_name": "Pseudomonas syringae pv. coronafaciens",
+        "scientific_name": "Pseudomonas syringae pv. coronafaciens (historical maize-associated pathovar designation requires taxonomic review)",
         "scientific_name_status": "provisional",
-        "synonyms": []
+        "synonyms": [
+          "Pseudomonas coronafaciens pv. zeae (proposed historical designation)"
+        ]
       },
       "taxonomy": {
         "pathogen_group": "bacterial",
-        "pathogen_name": "Pseudomonas syringae pv. coronafaciens",
+        "pathogen_name": "Pseudomonas syringae pv. coronafaciens; maize-pathogenic isolates historically proposed as pv. zeae",
         "pathogen_name_status": "provisional"
       },
       "disease_class": "infectious_disease",
@@ -9212,81 +9280,108 @@
         "leaves"
       ],
       "growth_stages": [
-        "seedling",
         "vegetative",
         "tasseling",
         "silking",
-        "grain_filling",
-        "post_harvest"
+        "grain_filling"
       ],
       "symptoms": [
         {
           "symptom_id": "maize_chocolate_spot_symptom_1",
-          "description": "Small leaf spots are reported under this historical maize disease name; reliable maize-specific lesion morphology and current host-pathogen attribution need primary-source verification.",
+          "description": "The original Wisconsin report described dark-brown, elongated leaf spots up to about 3 cm, surrounded by a broad yellow halo; lesions were more numerous along leaf margins and toward tips and could coalesce, killing larger leaf areas. The report was geographically limited and associated observed outbreaks with potassium-deficient soils and wind-wounding; these are not universal diagnostic criteria.",
           "organ": "leaves",
           "specificity": "supportive",
-          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "progression": "Record lesion length, shape, halo width, leaf position, coalescence, cultivar, potassium status and evidence of mechanical injury. Do not diagnose from brown lesions alone.",
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "ribeiro_chocolate_spot_corn_1977"
           ]
         }
       ],
       "differentials": [
         {
-          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition": "Holcus spot of maize",
           "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Do not infer this pathogen from brown spotting; compare with Holcus spot, fungal leaf spots and abiotic injury and require laboratory confirmation."
+            "The 1977 primary study explicitly distinguished chocolate spot from Holcus spot: Holcus lesions were characteristically smaller, tan-to-whitish and papery, often with reddish margins; chocolate spot lesions were larger, dark brown and surrounded by a broad yellow halo."
           ],
           "tests": [
-            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+            "Culture bacteria from lesion margins; compare isolates using validated bacteriological and molecular methods. Symptom morphology alone is not definitive."
           ],
           "source_ids": [
+            "ribeiro_chocolate_spot_corn_1977",
             "aps_corn_disease_catalogue_2017"
           ]
         },
         {
-          "condition": "Abiotic injury or nutrient disorder",
-          "condition_type": "abiotic_disorder",
+          "condition": "Potassium deficiency or other abiotic leaf injury",
+          "condition_type": "nutrient_deficiency",
           "distinguishing_evidence": [
-            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+            "The original Wisconsin observations occurred in potassium-deficient soils and lesions were concentrated in leaf areas where potassium-deficiency symptoms may also begin; deficiency can therefore confound field recognition."
+          ],
+          "tests": [
+            "Conduct representative soil and/or tissue potassium analysis and investigate spray/wind injury history; isolate and identify bacteria before attributing lesions to infection."
           ],
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "ribeiro_chocolate_spot_corn_1977"
+          ]
+        },
+        {
+          "condition": "Fungal maize leaf spots",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Compare lesion geometry, vein limitation, fungal signs and field distribution; several foliar diseases can produce brown necrotic lesions."
+          ],
+          "tests": [
+            "Microscopy and pathogen-appropriate culture or molecular testing on fresh lesion margins."
+          ],
+          "source_ids": [
+            "ribeiro_chocolate_spot_corn_1977"
           ]
         }
       ],
       "epidemiology": {
         "risk_factors": [
-          "The pathogen name is also associated with halo blight of oat; maize host-specific evidence must be independently checked."
+          "The primary report documented sporadic occurrence in Wisconsin and only in fields with potassium-deficient soils in the observations described.",
+          "Wind-whipping injury was reported as a factor that appeared to promote infection in the Wisconsin observations."
         ],
-        "geographic_evidence": [],
+        "geographic_evidence": [
+          {
+            "place": "Wisconsin, United States",
+            "evidence_type": "published_observation",
+            "scope": "Historical report from several Wisconsin locations; not evidence of current distribution elsewhere.",
+            "source_ids": [
+              "ribeiro_chocolate_spot_corn_1977"
+            ]
+          }
+        ],
         "uncertainty": [
-          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
-          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+          "The primary paper described the disease as not reported from other US states at the time of publication; this historical statement must not be interpreted as current global distribution.",
+          "The pathovar zeae designation was proposed in the 1977 paper; modern genomic taxonomy and current pathovar status have not been independently resolved.",
+          "No Nigerian occurrence or prevalence is established."
         ]
       },
       "transmission": [
         {
-          "route": "Transmission route not asserted beyond the source-supported disease biology.",
-          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "route": "The original study suggested that wind-whipping wounds may promote infection.",
+          "conditions": "This is a reported infection-facilitating condition, not proof of a complete transmission cycle or a quantified epidemiological pathway.",
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "ribeiro_chocolate_spot_corn_1977"
           ]
         }
       ],
       "diagnostic_confirmation": {
         "visual_limits": [
-          "Visual symptoms are overlapping and cannot establish causal species or strain.",
-          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+          "Broad yellow halos around elongated dark-brown lesions are supportive historical features, not a stand-alone diagnosis.",
+          "Do not infer chocolate spot from brown spots or from Pseudomonas identification without establishing maize pathogenicity and distinguishing Holcus spot."
         ],
         "field_methods": [
-          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
-          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+          "Record cultivar, lesion size and position, halo, leaf margins/tips, lesion coalescence, soil/tissue potassium status and wind/mechanical injury.",
+          "Collect multiple fresh lesions and adjacent asymptomatic tissue from several plants; document field-level distribution."
         ],
         "laboratory_methods": [
-          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
-          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+          "Isolate fluorescent pseudomonads from lesion margins and compare with reference strains using validated bacteriological tests.",
+          "Use molecular identification and, where necessary, pathogenicity testing on maize followed by re-isolation to establish maize pathogenicity.",
+          "Do not assign pathovar zeae or species-level identity solely from 16S sequence; use appropriate multilocus/genomic evidence and taxonomic expertise."
         ]
       },
       "image_evidence_requirements": {
@@ -9313,19 +9408,29 @@
       "management": [
         {
           "category": "integrated",
-          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "recommendation": "Investigate and correct confirmed potassium deficiency using soil-test-based local recommendations, while separately confirming bacterial etiology. Reduce avoidable mechanical injury where practical. No pesticide recommendation is supported by this historical record.",
           "evidence_grade": "limited_evidence",
           "jurisdiction_scope": [
-            "global_research_context",
+            "historical_Wisconsin_observations",
             "NG_requires_local_validation"
           ],
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "ribeiro_chocolate_spot_corn_1977"
           ],
           "regulatory_check_required": true
         }
       ],
       "sources": [
+        {
+          "source_id": "ribeiro_chocolate_spot_corn_1977",
+          "title": "Characterization of the Bacterium Inciting Chocolate Spot of Corn",
+          "publisher": "Phytopathology / American Phytopathological Society",
+          "url": "https://www.apsnet.org/publications/phytopathology/backissues/Documents/1977Articles/Phyto67n12_1427.pdf",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Primary study of Wisconsin maize chocolate spot isolates; reports lesion morphology, host-specific pathogenicity distinction from Holcus spot, toxin production, proposed P. coronafaciens pathovar zeae, sporadic Wisconsin observations, potassium-deficient field association and wind-wounding."
+        },
         {
           "source_id": "aps_corn_disease_catalogue_2017",
           "title": "Diseases of Corn (syn. Maize)",
@@ -9333,7 +9438,18 @@
           "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
           "source_type": "diagnostic_standard",
           "retrieved_on": "2026-12-30",
-          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+          "publication_date": null,
+          "claim_scope": "Lists chocolate spot of maize under Pseudomonas syringae pv. coronafaciens; catalogue nomenclature only."
+        },
+        {
+          "source_id": "eppo_pseudomonas_coronafaciens",
+          "title": "Pseudomonas syringae pv. coronafaciens (PSDMCO)",
+          "publisher": "EPPO Global Database",
+          "url": "https://gd.eppo.int/taxon/PSDMCO",
+          "source_type": "taxonomic_database",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Current EPPO preferred pathovar name and chocolate spot of corn among common names; does not resolve the historical maize-specific pathovar proposal."
         }
       ],
       "governance": {
@@ -9342,9 +9458,10 @@
         "reviewer": null,
         "reviewed_at": null,
         "known_limitations": [
-          "Draft discovery record only; not a source-checked diagnostic record.",
-          "No Nigerian prevalence or distribution claim is made.",
-          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Strong primary evidence exists but is historical and geographically limited to Wisconsin observations.",
+          "Modern taxonomy/pathovar status and genomic delimitation remain unresolved; keep pathogen name provisional.",
+          "The historical potassium-deficiency association and wind-wounding observations are not universal causal requirements.",
+          "No Nigerian occurrence or prevalence claim is made.",
           "Not approved for autonomous diagnosis."
         ]
       }
@@ -9354,98 +9471,140 @@
       "disease_id": "maize_bushy_stunt",
       "crop_id": "crop_maize",
       "canonical_name": {
-        "common_name": "Maize bushy stunt",
-        "scientific_name": "Maize bushy stunt phytoplasma (16SrI group association reported)",
+        "common_name": "Maize bushy stunt disease",
+        "scientific_name": "Phytoplasmas associated with maize bushy stunt disease (multiple lineages reported)",
         "scientific_name_status": "provisional",
-        "synonyms": []
+        "synonyms": [
+          "Maize bushy stunt phytoplasma-associated disease complex"
+        ]
       },
       "taxonomy": {
         "pathogen_group": "phytoplasma",
-        "pathogen_name": "Maize bushy stunt phytoplasma (16SrI group association reported)",
+        "pathogen_name": "Phytoplasmas including 'Candidatus Phytoplasma asteris'-related and 'Ca. Phytoplasma pruni'-related strains in published maize cases; not a single universal taxon",
         "pathogen_name_status": "provisional"
       },
       "disease_class": "infectious_disease",
       "affected_organs": [
         "leaves",
         "shoots",
+        "ears",
         "whole_plant"
       ],
       "growth_stages": [
-        "seedling",
         "vegetative",
         "tasseling",
         "silking",
-        "grain_filling",
-        "post_harvest"
+        "grain_filling"
       ],
       "symptoms": [
         {
           "symptom_id": "maize_bushy_stunt_symptom_1",
-          "description": "Reported syndrome includes stunting, excessive axillary shoot or tiller proliferation and small chlorotic leaves; exact symptoms overlap with other maize stunt syndromes.",
-          "organ": "leaves, shoots",
+          "description": "Published maize cases report midrib chlorosis, leaf reddening, shortened internodes, ear proliferation and reduced plant growth; expression varies among phytoplasma lineages and isolates. Symptom overlap with other maize stunt syndromes is substantial.",
+          "organ": "leaves, shoots, ears, whole_plant",
           "specificity": "supportive",
-          "progression": "Capture onset, plant age, lesion progression and distribution. This draft symptom pattern is not pathogen confirmation.",
+          "progression": "Record internode length, tiller/ear proliferation, midrib chlorosis, leaf reddening, plant height and crop stage across multiple plants; these signs do not identify the phytoplasma lineage.",
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "gamarra_maize_bushy_stunt_peru_2022",
+            "orlovskis_maize_bushy_stunt_2017"
           ]
         }
       ],
       "differentials": [
         {
-          "condition": "Other maize foliar, stalk, root or ear disease with overlapping symptoms",
+          "condition": "Corn stunt caused by Spiroplasma kunkelii",
           "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Differentiate from corn stunt caused by Spiroplasma kunkelii, nutrient stress and herbicide injury; use phytoplasma-specific PCR and sequencing."
+            "Corn stunt and maize bushy stunt can share stunting, reddening and reproductive abnormalities; field symptoms alone may not separate phytoplasma from spiroplasma disease."
           ],
           "tests": [
-            "Submit fresh symptomatic tissue and, where relevant, roots, stalk or kernels to a plant diagnostic laboratory for culture, microscopy and validated pathogen-specific molecular testing."
+            "Use validated pathogen-specific PCR assays for phytoplasma and Spiroplasma kunkelii; sequence positive amplicons where needed."
           ],
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "gamarra_maize_bushy_stunt_peru_2022",
+            "orlovskis_maize_bushy_stunt_2017"
           ]
         },
         {
-          "condition": "Abiotic injury or nutrient disorder",
-          "condition_type": "abiotic_disorder",
+          "condition": "Maize mosaic or other virus-associated stunt",
+          "condition_type": "other_disease",
           "distinguishing_evidence": [
-            "Assess field pattern, soil and tissue tests, water stress, spray history and symptom progression; visual appearance alone cannot distinguish all causes."
+            "Viral streak/mosaic patterns and vector associations differ, but mixed or overlapping field symptoms are possible; confirm agents molecularly."
+          ],
+          "tests": [
+            "Use validated virus-specific RT-PCR/PCR or serological assays appropriate to the suspected virus, alongside phytoplasma testing."
           ],
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "gamarra_maize_bushy_stunt_peru_2022"
+          ]
+        },
+        {
+          "condition": "Nutrient stress or herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess field distribution, spray history and soil/tissue status; abiotic stress does not establish phytoplasma infection."
+          ],
+          "tests": [
+            "Soil/tissue analysis and laboratory phytoplasma testing on symptomatic plants and matched controls."
+          ],
+          "source_ids": [
+            "gamarra_maize_bushy_stunt_peru_2022"
           ]
         }
       ],
       "epidemiology": {
         "risk_factors": [
-          "Phytoplasma transmission is associated with leafhopper vectors in the broader disease group; local vector and phytoplasma identity remain unverified."
+          "The 2022 Peru study detected phytoplasmas in symptomatic maize collected across nine localities; both 16SrI-B and 16SrIII-J subgroup associations were reported, including mixed infections in some samples.",
+          "Maize bushy stunt phytoplasma is reported as transmitted by the leafhopper Dalbulus maidis in the literature; local vector competence and pathogen presence must be verified independently."
         ],
-        "geographic_evidence": [],
+        "geographic_evidence": [
+          {
+            "place": "Junín region, Peru",
+            "evidence_type": "molecularly_confirmed_published_survey",
+            "scope": "Study sampled symptomatic maize in nine localities and detected 'Ca. Phytoplasma asteris'-related and 'Ca. P. pruni'-related strains; this is not evidence of Nigerian occurrence.",
+            "source_ids": [
+              "gamarra_maize_bushy_stunt_peru_2022"
+            ]
+          },
+          {
+            "place": "South-eastern Brazil",
+            "evidence_type": "molecularly_characterized_isolates",
+            "scope": "Published genomic study characterizes maize bushy stunt phytoplasma isolates and links isolate polymorphisms with organ-proliferation symptom variation.",
+            "source_ids": [
+              "orlovskis_maize_bushy_stunt_2017"
+            ]
+          }
+        ],
         "uncertainty": [
-          "This draft does not establish current occurrence, prevalence or economic importance in Nigeria.",
-          "The disease entity is included from authoritative catalogues or limited source material; claim-level symptom and taxonomy review remains incomplete."
+          "Do not encode one 16Sr group or one 'Candidatus Phytoplasma' species as the universal causal agent; multiple phytoplasma lineages and mixed infections have been reported.",
+          "The name 'maize bushy stunt phytoplasma' is used in literature for particular isolates/lineages and should not be treated as a single universally exclusive taxon.",
+          "No Nigerian occurrence, prevalence or local vector/pathogen association is established."
         ]
       },
       "transmission": [
         {
-          "route": "Transmission route not asserted beyond the source-supported disease biology.",
-          "conditions": "Do not use this draft for regional risk prediction or vector surveillance configuration until transmission routes and local vectors are independently verified.",
+          "route": "Leafhopper transmission; Dalbulus maidis is reported as a vector of maize bushy stunt phytoplasma in the literature.",
+          "conditions": "Vector presence alone does not establish phytoplasma presence; do not configure local risk alerts without independent Nigerian vector and pathogen surveillance.",
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "gamarra_maize_bushy_stunt_peru_2022",
+            "orlovskis_maize_bushy_stunt_2017"
           ]
         }
       ],
       "diagnostic_confirmation": {
         "visual_limits": [
-          "Visual symptoms are overlapping and cannot establish causal species or strain.",
-          "Do not convert image similarity into calibrated diagnostic probability; abstain when evidence is insufficient."
+          "The syndrome is not visually specific and overlaps with corn stunt, viral diseases and abiotic stress.",
+          "Do not infer phytoplasma species, 16Sr subgroup or mixed infection from photographs or symptoms."
         ],
         "field_methods": [
-          "Record growth stage, cultivar, field distribution, weather, crop history and symptom progression.",
-          "Capture whole plant plus close-up and reverse side of affected tissue; preserve fresh samples for laboratory analysis."
+          "Sample multiple symptomatic plants representing the range of symptoms and collect matched asymptomatic plants where feasible.",
+          "Record cultivar, growth stage, leaf midrib chlorosis, reddening, internode length, tiller/ear proliferation, vector observations and spatial distribution.",
+          "Preserve leaf midrib/phloem-rich tissue according to the receiving diagnostic laboratory's protocol."
         ],
         "laboratory_methods": [
-          "Use pathogen-appropriate isolation, microscopy, serology or PCR/RT-PCR with validated positive and negative controls.",
-          "For unresolved taxa or complexes, sequence diagnostic loci or pathogen genomes as appropriate; report identification resolution honestly."
+          "Use nested or validated PCR assays targeting phytoplasma 16S rRNA and/or ribosomal protein genes; include extraction, positive and negative controls.",
+          "Sequence amplicons and use RFLP or equivalent validated classification to assign 16Sr subgroup; do not infer species-level identity from symptom pattern.",
+          "Where mixed infection is suspected, use methods capable of resolving co-occurring phytoplasmas and report each detected lineage separately.",
+          "Test for Spiroplasma kunkelii and relevant maize viruses when differential diagnosis warrants."
         ]
       },
       "image_evidence_requirements": {
@@ -9472,19 +9631,40 @@
       "management": [
         {
           "category": "integrated",
-          "recommendation": "Use clean planting material where relevant, sanitation, crop rotation and locally adapted resistant cultivars where supported. Base intervention on laboratory-confirmed diagnosis and locally validated extension guidance. No pesticide active ingredient or rate is prescribed in this draft.",
+          "recommendation": "Use clean planting material and locally validated integrated vector and crop management only after the causal agent and local vector are confirmed. Do not recommend insecticide use or rates from this record; follow jurisdiction-specific registration and extension guidance.",
           "evidence_grade": "limited_evidence",
           "jurisdiction_scope": [
-            "global_research_context",
+            "published_Latin_American_research_context",
             "NG_requires_local_validation"
           ],
           "source_ids": [
-            "aps_corn_disease_catalogue_2017"
+            "gamarra_maize_bushy_stunt_peru_2022",
+            "orlovskis_maize_bushy_stunt_2017"
           ],
           "regulatory_check_required": true
         }
       ],
       "sources": [
+        {
+          "source_id": "gamarra_maize_bushy_stunt_peru_2022",
+          "title": "Diverse phytoplasmas associated with maize bushy stunt disease in Peru",
+          "publisher": "European Journal of Plant Pathology",
+          "url": "https://link.springer.com/article/10.1007/s10658-022-02470-5",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Molecular survey of symptomatic maize in nine localities; reports midrib chlorosis, leaf reddening, short internodes, ear proliferation and reduced growth; detects 'Ca. Phytoplasma asteris'-related and 'Ca. P. pruni'-related strains, 16SrI-B and 16SrIII-J subgroups and mixed infections."
+        },
+        {
+          "source_id": "orlovskis_maize_bushy_stunt_2017",
+          "title": "A few sequence polymorphisms among isolates of Maize bushy stunt phytoplasma associate with organ proliferation symptoms of infected maize plants",
+          "publisher": "Annals of Botany",
+          "url": "https://academic.oup.com/aob/article/119/5/869/2666341",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Characterizes maize bushy stunt phytoplasma isolates from south-eastern Brazil and associates isolate polymorphisms with variation in organ-proliferation symptoms; supports isolate-specific rather than universal symptom/taxon claims."
+        },
         {
           "source_id": "aps_corn_disease_catalogue_2017",
           "title": "Diseases of Corn (syn. Maize)",
@@ -9492,7 +9672,8 @@
           "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
           "source_type": "diagnostic_standard",
           "retrieved_on": "2026-12-30",
-          "claim_scope": "Taxonomic catalogue of recognized maize bacterial, mollicute, fungal and viral disease entities; catalogue-level evidence only, not sufficient by itself for diagnostic symptoms."
+          "publication_date": null,
+          "claim_scope": "Maize disease catalogue context only; not used to assert one universal phytoplasma lineage."
         }
       ],
       "governance": {
@@ -9501,9 +9682,10 @@
         "reviewer": null,
         "reviewed_at": null,
         "known_limitations": [
-          "Draft discovery record only; not a source-checked diagnostic record.",
-          "No Nigerian prevalence or distribution claim is made.",
-          "Pathogen taxonomy, symptoms, differentials, transmission and management require independent claim-level review.",
+          "Evidence-led revision based on primary molecular studies; independent phytoplasma taxonomist/pathologist review remains required.",
+          "Multiple phytoplasma lineages and mixed infections are reported; do not use a single lineage as universal causal identity.",
+          "Vector and geographic observations are from published Latin American contexts, not Nigeria.",
+          "No Nigerian occurrence or prevalence claim is made.",
           "Not approved for autonomous diagnosis."
         ]
       }
