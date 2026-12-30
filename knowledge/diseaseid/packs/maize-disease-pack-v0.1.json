@@ -3228,6 +3228,1440 @@
           "Sources from India and Asia support species biology but do not establish current Nigerian occurrence, prevalence or species composition."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_anthracnose_stalk_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Anthracnose stalk rot",
+        "scientific_name": "Colletotrichum graminicola",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Colletotrichum graminicola",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "stalk",
+        "nodes",
+        "internodes",
+        "roots"
+      ],
+      "growth_stages": [
+        "post_silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_anthracnose_stalk_rot_symptom_1",
+          "description": "Late-season affected stalks develop dark brown to shiny black discolouration on the rind, often beginning around lower nodes and internodes; dark lesions may extend over several internodes or occur in irregular patches.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_anthracnose_stalk_rot_symptom_2",
+          "description": "Longitudinally split stalks may show brown to black discolouration and shredded or macerated pith, with vascular bundles remaining stringy; diseased stalks become weak and lodge. Some plants show top dieback, while lower leaves may remain green.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_anthracnose_stalk_rot_symptom_3",
+          "description": "Dark acervuli or short black setae may be visible on affected rind tissue with a hand lens; their presence is supportive but may not occur conspicuously on every plant.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Diplodia stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia stalk rot is supported by small black pycnidia embedded in the rind that are difficult to scrape off; anthracnose is associated with shiny black rind lesions and may show dark setae."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Gibberella stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gibberella typically has pink-red pith discolouration and superficial blue-black perithecia that can be scraped off; anthracnose often has shiny black external rind lesions."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Fusarium stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium commonly has whitish-pink to salmon pith discolouration but lacks the characteristic anthracnose shiny black rind lesions and acervuli/setae."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Abiotic lodging or stalk breakage",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Mechanical breakage or stress-related lodging may occur without progressive pith decay or pathogen structures; inspect internal tissue and laboratory samples."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Disease often becomes conspicuous after flowering as stalk tissues senesce and grain filling draws on stalk reserves.",
+          "Infected maize residue and plant stress can increase risk; wounds and insect feeding can provide infection courts."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited sources are predominantly North American extension references; they do not establish current prevalence in any Nigerian state.",
+          "Local species composition, cultivar response, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Crop residue survival",
+          "conditions": "The fungus survives in infected maize residue and can produce inoculum for the next crop.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "route": "Wind and rain-splash dispersal",
+          "conditions": "Spores from infected debris or lesions move to susceptible plant surfaces via wind and splashing rain; wounds can facilitate infection.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "External blackening alone is not conclusive; multiple stalk-rot pathogens may coexist and cause similar pith deterioration."
+        ],
+        "field_methods": [
+          "Inspect several plants across field zones, not only lodged plants; record rind colour and location of lesions.",
+          "Split stalks longitudinally and photograph pith, nodes and rind; use a hand lens to look for acervuli/setae.",
+          "Record whether top dieback occurs above the ear while lower leaves remain green."
+        ],
+        "laboratory_methods": [
+          "Microscopy for Colletotrichum acervuli, conidia and setae by a plant pathology laboratory.",
+          "Culture and/or validated molecular identification of C. graminicola; test representative plants from multiple field zones."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_or_ear_context",
+          "external_symptom_macro",
+          "longitudinal_split_tissue_if_applicable",
+          "cross_section_if_applicable"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather and stress history where known",
+          "insect or mechanical injury history where known"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to affected tissue",
+          "capture external and internal signs separately",
+          "do not infer mycotoxin concentration from visible mould"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Select hybrids with resistance evidence for the anthracnose stalk-rot phase; leaf-blight resistance does not guarantee stalk-rot resistance.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use rotation and residue management where appropriate to the local soil-conservation system; reduce avoidable plant stress and injury.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Assess stalk integrity during grain fill and before harvest; prioritise fields with lodging risk for timely harvest.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "psu_stalk_rot_scouting_2026",
+          "title": "Scouting for Stalk Rots in Corn",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports field signs and differential features of Fusarium, Gibberella and Diplodia stalk rots, including pith colour, pycnidia and perithecia."
+        },
+        {
+          "source_id": "udel_stalk_rots_corn",
+          "title": "Stalk Rots on Corn",
+          "publisher": "University of Delaware Cooperative Extension",
+          "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/stalk-rots-on-corn/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports causal organism groups and comparative external/internal symptoms of anthracnose, Diplodia, Gibberella and Fusarium stalk rots."
+        },
+        {
+          "source_id": "uky_stalk_rots_corn",
+          "title": "Stalk Rots of Corn",
+          "publisher": "University of Kentucky Integrated Pest Management",
+          "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparative field diagnosis of stalk rot diseases, pathogen signs and management/scouting principles."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Do not infer food/feed safety or mycotoxin concentration from visual appearance alone.",
+          "This is a separate stalk-rot phase from anthracnose leaf blight; symptom similarity and co-infection require expert review."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_fusarium_stalk_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Fusarium stalk rot",
+        "scientific_name": "Fusarium verticillioides and related Fusarium species",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium verticillioides and related Fusarium species",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "crown",
+        "stalk",
+        "internodes"
+      ],
+      "growth_stages": [
+        "post_silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_fusarium_stalk_rot_symptom_1",
+          "description": "Plants may show premature senescence, dull grey-green or straw-coloured leaves, wilting and lodging as stalk integrity declines; symptoms often become conspicuous around grain filling or maturity.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_stalk_rot_symptom_2",
+          "description": "Longitudinally split lower stalks show shredded, deteriorated pith with whitish-pink, pale pink or salmon discolouration; roots or crown may also be rotted. The colour can overlap with Gibberella stalk rot.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_stalk_rot_symptom_3",
+          "description": "Unlike Diplodia stalk rot, characteristic embedded black pycnidia are generally absent; absence of pycnidia alone does not prove Fusarium.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gibberella stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Both can show pink-red pith and shredded tissue; Gibberella may produce superficial blue-black perithecia and stronger red/pink discolouration, while Fusarium signs are variable and often lack those perithecia."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Diplodia stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia is characterised by embedded black pycnidia on the lower rind and usually tan-brown pith rather than salmon-pink pith."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Anthracnose stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Anthracnose often produces shiny black rind lesions and may show acervuli/setae; Fusarium commonly shows internal pale pink/salmon pith and root/crown involvement."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Physiological stalk cannibalisation",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Stress-related pith deterioration can predispose to secondary infection; isolate and identify pathogens rather than assigning causation from discolouration alone."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Plant stress during grain filling, drought or other adverse weather, root injury and high disease pressure can predispose plants to stalk decay.",
+          "Fusarium species differ in ecology and pathogenicity; F. verticillioides is an important maize-associated species but should not be assumed to be the sole cause."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited sources are predominantly North American extension references; they do not establish current prevalence in any Nigerian state.",
+          "Local species composition, cultivar response, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soil, residue and seed-associated inoculum",
+          "conditions": "Fusarium species can persist in soil, crop residue and/or seed depending on species and isolate.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "route": "Root and wound entry",
+          "conditions": "Infection may enter through roots, crown, mesocotyl or wounds; insect and mechanical injuries can contribute.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Fusarium stalk rot is a species-complex diagnosis; pink pith colour is not specific and may overlap with Gibberella."
+        ],
+        "field_methods": [
+          "Inspect lower stalk, crown and roots; split stems longitudinally and photograph the pith colour and degree of shredding.",
+          "Check rind for pycnidia and superficial perithecia to help differentiate other stalk rots.",
+          "Sample symptomatic and apparently healthy plants for laboratory comparison."
+        ],
+        "laboratory_methods": [
+          "Culture and microscopy followed by molecular identification to species or species complex; use validated assays where available.",
+          "Do not identify F. verticillioides from pink pith alone; molecular testing is required for reliable species assignment."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_or_ear_context",
+          "external_symptom_macro",
+          "longitudinal_split_tissue_if_applicable",
+          "cross_section_if_applicable"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather and stress history where known",
+          "insect or mechanical injury history where known"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to affected tissue",
+          "capture external and internal signs separately",
+          "do not infer mycotoxin concentration from visible mould"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use hybrids with documented stalk strength and locally evaluated resistance/tolerance where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Maintain balanced soil fertility based on soil tests, avoid excessive plant stress and reduce avoidable root/stalk injury.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout stalk integrity during grain filling; prioritise fields with significant lodging risk for timely harvest.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "psu_stalk_rot_scouting_2026",
+          "title": "Scouting for Stalk Rots in Corn",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports field signs and differential features of Fusarium, Gibberella and Diplodia stalk rots, including pith colour, pycnidia and perithecia."
+        },
+        {
+          "source_id": "udel_stalk_rots_corn",
+          "title": "Stalk Rots on Corn",
+          "publisher": "University of Delaware Cooperative Extension",
+          "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/stalk-rots-on-corn/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports causal organism groups and comparative external/internal symptoms of anthracnose, Diplodia, Gibberella and Fusarium stalk rots."
+        },
+        {
+          "source_id": "uky_stalk_rots_corn",
+          "title": "Stalk Rots of Corn",
+          "publisher": "University of Kentucky Integrated Pest Management",
+          "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparative field diagnosis of stalk rot diseases, pathogen signs and management/scouting principles."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Do not infer food/feed safety or mycotoxin concentration from visual appearance alone.",
+          "Pathogen attribution remains at species-complex level; F. verticillioides and related taxa cannot be separated reliably by visual symptoms."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_gibberella_stalk_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Gibberella stalk rot",
+        "scientific_name": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium graminearum species complex (sexual morph historically named Gibberella zeae)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "crown",
+        "stalk",
+        "internodes"
+      ],
+      "growth_stages": [
+        "post_silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_gibberella_stalk_rot_symptom_1",
+          "description": "Late-season plants may wilt, senesce prematurely and lodge; lower internodes become soft and pith tissue is shredded or disintegrated.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "symptom_id": "maize_gibberella_stalk_rot_symptom_2",
+          "description": "Longitudinally split stalks commonly show pink to reddish discolouration of the pith and vascular tissues. Small round blue-black fungal structures (perithecia) may develop superficially on lower stalk nodes and can often be scraped off.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "symptom_id": "maize_gibberella_stalk_rot_symptom_3",
+          "description": "Root and crown tissues may also be discoloured and rotted; the causal fungus is associated with Gibberella ear rot and Fusarium head blight of small grains.",
+          "organ": "roots_crown_stalk_internodes",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium stalk rot may also produce pink or salmon pith but usually lacks the superficial perithecia characteristic of Gibberella; microscopy or molecular tests are needed."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Diplodia stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia produces embedded pycnidia that are difficult to scrape off and generally tan-brown pith without the characteristic pink-red discolouration."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Anthracnose stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Anthracnose commonly has shiny black external rind lesions and acervuli/setae; Gibberella is supported by pink-red pith and superficial perithecia."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Abiotic premature senescence",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Drought or other stress can cause premature death but does not produce pathogen perithecia; pith discolouration alone is insufficient."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Stress around silking followed by warm, wet conditions can favour disease development.",
+          "Maize following small-grain cereals or fields with infected crop residue may have increased inoculum pressure; local rotation effects need validation."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited sources are predominantly North American extension references; they do not establish current prevalence in any Nigerian state.",
+          "Local species composition, cultivar response, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue-borne survival",
+          "conditions": "The pathogen survives in infected maize and cereal residues and may produce inoculum for subsequent crops.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "route": "Infection through roots and plant tissues",
+          "conditions": "Infection can occur through roots, stalk sheaths or leaf sheaths and progress into stalk tissues.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Pink-red pith is not unique to Gibberella; confirm superficial perithecia and/or laboratory identification. Multiple stalk rot pathogens can occur together."
+        ],
+        "field_methods": [
+          "Photograph lower stalk nodes before scraping; then photograph any superficial blue-black perithecia with a scale.",
+          "Split stalk lengthwise and capture pink-red pith, vascular bundles and crown/root condition.",
+          "Record preceding crop and stress around silking."
+        ],
+        "laboratory_methods": [
+          "Microscopy of superficial perithecia and associated fungal structures.",
+          "Culture and validated molecular identification of F. graminearum species complex; species/chemotype work may be necessary for mycotoxin-risk investigations."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_or_ear_context",
+          "external_symptom_macro",
+          "longitudinal_split_tissue_if_applicable",
+          "cross_section_if_applicable"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather and stress history where known",
+          "insect or mechanical injury history where known"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to affected tissue",
+          "capture external and internal signs separately",
+          "do not infer mycotoxin concentration from visible mould"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with good stalk strength and documented disease response; avoid assuming a hybrid's ear-rot rating predicts stalk-rot resistance.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Reduce crop stress and manage infected residue/rotation in a locally appropriate integrated system.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout for stalk integrity and ear rot before harvest; segregate suspect grain for mycotoxin assessment rather than relying on visual grading.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "psu_stalk_rot_scouting_2026",
+          "title": "Scouting for Stalk Rots in Corn",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports field signs and differential features of Fusarium, Gibberella and Diplodia stalk rots, including pith colour, pycnidia and perithecia."
+        },
+        {
+          "source_id": "udel_stalk_rots_corn",
+          "title": "Stalk Rots on Corn",
+          "publisher": "University of Delaware Cooperative Extension",
+          "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/stalk-rots-on-corn/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports causal organism groups and comparative external/internal symptoms of anthracnose, Diplodia, Gibberella and Fusarium stalk rots."
+        },
+        {
+          "source_id": "umd_ear_stalk_rots_2024",
+          "title": "Scouting For Ear and Stalk Rots in Corn",
+          "publisher": "University of Maryland Extension",
+          "url": "https://www.extension.umd.edu/resource/scouting-ear-and-stalk-rots-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2024-10-22",
+          "claim_scope": "Supports common pathogen-disease associations and symptom distinctions for Fusarium, Gibberella and Diplodia ear and stalk rots."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Do not infer food/feed safety or mycotoxin concentration from visual appearance alone.",
+          "Species-complex identification and mycotoxin risk cannot be determined from field symptoms alone."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_diplodia_stalk_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Diplodia stalk rot",
+        "scientific_name": "Stenocarpella maydis (syn. Diplodia maydis)",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Stenocarpella maydis (syn. Diplodia maydis)",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "stalk",
+        "nodes",
+        "internodes",
+        "roots"
+      ],
+      "growth_stages": [
+        "post_silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_diplodia_stalk_rot_symptom_1",
+          "description": "Plants may wilt and die prematurely, with dull grey-green leaves and lower stalks that become tan to dark brown, soft and spongy; lodging can follow loss of stalk strength.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_diplodia_stalk_rot_symptom_2",
+          "description": "Longitudinally split stalks show disintegrated, shredded tan-brown pith with vascular strands remaining; pink-red pith colour is not a typical defining feature.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "symptom_id": "maize_diplodia_stalk_rot_symptom_3",
+          "description": "Small black, pinhead-like pycnidia develop embedded in the lower stalk rind, often near nodes. These structures are difficult to scrape off and may give the rind a rough or sandpaper-like texture.",
+          "organ": "stalk_nodes_internodes_roots",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gibberella stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gibberella may show superficial blue-black perithecia that can be scraped off and pink-red pith; Diplodia pycnidia are embedded in the rind and pith is usually tan-brown."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Fusarium stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium often has whitish-pink to salmon pith and lacks embedded pycnidia; laboratory confirmation may be required."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Anthracnose stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Anthracnose is associated with shiny black rind lesions and possible acervuli/setae; Diplodia produces embedded pycnidia."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "condition": "Charcoal rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Charcoal rot produces numerous tiny black microsclerotia within pith tissue, giving a peppered or charcoal appearance rather than pycnidia embedded in the rind."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Continuous maize and infected surface residue can increase inoculum pressure.",
+          "Stalk rot becomes more evident after silking and during grain fill, especially when plants experience stress."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited sources are predominantly North American extension references; they do not establish current prevalence in any Nigerian state.",
+          "Local species composition, cultivar response, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Residue and seed-associated survival",
+          "conditions": "The fungus survives in infected maize debris and can be seed-associated.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        },
+        {
+          "route": "Infection through plant tissues",
+          "conditions": "Infection can occur through roots, crown or wounds; local infection routes and importance vary with conditions.",
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "The embedded pycnidia are a useful diagnostic sign but may be sparse; absence does not exclude disease. Pith decay overlaps with other stalk rots."
+        ],
+        "field_methods": [
+          "Inspect lower stalk nodes and use a hand lens to distinguish embedded pycnidia from superficial perithecia.",
+          "Split lower stalk longitudinally and photograph tan-brown shredded pith; record lodging and plant stage."
+        ],
+        "laboratory_methods": [
+          "Microscopy of pycnidia and conidia from affected rind tissue.",
+          "Culture and/or validated molecular identification of S. maydis; submit representative stalk sections."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_or_ear_context",
+          "external_symptom_macro",
+          "longitudinal_split_tissue_if_applicable",
+          "cross_section_if_applicable"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather and stress history where known",
+          "insect or mechanical injury history where known"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to affected tissue",
+          "capture external and internal signs separately",
+          "do not infer mycotoxin concentration from visible mould"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Select locally adapted hybrids with good stalk strength and documented Diplodia response where available.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Use crop rotation and residue management as appropriate; reduce plant stress and avoid excessive stand density.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout stalk firmness during grain fill and before harvest; prioritise severely affected fields for timely harvest.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "psu_stalk_rot_scouting_2026",
+            "udel_stalk_rots_corn",
+            "uky_stalk_rots_corn"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "psu_stalk_rot_scouting_2026",
+          "title": "Scouting for Stalk Rots in Corn",
+          "publisher": "Penn State Extension",
+          "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports field signs and differential features of Fusarium, Gibberella and Diplodia stalk rots, including pith colour, pycnidia and perithecia."
+        },
+        {
+          "source_id": "udel_stalk_rots_corn",
+          "title": "Stalk Rots on Corn",
+          "publisher": "University of Delaware Cooperative Extension",
+          "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/stalk-rots-on-corn/",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports causal organism groups and comparative external/internal symptoms of anthracnose, Diplodia, Gibberella and Fusarium stalk rots."
+        },
+        {
+          "source_id": "uky_stalk_rots_corn",
+          "title": "Stalk Rots of Corn",
+          "publisher": "University of Kentucky Integrated Pest Management",
+          "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports comparative field diagnosis of stalk rot diseases, pathogen signs and management/scouting principles."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Do not infer food/feed safety or mycotoxin concentration from visual appearance alone.",
+          "Historical literature often uses Diplodia maydis; maintain synonym mapping to Stenocarpella maydis and verify current taxonomic treatment."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_fusarium_ear_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Fusarium ear rot",
+        "scientific_name": "Fusarium verticillioides and related Fusarium species",
+        "scientific_name_status": "accepted",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium verticillioides and related Fusarium species",
+        "pathogen_name_status": "accepted"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "ears",
+        "kernels",
+        "silks",
+        "cobs"
+      ],
+      "growth_stages": [
+        "silking",
+        "grain_filling",
+        "maturity"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_fusarium_ear_rot_symptom_1",
+          "description": "Infected kernels may be scattered across the ear rather than forming a uniform rot; affected kernels can show white to pale pink fungal growth, salmon or reddish-brown discoloration, and/or whitish streaks on the pericarp.",
+          "organ": "ears_kernels_silks_cobs",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_ear_rot_symptom_2",
+          "description": "Some infected kernels show a starburst pattern: white streaks radiate outward from the point where the silk was attached. Infection may also occur without conspicuous visible mould.",
+          "organ": "ears_kernels_silks_cobs",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_ear_rot_symptom_3",
+          "description": "Fungal growth may be powdery or cottony and can be concentrated around insect-damaged kernels or other ear injuries; ear appearance varies by hybrid, environment and pathogen species.",
+          "organ": "ears_kernels_silks_cobs",
+          "specificity": "supportive",
+          "progression": "Capture the affected organ and internal tissue where appropriate; visual signs support but do not always establish the causal species.",
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Gibberella ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Gibberella typically begins at the ear tip and develops a continuous white to pink-red mould over larger areas; Fusarium verticillioides ear rot more often produces scattered infected kernels and starburst streaks."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Aspergillus ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Aspergillus produces powdery olive-green to yellow-green spores, often at the ear tip; Fusarium commonly has white/pink growth and starburst kernels."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Diplodia ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Diplodia often produces a dense white mould beginning near the ear base and spreading between kernels, sometimes with black pycnidia on husks or kernels."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "condition": "Penicillium ear rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Penicillium commonly produces blue-green powdery mould between kernels; colour alone is insufficient for species identification."
+          ],
+          "tests": [
+            "Compare external signs and internal pith/cob symptoms; laboratory identification is required when pathogens overlap or multiple rots may coexist."
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm conditions, drought stress and insect or mechanical damage to ears can favour Fusarium ear rot, depending on species and infection route.",
+          "F. verticillioides is associated with fumonisin risk, but visible symptoms do not predict toxin concentration."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "The cited sources are predominantly North American extension references; they do not establish current prevalence in any Nigerian state.",
+          "Local species composition, cultivar response, mycotoxin profiles and seasonal risk require Nigerian surveillance and expert review."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Silk and wound infection",
+          "conditions": "Infection may occur through silks, kernel growth cracks or insect/mechanical wounds.",
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        },
+        {
+          "route": "Residue and seed-associated inoculum",
+          "conditions": "Fusarium species can persist in crop residues and/or seed depending on species and isolate; verify the causal species.",
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Visible mould may be absent in infected kernels; visual identification cannot determine fumonisin concentration or grain safety."
+        ],
+        "field_methods": [
+          "Husk representative ears from multiple field zones and photograph whole-ear distribution before close-ups.",
+          "Capture individual kernels showing white/pink mould or starburst pericarp streaks; record insect injury and ear-tip involvement.",
+          "Keep suspect grain lots segregated pending laboratory assessment; avoid dispersing spores during sampling."
+        ],
+        "laboratory_methods": [
+          "Culture and microscopy followed by molecular identification to species or species complex.",
+          "Laboratory mycotoxin analysis for fumonisins and other relevant toxins; do not infer concentration from appearance or a black-light screening result."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_or_ear_context",
+          "external_symptom_macro",
+          "longitudinal_split_tissue_if_applicable",
+          "cross_section_if_applicable"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar/seed source if known",
+          "field location and capture date",
+          "weather and stress history where known",
+          "insect or mechanical injury history where known"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to affected tissue",
+          "capture external and internal signs separately",
+          "do not infer mycotoxin concentration from visible mould"
+        ]
+      },
+      "management": [
+        {
+          "category": "host_resistance",
+          "recommendation": "Use locally adapted hybrids with documented ear-rot response where available and reduce avoidable ear injury.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Manage ear-feeding insects using locally approved integrated pest-management practices; harvest and dry grain promptly under locally appropriate safe-storage protocols.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "food_feed_safety",
+          "recommendation": "Test suspect grain for relevant mycotoxins before food or feed use; visual inspection cannot establish safety.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout ears before harvest and segregate visibly mouldy or damaged lots for testing and appropriate handling.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "general principles; Nigerian validation required"
+          ],
+          "source_ids": [
+            "umn_corn_ear_rots_mycotoxins",
+            "pnw_corn_ear_rots_2026",
+            "umd_ear_stalk_rots_2024"
+          ],
+          "regulatory_check_required": false
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "umn_corn_ear_rots_mycotoxins",
+          "title": "Corn ear rots and mycotoxins",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/corn-ear-rots-and-mycotoxins",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Supports Fusarium ear rot symptom patterns, starburst kernels, pink/white growth, fumonisin risk and the requirement for grain testing."
+        },
+        {
+          "source_id": "pnw_corn_ear_rots_2026",
+          "title": "Corn (Zea mays)-Ear Rots",
+          "publisher": "Pacific Northwest Plant Disease Management Handbook",
+          "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+          "source_type": "diagnostic_standard",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2026-03-01",
+          "claim_scope": "Supports Fusarium ear rot pathogen associations, scattered salmon-pink kernels, pink mould and differential appearances of other ear rots."
+        },
+        {
+          "source_id": "umd_ear_stalk_rots_2024",
+          "title": "Scouting For Ear and Stalk Rots in Corn",
+          "publisher": "University of Maryland Extension",
+          "url": "https://www.extension.umd.edu/resource/scouting-ear-and-stalk-rots-corn",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": "2024-10-22",
+          "claim_scope": "Supports common pathogen-disease associations and symptom distinctions for Fusarium, Gibberella and Diplodia ear and stalk rots."
+        }
+      ],
+      "governance": {
+        "record_status": "source_checked",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research seed only; not independently expert-reviewed or field-validated.",
+          "Autonomous diagnosis must remain disabled.",
+          "No chemical products, active ingredients or application rates are recommended.",
+          "Do not infer food/feed safety or mycotoxin concentration from visual appearance alone.",
+          "The record covers a Fusarium species complex; starburst symptoms are suggestive but not species-specific.",
+          "Mycotoxin production varies by species, strain and environment; fumonisin contamination requires analytical testing."
+        ]
+      }
     }
   ],
   "governance": {
@@ -3245,7 +4679,8 @@
     ],
     "limitations": [
       "Additional five source-checked maize foliar disease records added on 2026-12-30; all remain research seeds pending independent expert review and field validation.",
-      "Five additional maize disease records added on 2026-12-30; research seeds only. Downy mildew is deliberately recorded at unresolved Peronosclerospora-complex level pending species confirmation."
+      "Five additional maize disease records added on 2026-12-30; research seeds only. Downy mildew is deliberately recorded at unresolved Peronosclerospora-complex level pending species confirmation.",
+      "Five further maize records added 2026-12-30: anthracnose stalk rot, Fusarium stalk rot, Gibberella stalk rot, Diplodia stalk rot and Fusarium ear rot. These are research seeds; mycotoxin safety requires analytical testing."
     ]
   },
   "sources": [
@@ -3468,6 +4903,76 @@
       "retrieved_on": "2026-12-30",
       "publication_date": "2008-01-01",
       "claim_scope": "Supports maize downy mildew symptom groups, seedling-to-anthesis susceptibility and the importance of downy growth and chlorotic stripes; covers multiple Peronosclerospora species."
+    },
+    {
+      "source_id": "psu_stalk_rot_scouting_2026",
+      "title": "Scouting for Stalk Rots in Corn",
+      "publisher": "Penn State Extension",
+      "url": "https://extension.psu.edu/scouting-for-stalk-rots-in-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports field signs and differential features of Fusarium, Gibberella and Diplodia stalk rots, including pith colour, pycnidia and perithecia."
+    },
+    {
+      "source_id": "udel_stalk_rots_corn",
+      "title": "Stalk Rots on Corn",
+      "publisher": "University of Delaware Cooperative Extension",
+      "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/stalk-rots-on-corn/",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports causal organism groups and comparative external/internal symptoms of anthracnose, Diplodia, Gibberella and Fusarium stalk rots."
+    },
+    {
+      "source_id": "uky_stalk_rots_corn",
+      "title": "Stalk Rots of Corn",
+      "publisher": "University of Kentucky Integrated Pest Management",
+      "url": "https://ipm.mgcafe.uky.edu/content/stalk-rots-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports comparative field diagnosis of stalk rot diseases, pathogen signs and management/scouting principles."
+    },
+    {
+      "source_id": "umd_ear_stalk_rots_2024",
+      "title": "Scouting For Ear and Stalk Rots in Corn",
+      "publisher": "University of Maryland Extension",
+      "url": "https://www.extension.umd.edu/resource/scouting-ear-and-stalk-rots-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2024-10-22",
+      "claim_scope": "Supports common pathogen-disease associations and symptom distinctions for Fusarium, Gibberella and Diplodia ear and stalk rots."
+    },
+    {
+      "source_id": "umn_corn_ear_rots_mycotoxins",
+      "title": "Corn ear rots and mycotoxins",
+      "publisher": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/corn-ear-rots-and-mycotoxins",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports Fusarium ear rot symptom patterns, starburst kernels, pink/white growth, fumonisin risk and the requirement for grain testing."
+    },
+    {
+      "source_id": "pnw_corn_ear_rots_2026",
+      "title": "Corn (Zea mays)-Ear Rots",
+      "publisher": "Pacific Northwest Plant Disease Management Handbook",
+      "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+      "source_type": "diagnostic_standard",
+      "retrieved_on": "2026-12-30",
+      "publication_date": "2026-03-01",
+      "claim_scope": "Supports Fusarium ear rot pathogen associations, scattered salmon-pink kernels, pink mould and differential appearances of other ear rots."
+    },
+    {
+      "source_id": "iastate_corn_following_corn_diseases",
+      "title": "Potential disease problems in corn following corn",
+      "publisher": "Iowa State University Extension and Outreach",
+      "url": "https://crops.extension.iastate.edu/encyclopedia/potential-disease-problems-corn-following-corn",
+      "source_type": "government_extension",
+      "retrieved_on": "2026-12-30",
+      "publication_date": null,
+      "claim_scope": "Supports field context and comparative occurrence conditions for common maize ear rots and stalk rots."
     }
   ]
 }
