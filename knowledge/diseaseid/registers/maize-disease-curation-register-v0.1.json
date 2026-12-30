@@ -442,7 +442,8 @@
       "Candidate list is a research queue, not 31 completed disease records.",
       "Some pathogen taxonomy requires current nomenclature review and host-pathogen verification.",
       "Several entries may be regionally absent, uncommon or taxonomically overlapping; do not treat the list as Nigeria prevalence evidence.",
-      "No diagnosis may be enabled from this register."
+      "No diagnosis may be enabled from this register.",
+      "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated."
     ]
   }
 }
