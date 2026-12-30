@@ -147,3 +147,26 @@ Nigeria-focused sources support the relevance of nutrient, water and soil constr
 
 No Priority 6 record is expert-approved or diagnostic-production-ready. The library is an initial research tranche, not an exhaustive abiotic catalogue.
 
+## Priority 7 — Cassava diagnostic review cards
+
+**Artifact:** `knowledge/diseaseid/research/nigeria-cassava-diagnostic-cards-priority-7-v0.1.json`  
+**Version:** 0.1.0  
+**Status:** Structured research cards generated; independent expert review and field validation pending.
+
+Twenty cards were generated from the Priority 5 biotic evidence dossiers and Priority 6 abiotic differential library: ten biotic disease/pest-complex cards and ten abiotic differential cards. Each card records its Nigeria evidence status, visible features, differential diagnoses, discriminating evidence, confirmation requirements, limitations, abstention/escalation conditions, evidence trace and reviewer decision fields.
+
+### Mandatory safeguards
+
+- RGB imagery supports screening only. It cannot confirm pathogen species, virus identity, bacterial pathovar, nematode species, nutrient status, soil chemistry, herbicide identity or causal attribution.
+- Retain mixed causes; do not force one diagnosis when disease and abiotic stress can coexist.
+- CBSD remains a watchlist; cassava Congo sequivirus remains a single-study serology report pending independent molecular confirmation.
+- Distinguish CBB from Xanthomonas cassavae bacterial necrosis using validated differential assays and isolate-level confirmation.
+- Root rot remains a multi-agent complex until pathogenicity/reisolation supports a causal assignment.
+- No card authorizes autonomous treatment advice, prevalence claims or outbreak declarations.
+
+### Review and release gates
+
+Each card requires an independent reviewer, recorded conflicts of interest, dated decision and version. Biotic cards require plant-pathologist review; abiotic cards require agronomist/soil-scientist review. Production release additionally requires primary-source audit, field validation across relevant Nigerian agroecologies, representative labelled data, model calibration and formal versioned approval.
+
+**Current state:** 20 draft cards; none expert-approved, field-validated or production-ready.
+
