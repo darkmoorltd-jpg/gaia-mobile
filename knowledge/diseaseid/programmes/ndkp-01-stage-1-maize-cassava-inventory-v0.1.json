@@ -259,15 +259,16 @@
       "name": "Physoderma brown spot",
       "pathogen": "Physoderma maydis",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence not established in this inventory",
+      "nigeria_status": "Nigeria-specific maize occurrence not established by sources reviewed; retain as a watchlist/diagnostic differential, not confirmed endemic occurrence.",
       "priority": "medium",
       "diagnostic_focus": [
         "small yellow to brown spots on leaves and sheaths, sometimes in bands",
         "inspect midrib and sheath lesions; distinguish from rust and other leaf spots"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "physoderma_udel_2025",
+        "physoderma_cpn"
       ]
     },
     {
@@ -310,15 +311,18 @@
       "name": "Anthracnose leaf blight and stalk rot",
       "pathogen": "Colletotrichum graminicola",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence and importance require local source review",
+      "nigeria_status": "Nigeria-specific occurrence and current importance of maize anthracnose stalk rot not established by sources reviewed; local field confirmation required.",
       "priority": "medium",
       "diagnostic_focus": [
         "leaf lesions and stalk discoloration/rot may occur",
         "inspect stalk pith and vascular tissues; visual leaf symptoms alone are insufficient"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "anthracnose_cornell",
+        "anthracnose_pennstate",
+        "anthracnose_unl",
+        "anthracnose_umn"
       ]
     },
     {
@@ -364,15 +368,18 @@
       "name": "Fusarium stalk and root rot",
       "pathogen": "Fusarium verticillioides and related Fusarium species",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific species and field distribution require source review",
+      "nigeria_status": "Nigeria-specific species and field distribution not established by sources reviewed; retain as a diagnostic differential/watchlist item, not confirmed national occurrence.",
       "priority": "high",
       "diagnostic_focus": [
         "premature senescence, stalk weakening and internal discoloration may occur",
         "split stalk longitudinally; do not infer Fusarium species from external appearance"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "fusarium_stalk_uc_ipm",
+        "fusarium_stalk_pennstate",
+        "fusarium_stalk_uky",
+        "fusarium_stalk_manitoba"
       ]
     },
     {
@@ -465,15 +472,17 @@
       "name": "Charcoal rot",
       "pathogen": "Macrophomina phaseolina",
       "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence requires source review",
+      "nigeria_status": "Nigeria-specific maize occurrence and field distribution not established by sources reviewed; retain as a diagnostic watchlist item.",
       "priority": "medium",
       "diagnostic_focus": [
         "stalk and root tissues may show dry rot and numerous tiny black microsclerotia",
         "differentiate from other stalk rots; inspect internal tissues"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "charcoal_uc_ipm",
+        "charcoal_pennstate",
+        "charcoal_delaware"
       ]
     },
     {
