@@ -4132,6 +4132,437 @@
           "Independent Nigerian plant pathologist review, field validation and diagnostic model evaluation remain outstanding."
         ]
       }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_southern_leaf_blight",
+      "canonical_name": {
+        "common_name": "Southern corn leaf blight of maize",
+        "scientific_name": "Bipolaris maydis",
+        "scientific_name_status": "provisional",
+        "synonyms": [
+          "Southern leaf blight",
+          "Southern corn leaf blight",
+          "Maydis leaf blight",
+          "Cochliobolus heterostrophus (sexual morph name in literature)",
+          "Helminthosporium maydis (historical name)",
+          "Drechslera maydis (historical name)"
+        ]
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Bipolaris maydis; Cochliobolus heterostrophus is used for the sexual morph in taxonomic literature; older literature also uses Helminthosporium maydis and Drechslera maydis. Race identity requires specialist testing.",
+        "pathogen_name_status": "provisional"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Disease expression and susceptibility vary with host genotype and pathogen race. Do not infer race or named-hybrid susceptibility from images."
+        },
+        {
+          "crop_common_name": "Sorghum and some grasses",
+          "crop_scientific_name": null,
+          "host_status": "reported_host",
+          "variety_notes": "Reported in pathogen literature; do not infer local reservoir importance or host infection without evidence."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_sheath",
+        "stalk",
+        "ear_husk",
+        "ear_and_kernels"
+      ],
+      "growth_stages": [
+        "seedling establishment",
+        "vegetative growth",
+        "pre-tasselling",
+        "tasselling",
+        "silking",
+        "grain filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "early_small_leaf_spots",
+          "description": "Early symptoms may appear as small yellowish, tan or brown flecks/oval spots. These early lesions are nonspecific and overlap with other foliar pathogens, abiotic injury and feeding damage.",
+          "organ": "leaf_blade",
+          "specificity": "non_specific",
+          "source_ids": [
+            "lucid_maize_sclb",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "symptom_id": "tan_elliptical_to_rectangular_lesions",
+          "description": "Lesions commonly enlarge into tan to light-brown oval, elliptical or somewhat rectangular spots, often with reddish-brown or darker margins. Lesion size and shape vary with pathogen race, maize genotype, lesion age and environment; vein limitation is variable and must not be treated as an absolute rule.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "lucid_maize_sclb",
+            "uf_ifas_sweetcorn_foliar_diseases",
+            "ncstate_leaf_spot_key"
+          ]
+        },
+        {
+          "symptom_id": "lower_canopy_onset",
+          "description": "Symptoms often appear first on lower leaves and may increase upward under favourable conditions. Canopy position is supportive context, not a required diagnostic criterion.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "lucid_maize_sclb",
+            "uf_ifas_sweetcorn_foliar_diseases"
+          ]
+        },
+        {
+          "symptom_id": "lesion_coalescence_and_blight",
+          "description": "Multiple lesions may merge, producing larger necrotic areas, leaf blighting, premature drying and loss of green leaf area. This outcome is not specific to SCLB.",
+          "organ": "leaf_blade",
+          "specificity": "non_specific",
+          "source_ids": [
+            "lucid_maize_sclb",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "symptom_id": "non_leaf_tissue_symptoms_in_some_races",
+          "description": "Some pathogen races, notably historically described Race T, can produce symptoms on sheaths, stalks, husks and ears/kernels in susceptible host backgrounds. Do not infer Race T from tissue location or photographs; race identification requires specialist differential-host or molecular/functional evidence.",
+          "organ": "leaf_sheath_stalk_ear",
+          "specificity": "supportive",
+          "source_ids": [
+            "lucid_maize_sclb",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "symptom_id": "variable_halo_and_margin",
+          "description": "A yellow-green halo or reddish-brown border may surround lesions, but these features vary and overlap with other leaf spots. Lighting and camera white balance can distort colour.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "uf_ifas_sweetcorn_foliar_diseases",
+            "ncstate_leaf_spot_key"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Northern leaf blight (Exserohilum turcicum)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "NLB typically develops larger, elongated cigar-shaped lesions; SCLB lesions are often smaller and more oval/elliptical or irregularly rectangular.",
+            "Lesion morphology overlaps, especially early; do not use one lesion or one image to force a class."
+          ],
+          "tests": [
+            "Microscopy of fungal structures and conidia, isolation, and validated molecular identification where consequential."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024",
+            "ncstate_leaf_spot_key",
+            "lucid_maize_sclb"
+          ]
+        },
+        {
+          "condition": "Gray leaf spot (Cercospora zeae-maydis, C. zeina and related species)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "GLS often forms narrow, sharply rectangular lesions bounded by veins; SCLB lesions are commonly more oval/elliptical or irregular and may have darker margins.",
+            "Early lesions of both can be difficult to distinguish visually; Cercospora species cannot be identified from lesion appearance alone."
+          ],
+          "tests": [
+            "Microscopy/culture and validated molecular assays selected by a plant pathologist."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024",
+            "ncstate_leaf_spot_key"
+          ]
+        },
+        {
+          "condition": "Northern corn leaf spot (Bipolaris zeicola)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Mayis leaf spot and northern corn leaf spot are caused by different Bipolaris species; symptom patterns can overlap and race/cultivar interactions affect appearance.",
+            "Do not collapse B. zeicola and B. maydis into one pathogen label."
+          ],
+          "tests": [
+            "Microscopy and validated molecular identification capable of distinguishing Bipolaris species."
+          ],
+          "source_ids": [
+            "lucid_maize_sclb",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "condition": "Curvularia leaf spot (Curvularia lunata and related species)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Often smaller, more rounded spots with darker margins; lesion size and halo may overlap with early SCLB."
+          ],
+          "tests": [
+            "Microscopy, isolation and molecular identification where needed."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024",
+            "ncstate_leaf_spot_key"
+          ]
+        },
+        {
+          "condition": "Common rust and southern rust (Puccinia sorghi and P. polysora)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rust produces raised, rupturing pustules with powdery spores; SCLB lesions are generally flat necrotic tissue spots.",
+            "A phone image may not resolve pustule/spore detail; inspect both leaf surfaces."
+          ],
+          "tests": [
+            "Microscopy of pustules and validated species-specific diagnostics when species identity matters."
+          ],
+          "source_ids": [
+            "ncstate_leaf_spot_key"
+          ]
+        },
+        {
+          "condition": "Eyespot and other maize leaf spots",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Eyespot commonly produces small discrete circular lesions with pale centres and darker margins; multiple fungal leaf spots overlap in early stages."
+          ],
+          "tests": [
+            "Plant pathologist examination, microscopy/culture or targeted molecular assays."
+          ],
+          "source_ids": [
+            "ncstate_leaf_spot_key",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or toxicity",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "May cause patterned chlorosis, interveinal symptoms or marginal scorch rather than discrete expanding fungal lesions; nutrient stress can coexist with infection."
+          ],
+          "tests": [
+            "Soil and plant tissue analysis interpreted using locally valid maize reference ranges."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "condition": "Drought, waterlogging or environmental stress",
+          "condition_type": "water_stress",
+          "distinguishing_evidence": [
+            "Often follows soil moisture, drainage or exposure patterns and can cause rolling, tip drying or generalized scorch; it does not establish a fungal pathogen."
+          ],
+          "tests": [
+            "Field history, soil moisture/drainage assessment and laboratory testing of suspicious lesions where warranted."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "condition": "Herbicide injury, phytotoxicity or physical damage",
+          "condition_type": "chemical_injury",
+          "distinguishing_evidence": [
+            "May follow spray swaths, drift, application timing or mechanical contact; can produce flecking, necrosis, tears or irregular injury and may coexist with disease."
+          ],
+          "tests": [
+            "Review spray records, product/rate/tank mix/weather and field operation history; inspect lesion margins and both leaf surfaces."
+          ],
+          "source_ids": [
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "pathogen_biology": "Bipolaris maydis is a filamentous ascomycete fungus associated with southern corn/maize leaf blight. Cochliobolus heterostrophus is used for its sexual morph in literature; older names include Helminthosporium maydis and Drechslera maydis. Physiological races have been described, with host-genotype interactions; race identity and toxin phenotype cannot be inferred from symptoms or RGB images.",
+        "transmission": [
+          "Inoculum can persist in infected maize residue and, depending on race and context, seed or alternative grass hosts have been reported; do not assume seed transmission for every race.",
+          "Conidia are dispersed by wind and rain splash and can initiate repeated infections when conditions favour disease.",
+          "Volunteer maize and infected residue may contribute to local carry-over inoculum; local importance depends on production system and environment."
+        ],
+        "environmental_conditions": "Warm, humid conditions and frequent rainfall/leaf wetness are commonly associated with disease development. Published temperature ranges are context-specific and are not Nigeria-validated thresholds; GAIA must not use them as deterministic local forecasts.",
+        "nigeria_evidence": "A Nigerian field trial conducted during rainy seasons in 2017 and 2018 evaluated southern leaf blight under natural field conditions on 14 maize genotypes. This supports reported Nigerian field occurrence in that research context. It does not establish current nationwide prevalence, current state-level distribution, current pathogen race composition or present-day farm infection.",
+        "risk_factors": [
+          "Susceptible genotype and compatibility with local pathogen population",
+          "Warm, humid weather and repeated leaf wetness",
+          "Infected maize residue and volunteer maize where inoculum is present",
+          "Overlapping maize crops and local inoculum availability",
+          "Early infection and disease progress into upper canopy before grain filling"
+        ],
+        "unknowns": [
+          "Current state-by-state Nigerian distribution and prevalence",
+          "Contemporary Nigerian B. maydis population and race composition",
+          "Whether historically described race-specific seed transmission is relevant to current Nigerian isolates",
+          "Current resistance of named Nigerian hybrids against contemporary local isolates",
+          "Nigeria-validated severity scale, yield-loss function, economic threshold and weather forecast model"
+        ],
+        "uncertainty": [
+          "Early SCLB symptoms overlap substantially with GLS, NLB and other foliar spots.",
+          "Lesion size, margins, halos and affected organs vary with race, host genotype, lesion age and environment.",
+          "The Nigerian field trial is historical and geographically bounded; it is not a current national surveillance system.",
+          "Selected photographs cannot establish field incidence, severity, yield loss or prevalence."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "RGB images can support an SCLB-like foliar lesion candidate but cannot confirm B. maydis, identify race, establish toxin production or distinguish all closely related Bipolaris species.",
+          "Early lesions overlap with GLS, NLB, Curvularia leaf spot, eyespot and abiotic injury; SCLB and GLS may remain difficult to separate visually even at later stages.",
+          "Lesion colour is affected by lighting, white balance, senescence and image compression; do not rely on colour alone.",
+          "Do not infer farm incidence, severity, yield loss, race, toxin phenotype or prevalence from selected photographs."
+        ],
+        "field_methods": [
+          "Capture the whole plant, canopy position and close-ups of several representative lesions with a scale; use neutral lighting and include both leaf surfaces.",
+          "Record lesion length and width, shape, margin, halo, orientation to veins, distribution by canopy layer, coalescence and any visible sporulation.",
+          "Inspect leaf blades, sheaths, stalks, husks and ears; photograph distinct symptom types separately rather than assuming a single disease explains all lesions.",
+          "Record crop stage, hybrid/variety and seed lot if known, planting date, location with consent, recent rainfall/dew, residue history, rotation and nearby maize crops.",
+          "Sample multiple symptomatic plants under a documented field sampling design; preserve healthy comparators and the sampling denominator where incidence is to be estimated.",
+          "Collect lesion margins and sporulating tissue following the receiving laboratory's instructions for packaging, preservation, labelling and chain of custody."
+        ],
+        "laboratory_methods": [
+          "Microscopically examine conidiophores and conidia using validated mycological keys; morphology alone may not resolve closely related Bipolaris taxa.",
+          "Isolate the fungus from lesion margins on suitable media and document colony and conidial morphology; culture appearance alone is not definitive.",
+          "Use validated PCR or sequencing-based identification with authenticated reference material and controls; verify that the selected assay distinguishes B. maydis from B. zeicola and other maize-associated fungi.",
+          "Where species identity is consequential, use multilocus sequencing or another validated method recommended by a reference plant pathology laboratory.",
+          "Do not assign physiological race, host-specific toxin phenotype or historical Race T status from a photograph; these require specialist assays and appropriate differential-host/functional testing."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "resistant_variety",
+          "recommendation": "Prefer maize genotypes with documented resistance evaluated against relevant local B. maydis populations. Nigerian historical field trials are not a current commercial-hybrid endorsement; verify named-variety, location, season and isolate evidence before recommending a hybrid.",
+          "recommendation_status": "draft",
+          "evidence_grade": "primary_research",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "sclb_nigeria_2019_field_trial",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout lower, middle and upper canopy for multiple lesion types, especially during warm humid or rainy periods. Record lesion morphology, canopy position and crop stage; refer ambiguous or high-consequence cases for laboratory diagnosis.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "lucid_maize_sclb",
+            "uf_ifas_sweetcorn_foliar_diseases"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Where locally appropriate, rotate with non-host crops and manage infected maize residue to reduce potential carry-over inoculum. Adapt residue handling to soil-conservation and local agronomic requirements; do not issue blanket residue-burning advice.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "lucid_maize_sclb",
+            "maize_foliar_pathogens_africa_2024"
+          ]
+        },
+        {
+          "category": "prevention",
+          "recommendation": "Use clean, correctly identified planting material and locally adapted production practices. Seed-transmission claims are race-dependent in the literature and must not be generalized to Nigerian populations without evidence.",
+          "recommendation_status": "draft",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "lucid_maize_sclb"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sclb_nigeria_2019_field_trial",
+          "title": "Host reaction and yield of maize cultivars infected with southern leaf blight disease caused by Cochliobolus heterostrophus under natural field conditions",
+          "publisher": "International Journal of Agricultural Research",
+          "url": "https://ijar.org.ng/wp-content/uploads/2021/12/Dania-and-Nurudeen-IJAR-Vol-15-No-1-2019.pdf",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigerian rainy-season field trial in 2017 and 2018 assessing southern leaf blight on 14 maize genotypes; supports occurrence in the trial context, not current national prevalence or state-wide distribution."
+        },
+        {
+          "source_id": "maize_foliar_pathogens_africa_2024",
+          "title": "Recent advances in the population biology and management of maize foliar fungal pathogens Exserohilum turcicum, Cercospora zeina and Bipolaris maydis in Africa",
+          "publisher": "Frontiers in Plant Science",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11324496/",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": "Open access; verify article licence before reuse of figures",
+          "claim_scope": "African research synthesis on NLB, GLS and SCLB population biology and management; highlights overlap and visual misidentification, especially early disease."
+        },
+        {
+          "source_id": "lucid_maize_sclb",
+          "title": "Maize southern leaf blight (080)",
+          "publisher": "Pacific Pests, Pathogens & Weeds / Lucid",
+          "url": "https://apps.lucidcentral.org/ppp_v9/text/web_full/entities/maize_southern_leaf_blight_080.htm",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Bipolaris maydis/Cochliobolus heterostrophus nomenclature, host range, symptoms, lesion development, spread and survival."
+        },
+        {
+          "source_id": "ncstate_leaf_spot_key",
+          "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+          "publisher": "North Carolina State University Extension",
+          "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Comparative visual clues for distinguishing SCLB, NLB, GLS, rust and other maize leaf spot disorders; field triage only, not pathogen confirmation."
+        },
+        {
+          "source_id": "uf_ifas_sweetcorn_foliar_diseases",
+          "title": "Identification and Management of Foliar Diseases Associated with Sweet Corn in Florida",
+          "publisher": "University of Florida IFAS Extension",
+          "url": "https://ask.ifas.ufl.edu/publication/PP391",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "SCLB symptom description, lesion dimensions and environmental associations; non-Nigerian extension context."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research draft; not expert-approved and not an autonomous final diagnosis or treatment authority.",
+          "Taxonomic nomenclature and accepted name should be reconciled with a current fungal taxonomy specialist before publication.",
+          "Nigerian field occurrence is supported by a 2017–2018 rainy-season field trial; current national prevalence, state distribution and contemporary race composition are not established.",
+          "Race identity, toxin phenotype and race-specific seed transmission cannot be inferred from photographs.",
+          "No Nigeria-validated severity scale, image calibration, yield-loss function or action threshold is included.",
+          "No expert-labelled Nigerian SCLB image dataset with provenance, rights and independent labels has been assembled.",
+          "No named Nigerian commercial hybrid is endorsed as resistant; contemporary local multi-isolate trials are required.",
+          "No fungicide product, active ingredient, rate or spray schedule is recommended; future advice requires current Nigerian registration, label verification and local efficacy evidence.",
+          "Field incidence requires representative sampling and a documented denominator; it must not be inferred from selected photographs."
+        ]
+      }
     }
   ]
 }
