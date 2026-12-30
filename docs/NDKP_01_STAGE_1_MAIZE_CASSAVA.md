@@ -252,3 +252,14 @@ Babatola (1980) FAO AGRIS abstract reports *Meloidogyne incognita* in surveyed u
 A methodological correction was made to the 2024 Jigawa sheath-blight paper: the inspected methods use culture isolation, hyphal-tip purification, colony morphology and microscopy. No molecular identification, isolate accession, field denominator or pathogenicity/re-isolation test was found in the inspected methods. It is not to be represented as a molecularly confirmed field isolate or a prevalence survey.
 
 Detailed findings and limits are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Inventory records were corrected accordingly. Rice Priority 1 remains open; these findings do not establish national prevalence or production-ready diagnosis.
+
+
+## Rice Priority 1E — six-track primary-source investigation (30 December 2026)
+
+Rice inventory updated to version 0.7.0 with 38 source records and 25 candidate entries. The investigation verified four Nigeria-origin rice blast fungal BioSamples in BioProject PRJEB27419 (NG0104, NG0110, NG0135, NG0153); three historical Nigerian RYMV sequence accessions (Nia/U23142, Ni1/AJ608213, Ni2/AJ608214); and five Nigeria-coded Xoo isolates (XNG-12 through XNG-16) from the 2007 West African screenhouse pathotyping panel, assigned by Onasanya et al. (2009) to Ptb1 (XNG-12), Pta3 (XNG-13/14/15) and Ptb2 (XNG-16).
+
+The 2025 Makurdi nematode field experiment was inspected in full: 24 plots, eight treatments, three replications, FARO 52, soil sampling before planting and at harvest, modified Whitehead–Hemming extraction and identification using Mai & Lyon (1975); ten nematode taxa were reported. It is a single-station experiment, not a national survey, and its morphological identifications remain unconfirmed by sequence/voucher evidence.
+
+Ahonsi's 1995 false-smut thesis is located, but the PDF text extraction available in this review exposes only title page and abstract, not the requested experimental tables. Babatola's 1984 national nematode paper remains abstract-only. Alkali's 2012 RYMV thesis reports molecular strain labels S1/S2/SX, but isolate accession numbers and methods still require full thesis table extraction. A separate 2013 Xoo molecular typing panel may overlap with the 2007/2009 collection and has not been reconciled.
+
+Detailed findings and evidence limits are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. No current national prevalence, complete isolate inventory, expert approval, or diagnostic performance claim is established. Rice Priority 1 remains open.
