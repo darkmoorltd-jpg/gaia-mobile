@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "register_id": "maize_disease_curation_register_v0_1",
+  "crop_id": "crop_maize",
+  "diseaseid_route": "diseaseid:maize",
+  "target_minimum_records": 50,
+  "status": "curation_in_progress",
+  "policy": "Only distinct maize-pathogen disease entities count toward the 50-record target. Do not split synonyms, count nutrient disorders, or count abiotic disorders as diseases. A record is eligible for source_checked only when pathogen-host relationship, symptom description and differential claims each have traceable supporting sources. The target is not permission to invent disease entities.",
+  "evidence_sources": [
+    {
+      "source_id": "iita_african_maize_health_chapter",
+      "title": "Identifying and managing plant health risks for key African crops: maize",
+      "publisher": "International Institute of Tropical Agriculture",
+      "url": "https://biblio.iita.org/documents/S19InbkBandyopadhayIdentifyingNothomNodev.pdf-1fde33c8ecd7cc5f02e36a37054b3915.pdf",
+      "scope": "African maize plant-health chapter; pathogen and pest catalogue. The chapter's pathogen list is discovery evidence, not sufficient alone for complete symptom records."
+    },
+    {
+      "source_id": "aps_compendium_corn",
+      "title": "Compendium of Corn Diseases, Fourth Edition",
+      "publisher": "American Phytopathological Society",
+      "url": "https://my.apsnet.org/APSStore/APSStore/Product-Detail.aspx?WebsiteKey=2661527a-8d44-496c-a730-8cfeb6239be7&iProductCode=44921KIT",
+      "scope": "Disease taxonomy and diagnostic reference catalogue; full text access/licence and claim-level citations must be checked before final record publication."
+    },
+    {
+      "source_id": "iita_maize_streak_research",
+      "title": "Development and regional deployment of streak virus resistant maize germplasm",
+      "publisher": "International Institute of Tropical Agriculture",
+      "url": "https://biblio.iita.org/documents/S03ProcFakoredeDevelopmentNothomDev.pdf-aa289cadb37e49ddd6ec12f70b2214e4.pdf",
+      "scope": "Historical Nigerian and West African maize disease context, including maize streak virus and other disease names."
+    }
+  ],
+  "candidate_entities": [
+    {
+      "candidate_id": "maize_southern_corn_leaf_blight",
+      "name": "Southern corn leaf blight",
+      "pathogen": "Bipolaris maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_northern_corn_leaf_blight",
+      "name": "Northern corn leaf blight",
+      "pathogen": "Exserohilum turcicum",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_gray_leaf_spot",
+      "name": "Gray leaf spot",
+      "pathogen": "Cercospora zeae-maydis / Cercospora zeina complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_common_rust",
+      "name": "Common rust",
+      "pathogen": "Puccinia sorghi",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_southern_rust",
+      "name": "Southern rust",
+      "pathogen": "Puccinia polysora",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_physoderma_brown_spot",
+      "name": "Physoderma brown spot",
+      "pathogen": "Physoderma maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_eyespot",
+      "name": "Eyespot",
+      "pathogen": "Aureobasidium zeae",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_anthracnose_leaf_blight",
+      "name": "Anthracnose leaf blight",
+      "pathogen": "Colletotrichum graminicola",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_anthracnose_stalk_rot",
+      "name": "Anthracnose stalk rot",
+      "pathogen": "Colletotrichum graminicola",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_fusarium_stalk_rot",
+      "name": "Fusarium stalk rot",
+      "pathogen": "Fusarium verticillioides and related species",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_gibberella_stalk_rot",
+      "name": "Gibberella stalk rot",
+      "pathogen": "Fusarium graminearum species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_diplodia_stalk_rot",
+      "name": "Diplodia stalk rot",
+      "pathogen": "Stenocarpella maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_diplodia_ear_rot",
+      "name": "Diplodia ear rot",
+      "pathogen": "Stenocarpella maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_gibberella_ear_rot",
+      "name": "Gibberella ear rot",
+      "pathogen": "Fusarium graminearum species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_fusarium_ear_rot",
+      "name": "Fusarium ear rot",
+      "pathogen": "Fusarium verticillioides and related species",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_aspergillus_ear_rot",
+      "name": "Aspergillus ear rot",
+      "pathogen": "Aspergillus flavus species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_rhizoctonia_banded_leaf_sheath_blight",
+      "name": "Banded leaf and sheath blight",
+      "pathogen": "Rhizoctonia solani species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_common_smut",
+      "name": "Common smut",
+      "pathogen": "Ustilago maydis",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_head_smut",
+      "name": "Head smut",
+      "pathogen": "Sporisorium reilianum",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_downy_mildew",
+      "name": "Maize downy mildew",
+      "pathogen": "Peronosclerospora species",
+      "pathogen_group": "oomycete",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_pythium_seedling_blight",
+      "name": "Pythium seedling blight",
+      "pathogen": "Pythium species",
+      "pathogen_group": "oomycete",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_rhizoctonia_root_rot",
+      "name": "Rhizoctonia root and crown rot",
+      "pathogen": "Rhizoctonia solani species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_fusarium_root_rot",
+      "name": "Fusarium root rot",
+      "pathogen": "Fusarium species complex",
+      "pathogen_group": "fungal",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_bacterial_stalk_rot",
+      "name": "Bacterial stalk rot",
+      "pathogen": "Pectobacterium and Dickeya species",
+      "pathogen_group": "bacterial",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_goss_wilt",
+      "name": "Goss's wilt and blight",
+      "pathogen": "Clavibacter nebraskensis",
+      "pathogen_group": "bacterial",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_streak_disease",
+      "name": "Maize streak disease",
+      "pathogen": "Maize streak virus",
+      "pathogen_group": "viral",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_dwarf_mosaic",
+      "name": "Maize dwarf mosaic",
+      "pathogen": "Maize dwarf mosaic virus",
+      "pathogen_group": "viral",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_lethal_necrosis",
+      "name": "Maize lethal necrosis",
+      "pathogen": "Maize chlorotic mottle virus plus a potyvirus",
+      "pathogen_group": "complex_or_mixed",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_chlorotic_mottle",
+      "name": "Maize chlorotic mottle",
+      "pathogen": "Maize chlorotic mottle virus",
+      "pathogen_group": "viral",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_maize_rayado_fino",
+      "name": "Maize rayado fino",
+      "pathogen": "Maize rayado fino virus",
+      "pathogen_group": "viral",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    },
+    {
+      "candidate_id": "maize_corn_stunt",
+      "name": "Corn stunt",
+      "pathogen": "Spiroplasma kunkelii",
+      "pathogen_group": "other",
+      "curation_status": "candidate_not_a_disease_record",
+      "source_ids": [
+        "iita_african_maize_health_chapter",
+        "aps_compendium_corn",
+        "iita_maize_streak_research"
+      ],
+      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+    }
+  ],
+  "governance": {
+    "review_status": "source_discovery_only",
+    "reviewer": null,
+    "autonomous_diagnosis_enabled": false,
+    "limitations": [
+      "Candidate list is a research queue, not 31 completed disease records.",
+      "Some pathogen taxonomy requires current nomenclature review and host-pathogen verification.",
+      "Several entries may be regionally absent, uncommon or taxonomically overlapping; do not treat the list as Nigeria prevalence evidence.",
+      "No diagnosis may be enabled from this register."
+    ]
+  }
+}
