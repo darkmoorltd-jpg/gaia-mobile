@@ -134,7 +134,7 @@ export default function AgentRegister(){
     const clean=normalizedPayload();
     if(!farmerAuthorized)throw new Error('Farmer consent is required.');
     if(initialPassword.length<12)throw new Error('Initial password must contain at least 12 characters.');
-    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true,first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''}});
+    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{intake_id:intakeId,phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true,first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''}});
     if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Account creation failed.');
     setAccountCreated(true);setInitialPassword('');
     return data;
