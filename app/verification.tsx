@@ -8,7 +8,7 @@ import { supabase } from '../src/api/supabase';
 import PhaseOneRegistrationFields from '../src/components/identity/PhaseOneRegistrationFields';
 
 type Field = { key: string; label: string; type?: string; required?: boolean; options?: string[]; placeholder?: string; };
-type DocRequirement = { type: string; label?: string; required?: boolean; };
+type DocRequirement = { type: string; label?: string; required?: boolean; description?: string; };
 
 function sha256(ascii: string) {
   const K: number[] = [];
