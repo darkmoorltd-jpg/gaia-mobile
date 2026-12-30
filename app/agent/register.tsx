@@ -115,7 +115,7 @@ export default function AgentRegister(){
     try{
       const {data,error}=await supabase.rpc('identity_agent_intake_resume',{p_intake_id:id});
       if(error)throw error;
-      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setDocs(data.documents||{});setResidence(data.residence_country_code||'NG');
+      setIntakeId(data.intake_id);setIntakeStatus(data.status||'');setPayload(data.payload||{});setFarmerEmail(String(data.payload?.email||''));setDocs(data.documents||{});setResidence(data.residence_country_code||'NG');
       setNotice('Assisted intake restored. Re-enter NIN and BVN before saving or submitting; they are never returned by the resume endpoint.');
     }catch(e:any){Alert.alert('Could not load intake',e.message||'Check that this intake belongs to your Agent account.');}
     finally{setBusy(false);}
@@ -134,7 +134,7 @@ export default function AgentRegister(){
     const clean=normalizedPayload();
     if(!farmerAuthorized)throw new Error('Farmer consent is required.');
     if(initialPassword.length<12)throw new Error('Initial password must contain at least 12 characters.');
-    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true}});
+    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{phone:clean.phone,email:farmerEmail.trim()||null,password:initialPassword,farmer_authorized:true,first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''}});
     if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Account creation failed.');
     setAccountCreated(true);setInitialPassword('');
     return data;
