@@ -442,6 +442,16 @@
       "retrieved_on": "2026-12-30",
       "licence": null,
       "claim_scope": "Historical literature summary reports Nigeria among countries where GLS had been reported; not evidence of current prevalence or species confirmation."
+    },
+    {
+      "source_id": "ncstate_key",
+      "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+      "publisher": "North Carolina State University Extension",
+      "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Visual key distinguishing gray leaf spot, northern corn leaf blight, northern corn leaf spot, southern corn leaf blight and rust."
     }
   ],
   "governance": {
