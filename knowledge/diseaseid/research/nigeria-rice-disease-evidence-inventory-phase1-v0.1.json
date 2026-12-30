@@ -1,0 +1,536 @@
+{
+  "programme_id": "NDKP-02-RICE-PHASE-1",
+  "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
+  "version": "0.1.0",
+  "review_date": "2026-12-30",
+  "status": "initial_research_inventory_created_pending_primary_source_audit_taxonomy_review_and_expert_validation",
+  "jurisdiction": "NG",
+  "crop": {
+    "common_name": "Rice",
+    "scientific_name": "Oryza sativa",
+    "scope_note": "Nigeria-focused evidence inventory; historical and purposive surveys do not establish national prevalence."
+  },
+  "purpose": "Initial source-traceable Nigerian rice disease inventory with evidence grades, differentials and abstention controls. Not exhaustive or diagnostic-release ready.",
+  "evidence_policy": [
+    "Separate field observation, pathogen isolation, serology, pathogen-specific PCR, sequence confirmation, pathogenicity and expert diagnosis.",
+    "NAERLS survey categories are field-reporting evidence, not laboratory-confirmed identities unless methods establish that.",
+    "Historical reviews establish reported context, not current prevalence.",
+    "African/regional evidence is not Nigerian occurrence evidence without country-specific support.",
+    "Do not infer pathogen species, strain, race or virus identity from RGB images.",
+    "Separate infectious disease from abiotic disorders, insects, weeds, nematodes and postharvest defects.",
+    "No pesticide or seed-treatment prescription without current Nigerian registration, label, efficacy and local-context verification."
+  ],
+  "sources": [
+    {
+      "id": "naerls_2024_aps",
+      "title": "Agricultural Performance Survey of 2024 Wet Season in Nigeria",
+      "publisher": "NAERLS",
+      "year": 2025,
+      "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2024-Wet-Season-in-Nigeria.pdf",
+      "scope": "Rice pest/disease problems across 17 states reported as light to moderate; brown spots, rice blasts, bacterial leaf blight and smut among listed problems.",
+      "limits": "Field survey summary; passage does not establish pathogen-level confirmation, isolate identity or national prevalence."
+    },
+    {
+      "id": "iita_northern_rice_guide",
+      "title": "Guide to rice production in northern Nigeria",
+      "publisher": "IITA",
+      "year": 2020,
+      "url": "https://biblio.iita.org/documents/U20BkKamaiRiceNothomNodev.pdf",
+      "scope": "Extension descriptions including brown leaf spot in northern rice systems.",
+      "limits": "Extension guide, not a prevalence survey or primary pathogen confirmation; taxonomy requires reconciliation."
+    },
+    {
+      "id": "longtau_2002",
+      "title": "A review and description of rice production systems in Nigeria",
+      "publisher": "ODI / multi-agency review",
+      "year": 2002,
+      "url": "https://odi.cdn.ngo/media/documents/3984.pdf",
+      "scope": "Historical Nigerian disease context: blast, RYMV, leaf scald, sheath blight, grain discoloration, bakanae, false smut, sheath rot and brown spot.",
+      "limits": "Historical synthesis based on earlier studies; not current surveillance or primary evidence for every agent."
+    },
+    {
+      "id": "naerls_rice_guide",
+      "title": "Rice Production, Processing, Utilization and Marketing in Nigeria",
+      "publisher": "NAERLS",
+      "year": 2013,
+      "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Rice-Production-Processing-Utilization-and-Marketing-in-Nigeria.pdf",
+      "scope": "Extension description of bacterial leaf blight, bacterial leaf streak and rice blast.",
+      "limits": "Symptoms are not diagnostic validation; legacy management recommendations are not adopted."
+    },
+    {
+      "id": "appeals_ipmp_2017",
+      "title": "Integrated Pest Management Plan for the Nigeria APPEALS Project",
+      "publisher": "World Bank / Federal Republic of Nigeria",
+      "year": 2017,
+      "url": "https://documents.worldbank.org/curated/en/244751486100486129/pdf/SFG2945-EA-P148616-Box402883B-PUBLIC-Disclosed-1-31-2017.pdf",
+      "scope": "Lists rice blast, brown leaf spot and Curvularia-associated black kernel among value-chain concerns.",
+      "limits": "Compiled project list, not primary occurrence or diagnostic validation."
+    },
+    {
+      "id": "aps_rice_blast_resistance",
+      "title": "Integrated Strategies for Durable Rice Blast Resistance in Sub-Saharan Africa",
+      "publisher": "Plant Disease / APS",
+      "year": 2021,
+      "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-03-21-0593-FE",
+      "scope": "Regional rice blast and disease taxonomy context.",
+      "limits": "Sub-Saharan review; regional evidence must not be treated as Nigerian occurrence without country-specific support."
+    },
+    {
+      "id": "naerls_nfhl",
+      "title": "National Farmers' Helpline — Rice disease reference",
+      "publisher": "NAERLS",
+      "year": 2024,
+      "url": "https://www.nfhl.naerls.gov.ng/index.php?action=overview",
+      "scope": "Extension descriptions of bacterial leaf blight and bacterial leaf streak.",
+      "limits": "No study sampling frame or laboratory validation reported on referenced page."
+    }
+  ],
+  "candidate_diseases": [
+    {
+      "id": "rice_blast",
+      "name": "Rice blast",
+      "agents": [
+        "Magnaporthe oryzae (historical names include Pyricularia oryzae, Pyricularia grisea and Magnaporthe grisea)"
+      ],
+      "nigeria_status": "historical_nigeria_review_plus_recent_field_reporting",
+      "priority": "critical",
+      "sources": [
+        "longtau_2002",
+        "naerls_2024_aps",
+        "naerls_rice_guide"
+      ],
+      "visual": [
+        "spindle/diamond-shaped leaf lesions may occur",
+        "pale or grey centres with darker margins may occur",
+        "node and panicle/neck lesions possible"
+      ],
+      "differentials": [
+        "brown spot",
+        "leaf scald",
+        "narrow brown leaf spot",
+        "abiotic scorch",
+        "other panicle disorders"
+      ],
+      "confirmation": [
+        "field and crop-stage context",
+        "microscopy/isolation or validated molecular test where agent attribution matters",
+        "inspect nodes and panicles"
+      ],
+      "limits": [
+        "image cannot establish species, race or pathotype",
+        "representative field sampling required for incidence/prevalence"
+      ]
+    },
+    {
+      "id": "rice_yellow_mottle_virus",
+      "name": "Rice yellow mottle disease",
+      "agents": [
+        "Rice yellow mottle virus (RYMV)"
+      ],
+      "nigeria_status": "historically_reported_nigeria_distribution_requires_updated_primary_source_audit",
+      "priority": "critical",
+      "sources": [
+        "longtau_2002",
+        "aps_rice_blast_resistance"
+      ],
+      "visual": [
+        "mosaic/mottling",
+        "yellowing and stunting",
+        "variable leaf symptoms"
+      ],
+      "differentials": [
+        "nutrient deficiency",
+        "herbicide injury",
+        "other viral syndromes",
+        "iron toxicity"
+      ],
+      "confirmation": [
+        "validated RYMV-specific serology or RT-PCR",
+        "sequence confirmation for consequential or novel records"
+      ],
+      "limits": [
+        "RGB symptoms cannot confirm virus or strain",
+        "historical distribution is not current surveillance"
+      ]
+    },
+    {
+      "id": "rice_leaf_scald",
+      "name": "Rice leaf scald",
+      "agents": [
+        "Microdochium oryzae; historical names include Gerlachia oryzae and Rhynchosporium oryzae"
+      ],
+      "nigeria_status": "historically_reported_nigeria_requires_primary_source_refresh",
+      "priority": "high",
+      "sources": [
+        "longtau_2002",
+        "iita_northern_rice_guide"
+      ],
+      "visual": [
+        "scalded bands from leaf tip or margin",
+        "alternating pale and darker zones may occur"
+      ],
+      "differentials": [
+        "bacterial leaf blight",
+        "drought/heat scorch",
+        "nutrient stress",
+        "other leaf spots"
+      ],
+      "confirmation": [
+        "microscopy/culture and/or validated molecular method",
+        "field pattern and crop stage"
+      ],
+      "limits": [
+        "historical taxonomy varies; do not assign species from image"
+      ]
+    },
+    {
+      "id": "rice_bacterial_leaf_blight",
+      "name": "Bacterial leaf blight",
+      "agents": [
+        "Xanthomonas oryzae pv. oryzae (Xoo)"
+      ],
+      "nigeria_status": "nigerian_extension_and_recent_field_reporting_laboratory_confirmation_to_audit",
+      "priority": "critical",
+      "sources": [
+        "naerls_2024_aps",
+        "naerls_rice_guide",
+        "naerls_nfhl"
+      ],
+      "visual": [
+        "water-soaked yellow lesions from tips/margins",
+        "wavy lesions progressing along leaf",
+        "seedling wilt/kresek may occur"
+      ],
+      "differentials": [
+        "bacterial leaf streak",
+        "leaf scald",
+        "drought scorch",
+        "potassium deficiency"
+      ],
+      "confirmation": [
+        "validated Xoo assay and/or isolation with molecular confirmation",
+        "distinguish Xoo from Xoc"
+      ],
+      "limits": [
+        "visual overlap; amber exudate is supportive, not definitive"
+      ]
+    },
+    {
+      "id": "rice_bacterial_leaf_streak",
+      "name": "Bacterial leaf streak",
+      "agents": [
+        "Xanthomonas oryzae pv. oryzicola (Xoc)"
+      ],
+      "nigeria_status": "listed_in_nigerian_extension_reference_primary_occurrence_to_audit",
+      "priority": "high",
+      "sources": [
+        "naerls_rice_guide",
+        "naerls_nfhl"
+      ],
+      "visual": [
+        "narrow translucent interveinal water-soaked streaks",
+        "streaks elongate parallel to veins and may coalesce"
+      ],
+      "differentials": [
+        "bacterial leaf blight",
+        "narrow brown leaf spot",
+        "leaf scald",
+        "abiotic streaking"
+      ],
+      "confirmation": [
+        "validated Xoc-specific assay and/or isolation plus sequence confirmation"
+      ],
+      "limits": [
+        "do not infer Xoc from symptom image; distinguish from Xoo"
+      ]
+    },
+    {
+      "id": "rice_brown_spot",
+      "name": "Brown spot",
+      "agents": [
+        "Bipolaris oryzae; historical names Cochliobolus miyabeanus and Helminthosporium oryzae"
+      ],
+      "nigeria_status": "recent_national_field_reporting_and_northern_extension_evidence",
+      "priority": "high",
+      "sources": [
+        "naerls_2024_aps",
+        "iita_northern_rice_guide",
+        "longtau_2002",
+        "appeals_ipmp_2017"
+      ],
+      "visual": [
+        "oval brown lesions",
+        "larger lesions may have pale centres and dark margins",
+        "grain/glume discoloration may accompany"
+      ],
+      "differentials": [
+        "narrow brown leaf spot",
+        "blast",
+        "nutrient deficiency",
+        "senescence",
+        "seed damage"
+      ],
+      "confirmation": [
+        "microscopy/culture or validated molecular test if identity matters",
+        "inspect seed and grain"
+      ],
+      "limits": [
+        "lesions are nonspecific; grain discoloration may be a complex"
+      ]
+    },
+    {
+      "id": "rice_sheath_blight",
+      "name": "Sheath blight",
+      "agents": [
+        "Rhizoctonia solani (sexual morph historically Thanatephorus cucumeris)"
+      ],
+      "nigeria_status": "historically_reported_nigeria_requires_current_primary_source_audit",
+      "priority": "high",
+      "sources": [
+        "longtau_2002",
+        "aps_rice_blast_resistance"
+      ],
+      "visual": [
+        "oval/irregular lesions on leaf sheaths near waterline",
+        "lesions may expand and coalesce"
+      ],
+      "differentials": [
+        "sheath rot",
+        "stem borer injury with secondary rot",
+        "other sheath fungi",
+        "waterlogging injury"
+      ],
+      "confirmation": [
+        "isolation and identification; molecular resolution where needed",
+        "inspect sheath and culm"
+      ],
+      "limits": [
+        "regional evidence alone does not establish Nigerian occurrence"
+      ]
+    },
+    {
+      "id": "rice_sheath_rot",
+      "name": "Sheath rot",
+      "agents": [
+        "Sarocladium oryzae"
+      ],
+      "nigeria_status": "historically_reported_nigeria_requires_current_primary_source_audit",
+      "priority": "high",
+      "sources": [
+        "longtau_2002",
+        "aps_rice_blast_resistance"
+      ],
+      "visual": [
+        "lesions on uppermost sheath enclosing panicle",
+        "panicle emergence and grain filling may be impaired"
+      ],
+      "differentials": [
+        "neck blast",
+        "insect injury",
+        "other sheath fungi",
+        "bacterial sheath disorders"
+      ],
+      "confirmation": [
+        "sample upper sheath and enclosed panicle",
+        "culture/microscopy and molecular identification"
+      ],
+      "limits": [
+        "symptoms overlap; image cannot identify causal agent"
+      ]
+    },
+    {
+      "id": "rice_false_smut",
+      "name": "False smut",
+      "agents": [
+        "Ustilaginoidea virens"
+      ],
+      "nigeria_status": "historically_listed_nigeria_primary_occurrence_audit_needed",
+      "priority": "medium",
+      "sources": [
+        "longtau_2002"
+      ],
+      "visual": [
+        "individual grains replaced by conspicuous smut balls",
+        "spore masses change colour with maturity"
+      ],
+      "differentials": [
+        "kernel smut",
+        "grain discoloration complex",
+        "other panicle fungi"
+      ],
+      "confirmation": [
+        "inspect affected spikelets",
+        "microscopy/culture or molecular test for uncertain records"
+      ],
+      "limits": [
+        "historical review is not current state-level occurrence evidence"
+      ]
+    },
+    {
+      "id": "rice_bakanae",
+      "name": "Bakanae / foolish seedling disease",
+      "agents": [
+        "Fusarium fujikuroi species complex; historical name Fusarium moniliforme"
+      ],
+      "nigeria_status": "historically_listed_nigeria_primary_occurrence_audit_needed",
+      "priority": "medium",
+      "sources": [
+        "longtau_2002"
+      ],
+      "visual": [
+        "abnormally elongated thin seedlings",
+        "pale foliage and weak growth"
+      ],
+      "differentials": [
+        "low-light etiolation",
+        "excess nitrogen",
+        "other seedling blights",
+        "herbicide injury"
+      ],
+      "confirmation": [
+        "seed/seedling isolation and species-complex identification",
+        "pathogenicity testing for causality"
+      ],
+      "limits": [
+        "elongation is nonspecific"
+      ]
+    },
+    {
+      "id": "rice_grain_discoloration_complex",
+      "name": "Grain discoloration complex",
+      "agents": [
+        "Multiple fungi and bacteria; agents vary by environment and seed/grain condition"
+      ],
+      "nigeria_status": "historically_reported_nigeria_and_project_reference",
+      "priority": "medium",
+      "sources": [
+        "longtau_2002",
+        "appeals_ipmp_2017",
+        "naerls_2024_aps"
+      ],
+      "visual": [
+        "brown, black, grey or partially discoloured grains"
+      ],
+      "differentials": [
+        "weathering",
+        "mechanical damage",
+        "insect feeding",
+        "postharvest mould",
+        "immaturity"
+      ],
+      "confirmation": [
+        "sample multiple grains; culture/microscopy/molecular identification",
+        "moisture and storage history"
+      ],
+      "limits": [
+        "syndrome/complex, not a single pathogen; separate field infection from storage contamination"
+      ]
+    },
+    {
+      "id": "rice_narrow_brown_leaf_spot",
+      "name": "Narrow brown leaf spot",
+      "agents": [
+        "Cercospora janseana (historical name Cercospora oryzae)"
+      ],
+      "nigeria_status": "regional_context_nigeria_specific_occurrence_not_verified",
+      "priority": "medium",
+      "sources": [
+        "aps_rice_blast_resistance"
+      ],
+      "visual": [
+        "narrow linear brown lesions parallel to veins"
+      ],
+      "differentials": [
+        "bacterial leaf streak",
+        "brown spot",
+        "leaf scald"
+      ],
+      "confirmation": [
+        "microscopy/culture and molecular identification"
+      ],
+      "limits": [
+        "regional disease context is not proof of Nigerian occurrence"
+      ]
+    },
+    {
+      "id": "rice_black_kernel_curvularia",
+      "name": "Black kernel / Curvularia-associated grain disease",
+      "agents": [
+        "Curvularia species complex"
+      ],
+      "nigeria_status": "listed_in_nigeria_project_reference_primary_occurrence_unverified",
+      "priority": "low",
+      "sources": [
+        "appeals_ipmp_2017"
+      ],
+      "visual": [
+        "darkened kernel or grain lesions"
+      ],
+      "differentials": [
+        "grain discoloration complex",
+        "other kernel fungi",
+        "mechanical/storage damage"
+      ],
+      "confirmation": [
+        "isolation and molecular identification to appropriate resolution"
+      ],
+      "limits": [
+        "project list does not establish prevalence or individual-grain causation"
+      ]
+    }
+  ],
+  "next_tracks": [
+    {
+      "id": "rice_abiotic_differentials",
+      "status": "required",
+      "scope": [
+        "nitrogen/potassium and micronutrient disorders",
+        "iron toxicity",
+        "zinc deficiency",
+        "soil acidity",
+        "salinity/sodicity",
+        "drought",
+        "submergence/waterlogging",
+        "cold/heat stress",
+        "herbicide injury"
+      ]
+    },
+    {
+      "id": "rice_nematodes",
+      "status": "required",
+      "scope": [
+        "root-knot nematodes",
+        "root nematodes",
+        "white-tip nematode",
+        "stem nematodes where Nigerian occurrence is supported"
+      ],
+      "note": "Species occurrence requires primary Nigerian evidence."
+    },
+    {
+      "id": "rice_insect_pests",
+      "status": "separate_pest_domain",
+      "scope": [
+        "African rice gall midge",
+        "stem borers",
+        "leaf folders",
+        "planthoppers/leafhoppers",
+        "Diopsis spp."
+      ]
+    }
+  ],
+  "release_gates": [
+    "Primary-source audit every Nigerian occurrence and causal-agent claim.",
+    "Reconcile synonyms against current taxonomic authorities.",
+    "Create structured dossiers with study design, sampling frame, assays, results and limitations.",
+    "Create differential diagnostic cards with abstention logic.",
+    "Independent specialist review.",
+    "Field validation against reference testing before performance claims or diagnostic release.",
+    "Validate JSON Schema and cross-file references with a compliant validator."
+  ],
+  "explicit_nonclaims": [
+    "Not a complete national rice disease catalogue.",
+    "Does not prove current state-by-state distribution or national prevalence.",
+    "Does not establish molecular confirmation of every listed agent in Nigeria.",
+    "No entry is expert-approved or production-ready."
+  ]
+}
