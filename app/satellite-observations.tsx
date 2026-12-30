@@ -13,6 +13,8 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
+import MapView, { Polygon } from 'react-native-maps';
+import { parseBoundary, P } from '../src/utils/geo';
 import { useTheme } from '../src/theme';
 import { supabase } from '../src/api/supabase';
 
@@ -117,6 +119,43 @@ export default function SatelliteObservationsScreen() {
   const [appliedTo, setAppliedTo] = useState(today);
   const [appliedIndex, setAppliedIndex] = useState('ALL');
   const [error, setError] = useState('');
+  const [farmBoundary, setFarmBoundary] = useState<P[]>([]);
+  const [farmLocation, setFarmLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [farmLabel, setFarmLabel] = useState(params.farmName || 'Selected farm');
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadFarmContext = async () => {
+      if (!farmId) return;
+      try {
+        let farm: any = null;
+        if (plotId) {
+          const { data, error: plotError } = await supabase.rpc('gaia_get_accessible_farm_plot', { p_plot_id: plotId });
+          if (plotError) throw plotError;
+          farm = data;
+        } else {
+          const { data, error: farmError } = await supabase.from('farms')
+            .select('name,polygon,boundary,centroid_lat,centroid_lng')
+            .eq('id', farmId).maybeSingle();
+          if (farmError) throw farmError;
+          farm = data;
+        }
+        if (cancelled || !farm) return;
+        const boundary = parseBoundary(farm.polygon || farm.boundary);
+        setFarmBoundary(boundary);
+        const center = boundary.length >= 3
+          ? { latitude: boundary.reduce((sum, point) => sum + point.latitude, 0) / boundary.length, longitude: boundary.reduce((sum, point) => sum + point.longitude, 0) / boundary.length }
+          : farm.centroid_lat != null && (farm.centroid_lng != null || farm.centroid_lon != null)
+            ? { latitude: Number(farm.centroid_lat), longitude: Number(farm.centroid_lng ?? farm.centroid_lon) } : null;
+        setFarmLocation(center);
+        setFarmLabel(params.farmName || farm.plot_name || farm.name || farm.farm_name || 'Selected farm');
+      } catch (farmError) {
+        console.warn('Satellite observation farm context unavailable:', farmError);
+      }
+    };
+    void loadFarmContext();
+    return () => { cancelled = true; };
+  }, [farmId, plotId, params.farmName]);
 
   const fetchPageRef = useRef<((nextOffset: number, append: boolean) => Promise<void>) | null>(null);
   const requestSeqRef = useRef(0);
@@ -367,6 +406,44 @@ export default function SatelliteObservationsScreen() {
             </Pressable>
           </View>
         ) : null}
+
+        <View style={styles.mapCard}>
+          <View style={styles.mapHeading}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.mapEyebrow}>GEOSPATIAL OBSERVATION</Text>
+              <Text style={styles.mapTitle}>{farmLabel}</Text>
+            </View>
+            <View style={styles.mapLive}><View style={styles.mapLiveDot} /><Text style={styles.mapLiveText}>SATELLITE</Text></View>
+          </View>
+          <View style={styles.mapViewport}>
+            {farmLocation ? (
+              <MapView
+                style={StyleSheet.absoluteFill}
+                mapType="satellite"
+                initialRegion={{ ...farmLocation, latitudeDelta: 0.008, longitudeDelta: 0.008 }}
+                region={{ ...farmLocation, latitudeDelta: 0.008, longitudeDelta: 0.008 }}
+                scrollEnabled={false}
+                zoomEnabled={false}
+                rotateEnabled={false}
+                pitchEnabled={false}
+                toolbarEnabled={false}
+              >
+                {farmBoundary.length >= 3 ? <Polygon coordinates={farmBoundary} strokeColor="#00F5A0" strokeWidth={3} fillColor="rgba(0,245,160,0.20)" /> : null}
+              </MapView>
+            ) : (
+              <View style={styles.mapPlaceholder}>
+                <Text style={styles.mapPlaceholderGlyph}>⌖</Text>
+                <Text style={styles.mapPlaceholderText}>Farm boundary or coordinates unavailable</Text>
+              </View>
+            )}
+            <View pointerEvents="none" style={styles.mapTag}><Text style={styles.mapTagText}>FARM FOOTPRINT</Text></View>
+            <View pointerEvents="none" style={styles.mapScale}><Text style={styles.mapScaleText}>{farmBoundary.length >= 3 ? 'BOUNDARY LOADED' : 'LOCATION PREVIEW'}</Text></View>
+          </View>
+          <View style={styles.mapFooter}>
+            <Text style={styles.mapFooterText}>{farmBoundary.length >= 3 ? 'Saved farm boundary' : 'Map boundary to enable spatial analysis'}</Text>
+            <Text style={styles.mapFooterValue}>{rows.length} RECORDS</Text>
+          </View>
+        </View>
 
         <Text style={styles.section}>DATASET OVERVIEW // {rows.length} RECORDS LOADED</Text>
         <Text style={styles.caption}>
@@ -725,6 +802,24 @@ const makeStyles = (p: any) =>
     title: { color: p.text, fontSize: 22, fontWeight: '900', marginTop: 8, letterSpacing: 0.4 },
     subtitle: { color: p.textMuted, fontSize: 11, marginTop: 4 },
     content: { padding: 16, paddingBottom: 48 },
+    mapCard: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: 17, padding: 12, marginTop: 14 },
+    mapHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
+    mapEyebrow: { color: p.neon, fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
+    mapTitle: { color: p.text, fontSize: 15, fontWeight: '900', marginTop: 4 },
+    mapLive: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderColor: `${p.neon}55`, backgroundColor: `${p.neon}12`, borderRadius: 20, paddingHorizontal: 9, paddingVertical: 6 },
+    mapLiveDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: p.neon },
+    mapLiveText: { color: p.neon, fontSize: 7, fontWeight: '900', letterSpacing: 0.8 },
+    mapViewport: { height: 176, borderRadius: 12, overflow: 'hidden', backgroundColor: p.obsidian },
+    mapPlaceholder: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: p.surfaceHi },
+    mapPlaceholderGlyph: { color: p.neon, fontSize: 28 },
+    mapPlaceholderText: { color: p.textMuted, fontSize: 9, marginTop: 5 },
+    mapTag: { position: 'absolute', top: 9, left: 9, backgroundColor: 'rgba(3,12,9,0.78)', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 6 },
+    mapTagText: { color: '#D7E8E0', fontSize: 7, fontWeight: '900', letterSpacing: 0.8 },
+    mapScale: { position: 'absolute', bottom: 9, right: 9, backgroundColor: 'rgba(3,12,9,0.78)', paddingHorizontal: 8, paddingVertical: 5, borderRadius: 6 },
+    mapScaleText: { color: '#D7E8E0', fontSize: 7, fontWeight: '900' },
+    mapFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 10 },
+    mapFooterText: { color: p.textMuted, fontSize: 9 },
+    mapFooterValue: { color: p.neon, fontSize: 8, fontWeight: '900' },
     filterCard: {
       backgroundColor: p.surface,
       borderWidth: 1,
