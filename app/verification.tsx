@@ -68,7 +68,7 @@ export default function Verification() {
       const {data,error}=await supabase.rpc('identity_farmer_claim_agent_assisted_intake');
       if(error)throw error;
       if(data?.claimed!==true){Alert.alert('No pending application','No submitted Agent-assisted Nigeria Phase 1 application was found for your verified Nigerian phone number. Confirm that you have verified the same number the Agent entered.');return;}
-      Alert.alert('Application claimed','The Agent-assisted application is now linked to your GAIA account and is awaiting authorised Admin review.');
+      Alert.alert('Application claimed','The Agent-assisted application is now linked to your GAIA account as a draft. Review your details, wait for document security scanning to clear, then submit it for authorised Admin review.');
       setCountry('NG');setResidence('NG');await loadConfig('NG');
     }catch(e:any){Alert.alert('Could not claim application',e.message||'Verify your Nigerian phone number and try again.');}
     finally{setClaimBusy(false);}
