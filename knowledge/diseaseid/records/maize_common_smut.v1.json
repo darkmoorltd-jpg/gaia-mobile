@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_common_smut",
+  "canonical_name": {
+    "common_name": "Common smut of maize",
+    "scientific_name": "Ustilago maydis",
+    "scientific_name_status": "provisional",
+    "synonyms": [
+      "Corn smut",
+      "Boil smut",
+      "Blister smut"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Ustilago maydis; sexual cycle and mating biology are complex",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Do not infer resistance or susceptibility of a named Nigerian variety without local multi-environment evidence."
+    }
+  ],
+  "affected_organs": [
+    "ear",
+    "kernel",
+    "stalk",
+    "leaf",
+    "tassel",
+    "other_meristematic_aerial_tissue"
+  ],
+  "growth_stages": [
+    "vegetative growth",
+    "tasselling",
+    "silking",
+    "ear development",
+    "grain filling"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "young_gall",
+      "description": "Young infections produce raised, fleshy, rounded or irregular galls on actively growing above-ground maize tissues. Galls are initially smooth and pale green, cream or silvery-white; they may occur on ears, kernels, stalks, tassels and leaves.",
+      "organ": "multiple_aerial_organs",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "symptom_id": "maturing_spore_gall",
+      "description": "As a gall matures, internal tissue becomes dark olive-brown to black and powdery with teliospores; the outer membrane eventually ruptures and releases dark spores.",
+      "organ": "gall",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "symptom_id": "small_leaf_tassel_galls",
+      "description": "Galls on leaves and tassels are often smaller and firmer than ear or stalk galls; size and appearance vary with tissue age.",
+      "organ": "leaf_and_tassel",
+      "specificity": "supportive",
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "symptom_id": "localized_infection",
+      "description": "Symptoms generally remain localized around the infected tissue rather than replacing the entire inflorescence systemically.",
+      "organ": "infected_tissue",
+      "specificity": "supportive",
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Head smut of maize (Sporisorium reilianum)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Common smut forms discrete fleshy galls on individual infected tissues; head smut is systemic and commonly replaces much or all of the ear or tassel with a sorus.",
+        "Common smut galls can arise on leaves, stalks and ears; head smut chiefly presents as inflorescence replacement.",
+        "Visual overlap exists; inspect internal sorus structure and seek laboratory confirmation where consequential."
+      ],
+      "tests": [
+        "Plant pathologist examination and microscopy of spores and sorus/gall tissue; molecular identification when needed."
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "condition": "Other maize ear or tassel diseases, rots and moulds",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Fungal ear rots usually cause kernel discoloration, decay or mould growth rather than a characteristic smut gall or whole-inflorescence sorus.",
+        "Assess whether normal kernels are replaced, whether a membrane encloses a spore mass, and whether stalk/leaf galls are present."
+      ],
+      "tests": [
+        "Microscopy and appropriate fungal isolation or molecular testing for uncertain or consequential cases."
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "condition": "Mechanical injury, insect damage or abnormal ear development",
+      "condition_type": "physical_damage",
+      "distinguishing_evidence": [
+        "Injury may distort or destroy tissues but does not establish a fungal sorus or teliospores.",
+        "Review insect feeding, storm damage, herbicide exposure and developmental history."
+      ],
+      "tests": [
+        "Field examination; microscopy if fungal structures are suspected."
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "condition": "Abiotic stress or nutrient disorder",
+      "condition_type": "nutrient_disorder",
+      "distinguishing_evidence": [
+        "Stress can cause stunting, poor ear set or malformed tassels but does not create a characteristic fungal gall/sorus containing teliospores.",
+        "Symptoms may follow soil, drainage or field-operation patterns and may coexist with disease."
+      ],
+      "tests": [
+        "Field pattern assessment and soil/plant tissue testing against locally appropriate reference ranges."
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Ustilago maydis is a biotrophic smut fungus. Teliospores germinate to produce infectious sporidia; compatible mating types form dikaryotic infectious hyphae that invade susceptible maize tissues. Infection is generally local to the tissue where infection occurs rather than systemic replacement of the inflorescence.",
+    "transmission": [
+      "Teliospores persist in soil and crop residues and can be moved by wind, rain splash, contaminated equipment or plant material.",
+      "Infection is associated with young, actively growing tissues; wounds and tissue injury can increase infection opportunities.",
+      "The pathogen can infect multiple above-ground maize organs; ear and stalk galls can release large quantities of spores when mature."
+    ],
+    "environmental_conditions": "Warm conditions and plant stress or tissue injury are reported to favour disease; published extension sources differ on the importance of wetness and drought. Do not encode a universal Nigerian weather threshold.",
+    "nigeria_evidence": "NAERLS provides a coarse maize smut listing, but the cited entry does not resolve U. maydis specifically, distinguish common from head smut, or provide current state-level prevalence. Nigerian occurrence of common smut at species-confirmed level remains unverified in this record.",
+    "risk_factors": [
+      "Susceptible genotype",
+      "Injury to actively growing tissues from insects, hail, wind or field operations",
+      "Unbalanced fertility or excessive nitrogen in some production contexts",
+      "Presence of viable teliospores in soil or crop residues"
+    ],
+    "unknowns": [
+      "Species-confirmed Nigerian maize isolates and current distribution",
+      "Current state-by-state incidence and prevalence",
+      "Nigerian variety-specific resistance",
+      "Nigeria-validated severity scale, yield-loss function and action threshold"
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "Fleshy galls strongly suggest common smut but images cannot confirm U. maydis species identity.",
+      "Head smut and other smut fungi can be confused when only a mature dark spore mass is photographed.",
+      "A single close-up cannot establish field incidence, disease prevalence, isolate identity or yield loss."
+    ],
+    "field_methods": [
+      "Photograph the whole plant and intact ear/tassel before disturbing the sorus; capture close-ups of the membrane, spore mass and any retained fibrous/vascular tissue.",
+      "For common-smut candidates, record every affected organ and whether each lesion is a discrete fleshy gall; for head-smut candidates, record whether the ear/tassel is systemically replaced.",
+      "Record crop stage, variety if known, field location with consent, planting material source, field history and number of affected plants within a documented sampling design.",
+      "Collect intact symptomatic material and comparator tissue only under receiving-laboratory instructions; maintain sample labels, provenance and chain of custody."
+    ],
+    "laboratory_methods": [
+      "Microscopic examination of teliospores and sorus/gall tissue using validated keys; spore morphology alone may not resolve all taxa.",
+      "Isolation and molecular identification using validated species-specific PCR or sequencing assays with positive and negative controls.",
+      "For suspected first Nigerian maize detections of S. reilianum, use independent repeat testing or reference-laboratory confirmation and document host identity and specimen provenance.",
+      "Laboratory report must state assay target, identification resolution, controls and limitations."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "monitoring",
+      "recommendation": "Scout plants through vegetative growth and reproductive development; record gall number, affected organ, crop stage and the number of plants examined. Do not infer field incidence from submitted photographs.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Where feasible, remove and securely manage small galls before they rupture and release teliospores, following local plant-health and environmental guidance. Do not handle or transport mature spore masses unnecessarily.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut"
+      ]
+    },
+    {
+      "category": "resistant_variety",
+      "recommendation": "Use maize varieties with documented common-smut performance in relevant Nigerian or comparable environments; no named Nigerian variety is endorsed in this record.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "uc_ipm_common_smut"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Minimise avoidable mechanical injury to actively growing maize and maintain balanced, soil-test-informed fertility. Do not apply blanket nitrogen restrictions; interpret fertility against local agronomic recommendations.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "uc_ipm_common_smut",
+        "apsnet_common_smut"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "apsnet_common_smut",
+      "title": "Common smut of corn",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx",
+      "source_type": "review",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Ustilago maydis biology, local infection, teliospore galls and affected maize tissues."
+    },
+    {
+      "source_id": "uc_ipm_common_smut",
+      "title": "Common Smut (Boil Smut) — Corn Pest Management Guidelines",
+      "publisher": "University of California Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/common-smut-boil-smut/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Gall symptoms, environmental and injury associations, crop rotation, resistance and balanced fertility."
+    },
+    {
+      "source_id": "naerls_maize_disease",
+      "title": "NAERLS National Farmers' Helpline crop disease resources",
+      "publisher": "NAERLS",
+      "url": "https://nfhl.naerls.gov.ng/index.php?action=overview",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Coarse Nigerian maize smut listing; does not resolve pathogen species, disease form, current prevalence or state distribution."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Research draft only; not expert-approved or an autonomous final diagnosis or treatment authority.",
+      "NAERLS coarse maize smut listing does not resolve U. maydis; species-confirmed Nigerian maize occurrence and current prevalence remain unverified.",
+      "Do not infer pathogen identity, field incidence, severity, prevalence or yield loss from selected phone images.",
+      "No Nigeria-validated severity scale, action threshold, yield-loss function or expert-labelled Nigerian image dataset is included.",
+      "No named Nigerian commercial variety is endorsed; local multi-environment resistance evidence is required.",
+      "No fungicide product, active ingredient, rate, seed-treatment instruction or spray schedule is recommended; any future chemical advice requires current Nigerian registration, label and local efficacy evidence.",
+      "Independent Nigerian plant pathologist review, field validation and diagnostic model evaluation remain outstanding."
+    ]
+  }
+}
