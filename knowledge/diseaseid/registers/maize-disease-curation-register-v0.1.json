@@ -35,13 +35,14 @@
       "name": "Southern corn leaf blight",
       "pathogen": "Bipolaris maydis",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "cpn_southern_corn_leaf_blight_2018",
+        "uf_ifas_foliar_diseases_sweet_corn_2026",
+        "ncsu_corn_leaf_spot_key_2025"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_northern_corn_leaf_blight",
@@ -117,26 +118,28 @@
       "name": "Eyespot",
       "pathogen": "Aureobasidium zeae",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "umn_eyespot_corn_2018",
+        "sdsu_eyespot_corn_2022",
+        "ncsu_gray_leaf_spot_differentials"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_anthracnose_leaf_blight",
       "name": "Anthracnose leaf blight",
       "pathogen": "Colletotrichum graminicola",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "umn_anthracnose_leaf_blight_corn_2018",
+        "unl_anthracnose_corn",
+        "uaex_corn_diseases_anthracnose"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_anthracnose_stalk_rot",
@@ -260,13 +263,14 @@
       "name": "Common smut",
       "pathogen": "Ustilago maydis",
       "pathogen_group": "fungal",
-      "curation_status": "candidate_not_a_disease_record",
+      "curation_status": "record_created_source_checked",
       "source_ids": [
-        "iita_african_maize_health_chapter",
-        "aps_compendium_corn",
-        "iita_maize_streak_research"
+        "aps_common_smut_corn",
+        "ncsu_common_smut_corn",
+        "umn_common_smut_corn_2018"
       ],
-      "next_action": "Obtain crop-specific authoritative sources for symptom morphology, differential diagnosis, epidemiology, transmission and diagnostic confirmation before creating a DiseaseID record."
+      "next_action": "Independent oomycete/plant-pathologist review, current taxonomy check and Nigerian field surveillance; no autonomous diagnosis.",
+      "record_path": "knowledge/diseaseid/packs/maize-disease-pack-v0.1.json"
     },
     {
       "candidate_id": "maize_head_smut",
@@ -448,7 +452,8 @@
       "Several entries may be regionally absent, uncommon or taxonomically overlapping; do not treat the list as Nigeria prevalence evidence.",
       "No diagnosis may be enabled from this register.",
       "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
-      "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated."
+      "Five candidates now have structured source-checked research records in maize-disease-pack-v0.1.json; they are not expert-reviewed or field-validated.",
+      "Five further maize candidates now have source-checked structured records; all remain research seeds pending independent expert review and field validation."
     ]
   }
 }
