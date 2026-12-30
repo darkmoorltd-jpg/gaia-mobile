@@ -116,56 +116,56 @@ Deno.serve(async (req: Request) => {
     return reply(400, { error: "PASSWORD_POLICY: use 12 to 128 characters" });
   }
 
-  // Recover a previously-created but not-yet-bound account after a transient
-  // failure. The original password is never overwritten on this path.
-  let existing: any = null;
-  try {
-    existing = await findOrphanedIntakeUser(admin, intakeId, agentId, phone);
-  } catch {
-    return reply(503, { error: "ACCOUNT_LOOKUP_UNAVAILABLE" });
+  // Create the Auth account only once. If Auth created it but a transient
+  // database failure interrupted binding, recover by intake metadata after the
+  // Auth uniqueness error. Never reset an existing user's password on retry.
+  const attributes: Record<string, unknown> = {
+    phone,
+    password,
+    phone_confirm: false,
+    app_metadata: {
+      role: "farmer",
+      gaia_agent_created: true,
+      created_by_agent_id: agentId,
+      created_for_intake_id: intakeId,
+      must_change_password: true,
+      country_code: "NG",
+      phone_e164: phone,
+      phone_country_iso: "NG",
+    },
+    user_metadata: {
+      role: "farmer",
+      country_code: "NG",
+      phone_e164: phone,
+      phone_country_iso: "NG",
+      first_name: String(input?.first_name || "").trim(),
+      middle_name: String(input?.middle_name || "").trim(),
+      last_name: String(input?.last_name || "").trim(),
+      full_name: [input?.first_name, input?.middle_name, input?.last_name].filter(Boolean).join(" ").trim(),
+      account_created_through: "agent_assisted_nigeria_phase1",
+    },
+  };
+  if (email) {
+    attributes.email = email;
+    attributes.email_confirm = false;
   }
 
-  if (!existing) {
-    const attributes: Record<string, unknown> = {
-      phone,
-      password,
-      phone_confirm: false,
-      app_metadata: {
-        role: "farmer",
-        gaia_agent_created: true,
-        created_by_agent_id: agentId,
-        created_for_intake_id: intakeId,
-        must_change_password: true,
-        country_code: "NG",
-        phone_e164: phone,
-        phone_country_iso: "NG",
-      },
-      user_metadata: {
-        role: "farmer",
-        country_code: "NG",
-        phone_e164: phone,
-        phone_country_iso: "NG",
-        first_name: String(input?.first_name || "").trim(),
-        middle_name: String(input?.middle_name || "").trim(),
-        last_name: String(input?.last_name || "").trim(),
-        full_name: [input?.first_name, input?.middle_name, input?.last_name].filter(Boolean).join(" ").trim(),
-        account_created_through: "agent_assisted_nigeria_phase1",
-      },
-    };
-    if (email) {
-      attributes.email = email;
-      attributes.email_confirm = false;
+  const { data: created, error: createError } = await admin.auth.admin.createUser(attributes as any);
+  let existing: any = created?.user || null;
+  if (createError || !existing) {
+    try {
+      existing = await findOrphanedIntakeUser(admin, intakeId, agentId, phone);
+    } catch {
+      return reply(503, { error: "ACCOUNT_LOOKUP_UNAVAILABLE" });
     }
-
-    const { data: created, error: createError } = await admin.auth.admin.createUser(attributes as any);
-    if (createError || !created.user) {
+    if (!existing) {
       return reply(409, {
         error: "FARMER_ACCOUNT_CREATION_FAILED",
         message: createError?.message || "Could not create farmer account. Check whether the phone or email is already registered.",
       });
     }
-    existing = created.user;
-  } else if (existing.email && email && existing.email.toLowerCase() !== email) {
+  }
+  if (email && String(existing.email || "").toLowerCase() !== email) {
     return reply(409, { error: "INTAKE_ACCOUNT_EMAIL_MISMATCH" });
   }
 
