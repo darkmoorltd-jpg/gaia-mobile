@@ -6158,6 +6158,1141 @@
           "PNW handbook reports soil survival and surface seed carriage in its regional context; Nigerian seed pathway and prevalence need local verification."
         ]
       }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_pythium_seedling_blight",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Pythium seedling blight and damping-off",
+        "scientific_name": "Pythium species complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "oomycete",
+        "pathogen_name": "Pythium species complex",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "seed",
+        "roots",
+        "mesocotyl",
+        "coleoptile"
+      ],
+      "growth_stages": [
+        "germination",
+        "seedling",
+        "early_vegetative"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_pythium_seedling_blight_symptom_1",
+          "description": "Pre-emergence infection may cause seed and coleoptile decay; tissues become brown, water-soaked, soft or slimy, and seedlings fail to emerge, leaving gaps or uneven stands.",
+          "organ": "seed",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        },
+        {
+          "symptom_id": "maize_pythium_seedling_blight_symptom_2",
+          "description": "Post-emergence seedlings may show dark, water-soaked lesions at the mesocotyl or soil line, root-tip decay, yellowing, wilting, collapse and death.",
+          "organ": "seed",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        },
+        {
+          "symptom_id": "maize_pythium_seedling_blight_symptom_3",
+          "description": "Root cortex may discolour and slough away while inner tissues remain relatively intact; symptoms are favoured by saturated or poorly drained soil.",
+          "organ": "seed",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Fusarium seedling blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium may show tan-to-reddish-brown lesions or white-to-pink discoloration; mixed infection is possible and laboratory isolation is required."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        },
+        {
+          "condition": "Rhizoctonia seedling blight",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rhizoctonia more often produces firmer reddish-brown sunken lesions or cankers; symptom overlap requires confirmation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        },
+        {
+          "condition": "Planting injury or herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Check planting depth, seed quality, soil crusting, chemical history and field pattern."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Excess soil moisture, poor drainage, compaction and waterlogged seedbeds.",
+          "Susceptible seedlings and damaged seed coats or roots.",
+          "Several Pythium species can cause similar syndromes; species identity cannot be inferred visually."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources support disease biology but do not establish current prevalence or pathogen species composition in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soilborne inoculum and motile zoospores moving in free water; persistence in soil and plant debris.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms overlap with other pathogens, abiotic stress and insect injury; images alone cannot reliably resolve pathogen identity.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Record emergence gaps and soil saturation; excavate missing and symptomatic seedlings and inspect seed, coleoptile, mesocotyl and roots.",
+          "Compare affected and healthy plants from wet and well-drained field zones."
+        ],
+        "laboratory_methods": [
+          "Microscopic examination and oomycete isolation from advancing lesion margins; molecular identification where needed.",
+          "Test multiple seedlings because more than one soilborne organism may be present."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "excavated_seedling_with_seed",
+          "mesocotyl_and_root_close_up",
+          "healthy_vs_affected_seedlings"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "soil moisture/drainage and recent rainfall",
+          "planting date and seed treatment history"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants",
+          "include scale and relevant below-ground or internal tissue"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use high-vigour seed, sound seedbed preparation, appropriate planting depth and drainage; avoid planting into saturated soil. Select seed treatments only after local registration and label verification.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "manitoba_corn_diseases_disorders",
+            "uc_ipm_corn_damping_off",
+            "unl_seedling_diseases_corn_2013"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "manitoba_corn_diseases_disorders",
+          "title": "Corn Diseases and Disorders",
+          "publisher": "Manitoba Agriculture",
+          "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-diseases-and-disorders.html",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Pythium and Fusarium seedling blight and root rot symptoms, field conditions and diagnostic cautions."
+        },
+        {
+          "source_id": "uc_ipm_corn_damping_off",
+          "title": "Seed Rot and Damping-Off",
+          "publisher": "University of California Statewide IPM Program",
+          "url": "https://ipm.ucanr.edu/agriculture/corn/seed-rot-and-damping-off/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Corn seed rot and damping-off symptom patterns, Pythium association and differential conditions."
+        },
+        {
+          "source_id": "unl_seedling_diseases_corn_2013",
+          "title": "Seedling Diseases Appearing in Corn",
+          "publisher": "University of Nebraska-Lincoln CropWatch",
+          "url": "https://cropwatch.unl.edu/seedling-diseases-appearing-corn-unl-cropwatch-june-13-2013/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Corn seedling disease overlap, Pythium biology and need for laboratory diagnosis."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Pythium is an oomycete, not a true fungus; older extension materials may loosely call it a fungus.",
+          "Seedling blight may be a complex involving Pythium, Fusarium, Rhizoctonia and other organisms.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or pesticide recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_rhizoctonia_root_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Rhizoctonia root and crown rot",
+        "scientific_name": "Rhizoctonia solani species complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Rhizoctonia solani species complex",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "mesocotyl",
+        "crown",
+        "brace_roots",
+        "lower_stalk"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "reproductive"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_rhizoctonia_root_rot_symptom_1",
+          "description": "Seedlings may develop brown lesions on roots and mesocotyl; lesions can girdle roots, reduce root function and cause seedlings to wilt or die.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        },
+        {
+          "symptom_id": "maize_rhizoctonia_root_rot_symptom_2",
+          "description": "Older plants may show reddish-brown, sunken cankers on roots, crown and brace roots; root decay can cause stunting, chlorosis, poor anchorage and lodging.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        },
+        {
+          "symptom_id": "maize_rhizoctonia_root_rot_symptom_3",
+          "description": "Aboveground symptoms may be absent or nonspecific despite substantial root lesions; inspect below the soil line.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Pythium root rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Pythium often produces soft, water-soaked decay in very wet soil, whereas Rhizoctonia may produce firmer reddish-brown sunken cankers; confirm in the laboratory."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        },
+        {
+          "condition": "Fusarium root rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fusarium may cause diffuse brown-to-black root discoloration and can co-occur; isolate and identify the pathogen."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        },
+        {
+          "condition": "Root-feeding insect injury",
+          "condition_type": "pest_damage",
+          "distinguishing_evidence": [
+            "Look for feeding scars or larvae; insect injury may predispose roots to secondary colonisation."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Soilborne inoculum and root injury increase risk; disease may occur in relatively drier or irrigated production settings.",
+          "Species complex biology and anastomosis groups vary; do not infer group from symptoms."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources support disease biology but do not establish current prevalence or pathogen species composition in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soilborne survival in plant debris and soil; infection of roots and basal tissues from inoculum in the root zone.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms overlap with other pathogens, abiotic stress and insect injury; images alone cannot reliably resolve pathogen identity.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Wash roots gently and photograph lesions; inspect mesocotyl, crown and brace roots.",
+          "Record whether lesions are sunken and reddish-brown, root systems are pruned, or lodging occurs."
+        ],
+        "laboratory_methods": [
+          "Microscopy and isolation from active lesion margins; molecular identification and anastomosis-group determination where required.",
+          "Do not assign anastomosis group or forma specialis from field symptoms alone."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "washed_root_system",
+          "mesocotyl_and_crown_close_up",
+          "brace_root_lesions_with_scale"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "soil moisture/drainage and recent rainfall",
+          "planting date and seed treatment history"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants",
+          "include scale and relevant below-ground or internal tissue"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use healthy seed and good establishment practices; reduce root stress and compaction, manage drainage and crop residues according to local agronomy. Avoid fungicide recommendations without local registration and pathogen-specific evidence.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "unl_seedling_diseases_corn_2013",
+            "aciar_maize_diagnostic_manual_2008"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "bayer_corn_seedling_diseases",
+          "title": "Corn Seedling Disease Identification and Management",
+          "publisher": "Bayer Crop Science",
+          "url": "https://www.cropscience.bayer.us/articles/bayer/seedling-diseases-corn",
+          "source_type": "technical_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Fusarium and Rhizoctonia root/mesocotyl symptoms, risk conditions and diagnostic limitations."
+        },
+        {
+          "source_id": "unl_seedling_diseases_corn_2013",
+          "title": "Seedling Diseases Appearing in Corn",
+          "publisher": "University of Nebraska-Lincoln CropWatch",
+          "url": "https://cropwatch.unl.edu/seedling-diseases-appearing-corn-unl-cropwatch-june-13-2013/",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Corn seedling disease overlap, Pythium biology and need for laboratory diagnosis."
+        },
+        {
+          "source_id": "aciar_maize_diagnostic_manual_2008",
+          "title": "Diagnostic Manual for Plant Diseases in Vietnam",
+          "publisher": "Australian Centre for International Agricultural Research",
+          "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/8613/mn129_diagnostic_manual_for_plant_diseases_in_viet_13726.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Maize Pythium root/stalk rot, Rhizoctonia root rot and Fusarium root/stalk/cob rot overview."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Rhizoctonia solani is a species complex with biologically distinct anastomosis groups; this record does not assign a maize-specific AG.",
+          "Visual symptoms cannot distinguish Rhizoctonia from mixed soilborne root-rot complexes.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or pesticide recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_fusarium_root_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Fusarium root rot and crown rot",
+        "scientific_name": "Fusarium species complex, including Fusarium verticillioides and Fusarium graminearum species complex",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "fungal",
+        "pathogen_name": "Fusarium species complex, including Fusarium verticillioides and Fusarium graminearum species complex",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "roots",
+        "crown",
+        "lower_stalk",
+        "mesocotyl"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_fusarium_root_rot_symptom_1",
+          "description": "Root symptoms range from mild brown discoloration to extensive dark-brown or black decay and destruction of lateral and crown roots.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_root_rot_symptom_2",
+          "description": "Seedlings may show tan to reddish-brown lesions on roots or mesocotyl, sometimes with shrivelling; older plants may wilt or lodge as root and crown tissues deteriorate.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        },
+        {
+          "symptom_id": "maize_fusarium_root_rot_symptom_3",
+          "description": "Splitting lower nodes or crown tissue may reveal brown internal discoloration; pinkish coloration can occur with some Fusarium species but is not species-specific.",
+          "organ": "roots",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Pythium root rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Pythium commonly causes soft, water-soaked root decay and outer cortical sloughing under wet conditions; microscopy or isolation is needed."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        },
+        {
+          "condition": "Rhizoctonia root/crown rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Rhizoctonia may form reddish-brown sunken cankers on roots and crown; visual overlap is substantial."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        },
+        {
+          "condition": "Goss's wilt",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Goss's wilt is associated with foliar water-soaking and dark freckles; root discoloration alone is not diagnostic."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        },
+        {
+          "condition": "Drought, compaction or herbicide injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess soil moisture, compaction, root architecture and herbicide history; stressed roots may be secondarily colonised."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Fusarium species are common soilborne organisms and may infect stressed or injured roots.",
+          "Compaction, saturated soils, drought stress and root-feeding injury can predispose plants.",
+          "Different Fusarium species cause overlapping root, stalk and ear symptoms."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources support disease biology but do not establish current prevalence or pathogen species composition in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Soilborne inoculum and infected crop residues; entry may be favoured by root or crown wounds and stress.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms overlap with other pathogens, abiotic stress and insect injury; images alone cannot reliably resolve pathogen identity.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Excavate plants with early and advanced symptoms; compare root mass, discoloration and crown integrity.",
+          "Split lower stalk/crown longitudinally and record internal discoloration; do not infer species from pink colour."
+        ],
+        "laboratory_methods": [
+          "Isolate from advancing root/crown lesions and identify using validated morphology and molecular methods where needed.",
+          "Consider multiple Fusarium species and co-infecting root pathogens."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "excavated_root_system",
+          "washed_root_close_up",
+          "split_crown_and_lower_stalk"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "soil moisture/drainage and recent rainfall",
+          "planting date and seed treatment history"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants",
+          "include scale and relevant below-ground or internal tissue"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Maintain balanced crop nutrition and avoid root stress through appropriate drainage, compaction management and insect injury reduction. Use locally adapted cultivars and rotation practices based on confirmed pathogen ecology.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "bayer_corn_seedling_diseases",
+            "sdsu_fusarium_root_crown_rot_2022",
+            "manitoba_corn_diseases_disorders"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "bayer_corn_seedling_diseases",
+          "title": "Corn Seedling Disease Identification and Management",
+          "publisher": "Bayer Crop Science",
+          "url": "https://www.cropscience.bayer.us/articles/bayer/seedling-diseases-corn",
+          "source_type": "technical_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Fusarium and Rhizoctonia root/mesocotyl symptoms, risk conditions and diagnostic limitations."
+        },
+        {
+          "source_id": "sdsu_fusarium_root_crown_rot_2022",
+          "title": "Fusarium Root and Crown Rot Developing in Corn",
+          "publisher": "South Dakota State University Extension",
+          "url": "https://extension.sdstate.edu/fusarium-root-and-crown-rot-developing-corn",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Corn Fusarium root/crown rot, wilting, internal pith discoloration and Goss's wilt differential."
+        },
+        {
+          "source_id": "manitoba_corn_diseases_disorders",
+          "title": "Corn Diseases and Disorders",
+          "publisher": "Manitoba Agriculture",
+          "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/grain-corn/corn-diseases-and-disorders.html",
+          "source_type": "government_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Pythium and Fusarium seedling blight and root rot symptoms, field conditions and diagnostic cautions."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Fusarium root rot is often a multi-species syndrome; species-level attribution requires laboratory work.",
+          "Fusarium may be a primary pathogen, secondary coloniser or part of a mixed root/stalk rot complex.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or pesticide recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_bacterial_stalk_rot",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Bacterial stalk rot",
+        "scientific_name": "Bacterial soft-rot organisms reported on maize, including Dickeya zeae (historically Erwinia chrysanthemi pv. zeae); species requires confirmation",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "bacterial",
+        "pathogen_name": "Bacterial soft-rot organisms reported on maize, including Dickeya zeae (historically Erwinia chrysanthemi pv. zeae); species requires confirmation",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "lower_stalk",
+        "internodes",
+        "crown",
+        "leaves"
+      ],
+      "growth_stages": [
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_bacterial_stalk_rot_symptom_1",
+          "description": "One or more lower internodes may become dark brown, water-soaked, soft, slimy or macerated; affected tissue can collapse rapidly.",
+          "organ": "lower_stalk",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        },
+        {
+          "symptom_id": "maize_bacterial_stalk_rot_symptom_2",
+          "description": "Plants may suddenly lodge or topple around the lower stalk, sometimes while upper foliage is still green; wilting and rapid whole-plant collapse can follow.",
+          "organ": "lower_stalk",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        },
+        {
+          "symptom_id": "maize_bacterial_stalk_rot_symptom_3",
+          "description": "A distinctly foul or fermented odour may accompany bacterial soft rot; wet maceration and odour are supportive but do not identify the bacterial species.",
+          "organ": "lower_stalk",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Pythium stalk rot",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Pythium can also cause wet lower-stalk collapse but typically lacks the characteristic foul odour; laboratory diagnosis is required."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        },
+        {
+          "condition": "Fusarium or other fungal stalk rots",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "Fungal stalk rots commonly show internal pith disintegration and discoloration without the same rapidly macerating soft rot."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        },
+        {
+          "condition": "Mechanical lodging or stem borer injury",
+          "condition_type": "physical_damage",
+          "distinguishing_evidence": [
+            "Inspect for breakage, tunnelling, frass and discrete wounds; injury alone does not establish bacterial infection."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "Warm, wet conditions and tissue injury may favour soft-rot bacteria.",
+          "Bacterial soft rot can progress rapidly; local bacterial species and epidemiology must be established."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources support disease biology but do not establish current prevalence or pathogen species composition in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Bacterial inoculum may enter through wounds and spread with contaminated plant material or water; confirm specific pathways for the identified organism.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms overlap with other pathogens, abiotic stress and insect injury; images alone cannot reliably resolve pathogen identity.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Inspect lower internodes; record softness, maceration, water-soaking, odour and lodging pattern.",
+          "Collect fresh tissue from the advancing margin before complete decomposition; disinfect tools between plants."
+        ],
+        "laboratory_methods": [
+          "Bacterial isolation and identification by a plant bacteriology laboratory; use validated biochemical and molecular assays to resolve Dickeya/Pectobacterium or other taxa.",
+          "Do not assign Dickeya zeae solely from odour or stalk appearance."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "lower_stalk_external_close_up",
+          "longitudinal_stalk_split",
+          "cross_section_of_affected_internode"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "soil moisture/drainage and recent rainfall",
+          "planting date and seed treatment history"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants",
+          "include scale and relevant below-ground or internal tissue"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Remove and manage severely rotted plants and residues where appropriate, reduce plant injury and avoid prolonged waterlogging. Seek laboratory confirmation and local extension guidance; fungicides do not treat bacterial disease.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "uga_corn_production_guide_bacterial_stalk_rot",
+            "aciar_maize_diagnostic_manual_2008"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "uga_corn_production_guide_bacterial_stalk_rot",
+          "title": "2021 Corn Production Guide",
+          "publisher": "University of Georgia Extension",
+          "url": "https://grains.caes.uga.edu/content/dam/caes-subsite/grains/docs/corn/2021-Corn-Production-Guide.pdf",
+          "source_type": "university_extension",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Bacterial stalk rot terminology, sudden lodging, water-soaked soft internodes and foul odour."
+        },
+        {
+          "source_id": "aciar_maize_diagnostic_manual_2008",
+          "title": "Diagnostic Manual for Plant Diseases in Vietnam",
+          "publisher": "Australian Centre for International Agricultural Research",
+          "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/8613/mn129_diagnostic_manual_for_plant_diseases_in_viet_13726.pdf",
+          "source_type": "international_organization",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "Maize Pythium root/stalk rot, Rhizoctonia root rot and Fusarium root/stalk/cob rot overview."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Older literature uses Erwinia chrysanthemi pv. zeae; taxonomy has changed and species assignment must be verified by a diagnostic laboratory.",
+          "The syndrome can be confused with Pythium stalk rot and other stalk rots; no Nigerian occurrence claim is made.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or pesticide recommendation is made."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "disease_id": "maize_maize_streak_disease",
+      "crop_id": "crop_maize",
+      "canonical_name": {
+        "common_name": "Maize streak disease",
+        "scientific_name": "Maize streak virus (MSV), genus Mastrevirus",
+        "scientific_name_status": "provisional",
+        "synonyms": []
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize streak virus (MSV), genus Mastrevirus",
+        "pathogen_name_status": "provisional"
+      },
+      "disease_class": "infectious_disease",
+      "affected_organs": [
+        "leaves",
+        "whole_plant",
+        "ears"
+      ],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "grain_filling"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "maize_maize_streak_disease_symptom_1",
+          "description": "Early symptoms begin as tiny pale or chlorotic spots on the youngest exposed leaves; as leaves expand, spots develop into narrow, broken white-to-yellow streaks running parallel to leaf veins, especially smaller veins.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_streak_disease_symptom_2",
+          "description": "Streaks may fuse laterally into longer chlorotic stripes and extend along much of the leaf; intensity varies with virus strain, maize genotype and plant age at infection.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        },
+        {
+          "symptom_id": "maize_maize_streak_disease_symptom_3",
+          "description": "Early infection can cause severe stunting, shortened leaves, poor or absent ear formation and premature plant death; later infection may produce smaller ears and reduced grain filling.",
+          "organ": "leaves",
+          "specificity": "supportive",
+          "progression": "Record crop stage and progression; visual appearance alone is not pathogen confirmation.",
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Nitrogen or sulfur deficiency",
+          "condition_type": "nutrient_deficiency",
+          "distinguishing_evidence": [
+            "N deficiency commonly starts on older leaves with V-shaped chlorosis; S deficiency is more diffuse on younger leaves. MSV produces discrete vein-parallel streaks on successive newly emerged leaves."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        },
+        {
+          "condition": "Maize lethal necrosis",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MLN progresses from chlorotic specks and mottling to systemic necrosis and is a mixed-virus syndrome; confirm the agents with virus-specific assays."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        },
+        {
+          "condition": "Herbicide or chemical injury",
+          "condition_type": "abiotic_disorder",
+          "distinguishing_evidence": [
+            "Assess spray history and field-edge patterns; chemical injury may follow exposure gradients rather than vein-associated streaks on successive leaves."
+          ],
+          "tests": [
+            "Submit fresh symptomatic tissue to a plant diagnostic laboratory for appropriate microscopy, isolation and/or validated molecular assays."
+          ],
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "risk_factors": [
+          "MSV is widespread in sub-Saharan Africa and is described by IITA as an important African maize virus.",
+          "Early infection and susceptible genotypes are associated with more severe stunting and yield effects.",
+          "Cicadulina leafhopper abundance and infected grass hosts influence local risk; local strain and vector surveillance remain necessary."
+        ],
+        "geographic_evidence": [],
+        "uncertainty": [
+          "Sources support disease biology but do not establish current prevalence or pathogen species composition in Nigeria."
+        ]
+      },
+      "transmission": [
+        {
+          "route": "Persistent transmission by Cicadulina leafhoppers during feeding.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        },
+        {
+          "route": "MSV is maintained in maize and susceptible grass hosts; seed transmission is not established as a principal route in cited sources.",
+          "conditions": "Confirm pathogen identity and local epidemiology before regional risk scoring.",
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009"
+          ]
+        }
+      ],
+      "diagnostic_confirmation": {
+        "visual_limits": [
+          "Symptoms overlap with other pathogens, abiotic stress and insect injury; images alone cannot reliably resolve pathogen identity.",
+          "Do not convert image similarity into calibrated probability."
+        ],
+        "field_methods": [
+          "Photograph youngest leaves and successive newly emerged leaves; record whether streaks are narrow, broken and vein-parallel.",
+          "Inspect for Cicadulina leafhoppers and nearby grass hosts, but vector presence alone does not confirm MSV.",
+          "Record plant age at first symptom and field distribution."
+        ],
+        "laboratory_methods": [
+          "Use validated virus-specific PCR/qPCR or other validated molecular assays on symptomatic leaf tissue.",
+          "Where available, sequence or assay the virus to distinguish MSV from other streak/mosaic viruses; do not rely on visual symptoms alone."
+        ]
+      },
+      "image_evidence_requirements": {
+        "required_views": [
+          "whole_plant_context",
+          "youngest_unfolding_leaf",
+          "leaf_surface_close_up_with_veins",
+          "field_distribution_and_leafhopper_context"
+        ],
+        "capture_metadata": [
+          "crop growth stage",
+          "cultivar if known",
+          "field location and date",
+          "soil moisture/drainage and recent rainfall",
+          "planting date and seed treatment history"
+        ],
+        "quality_gates": [
+          "sharp focus and neutral daylight",
+          "include healthy tissue adjacent to symptoms",
+          "capture multiple affected and unaffected plants",
+          "include scale and relevant below-ground or internal tissue"
+        ]
+      },
+      "management": [
+        {
+          "category": "integrated",
+          "recommendation": "Use locally recommended resistant or tolerant maize varieties, monitor young crops and manage grass hosts and leafhopper risk through integrated locally validated practices. Do not recommend insecticides solely because streak symptoms are present.",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "global_research_context",
+            "NG_requires_local_validation"
+          ],
+          "source_ids": [
+            "iita_african_viruses_maize_streak_2019",
+            "maize_streak_virus_review_2009",
+            "dpv_maize_streak_virus_133"
+          ],
+          "regulatory_check_required": true
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "iita_african_viruses_maize_streak_2019",
+          "title": "Viruses Affecting African Crops and Their Vectors: Maize Virus Diseases",
+          "publisher": "International Institute of Tropical Agriculture / Burleigh Dodds Science Publishing",
+          "url": "https://biblio.iita.org/documents/S19InbkLeggVirusesNothomNodev.pdf",
+          "source_type": "research_chapter",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MSV importance and distribution in sub-Saharan Africa, symptom progression, Cicadulina vectors and resistance."
+        },
+        {
+          "source_id": "maize_streak_virus_review_2009",
+          "title": "Maize streak virus: an old and complex emerging pathogen",
+          "publisher": "Molecular Plant Pathology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640477/",
+          "source_type": "peer_reviewed_review",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MSV symptomatology, virus biology, host range and Cicadulina transmission."
+        },
+        {
+          "source_id": "dpv_maize_streak_virus_133",
+          "title": "Maize streak virus: Description of Plant Viruses No. 133",
+          "publisher": "Descriptions of Plant Viruses",
+          "url": "https://www.dpvweb.net/dpv/showdpv/?dpvno=133",
+          "source_type": "scientific_reference",
+          "retrieved_on": "2026-12-30",
+          "publication_date": null,
+          "claim_scope": "MSV taxonomy, maize symptoms, distribution and persistent transmission by Cicadulina."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "The IITA source supports broad sub-Saharan African distribution, not current state-level prevalence estimates for Nigeria.",
+          "Symptoms overlap with nutrient stress and other viral diseases; molecular confirmation is required for high confidence.",
+          "Do not infer that observed leafhoppers are viruliferous.",
+          "Research record only; not approved for autonomous diagnosis.",
+          "No Nigerian prevalence claim or pesticide recommendation is made."
+        ]
+      }
     }
   ],
   "governance": {
