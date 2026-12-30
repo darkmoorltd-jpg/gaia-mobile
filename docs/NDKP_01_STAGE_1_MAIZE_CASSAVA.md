@@ -123,3 +123,27 @@ Initial dossiers:
 5. Cassava brown streak disease — high-consequence surveillance watchlist only; not confirmed as endemic in Nigeria by the evidence reviewed.
 
 Cassava inventory expanded from four to five disease entries by adding the root rot complex. These records remain research candidates, not approved diagnostic cards.
+
+## Priority 6 — Cassava abiotic differential library
+
+**Artifact:** `knowledge/diseaseid/research/nigeria-cassava-abiotic-differential-library-priority-6-v0.1.json`  
+**Version:** 0.1.0  
+**Status:** Research library; primary-source audit, field validation and expert review pending.
+
+The initial library separates ten non-infectious or postharvest differential groups: nutrient deficiency/excess; soil acidity and aluminium toxicity; drought; waterlogging/root-zone hypoxia; compaction and other physical root restrictions; herbicide phytotoxicity; heat/solar stress; salinity/sodicity; mechanical injury; and postharvest physiological deterioration.
+
+### Diagnostic safeguards
+
+- An RGB photograph can support a provisional differential, not confirmation of nutrient status, soil pH, aluminium toxicity, salinity, herbicide identity or environmental causation.
+- Use field pattern, onset, crop stage, management and weather history, unaffected comparators, soil profile inspection, soil/tissue analysis and laboratory tests as appropriate.
+- Keep mixed abiotic/biotic causes possible. Waterlogging and mechanical wounds can coexist with secondary microbial root rots.
+- Keep postharvest physiological deterioration out of the field-disease taxonomy.
+- Do not issue fertilizer, lime or crop-protection prescriptions from image-only evidence.
+- Regional constraints and modelled yield-gap estimates are not evidence that a particular farm has a specific disorder.
+
+### Evidence limitations
+
+Nigeria-focused sources support the relevance of nutrient, water and soil constraints, but not every individual diagnosis or every state-level occurrence. Herbicide injury, heat attribution and salinity/sodicity remain screening differentials in this tranche; dedicated Nigerian cassava case evidence and field validation are outstanding. Physiological root cracking and abnormal root shape are explicitly retained as research gaps rather than asserted as validated standalone conditions.
+
+No Priority 6 record is expert-approved or diagnostic-production-ready. The library is an initial research tranche, not an exhaustive abiotic catalogue.
+
