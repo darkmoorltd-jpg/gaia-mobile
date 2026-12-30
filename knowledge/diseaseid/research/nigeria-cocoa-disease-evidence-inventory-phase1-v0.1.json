@@ -1,9 +1,9 @@
 {
   "programme_id": "NDKP-03-COCOA-PHASE-1",
   "title": "Nigeria Cocoa Disease Evidence Inventory — Phase 1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "review_date": "2026-12-30",
-  "status": "expanded_nigerian_cocoa_disease_evidence; quantitative_source_extraction_advanced; independent_expert_review_pending",
+  "status": "expanded_nigerian_cocoa_disease_evidence; source_metadata_corrected; primary_data_crosswalks_and_expert_review_pending",
   "crop": {
     "common_name": "Cocoa",
     "scientific_name": "Theobroma cacao",
@@ -213,8 +213,8 @@
       "year": 2021,
       "url": "https://crin.gov.ng/wp-content/uploads/2022/07/ANNUAL-REPORT-2021COMPILATION.pdf",
       "source_type": "institutional_primary_field_isolation_morphology_and_nucleotide_sequence_report",
-      "scope": "Field collection of symptomatic cocoa pods in Ondo, Oyo and Cross River States with laboratory isolation, morphological description and nucleotide sequencing. Report lists associated fungi including Lasiodiplodia theobromae, Aspergillus niger, A. flavus, Colletotrichum gloeosporioides, Fusarium spp., Botryosphaeria mamane and Phytophthora megakarya, with varying occurrence percentages.",
-      "limits": "Report covers cocoa and cashew together; some taxa are associated fungi rather than demonstrated primary cocoa pathogens. Extract cocoa-only isolate-by-sample and accession data, verify spelling/taxonomy (e.g. Botryosphaeria mamane), distinguish sequences from morphological identifications, and verify pathogenicity before assigning causal status."
+      "scope": "CRIN 2021 Cocoa Research Programme report by Adeniyi DO and Adedeji AR, titled 'Diversity based on DNA sequencing of Lasiodiplodia spp. and Phytophthora spp. Associated with Cashew and Cocoa Diseases in Nigeria'. Cocoa pods with pod-rot/black-pod symptoms were collected from selected communities in Ondo, Oyo and Cross River; pure cultures underwent morphological work and nucleotide-sequence comparison. Cocoa pod-rot-associated isolates listed: L. theobromae ELS4 (Bolorunduro, Ondo); L. pseudotheobromae UY1356 (Owena, Ondo); B. mamane CBS117444 (Idanre, Ondo); L. theobromae BT02 (Akure, Ondo); L. theobromae zm13581 (Idi-Ayunre, Oyo). Black-pod isolates listed: P. megakarya PPG4 (Idi-Ayunre, Oyo) and P. megakarya 61J5 (Ajassor, Cross River); B. mamane CBS117444 also listed at Bolorunduro, Owena, Idanre and Idi-Ayunre. Aspergillus spp. and Fusarium spp. are also reported associated with cocoa pod rot at Idi-Ayunre. Report explicitly separates cashew isolates (e.g. inflorescence/twig/nut isolates GUCC9240, SKJM1103 and 'gi') from cocoa isolates.",
+      "limits": "This is an institutional research report, not a peer-reviewed field prevalence study. It gives no sample/tree/pod/farm denominators or isolate counts per location in the extracted section; percentages combine disease conditions and crops. Table labels such as ELS4, UY1356, BT02, zm13581, PPG4 and 61J5 are reported isolate/strain identifiers; do not assume they are GenBank accession numbers. The report's sequence matching suggests taxonomic revision of morphologically assigned isolates, but the underlying sequence accessions, alignment coverage and isolate-to-sequence records are not fully provided. Co-isolation does not establish causal role for Aspergillus, Fusarium or Botryosphaeriaceae."
     },
     {
       "id": "thorold_1953_cocoa_disease_control_nigeria",
@@ -230,14 +230,15 @@
     },
     {
       "id": "bello_et_al_phytophthora_species_18_farms",
-      "title": "Identification of Phytophthora species on cocoa pods and pod husks using three culture media",
-      "authors": "Bello MO; Oloye FF; Adejumo TO; Akinbobola A",
-      "publisher": "Pakistan Journal of Scientific and Industrial Research; full-text PDF located",
-      "year": 2012,
-      "url": "https://www.pjsir.org/editorial-process/articles/1041_20061452_IDENTIFICATION-OF-PHYTOPHTHORA-SPECIES-ON-COCOA-PODS-AND-POD-HUSKS-USING-THREE-CULTURE-MEDIA.pdf",
+      "title": "Identification of Phytophthora Species on Cocoa Pods and Pod Husks Using Three Culture Media",
+      "authors": "Bello MO; Adejumo TO; Akinbobola AB; Oloye FF",
+      "publisher": "Pakistan Journal of Scientific and Industrial Research Series B: Biological Sciences 57(2):81–85",
+      "year": 2014,
+      "url": "https://biostaging.pjsir.org/index.php/biological-sciences/article/view/125",
       "source_type": "primary_multifarm_isolation_and_morphological_identification",
-      "scope": "Cocoa pod/pod-husk material from 18 farms across Ondo, Osun, Ogun and Ekiti was cultured on V8 tomato-based medium, cocoa-bean medium and cocoa pod/bean medium. Authors report morphologically identified P. palmivora at ten locations, P. megakarya at four and P. tropicalis at four. V8 medium yielded the strongest isolation performance among the media tested.",
-      "limits": "Species identification was based on sporangial morphology in the located report; no sequence confirmation or pathogenicity test is established by the abstract. Confirm the full paper's exact isolate counts, farm-to-species mapping and diagnostic criteria before using species-level labels. This is not a national prevalence survey."
+      "scope": "Nigerian primary study developing/comparing tomato juice agar, cocoa bean agar and cocoa pod/bean agar for isolating Phytophthora from infected cocoa pods and pod husks collected in four southwestern cocoa-producing states. Tomato juice agar supported the best pathogen growth, followed by cocoa bean agar and cocoa pod/bean agar. The abstract reports morpho-cultural identification of P. palmivora and P. megakarya.",
+      "limits": "The located abstract does not support the previously entered claim of 18 farms or the prior claim that P. tropicalis was identified. Remove those claims unless confirmed from the full paper. Species assignments are based on cultural and morphological characteristics; no sequence confirmation, isolate-level counts, farm-to-species mapping or pathogenicity experiment is established in the accessible abstract. Do not describe this as an 18-farm survey.",
+      "doi": "10.52763/PJSIR.BIOL.SCI.57.2.2014.81.85"
     },
     {
       "id": "ayanwole_et_al_2025_cocoa_endophyte_biocontrol",
@@ -555,9 +556,10 @@
     }
   ],
   "next_tracks": [
+    "Corrected Bello et al. (2014) metadata: verify the full paper for sample numbers and state-level collection details. The abstract supports four southwestern states and morpho-cultural P. palmivora/P. megakarya only; it does not support an 18-farm denominator or P. tropicalis.",
+    "CRIN 2021 report: request isolate register and actual GenBank accession/culture-deposit crosswalk for cocoa isolates ELS4, UY1356, CBS117444, BT02, zm13581, PPG4 and 61J5; verify the molecular loci and preserve the separation between cocoa and cashew isolates.",
     "2021 CSSV survey: retrieve and crosswalk accession numbers for the five representative Nigerian sequences (951_Nigeria, 989_Nigeria, 950_Nigeria, 1004_Nigeria, 1007_Nigeria); do not convert the 166/2,568 leaf PCR result into genome-confirmed cases.",
     "Obtain the 2009 Okeniyi et al. authors' clarification for T101/15 versus T101/11 and the screenhouse 192-pot versus 96-pot inconsistency; preserve the reported classification table as source data, not as corrected cultivar metadata.",
-    "Audit Bello et al. full text for exact Phytophthora isolate counts, farm-by-species distribution and pathogenicity/sequence evidence; species assignments currently remain morphology-based.",
     "Audit Ayanwole et al. 2025 full methods and tables; treat reported dual-culture inhibition as in-vitro screening only, not field-validated biocontrol.",
     "Extract the 2021 six-state CSSV survey state-by-state denominators, positive counts, mealybug identities and sequence accessions; maintain CSSV PCR and CRVBV/CSSGMV species evidence separately.",
     "Audit Chant 1957 and Chant & Hall 1959 full texts for nursery sample denominators, causal Phytophthora isolate identity and epidemiological factors.",
@@ -597,7 +599,9 @@
     "The 2021 six-state CSSV survey's 166/2,568 are leaf-level PCR positives; they are not 166 confirmed viral genomes, infected trees, or CRVBV/CSSGMV cases.",
     "The 2009 root-knot clone study contains unresolved source inconsistencies in clone code and screenhouse pot count; no silent correction has been made.",
     "The 2012 Phytophthora species assignments in Bello et al. are morphology-based in the located source; no sequence confirmation is asserted.",
-    "The 2025 endophyte antagonism percentages are in-vitro dual-culture results, not evidence of field control efficacy."
+    "The 2025 endophyte antagonism percentages are in-vitro dual-culture results, not evidence of field control efficacy.",
+    "The earlier draft's claim that Bello et al. sampled 18 farms and identified P. tropicalis is unsupported by the located abstract and has been withdrawn; use only claims supported by the 2014 paper's accessible metadata until full text is audited.",
+    "CRIN 2021 isolate labels ELS4, UY1356, BT02, zm13581, PPG4 and 61J5 are treated as source-reported isolate/strain identifiers, not verified GenBank accession numbers."
   ],
   "primary_source_audit_path": "docs/NDKP_03_COCOA_PHASE_1_PRIMARY_SOURCE_AUDIT.md"
 }
