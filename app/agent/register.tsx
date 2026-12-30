@@ -52,7 +52,7 @@ export default function AgentRegister(){
 
   const validate=()=>{
     for(const f of fields){if(f.required&&String(payload[f.key]??'').trim()==='')throw new Error(f.label+' is required.');}
-    normalizeNgPhone(String(payload.phone||''));
+    normalizeNigeriaPhone(String(payload.phone||''));
     const a=applicantAge();if(a===null)throw new Error('Enter a valid date of birth in YYYY-MM-DD format.');
     if(!/^\d{11}$/.test(nin.replace(/[\s-]/g,'')))throw new Error('NIN must contain exactly 11 digits.');
     if(a>=18&&!/^\d{11}$/.test(bvn.replace(/[\s-]/g,'')))throw new Error('BVN must contain exactly 11 digits for adults.');
