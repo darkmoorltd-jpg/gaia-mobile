@@ -108,25 +108,6 @@
       ]
     },
     {
-      "disease_id": "maize_smut",
-      "crop": "maize",
-      "name": "Maize smut complex",
-      "pathogen": "Ustilago maydis (common smut) and Sporisorium reilianum (head smut) must be treated as separate disease entities",
-      "pathogen_status": "requires_split_records",
-      "nigeria_status": "NAERLS records corn smut; species and disease form not resolved in source",
-      "priority": "medium",
-      "diagnostic_focus": [
-        "galls or sori on ears, tassels or other aerial tissues",
-        "black powdery spore masses at maturity",
-        "distinguish common smut from head smut"
-      ],
-      "record_status": "inventory_only_split_required",
-      "source_ids": [
-        "naerls_maize_disease",
-        "maize_training_manual"
-      ]
-    },
-    {
       "disease_id": "cassava_mosaic_disease",
       "crop": "cassava",
       "name": "Cassava mosaic disease",
@@ -206,6 +187,46 @@
       "source_ids": [
         "cabi_cbsd_fact_sheet",
         "cbsd_review_2023"
+      ]
+    },
+    {
+      "disease_id": "maize_common_smut",
+      "crop": "maize",
+      "name": "Common smut",
+      "pathogen": "Ustilago maydis",
+      "pathogen_status": "provisional_species_level_nigerian_occurrence_unverified",
+      "nigeria_status": "NAERLS has a coarse maize smut listing but does not resolve U. maydis; species-confirmed Nigerian maize occurrence and current prevalence are not established by the cited sources",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "discrete fleshy pale galls on ears, stalks, leaves or tassels",
+        "galls mature into dark powdery teliospore masses",
+        "distinguish localized galls from systemic head-smut sorus"
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "apsnet_common_smut",
+        "uc_ipm_common_smut",
+        "naerls_maize_disease"
+      ]
+    },
+    {
+      "disease_id": "maize_head_smut",
+      "crop": "maize",
+      "name": "Head smut",
+      "pathogen": "Sporisorium reilianum",
+      "pathogen_status": "provisional_maize_occurrence_unconfirmed_in_nigeria",
+      "nigeria_status": "Nigerian S. reilianum evidence cited here is from sorghum; maize infection in Nigeria is not established. Retain as diagnostic watch item pending maize-specific confirmation",
+      "priority": "medium",
+      "diagnostic_focus": [
+        "systemic replacement of ear and/or tassel by a smut sorus",
+        "possible fibrous or vascular tissue within sorus",
+        "distinguish systemic inflorescence replacement from discrete common-smut galls"
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "unl_smut_diseases_corn",
+        "icrisat_nigeria_sorghum_smut_1992",
+        "naerls_maize_disease"
       ]
     }
   ],
@@ -293,6 +314,34 @@
       "publisher": "Plant Pathology",
       "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/ppa.13807",
       "claim_scope": "CBSD symptom differentiation and regional spread context."
+    },
+    {
+      "source_id": "apsnet_common_smut",
+      "title": "Common smut of corn",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/pdlessons/Pages/CornSmut.aspx",
+      "claim_scope": "Ustilago maydis biology, symptoms and local infection."
+    },
+    {
+      "source_id": "uc_ipm_common_smut",
+      "title": "Common Smut (Boil Smut) — Corn Pest Management Guidelines",
+      "publisher": "University of California Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/common-smut-boil-smut/",
+      "claim_scope": "Common-smut symptoms and management context."
+    },
+    {
+      "source_id": "unl_smut_diseases_corn",
+      "title": "Smut Diseases of Corn",
+      "publisher": "University of Nebraska–Lincoln Extension",
+      "url": "https://extensionpubs.unl.edu/publication/g2223/2014/pdf/view/g2223-2014.pdf",
+      "claim_scope": "Comparative symptoms, biology and management of common and head smut; non-Nigerian technical guidance."
+    },
+    {
+      "source_id": "icrisat_nigeria_sorghum_smut_1992",
+      "title": "Prevalence of sorghum diseases in Nigeria",
+      "publisher": "ICRISAT",
+      "url": "https://oar.icrisat.org/3116/",
+      "claim_scope": "Historical Nigerian sorghum head-smut report; not evidence of maize infection."
     }
   ],
   "next_work": [
