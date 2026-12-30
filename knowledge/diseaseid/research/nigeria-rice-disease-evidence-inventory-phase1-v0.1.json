@@ -1,7 +1,7 @@
 {
   "programme_id": "NDKP-02-RICE-PHASE-1",
   "title": "Nigeria Rice Disease Evidence Inventory — Phase 1",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "review_date": "2026-12-30",
   "status": "primary_source_audit_in_progress_priority_1F",
   "jurisdiction": "NG",
@@ -174,8 +174,8 @@
       "year": 2009,
       "doi": "10.3923/crb.2009.22.35",
       "url": "https://scialert.net/fulltext/?doi=crb.2009.22.35",
-      "scope": "Full text and isolate code list inspected. Fifty Xoo isolates from seven West African countries were sourced from the Africa Rice Center (WARDA) Plant Pathology Unit, Cotonou; identity was stated as confirmed by oxidative biochemical tests. Screenhouse pathotyping at Cotonou (Feb–May 2007), 18 rice cultivars, three replications, clipping inoculation, lesion length assessed 14 days after inoculation. Nigerian-coded isolates are XNG-12, XNG-13, XNG-14, XNG-15 and XNG-16. The paper assigns XNG-13/14/15 to Pta3, XNG-12 to Ptb1, and XNG-16 to Ptb2. Its country-level conclusion reports Nigeria as having Pta3, Ptb1 and Ptb2. Table 1 isolate origin details are supplied by the WARDA Plant Pathology Unit collection; the five Nigeria-coded isolates XNG-12 to XNG-16 are associated in the separate 2013 retracted paper's indexed table with WITA 9 (XNG-12/13), WITA 4 (XNG-14/15) and WITA 8 (XNG-16), but that table is excluded due to retraction and these cultivar links are not accepted as verified here.",
-      "limitations": "Isolates were held at WARDA/Cotonou; country labels in codes indicate reported origin but the inspected article does not identify Nigerian state, farm, collection date or original collector for each XNG isolate. This is a historical screenhouse pathotyping panel, not current national pathotype prevalence. Pta/Ptb are the authors' operational virulence groupings, not universally standardized Xoo race nomenclature or genomic lineages. No isolate-specific public sequence accessions were established in this study. The Nigeria-coded isolates' exact field locality, collection date, original collector and cultivar origin remain unverified from this non-retracted 2009 paper's accessible table image."
+      "scope": "Full text and isolate code list inspected. Fifty Xoo isolates from seven West African countries were sourced from the Africa Rice Center (WARDA) Plant Pathology Unit, Cotonou; identity was stated as confirmed by oxidative biochemical tests. Screenhouse pathotyping at Cotonou (Feb–May 2007), 18 rice cultivars, three replications, clipping inoculation, lesion length assessed 14 days after inoculation. Nigerian-coded isolates are XNG-12, XNG-13, XNG-14, XNG-15 and XNG-16. The paper assigns XNG-13/14/15 to Pta3, XNG-12 to Ptb1, and XNG-16 to Ptb2. Its country-level conclusion reports Nigeria as having Pta3, Ptb1 and Ptb2. Table 1 isolate origin details are supplied by the WARDA Plant Pathology Unit collection; the five Nigeria-coded isolates XNG-12 to XNG-16 are associated in the separate 2013 retracted paper's indexed table with WITA 9 (XNG-12/13), WITA 4 (XNG-14/15) and WITA 8 (XNG-16), but that table is excluded due to retraction and these cultivar links are not accepted as verified here. Full text explicitly maps XNG-13, XNG-14 and XNG-15 to Pta3; XNG-12 to Ptb1; XNG-16 to Ptb2. XNG-16 was among five isolates classed as less virulent. Assay: 18 cultivars, split-plot, three replications, Cotonou screenhouse Feb–May 2007, clipping inoculation, lesion length at 14 days; >15% lesion length used as virulence threshold.",
+      "limitations": "Isolates were held at WARDA/Cotonou; country labels in codes indicate reported origin but the inspected article does not identify Nigerian state, farm, collection date or original collector for each XNG isolate. This is a historical screenhouse pathotyping panel, not current national pathotype prevalence. Pta/Ptb are the authors' operational virulence groupings, not universally standardized Xoo race nomenclature or genomic lineages. No isolate-specific public sequence accessions were established in this study. The Nigeria-coded isolates' exact field locality, collection date, original collector and cultivar origin remain unverified from this non-retracted 2009 paper's accessible table image. The study's country-level Nigerian cluster claims cannot be converted into national pathotype frequencies. Individual Nigerian farm/state/date metadata are not in the accessible text. The article describes oxidative biochemical confirmation at WARDA but no sequence-based Xoo confirmation."
     },
     {
       "id": "maji_imolehin_blb_resistance_2024",
@@ -398,7 +398,7 @@
       "publisher": "The Ohio State University, PhD dissertation",
       "year": 2019,
       "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1555510608170391&disposition=inline",
-      "scope": "Chapter 5 Table 5.1 gives four Nigeria-origin M. oryzae isolates with collection city, year and source cultivar: NG-0176 (IRBLKP-K60, Ibadan, 2009); NG-0092 (IRBLI-F5, Ikenne, 2009); NG-0102 (RBLTA2-PI, Ibadan, 2010); NG-0199 (cultivar not determined, Ibadan, 2009). The dissertation reports resistance-screening results for these four Nigerian isolates as part of a ten-isolate West African panel.",
+      "scope": "Chapter 5 Table 5.1 gives four Nigeria-origin M. oryzae isolates with collection city, year and source cultivar: NG-0176 (IRBLKP-K60, Ibadan, 2009); NG-0092 (IRBLI-F5, Ikenne, 2009); NG-0102 (RBLTA2-PI, Ibadan, 2010); NG-0199 (cultivar not determined, Ibadan, 2009). The dissertation reports resistance-screening results for these four Nigerian isolates as part of a ten-isolate West African panel. Chapter 5 Table 5.4 contains individual 0–9 blast scores for each cultivar-isolate combination; Table 5.5 classifies resistance. Controls: 75-1-127 resistant and CO-39 susceptible. The dissertation reports 24 selected accessions, with 12 resistant to at least 9/10 West African isolates and two African cultivars resistant to all ten. These are host-resistance screening results, not pathogen population prevalence.",
       "limits": "The thesis does not provide public sequence accession identifiers for these four isolates in the inspected table. Do not assume they overlap with PRJEB27419 samples NG0104/NG0110/NG0135/NG0153; naming conventions and collections differ. Table 5.1 provides location/year/cultivar but not field coordinates, collection date within year or isolate deposit location."
     },
     {
@@ -433,7 +433,8 @@
         "dada_fawole_nigeria_blast_molecular",
         "yekini_ebonyi_blast_2024",
         "hadiza_jigawa_blast_2022",
-        "ng_rice_blast_genomes_prjeb27419"
+        "ng_rice_blast_genomes_prjeb27419",
+        "lee_osu_2019_west_african_blast_isolates"
       ],
       "visual": [
         "spindle/diamond-shaped leaf lesions may occur",
@@ -461,7 +462,8 @@
         "dada_fawole_nigeria_blast_molecular",
         "yekini_ebonyi_blast_2024",
         "hadiza_jigawa_blast_2022",
-        "ng_rice_blast_genomes_prjeb27419"
+        "ng_rice_blast_genomes_prjeb27419",
+        "lee_osu_2019_west_african_blast_isolates"
       ]
     },
     {
@@ -477,7 +479,8 @@
         "alkali_abu_rymv_2012",
         "alkali_rymv_serology_2015",
         "hebrard_rymv_evolution_2004_nigeria_accessions",
-        "hebrard_rymv_capsid_serotype_2005_nigeria"
+        "hebrard_rymv_capsid_serotype_2005_nigeria",
+        "onwughalu_rymv_niger_2018"
       ],
       "visual": [
         "mosaic/mottling",
@@ -504,7 +507,8 @@
         "alkali_abu_rymv_2012",
         "alkali_rymv_serology_2015",
         "hebrard_rymv_evolution_2004_nigeria_accessions",
-        "hebrard_rymv_capsid_serotype_2005_nigeria"
+        "hebrard_rymv_capsid_serotype_2005_nigeria",
+        "onwughalu_rymv_niger_2018"
       ]
     },
     {
