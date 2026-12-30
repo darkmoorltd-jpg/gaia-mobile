@@ -609,6 +609,27 @@
       "source_ids": [
         "apsnet_corn_diseases"
       ]
+    },
+    {
+      "disease_id": "maize_curvularia_leaf_spot",
+      "crop": "maize",
+      "name": "Curvularia leaf spot",
+      "pathogen": "Curvularia species complex; historical south-western Nigerian maize report identified C. pallescens; other literature reports C. lunata and additional taxa",
+      "pathogen_status": "provisional_genus_level_multiple_species",
+      "nigeria_status": "historically reported in south-western Nigeria in a 1969 pathogenicity study; later Nigerian field assessment scored Curvularia leaf spot, but current species composition and prevalence are unknown",
+      "priority": "high",
+      "diagnostic_focus": [
+        "small circular, oval or irregular tan-brown leaf spots, sometimes with dark margins or halo",
+        "differentiate from eyespot, southern corn leaf blight, gray leaf spot and other small leaf spots",
+        "do not assign C. pallescens or C. lunata from symptoms; species-level confirmation requires current mycology and molecular methods"
+      ],
+      "record_status": "record_created_draft_source_checked",
+      "source_ids": [
+        "curvularia_maize_southwest_nigeria_1969",
+        "nigeria_maize_foliar_disease_resistance_2018",
+        "apsnet_maize_diseases_2017",
+        "ncstate_maize_leaf_spot_key_2024"
+      ]
     }
   ],
   "sources": [
@@ -786,6 +807,34 @@
       "publisher": "Frontiers in Plant Science",
       "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1404483/full",
       "claim_scope": "African distribution and research context for NLB, GLS and SCLB; reports SCLB from Nigeria among other countries, but does not establish current state-level prevalence."
+    },
+    {
+      "source_id": "curvularia_maize_southwest_nigeria_1969",
+      "title": "Curvularia leaf spot of maize",
+      "publisher": "Transactions of the British Mycological Society / Elsevier",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0007153669800392",
+      "claim_scope": "1969 report identifying Curvularia pallescens as the cause of a maize leaf spot in south-western Nigeria, with pathogenicity demonstrated by inoculation; historical, geographically bounded evidence."
+    },
+    {
+      "source_id": "nigeria_maize_foliar_disease_resistance_2018",
+      "title": "Field assessment of disease resistance status of some newly-developed early and extra-early maize varieties under humid rainforest conditions of Nigeria",
+      "publisher": "Journal of Plant Breeding and Crop Science",
+      "url": "https://academicjournals.org/journal/JPBCS/article-full-text/51C717C56063",
+      "claim_scope": "Nigerian field assessment that included Curvularia leaf spot among scored foliar diseases; pathogen species attribution should not be inferred from the disease label alone."
+    },
+    {
+      "source_id": "apsnet_maize_diseases_2017",
+      "title": "Diseases of Corn (syn. Maize)",
+      "publisher": "American Phytopathological Society",
+      "url": "https://www.apsnet.org/edcenter/resources/commonnames/Pages/Corn.aspx",
+      "claim_scope": "Maize disease taxonomy index listing Curvularia leaf spot and multiple reported Curvularia taxa; not Nigerian prevalence evidence."
+    },
+    {
+      "source_id": "ncstate_maize_leaf_spot_key_2024",
+      "title": "Dichotomous Key for Identifying Corn Leaf Spot Disorders",
+      "publisher": "North Carolina State University Extension",
+      "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
+      "claim_scope": "Comparative field clues for Curvularia leaf spot, eyespot, GLS, NLB, SCLB and rust; not a pathogen confirmation protocol."
     }
   ],
   "next_work": [
