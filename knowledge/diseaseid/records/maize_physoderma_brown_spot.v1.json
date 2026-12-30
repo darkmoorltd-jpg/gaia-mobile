@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_physoderma_brown_spot",
+  "canonical_name": {
+    "common_name": "Physoderma brown spot",
+    "scientific_name": "Physoderma maydis",
+    "scientific_name_status": "provisional",
+    "synonyms": [
+      "Physoderma brown spot of maize"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Physoderma maydis (a chytrid fungus; confirm taxonomy and diagnostic interpretation with a specialist).",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Do not infer pathogen species, isolate identity or hybrid susceptibility from symptoms or images."
+    }
+  ],
+  "affected_organs": [
+    "leaf_blade",
+    "leaf_midvein",
+    "leaf_sheath",
+    "stalk",
+    "whorl"
+  ],
+  "growth_stages": [
+    "vegetative growth",
+    "rapid canopy development",
+    "tasselling"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "alternating_banded_leaf_spots",
+      "description": "Numerous small yellowish-brown to brown lesions may occur in alternating bands across the leaf blade, often most evident on leaves emerging from the whorl; banding pattern is suggestive but not exclusive.",
+      "organ": "leaf_blade",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "symptom_id": "dark_midvein_and_sheath_lesions",
+      "description": "Dark brown, purple or nearly black lesions may occur on the midrib, leaf sheath and stalk; inspect these organs rather than relying only on leaf-blade colour.",
+      "organ": "midvein_and_sheath",
+      "specificity": "supportive",
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "symptom_id": "whorl_associated_infection_context",
+      "description": "Disease development is associated with prolonged warm water presence in the leaf whorl; this environmental context supports suspicion but is not diagnostic by itself.",
+      "organ": "leaf_whorl",
+      "specificity": "supportive",
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "symptom_id": "stalk_breakage_in_severe_cases",
+      "description": "Severe infections may be associated with stalk weakness or breakage, but breakage is non-specific and requires examination for other stalk rots and physical injury.",
+      "organ": "stalk",
+      "specificity": "non_specific",
+      "source_ids": [
+        "physoderma_cpn"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Eyespot (Aureobasidium zeae)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Eyespot typically produces small circular lesions with pale centres and darker margins; Physoderma may show banded lesion distribution and dark midrib/sheath lesions, but visual overlap occurs."
+      ],
+      "tests": [
+        "Microscopy and validated laboratory identification; compare lesion morphology and tissue distribution."
+      ],
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "condition": "Gray leaf spot",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "GLS lesions are generally elongated and vein-limited rather than numerous small banded spots; early lesions can overlap."
+      ],
+      "tests": [
+        "Qualified plant pathology assessment and laboratory examination where necessary."
+      ],
+      "source_ids": [
+        "physoderma_udel_2025"
+      ]
+    },
+    {
+      "condition": "Nutrient deficiency or abiotic leaf spotting",
+      "condition_type": "nutrient_disorder",
+      "distinguishing_evidence": [
+        "Nutrient patterns often follow plant age and leaf position and lack pathogen structures; assess whole-plant distribution and soil context."
+      ],
+      "tests": [
+        "Soil/tissue testing interpreted with field history; microscopy if fungal disease remains suspected."
+      ],
+      "source_ids": [
+        "physoderma_udel_2025"
+      ]
+    },
+    {
+      "condition": "Chemical injury or physical abrasion",
+      "condition_type": "chemical_injury",
+      "distinguishing_evidence": [
+        "Spray drift, contact injury and mechanical abrasion may create irregular necrotic spotting without the characteristic organ distribution."
+      ],
+      "tests": [
+        "Review spray records, field edges, timing and injury pattern."
+      ],
+      "source_ids": [
+        "physoderma_udel_2025"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Physoderma brown spot is associated with Physoderma maydis. The cited extension guidance describes infection associated with prolonged warm water in the leaf whorl, small yellow-brown lesions often arranged in bands across leaves, and dark lesions on midribs, sheaths and stalks. Disease expression and economic impact vary by environment and hybrid. No Nigerian weather threshold, local severity scale or yield-loss function is included.",
+    "transmission": [
+      "Inoculum sources and infection pathways vary by pathogen and local production system; confirm local disease-cycle evidence before encoding operational predictions.",
+      "Do not infer seed transmission, vector involvement or residue survival beyond the cited evidence."
+    ],
+    "environmental_conditions": "No Nigeria-validated weather threshold or forecasting model is included.",
+    "nigeria_evidence": "Nigeria-specific occurrence, state distribution and current importance of Physoderma brown spot in maize were not established by the sources reviewed. Retain as a watchlist/diagnostic differential; do not imply confirmed Nigerian endemic status.",
+    "risk_factors": [
+      "Susceptible genotype and pathogen presence",
+      "Crop stress and environmental conditions described in cited technical guidance; local risk quantification unavailable"
+    ],
+    "unknowns": [
+      "Current Nigerian maize occurrence and state distribution for the named pathogen",
+      "Species/lineage composition of any Nigerian isolates",
+      "Nigeria-validated severity scale, yield-loss function and action threshold",
+      "Expert-labelled Nigerian image dataset and diagnostic performance"
+    ],
+    "uncertainty": [
+      "Symptoms overlap with other stalk/root rots, foliar diseases or abiotic injury.",
+      "Non-Nigerian extension descriptions are not Nigerian field validation.",
+      "Selected photographs cannot establish field incidence, prevalence or yield loss."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "RGB images may support a symptom-pattern candidate but cannot confirm fungal species or species-complex identity.",
+      "Internal tissue symptoms overlap among stalk rots; require longitudinally split stalks and root inspection, and abstain where evidence is insufficient.",
+      "Do not estimate field incidence, severity, yield loss or pathogen identity from selected photographs."
+    ],
+    "field_methods": [
+      "Capture multiple leaves from lower, middle and upper canopy, including lesion distribution across the full leaf blade.",
+      "Photograph leaf midribs, sheaths, stalk and whorl separately; include close-ups with scale and a whole-plant context image.",
+      "Record crop stage, recent rainfall/irrigation, duration of water standing in whorls if known, canopy density, cultivar and field distribution.",
+      "Collect symptomatic leaves and sheaths plus healthy comparators for laboratory review; preserve sample identity and chain of custody."
+    ],
+    "laboratory_methods": [
+      "Examine lesion tissue microscopically for diagnostic structures and use specialist plant pathology interpretation.",
+      "Use validated molecular or other laboratory identification where available; specify assay validation and reference controls.",
+      "Distinguish P. maydis from other foliar pathogens and abiotic mimics; do not infer pathogen identity from banding alone."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "monitoring",
+      "recommendation": "Scout the mid-canopy and inspect both leaf blades and midribs/sheaths when banded spotting is observed; record whorl moisture context and crop stage.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Use resistant or tolerant hybrids only where locally evaluated evidence is available; consider residue and rotation practices in line with local agronomic and conservation constraints. Do not recommend fungicide treatment without locally validated need and current Nigerian registration.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "physoderma_udel_2025",
+        "physoderma_cpn"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "physoderma_udel_2025",
+      "title": "Physoderma Brown Spot",
+      "publisher": "University of Delaware Cooperative Extension",
+      "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/physoderma-brown-spot/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "P. maydis, whorl water exposure, banded leaf lesions and dark midrib/stalk lesions; 2025 extension factsheet."
+    },
+    {
+      "source_id": "physoderma_cpn",
+      "title": "Physoderma Brown Spot of Corn",
+      "publisher": "Crop Protection Network",
+      "url": "https://cropprotectionnetwork.org/encyclopedia/physoderma-brown-spot-of-corn",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Disease symptoms, pathogen biology and management; non-Nigerian extension context."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Draft source-checked watchlist record; independent Nigerian plant pathologist review required.",
+      "Nigerian maize occurrence and prevalence are not established by cited sources.",
+      "Leaf banding and dark midrib/sheath lesions are suggestive but not pathogen confirmation.",
+      "No Nigeria-validated severity scale, yield-loss function, action threshold or labelled image dataset is included.",
+      "No chemical recommendation; verify current Nigerian registration and local efficacy before any future product advice."
+    ]
+  }
+}
