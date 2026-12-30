@@ -130,22 +130,6 @@ export default function AgentRegister(){
   };
 
 
-  const createFarmerAccount=async()=>{
-    if(!intakeId)throw new Error('Submit the Phase 1 intake before creating the farmer account.');
-    if(!farmerAuthorized)throw new Error('Farmer consent is required.');
-    if(initialPassword.length<12)throw new Error('Set an initial password of at least 12 characters.');
-    const clean=normalizedPayload();
-    const email=String(clean.email||'').trim().toLowerCase();
-    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Enter a valid farmer email address or leave it blank.');
-    const {data,error}=await supabase.functions.invoke('agent-create-farmer-account',{body:{
-      intake_id:intakeId,phone:clean.phone,email:email||null,password:initialPassword,farmer_authorized:true,
-      first_name:clean.first_name||clean.given_name||'',middle_name:clean.middle_name||'',last_name:clean.last_name||clean.family_name||''
-    }});
-    if(error||data?.error)throw new Error(data?.message||data?.error||error?.message||'Farmer account creation failed.');
-    setAccountCreated(true);setInitialPassword('');
-    return data;
-  };
-
   const submit=async()=>{
     setBusy(true);try{
       if(!intakeId)throw new Error('Create the assisted intake first.');
@@ -176,11 +160,11 @@ export default function AgentRegister(){
     {config?.registration_enabled===true?<>
       <View style={styles.notice}><Text style={styles.noticeTitle}>FARMER AUTHORISATION</Text><Pressable disabled={!!intakeId} onPress={()=>setFarmerAuthorized(v=>!v)} style={styles.consent}><Text style={styles.consentText}>{farmerAuthorized?'☑':'□'} I confirm the farmer expressly authorised this assisted registration and creation of their GAIA login, understands the information and credentials being collected, and agrees to verify the phone and replace the initial password at first login.</Text></Pressable></View>
       {!intakeId?<View style={styles.notice}><Text style={styles.noticeTitle}>RESUME AN EXISTING AGENT INTAKE</Text><TextInput value={resumeRef} onChangeText={setResumeRef} placeholder="Intake reference UUID" placeholderTextColor={palette.textDim} autoCapitalize="none" style={styles.input}/><Pressable disabled={busy} onPress={resumeIntake} style={styles.secondary}><Text style={styles.buttonText}>LOAD MY INTAKE</Text></Pressable></View>:null}
-      <Text style={styles.label}>COUNTRY OF RESIDENCE</Text><View style={[styles.input,{opacity:0.8}]}><Text style={{color:palette.text,fontWeight:'900'}}>🇳🇬 Nigeria · NG 🔒</Text></View>
+      <Text style={styles.label}>COUNTRY OF RESIDENCE (ISO ALPHA-2)</Text><TextInput editable={!intakeId} value={residence} onChangeText={v=>setResidence(v.toUpperCase().slice(0,2))} placeholder="NG" placeholderTextColor={palette.textDim} autoCapitalize="characters" style={styles.input}/>
       <Text style={styles.section}>PERSONAL & RESIDENCE DETAILS</Text>
       <Text style={styles.label}>FARMER MOBILE NUMBER</Text><View style={{flexDirection:'row',alignItems:'center',gap:8}}><View style={[styles.input,{paddingVertical:14}]}><Text style={{color:palette.text,fontWeight:'900'}}>🇳🇬 +234 🔒</Text></View><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(payload.phone||'')} onChangeText={v=>setField('phone',v.replace(/[^0-9+]/g,''))} keyboardType="phone-pad" placeholder="8012345678" placeholderTextColor={palette.textDim} style={[styles.input,{flex:1}]}/></View>
       <Text style={styles.label}>FARMER EMAIL · OPTIONAL</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={String(payload.email||'')} onChangeText={v=>setField('email',v.trimStart())} autoCapitalize="none" keyboardType="email-address" placeholder="farmer@example.com" placeholderTextColor={palette.textDim} style={styles.input}/>
-      <PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn','phone','email'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />
+      <PhaseOneRegistrationFields fields={fields.filter(f=>!['nin','bvn'].includes(f.key))} payload={payload} setField={setField} palette={palette} editableForField={()=>!intakeId||intakeStatus==='draft'} />
       <Text style={styles.section}>NIGERIAN IDENTITY CREDENTIALS</Text>
       <View style={styles.field}><Text style={styles.label}>NIN · REQUIRED</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={nin} onChangeText={setNin} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit NIN" placeholderTextColor={palette.textDim}/></View>
       {applicantAge()!==null&&applicantAge()!>=18?<View style={styles.field}><Text style={styles.label}>BVN · REQUIRED FOR ADULTS</Text><TextInput editable={!intakeId||intakeStatus==='draft'} value={bvn} onChangeText={setBvn} secureTextEntry keyboardType="number-pad" maxLength={11} style={styles.input} placeholder="11-digit BVN" placeholderTextColor={palette.textDim}/></View>:<Text style={styles.copy}>BVN is not collected for applicants under 18. NIN remains required.</Text>}
