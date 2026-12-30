@@ -1,4 +1,4 @@
-import hashlib, hmac, json, os, subprocess, tempfile, time, urllib.request, urllib.error, uuid
+import hashlib, hmac, json, os, subprocess, tempfile, time, urllib.request, urllib.error, urllib.parse, uuid
 
 SUPABASE_URL=os.environ["SUPABASE_URL"].rstrip("/")
 SERVICE_KEY=os.environ["SUPABASE_SERVICE_ROLE_KEY"]
