@@ -21,7 +21,6 @@ begin
  if v_agent is null or not exists(select 1 from public.agents a where a.user_id=v_agent and lower(a.status)='active') then raise exception 'ACTIVE_AGENT_REQUIRED' using errcode='42501'; end if;
  if p_farmer_user_id is null or p_farmer_user_id=v_agent then raise exception 'FARMER_ACCOUNT_INVALID' using errcode='22023'; end if;
  if p_farmer_authorized is distinct from true or coalesce(length(trim(p_consent_version)),0)=0 then raise exception 'FARMER_ASSISTANCE_CONSENT_REQUIRED' using errcode='42501'; end if;
- if p_residence_country_code is null or p_residence_country_code !~ '^[A-Z]{2}$' then raise exception 'IDENTITY_REGISTRATION_COUNTRY_INVALID' using errcode='22023'; end if;
  if p_idempotency_key is null or length(p_idempotency_key)<8 or length(p_idempotency_key)>128 then raise exception 'IDENTITY_REGISTRATION_IDEMPOTENCY_KEY_INVALID' using errcode='22023'; end if;
  select c.* into v_config from public.identity_country_config_activations a join public.identity_country_configurations c on c.id=a.configuration_id
  where a.country_code='NG' and c.status='approved' order by a.activated_at desc limit 1;
