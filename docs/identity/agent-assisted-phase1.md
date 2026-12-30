@@ -15,7 +15,8 @@
 4. The Agent submits the intake. It becomes `awaiting_farmer_claim`; it is not yet an identity case and is not visible in the Admin review queue.
 5. The farmer creates their own GAIA account, completes the existing GAIA Nigerian phone-verification workflow, and taps **Find & Claim my Agent-assisted application** in Phase 1 Verification.
 6. The claim RPC matches only a verified Nigerian phone belonging to the authenticated farmer. It creates the canonical farmer-owned identity case, copies encrypted identifiers and document metadata, records the assisting Agent and consent attestation, and moves the intake to `claimed`.
-7. The canonical document scanner processes the copied documents. Admin final approval remains blocked until evidence is cleared and all normal Admin decision gates pass.
+7. The farmer reviews the claimed draft in the normal Phase 1 screen, waits for document scanning to clear, and submits it using the same farmer self-service submission path. Until the farmer submits, the case remains a draft and is not visible in the Admin review queue.
+8. The canonical document scanner processes the copied documents. Admin final approval remains blocked until evidence is cleared and all normal Admin decision gates pass.
 
 ## Security boundaries
 - Agent-assisted intake is Nigeria-only and checks the active Agent role server-side.
