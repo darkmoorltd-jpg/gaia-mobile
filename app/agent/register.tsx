@@ -85,11 +85,9 @@ export default function AgentRegister(){
   const saveDraft=async()=>{
     if(!intakeId)throw new Error('Create the assisted intake first.');
     const clean=normalizedPayload();
-    const {error:sensitiveError}=await supabase.rpc('identity_agent_intake_update_sensitive',{
-      p_intake_id:intakeId,p_phone_e164:clean.phone,p_nin:nin,p_bvn:bvn||null
+    const {error}=await supabase.rpc('identity_agent_intake_update_sensitive',{
+      p_intake_id:intakeId,p_phone_e164:clean.phone,p_nin:nin,p_bvn:bvn||null,p_payload:clean
     });
-    if(sensitiveError)throw sensitiveError;
-    const {error}=await supabase.rpc('identity_agent_intake_save_payload',{p_intake_id:intakeId,p_payload:clean});
     if(error)throw error;
     setPayload(clean);
   };
