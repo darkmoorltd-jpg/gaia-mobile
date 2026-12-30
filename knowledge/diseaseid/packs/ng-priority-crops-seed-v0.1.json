@@ -2297,6 +2297,384 @@
           "A negative result from one sample does not establish a farm, planting-material lot or jurisdiction as disease-free."
         ]
       }
+    },
+    {
+      "schema_version": "1.0",
+      "disease_id": "maize_streak_disease",
+      "canonical_name": {
+        "common_name": "Maize streak disease",
+        "scientific_name": "Maize streak virus (MSV) disease",
+        "scientific_name_status": "accepted",
+        "synonyms": [
+          "Maize streak",
+          "MSD"
+        ]
+      },
+      "taxonomy": {
+        "pathogen_group": "viral",
+        "pathogen_name": "Maize streak virus (MSV), genus Mastrevirus, family Geminiviridae; MSV-A is the strain associated with economically significant maize streak disease in maize",
+        "pathogen_name_status": "accepted"
+      },
+      "hosts": [
+        {
+          "crop_common_name": "Maize",
+          "crop_scientific_name": "Zea mays L.",
+          "host_status": "confirmed_host",
+          "variety_notes": "Disease expression and yield impact vary with maize genotype, MSV strain and plant age at infection. Do not label a commercial variety resistant or susceptible without current variety-specific evidence for the target Nigerian agroecology."
+        }
+      ],
+      "affected_organs": [
+        "leaf_blade",
+        "leaf_veins",
+        "young_shoot",
+        "whole_plant"
+      ],
+      "growth_stages": [
+        "seedling",
+        "early_vegetative_growth",
+        "vegetative_growth",
+        "reproductive_development"
+      ],
+      "symptoms": [
+        {
+          "symptom_id": "early_pale_chlorotic_dots",
+          "description": "Early symptoms may begin as minute, pale, nearly circular chlorotic dots on the youngest leaves, often near the lower exposed portion of the leaf. This early pattern is easily missed in low-resolution photographs and is not independently diagnostic.",
+          "organ": "young_leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "msv_review_2009",
+            "iita_viruses_african_crops"
+          ]
+        },
+        {
+          "symptom_id": "vein_parallel_chlorotic_streaks",
+          "description": "As affected leaves expand, pale yellow to white narrow streaks develop parallel to the leaf veins, commonly involving secondary and tertiary veins. Streaks may be broken or fuse into longer continuous chlorotic bands; colour and continuity vary with isolate and host response.",
+          "organ": "leaf_blade_and_veins",
+          "specificity": "highly_suggestive",
+          "source_ids": [
+            "msv_review_2009",
+            "iita_viruses_african_crops",
+            "naerls_maize_disease"
+          ]
+        },
+        {
+          "symptom_id": "leaf_red_pigmentation_or_necrosis",
+          "description": "Some infections may show reddish pigmentation, and severe chlorosis can progress to necrosis. Red pigmentation is variable and must not be treated as a required feature.",
+          "organ": "leaf_blade",
+          "specificity": "supportive",
+          "source_ids": [
+            "msv_review_2009",
+            "ekiti_msv_survey_2019"
+          ]
+        },
+        {
+          "symptom_id": "stunting_and_ear_reduction",
+          "description": "Early infection can reduce leaf length and plant height, cause severe stunting and produce small or malformed ears, poor grain set or failure to produce a normal cob. Plant height or ear reduction alone is non-specific and must be interpreted with the leaf-streak pattern.",
+          "organ": "whole_plant_and_ear",
+          "specificity": "supportive",
+          "source_ids": [
+            "msv_review_2009",
+            "iita_viruses_african_crops",
+            "ekiti_msv_survey_2019"
+          ]
+        }
+      ],
+      "differentials": [
+        {
+          "condition": "Maize chlorotic mottle virus (MCMV) and maize lethal necrosis (MLN)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MCMV can cause chlorotic mottling and necrosis; maize lethal necrosis occurs when MCMV co-infects with a compatible potyvirus such as sugarcane mosaic virus. Do not diagnose MSV solely from chlorosis or stunting.",
+            "MSV typically produces narrow vein-parallel chlorotic streaks. Mixed or concurrent virus infections are possible and symptoms can overlap."
+          ],
+          "tests": [
+            "Use virus-specific PCR/RT-PCR or validated serological assays for MSV, MCMV and relevant potyviruses as indicated by the diagnostic laboratory.",
+            "Sequence positive amplicons when strain or mixed-infection characterisation is required."
+          ],
+          "source_ids": [
+            "msv_review_2009",
+            "apsnet_plant_virus_review_2022",
+            "ekiti_msv_survey_2019"
+          ]
+        },
+        {
+          "condition": "Maize mottle/chlorotic stunt virus (MMCSV)",
+          "condition_type": "other_disease",
+          "distinguishing_evidence": [
+            "MMCSV was detected alongside MSV in historical Lagos surveys; its symptoms may overlap with other maize virus syndromes.",
+            "A field may contain more than one virus. A presumptive MSV pattern does not exclude MMCSV or mixed infection."
+          ],
+          "tests": [
+            "Use the receiving laboratory's validated virus-specific serological or molecular assays; request a panel where mixed infection is suspected."
+          ],
+          "source_ids": [
+            "lagos_msv_mm_csv_survey_2006",
+            "ekiti_msv_survey_2019"
+          ]
+        },
+        {
+          "condition": "Nutrient deficiency or soil-related chlorosis",
+          "condition_type": "nutrient_disorder",
+          "distinguishing_evidence": [
+            "Nutrient disorders often follow soil, field or leaf-age patterns and may produce interveinal or marginal chlorosis rather than the characteristic fine, vein-parallel streaking.",
+            "Assess soil variation, symptom distribution, leaf age and crop management; nutrient symptoms do not establish viral infection."
+          ],
+          "tests": [
+            "Soil and plant tissue analysis where indicated; MSV-specific molecular or serological testing when streak symptoms remain suspicious."
+          ],
+          "source_ids": [
+            "plantwise_diagnostic_field_guide",
+            "iita_disease_diagnostics"
+          ]
+        },
+        {
+          "condition": "Herbicide injury, drought or other abiotic stress",
+          "condition_type": "environmental_stress",
+          "distinguishing_evidence": [
+            "Abiotic injury may be spatially associated with spray paths, field edges, water stress or a recent operation and may cause distortion, chlorosis or necrosis.",
+            "These patterns are not sufficient to exclude virus infection; assess exposure history and test for MSV where warranted."
+          ],
+          "tests": [
+            "Field history and exposure assessment; MSV-specific testing for plants with a compatible streak pattern."
+          ],
+          "source_ids": [
+            "plantwise_diagnostic_field_guide",
+            "iita_disease_diagnostics"
+          ]
+        }
+      ],
+      "epidemiology": {
+        "disease_agent": "Maize streak disease is caused by Maize streak virus (MSV), a circular single-stranded DNA virus in genus Mastrevirus, family Geminiviridae. Multiple MSV strains are recognised; MSV-A is the strain known to cause economically significant maize streak disease in maize. Do not infer strain from a photograph.",
+        "transmission": [
+          "MSV is transmitted persistently by leafhoppers in the genus Cicadulina; important vectors reported in Africa include C. mbila and C. storeyi. Vector identification requires entomological expertise.",
+          "MSV infects maize and numerous other Poaceae hosts. Some grass species may harbour MSV-A or related streak viruses, but not every grass with streak symptoms is an epidemiologically competent reservoir for maize-infecting MSV.",
+          "The virus is not treated as a seed-borne disease in this record; transmission and surveillance focus on infected host plants and competent leafhopper vectors."
+        ],
+        "nigeria_evidence": "MSV presence in Nigeria is supported by direct published evidence, not merely regional extrapolation. A 1992 Nigerian isolate study characterised MSV isolates from maize, cereals and 18 grass species. A Lagos survey conducted from 2001 to 2002 across 18 LGAs reported MSV-positive fields in sampled dry, late-dry and wet seasons and used serodiagnosis, vector transmission and host-range studies. A 2019 Ekiti State survey sampled 16 LGAs, four fields per LGA and 50 plants per field; ELISA and PCR confirmed MSV among targeted viruses. These studies are geographically and temporally bounded and do not establish current national prevalence or present-day state-level incidence.",
+        "risk_factors": [
+          "Use of maize genotypes susceptible to locally circulating MSV strains",
+          "Presence and seasonal abundance of competent Cicadulina leafhopper vectors",
+          "Early infection during seedling and early vegetative stages, which is associated with greater yield impact",
+          "Nearby infected maize or epidemiologically competent grass hosts; host competence must not be assumed from visual grass streaking alone"
+        ],
+        "uncertainty": [
+          "No current national MSV incidence map or current state-by-state prevalence dataset is included.",
+          "The Lagos and Ekiti surveys are historical; their field prevalence figures must not be represented as current prevalence.",
+          "MSV strain identity, mixed infection and vector species cannot be determined from a phone image.",
+          "Grass streak symptoms may be caused by other mastreviruses; grass host identity and virus sequence are needed before assigning a reservoir role."
+        ]
+      },
+      "diagnostic_confirmation": {
+        "visual_diagnosis_limitations": [
+          "Fine vein-parallel chlorotic streaks are strongly suggestive in maize but are not molecular confirmation.",
+          "Symptom expression varies with maize genotype, MSV strain, plant age at infection and environmental conditions; mild infections may be difficult to recognise.",
+          "Chlorosis, red pigmentation, stunting and poor ear development have viral and non-viral differentials.",
+          "A photograph cannot identify MSV-A, distinguish all MSV strains, establish mixed infection, identify Cicadulina species or estimate field incidence."
+        ],
+        "field_methods": [
+          "Inspect multiple plants across a defined transect or sampling design; record symptomatic and apparently asymptomatic plants separately and retain the denominator for any incidence calculation.",
+          "Capture whole-plant context, the youngest fully expanded leaves, older leaves, both leaf surfaces and close-ups of streak margins with a scale and even lighting.",
+          "Record farm location with consent, date, maize variety/hybrid if known, planting date, crop stage, symptom onset, field history, recent weather and nearby maize or grass hosts.",
+          "Where vector investigation is required, collect leafhoppers separately under an entomologist-approved protocol; record vector observations separately from plant-virus diagnosis.",
+          "Collect leaf tissue from multiple symptomatic plants and appropriate asymptomatic comparators using the receiving laboratory's sampling, preservation, labelling and chain-of-custody instructions."
+        ],
+        "laboratory_methods": [
+          "Use a validated MSV-specific PCR assay targeting viral DNA, with extraction, positive, negative and inhibition controls. Confirm assay inclusivity for relevant MSV diversity before broad surveillance use.",
+          "Use rolling-circle amplification and/or sequencing of suitable genomic regions when full-genome or strain-level characterisation is required; compare sequences with curated reference genomes and report accession identifiers.",
+          "Validated serological assays such as ELISA may support screening where the assay has documented specificity and sensitivity; confirm unexpected or high-consequence results using an independent molecular method.",
+          "Test separately for MCMV, MMCSV or other viruses when symptoms, local epidemiology or initial results indicate possible mixed infection.",
+          "Report sample provenance, tissue type, assay target, primer/protocol reference, controls, sequence accession where available and limitations. A negative result applies only to the tested sample."
+        ]
+      },
+      "severity_methods": [],
+      "management": [
+        {
+          "category": "resistant_variety",
+          "recommendation": "Prioritise maize varieties with documented MSV resistance or tolerance demonstrated in relevant Nigerian or comparable West African environments. Verify the exact variety identity, current release status, seed quality and local performance; do not generalise resistance from an old breeding trial or another country.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "iita_streak_resistance_germplasm",
+            "msv_review_2009",
+            "lagos_msv_mm_csv_survey_2006"
+          ]
+        },
+        {
+          "category": "monitoring",
+          "recommendation": "Scout early maize growth for fine vein-parallel streaks and record crop stage, variety and the number of plants inspected. Investigate suspected outbreaks with laboratory confirmation and assess vector populations separately; do not infer farm incidence from selected photographs.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "naerls_maize_disease",
+            "iita_viruses_african_crops",
+            "msv_review_2009"
+          ]
+        },
+        {
+          "category": "cultural",
+          "recommendation": "Coordinate planting dates with locally appropriate extension guidance where area-wide planting windows are established, and manage volunteer maize and confirmed epidemiologically relevant host plants as part of an integrated programme. Do not indiscriminately remove all grasses: some are non-hosts or carry other streak viruses, and host competence is species- and isolate-dependent.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "mesfin_nigeria_grass_isolates_1992",
+            "iita_viruses_african_crops"
+          ]
+        },
+        {
+          "category": "biological",
+          "recommendation": "Conserve beneficial organisms and use integrated vector management. Do not recommend routine insecticide spraying solely because MSV is suspected; any insecticide use requires current Nigerian registration, label compliance, local efficacy evidence and resistance-risk assessment.",
+          "recommendation_status": "source_checked",
+          "evidence_grade": "authoritative_technical_guidance",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": [
+            "msv_review_2009",
+            "iita_viruses_african_crops"
+          ]
+        },
+        {
+          "category": "chemical",
+          "recommendation": null,
+          "recommendation_status": "not_yet_available",
+          "evidence_grade": "unverified",
+          "jurisdiction_scope": [
+            "NG"
+          ],
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "msv_review_2009",
+          "title": "Maize streak virus: an old and complex ‘emerging’ pathogen",
+          "publisher": "Molecular Plant Pathology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640477/",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "MSV taxonomy, strain diversity, symptom progression, Cicadulina transmission, host range and resistance/management context."
+        },
+        {
+          "source_id": "iita_viruses_african_crops",
+          "title": "Viruses affecting African crops and their vectors",
+          "publisher": "International Institute of Tropical Agriculture / Burleigh Dodds Science Publishing",
+          "url": "https://biblio.iita.org/documents/S19InbkLeggVirusesNothomNodev.pdf-a4b8f6e6b08541c3f56f0b7c9b1e2e0a.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "African maize virus disease context, MSV symptoms, vector epidemiology and resistance breeding; broad regional reference, not current Nigerian prevalence."
+        },
+        {
+          "source_id": "ekiti_msv_survey_2019",
+          "title": "Molecular identification of viruses infecting maize (Zea mays L.) in Ekiti State, south-western Nigeria",
+          "publisher": "Nigerian Journal of Biotechnology / African Journals Online",
+          "url": "https://www.ajol.info/index.php/njb/article/view/189243",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": "CC BY 4.0",
+          "claim_scope": "2019 Ekiti State survey in 16 LGAs; ELISA and PCR confirmed MSV among targeted viruses. Historical regional evidence, not current national prevalence."
+        },
+        {
+          "source_id": "lagos_msv_mm_csv_survey_2006",
+          "title": "Studies on Maize streak virus and Maize mottle/chlorotic stunt virus in Lagos, Nigeria",
+          "publisher": "Plant Disease / American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PD-90-0199",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Lagos survey conducted 2001–2002 across 18 LGAs; reports MSV and MMCSV detection with serodiagnostic, vector-transmission and host-range confirmation. Do not treat historical field percentages as current."
+        },
+        {
+          "source_id": "mesfin_nigeria_grass_isolates_1992",
+          "title": "Studies of Maize Streak Virus Isolates from Grass and Cereal Hosts in Nigeria",
+          "publisher": "Plant Disease / American Phytopathological Society",
+          "url": "https://www.apsnet.org/publications/plantdisease/backissues/Documents/1992Articles/PlantDisease76n08_789.pdf",
+          "source_type": "primary_research",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Characterisation of Nigerian MSV isolates from maize, cereals and 18 grass species; host range and vector transmission findings. Historical isolate study."
+        },
+        {
+          "source_id": "iita_streak_resistance_germplasm",
+          "title": "Development and regional deployment of streak virus resistant maize germplasm: an overview",
+          "publisher": "International Institute of Tropical Agriculture proceedings",
+          "url": "https://biblio.iita.org/documents/S03ProcFakoredeDevelopmentNothomDev.pdf-aa289cadb37e49ddd6ec12f70b2214e4.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Historical West and Central African MSV resistance breeding and germplasm deployment context; not a current commercial variety recommendation."
+        },
+        {
+          "source_id": "apsnet_plant_virus_review_2022",
+          "title": "Plant Viruses of Agricultural Importance: Current and Future Perspectives of Virus Disease Management Strategies",
+          "publisher": "Phytopathology / American Phytopathological Society",
+          "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PHYTO-05-22-0167-RVW",
+          "source_type": "review",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "MSV-A maize pathogenicity, taxonomy and vector transmission; used for differentiating maize virus syndromes."
+        },
+        {
+          "source_id": "naerls_maize_disease",
+          "title": "NAERLS National Farmers' Helpline crop disease resources",
+          "publisher": "National Agricultural Extension and Research Liaison Services",
+          "url": "https://nfhl.naerls.gov.ng/index.php?action=overview",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Nigerian extension knowledge resource for maize streak disease; coarse field context and not sufficient as a stand-alone diagnostic authority."
+        },
+        {
+          "source_id": "plantwise_diagnostic_field_guide",
+          "title": "Plantwise Diagnostic Field Guide",
+          "publisher": "CABI / Plantwise",
+          "url": "https://www.plantwise.org/wp-content/uploads/sites/9/2019/11/Diagnostic-Field-Guide.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "General plant-health differential diagnosis framework for biotic and abiotic causes."
+        },
+        {
+          "source_id": "iita_disease_diagnostics",
+          "title": "Disease surveillance, diagnostics and germ plasm health in crop protection",
+          "publisher": "International Institute of Tropical Agriculture",
+          "url": "https://biblio.iita.org/documents/S19InbkKumarDiseaseNothomNodev.pdf-5d7a4f1cfc89c24b2ad696b9082be82c.pdf",
+          "source_type": "authoritative_technical_guidance",
+          "retrieved_on": "2026-12-30",
+          "licence": null,
+          "claim_scope": "Diagnostic limitations and crop disease surveillance principles; general guidance."
+        }
+      ],
+      "governance": {
+        "record_status": "draft",
+        "review_status": "source_checked",
+        "version": "1.0.0",
+        "author": "GAIA DiseaseID knowledge programme",
+        "reviewer": null,
+        "reviewed_at": null,
+        "known_limitations": [
+          "Research draft only; not expert-approved and not suitable as an autonomous final diagnosis or treatment authority.",
+          "Nigeria-specific MSV presence is supported by published Lagos, Ekiti and historical isolate studies; these are dated and geographically bounded and do not establish current national prevalence.",
+          "MSV-A is associated with economically important maize streak disease, but strain identity cannot be inferred from symptoms or images.",
+          "Grass streak symptoms may be caused by other mastreviruses. Do not treat all symptomatic grasses as competent reservoirs of maize-infecting MSV.",
+          "Historical survey percentages are not current field prevalence estimates and must not be surfaced as present-day Nigerian statistics.",
+          "No current Nigerian-validated severity scale or image-based severity calibration is included; severity scoring is intentionally withheld.",
+          "No current expert-labelled Nigerian MSV image dataset with provenance, rights and independent labels has been assembled.",
+          "No specific commercial hybrid is endorsed as resistant; current release, seed quality and target-environment evidence require review.",
+          "No insecticide product, active ingredient, rate or spray schedule is recommended; any chemical advice requires current Nigerian registration and label verification.",
+          "Field incidence requires representative sampling with a defined denominator; it must not be inferred from selected symptomatic photographs or AI-selected frames."
+        ]
+      }
     }
   ]
 }
