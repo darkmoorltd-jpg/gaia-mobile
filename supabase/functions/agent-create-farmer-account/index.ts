@@ -24,15 +24,20 @@ Deno.serve(async (req: Request) => {
   const token = authHeader.replace(/^Bearer\s+/i, "");
   if (!token) return response({ error: "AUTH_REQUIRED" }, 401);
 
-  const caller = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
+  const caller = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: \`Bearer \${token}\` } } });
   const { data: authData, error: authError } = await caller.auth.getUser(token);
   if (authError || !authData.user) return response({ error: "AUTH_REQUIRED" }, 401);
 
   let input: any;
   try { input = await req.json(); } catch { return response({ error: "INVALID_JSON" }, 400); }
-  const rawPhone = String(input?.phone || "").trim();\n  const phoneDigits = rawPhone.replace(/\\D/g, "");\n  const phone = rawPhone.startsWith("+234") && phoneDigits.length === 13 ? rawPhone :\n    phoneDigits.length === 11 && phoneDigits.startsWith("0") ? "+234" + phoneDigits.slice(1) :\n    phoneDigits.length === 10 && /^[789]/.test(phoneDigits) ? "+234" + phoneDigits :\n    phoneDigits.length === 13 && phoneDigits.startsWith("234") ? "+" + phoneDigits : "";
+  const rawPhone = String(input?.phone || "").trim();
+  const phoneDigits = rawPhone.replace(/\D/g, "");
+  const phone = rawPhone.startsWith("+234") && phoneDigits.length === 13 ? rawPhone :
+    phoneDigits.length === 11 && phoneDigits.startsWith("0") ? "+234" + phoneDigits.slice(1) :
+    phoneDigits.length === 10 && /^[789]/.test(phoneDigits) ? "+234" + phoneDigits :
+    phoneDigits.length === 13 && phoneDigits.startsWith("234") ? "+" + phoneDigits : "";
   const email = input?.email ? String(input.email).trim().toLowerCase() : undefined;
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) return response({ error: "PHONE_MUST_BE_E164" }, 400);
+  if (!/^\+234[789]\d{9}$/.test(phone)) return response({ error: "NIGERIAN_PHONE_INVALID", message: "Enter a valid Nigerian mobile number." }, 400);
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return response({ error: "EMAIL_INVALID" }, 400);
   if (input?.country_code !== "NG") return response({ error: "AGENT_ASSISTED_REGISTRATION_NIGERIA_ONLY" }, 403);
 
@@ -58,7 +63,7 @@ Deno.serve(async (req: Request) => {
     return response({ error: limited ? "AGENT_ACCOUNT_CREATION_RATE_LIMITED" : "FARMER_ACCOUNT_CREATION_NOT_ALLOWED", message: limited ? "This Agent has reached the account creation limit. Try again later." : "An account creation attempt for this phone number was already made recently, or the request is not authorised." }, limited ? 429 : 409);
   }
 
-  // Create a passwordless farmer account. The farmer controls access by completing phone OTP sign-in.
+  // No password is set or disclosed to the Agent. The farmer takes control via phone OTP.
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     phone,
     ...(email ? { email } : {}),
@@ -67,7 +72,6 @@ Deno.serve(async (req: Request) => {
     user_metadata: { onboarding_country: "NG", onboarding_channel: "agent_assisted" },
   });
   if (createError || !created.user) {
-    // Do not reveal whether a phone or email is already registered.
     return response({ error: "FARMER_ACCOUNT_CREATE_FAILED", message: "The farmer account could not be created. Ask the farmer to sign in if they already have a GAIA account." }, 409);
   }
 
