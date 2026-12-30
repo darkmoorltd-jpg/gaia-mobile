@@ -51,7 +51,7 @@ export default function AgentRegister() {
   })(); return()=>{live=false;}; },[agent?.id]);
 
   const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
-  const age=()=>{const value=String(payload.date_of_birth||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const d=new Date(value+'T00:00:00');if(Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==value)return null;const now=new Date();let a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a;};
+  const age=()=>{const value=String(payload.date_of_birth||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime())||d.getFullYear()!==Number(value.slice(0,4))||d.getMonth()+1!==Number(value.slice(5,7))||d.getDate()!==Number(value.slice(8,10)))return null;const now=new Date();let a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a;};
 
   const createFarmerAccount=async()=>{
     const phone=String(payload.phone||'').trim();
@@ -132,6 +132,19 @@ export default function AgentRegister() {
     finally{setBusy(false);}
   };
 
+  const refreshDocumentStatus=async()=>{
+    if(!caseId)return;
+    setBusy(true);
+    try{
+      const {data,error}=await supabase.rpc('identity_agent_registration_resume',{p_case_id:caseId});
+      if(error)throw error;
+      setDocs(data?.documents||{});
+      setPayload(data?.payload||{});
+      setNotice('Latest application and document scan statuses loaded.');
+    }catch(e:any){Alert.alert('Refresh failed',e.message||'Could not refresh status.');}
+    finally{setBusy(false);}
+  };
+
   const createDraft=async()=>{
     if(!farmerAuthorized)return Alert.alert('Farmer authorisation required','Confirm that the farmer has requested this assisted registration.');
     setBusy(true);
@@ -173,7 +186,7 @@ export default function AgentRegister() {
         {farmerId?<View style={styles.notice}><Text style={styles.noticeTitle}>FARMER ACCOUNT CREATED</Text><Text style={styles.copy}>Account ID: {farmerId.slice(0,8)}… · OTP sent · Case: {caseId?.slice(0,8)}…</Text><Text style={styles.copy}>The case is owned by the farmer. The Agent is recorded as the assisting actor and cannot make the final decision.</Text></View>:null}
         <Pressable disabled={busy||!!caseId} onPress={createDraft} style={[styles.secondary,(busy||!!caseId)&&{opacity:0.45}]}>{busy?<ActivityIndicator color={palette.neon}/>:<Text style={styles.buttonText}>CREATE FARMER ACCOUNT & DRAFT</Text>}</Pressable>
         <Pressable disabled={busy||!caseId} onPress={async()=>{setBusy(true);try{await saveDraft();Alert.alert('Draft saved','Personal fields and encrypted identity credentials saved.');}catch(e:any){Alert.alert('Save failed',e.message);}finally{setBusy(false);}}} style={[styles.secondary,(!caseId||busy)&&{opacity:0.45}]}><Text style={styles.buttonText}>SAVE DRAFT & ENCRYPTED IDENTIFIERS</Text></Pressable>
-        <Pressable disabled={busy||!caseId} onPress={submit} style={[styles.primary,(!caseId||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>SUBMIT PHASE 1 FOR ADMIN REVIEW</Text>}</Pressable>
+        <Pressable disabled={busy||!caseId} onPress={refreshDocumentStatus} style={[styles.secondary,(!caseId||busy)&&{opacity:0.45}]}><Text style={styles.buttonText}>REFRESH APPLICATION & SCAN STATUS</Text></Pressable>\n        <Pressable disabled={busy||!caseId} onPress={submit} style={[styles.primary,(!caseId||busy)&&{opacity:0.45}]}>{busy?<ActivityIndicator color="#001b10"/>:<Text style={styles.primaryText}>SUBMIT PHASE 1 FOR ADMIN REVIEW</Text>}</Pressable>
       </>:null}
       {notice?<Text style={styles.copy}>{notice}</Text>:null}
     </ScrollView>
