@@ -81,7 +81,8 @@
         "required": true,
         "validation": {
           "min_length": 7,
-          "max_length": 20
+          "max_length": 20,
+          "pattern": "^\\\\+234[789][0-9]{9}$"
         }
       },
       {
