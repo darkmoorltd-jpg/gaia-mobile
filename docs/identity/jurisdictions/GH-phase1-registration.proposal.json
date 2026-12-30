@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "jurisdiction": {
+    "country_code": "GH",
+    "country_name": "Ghana",
+    "jurisdiction_class": "sovereign_state"
+  },
+  "proposal_status": "draft_not_submitted",
+  "activation_eligible": false,
+  "provider_integration_status": "deferred",
+  "privacy_regime": "Ghana Data Protection Act 2012 (Act 843); jurisdiction-specific review required",
+  "policy_intent": {
+    "identity_evidence": {
+      "requirement": "not_prescribed_pending_legal_review",
+      "verification_status": "unverified_until_authorised_provider_or_admin_review",
+      "storage": "private_encrypted_storage"
+    },
+    "selfie": {
+      "requirement": "optional_pending_legal_and_privacy_approval",
+      "purpose": "optional_manual_visual_context_only",
+      "biometric_processing": false,
+      "face_recognition": false,
+      "liveness_detection": false,
+      "storage": "private_encrypted_storage_with_restricted_access"
+    }
+  },
+  "registration_form": {
+    "fields": [
+      {
+        "key": "applicant_type",
+        "label": "Applicant type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "individual_farmer"
+        ],
+        "validation": {}
+      },
+      {
+        "key": "first_name",
+        "label": "First name",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "min_length": 1,
+          "max_length": 80
+        }
+      },
+      {
+        "key": "middle_name",
+        "label": "Middle name (optional)",
+        "type": "text",
+        "required": false,
+        "validation": {
+          "max_length": 80
+        }
+      },
+      {
+        "key": "last_name",
+        "label": "Last name",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "min_length": 1,
+          "max_length": 80
+        }
+      },
+      {
+        "key": "date_of_birth",
+        "label": "Date of birth",
+        "type": "date",
+        "required": true,
+        "validation": {}
+      },
+      {
+        "key": "phone",
+        "label": "Mobile phone number",
+        "type": "phone",
+        "required": true,
+        "validation": {
+          "min_length": 7,
+          "max_length": 20,
+          "pattern": "^\\\\+233[235][0-9]{8}$"
+        }
+      },
+      {
+        "key": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "validation": {
+          "max_length": 254
+        }
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "max_length": 100
+        }
+      },
+      {
+        "key": "district",
+        "label": "District / municipal / metropolitan area",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "max_length": 120
+        }
+      },
+      {
+        "key": "town_community",
+        "label": "Town / community",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "max_length": 120
+        }
+      },
+      {
+        "key": "digital_address",
+        "label": "GhanaPost GPS digital address (optional)",
+        "type": "text",
+        "required": false,
+        "validation": {
+          "max_length": 20
+        }
+      },
+      {
+        "key": "address",
+        "label": "Residential address",
+        "type": "textarea",
+        "required": true,
+        "validation": {
+          "max_length": 300
+        }
+      },
+      {
+        "key": "privacy_notice_version",
+        "label": "Privacy notice version acknowledged",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "min_length": 1,
+          "max_length": 32
+        }
+      }
+    ],
+    "required_documents": [
+      {
+        "type": "SELFIE_PHOTOGRAPH",
+        "label": "Selfie photograph (optional; pending legal/privacy approval)",
+        "required": false,
+        "description": "A recent, clear face photograph for optional manual visual context only. Do not upload another person's image. GAIA will not perform facial recognition, face matching, biometric template generation or liveness detection under this proposal."
+      },
+      {
+        "type": "SUPPORTING_GOVERNMENT_DOCUMENT",
+        "label": "Supporting identity document (optional; subject to approved policy)",
+        "required": false,
+        "description": "Optional government-issued identity evidence only where necessary and lawfully approved. Upload only the minimum relevant page; redact unrelated information where appropriate."
+      }
+    ]
+  },
+  "identity_types": [],
+  "document_types": [
+    "SELFIE_PHOTOGRAPH",
+    "SUPPORTING_GOVERNMENT_DOCUMENT"
+  ],
+  "verification_methods": [
+    "manual_review",
+    "authorised_provider_verification_when_integrated"
+  ],
+  "manual_review_allowed": true,
+  "data_residency_required": false,
+  "policy_requirements": [],
+  "security_and_release_gates": [
+    "This is a draft engineering proposal, not a legal determination or statement of mandatory national identity requirements.",
+    "Do not require a national identity number or identity document until a documented purpose, lawful basis, necessity and proportionality assessment is approved for this jurisdiction.",
+    "Do not label identity evidence verified until an authorised verification channel returns a positive result or an authorised Admin records a permitted manual-review decision.",
+    "Selfie photograph upload is included as optional supporting evidence only pending legal/privacy approval; it must not block registration while optional.",
+    "Do not perform facial recognition, biometric template generation, face matching or liveness detection under this proposal.",
+    "Restrict selfie access to specifically authorised reviewers; encrypt in transit and at rest; exclude images from logs, analytics, model training and general profile APIs.",
+    "Define purpose limitation, retention/deletion schedule, access logging, applicant access/correction rights, breach handling and processor terms before activation.",
+    "Use private object storage, file type and size validation, malware scanning, checksum verification and owner-scoped access.",
+    "Only an authorised Admin may make final Phase 1 approval; reviewers may recommend but cannot approve.",
+    "Do not activate until jurisdiction-specific legal/privacy review, configuration review and authorised Admin activation are complete."
+  ],
+  "notes": [
+    "Proposed Ghana Phase 1 personal and residence fields; phone country code is +233.",
+    "Do not require Ghana Card / national identity number by default. Any future collection requires a separate necessity and lawful-basis assessment.",
+    "Email is proposed as required for account recovery and contact; this must be validated with user research and approved policy before activation."
+  ]
+}
