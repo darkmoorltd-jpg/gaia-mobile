@@ -209,3 +209,22 @@ Priority 1 desk audit artifact: `knowledge/diseaseid/research/nigeria-rice-prior
 Priority 1A update: accessible full-text evidence extraction completed for Onasanya et al. (2009) BLB pathotyping, with Nigeria-origin isolates explicitly reported but exact Nigerian isolate count unavailable because Table 1 is image-embedded. The 2012 ABU RYMV dissertation repository record was audited; detailed molecular methods and accessions still require PDF extraction. Dada & Fawole blast article record was audited, but full-text sequence accessions remain unavailable. A 2013 Xoo molecular typing study has been added as a distinct source. A separate 2013 ISRN Molecular Biology Xoo article marked retracted by PubMed is recorded as excluded. Rice inventory version 0.3.0 now records these controls.
 
 Priority 1B correction: full publisher HTML for Sere et al. (2005) confirms its BLB survey sampled Niger, Burkina Faso and Mali only (98 leaf samples; 60 isolates), with four Mali isolates used for pathogenicity tests. It is not Nigerian BLB occurrence evidence and has been removed from Nigerian disease source references. Onasanya et al. (2008) reports 30 West African Xoo isolates and isozyme groupings, but the accessible record does not establish Nigerian isolate provenance. PDF retrieval for Alkali 2012 and original Dada/Fawole and Maji/Imolehin papers remains incomplete.
+
+
+## Rice disease coverage expansion — 30 December 2026
+
+The Nigeria-focused rice evidence inventory has been expanded to version 0.5.0 at `knowledge/diseaseid/research/nigeria-rice-disease-evidence-inventory-phase1-v0.1.json`. It now contains 25 candidate entries and 31 source records. The expansion includes additional fungal diseases, bacterial surveillance differentials, nematode-associated syndromes and seedborne/grain-associated conditions.
+
+The new evidence audit is `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. New Nigeria-specific research leads include Ahonsi's 1995 Edo false-smut thesis, a 2024 Jigawa sheath-blight isolate study, a 2023 multi-country molecular sheath-rot study that includes Nigerian material, Babatola's historical rice-nematode work, and a southeastern Nigeria fungal/seed-health dissertation.
+
+### Coverage classes
+
+- **Nigerian field/isolate evidence:** blast, RYMV, brown spot, false smut, sheath blight, sheath rot-associated fungi, and selected bacterial disease research.
+- **Historical Nigerian nematode-associated conditions:** white tip, *Hirschmanniella* root nematodes, *Meloidogyne incognita*, *Pratylenchus brachyurus* and localized *Heterodera sacchari* association.
+- **Historical/seed-health evidence requiring taxonomy and causal review:** stackburn, leaf-smut and kernel-smut records.
+- **Surveillance-only, not established Nigerian occurrence:** ufra, bacterial grain rot, bacterial sheath brown rot and the grouped non-RYMV rice virus watchlist.
+- **Syndrome rather than single-agent diagnosis:** grain discoloration complex.
+
+### Scope and release boundary
+
+This is an expanded evidence-led catalogue, not a claim that every rice disease in Nigeria has been found or that national prevalence is known. Quarantine listings are not field establishment evidence; multi-country isolate totals are not Nigeria-specific totals; seed isolation is not proof of pathogenicity. Nematode-associated diseases are maintained as a separate class. All entries remain research candidates. Primary-source extraction, taxonomy reconciliation, independent expert review, field validation, schema validation and runtime integration remain outstanding.
