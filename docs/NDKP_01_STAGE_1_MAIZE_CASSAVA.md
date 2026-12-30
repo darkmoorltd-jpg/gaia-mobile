@@ -170,3 +170,20 @@ Each card requires an independent reviewer, recorded conflicts of interest, date
 
 **Current state:** 20 draft cards; none expert-approved, field-validated or production-ready.
 
+## Priority 8 — Independent expert validation and field evidence programme
+
+**Artifacts:**
+- `knowledge/diseaseid/research/nigeria-cassava-priority-8-independent-validation-programme-v0.1.json`
+- `knowledge/diseaseid/research/nigeria-cassava-priority-8-field-validation-protocol-v0.1.md`
+
+**Version:** 0.1.0  
+**Status:** Programme design draft only. No experts recruited, institutions confirmed, sites approved, field cases collected or samples tested.
+
+Priority 8 establishes independent review of all 20 Priority 7 cards, with two discipline-appropriate reviewers per card and independent adjudication for disagreement or high-consequence claims. The panel competency map covers plant pathology, virology/molecular diagnostics, phytobacteriology, mycology/taxonomy, nematology, cassava agronomy, soil science/plant nutrition, biostatistics and research/data governance.
+
+The field design is prospective, multi-site and season-aware, with affected cases, healthy comparators and lookalike differentials. Site selection must follow partner confirmation and permissions; purposive sentinel sites must not be represented as nationally representative. Sample size must be calculated by a statistician from pre-specified endpoints and clustering, not guessed. Blinded reference assessment, validated organism-specific tests, soil/tissue methods, chain of custody, farmer consent, separate optional AI-training consent, privacy controls and applicable ethics/biosafety permissions are mandatory.
+
+CBSD remains a watchlist; cassava Congo sequivirus remains a single-study serology report; CBB and `X. cassavae` require validated differentiation; root rot remains a complex; and genus-level nematode evidence does not justify species-level diagnosis. Abiotic diagnoses require independent measurements and field context.
+
+No performance thresholds are fabricated and no card is promoted by this programme design alone. Controlled field-pilot approval, field validation and production release are separate gates. The programme is not costed pending sample-size calculations, site selection, assay requirements and partner quotations.
+
