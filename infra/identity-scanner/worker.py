@@ -22,15 +22,31 @@ def claim():
     value=json.loads(raw or b"null")
     return value
 
+def validate_download(data, job):
+    if job["bucket"]!="identity-onboarding-documents": raise ValueError("UNEXPECTED_BUCKET")
+    path=job["path"]
+    if not path or ".." in path.split("/") or path.startswith("/"): raise ValueError("INVALID_STORAGE_PATH")
+    if len(data)>MAX_BYTES or len(data)!=int(job["byte_size"]): raise ValueError("FILE_SIZE_MISMATCH")
+    digest=hashlib.sha256(data).hexdigest()
+    if not hmac.compare_digest(digest,job["sha256"]): raise ValueError("SHA256_MISMATCH")
+    return digest
+
+def classify_clamav_result(returncode):
+    if returncode==0: return "clean"
+    if returncode==1: return "infected"
+    return "error"
+
+def callback_signature(body):
+    raw=json.dumps(body,separators=(",",":"))
+    return raw,hmac.new(CALLBACK_SECRET,raw.encode(),hashlib.sha256).hexdigest()
+
 def download(job, target):
     if job["bucket"]!="identity-onboarding-documents": raise ValueError("UNEXPECTED_BUCKET")
     path=job["path"]
     if not path or ".." in path.split("/") or path.startswith("/"): raise ValueError("INVALID_STORAGE_PATH")
     url=SUPABASE_URL+"/storage/v1/object/"+job["bucket"]+"/"+urllib.parse.quote(path,safe="/")
     data=request(url)
-    if len(data)>MAX_BYTES or len(data)!=int(job["byte_size"]): raise ValueError("FILE_SIZE_MISMATCH")
-    digest=hashlib.sha256(data).hexdigest()
-    if not hmac.compare_digest(digest,job["sha256"]): raise ValueError("SHA256_MISMATCH")
+    validate_download(data,job)
     with open(target,"wb") as f: f.write(data)
 
 def versions():
@@ -42,8 +58,7 @@ def versions():
 
 def callback(job,outcome,engine,signature,error=None):
     body={"document_id":job["document_id"],"outcome":outcome,"engine":engine,"signature_version":signature,"error_code":error}
-    raw=json.dumps(body,separators=(",",":"))
-    digest=hmac.new(CALLBACK_SECRET,raw.encode(),hashlib.sha256).hexdigest()
+    raw,digest=callback_signature(body)
     request(CALLBACK_URL,"POST",body,{"x-gaia-scan-signature":digest})
 
 def scan(job):
@@ -52,9 +67,10 @@ def scan(job):
         with tempfile.NamedTemporaryFile(prefix="gaia-id-",delete=True) as f:
             download(job,f.name)
             result=subprocess.run(["clamdscan","--no-summary",f.name],capture_output=True,text=True,timeout=90)
-            if result.returncode==0: callback(job,"clean",engine,signature); return
-            if result.returncode==1: callback(job,"infected",engine,signature,"MALWARE_DETECTED"); return
-            callback(job,"error",engine,signature,"CLAMAV_SCAN_ERROR")
+            outcome=classify_clamav_result(result.returncode)
+            if outcome=="clean": callback(job,outcome,engine,signature); return
+            if outcome=="infected": callback(job,outcome,engine,signature,"MALWARE_DETECTED"); return
+            callback(job,outcome,engine,signature,"CLAMAV_SCAN_ERROR")
     except subprocess.TimeoutExpired:
         callback(job,"timeout",engine,signature,"SCAN_TIMEOUT")
     except Exception as exc:
