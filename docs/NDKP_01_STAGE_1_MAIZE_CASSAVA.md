@@ -289,3 +289,15 @@ Rice inventory updated to v0.9.0 with 46 source records and 25 candidates.
 **Xoo:** The full Onasanya et al. (2013) IJGMB paper (DOI 10.5897/IJGMB2013.0070) confirms it reuses the 2009 50-isolate panel. It identifies XNG-12/13 as WITA9, XNG-14/15 as WITA4 and XNG-16 as WITA8; RAPD analysis reports country-level Mta1 and Mtb molecular types in Nigeria. This valid article is distinct from a separate 2013 ISRN Molecular Biology article with a retraction notice; only the latter is excluded.
 
 Detailed methods, crosswalks, isolate identifiers and limitations are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Rice Priority 1 remains open; no current national prevalence, culture custody, viability or diagnostic validation is established.
+
+
+## Rice Priority 1H — isolate custody and sequence-provenance audit (30 December 2026)
+
+Rice inventory advanced to v1.0.0 with 25 disease candidates and 49 source records.
+
+- **RYMV:** Alkali's 2012 ABU thesis remains abstract-level evidence; full molecular methods, isolate tables and accession numbers were not retrieved. Onwughalu et al. (2020) adds six named 2016 Nigerian isolates from Nasarawa, Niger, Benue and Kogi States, with screenhouse pathogenicity and ELISA serogroup results. These serological S1/S2 labels are not automatically equivalent to Alkali's molecular S1/S2 labels; no new sequence accessions were identified.
+- **Rice blast:** Mutiga et al. (2023) reports one Nigerian-origin isolate in an eight-isolate African panel stored in the ILRI Biosciences Facility biobank at -20°C on dry filter papers. The accessible article text does not identify the isolate code. Do not assume it is NG0104, NG0110, NG0135, NG0153 or a Lee dissertation isolate. Current custody and viability have not been confirmed.
+- **Xoo:** Quibod et al. (2026) documents the IRD CIX collection, 333 African Xoo strains from nine countries, 87 analysed genomes, and ENA project PRJEB100987. The country/isolate-level supplementary datasets were not inspected; Nigeria membership and any crosswalk to historical WARDA XNG-12–XNG-16 remain unverified. IRD CIX is not the historical WARDA collection.
+- No samples, cultures or DNA were received or tested; no custodian or institution has confirmed holdings; no material-transfer approval or formal request has been obtained.
+
+Detailed source audit and retrieval requirements are in `knowledge/diseaseid/research/nigeria-rice-disease-coverage-expansion-audit-v0.1.md`. Rice Priority 1 remains open.
