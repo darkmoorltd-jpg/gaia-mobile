@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "disease_id": "maize_northern_leaf_blight",
+  "canonical_name": {
+    "common_name": "Northern leaf blight of maize",
+    "scientific_name": "Exserohilum turcicum",
+    "scientific_name_status": "provisional",
+    "synonyms": [
+      "Northern corn leaf blight",
+      "Turcicum leaf blight",
+      "Setosphaeria turcica (sexual morph name in taxonomic literature)",
+      "Helminthosporium turcicum (historical name)"
+    ]
+  },
+  "taxonomy": {
+    "pathogen_group": "fungal",
+    "pathogen_name": "Exserohilum turcicum; Setosphaeria turcica is used for the sexual morph/taxonomic synonym in literature; historically Helminthosporium turcicum. Race and isolate identity require specialist testing.",
+    "pathogen_name_status": "provisional"
+  },
+  "hosts": [
+    {
+      "crop_common_name": "Maize",
+      "crop_scientific_name": "Zea mays L.",
+      "host_status": "confirmed_host",
+      "variety_notes": "Resistance varies by genotype and pathogen population; do not claim a named Nigerian hybrid is resistant without local multi-isolate evidence."
+    },
+    {
+      "crop_common_name": "Sorghum",
+      "crop_scientific_name": "Sorghum bicolor (L.) Moench",
+      "host_status": "reported_host",
+      "variety_notes": "Reported host in pathogen literature; local epidemiological reservoir importance is not established here."
+    }
+  ],
+  "affected_organs": [
+    "leaf_blade",
+    "leaf_sheath",
+    "ear_husk"
+  ],
+  "growth_stages": [
+    "vegetative growth",
+    "pre-tasselling",
+    "tasselling",
+    "silking",
+    "grain filling"
+  ],
+  "symptoms": [
+    {
+      "symptom_id": "early_elliptical_lesions",
+      "description": "Early lesions may be small, elongated or elliptical grey-green to tan areas, sometimes appearing water-soaked and running parallel to leaf veins. Early appearance is variable and not independently diagnostic.",
+      "organ": "leaf_blade",
+      "specificity": "supportive",
+      "source_ids": [
+        "udel_nclb_2025",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "symptom_id": "cigar_shaped_lesions",
+      "description": "Mature lesions characteristically expand into long elliptical or cigar-shaped tan, grey-green or grey-brown areas, often several centimetres long. Shape and size vary with host genotype, isolate and environment; this is highly suggestive, not definitive.",
+      "organ": "leaf_blade",
+      "specificity": "highly_suggestive",
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226",
+        "arkansas_nclb"
+      ]
+    },
+    {
+      "symptom_id": "lower_canopy_progression",
+      "description": "Symptoms often begin on lower leaves and progress upward in favourable conditions. Airborne inoculum can also produce lesions higher in the canopy; lower-leaf onset is not mandatory.",
+      "organ": "leaf_blade",
+      "specificity": "supportive",
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226"
+      ]
+    },
+    {
+      "symptom_id": "dark_fungal_sporulation",
+      "description": "In humid conditions lesions may develop dark olive, brown or blackish fungal sporulation, sometimes visible as dusty or velvety growth or dark specks with a hand lens. Sporulation may be absent in dry weather or on older lesions.",
+      "organ": "leaf_blade",
+      "specificity": "supportive",
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "symptom_id": "lesion_coalescence_blight",
+      "description": "Lesions may coalesce, causing extensive necrosis, premature drying and death of leaf tissue. Severe disease reduces green leaf area, particularly when upper canopy and ear leaves are affected before or around flowering.",
+      "organ": "leaf_blade",
+      "specificity": "non_specific",
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226"
+      ]
+    },
+    {
+      "symptom_id": "sheath_husk_lesions",
+      "description": "Lesions may also occur on leaf sheaths and ear husks in susceptible material. These are additional observations, not required symptoms.",
+      "organ": "leaf_sheath_and_ear_husk",
+      "specificity": "supportive",
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226"
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "condition": "Gray leaf spot (Cercospora species)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Often narrower, more rectangular or vein-bounded lesions; NLB lesions are usually broader, elliptical or cigar-shaped.",
+        "Morphology overlaps and mixed infections may occur."
+      ],
+      "tests": [
+        "Microscopy, fungal isolation or molecular testing where consequential."
+      ],
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226"
+      ]
+    },
+    {
+      "condition": "Southern leaf blight (Bipolaris maydis; older name Cochliobolus heterostrophus)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Often smaller, narrower and more numerous lesions, sometimes with tan centres and reddish-brown margins; NLB lesions are generally larger and more cigar-shaped.",
+        "Race, cultivar and environment affect morphology."
+      ],
+      "tests": [
+        "Microscopy of conidia and validated fungal identification."
+      ],
+      "source_ids": [
+        "lucid_nclb_226",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "condition": "Maize rust (Puccinia sorghi or P. polysora)",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Rust produces raised, rupturing powdery pustules; NLB usually produces flat elongated necrotic lesions, sometimes with dark sporulation.",
+        "Inspect whether the epidermis is ruptured and pustules are raised."
+      ],
+      "tests": [
+        "Microscopy of rust pustule spores; fungal isolation or molecular diagnostics for NLB."
+      ],
+      "source_ids": [
+        "lucid_nclb_226"
+      ]
+    },
+    {
+      "condition": "Maize eyespot and other fungal leaf spots",
+      "condition_type": "other_disease",
+      "distinguishing_evidence": [
+        "Eyespot typically has smaller discrete lesions with pale centres and darker margins rather than long cigar-shaped lesions.",
+        "Other leaf spots may overlap; assess lesion geometry and sporulation."
+      ],
+      "tests": [
+        "Microscopy, isolation or molecular identification."
+      ],
+      "source_ids": [
+        "lucid_nclb_226",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "condition": "Nutrient deficiency or toxicity",
+      "condition_type": "nutrient_disorder",
+      "distinguishing_evidence": [
+        "Often patterned chlorosis, marginal scorch or interveinal symptoms rather than expanding cigar-shaped lesions with fungal sporulation.",
+        "May coexist with NLB."
+      ],
+      "tests": [
+        "Soil and plant tissue testing against locally appropriate maize reference ranges."
+      ],
+      "source_ids": [
+        "infonet_nclb"
+      ]
+    },
+    {
+      "condition": "Drought, waterlogging or environmental stress",
+      "condition_type": "water_stress",
+      "distinguishing_evidence": [
+        "May cause rolling, generalized scorch, tip drying or senescence following soil moisture patterns.",
+        "Does not itself explain characteristic expanding cigar-shaped lesions with fungal growth."
+      ],
+      "tests": [
+        "Inspect soil moisture, drainage and weather; diagnose suspected pathogen separately."
+      ],
+      "source_ids": [
+        "infonet_nclb"
+      ]
+    },
+    {
+      "condition": "Herbicide injury or phytotoxicity",
+      "condition_type": "chemical_injury",
+      "distinguishing_evidence": [
+        "May produce chlorosis, flecking, twisting or necrosis aligned with spray swaths, drift or application timing.",
+        "Does not itself produce characteristic NLB lesions and fungal sporulation."
+      ],
+      "tests": [
+        "Review product, dose, tank mix, application timing, weather and symptom distribution."
+      ],
+      "source_ids": [
+        "infonet_nclb"
+      ]
+    },
+    {
+      "condition": "Physical injury or insect feeding",
+      "condition_type": "physical_damage",
+      "distinguishing_evidence": [
+        "Tears, scraping, holes or localized mechanical damage differ from expanding cigar-shaped lesions with fungal growth.",
+        "Injury and secondary infection can coexist."
+      ],
+      "tests": [
+        "Inspect both leaf surfaces, lesion margins and field evidence of insects or mechanical operations."
+      ],
+      "source_ids": [
+        "infonet_nclb"
+      ]
+    }
+  ],
+  "epidemiology": {
+    "pathogen_biology": "Exserohilum turcicum is a filamentous fungal pathogen causing northern leaf blight. Taxonomic literature also uses Setosphaeria turcica for the sexual morph and Helminthosporium turcicum historically. Conidia form on lesions and infected residues. Nigerian isolate populations show morphological and effector-profile variation; race or virulence genotype cannot be inferred from photographs.",
+    "transmission": [
+      "Survives between crops in infected maize residues and may persist on volunteer maize and reported grass hosts, depending on local conditions.",
+      "Conidia disperse by wind and rain splash; overhead irrigation splash may contribute.",
+      "Lesions produce secondary conidia, enabling repeated infection cycles under humid conditions.",
+      "Sorghum and some grasses are reported hosts; reservoir importance of individual local grass species requires evidence."
+    ],
+    "environmental_conditions": "Favoured by moderate temperatures, high humidity, frequent rainfall, heavy dew and prolonged leaf wetness. Overseas extension sources report several hours of leaf wetness for infection, but no Nigeria-validated temperature, humidity or wetness threshold is included.",
+    "nigeria_evidence": "Nigeria-specific research sampled symptomatic maize in Ikenne, Ile-Ife and Zaria during 2018/2019 and 2019/2020; 217 E. turcicum isolates were recovered and morphological/effector variation was reported. A tropical maize resistance study also used Nigerian isolates from Ikenne and Ibadan. This supports research-confirmed Nigerian occurrence in sampled places and periods, not current nationwide prevalence or present-day state distribution.",
+    "risk_factors": [
+      "Susceptible genotype and pathogen population compatibility",
+      "Frequent rainfall, dew, high humidity and prolonged leaf wetness",
+      "Infected maize residue and volunteer maize",
+      "Continuous or overlapping maize production maintaining green hosts",
+      "Early infection and progression into upper leaves near flowering"
+    ],
+    "unknowns": [
+      "Current state-by-state prevalence beyond published sampling locations",
+      "Current population/race structure since 2018–2020 collections",
+      "Current resistance of named Nigerian commercial hybrids to contemporary isolates",
+      "Nigeria-validated severity scale, yield-loss model and action threshold",
+      "Locally validated weather-based forecasting thresholds"
+    ],
+    "uncertainty": [
+      "Cigar-shaped lesions are strongly suggestive but overlap with other foliar blights.",
+      "Sporulation depends on humidity, lesion age and image quality; absence does not exclude NLB.",
+      "Published Nigerian collections are historical sampling windows, not real-time surveillance.",
+      "Selected images cannot establish field incidence or yield loss."
+    ]
+  },
+  "diagnostic_confirmation": {
+    "visual_diagnosis_limitations": [
+      "Images can support an NLB candidate but cannot establish E. turcicum identity, race or isolate genotype.",
+      "Gray leaf spot, southern leaf blight and other foliar diseases may overlap; mixed infections are possible.",
+      "Sporulation may be absent in dry conditions and phone images may not resolve conidia.",
+      "Do not infer farm incidence, severity, yield loss or prevalence from selected images."
+    ],
+    "field_methods": [
+      "Capture whole plant and canopy position plus close-ups of several lesions with a scale; photograph both leaf surfaces in neutral light.",
+      "Record lesion length, width, shape, colour, margins, orientation to veins, coalescence and visible sporulation.",
+      "Inspect lower, middle and upper canopy, including ear leaf, sheaths and husks.",
+      "Record crop stage, cultivar/hybrid and seed lot if known, planting date, location with consent, rainfall/dew, residue history, rotation and nearby maize/sorghum crops.",
+      "Sample multiple symptomatic plants under a documented field sampling design; retain a denominator and unaffected comparators where requested.",
+      "Collect lesion margins and sporulating tissue according to receiving-laboratory instructions for packaging, preservation, labelling and chain of custody."
+    ],
+    "laboratory_methods": [
+      "Microscopic examination of conidia using validated keys; interpret morphology with culture and molecular evidence where needed.",
+      "Isolation on suitable fungal media followed by morphological and molecular identification; colony appearance alone is not definitive.",
+      "PCR using validated E. turcicum-specific markers and controls; verify assay specificity and cross-reactivity before operational use.",
+      "Sequence informative loci or use validated multilocus/genomic methods for isolate identification and population research.",
+      "For resistance or virulence claims, use controlled differential-host or validated pathogenicity assays; do not infer race or effector profile from images."
+    ]
+  },
+  "severity_methods": [],
+  "management": [
+    {
+      "category": "resistant_variety",
+      "recommendation": "Prioritise hybrids with documented NLB resistance evaluated against relevant Nigerian or West African E. turcicum populations. Nigerian isolate diversity is documented; do not assume resistance to one isolate or a generic catalogue rating guarantees performance across zones. Verify named-variety trial evidence.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "primary_research",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "nclb_nigeria_2023",
+        "nclb_nigeria_2021_resistance",
+        "udel_nclb_2025"
+      ]
+    },
+    {
+      "category": "monitoring",
+      "recommendation": "Scout from vegetative growth onward after humid or wet periods. Inspect lower leaves first but continue into middle and upper canopy; record lesion dimensions, canopy position and crop stage. Escalate uncertain or high-consequence cases for laboratory confirmation.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "udel_nclb_2025",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Where agronomically feasible, rotate out of maize and manage infected maize residues to reduce local carry-over inoculum. Rotation duration and residue management should follow local agronomic and soil-conservation guidance; do not issue blanket burning instructions.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226",
+        "infonet_nclb"
+      ]
+    },
+    {
+      "category": "cultural",
+      "recommendation": "Manage volunteer maize and assess reported grass hosts within an integrated plan. Do not prescribe indiscriminate removal of all grasses or sorghum; host status and reservoir importance vary and need local evidence.",
+      "recommendation_status": "source_checked",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "lucid_nclb_226",
+        "udel_nclb_2025"
+      ]
+    },
+    {
+      "category": "prevention",
+      "recommendation": "Use locally adapted planting windows and avoid unnecessary overlap of susceptible maize crops where local extension guidance supports coordinated planting. Do not claim seed treatment prevents NLB; principal inoculum routes described are infected residues and airborne/rain-splashed conidia.",
+      "recommendation_status": "draft",
+      "evidence_grade": "authoritative_technical_guidance",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": [
+        "udel_nclb_2025",
+        "lucid_nclb_226"
+      ]
+    },
+    {
+      "category": "chemical",
+      "recommendation": null,
+      "recommendation_status": "not_yet_available",
+      "evidence_grade": "unverified",
+      "jurisdiction_scope": [
+        "NG"
+      ],
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nclb_nigeria_2023",
+      "title": "Variation in the morphology and effector profiles of Exserohilum turcicum isolates associated with the Northern Corn Leaf Blight of maize in Nigeria",
+      "publisher": "BMC Plant Biology",
+      "url": "https://bmcplantbiol.biomedcentral.com/articles/10.1186/s12870-023-04385-7",
+      "source_type": "primary_research",
+      "retrieved_on": "2026-12-30",
+      "licence": "CC BY 4.0",
+      "claim_scope": "Nigeria collections from Ikenne, Ile-Ife and Zaria in 2018/2019 and 2019/2020; 217 isolates recovered; population variation reported, not current national prevalence."
+    },
+    {
+      "source_id": "nclb_nigeria_2021_resistance",
+      "title": "Identification of Early and Extra-Early Maturing Tropical Maize Inbred Lines with Multiple Disease Resistance for Enhanced Maize Production and Productivity in Sub-Saharan Africa",
+      "publisher": "Plant Disease / APS",
+      "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-12-21-2788-RE",
+      "source_type": "primary_research",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Resistance research used Nigerian E. turcicum isolates from Ikenne and Ibadan; not proof of commercial hybrid resistance."
+    },
+    {
+      "source_id": "udel_nclb_2025",
+      "title": "Northern Corn Leaf Blight",
+      "publisher": "University of Delaware Cooperative Extension",
+      "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/northern-corn-leaf-blight/",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Cigar-shaped lesions, lower canopy onset, dark sporulation, residue survival, humid-weather disease cycle and management."
+    },
+    {
+      "source_id": "lucid_nclb_226",
+      "title": "Maize northern leaf blight (226)",
+      "publisher": "Pacific Pests, Pathogens & Weeds / Lucid",
+      "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/maize_northern_leaf_blight_226.htm",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Symptoms, host range, disease cycle, residue survival and differential features versus southern leaf blight."
+    },
+    {
+      "source_id": "infonet_nclb",
+      "title": "Northern leaf blight",
+      "publisher": "Infonet Biovision",
+      "url": "https://infonet-biovision.org/PlantHealth/MinorPests/northern-leaf-blight",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "African extension descriptions of early lesions, cigar-shaped mature lesions, dark sporulation and general IPM."
+    },
+    {
+      "source_id": "arkansas_nclb",
+      "title": "Corn Diseases",
+      "publisher": "University of Arkansas System Division of Agriculture",
+      "url": "https://www.uaex.uada.edu/farm-ranch/pest-management/plant-disease/corn.aspx",
+      "source_type": "authoritative_technical_guidance",
+      "retrieved_on": "2026-12-30",
+      "licence": null,
+      "claim_scope": "Lesion appearance, host range, residue survival and wind/rain spread; non-Nigerian extension context."
+    }
+  ],
+  "governance": {
+    "record_status": "draft",
+    "review_status": "source_checked",
+    "version": "1.0.0",
+    "author": "GAIA DiseaseID knowledge programme",
+    "reviewer": null,
+    "reviewed_at": null,
+    "known_limitations": [
+      "Research draft only; not expert-approved or an autonomous final diagnosis/treatment authority.",
+      "Taxonomic literature uses Exserohilum turcicum, Setosphaeria turcica and historical Helminthosporium turcicum; reconcile nomenclature with current fungal taxonomy before publication.",
+      "Nigerian occurrence is supported by collections from Ikenne, Ile-Ife and Zaria in 2018–2020 and Nigerian isolates used in resistance research; this does not establish current national prevalence.",
+      "Morphological and effector-profile variation among Nigerian isolates is reported; race/virulence cannot be inferred from images.",
+      "No Nigeria-validated severity scale, image calibration, yield-loss function or action threshold is included.",
+      "No expert-labelled Nigerian NLB image dataset with provenance, rights and independent labels has been assembled.",
+      "No named Nigerian commercial hybrid is endorsed as resistant; current multi-isolate local trial evidence is required.",
+      "No fungicide product, active ingredient, rate or spray schedule is recommended; future advice requires current Nigerian registration, label and local efficacy evidence.",
+      "Field incidence requires representative sampling and a documented denominator; it must not be inferred from selected photographs."
+    ]
+  }
+}
