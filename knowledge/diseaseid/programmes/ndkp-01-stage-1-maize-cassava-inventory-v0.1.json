@@ -410,34 +410,43 @@
       "disease_id": "maize_fusarium_ear_rot",
       "crop": "maize",
       "name": "Fusarium ear rot",
-      "pathogen": "Fusarium verticillioides and related Fusarium species",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific species-level occurrence requires source review",
+      "pathogen": "Fusarium verticillioides (older literature: F. moniliforme)",
+      "pathogen_status": "provisional_requires_lab_confirmation",
+      "nigeria_status": "documented in historical or bounded Nigerian research; current national prevalence is not established",
       "priority": "high",
       "diagnostic_focus": [
-        "white to pink fungal growth and kernel discoloration may occur",
-        "laboratory testing needed for species and mycotoxin assessment"
+        "recognize ear/kernel mould phenotype but do not diagnose toxin concentration from images",
+        "differentiate from other maize ear rots and post-harvest mould",
+        "pathogen identification and representative mycotoxin testing are separate confirmation steps"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "fusarium_nigeria_2007",
+        "fusarium_nigeria_2004",
+        "fusarium_uc_ipm",
+        "corn_earrots_pnw"
       ]
     },
     {
       "disease_id": "maize_aspergillus_ear_rot",
       "crop": "maize",
       "name": "Aspergillus ear rot",
-      "pathogen": "Aspergillus flavus and related Aspergillus species",
-      "pathogen_status": "provisional; specialist taxonomic review required",
-      "nigeria_status": "Nigeria-specific occurrence and aflatoxin risk require local surveillance evidence",
+      "pathogen": "Aspergillus flavus and other Aspergillus section Flavi taxa; species identity and aflatoxigenicity require laboratory confirmation",
+      "pathogen_status": "provisional_requires_lab_confirmation",
+      "nigeria_status": "documented in historical or bounded Nigerian research; current national prevalence is not established",
       "priority": "high",
       "diagnostic_focus": [
-        "yellow-green to olive mould may occur on kernels, often under heat or drought stress",
-        "visual mould does not quantify aflatoxin; representative grain sampling and validated toxin testing required"
+        "recognize ear/kernel mould phenotype but do not diagnose toxin concentration from images",
+        "differentiate from other maize ear rots and post-harvest mould",
+        "pathogen identification and representative mycotoxin testing are separate confirmation steps"
       ],
-      "record_status": "catalogue_only_research_required",
+      "record_status": "record_created_draft_source_checked",
       "source_ids": [
-        "apsnet_corn_diseases"
+        "aspergillus_nigeria_2004",
+        "aspergillus_nigeria_2017",
+        "aspergillus_soil_nigeria_2009",
+        "aspergillus_uky",
+        "corn_earrots_pnw_aspergillus"
       ]
     },
     {
@@ -835,6 +844,69 @@
       "publisher": "North Carolina State University Extension",
       "url": "https://corn.ces.ncsu.edu/news/dichotomous-key-for-identifying-corn-leaf-spot-disorders/",
       "claim_scope": "Comparative field clues for Curvularia leaf spot, eyespot, GLS, NLB, SCLB and rust; not a pathogen confirmation protocol."
+    },
+    {
+      "source_id": "fusarium_nigeria_2007",
+      "title": "Evaluation of Maize Inbred Lines for Resistance to Fusarium Ear Rot and Fumonisin Accumulation in Grain in Tropical Africa",
+      "publisher": "Plant Disease / APS",
+      "url": "https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-91-3-0279",
+      "claim_scope": "Nigerian field trials at Ikenne and Ibadan in 2003–2004; F. verticillioides-associated ear rot and fumonisin measurements; historical trial evidence only."
+    },
+    {
+      "source_id": "fusarium_nigeria_2004",
+      "title": "Occurrence of aflatoxins and fumonisins in preharvest maize from south-western Nigeria",
+      "publisher": "Food Additives and Contaminants / PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15195472/",
+      "claim_scope": "South-western Nigerian preharvest maize survey reporting F. verticillioides and fumonisins; not current national prevalence."
+    },
+    {
+      "source_id": "fusarium_uc_ipm",
+      "title": "Fusarium Ear Rot",
+      "publisher": "UC Statewide IPM Program",
+      "url": "https://ipm.ucanr.edu/agriculture/corn/fusarium-ear-rot/",
+      "claim_scope": "Symptoms, kernel injury associations and management; non-Nigerian extension context."
+    },
+    {
+      "source_id": "corn_earrots_pnw",
+      "title": "Corn (Zea mays)-Ear Rots",
+      "publisher": "Pacific Northwest Plant Disease Management Handbook",
+      "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+      "claim_scope": "Comparative ear rot symptoms and cultural management; non-Nigerian context."
+    },
+    {
+      "source_id": "aspergillus_nigeria_2004",
+      "title": "Occurrence of aflatoxins and fumonisins in preharvest maize from south-western Nigeria",
+      "publisher": "Food Additives and Contaminants / PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15195472/",
+      "claim_scope": "South-western Nigerian preharvest maize survey reporting A. flavus and aflatoxins; historical sampled population, not current prevalence."
+    },
+    {
+      "source_id": "aspergillus_nigeria_2017",
+      "title": "Mycotoxin patterns in ear rot infected maize: A comprehensive case study in Nigeria",
+      "publisher": "Food Control / ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0956713516305783",
+      "claim_scope": "Mycotoxin analysis of 78 ear-rot-infected maize samples from nine northern Nigerian states; selected infected samples, not representative national prevalence."
+    },
+    {
+      "source_id": "aspergillus_soil_nigeria_2009",
+      "title": "Distribution of Aspergillus section Flavi in soils of maize fields in three agroecological zones of Nigeria",
+      "publisher": "Soil Biology and Biochemistry / ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0038071708003210",
+      "claim_scope": "Section Flavi isolates from soils of 55 Nigerian maize fields; soil population evidence, not proof of ear infection or toxigenicity."
+    },
+    {
+      "source_id": "aspergillus_uky",
+      "title": "Aspergillus Ear Rot in Corn",
+      "publisher": "University of Kentucky Integrated Pest Management",
+      "url": "https://ipm.mgcafe.uky.edu/content/aspergillus-ear-rot-corn",
+      "claim_scope": "Visual symptoms, risk factors and need for laboratory aflatoxin testing; non-Nigerian extension context."
+    },
+    {
+      "source_id": "corn_earrots_pnw_aspergillus",
+      "title": "Corn (Zea mays)-Ear Rots",
+      "publisher": "Pacific Northwest Plant Disease Management Handbook",
+      "url": "https://pnwhandbooks.org/plantdisease/host-disease/corn-zea-mays-ear-rots",
+      "claim_scope": "Comparative Aspergillus and other ear rot symptoms and post-harvest management."
     }
   ],
   "next_work": [
