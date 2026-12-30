@@ -118,3 +118,36 @@ Cherelle wilt is retained as a separately recorded physiological/fruit-abscissio
 ## 12. Updated release position
 
 The inventory is broader but not complete. Open items: (1) exact NIG isolate mapping for MH785297–MH785303; (2) 32/49 versus 33/49 proceedings discrepancy, requiring author/source records; (3) pod-level denominators behind severity values; (4) full methods and isolate-level data for mirid-associated fungi; and (5) independent taxonomy/pathology review. No runtime integration or diagnostic release is implied.
+
+
+## 13. Expanded Nigerian cocoa disease evidence — nursery, roots, virus survey and historical watchlist
+
+### Phytophthora-associated nursery seedling dieback
+
+Chant's 1957 *Nature* report describes cacao seedling dieback in Agricultural Department nurseries in western Nigeria from 1954. A *Phytophthora* species was established as causal, and inoculation of healthy pods produced symptoms resembling black pod attributed to *P. palmivora*. A particular nursery reportedly lost up to 70% of young seedlings. The organism was identified only as *Phytophthora* sp.; similar pod symptoms do not establish that it was *P. palmivora*. citeturn532942search0
+
+Chant and Hall's two-part 1959 *Tropical Agriculture* study addresses disease description/spread in nurseries and factors affecting incidence/control. The full papers should be extracted for denominators, nursery environmental factors, isolate identity and trial design before adding quantitative claims. citeturn532942search1turn532942search2
+
+### Root-knot nematode disease
+
+Okeniyi et al. (2009) report CRIN-linked screenhouse and nursery experiments testing 12 cacao clones against *Meloidogyne incognita*, with inoculated seedlings receiving 5,000 eggs. This supports a Nigerian cacao root-knot research track and controlled pathogenicity evidence; it does not establish field prevalence. Root galling and nematode identification are required because shoot stunting, chlorosis and wilt are nonspecific. citeturn499221search23
+
+### Six-state CSSV PCR survey — separate from CRVBV genomes
+
+A 2021 molecular survey reports 2,568 cacao leaves from 1,052 trees across Abia, Akwa Ibom, Cross River, Edo, Ondo and Oyo, screened using CSSV-specific ORF1 primers; mealybug vectors were also investigated. This is a valuable broader Nigerian survey lead. Do not merge its PCR-positive cases with the nine 2019 CRVBV/CSSGMV genome accessions until full-text state-level results, assay specificity and sequence crosswalks are extracted. citeturn499221search12
+
+### Cocoa-associated fungi — CRIN institutional report
+
+The CRIN 2021 annual report compilation describes symptomatic cocoa pod sampling in Ondo, Oyo and Cross River, isolation and sequencing work, and reports associated fungal genera/species including *Lasiodiplodia*, *Aspergillus*, *Colletotrichum*, *Fusarium*, *Botryosphaeria* and *Phytophthora*. It mixes cocoa and cashew material and reports associated fungi; isolate-by-host mapping, accession IDs and pathogenicity evidence must be extracted before calling each taxon a causal cocoa pathogen. citeturn499221search24
+
+### Historical witches' broom and pink disease — watchlist only
+
+Thorold (1953) reports control observations for witches' broom, black pod and pink disease, with spraying experiments begun in Trinidad and continued in Nigeria. The abstract does not clearly allocate every disease observation to the Nigerian trial. Keep witches' broom and pink disease as historical watchlist topics until the full paper confirms Nigerian case material and pathogen identity. Do not import South American witches' broom occurrence into Nigeria. citeturn499221search13
+
+### Cacao necrosis nepovirus — not yet a confirmed Nigerian record
+
+A secondary technical source lists Nigeria in the historical distribution of cacao necrosis nepovirus, but the primary Nigerian report and a modern sequence accession have not yet been recovered. It remains a watchlist item, not a confirmed current Nigerian disease. No species-specific diagnosis should be exposed in GAIA until primary evidence is found.
+
+## 14. Expanded inventory position
+
+Inventory v0.3.0 now contains additional primary-source records for nursery *Phytophthora* dieback, *M. incognita* root-knot disease, a six-state CSSV PCR survey, CRIN cocoa-associated fungi and historical disease-control observations. Disease tracks distinguish infectious diseases, insect–fungus injury complexes, physiological conditions and unverified watchlist topics. The catalogue remains incomplete and not diagnostic-release ready. 
