@@ -132,12 +132,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const captureProfiles = getCaptureProfiles(selected.key);
 
   useEffect(() => {
-    const initialView = getRecommendedViews('leaf', selected.key)[0];
-    setViewTag(initialView);
-    setDiagnosticCaseId(null);
-    setCaseImages([]);
-    setImageUri(null);
-    setResult(null);
+    if (!captureProfiles.some((profile) => profile.key === viewTag)) {
+      setViewTag(getRecommendedViews('leaf', selected.key)[0]);
+    }
   }, [selected.key]);
 
   const requestCamera = async () => {
