@@ -194,7 +194,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setCaseImages(nextImages);
       setImageUri(null);
       setResult(null);
-      const category = viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : viewTag.startsWith('stalk_') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : viewTag.startsWith('stalk_') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
