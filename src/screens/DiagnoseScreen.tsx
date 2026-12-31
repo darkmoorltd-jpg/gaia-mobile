@@ -13,6 +13,7 @@ import { STATE_TO_REGION_CODE } from '../utils/regionCodes';
 import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
+import { DIAGNOSTIC_CAPTURE_PROFILES, getCaptureProfile } from '../utils/diagnosticCapture';
 import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
 
@@ -70,7 +71,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   // Load groundnut labels
   const [result, setResult] = useState<any | null>(null);
   const [scanId, setScanId] = useState<string | null>(null);
-  const [viewTag, setViewTag] = useState<'upper_blade'|'underside_shade'|'stalk_split'|'root_washed'>('upper_blade');
+  const [viewTag, setViewTag] = useState<string>('upper_blade');
   const [growthStage, setGrowthStage] = useState<'VE_V3'|'V4_V8'|'VT_R1'|'R2_R5'|'R6_STORAGE'>('V4_V8');
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
   const [regionCode, setRegionCode] = useState<string | null>(null);
@@ -181,7 +182,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
       // L1: quality gate — blocks bad photos before spending a scan
       {
-        const qc = await qualityCheck(imageUri, token);
+        const qc = await qualityCheck(imageUri, token, viewTag);
         if (!qc.ok) {
           setError(qc.reason || 'Photo did not pass quality check');
           setLoading(false);
@@ -520,32 +521,33 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               <Text style={styles.selectorLabel}>{selected.label}</Text>
               <Text style={styles.selectorCaret}>v</Text>
             </Pressable>
-        <Text style={styles.sectionLabel}>VIEW TAG</Text>
+        <Text style={styles.sectionLabel}>CAPTURE ORGAN / VIEW</Text>
+        <Text style={{ color: '#cbd5e1', fontSize: 12, lineHeight: 18, marginBottom: 10 }}>
+          {getCaptureProfile(viewTag).instruction}
+        </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-          {[
-            { k: 'upper_blade', l: 'Upper Leaf' },
-            { k: 'underside_shade', l: 'Underside' },
-            { k: 'stalk_split', l: 'Stalk Split' },
-            { k: 'root_washed', l: 'Root Wash' },
-          ].map((v) => (
+          {DIAGNOSTIC_CAPTURE_PROFILES.map((v) => (
             <Pressable
-              key={v.k}
-              onPress={() => setViewTag(v.k as any)}
+              key={v.key}
+              onPress={() => { setViewTag(v.key); setImageUri(null); setResult(null); }}
               style={{
                 width: '48%',
                 padding: 11,
                 borderRadius: 10,
                 alignItems: 'center',
-                backgroundColor: viewTag === v.k ? palette.neon : 'rgba(0,0,0,0.55)',
+                backgroundColor: viewTag === v.key ? palette.neon : 'rgba(0,0,0,0.55)',
                 borderWidth: 1,
-                borderColor: viewTag === v.k ? palette.neon : palette.border,
+                borderColor: viewTag === v.key ? palette.neon : palette.border,
               }}
             >
               <Text style={{
-                fontSize: 11, fontWeight: '900',
-                color: viewTag === v.k ? palette.obsidian : '#fff',
-                letterSpacing: 0.5,
-              }}>{v.l}</Text>
+                fontSize: 10, fontWeight: '900',
+                color: viewTag === v.key ? palette.obsidian : '#fff',
+                letterSpacing: 0.3,
+              }}>{v.label}</Text>
+              <Text style={{ fontSize: 9, color: viewTag === v.key ? palette.obsidian : '#9ca3af', marginTop: 3 }}>
+                {v.organ.toUpperCase()}
+              </Text>
             </Pressable>
           ))}
         </View>
