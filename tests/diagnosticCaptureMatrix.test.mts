@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   DIAGNOSTIC_CAPTURE_PROFILES,
   SWEETPOTATO_CAPTURE_PROFILES,
@@ -118,4 +119,19 @@ test('yam recommendations remain organ-specific and isolated', () => {
   assert.deepEqual(getRecommendedViews('storage', 'yam'), [
     'yam_storage_conditions', 'yam_tuber_whole',
   ]);
+});
+
+
+test('MZ-19.5 morphology capture remains observation-only and device-local', () => {
+  const source = readFileSync(new URL('../src/components/YamMorphologyCapture.tsx', import.meta.url), 'utf8');
+  for (const organ of ['leaf','vine_stem','tuber','tuber_flesh','aerial_bulbil','root_system']) {
+    assert.match(source, new RegExp("id:'" + organ + "'"));
+  }
+  assert.match(source, /AsyncStorage\.setItem/);
+  assert.match(source, /declaredSpecies === 'unknown'/, 'placeholder must not overwrite a saved farmer declaration');
+  assert.match(source, /farmerDeclaredSpecies:declaredSpecies/, 'selected species must update the field draft');
+  assert.match(source, /not sent to GAIA/);
+  assert.match(source, /does not identify species or diagnose disease/);
+  assert.match(source, /Do not excavate a standing plant solely for identification/);
+  assert.doesNotMatch(source, /fetch\s*\(|uploadAsync\s*\(/);
 });
