@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, Pressable, ScrollView, Image,
-  Modal, FlatList, ActivityIndicator, ImageBackground, Dimensions, TextInput,
+  Modal, FlatList, ActivityIndicator, ImageBackground, Dimensions, TextInput, Linking,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
@@ -413,7 +413,15 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                         <View key={item.card_id} style={{ marginTop: 5 }}>
                           <Text style={{ color: '#fff', fontSize: 11 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
                           {item.discovery_status === 'not_seeded_not_expert_reviewed' ? <Text style={{ color: '#fbbf24', fontSize: 9, marginTop: 3 }}>DRAFT DISCOVERY LEAD · NOT EXPERT REVIEWED</Text> : null}
-                          {(item.source_refs || []).length > 0 ? <Text style={{ color: '#93c5fd', fontSize: 9, marginTop: 3 }}>SOURCES: {item.source_refs.map((source: any) => typeof source === 'string' ? source : source.title || source.source_id).join(' · ')}</Text> : null}
+                          {(item.source_refs || []).length > 0 ? (
+                            <View style={{ marginTop: 4 }}>
+                              {(item.source_refs as any[]).map((source: any, sourceIndex: number) => (
+                                <Text key={source.source_id || sourceIndex} onPress={() => source.url ? Linking.openURL(source.url) : undefined} style={{ color: '#93c5fd', fontSize: 9, marginTop: 3, textDecorationLine: source.url ? 'underline' : 'none' }}>
+                                  SOURCE: {typeof source === 'string' ? source : source.title || source.source_id}
+                                </Text>
+                              ))}
+                            </View>
+                          ) : null}
                         </View>
                       ))}
                     </View>
@@ -451,9 +459,13 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       {item.view_assessments?.filter((view: any) => view.insufficient).map((view: any, index: number) => (
                         <Text key={'i'+index} style={{ color: '#fbbf24', fontSize: 10, lineHeight: 16, marginTop: 5 }}>? [{view.view_tag}] Insufficient visual evidence{view.reason ? ': ' + view.reason : ''}</Text>
                       ))}
-                      <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>
-                        SOURCE TRACE: {item.source_refs?.length ? item.source_refs.map((source: any) => typeof source === 'string' ? source : source.title || source.source_id || source.url).join(' · ') : 'No source reference attached to this legacy card.'}
-                      </Text>
+                      <View style={{ marginTop: 8 }}>
+                        {item.source_refs?.length ? item.source_refs.map((source: any, sourceIndex: number) => (
+                          <Text key={source.source_id || sourceIndex} onPress={() => source.url ? Linking.openURL(source.url) : undefined} style={{ color: '#93c5fd', fontSize: 10, marginTop: 3, textDecorationLine: source.url ? 'underline' : 'none' }}>
+                            SOURCE TRACE: {typeof source === 'string' ? source : source.title || source.source_id || source.url}
+                          </Text>
+                        )) : <Text style={{ color: '#93c5fd', fontSize: 10 }}>SOURCE TRACE: No source reference attached to this legacy card.</Text>}
+                      </View>
                       {item.source_limitations ? <Text style={{ color: '#94a3b8', fontSize: 9, marginTop: 4 }}>{item.source_limitations}</Text> : null}
                     </View>
                   ))}
