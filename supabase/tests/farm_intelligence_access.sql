@@ -33,9 +33,24 @@ BEGIN
   WHERE u.id <> v_owner_id
     AND u.id <> v_agent_id
     AND COALESCE(u.email, '') <> 'darkmoorltd@gmail.com'
+    -- The stranger must be genuinely unrelated: not any Agent account and
+    -- not an active administrator/privileged warehouse operator.
     AND NOT EXISTS (
       SELECT 1 FROM public.agents ax
-      WHERE ax.user_id = u.id AND ax.status = 'active'
+      WHERE ax.user_id = u.id
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM public.user_roles ur
+      WHERE ur.user_id = u.id
+        AND ur.is_active
+        AND (ur.expires_at IS NULL OR ur.expires_at > now())
+        AND ur.role = ANY (ARRAY[
+          'super_admin',
+          'admin',
+          'warehouse_admin',
+          'compliance_officer',
+          'finance_admin'
+        ])
     )
   LIMIT 1;
 
