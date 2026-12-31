@@ -21,6 +21,7 @@ export type DiagnosticCaseAnalysis = {
   available_views?: string[];
   image_count?: number;
   candidates?: any[];
+  structured_differentials?: any;
   visual_evidence?: Array<{
     card_id: string;
     common_name?: string;
