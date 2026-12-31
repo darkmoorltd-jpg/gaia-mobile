@@ -26,6 +26,8 @@ export default function FarmsList() {
     if (!user) return;
     setBusy(true);
     try {
+      const { error: primaryFarmError } = await supabase.rpc('gaia_ensure_primary_farmer_farm');
+      if (primaryFarmError) throw primaryFarmError;
       const [
         { data: plotData, error: plotError },
         { data: legacyFarms, error: farmError },
@@ -39,7 +41,7 @@ export default function FarmsList() {
         supabase.from('farm_plots').select('farm_id').eq('farmer_id', user.id),
         supabase.from('farmer_farms').select('*').eq('farmer_user_id', user.id)
           .order('created_at', { ascending: false }),
-        supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop')
+        supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop,land_area_hectares,farm_size_acres')
           .eq('user_id', user.id).maybeSingle(),
         supabase.from('user_profiles').select('country_code,operating_country_code,country_code,operating_state,operating_lga,ward')
           .eq('user_id', user.id).maybeSingle(),
@@ -90,7 +92,14 @@ export default function FarmsList() {
           plot_id: f.satellite_plot_id,
           name: f.name || 'Agent-registered farm',
           crop: farmerRegistry?.primary_crops || farmerRegistry?.crop || null,
-          area_hectares: f.polygon_area_hectares,
+          area_hectares: f.polygon_area_hectares ?? (
+            Number(farmerRegistry?.land_area_hectares || 0) > 0
+              ? Number(farmerRegistry.land_area_hectares)
+              : Number(farmerRegistry?.farm_size_acres || 0) * 0.40468564224
+          ) || null,
+          area_is_reported: f.polygon_area_hectares == null && (
+            Number(farmerRegistry?.land_area_hectares || 0) > 0 || Number(farmerRegistry?.farm_size_acres || 0) > 0
+          ),
           polygon: f.polygon_geojson,
           ...location,
           boundary_status: f.boundary_status,
