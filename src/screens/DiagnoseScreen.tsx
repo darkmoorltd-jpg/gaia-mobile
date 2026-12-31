@@ -13,7 +13,7 @@ import { STATE_TO_REGION_CODE } from '../utils/regionCodes';
 import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
-import { DIAGNOSTIC_CAPTURE_PROFILES, getCaptureProfile, getRecommendedViews } from '../utils/diagnosticCapture';
+import { getCaptureProfiles, getCaptureProfile, getRecommendedViews } from '../utils/diagnosticCapture';
 import { createDiagnosticCase, addDiagnosticCaseImage, analyzeDiagnosticCase, updateDiagnosticCaseContext } from '../api/diagnosticCases';
 import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
@@ -129,6 +129,16 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
 
   const backdrop = BACKDROPS[config.key] || BACKDROPS.crops;
+  const captureProfiles = getCaptureProfiles(selected.key);
+
+  useEffect(() => {
+    const initialView = getRecommendedViews('leaf', selected.key)[0];
+    setViewTag(initialView);
+    setDiagnosticCaseId(null);
+    setCaseImages([]);
+    setImageUri(null);
+    setResult(null);
+  }, [selected.key]);
 
   const requestCamera = async () => {
     if (!permission?.granted) {
@@ -193,8 +203,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setCaseImages(nextImages);
       setImageUri(null);
       setResult(null);
-      const category = (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
-      const recommended = getRecommendedViews(category);
+      const activeProfile = getCaptureProfile(viewTag, selected.key);
+      const category = selected.key === 'sweet_potato' ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
       setError('');
@@ -727,10 +738,10 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             </Pressable>
         <Text style={styles.sectionLabel}>CAPTURE ORGAN / VIEW</Text>
         <Text style={{ color: '#cbd5e1', fontSize: 12, lineHeight: 18, marginBottom: 10 }}>
-          {getCaptureProfile(viewTag).instruction}
+          {getCaptureProfile(viewTag, selected.key).instruction}
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-          {DIAGNOSTIC_CAPTURE_PROFILES.map((v) => (
+          {captureProfiles.map((v) => (
             <Pressable
               key={v.key}
               onPress={() => { setViewTag(v.key); setImageUri(null); setResult(null); }}
@@ -906,7 +917,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           <View style={styles.modalSheet}>
             <Text style={styles.modalTitle}>SELECT ORGAN-SPECIFIC CAPTURE VIEW</Text>
             <FlatList
-              data={DIAGNOSTIC_CAPTURE_PROFILES}
+              data={captureProfiles}
               keyExtractor={(item) => item.key}
               renderItem={({ item }) => (
                 <Pressable onPress={() => { setViewTag(item.key); setShowViewPicker(false); setImageUri(null); }} style={[styles.modalItem, viewTag === item.key && styles.modalItemActive]}>
@@ -932,7 +943,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               keyExtractor={(item) => item.key}
               renderItem={({ item }) => (
                 <Pressable
-                  onPress={() => { setSelected(item); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}
+                  onPress={() => { setSelected(item); setViewTag(getRecommendedViews('leaf', item.key)[0]); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}
                   style={[styles.modalItem, selected.key === item.key && styles.modalItemActive]}
                 >
                   <Text style={styles.modalLabel}>{item.label}</Text>
