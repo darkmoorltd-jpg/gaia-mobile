@@ -116,3 +116,28 @@ export async function getDiagnosticCase(token: string, caseId: string): Promise<
   });
   return readJson(response);
 }
+
+export type DiagnosticFieldContext = {
+  field_pattern?: string;
+  soil_test?: string;
+  tissue_test?: string;
+  soil_ph?: string;
+  weather_history?: string;
+  irrigation_or_waterlogging_history?: string;
+  fertilizer_history?: string;
+  herbicide_or_spray_history?: string;
+  management_notes?: string;
+};
+
+export async function updateDiagnosticCaseContext(
+  token: string,
+  caseId: string,
+  fieldContext: DiagnosticFieldContext,
+): Promise<{ case_id: string; field_context: DiagnosticFieldContext; status: string }> {
+  const response = await fetch(API_BASE + '/diagnostic-cases/' + encodeURIComponent(caseId) + '/context', {
+    method: 'PATCH',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(fieldContext),
+  });
+  return readJson(response);
+}
