@@ -161,8 +161,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
     const res = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 0.7,
-      allowsEditing: true,
-      aspect: [1, 1],
+      allowsEditing: false,
     });
     if (!res.canceled) {
       setImageUri(res.assets[0].uri);
