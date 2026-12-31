@@ -128,6 +128,8 @@ test('MZ-19.5 morphology capture remains observation-only and device-local', () 
     assert.match(source, new RegExp("id:'" + organ + "'"));
   }
   assert.match(source, /AsyncStorage\.setItem/);
+  assert.match(source, /declaredSpecies === 'unknown'/, 'placeholder must not overwrite a saved farmer declaration');
+  assert.match(source, /farmerDeclaredSpecies:declaredSpecies/, 'selected species must update the field draft');
   assert.match(source, /not sent to GAIA/);
   assert.match(source, /does not identify species or diagnose disease/);
   assert.match(source, /Do not excavate a standing plant solely for identification/);
