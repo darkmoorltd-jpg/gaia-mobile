@@ -207,6 +207,13 @@ export default function SatelliteIntelligence() {
   const computeFresh = async () => {
     const parentFarmId = resolvedFarmId || farm?.id;
     if (!parentFarmId) return;
+    if (polygon.length < 3) {
+      Alert.alert(
+        'Farm boundary required',
+        'Satellite analysis needs a saved, Ministry-approved farm boundary. Complete farm mapping and approval before requesting Sentinel-2 analysis.',
+      );
+      return;
+    }
     setComputing(true);
     try {
       const { data, error } = await supabase.functions.invoke('satellite-stats', {
@@ -533,7 +540,7 @@ export default function SatelliteIntelligence() {
             </View>
           ) : <Text style={styles.empty}>Distribution unavailable — pixel-class statistics have not been computed.</Text>}
 
-          <Pressable onPress={computeFresh} disabled={computing} style={[styles.cta, computing && { opacity: 0.5 }]}>
+          <Pressable onPress={computeFresh} disabled={computing || polygon.length < 3} style={[styles.cta, (computing || polygon.length < 3) && { opacity: 0.5 }]}>
             {computing ? <ActivityIndicator color="#000" /> : <Text style={styles.ctaTxt}>FETCH LATEST SENTINEL-2 ({rangeDays}D)</Text>}
           </Pressable>
         </ScrollView>
@@ -592,8 +599,8 @@ export default function SatelliteIntelligence() {
             <Text style={styles.legendNote}>Cloud threshold: 80%. Imagery tiles use the least-cloudy available scene in the selected date range.</Text>
             <Pressable
               onPress={computeFresh}
-              disabled={computing}
-              style={{ marginTop: 8, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 8, backgroundColor: palette.neon, alignItems: 'center', opacity: computing ? 0.6 : 1 }}
+              disabled={computing || polygon.length < 3}
+              style={{ marginTop: 8, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 8, backgroundColor: palette.neon, alignItems: 'center', opacity: computing || polygon.length < 3 ? 0.45 : 1 }}
             >
               {computing ? <ActivityIndicator color="#000" /> : <Text style={{ color: '#000', fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>ANALYZE {indexType} · {rangeDays}D</Text>}
             </Pressable>
