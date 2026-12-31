@@ -3,7 +3,7 @@
  *
  * These adapters call existing authenticated production API contracts.
  * Unsupported domains are intentionally not registered: do not substitute a
- * generic model and label it CropID/WeedID/DiseaseID.
+ * generic model and mislabel its output.
  */
 import * as FileSystem from 'expo-file-system/legacy';
 import type {
@@ -332,8 +332,8 @@ export const weedIdAdapter: FieldSpecialistAdapter = {
  * Keep both domains fail-closed until dedicated backend routes are implemented.
  */
 /**
- * Only verified and callable adapters are exported. DiseaseID, AnimalID,
- * AquacultureID and ClimateID remain unavailable to this video-frame router
+ * Only verified and callable adapters are exported. AnimalID, AquacultureID
+ * and ClimateID remain unavailable to this video-frame router
  * until their image/frame request contracts are verified and suitable.
  */
 export const VERIFIED_FIELD_SPECIALISTS: readonly FieldSpecialistAdapter[] = [

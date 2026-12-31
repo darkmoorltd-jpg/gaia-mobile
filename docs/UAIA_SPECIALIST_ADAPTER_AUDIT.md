@@ -35,7 +35,7 @@
 
 1. **Crop context is required for WeedID.** Do not silently infer or fabricate the crop. Obtain it from farmer-declared farm/crop-cycle context or a verified CropID result, with farmer confirmation where confidence is not high.
 2. **Do not mislabel `/diagnose`.** The current endpoint is an L4/L5 crop-contextual differential pipeline. Its `model` field is not a PestID or SoilID model selector; these domains must remain unsupported until dedicated routes are implemented and validated.
-3. **No farm prevalence from classifier confidence.** Pest/weed/disease incidence, cover and counts require a validated detector/segmenter, sampling design and spatial aggregation.
+3. **No farm prevalence from classifier confidence.** Pest/weed incidence, cover and counts require a validated detector/segmenter, sampling design and spatial aggregation.
 4. **No DiseaseID shortcut.** Disease classes appearing in a generic model registry are not sufficient evidence of a supported DiseaseID contract.
 5. **Animal and aquaculture need storage orchestration.** The existing backend route accepts an owned private object path, not a local URI or multipart frame.
 6. **Preserve evidence and uncertainty.** A returned specialist model prediction remains a model candidate unless a defined field/lab verification process changes its confirmation status.

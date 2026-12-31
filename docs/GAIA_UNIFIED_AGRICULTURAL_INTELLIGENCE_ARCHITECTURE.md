@@ -10,7 +10,7 @@ GAIA is an agricultural intelligence system, not a collection of disconnected sc
 
 ## System responsibilities
 
-1. **Specialist IDs** — CropID, WeedID, DiseaseID, PestID, SoilID, AnimalID, AquacultureID and ClimateID own domain-specific identification or interpretation.
+1. **Specialist IDs** — CropID, WeedID, PestID, SoilID, AnimalID, AquacultureID and ClimateID own domain-specific identification or interpretation.
 2. **Perception** — frame quality, object detection, segmentation, counting, spatial distribution and measurable visual estimates.
 3. **Evidence and case model** — immutable evidence references, timestamps, location accuracy, model/version provenance, consent and validation state.
 4. **GAIA Brain** — evidence synthesis, knowledge-grounded reasoning, uncertainty handling and decision support. It must not overwrite specialist evidence.
@@ -23,9 +23,9 @@ Farmer selects an existing farm and crop context → gives camera permission and
 
 ## Non-negotiable evidence rules
 
-- A model's confidence is not farm health, disease severity, prevalence or field coverage.
+- A model's confidence is not farm health, severity, prevalence or field coverage.
 - A species identification does not establish abundance or infestation percentage.
-- Disease candidates remain candidates until the required verification standard is met.
+- Condition candidates remain candidates until the required verification standard is met.
 - Soil nutrient status, root condition and laboratory properties cannot be inferred from ordinary RGB video.
 - GPS is approximate; preserve reported accuracy and do not silently assign a point to a farm zone.
 - Farm-health indicators must be individually defined, measurable and explainable. Do not invent a single opaque score.
@@ -74,8 +74,8 @@ Add knowledge-grounded reasoning, calibrated risk models, follow-up workflows an
 
 ## Explicit non-goals for the foundation gate
 
-- No invented disease, weed or pest API routes.
+- No invented weed or pest API routes.
 - No automatic training on farmer uploads.
-- No disease diagnosis based only on a weak video frame.
+- No causal diagnosis based only on a weak video frame.
 - No arbitrary farm-health percentage.
 - No claim that a route is production-ready merely because a screen exists.

@@ -4,7 +4,7 @@
  * They do not implement or assume unverified specialist inference endpoints.
  */
 export const AGRICULTURAL_DOMAINS = [
-  'crop', 'weed', 'disease', 'pest', 'soil', 'animal', 'aquaculture', 'climate',
+  'crop', 'weed', 'pest', 'soil', 'animal', 'aquaculture', 'climate',
 ] as const;
 export type AgriculturalDomain = (typeof AGRICULTURAL_DOMAINS)[number];
 

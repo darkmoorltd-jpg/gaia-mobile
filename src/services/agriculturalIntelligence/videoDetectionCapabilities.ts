@@ -26,14 +26,6 @@ export const VIDEO_DETECTION_CAPABILITIES: readonly VideoDetectionCapability[] =
     cannotConclude: ['Variety or cultivar when not visually distinguishable', 'Plant population or yield from uncalibrated frames'],
   },
   {
-    id: 'disease',
-    specialist: 'DiseaseID',
-    title: 'Crop disease and symptom investigation',
-    status: 'planned',
-    detects: ['Visible lesions, spots, blights, rusts, mildews, mosaics and rots', 'Affected plant organ and symptom distribution within the frame', 'Host-compatible disease candidates and differential explanations'],
-    cannotConclude: ['Pathogen confirmation from appearance alone', 'Disease absence from one clean frame', 'Field-wide incidence or severity from sparse sampling'],
-  },
-  {
     id: 'pest',
     specialist: 'PestID',
     title: 'Insect pests and feeding damage',
