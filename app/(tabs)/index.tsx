@@ -54,6 +54,7 @@ export default function Home() {
       { key: 'video-scan',title: 'Video Scan',sub: 'Walk & scan',           img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800', route: '/video-scan' },
     ]},
     { id: 'my_farm', label: 'MY FARM', tiles: [
+      { key: 'my-farms', title: 'My Farms', sub: 'Manage all your farms', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800', route: '/farms' },
       { key: 'mapping',   title: 'Farm Mapping', sub: 'Draw boundaries',    img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800', route: '/farm-mapping' },
       { key: 'soil-data', title: 'Soil by GPS',  sub: 'Real soil chemistry',img: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800', route: '/soil-data' },
       { key: 'journal',   title: 'Journal',      sub: 'Log activities',     img: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800', route: '/journal' },
