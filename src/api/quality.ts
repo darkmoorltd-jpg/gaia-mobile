@@ -19,6 +19,7 @@ const DEFAULT_OK: QualityCheckResult = {
 export async function qualityCheck(
   imageUri: string,
   token: string,
+  viewTag: string = 'upper_blade',
 ): Promise<QualityCheckResult> {
   try {
     // Expo SDK 56+ replaces global fetch with expo/fetch (winter-fetch polyfill).
@@ -34,6 +35,7 @@ export async function qualityCheck(
         uploadType: FileSystem.FileSystemUploadType.MULTIPART,
         fieldName: 'image',
         mimeType: 'image/jpeg',
+        parameters: { view_tag: viewTag },
         headers: { Authorization: 'Bearer ' + token },
       },
     );
