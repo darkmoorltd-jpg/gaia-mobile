@@ -13,7 +13,8 @@ import { STATE_TO_REGION_CODE } from '../utils/regionCodes';
 import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
-import { DIAGNOSTIC_CAPTURE_PROFILES, getCaptureProfile } from '../utils/diagnosticCapture';
+import { DIAGNOSTIC_CAPTURE_PROFILES, getCaptureProfile, getRecommendedViews } from '../utils/diagnosticCapture';
+import { createDiagnosticCase, addDiagnosticCaseImage, analyzeDiagnosticCase } from '../api/diagnosticCases';
 import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
 
@@ -74,6 +75,8 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [viewTag, setViewTag] = useState<string>('upper_blade');
   const [growthStage, setGrowthStage] = useState<'VE_V3'|'V4_V8'|'VT_R1'|'R2_R5'|'R6_STORAGE'>('V4_V8');
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
+  const [diagnosticCaseId, setDiagnosticCaseId] = useState<string | null>(null);
+  const [caseImages, setCaseImages] = useState<Array<{ viewTag: string; imageId: string }>>([]);
   const [regionCode, setRegionCode] = useState<string | null>(null);
 
   useEffect(() => {
@@ -162,6 +165,69 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(res.assets[0].uri);
       setResult(null);
       setError('');
+    }
+  };
+
+  const addCurrentViewToCase = async () => {
+    if (!imageUri || !user) return;
+    setLoading(true);
+    setError('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token ?? '';
+      if (!token) throw new Error(t('diagnose.sessionExpired'));
+      let activeCaseId = diagnosticCaseId;
+      if (!activeCaseId) {
+        const created = await createDiagnosticCase(token, selected.key, growthStage, regionCode ?? undefined);
+        activeCaseId = created.case_id;
+        setDiagnosticCaseId(activeCaseId);
+      }
+      const attached = await addDiagnosticCaseImage(token, activeCaseId, imageUri, viewTag);
+      const nextImages = [...caseImages, { viewTag: attached.view_tag, imageId: attached.image_id }];
+      setCaseImages(nextImages);
+      setImageUri(null);
+      setResult(null);
+      const recommended = getRecommendedViews(config.contextType === 'crop' ? 'leaf' : undefined);
+      const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
+      if (nextView) setViewTag(nextView);
+      setError('');
+    } catch (e: any) {
+      setError(e?.message || 'Could not add this view to the diagnostic case');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const analyzeMultiViewCase = async () => {
+    if (!diagnosticCaseId || !user || caseImages.length < 2) return;
+    setLoading(true);
+    setError('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token ?? '';
+      if (!token) throw new Error(t('diagnose.sessionExpired'));
+      const analysis = await analyzeDiagnosticCase(token, diagnosticCaseId);
+      const mapped = {
+        top: { label: 'Multi-view provisional evidence', confidence: 0 },
+        predictions: [],
+        model: 'GAIA Multi-Image Case Engine',
+        processingMs: 0,
+        scansRemaining: analysis.scans_remaining,
+        diagnostic_status: 'provisional_triage',
+        diagnostic_message: analysis.message,
+        diagnostic_release_gate: analysis.release_gate || {},
+        l4_candidate_pack: { candidates: analysis.candidates || [] },
+        recommended_capture_views: analysis.required_views || [],
+        multi_view_case: analysis,
+      };
+      setResult(mapped);
+      if (analysis.scans_remaining !== undefined && analysis.scans_remaining !== null) {
+        await refreshScans();
+      }
+    } catch (e: any) {
+      setError(e?.message || 'Multi-image analysis failed');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -312,6 +378,27 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 </View>
               ) : null}
 
+
+              {result.multi_view_case?.visual_evidence?.length > 0 ? (
+                <>
+                  <Text style={styles.sectionLabel}>MULTI-VIEW VISUAL EVIDENCE · OBSERVATIONS, NOT DIAGNOSES</Text>
+                  {result.multi_view_case.visual_evidence.map((item: any) => (
+                    <View key={item.card_id} style={styles.predCard}>
+                      <Text style={styles.predLabel}>{item.common_name || item.card_id}</Text>
+                      <Text style={{ color: '#fbbf24', fontSize: 10, marginTop: 4, fontWeight: '900' }}>{String(item.evidence_status || 'unreviewed').toUpperCase()} · {item.views_assessed.join(', ')}</Text>
+                      {item.supporting_evidence?.map((e: any, index: number) => (
+                        <Text key={'s'+index} style={{ color: '#bbf7d0', fontSize: 11, lineHeight: 17, marginTop: 5 }}>+ [{e.view_tag}] {e.observation}</Text>
+                      ))}
+                      {item.contradicting_evidence?.map((e: any, index: number) => (
+                        <Text key={'c'+index} style={{ color: '#fecaca', fontSize: 11, lineHeight: 17, marginTop: 5 }}>− [{e.view_tag}] {e.observation}</Text>
+                      ))}
+                      <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>
+                        SOURCE TRACE: {item.source_refs?.length ? item.source_refs.map((source: any) => typeof source === 'string' ? source : source.source_id || source.id || source.title || source.url).join(' · ') : 'No source reference attached to this legacy card.'}
+                      </Text>
+                    </View>
+                  ))}
+                </>
+              ) : null}
 
               {result.capture_quality ? (
                 <View style={{ padding: 12, borderRadius: 10, marginBottom: 12, backgroundColor: 'rgba(59,130,246,0.08)', borderWidth: 1, borderColor: 'rgba(59,130,246,0.35)' }}>
@@ -660,11 +747,30 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             </View>
 
             {imageUri ? (
-              <Pressable onPress={analyze} disabled={loading} style={styles.cta}>
-                {loading
-                  ? <ActivityIndicator color={palette.obsidian} />
-                  : <Text style={styles.ctaText}>ANALYZE WITH AI</Text>}
-              </Pressable>
+              <>
+                <Pressable onPress={addCurrentViewToCase} disabled={loading} style={styles.cta}>
+                  {loading
+                    ? <ActivityIndicator color={palette.obsidian} />
+                    : <Text style={styles.ctaText}>ADD THIS VIEW TO DIAGNOSTIC CASE</Text>}
+                </Pressable>
+                <Pressable onPress={analyze} disabled={loading} style={[styles.actionBtn, { marginTop: 8 }]}>
+                  <Text style={styles.actionBtnLabel}>SINGLE-IMAGE TRIAGE</Text>
+                </Pressable>
+              </>
+            ) : null}
+
+            {diagnosticCaseId ? (
+              <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
+                <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
+                <Text style={{ color: '#fff', fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
+                {caseImages.length >= 2 ? (
+                  <Pressable onPress={analyzeMultiViewCase} disabled={loading} style={[styles.cta, { marginTop: 10 }]}>
+                    {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>ANALYZE {caseImages.length} VIEWS TOGETHER</Text>}
+                  </Pressable>
+                ) : (
+                  <Text style={{ color: '#fbbf24', fontSize: 10, marginTop: 8 }}>Add at least one more distinct view before analysis.</Text>
+                )}
+              </View>
             ) : null}
 
             {error ? <Text style={styles.error}>{error}</Text> : null}
