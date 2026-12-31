@@ -257,7 +257,9 @@ export default function FarmsList() {
                         ? 'The farm boundary was rejected. The agent must correct and resubmit it for Ministry review.'
                         : farm.boundary_status === 'invalidated'
                           ? 'This farm boundary was invalidated. Fresh GPS evidence and Ministry approval are required.'
-                          : 'The farm is registered, but satellite analytics unlock only after its mapped boundary receives Ministry approval.'
+                          : farm.boundary_status === 'not_submitted'
+                            ? 'The farm is registered, but its boundary has not been mapped and submitted yet. An authorised GAIA Agent must map it before satellite analysis can start.'
+                            : 'The farm boundary is awaiting Ministry approval. Satellite analysis unlocks after approval.'
                     );
                     return;
                   }
