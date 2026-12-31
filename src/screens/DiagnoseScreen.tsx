@@ -352,7 +352,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           <ConfettiBurst fire={confettiFire} origin="top" />
           <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)'] as any} style={styles.overlay}>
             <ScrollView contentContainerStyle={styles.scroll}>
-              <Pressable onPress={() => { setResult(null); setFollowUpOf(null); setDiagnosticCaseId(null); setCaseImages([]); }}>
+              <Pressable onPress={() => { setResult(null); setFollowUpOf(null); setDiagnosticCaseId(null); setCaseImages([]); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}>
                 <Text style={styles.back}>NEW SCAN</Text>
               </Pressable>
 
@@ -916,7 +916,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               keyExtractor={(item) => item.key}
               renderItem={({ item }) => (
                 <Pressable
-                  onPress={() => { setSelected(item); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); }}
+                  onPress={() => { setSelected(item); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}
                   style={[styles.modalItem, selected.key === item.key && styles.modalItemActive]}
                 >
                   <Text style={styles.modalLabel}>{item.label}</Text>
