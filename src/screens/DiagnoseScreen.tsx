@@ -175,7 +175,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   }, [selected.key]);
 
   useEffect(() => {
-    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : selected.key === 'yam' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
+    setGrowthStage(selected.key === 'tomato' ? 'TRANSPLANT_ESTABLISHMENT' : selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : selected.key === 'yam' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
   }, [selected.key]);
 
   const requestCamera = async () => {
@@ -247,7 +247,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(null);
       setResult(null);
       const activeProfile = getCaptureProfile(viewTag, selected.key);
-      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam' || selected.key === 'tomato') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
@@ -454,6 +454,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                         else if (p.includes('vine') || p.includes('stalk')) setViewTag('sweetpotato_vine_cross_section');
                         else if (p.includes('root') || p.includes('tuber')) setViewTag('sweetpotato_storage_root_cross_section');
                         else setViewTag('sweetpotato_leaf_lesion_closeup');
+                      } else if (selected.key === 'tomato') {
+                        if (p.includes('fruit') || p.includes('calyx')) setViewTag('tomato_fruit_lesion_closeup');
+                        else if (p.includes('root')) setViewTag('tomato_root_washed');
+                        else if (p.includes('stem') || p.includes('vascular')) setViewTag('tomato_stem_cross_section');
+                        else if (p.includes('field') || p.includes('patch')) setViewTag('tomato_field_pattern');
+                        else if (p.includes('curl') || p.includes('virus')) setViewTag('tomato_leaf_curl_detail');
+                        else if (p.includes('underside')) setViewTag('tomato_leaf_underside');
+                        else setViewTag('tomato_leaf_lesion_closeup');
                       } else if (selected.key === 'groundnut') {
                         if (p.includes('underside')) setViewTag('groundnut_leaf_underside');
                         else if (p.includes('peg')) setViewTag('groundnut_peg_closeup');
