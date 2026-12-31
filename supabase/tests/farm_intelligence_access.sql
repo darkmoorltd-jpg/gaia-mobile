@@ -159,7 +159,7 @@ WHERE user_id = current_setting('gaia_test.agent_id')::uuid;
 
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.agent_id'), true);
-DO $
+DO $$
 DECLARE
   v_table text;
   v_count bigint;
@@ -189,6 +189,6 @@ BEGIN
     END IF;
   END LOOP;
 END
-$;
+$$;
 
 ROLLBACK;
