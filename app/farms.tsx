@@ -176,9 +176,12 @@ export default function FarmsList() {
   };
 
   const deleteFarm = (id: string, name: string, isPlot = false, agentFarmId?: string) => {
-    Alert.alert('Delete Farm?', `Are you sure you want to delete "${name}"?`, [
+    const archiveOnly = !!agentFarmId || isPlot;
+    Alert.alert(archiveOnly ? 'Archive Farm?' : 'Delete Farm?', archiveOnly
+      ? `Archive "${name}" from your active farm list? Its verification and satellite history will be retained.`
+      : `Are you sure you want to delete "${name}"?`, [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: async () => {
+      { text: archiveOnly ? 'Archive' : 'Delete', style: 'destructive', onPress: async () => {
         try {
           if (agentFarmId) {
             const { error } = await supabase.rpc('gaia_archive_my_farmer_farm', {
