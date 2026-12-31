@@ -146,6 +146,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
     { k: 'R5_R6', l: 'Pod and kernel development' },
     { k: 'R7_R8', l: 'Maturity / harvest' },
     { k: 'POSTHARVEST', l: 'Postharvest / storage' },
+  ] : selected.key === 'yam' ? [
+    { k: 'PLANTING', l: 'Planting / sprouting' },
+    { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
+    { k: 'CANOPY_DEVELOPMENT', l: 'Canopy development' },
+    { k: 'TUBER_INITIATION', l: 'Tuber initiation' },
+    { k: 'TUBER_BULKING', l: 'Tuber bulking' },
+    { k: 'MATURITY_HARVEST', l: 'Maturity / harvest' },
+    { k: 'POSTHARVEST_STORAGE', l: 'Postharvest storage' },
   ] : selected.key === 'sweet_potato' ? [
     { k: 'PLANTING', l: 'Planting' },
     { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
@@ -166,7 +174,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   }, [selected.key]);
 
   useEffect(() => {
-    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : 'V4_V8');
+    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : selected.key === 'yam' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
   }, [selected.key]);
 
   const requestCamera = async () => {
@@ -237,7 +245,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(null);
       setResult(null);
       const activeProfile = getCaptureProfile(viewTag, selected.key);
-      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
