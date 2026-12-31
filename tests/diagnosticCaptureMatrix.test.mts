@@ -27,6 +27,6 @@ test('organ-specific recommendation sets do not silently cross organs', () => {
   assert.deepEqual(getRecommendedViews('head_smut'), ['tassel_full', 'tassel_closeup']);
   assert.deepEqual(getRecommendedViews('stalk_rot'), ['lower_stalk_external', 'stalk_split']);
   assert.deepEqual(getRecommendedViews('root_rot').slice(0, 2), ['root_crown', 'root_washed']);
-  assert.deepEqual(getRecommendedViews('leaf'), ['upper_blade', 'underside_shade', 'whole_plant']);
+  assert.deepEqual(getRecommendedViews('leaf'), ['upper_blade', 'underside_shade', 'lower_leaf', 'upper_whorl', 'whole_plant']);
   assert.deepEqual(getRecommendedViews('nutrient_deficiency'), ['lower_leaf', 'upper_whorl', 'upper_blade', 'underside_shade', 'whole_plant']);
 });
