@@ -172,5 +172,5 @@ test('pepper capture avoids destructive sampling instructions and states evidenc
   const roots = PEPPER_CAPTURE_PROFILES.find((profile) => profile.key === 'pepper_root_washed');
   assert.ok(stemCut?.instruction.includes('do not cut a healthy plant'));
   assert.ok(roots?.instruction.includes('already uprooted'));
-  assert.ok(PEPPER_CAPTURE_VIEWS.length === 18);
+  assert.equal(PEPPER_CAPTURE_PROFILES.length, 18);
 });
