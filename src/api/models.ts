@@ -93,7 +93,7 @@ export async function diagnose(
     });
     if (res.status < 200 || res.status >= 300) {
       let msg = 'Diagnosis failed';
-      try { msg = JSON.parse(res.body).error || msg; } catch (e) {}
+      try { const body = JSON.parse(res.body); msg = body.error || body.detail?.message || body.detail?.quality?.reason || body.message || msg; } catch (e) {}
       throw new DiagnosisError(msg, res.status);
     }
     return JSON.parse(res.body) as DiagnosisResult;
