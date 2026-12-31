@@ -27,7 +27,11 @@ export type DiagnosticView =
   | 'tomato_whole_plant' | 'tomato_seedling' | 'tomato_upper_leaf' | 'tomato_lower_leaf' | 'tomato_leaf_underside'
   | 'tomato_leaf_lesion_closeup' | 'tomato_leaf_curl_detail' | 'tomato_stem_base_external' | 'tomato_stem_cross_section'
   | 'tomato_root_washed' | 'tomato_flower_cluster' | 'tomato_green_fruit_cluster' | 'tomato_ripe_fruit'
-  | 'tomato_fruit_lesion_closeup' | 'tomato_calyx_attachment' | 'tomato_fruit_cross_section' | 'tomato_field_pattern' | 'tomato_transplant_plug';
+  | 'tomato_fruit_lesion_closeup' | 'tomato_calyx_attachment' | 'tomato_fruit_cross_section' | 'tomato_field_pattern' | 'tomato_transplant_plug'
+  | 'pepper_whole_plant' | 'pepper_seedling' | 'pepper_upper_leaf' | 'pepper_lower_leaf' | 'pepper_leaf_underside'
+  | 'pepper_leaf_lesion_closeup' | 'pepper_leaf_curl_detail' | 'pepper_stem_base_external' | 'pepper_stem_cross_section'
+  | 'pepper_root_washed' | 'pepper_flower_cluster' | 'pepper_green_fruit_cluster' | 'pepper_ripe_fruit'
+  | 'pepper_fruit_lesion_closeup' | 'pepper_calyx_attachment' | 'pepper_fruit_cross_section' | 'pepper_field_pattern' | 'pepper_transplant_plug';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
@@ -162,18 +166,39 @@ export const TOMATO_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'tomato_transplant_plug', label: 'Tomato — transplant plug', organ: 'planting_material', instruction: 'Photograph the transplant, stem base and root plug before planting; do not pull up established plants solely for inspection.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
 ];
 
+export const PEPPER_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'pepper_whole_plant', label: 'Pepper — Whole plant', organ: 'whole_plant', instruction: 'Photograph the complete pepper plant and surrounding canopy.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_seedling', label: 'Pepper — Seedling', organ: 'seedling', instruction: 'Capture the seedling from above with the stem visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_upper_leaf', label: 'Pepper — Upper leaf surface', organ: 'leaf', instruction: 'Capture a representative mature upper leaf in even light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_lower_leaf', label: 'Pepper — Lower leaf surface', organ: 'leaf', instruction: 'Capture older/lower foliage and the full leaf blade.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_underside', label: 'Pepper — Leaf underside', organ: 'leaf', instruction: 'Turn the leaf gently; include veins and any visible insects.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_lesion_closeup', label: 'Pepper — Leaf symptom close-up', organ: 'leaf', instruction: 'Photograph lesion margins sharply with surrounding healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_leaf_curl_detail', label: 'Pepper — Leaf curl detail', organ: 'leaf', instruction: 'Show leaf shape, underside and growing tip without detaching the plant.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_base_external', label: 'Pepper — Stem base', organ: 'stem', instruction: 'Show the collar and soil line without obscuring discoloration.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_cross_section', label: 'Pepper — Stem cross-section', organ: 'stem', instruction: 'Only capture a fresh cut if already safely available; do not cut a healthy plant solely for the app.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_root_washed', label: 'Pepper — Washed roots', organ: 'root', instruction: 'If an affected plant is already uprooted, gently rinse roots and show the full root system.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_flower_cluster', label: 'Pepper — Flower cluster', organ: 'flower', instruction: 'Capture flowers and nearby nodes for flower drop or feeding observations.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_green_fruit_cluster', label: 'Pepper — Green fruit cluster', organ: 'fruit', instruction: 'Show fruit shape, calyx and attachment to the plant.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_ripe_fruit', label: 'Pepper — Ripe fruit', organ: 'fruit', instruction: 'Show colour and whole-fruit condition under neutral light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_fruit_lesion_closeup', label: 'Pepper — Fruit lesion close-up', organ: 'fruit', instruction: 'Capture the lesion edge, not only the damaged centre.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_calyx_attachment', label: 'Pepper — Calyx attachment', organ: 'fruit', instruction: 'Show the calyx, stem attachment and any rot or insect entry.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_fruit_cross_section', label: 'Pepper — Fruit cross-section', organ: 'fruit_flesh', instruction: 'Use an already harvested affected fruit; show internal tissue and lesion depth.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_field_pattern', label: 'Pepper — Field pattern', organ: 'field', instruction: 'Photograph the affected patch and surrounding healthy plants.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_transplant_plug', label: 'Pepper — Transplant plug', organ: 'planting_material', instruction: 'Show the plug/root ball and stem base if available.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -232,6 +257,21 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['tomato_whole_plant','tomato_upper_leaf'],
     };
     return tomatoViews[category || 'leaf'] || tomatoViews.leaf;
+  }
+  if (cropKey === 'pepper') {
+    const pepperViews: Record<string, DiagnosticView[]> = {
+      leaf: ['pepper_upper_leaf','pepper_lower_leaf','pepper_leaf_underside','pepper_leaf_lesion_closeup'],
+      stem: ['pepper_stem_base_external','pepper_stem_cross_section'],
+      root: ['pepper_root_washed','pepper_stem_base_external'],
+      flower: ['pepper_flower_cluster','pepper_whole_plant'],
+      fruit: ['pepper_green_fruit_cluster','pepper_ripe_fruit','pepper_fruit_lesion_closeup','pepper_calyx_attachment'],
+      fruit_flesh: ['pepper_fruit_lesion_closeup','pepper_fruit_cross_section'],
+      seedling: ['pepper_seedling','pepper_transplant_plug'],
+      planting_material: ['pepper_transplant_plug','pepper_seedling'],
+      field: ['pepper_field_pattern','pepper_whole_plant'],
+      whole_plant: ['pepper_whole_plant','pepper_upper_leaf'],
+    };
+    return pepperViews[category || 'leaf'] || pepperViews.leaf;
   }
   if (cropKey === 'yam') {
     const yamViews: Record<string, DiagnosticView[]> = {
