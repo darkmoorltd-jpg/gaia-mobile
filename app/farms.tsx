@@ -40,6 +40,7 @@ export default function FarmsList() {
       setFarms([
         ...plots.map((p: any) => ({
           ...p,
+          country: (legacyFarms || []).find((f: any) => f.id === p.farm_id)?.country || p.country,
           id: p.plot_id,
           name: p.plot_name || p.farm_name || 'Farm plot',
           is_plot: true,
