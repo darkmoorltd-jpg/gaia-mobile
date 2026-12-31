@@ -7,7 +7,7 @@ import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { naira } from 'src/utils/marketplace'; // using existing util if available, or fallback
-import { loadMyActiveFarms } from '../src/services/myActiveFarms';
+import { loadMyActiveFarms, subscribeToMyFarmChanges } from '../src/services/myActiveFarms';
 
 export default function FarmsList() {
   const router = useRouter();
@@ -36,7 +36,11 @@ export default function FarmsList() {
     }
   }, [user]);
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
+  useFocusEffect(useCallback(() => {
+    void load();
+    const unsubscribe = subscribeToMyFarmChanges(() => { void load(); });
+    return unsubscribe;
+  }, [load]));
 
   const onRefresh = () => {
     setRef(true);
