@@ -277,7 +277,7 @@ export default function FarmsList() {
                     return;
                   }
                   router.push({
-                    pathname: '/satellite-intelligence',
+                    pathname: '/farm-intelligence',
                     params: farm.is_agent_farm
                       ? { plotId: farm.satellite_plot_id, farmId: farm.satellite_farm_id }
                       : farm.is_plot ? { plotId: farm.id, farmId: farm.farm_id } : { farmId: farm.id },
