@@ -122,6 +122,7 @@ export default function SatelliteIntelligence() {
           community: plot.community,
           ward: plot.ward,
           country_code: plot.country_code,
+          source_farmer_farm_id: plot.source_farmer_farm_id,
           soil_quality_score: plot.soil_quality_score,
           soil_ph: plot.soil_ph,
           soil_texture_class: plot.soil_texture_class,
@@ -134,7 +135,7 @@ export default function SatelliteIntelligence() {
       } else if (parentFarmId) {
         const { data, error } = await supabase
           .from('farms')
-          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community, ward, country_code')
+          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community, ward, country_code, source_farmer_farm_id')
           .eq('id', parentFarmId)
           .maybeSingle();
         if (error) throw error;
@@ -360,15 +361,21 @@ export default function SatelliteIntelligence() {
         <Text style={styles.sub}>
           {[farm.community, farm.ward, farm.lga, farm.state, countryName(farm.country_code)].filter(Boolean).join(', ')}
         </Text>
-        <Pressable
-          onPress={() => router.push({
-            pathname: '/farm-mapping',
-            params: { farmerId: farm.farmer_id || farm.user_id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}) },
-          } as any)}
-          style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: palette.neon }}
-        >
-          <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>EDIT FARM BOUNDARY</Text>
-        </Pressable>
+        {farm.source_farmer_farm_id ? (
+          <Text style={[styles.sub, { marginTop: 8 }]}>
+            Boundary managed by an authorised Agent. Changes require Agent resubmission and Ministry approval.
+          </Text>
+        ) : (
+          <Pressable
+            onPress={() => router.push({
+              pathname: '/farm-mapping',
+              params: { farmerId: farm.farmer_id || farm.user_id, ...(farm.plot_id ? { plotId: farm.plot_id } : {}) },
+            } as any)}
+            style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: palette.neon }}
+          >
+            <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 }}>EDIT FARM BOUNDARY</Text>
+          </Pressable>
+        )}
         <Pressable
           onPress={() => router.push({
             pathname: '/satellite-observations',
