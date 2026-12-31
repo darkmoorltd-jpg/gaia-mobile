@@ -5,6 +5,7 @@ import {
   SWEETPOTATO_CAPTURE_PROFILES,
   SOYBEAN_CAPTURE_PROFILES,
   GROUNDNUT_CAPTURE_PROFILES,
+  YAM_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -93,5 +94,28 @@ test('groundnut recommendations remain crop- and organ-specific', () => {
   ]);
   assert.deepEqual(getRecommendedViews('pod', 'groundnut'), [
     'groundnut_pod_cluster', 'groundnut_pod_shell_closeup',
+  ]);
+});
+
+test('yam exposes 19 crop-scoped views across vine, leaf, root, tuber and storage', () => {
+  assert.equal(YAM_CAPTURE_PROFILES.length, 19);
+  assert.equal(getCaptureProfiles('yam'), YAM_CAPTURE_PROFILES);
+  assert.ok(YAM_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('yam_')));
+  assert.ok(YAM_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'yam').key, 'yam_leaf_upper');
+});
+
+test('yam recommendations remain organ-specific and isolated', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'yam'), [
+    'yam_leaf_upper', 'yam_leaf_lower', 'yam_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('tuber', 'yam'), [
+    'yam_tuber_whole', 'yam_tuber_skin_closeup', 'yam_tuber_eye_bud',
+  ]);
+  assert.deepEqual(getRecommendedViews('tuber_flesh', 'yam'), [
+    'yam_tuber_cut_surface', 'yam_tuber_rot_margin', 'yam_tuber_cross_section',
+  ]);
+  assert.deepEqual(getRecommendedViews('storage', 'yam'), [
+    'yam_storage_conditions', 'yam_tuber_whole',
   ]);
 });
