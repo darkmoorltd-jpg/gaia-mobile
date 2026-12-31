@@ -2,7 +2,7 @@ name: GAIA mobile validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/mz20-1-tomato-diagnostic-engine]
     paths:
       - "app/**"
       - "src/**"
@@ -22,7 +22,7 @@ on:
       - "render.identity-scanner.yaml"
       - ".github/workflows/mobile-validation.yml"
   pull_request:
-    branches: [main]
+    branches: [main, feature/mz19-1-yam-diagnostic-engine]
     paths:
       - "app/**"
       - "src/**"
