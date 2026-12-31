@@ -17,6 +17,7 @@ export type DiagnosticCaseAnalysis = {
   diagnostic_status: 'provisional_triage' | 'diagnostic_allowed';
   message: string;
   required_views?: string[];
+  retake_views?: string[];
   available_views?: string[];
   image_count?: number;
   candidates?: any[];
