@@ -183,6 +183,10 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       return;
     }
     if (!imageUri || !user) return;
+    if (caseImages.length >= 8) {
+      setError('This diagnostic case has reached its 8-image limit. Analyze the current evidence before starting another case.');
+      return;
+    }
     setLoading(true);
     setError('');
     try {
