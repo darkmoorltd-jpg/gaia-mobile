@@ -45,7 +45,6 @@ export default function FarmIntelligenceScreen() {
       if (ownedError) throw ownedError;
 
       let farmRecord: Row | null = owned;
-      let farmerUserId: string | null = owned?.user_id ?? null;
       let agentLink: Row | null = null;
       if (!farmRecord) {
         const { data: linked, error: linkedError } = await supabase.from("farmer_farms")
@@ -56,7 +55,6 @@ export default function FarmIntelligenceScreen() {
           throw new Error("This farm is not available for intelligence. Agent-registered farms require an approved boundary.");
         }
         agentLink = linked;
-        farmerUserId = linked.farmer_user_id;
         farmRecord = {
           id: farmId, name: linked.name,
           crop: linked.enterprise_subcategory || linked.enterprise_category,
