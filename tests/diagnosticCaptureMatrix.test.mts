@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DIAGNOSTIC_CAPTURE_PROFILES,
+  SWEETPOTATO_CAPTURE_PROFILES,
+  getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
 } from '../src/utils/diagnosticCapture.ts';
@@ -29,4 +31,24 @@ test('organ-specific recommendation sets do not silently cross organs', () => {
   assert.deepEqual(getRecommendedViews('root_rot').slice(0, 2), ['root_crown', 'root_washed']);
   assert.deepEqual(getRecommendedViews('leaf'), ['upper_blade', 'underside_shade', 'lower_leaf', 'upper_whorl', 'whole_plant']);
   assert.deepEqual(getRecommendedViews('nutrient_deficiency'), ['lower_leaf', 'upper_whorl', 'upper_blade', 'underside_shade', 'whole_plant']);
+});
+
+test('sweet potato exposes its own 15 organ-specific views, isolated from maize', () => {
+  assert.equal(SWEETPOTATO_CAPTURE_PROFILES.length, 15);
+  assert.equal(getCaptureProfiles('sweet_potato'), SWEETPOTATO_CAPTURE_PROFILES);
+  assert.ok(SWEETPOTATO_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('sweetpotato_')));
+  assert.ok(SWEETPOTATO_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'sweet_potato').key, 'sweetpotato_upper_leaf');
+});
+
+test('sweet potato view recommendations stay within the selected organ', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'sweet_potato'), [
+    'sweetpotato_upper_leaf', 'sweetpotato_lower_leaf', 'sweetpotato_leaf_underside', 'sweetpotato_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('storage_root', 'sweet_potato'), [
+    'sweetpotato_storage_root_exterior', 'sweetpotato_storage_root_cross_section', 'sweetpotato_root_damage_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('vine', 'sweet_potato'), [
+    'sweetpotato_vine_base', 'sweetpotato_vine_cross_section', 'sweetpotato_petiole_node',
+  ]);
 });
