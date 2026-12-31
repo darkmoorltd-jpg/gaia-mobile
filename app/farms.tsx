@@ -276,7 +276,7 @@ export default function FarmsList() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle}>{farm.name || 'Unnamed Farm'}</Text>
                   <Text style={styles.cardSub}>
-                    {farm.crop || 'Mixed Crops'} · {ha > 0 ? `${ha.toFixed(2)} ha` : 'Area pending'}
+                    {farm.crop || 'Mixed Crops'} · {ha > 0 ? `${ha.toFixed(2)} ha${farm.area_is_reported ? ' reported' : ''}` : 'Area pending'}
                   </Text>
                   <Text style={styles.cardLoc}>
                     📍 {[farm.community, farm.ward, farm.lga, farm.state, countryName(farm.country_code || farm.country)].filter(Boolean).join(', ') || 'Location not provided'}
