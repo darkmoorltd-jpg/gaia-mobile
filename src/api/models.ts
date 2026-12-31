@@ -15,6 +15,7 @@ export interface L5Evidence {
   evidence_for: string[];
   evidence_against: string[];
   match_score: number;
+  evidence_sources?: Array<{ source_id?: string; title?: string; url?: string; citation?: string }>;
 }
 
 export interface L5SafetyFlag {
@@ -44,10 +45,12 @@ export interface DiagnosisResult {
   top_class_index?: number;
   recommendations?: string | null;
   l5_analysis?: L5Analysis;
-  l4_candidate_pack?: { candidates?: Array<{ card_id: string; common_name?: string; category?: string; evidence_status?: string; quarantine_flag?: boolean }> };
+  l4_candidate_pack?: { candidates?: Array<{ card_id: string; common_name?: string; category?: string; evidence_status?: string; quarantine_flag?: boolean; discriminators?: { for_traits?: unknown[]; against_traits?: unknown[]; lab_confirm?: unknown }; source_refs?: unknown[]; sources?: unknown[] }> };
   diagnostic_status?: 'provisional_triage' | 'diagnostic_allowed';
   diagnostic_message?: string | null;
   diagnostic_release_gate?: Record<string, unknown>;
+  capture_quality?: { organ?: string; sharpness?: number; width?: number; height?: number; limitations?: string[] };
+  recommended_capture_views?: string[];
   model_provenance?: Record<string, unknown>;
 }
 
