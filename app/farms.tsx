@@ -55,7 +55,7 @@ export default function FarmsList() {
       const allAgentRows = Array.isArray(agentFarms) ? agentFarms : [];
       const agentRows = allAgentRows.filter((f: any) => !f.is_archived);
       const location = {
-        country_code: userProfile?.operating_country_code || userProfile?.country_code || userProfile?.residence_country_code || null,
+        country_code: userProfile?.operating_country_code || userProfile?.country_code || 'NG',
         state: farmerRegistry?.state || userProfile?.operating_state || null,
         lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
         community: farmerRegistry?.community || null,
