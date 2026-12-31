@@ -7,7 +7,7 @@ import {
 } from '../src/utils/diagnosticCapture.ts';
 
 test('all supported organ views have explicit and bounded capture thresholds', () => {
-  assert.equal(DIAGNOSTIC_CAPTURE_PROFILES.length, 14);
+  assert.equal(DIAGNOSTIC_CAPTURE_PROFILES.length, 16);
   for (const profile of DIAGNOSTIC_CAPTURE_PROFILES) {
     assert.ok(profile.minimumPixels > 0);
     assert.ok(profile.minimumSharpness > 0);
@@ -28,4 +28,5 @@ test('organ-specific recommendation sets do not silently cross organs', () => {
   assert.deepEqual(getRecommendedViews('stalk_rot'), ['lower_stalk_external', 'stalk_split']);
   assert.deepEqual(getRecommendedViews('root_rot').slice(0, 2), ['root_crown', 'root_washed']);
   assert.deepEqual(getRecommendedViews('leaf'), ['upper_blade', 'underside_shade', 'whole_plant']);
+  assert.deepEqual(getRecommendedViews('nutrient_deficiency'), ['lower_leaf', 'upper_whorl', 'upper_blade', 'underside_shade', 'whole_plant']);
 });
