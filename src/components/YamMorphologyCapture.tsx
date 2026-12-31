@@ -111,6 +111,15 @@ export default function YamMorphologyCapture({ userId, declaredSpecies }: { user
     return ()=>{alive=false;};
   },[storageKey,declaredSpecies]);
 
+  useEffect(()=>{
+    // Keep the farmer's selected species declaration aligned with the field record.
+    // "unknown" is only the form's initial placeholder and must not overwrite a saved declaration.
+    if(!draft || !declaredSpecies || declaredSpecies === 'unknown' || draft.farmerDeclaredSpecies === declaredSpecies) return;
+    const next={...draft,farmerDeclaredSpecies:declaredSpecies,updatedAt:new Date().toISOString()};
+    setDraft(next);
+    AsyncStorage.setItem(storageKey,JSON.stringify(next)).catch(()=>setMessage('Species selection changed, but the local draft could not be updated. Save the field record again.'));
+  },[declaredSpecies,draft?.farmerDeclaredSpecies,storageKey]);
+
   const save = async (next:Draft) => {
     setSaving(true); setMessage('');
     try { const value={...next,updatedAt:new Date().toISOString()}; await AsyncStorage.setItem(storageKey,JSON.stringify(value)); setDraft(value); setMessage('Saved on this device. Not uploaded to GAIA.'); }
