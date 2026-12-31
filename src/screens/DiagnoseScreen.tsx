@@ -74,6 +74,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [scanId, setScanId] = useState<string | null>(null);
   const [viewTag, setViewTag] = useState<string>('upper_blade');
   const [growthStage, setGrowthStage] = useState<string>('V4_V8');
+  const [yamSpecies, setYamSpecies] = useState<string>('');
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
   const [diagnosticCaseId, setDiagnosticCaseId] = useState<string | null>(null);
   const [caseImages, setCaseImages] = useState<Array<{ viewTag: string; imageId: string }>>([]);
@@ -146,6 +147,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
     { k: 'R5_R6', l: 'Pod and kernel development' },
     { k: 'R7_R8', l: 'Maturity / harvest' },
     { k: 'POSTHARVEST', l: 'Postharvest / storage' },
+  ] : selected.key === 'yam' ? [
+    { k: 'PLANTING', l: 'Planting / sprouting' },
+    { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
+    { k: 'CANOPY_DEVELOPMENT', l: 'Canopy development' },
+    { k: 'TUBER_INITIATION', l: 'Tuber initiation' },
+    { k: 'TUBER_BULKING', l: 'Tuber bulking' },
+    { k: 'MATURITY_HARVEST', l: 'Maturity / harvest' },
+    { k: 'POSTHARVEST_STORAGE', l: 'Postharvest storage' },
   ] : selected.key === 'sweet_potato' ? [
     { k: 'PLANTING', l: 'Planting' },
     { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
@@ -166,7 +175,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   }, [selected.key]);
 
   useEffect(() => {
-    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : 'V4_V8');
+    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : selected.key === 'groundnut' ? 'VE' : selected.key === 'yam' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
   }, [selected.key]);
 
   const requestCamera = async () => {
@@ -227,7 +236,8 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       if (!token) throw new Error(t('diagnose.sessionExpired'));
       let activeCaseId = diagnosticCaseId;
       if (!activeCaseId) {
-        const created = await createDiagnosticCase(token, selected.key, growthStage, regionCode ?? undefined);
+        if (selected.key === 'yam' && !yamSpecies) throw new Error('Select the yam species, or choose “Not sure”, before creating this case.');
+        const created = await createDiagnosticCase(token, selected.key, growthStage, regionCode ?? undefined, selected.key === 'yam' ? yamSpecies : undefined);
         activeCaseId = created.case_id;
         setDiagnosticCaseId(activeCaseId);
       }
@@ -237,7 +247,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(null);
       setResult(null);
       const activeProfile = getCaptureProfile(viewTag, selected.key);
-      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
@@ -822,6 +832,39 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           ))}
         </View>
 
+        {selected.key === 'yam' && (
+          <View style={{ marginBottom: 12 }}>
+            <Text style={styles.sectionLabel}>YAM SPECIES — FARMER DECLARATION</Text>
+            <Text style={{ color: '#cbd5e1', fontSize: 11, marginBottom: 8 }}>
+              Select the species you believe you planted. GAIA does not verify species from this photograph.
+            </Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+              {[
+                { key: 'Dioscorea rotundata', label: 'White yam — D. rotundata' },
+                { key: 'Dioscorea alata', label: 'Water yam — D. alata' },
+                { key: 'Dioscorea cayenensis', label: 'Yellow yam — D. cayenensis' },
+                { key: 'Dioscorea dumetorum', label: 'Trifoliate / bitter yam — D. dumetorum' },
+                { key: 'Dioscorea bulbifera', label: 'Aerial yam — D. bulbifera' },
+                { key: 'unknown', label: 'Not sure / unknown' },
+              ].map((item) => (
+                <Pressable
+                  key={item.key}
+                  onPress={() => { setYamSpecies(item.key); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); }}
+                  style={{
+                    paddingHorizontal: 10, paddingVertical: 8, borderRadius: 999,
+                    backgroundColor: yamSpecies === item.key ? palette.neon : 'rgba(0,0,0,0.55)',
+                    borderWidth: 1, borderColor: yamSpecies === item.key ? palette.neon : palette.border,
+                  }}
+                >
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: yamSpecies === item.key ? palette.obsidian : '#fff' }}>
+                    {item.label}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
+
         <Text style={styles.sectionLabel}>GROWTH STAGE</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
           {growthStageOptions.map((s) => (
@@ -992,7 +1035,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               keyExtractor={(item) => item.key}
               renderItem={({ item }) => (
                 <Pressable
-                  onPress={() => { setSelected(item); setViewTag(getRecommendedViews('leaf', item.key)[0]); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}
+                  onPress={() => { setSelected(item); setYamSpecies(''); setViewTag(getRecommendedViews('leaf', item.key)[0]); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}
                   style={[styles.modalItem, selected.key === item.key && styles.modalItemActive]}
                 >
                   <Text style={styles.modalLabel}>{item.label}</Text>

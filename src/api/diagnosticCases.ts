@@ -37,6 +37,7 @@ export type DiagnosticCaseAnalysis = {
   score_semantics?: string;
   scans_remaining?: number | null;
   analysis_version?: string;
+  yam_species?: string | null;
 };
 
 async function readJson<T>(response: any): Promise<T> {
@@ -56,11 +57,13 @@ export async function createDiagnosticCase(
   cropKey: string,
   growthStage?: string,
   regionCode?: string,
-): Promise<{ case_id: string; status: string; crop_key: string }> {
+  yamSpecies?: string,
+): Promise<{ case_id: string; status: string; crop_key: string; yam_species?: string | null }> {
   const form = new FormData();
   form.append('crop_key', cropKey);
   if (growthStage) form.append('growth_stage', growthStage);
   if (regionCode) form.append('region_code', regionCode);
+  if (yamSpecies) form.append('yam_species', yamSpecies);
   const response = await fetch(API_BASE + '/diagnostic-cases', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token },

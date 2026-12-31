@@ -17,11 +17,17 @@ export type DiagnosticView =
   | 'groundnut_whole_plant' | 'groundnut_seedling' | 'groundnut_upper_leaf' | 'groundnut_lower_leaf' | 'groundnut_leaf_underside'
   | 'groundnut_leaf_lesion_closeup' | 'groundnut_rust_pustule_closeup' | 'groundnut_stem_base' | 'groundnut_stem_cross_section'
   | 'groundnut_root_system' | 'groundnut_root_nodules' | 'groundnut_peg_attachment' | 'groundnut_peg_closeup'
-  | 'groundnut_pod_cluster' | 'groundnut_pod_shell_closeup' | 'groundnut_kernel_closeup' | 'groundnut_field_pattern';
+  | 'groundnut_pod_cluster' | 'groundnut_pod_shell_closeup' | 'groundnut_kernel_closeup' | 'groundnut_field_pattern'
+  | 'yam_whole_vine' | 'yam_vine_base' | 'yam_stem_external' | 'yam_stem_cross_section'
+  | 'yam_leaf_upper' | 'yam_leaf_lower' | 'yam_leaf_lesion_closeup' | 'yam_leaf_mosaic_pattern'
+  | 'yam_leaf_vein_pattern' | 'yam_tendril_and_leaf_node' | 'yam_root_system'
+  | 'yam_tuber_whole' | 'yam_tuber_skin_closeup' | 'yam_tuber_eye_bud'
+  | 'yam_tuber_cut_surface' | 'yam_tuber_rot_margin' | 'yam_tuber_cross_section'
+  | 'yam_field_pattern' | 'yam_storage_conditions';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel';
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -109,18 +115,40 @@ export const GROUNDNUT_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'groundnut_field_pattern', label: 'Groundnut — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together to show distribution and low-lying areas.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
 ];
 
+export const YAM_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'yam_whole_vine', label: 'Yam — whole vine', organ: 'whole_plant', instruction: 'Photograph the entire vine canopy and surrounding plants; include the stake or trellis if used.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'yam_vine_base', label: 'Yam — vine base', organ: 'stem', instruction: 'Photograph the vine base at the soil line before disturbing the plant.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_stem_external', label: 'Yam — stem exterior', organ: 'stem', instruction: 'Photograph affected and healthy portions of the stem with lesions and discoloration visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_stem_cross_section', label: 'Yam — stem cross-section', organ: 'stem', instruction: 'Photograph a freshly cut representative stem cross-section; clean tools between plants.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_leaf_upper', label: 'Yam — upper leaf surface', organ: 'leaf', instruction: 'Photograph a fully expanded leaf from above, showing the full blade, veins and healthy margin.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_leaf_lower', label: 'Yam — lower leaf surface', organ: 'leaf', instruction: 'Photograph the underside of an affected leaf in open shade.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_leaf_lesion_closeup', label: 'Yam — leaf lesion close-up', organ: 'leaf', instruction: 'Take a sharply focused close-up of lesion centres and margins, including adjacent healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_leaf_mosaic_pattern', label: 'Yam — mosaic pattern', organ: 'leaf', instruction: 'Photograph the full leaf showing mottling, chlorotic patches and distortion; symptoms do not identify a virus.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_leaf_vein_pattern', label: 'Yam — vein pattern', organ: 'leaf', instruction: 'Photograph leaf veins and interveinal areas clearly to document pattern distribution.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tendril_and_leaf_node', label: 'Yam — tendril and leaf node', organ: 'vine_node', instruction: 'Photograph the leaf attachment and tendril/node together to document vine morphology.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_root_system', label: 'Yam — root system', organ: 'root', instruction: 'Carefully expose and rinse a representative root system; include attached soil and fine roots where possible.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tuber_whole', label: 'Yam — whole tuber', organ: 'tuber', instruction: 'Photograph the entire harvested tuber with a scale and all visible surface damage.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_tuber_skin_closeup', label: 'Yam — tuber skin close-up', organ: 'tuber', instruction: 'Photograph cracks, galls, galleries, lesions or mould-like growth without cleaning away evidence.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_eye_bud', label: 'Yam — tuber eye/bud', organ: 'tuber', instruction: 'Photograph the head and representative eyes/buds; do not infer planting health from appearance alone.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tuber_cut_surface', label: 'Yam — cut surface', organ: 'tuber_flesh', instruction: 'Photograph a freshly cut tuber surface against a clean background; use a clean knife.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_rot_margin', label: 'Yam — rot margin close-up', organ: 'tuber_flesh', instruction: 'Photograph the boundary between affected and apparently healthy flesh; retain a sample for lab testing.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_cross_section', label: 'Yam — tuber cross-section', organ: 'tuber_flesh', instruction: 'Photograph the complete cross-section and internal discoloration; visual appearance cannot identify a pathogen.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_field_pattern', label: 'Yam — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together, including drainage and canopy distribution.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'yam_storage_conditions', label: 'Yam — storage conditions', organ: 'storage', instruction: 'Photograph tuber arrangement, ventilation, floor contact and visible storage damage.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -164,6 +192,20 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['groundnut_whole_plant', 'groundnut_upper_leaf'],
     };
     return groundnutViews[category || 'leaf'] || groundnutViews.leaf;
+  }
+  if (cropKey === 'yam') {
+    const yamViews: Record<string, DiagnosticView[]> = {
+      leaf: ['yam_leaf_upper', 'yam_leaf_lower', 'yam_leaf_lesion_closeup'],
+      stem: ['yam_vine_base', 'yam_stem_external', 'yam_stem_cross_section'],
+      vine_node: ['yam_tendril_and_leaf_node', 'yam_whole_vine'],
+      root: ['yam_root_system', 'yam_vine_base'],
+      tuber: ['yam_tuber_whole', 'yam_tuber_skin_closeup', 'yam_tuber_eye_bud'],
+      tuber_flesh: ['yam_tuber_cut_surface', 'yam_tuber_rot_margin', 'yam_tuber_cross_section'],
+      field: ['yam_field_pattern', 'yam_whole_vine'],
+      storage: ['yam_storage_conditions', 'yam_tuber_whole'],
+      whole_plant: ['yam_whole_vine', 'yam_leaf_upper'],
+    };
+    return yamViews[category || 'leaf'] || yamViews.leaf;
   }
   if (category === 'ear_rot' || category === 'fungal_ear_rot') {
     return ['ear_husk_intact', 'ear_husk_opened', 'ear_kernel_closeup', 'ear_base', 'ear_tip'];
