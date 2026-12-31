@@ -1,4 +1,4 @@
-import { PEPPER_CAPTURE_VIEWS } from '../config/pepperDiagnosticCapture';
+import { PEPPER_CAPTURE_VIEWS } from '../config/pepperDiagnosticCapture.ts';
 export type DiagnosticView =
   | 'ear_husk_intact' | 'ear_husk_opened' | 'ear_kernel_closeup' | 'ear_base' | 'ear_tip'
   | 'tassel_full' | 'tassel_closeup'
