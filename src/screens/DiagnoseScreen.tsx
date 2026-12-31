@@ -130,7 +130,15 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
   const backdrop = BACKDROPS[config.key] || BACKDROPS.crops;
   const captureProfiles = getCaptureProfiles(selected.key);
-  const growthStageOptions = selected.key === 'sweet_potato' ? [
+  const growthStageOptions = selected.key === 'soybean' ? [
+    { k: 'VE_VC', l: 'Emergence / cotyledon' },
+    { k: 'V1_Vn', l: 'Vegetative growth' },
+    { k: 'R1_R2', l: 'Flowering' },
+    { k: 'R3_R4', l: 'Pod development' },
+    { k: 'R5_R6', l: 'Seed development' },
+    { k: 'R7_R8', l: 'Maturity' },
+    { k: 'HARVEST_STORAGE', l: 'Harvest / storage' },
+  ] : selected.key === 'sweet_potato' ? [
     { k: 'PLANTING', l: 'Planting' },
     { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
     { k: 'CANOPY_DEVELOPMENT', l: 'Canopy development' },
@@ -150,7 +158,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   }, [selected.key]);
 
   useEffect(() => {
-    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
+    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : selected.key === 'soybean' ? 'VE_VC' : 'V4_V8');
   }, [selected.key]);
 
   const requestCamera = async () => {
@@ -221,7 +229,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(null);
       setResult(null);
       const activeProfile = getCaptureProfile(viewTag, selected.key);
-      const category = selected.key === 'sweet_potato' ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
@@ -417,7 +425,13 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       setFollowUpOf(prevId);
                       // Auto-switch view tag based on retake suggestion
                       const p = (result.retakePrompt || '').toLowerCase();
-                      if (selected.key === 'sweet_potato') {
+                      if (selected.key === 'soybean') {
+                        if (p.includes('underside')) setViewTag('soybean_leaf_underside');
+                        else if (p.includes('root') || p.includes('nodule')) setViewTag('soybean_root_nodules');
+                        else if (p.includes('pod') || p.includes('seed')) setViewTag('soybean_pod_closeup');
+                        else if (p.includes('stem')) setViewTag('soybean_stem_cross_section');
+                        else setViewTag('soybean_leaf_lesion_closeup');
+                      } else if (selected.key === 'sweet_potato') {
                         if (p.includes('underside')) setViewTag('sweetpotato_leaf_underside');
                         else if (p.includes('vine') || p.includes('stalk')) setViewTag('sweetpotato_vine_cross_section');
                         else if (p.includes('root') || p.includes('tuber')) setViewTag('sweetpotato_storage_root_cross_section');
