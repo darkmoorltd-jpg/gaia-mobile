@@ -17,11 +17,26 @@ export type DiagnosticView =
   | 'groundnut_whole_plant' | 'groundnut_seedling' | 'groundnut_upper_leaf' | 'groundnut_lower_leaf' | 'groundnut_leaf_underside'
   | 'groundnut_leaf_lesion_closeup' | 'groundnut_rust_pustule_closeup' | 'groundnut_stem_base' | 'groundnut_stem_cross_section'
   | 'groundnut_root_system' | 'groundnut_root_nodules' | 'groundnut_peg_attachment' | 'groundnut_peg_closeup'
-  | 'groundnut_pod_cluster' | 'groundnut_pod_shell_closeup' | 'groundnut_kernel_closeup' | 'groundnut_field_pattern';
+  | 'groundnut_pod_cluster' | 'groundnut_pod_shell_closeup' | 'groundnut_kernel_closeup' | 'groundnut_field_pattern'
+  | 'yam_whole_vine' | 'yam_vine_base' | 'yam_stem_external' | 'yam_stem_cross_section'
+  | 'yam_leaf_upper' | 'yam_leaf_lower' | 'yam_leaf_lesion_closeup' | 'yam_leaf_mosaic_pattern'
+  | 'yam_leaf_vein_pattern' | 'yam_tendril_and_leaf_node' | 'yam_root_system'
+  | 'yam_tuber_whole' | 'yam_tuber_skin_closeup' | 'yam_tuber_eye_bud'
+  | 'yam_tuber_cut_surface' | 'yam_tuber_rot_margin' | 'yam_tuber_cross_section'
+  | 'yam_field_pattern' | 'yam_storage_conditions'
+  | 'tomato_whole_plant' | 'tomato_seedling' | 'tomato_upper_leaf' | 'tomato_lower_leaf' | 'tomato_leaf_underside'
+  | 'tomato_leaf_lesion_closeup' | 'tomato_leaf_curl_detail' | 'tomato_stem_base_external' | 'tomato_stem_cross_section'
+  | 'tomato_root_washed' | 'tomato_flower_cluster' | 'tomato_green_fruit_cluster' | 'tomato_ripe_fruit'
+  | 'tomato_fruit_lesion_closeup' | 'tomato_calyx_attachment' | 'tomato_fruit_cross_section' | 'tomato_field_pattern' | 'tomato_transplant_plug'
+  | 'pepper_whole_plant' | 'pepper_seedling' | 'pepper_upper_leaf' | 'pepper_lower_leaf' | 'pepper_leaf_underside'
+  | 'pepper_leaf_lesion_closeup' | 'pepper_leaf_curl_detail' | 'pepper_stem_base_external' | 'pepper_stem_cross_section'
+  | 'pepper_root_washed' | 'pepper_flower_cluster' | 'pepper_green_fruit_cluster' | 'pepper_ripe_fruit'
+  | 'pepper_fruit_lesion_closeup' | 'pepper_calyx_attachment' | 'pepper_fruit_cross_section' | 'pepper_field_pattern' | 'pepper_transplant_plug'
+  | 'eggplant_whole_plant' | 'eggplant_seedling' | 'eggplant_upper_leaf' | 'eggplant_lower_leaf' | 'eggplant_leaf_underside' | 'eggplant_leaf_lesion_closeup' | 'eggplant_leaf_curl_detail' | 'eggplant_stem_base_external' | 'eggplant_stem_cross_section' | 'eggplant_root_washed' | 'eggplant_flower_cluster' | 'eggplant_fruit_cluster' | 'eggplant_green_fruit' | 'eggplant_ripe_fruit' | 'eggplant_fruit_lesion_closeup' | 'eggplant_calyx_attachment' | 'eggplant_fruit_cross_section' | 'eggplant_field_pattern' | 'eggplant_transplant_plug';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel';
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -70,6 +85,28 @@ export const SWEETPOTATO_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'sweetpotato_storage_root_storage', label: 'Sweet potato — stored root', organ: 'storage', instruction: 'Photograph the stored root and storage conditions, including any spread of decay between roots.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
 ];
 
+export const EGGPLANT_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'eggplant_whole_plant', label: 'Eggplant — whole plant', organ: 'whole_plant', instruction: 'Photograph the complete plant and canopy.', minimumPixels: 350, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'eggplant_seedling', label: 'Eggplant — seedling', organ: 'seedling', instruction: 'Capture seedling, cotyledons, stem and soil line.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_upper_leaf', label: 'Eggplant — upper leaf', organ: 'leaf', instruction: 'Capture a mature leaf upper surface with the full blade visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_lower_leaf', label: 'Eggplant — lower leaf', organ: 'leaf', instruction: 'Capture older lower foliage to compare symptom age.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_leaf_underside', label: 'Eggplant — leaf underside', organ: 'leaf', instruction: 'Show the underside, veins and any visible arthropods.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_leaf_lesion_closeup', label: 'Eggplant — leaf lesion closeup', organ: 'leaf', instruction: 'Show lesion margins sharply with adjacent healthy tissue.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'eggplant_leaf_curl_detail', label: 'Eggplant — leaf curl detail', organ: 'leaf', instruction: 'Show curled leaf, underside and growing tip.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_stem_base_external', label: 'Eggplant — stem base external', organ: 'stem', instruction: 'Show the stem collar and soil line.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_stem_cross_section', label: 'Eggplant — stem cross section', organ: 'stem', instruction: 'Only photograph an already available cut; do not cut a healthy plant solely for the app.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'eggplant_root_washed', label: 'Eggplant — root washed', organ: 'root', instruction: 'If already uprooted, gently rinse and show the root system.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_flower_cluster', label: 'Eggplant — flower cluster', organ: 'flower', instruction: 'Capture flowers and adjacent nodes.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_fruit_cluster', label: 'Eggplant — fruit cluster', organ: 'fruit', instruction: 'Show several attached fruits and fruit distribution.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_green_fruit', label: 'Eggplant — green fruit', organ: 'fruit', instruction: 'Show green fruit, calyx and attachment.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_ripe_fruit', label: 'Eggplant — ripe fruit', organ: 'fruit', instruction: 'Show ripe fruit under neutral light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_fruit_lesion_closeup', label: 'Eggplant — fruit lesion closeup', organ: 'fruit', instruction: 'Show the lesion edge, not only the damaged centre.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'eggplant_calyx_attachment', label: 'Eggplant — calyx attachment', organ: 'fruit', instruction: 'Show the calyx and fruit attachment clearly.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_fruit_cross_section', label: 'Eggplant — fruit cross section', organ: 'fruit_flesh', instruction: 'Use an already harvested affected fruit; show internal tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'eggplant_field_pattern', label: 'Eggplant — field pattern', organ: 'field', instruction: 'Show affected and apparently healthy patches together.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'eggplant_transplant_plug', label: 'Eggplant — transplant plug', organ: 'planting_material', instruction: 'Show the plug/root ball and stem base if available.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
 export const SOYBEAN_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'soybean_whole_plant', label: 'Soybean — whole plant', organ: 'whole_plant', instruction: 'Photograph the whole soybean plant and canopy, including its growth habit and surrounding plants.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
   { key: 'soybean_seedling', label: 'Soybean — seedling', organ: 'seedling', instruction: 'Photograph the complete seedling, cotyledons, first leaves and soil line.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
@@ -109,18 +146,82 @@ export const GROUNDNUT_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'groundnut_field_pattern', label: 'Groundnut — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together to show distribution and low-lying areas.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
 ];
 
+export const YAM_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'yam_whole_vine', label: 'Yam — whole vine', organ: 'whole_plant', instruction: 'Photograph the entire vine canopy and surrounding plants; include the stake or trellis if used.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'yam_vine_base', label: 'Yam — vine base', organ: 'stem', instruction: 'Photograph the vine base at the soil line before disturbing the plant.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_stem_external', label: 'Yam — stem exterior', organ: 'stem', instruction: 'Photograph affected and healthy portions of the stem with lesions and discoloration visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_stem_cross_section', label: 'Yam — stem cross-section', organ: 'stem', instruction: 'Photograph a freshly cut representative stem cross-section; clean tools between plants.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_leaf_upper', label: 'Yam — upper leaf surface', organ: 'leaf', instruction: 'Photograph a fully expanded leaf from above, showing the full blade, veins and healthy margin.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_leaf_lower', label: 'Yam — lower leaf surface', organ: 'leaf', instruction: 'Photograph the underside of an affected leaf in open shade.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_leaf_lesion_closeup', label: 'Yam — leaf lesion close-up', organ: 'leaf', instruction: 'Take a sharply focused close-up of lesion centres and margins, including adjacent healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_leaf_mosaic_pattern', label: 'Yam — mosaic pattern', organ: 'leaf', instruction: 'Photograph the full leaf showing mottling, chlorotic patches and distortion; symptoms do not identify a virus.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_leaf_vein_pattern', label: 'Yam — vein pattern', organ: 'leaf', instruction: 'Photograph leaf veins and interveinal areas clearly to document pattern distribution.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tendril_and_leaf_node', label: 'Yam — tendril and leaf node', organ: 'vine_node', instruction: 'Photograph the leaf attachment and tendril/node together to document vine morphology.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_root_system', label: 'Yam — root system', organ: 'root', instruction: 'Carefully expose and rinse a representative root system; include attached soil and fine roots where possible.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tuber_whole', label: 'Yam — whole tuber', organ: 'tuber', instruction: 'Photograph the entire harvested tuber with a scale and all visible surface damage.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'yam_tuber_skin_closeup', label: 'Yam — tuber skin close-up', organ: 'tuber', instruction: 'Photograph cracks, galls, galleries, lesions or mould-like growth without cleaning away evidence.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_eye_bud', label: 'Yam — tuber eye/bud', organ: 'tuber', instruction: 'Photograph the head and representative eyes/buds; do not infer planting health from appearance alone.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'yam_tuber_cut_surface', label: 'Yam — cut surface', organ: 'tuber_flesh', instruction: 'Photograph a freshly cut tuber surface against a clean background; use a clean knife.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_rot_margin', label: 'Yam — rot margin close-up', organ: 'tuber_flesh', instruction: 'Photograph the boundary between affected and apparently healthy flesh; retain a sample for lab testing.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_tuber_cross_section', label: 'Yam — tuber cross-section', organ: 'tuber_flesh', instruction: 'Photograph the complete cross-section and internal discoloration; visual appearance cannot identify a pathogen.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'yam_field_pattern', label: 'Yam — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together, including drainage and canopy distribution.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'yam_storage_conditions', label: 'Yam — storage conditions', organ: 'storage', instruction: 'Photograph tuber arrangement, ventilation, floor contact and visible storage damage.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+];
+
+export const TOMATO_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'tomato_whole_plant', label: 'Tomato — whole plant', organ: 'whole_plant', instruction: 'Photograph the full plant, canopy, lower stem and surrounding soil; include neighbouring plants for context.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'tomato_seedling', label: 'Tomato — seedling', organ: 'seedling', instruction: 'Photograph the entire seedling, cotyledons, first true leaves and stem base.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_upper_leaf', label: 'Tomato — upper leaf', organ: 'leaf', instruction: 'Photograph a fully expanded upper leaf showing the complete leaflet arrangement, margins and veins.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_lower_leaf', label: 'Tomato — older/lower leaf', organ: 'leaf', instruction: 'Photograph an older lower leaf still attached if possible; include the petiole, full blade and surrounding canopy.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_leaf_underside', label: 'Tomato — leaf underside', organ: 'leaf', instruction: 'Photograph the underside in open shade, including veins, lesion margins and any visible insect/vector presence without disturbing it.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_leaf_lesion_closeup', label: 'Tomato — leaf lesion close-up', organ: 'leaf', instruction: 'Photograph lesion centres and margins sharply with adjacent apparently healthy tissue for comparison.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_leaf_curl_detail', label: 'Tomato — leaf curl detail', organ: 'leaf', instruction: 'Photograph new growth and curled or distorted leaflets; include a normal leaf for comparison. Do not infer a virus from appearance.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_stem_base_external', label: 'Tomato — stem base exterior', organ: 'stem', instruction: 'Photograph the stem at soil level, including cankers, cracks, discoloration and any visible mycelium.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_stem_cross_section', label: 'Tomato — stem cross-section', organ: 'stem', instruction: 'Only on an approved sample, cut a representative stem and photograph vascular and pith tissue; disinfect tools between plants.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_root_washed', label: 'Tomato — washed roots', organ: 'root', instruction: 'On an approved sample, gently wash roots and photograph the complete root system and any galls or lesions; retain sample for lab testing.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_flower_cluster', label: 'Tomato — flower cluster', organ: 'flower', instruction: 'Photograph the complete flower cluster and close enough to show flowers, pedicels and any abortion or deformity.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_green_fruit_cluster', label: 'Tomato — green fruit cluster', organ: 'fruit', instruction: 'Photograph attached green fruits, calyx and peduncle, including affected and unaffected fruit where available.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_ripe_fruit', label: 'Tomato — ripe fruit', organ: 'fruit', instruction: 'Photograph the entire ripe fruit with a scale reference and all visible surface abnormalities.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_fruit_lesion_closeup', label: 'Tomato — fruit lesion close-up', organ: 'fruit', instruction: 'Photograph the lesion edge, centre and adjacent healthy skin sharply; do not infer a pathogen from fruit spots alone.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_calyx_attachment', label: 'Tomato — calyx attachment', organ: 'fruit', instruction: 'Photograph the stem-end/calyx attachment and surrounding fruit surface.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_fruit_cross_section', label: 'Tomato — fruit cross-section', organ: 'fruit_flesh', instruction: 'On a harvested representative fruit only, photograph the cut surface and internal tissue; keep a separate sample for laboratory examination.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_field_pattern', label: 'Tomato — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together, showing row pattern, drainage and nearby crop boundaries.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'tomato_transplant_plug', label: 'Tomato — transplant plug', organ: 'planting_material', instruction: 'Photograph the transplant, stem base and root plug before planting; do not pull up established plants solely for inspection.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
+export const PEPPER_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'pepper_whole_plant', label: 'Pepper — Whole plant', organ: 'whole_plant', instruction: 'Photograph the complete pepper plant and surrounding canopy.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_seedling', label: 'Pepper — Seedling', organ: 'seedling', instruction: 'Capture the seedling from above with the stem visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_upper_leaf', label: 'Pepper — Upper leaf surface', organ: 'leaf', instruction: 'Capture a representative mature upper leaf in even light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_lower_leaf', label: 'Pepper — Lower leaf surface', organ: 'leaf', instruction: 'Capture older/lower foliage and the full leaf blade.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_underside', label: 'Pepper — Leaf underside', organ: 'leaf', instruction: 'Turn the leaf gently; include veins and any visible insects.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_lesion_closeup', label: 'Pepper — Leaf symptom close-up', organ: 'leaf', instruction: 'Photograph lesion margins sharply with surrounding healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_leaf_curl_detail', label: 'Pepper — Leaf curl detail', organ: 'leaf', instruction: 'Show leaf shape, underside and growing tip without detaching the plant.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_base_external', label: 'Pepper — Stem base', organ: 'stem', instruction: 'Show the collar and soil line without obscuring discoloration.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_cross_section', label: 'Pepper — Stem cross-section', organ: 'stem', instruction: 'Only capture a fresh cut if already safely available; do not cut a healthy plant solely for the app.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_root_washed', label: 'Pepper — Washed roots', organ: 'root', instruction: 'If an affected plant is already uprooted, gently rinse roots and show the full root system.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_flower_cluster', label: 'Pepper — Flower cluster', organ: 'flower', instruction: 'Capture flowers and nearby nodes for flower drop or feeding observations.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_green_fruit_cluster', label: 'Pepper — Green fruit cluster', organ: 'fruit', instruction: 'Show fruit shape, calyx and attachment to the plant.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_ripe_fruit', label: 'Pepper — Ripe fruit', organ: 'fruit', instruction: 'Show colour and whole-fruit condition under neutral light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_fruit_lesion_closeup', label: 'Pepper — Fruit lesion close-up', organ: 'fruit', instruction: 'Capture the lesion edge, not only the damaged centre.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_calyx_attachment', label: 'Pepper — Calyx attachment', organ: 'fruit', instruction: 'Show the calyx, stem attachment and any rot or insect entry.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_fruit_cross_section', label: 'Pepper — Fruit cross-section', organ: 'fruit_flesh', instruction: 'Use an already harvested affected fruit; show internal tissue and lesion depth.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_field_pattern', label: 'Pepper — Field pattern', organ: 'field', instruction: 'Photograph the affected patch and surrounding healthy plants.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_transplant_plug', label: 'Pepper — Transplant plug', organ: 'planting_material', instruction: 'Show the plug/root ball and stem base if available.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : cropKey === 'eggplant' ? EGGPLANT_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : cropKey === 'eggplant' ? 'eggplant_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -164,6 +265,65 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['groundnut_whole_plant', 'groundnut_upper_leaf'],
     };
     return groundnutViews[category || 'leaf'] || groundnutViews.leaf;
+  }
+  if (cropKey === 'tomato') {
+    const tomatoViews: Record<string, DiagnosticView[]> = {
+      leaf: ['tomato_upper_leaf','tomato_lower_leaf','tomato_leaf_underside','tomato_leaf_lesion_closeup'],
+      stem: ['tomato_stem_base_external','tomato_stem_cross_section'],
+      root: ['tomato_root_washed','tomato_whole_plant'],
+      flower: ['tomato_flower_cluster','tomato_whole_plant'],
+      fruit: ['tomato_green_fruit_cluster','tomato_ripe_fruit','tomato_fruit_lesion_closeup'],
+      fruit_flesh: ['tomato_fruit_lesion_closeup','tomato_fruit_cross_section'],
+      seedling: ['tomato_seedling','tomato_transplant_plug'],
+      planting_material: ['tomato_transplant_plug','tomato_seedling'],
+      field: ['tomato_field_pattern','tomato_whole_plant'],
+      whole_plant: ['tomato_whole_plant','tomato_upper_leaf'],
+    };
+    return tomatoViews[category || 'leaf'] || tomatoViews.leaf;
+  }
+  if (cropKey === 'pepper') {
+    const pepperViews: Record<string, DiagnosticView[]> = {
+      leaf: ['pepper_upper_leaf','pepper_lower_leaf','pepper_leaf_underside','pepper_leaf_lesion_closeup'],
+      stem: ['pepper_stem_base_external','pepper_stem_cross_section'],
+      root: ['pepper_root_washed','pepper_stem_base_external'],
+      flower: ['pepper_flower_cluster','pepper_whole_plant'],
+      fruit: ['pepper_green_fruit_cluster','pepper_ripe_fruit','pepper_fruit_lesion_closeup','pepper_calyx_attachment'],
+      fruit_flesh: ['pepper_fruit_lesion_closeup','pepper_fruit_cross_section'],
+      seedling: ['pepper_seedling','pepper_transplant_plug'],
+      planting_material: ['pepper_transplant_plug','pepper_seedling'],
+      field: ['pepper_field_pattern','pepper_whole_plant'],
+      whole_plant: ['pepper_whole_plant','pepper_upper_leaf'],
+    };
+    return pepperViews[category || 'leaf'] || pepperViews.leaf;
+  }
+  if (cropKey === 'eggplant') {
+    const eggplantViews: Record<string, DiagnosticView[]> = {
+      leaf: ['eggplant_upper_leaf','eggplant_lower_leaf','eggplant_leaf_underside','eggplant_leaf_lesion_closeup'],
+      stem: ['eggplant_stem_base_external','eggplant_stem_cross_section'],
+      root: ['eggplant_root_washed','eggplant_whole_plant'],
+      flower: ['eggplant_flower_cluster','eggplant_whole_plant'],
+      fruit: ['eggplant_fruit_cluster','eggplant_green_fruit','eggplant_ripe_fruit','eggplant_fruit_lesion_closeup','eggplant_calyx_attachment'],
+      fruit_flesh: ['eggplant_fruit_lesion_closeup','eggplant_fruit_cross_section'],
+      seedling: ['eggplant_seedling','eggplant_transplant_plug'],
+      planting_material: ['eggplant_transplant_plug','eggplant_seedling'],
+      field: ['eggplant_field_pattern','eggplant_whole_plant'],
+      whole_plant: ['eggplant_whole_plant','eggplant_upper_leaf'],
+    };
+    return eggplantViews[category || 'leaf'] || eggplantViews.leaf;
+  }
+  if (cropKey === 'yam') {
+    const yamViews: Record<string, DiagnosticView[]> = {
+      leaf: ['yam_leaf_upper', 'yam_leaf_lower', 'yam_leaf_lesion_closeup'],
+      stem: ['yam_vine_base', 'yam_stem_external', 'yam_stem_cross_section'],
+      vine_node: ['yam_tendril_and_leaf_node', 'yam_whole_vine'],
+      root: ['yam_root_system', 'yam_vine_base'],
+      tuber: ['yam_tuber_whole', 'yam_tuber_skin_closeup', 'yam_tuber_eye_bud'],
+      tuber_flesh: ['yam_tuber_cut_surface', 'yam_tuber_rot_margin', 'yam_tuber_cross_section'],
+      field: ['yam_field_pattern', 'yam_whole_vine'],
+      storage: ['yam_storage_conditions', 'yam_tuber_whole'],
+      whole_plant: ['yam_whole_vine', 'yam_leaf_upper'],
+    };
+    return yamViews[category || 'leaf'] || yamViews.leaf;
   }
   if (category === 'ear_rot' || category === 'fungal_ear_rot') {
     return ['ear_husk_intact', 'ear_husk_opened', 'ear_kernel_closeup', 'ear_base', 'ear_tip'];
