@@ -306,10 +306,10 @@ export default function FarmsList() {
                   ) : null}
                 </View>
                 <View style={styles.actions}>
-                  <Pressable onPress={() => { setEditingFarm(farm); setEditedName(farm.name || ''); }} style={styles.editBtn}>
+                  <Pressable onPress={(event) => { event.stopPropagation(); setEditingFarm(farm); setEditedName(farm.name || ''); }} style={styles.editBtn}>
                     <Text style={styles.editBtnTxt}>EDIT</Text>
                   </Pressable>
-                  <Pressable onPress={() => deleteFarm(farm.id, farm.name, !!farm.is_plot, farm.is_agent_farm ? farm.farmer_farm_id : undefined)} style={styles.delBtn}>
+                  <Pressable onPress={(event) => { event.stopPropagation(); deleteFarm(farm.id, farm.name, !!farm.is_plot, farm.is_agent_farm ? farm.farmer_farm_id : undefined); }} style={styles.delBtn}>
                     <Text style={styles.delBtnTxt}>×</Text>
                   </Pressable>
                 </View>
