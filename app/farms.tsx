@@ -30,27 +30,67 @@ export default function FarmsList() {
         { data: plotData, error: plotError },
         { data: legacyFarms, error: farmError },
         { data: plotRegistry, error: registryError },
+        { data: agentFarms, error: agentFarmError },
+        { data: farmerRegistry, error: farmerRegistryError },
+        { data: userProfile, error: profileError },
       ] = await Promise.all([
         supabase.rpc('gaia_list_accessible_farm_plots'),
         supabase.from('farms').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
         supabase.from('farm_plots').select('farm_id').eq('farmer_id', user.id),
+        supabase.from('farmer_farms').select('*').eq('farmer_user_id', user.id)
+          .eq('is_archived', false).order('created_at', { ascending: false }),
+        supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop')
+          .eq('user_id', user.id).maybeSingle(),
+        supabase.from('user_profiles').select('operating_country_code,residence_country_code,operating_state,operating_lga,ward')
+          .eq('user_id', user.id).maybeSingle(),
       ]);
       if (plotError) throw plotError;
       if (farmError) throw farmError;
       if (registryError) throw registryError;
+      if (agentFarmError) throw agentFarmError;
+      if (farmerRegistryError) throw farmerRegistryError;
+      if (profileError) throw profileError;
+
       const plots = Array.isArray(plotData) ? plotData : [];
-      // Keep archived plot parents out of the legacy-farm list.
+      const agentRows = Array.isArray(agentFarms) ? agentFarms : [];
+      const linkedPlotIds = new Set(agentRows.map((f: any) => f.satellite_plot_id).filter(Boolean));
       const representedFarmIds = new Set((plotRegistry || []).map((p: any) => p.farm_id));
+      const visiblePlots = plots.filter((p: any) => !linkedPlotIds.has(p.plot_id));
       const legacy = (legacyFarms || [])
         .filter((f: any) => !representedFarmIds.has(f.id))
         .map((f: any) => ({ ...f, is_legacy_farm: true }));
+
+      const location = {
+        country_code: userProfile?.operating_country_code || userProfile?.residence_country_code || null,
+        state: farmerRegistry?.state || userProfile?.operating_state || null,
+        lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
+        community: farmerRegistry?.community || null,
+        ward: farmerRegistry?.ward || userProfile?.ward || null,
+      };
+
       setFarms([
-        ...plots.map((p: any) => ({
+        ...visiblePlots.map((p: any) => ({
           ...p,
-          country: (legacyFarms || []).find((f: any) => f.id === p.farm_id)?.country || p.country,
           id: p.plot_id,
           name: p.plot_name || p.farm_name || 'Farm plot',
           is_plot: true,
+        })),
+        ...agentRows.map((f: any) => ({
+          ...f,
+          id: f.satellite_plot_id || f.id,
+          farmer_farm_id: f.id,
+          farm_id: f.satellite_farm_id,
+          plot_id: f.satellite_plot_id,
+          name: f.name || 'Agent-registered farm',
+          crop: farmerRegistry?.primary_crops || farmerRegistry?.crop || null,
+          area_hectares: f.polygon_area_hectares,
+          polygon: f.polygon_geojson,
+          ...location,
+          boundary_status: f.boundary_status,
+          is_agent_farm: true,
+          is_plot: !!f.satellite_plot_id,
+          satellite_farm_id: f.satellite_farm_id,
+          satellite_plot_id: f.satellite_plot_id,
         })),
         ...legacy,
       ]);
@@ -78,7 +118,12 @@ export default function FarmsList() {
     }
     setSavingName(true);
     try {
-      if (editingFarm.is_plot) {
+      if (editingFarm.is_agent_farm) {
+        const { error } = await supabase.from('farmer_farms')
+          .update({ name, updated_at: new Date().toISOString() })
+          .eq('id', editingFarm.farmer_farm_id).eq('farmer_user_id', user?.id);
+        if (error) throw error;
+      } else if (editingFarm.is_plot) {
         const { error: plotError } = await supabase.from('farm_plots')
           .update({ plot_name: name, updated_at: new Date().toISOString() })
           .eq('id', editingFarm.id).eq('farmer_id', user?.id);
@@ -102,12 +147,17 @@ export default function FarmsList() {
     }
   };
 
-  const deleteFarm = (id: string, name: string, isPlot = false) => {
+  const deleteFarm = (id: string, name: string, isPlot = false, agentFarmId?: string) => {
     Alert.alert('Delete Farm?', `Are you sure you want to delete "${name}"?`, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: async () => {
         try {
-          if (isPlot) {
+          if (agentFarmId) {
+            const { error } = await supabase.rpc('gaia_archive_my_farmer_farm', {
+              p_farmer_farm_id: agentFarmId,
+            });
+            if (error) throw error;
+          } else if (isPlot) {
             const { error } = await supabase.from('farm_plots')
               .update({ status: 'archived', is_active: false, updated_at: new Date().toISOString() })
               .eq('id', id).eq('farmer_id', user?.id);
@@ -181,10 +231,25 @@ export default function FarmsList() {
             return (
               <Pressable
                 key={farm.id}
-                onPress={() => router.push({
-                  pathname: '/satellite-intelligence',
-                  params: farm.is_plot ? { plotId: farm.id, farmId: farm.farm_id } : { farmId: farm.id },
-                } as any)}
+                onPress={() => {
+                  if (farm.is_agent_farm && (farm.boundary_status !== 'approved' || !farm.satellite_farm_id || !farm.satellite_plot_id)) {
+                    Alert.alert(
+                      'Satellite access pending',
+                      farm.boundary_status === 'rejected'
+                        ? 'The farm boundary was rejected. The agent must correct and resubmit it for Ministry review.'
+                        : farm.boundary_status === 'invalidated'
+                          ? 'This farm boundary was invalidated. Fresh GPS evidence and Ministry approval are required.'
+                          : 'The farm is registered, but satellite analytics unlock only after its mapped boundary receives Ministry approval.'
+                    );
+                    return;
+                  }
+                  router.push({
+                    pathname: '/satellite-intelligence',
+                    params: farm.is_agent_farm
+                      ? { plotId: farm.satellite_plot_id, farmId: farm.satellite_farm_id }
+                      : farm.is_plot ? { plotId: farm.id, farmId: farm.farm_id } : { farmId: farm.id },
+                  } as any);
+                }}
                 style={styles.card}
               >
                 <View style={styles.cardIcon}>
@@ -196,14 +261,25 @@ export default function FarmsList() {
                     {farm.crop || 'Mixed Crops'} · {ha.toFixed(2)} ha
                   </Text>
                   <Text style={styles.cardLoc}>
-                    📍 {[farm.community, farm.lga, farm.state, farm.country].filter(Boolean).join(', ') || 'Location not provided'}
+                    📍 {[farm.community, farm.ward, farm.lga, farm.state, countryName(farm.country_code || farm.country)].filter(Boolean).join(', ') || 'Location not provided'}
                   </Text>
+                  {farm.is_agent_farm ? (
+                    <Text style={styles.farmStatus}>
+                      {farm.boundary_status === 'approved' && farm.satellite_farm_id
+                        ? '● MINISTRY APPROVED · SATELLITE READY'
+                        : farm.boundary_status === 'rejected'
+                          ? '● REJECTED · RESUBMISSION REQUIRED'
+                          : farm.boundary_status === 'invalidated'
+                            ? '● INVALIDATED · FRESH EVIDENCE REQUIRED'
+                            : '● REGISTERED · MINISTRY REVIEW PENDING'}
+                    </Text>
+                  ) : null}
                 </View>
                 <View style={styles.actions}>
                   <Pressable onPress={() => { setEditingFarm(farm); setEditedName(farm.name || ''); }} style={styles.editBtn}>
                     <Text style={styles.editBtnTxt}>EDIT</Text>
                   </Pressable>
-                  <Pressable onPress={() => deleteFarm(farm.id, farm.name, !!farm.is_plot)} style={styles.delBtn}>
+                  <Pressable onPress={() => deleteFarm(farm.id, farm.name, !!farm.is_plot, farm.is_agent_farm ? farm.farmer_farm_id : undefined)} style={styles.delBtn}>
                     <Text style={styles.delBtnTxt}>×</Text>
                   </Pressable>
                 </View>
@@ -231,6 +307,16 @@ export default function FarmsList() {
     </View>
   );
 }
+
+const countryName = (code?: string | null) => {
+  if (!code) return null;
+  try {
+    const DisplayNames = (Intl as any).DisplayNames;
+    return DisplayNames ? new DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) || code : code.toUpperCase();
+  } catch {
+    return code.toUpperCase();
+  }
+};
 
 const createStyles = (p: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: p.obsidian },
@@ -263,6 +349,7 @@ const createStyles = (p: any) => StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '800', color: p.text },
   cardSub: { fontSize: 12, color: p.neon, fontWeight: '600', marginTop: 2 },
   cardLoc: { fontSize: 11, color: p.textMuted, marginTop: 6 },
+  farmStatus: { fontSize: 9, color: p.neon, fontWeight: '900', letterSpacing: 0.4, marginTop: 7 },
   actions: { alignItems: 'center', gap: 8 },
   editBtn: { paddingHorizontal: 9, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: p.neon },
   editBtnTxt: { fontSize: 9, color: p.neon, fontWeight: '900', letterSpacing: 0.5 },
