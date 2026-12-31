@@ -38,7 +38,7 @@ export type DiagnosticCaseAnalysis = {
   analysis_version?: string;
 };
 
-async function readJson<T>(response: Response): Promise<T> {
+async function readJson<T>(response: any): Promise<T> {
   const body = await response.text();
   let parsed: any = {};
   try { parsed = body ? JSON.parse(body) : {}; } catch {}
