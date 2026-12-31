@@ -6,6 +6,7 @@ import {
   SOYBEAN_CAPTURE_PROFILES,
   GROUNDNUT_CAPTURE_PROFILES,
   YAM_CAPTURE_PROFILES,
+  TOMATO_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -118,4 +119,26 @@ test('yam recommendations remain organ-specific and isolated', () => {
   assert.deepEqual(getRecommendedViews('storage', 'yam'), [
     'yam_storage_conditions', 'yam_tuber_whole',
   ]);
+});
+
+
+test('tomato exposes 18 crop-scoped views across vegetative, reproductive and fruit organs', () => {
+  assert.equal(TOMATO_CAPTURE_PROFILES.length, 18);
+  assert.equal(getCaptureProfiles('tomato'), TOMATO_CAPTURE_PROFILES);
+  assert.ok(TOMATO_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('tomato_')));
+  assert.ok(TOMATO_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'tomato').key, 'tomato_upper_leaf');
+});
+
+test('tomato recommendations remain organ-specific', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'tomato'), [
+    'tomato_upper_leaf', 'tomato_lower_leaf', 'tomato_leaf_underside', 'tomato_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('stem', 'tomato'), [
+    'tomato_stem_base_external', 'tomato_stem_cross_section',
+  ]);
+  assert.deepEqual(getRecommendedViews('fruit', 'tomato'), [
+    'tomato_green_fruit_cluster', 'tomato_ripe_fruit', 'tomato_fruit_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('root', 'tomato'), ['tomato_root_washed', 'tomato_whole_plant']);
 });
