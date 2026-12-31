@@ -488,7 +488,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               )}
 
               <AskGaiaPanel
-                disease={top?.label || ''}
+                disease={result.diagnostic_status === 'provisional_triage' ? '' : (top?.label || '')}
                 cropLabel={selected.label}
                 contextType={config.contextType || 'crop'}
                 confidence={result.diagnostic_status === 'provisional_triage' ? undefined : (typeof top?.confidence === 'number' ? top.confidence : undefined)}
