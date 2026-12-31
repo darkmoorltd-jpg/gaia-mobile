@@ -324,7 +324,7 @@ export default function Verify() {
 
       // If new farm, immediately go draw polygon
       if (farmModal?.mode === 'add' && data.farm_id) {
-        router.push(`/farm-mapping?farmId=${data.farm_id}&farmerId=${selected.user_id}` as any);
+        router.push(`/agent/farm-mapping?farmId=${data.farm_id}&farmerId=${selected.user_id}` as any);
       }
     } catch (e: any) {
       Alert.alert('Failed', e.message);
@@ -355,7 +355,7 @@ export default function Verify() {
   };
 
   const drawPolygon = (farm: Farm) => {
-    router.push(`/farm-mapping?farmId=${farm.id}&farmerId=${selected.user_id}` as any);
+    router.push(`/agent/farm-mapping?farmId=${farm.id}&farmerId=${selected.user_id}` as any);
   };
 
   // ── Enterprises ──
