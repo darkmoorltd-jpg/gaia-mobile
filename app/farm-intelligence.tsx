@@ -85,9 +85,8 @@ export default function FarmIntelligenceScreen() {
         .select("id,farm_id,plot_name,area_hectares,crop,status,soil_ph,soil_organic_carbon,soil_nitrogen,soil_sand_pct,soil_clay_pct,soil_silt_pct,soil_texture_class,soil_cec,soil_bulk_density,soil_quality_score,soil_grids_json,soil_grids_fetched_at,notes")
         .eq("farm_id", farmId);
       const plotsPromise = safeQuery("soil and plots", effectivePlotId ? plotQuery.eq("id", effectivePlotId) : plotQuery);
-      const cropsPromise = farmerUserId
-        ? safeQuery("crop records", supabase.from("farmer_crops").select("id,crop,planting_date,expected_yield,season").eq("user_id", farmerUserId).order("planting_date", { ascending: false }).limit(30))
-        : Promise.resolve([]);
+      // farmer_crops is farmer-scoped, not farm-scoped. Do not attach those rows
+      // to an individual farm; farm-specific crop lifecycle comes from farming_calendar.
       const calendarPromise = safeQuery("farm calendar", supabase.from("farming_calendar")
         .select("id,crop,planting_date,location,activities,crop_group,state,source,hectares,updated_at")
         .eq("farm_id", farmId).order("planting_date", { ascending: false }).limit(20));
@@ -106,10 +105,10 @@ export default function FarmIntelligenceScreen() {
         .select("id,captured_date,index_type,mean_value,min_value,max_value,cloud_pct,healthy_pct,moderate_pct,stressed_pct,bare_pct,water_pct,source,plot_id")
         .eq("farm_id", farmId)
         .order("captured_date", { ascending: false }).limit(24));
-      const [plots, crops, calendar, journal, fieldJournal, environment, alerts, satellite] = await Promise.all([
-        plotsPromise, cropsPromise, calendarPromise, journalPromise, fieldPromise, environmentPromise, alertsPromise, satellitePromise,
+      const [plots, calendar, journal, fieldJournal, environment, alerts, satellite] = await Promise.all([
+        plotsPromise, calendarPromise, journalPromise, fieldPromise, environmentPromise, alertsPromise, satellitePromise,
       ]);
-      setEvidence({ plots, crops, calendar, journal, fieldJournal, environment, alerts, satellite, errors });
+      setEvidence({ plots, crops: [], calendar, journal, fieldJournal, environment, alerts, satellite, errors });
     } catch (error: any) {
       setFarm(null);
       Alert.alert("Farm unavailable", error?.message || "Could not load this farm.");
@@ -202,10 +201,7 @@ export default function FarmIntelligenceScreen() {
         </Section>
 
         <Section title="CROP LIFECYCLE" styles={styles}>
-          {evidence.crops.length || evidence.calendar.length ? <>
-            {evidence.crops.map(row => <DataCard key={String(row.id)} title={row.crop || "Crop not named"} subtitle={row.season || "Farmer crop record"} detail={`Planting: ${dateLabel(row.planting_date)} · Expected yield: ${valueLabel(row.expected_yield)}`} styles={styles} />)}
-            {evidence.calendar.map(row => <DataCard key={row.id} title={row.crop || row.crop_group || "Calendar entry"} subtitle={`Planting: ${dateLabel(row.planting_date)} · ${row.source || "source not recorded"}`} detail={calendarSummary(row.activities)} styles={styles} />)}
-          </> : <Empty text="No crop lifecycle or farm calendar records are linked to this farm yet." styles={styles} />}
+          {evidence.calendar.length ? evidence.calendar.map(row => <DataCard key={row.id} title={row.crop || row.crop_group || "Calendar entry"} subtitle={`Planting: ${dateLabel(row.planting_date)} · ${row.source || "source not recorded"}`} detail={calendarSummary(row.activities)} styles={styles} />) : <Empty text="No farm-specific crop lifecycle or calendar records are linked to this farm yet." styles={styles} />}
         </Section>
 
         <Section title="SATELLITE OBSERVATIONS" styles={styles} action={<Pressable onPress={() => router.push({ pathname: "/satellite-intelligence", params: { farmId, ...(plotId ? { plotId } : {}) } } as any)}><Text style={styles.link}>OPEN MAP ↗</Text></Pressable>}>
