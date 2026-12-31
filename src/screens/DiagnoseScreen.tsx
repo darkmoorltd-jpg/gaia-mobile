@@ -52,6 +52,7 @@ export interface DiagnoseConfig {
 }
 
 export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
+  const multiViewCasesEnabled = process.env.EXPO_PUBLIC_GAIA_DIAGNOSTIC_CASES_ENABLED === 'true';
   const { t } = useTranslation();
   const { palette } = useTheme();
   const styles = createStyles(palette);
@@ -123,7 +124,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
     if (!autoTrigger || !imageUri) return;
     setAutoTrigger(false);
     // QuickScan must not bypass the crop evidence-case workflow.
-    if (config.contextType === 'crop') addCurrentViewToCase();
+    if (config.contextType === 'crop' && multiViewCasesEnabled) addCurrentViewToCase();
     else analyze();
   }, [autoTrigger, imageUri]);
   const cameraRef = useRef<CameraView>(null);
@@ -942,7 +943,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </Pressable>
             </View>
 
-            {imageUri && config.contextType === 'crop' ? (
+            {imageUri && config.contextType === 'crop' && multiViewCasesEnabled ? (
               <>
                 <Pressable onPress={addCurrentViewToCase} disabled={loading} style={styles.cta}>
                   {loading
@@ -955,13 +956,13 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </>
             ) : null}
 
-            {imageUri && config.contextType !== 'crop' ? (
+            {imageUri && (config.contextType !== 'crop' || !multiViewCasesEnabled) ? (
               <Pressable onPress={analyze} disabled={loading} style={styles.cta}>
-                {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>ANALYZE WITH AI</Text>}
+                {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>{config.contextType === 'crop' ? 'RUN PROVISIONAL SINGLE-PHOTO TRIAGE' : 'ANALYZE WITH AI'}</Text>}
               </Pressable>
             ) : null}
 
-            {diagnosticCaseId && config.contextType === 'crop' ? (
+            {diagnosticCaseId && config.contextType === 'crop' && multiViewCasesEnabled ? (
               <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
                 <Text style={{ color: '#fff', fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
