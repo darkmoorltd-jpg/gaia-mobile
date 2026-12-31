@@ -7,6 +7,7 @@ import {
   GROUNDNUT_CAPTURE_PROFILES,
   YAM_CAPTURE_PROFILES,
   TOMATO_CAPTURE_PROFILES,
+  PEPPER_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -141,4 +142,27 @@ test('tomato recommendations remain organ-specific', () => {
     'tomato_green_fruit_cluster', 'tomato_ripe_fruit', 'tomato_fruit_lesion_closeup',
   ]);
   assert.deepEqual(getRecommendedViews('root', 'tomato'), ['tomato_root_washed', 'tomato_whole_plant']);
+});
+
+test('pepper exposes 18 crop-scoped views across vegetative and reproductive organs', () => {
+  assert.equal(PEPPER_CAPTURE_PROFILES.length, 18);
+  assert.equal(getCaptureProfiles('pepper'), PEPPER_CAPTURE_PROFILES);
+  assert.ok(PEPPER_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('pepper_')));
+  assert.ok(PEPPER_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'pepper').key, 'pepper_upper_leaf');
+});
+
+test('pepper recommendations remain crop- and organ-specific', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'pepper'), [
+    'pepper_upper_leaf', 'pepper_lower_leaf', 'pepper_leaf_underside', 'pepper_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('stem', 'pepper'), [
+    'pepper_stem_base_external', 'pepper_stem_cross_section',
+  ]);
+  assert.deepEqual(getRecommendedViews('fruit', 'pepper'), [
+    'pepper_green_fruit_cluster', 'pepper_ripe_fruit', 'pepper_fruit_lesion_closeup', 'pepper_calyx_attachment',
+  ]);
+  assert.deepEqual(getRecommendedViews('fruit_flesh', 'pepper'), [
+    'pepper_fruit_lesion_closeup', 'pepper_fruit_cross_section',
+  ]);
 });
