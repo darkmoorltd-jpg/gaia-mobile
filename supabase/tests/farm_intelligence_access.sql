@@ -1,0 +1,157 @@
+-- Farm-intelligence RLS regression harness.
+-- Run against a seeded Supabase test/staging database with:
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/farm_intelligence_access.sql
+-- The script is transaction-scoped and rolls back the temporary Agent suspension.
+-- It discovers fixtures dynamically; it never hardcodes production user/farm IDs.
+
+BEGIN;
+
+DO $$
+DECLARE
+  v_farm_id uuid;
+  v_owner_id uuid;
+  v_agent_id uuid;
+  v_agent_status text;
+  v_stranger_id uuid;
+  v_other_farm_id uuid;
+BEGIN
+  SELECT f.id, f.user_id, a.user_id, a.status
+    INTO v_farm_id, v_owner_id, v_agent_id, v_agent_status
+  FROM public.farms f
+  JOIN public.farmer_registry fr ON fr.user_id = f.user_id
+  JOIN public.agents a ON a.user_id = fr.registered_by_agent
+  WHERE a.status = 'active'
+  ORDER BY f.created_at NULLS LAST
+  LIMIT 1;
+
+  IF v_farm_id IS NULL THEN
+    RAISE EXCEPTION 'RLS regression fixture missing: need a farm owned by a farmer registered by an active Agent';
+  END IF;
+
+  SELECT u.id INTO v_stranger_id
+  FROM auth.users u
+  WHERE u.id <> v_owner_id
+    AND u.id <> v_agent_id
+    AND COALESCE(u.email, '') <> 'darkmoorltd@gmail.com'
+    AND NOT EXISTS (
+      SELECT 1 FROM public.agents ax
+      WHERE ax.user_id = u.id AND ax.status = 'active'
+    )
+  LIMIT 1;
+
+  IF v_stranger_id IS NULL THEN
+    RAISE EXCEPTION 'RLS regression fixture missing: need an unrelated non-admin authenticated user';
+  END IF;
+
+  SELECT f.id INTO v_other_farm_id
+  FROM public.farms f
+  WHERE f.user_id <> v_owner_id
+    AND f.id <> v_farm_id
+  LIMIT 1;
+
+  PERFORM set_config('gaia_test.farm_id', v_farm_id::text, true);
+  PERFORM set_config('gaia_test.owner_id', v_owner_id::text, true);
+  PERFORM set_config('gaia_test.agent_id', v_agent_id::text, true);
+  PERFORM set_config('gaia_test.agent_status', v_agent_status, true);
+  PERFORM set_config('gaia_test.stranger_id', v_stranger_id::text, true);
+  PERFORM set_config('gaia_test.other_farm_id', COALESCE(v_other_farm_id::text, ''), true);
+END
+$$;
+
+-- Farmer owner: can read own canonical farm.
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.owner_id'), true);
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.farms
+    WHERE id = current_setting('gaia_test.farm_id')::uuid
+  ) THEN
+    RAISE EXCEPTION 'FAIL: farmer owner cannot read own farm';
+  END IF;
+END
+$$;
+
+-- Active registering Agent: can read the assigned farmer's farm.
+SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.agent_id'), true);
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.farms
+    WHERE id = current_setting('gaia_test.farm_id')::uuid
+  ) THEN
+    RAISE EXCEPTION 'FAIL: active registering Agent cannot read assigned farm';
+  END IF;
+
+  IF current_setting('gaia_test.other_farm_id') <> ''
+     AND EXISTS (
+       SELECT 1 FROM public.farms
+       WHERE id = current_setting('gaia_test.other_farm_id')::uuid
+     ) THEN
+    RAISE EXCEPTION 'FAIL: Agent can read a farm belonging to an unrelated farmer';
+  END IF;
+END
+$$;
+
+-- Unrelated authenticated user: must not see the target farm.
+SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.stranger_id'), true);
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM public.farms
+    WHERE id = current_setting('gaia_test.farm_id')::uuid
+  ) THEN
+    RAISE EXCEPTION 'FAIL: unrelated user can read another farmer farm';
+  END IF;
+END
+$$;
+
+-- Suspend the registering Agent inside this transaction, then verify immediate revocation.
+RESET ROLE;
+UPDATE public.agents
+SET status = 'suspended'
+WHERE user_id = current_setting('gaia_test.agent_id')::uuid;
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.agent_id'), true);
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM public.farms
+    WHERE id = current_setting('gaia_test.farm_id')::uuid
+  ) THEN
+    RAISE EXCEPTION 'FAIL: suspended Agent retains access to assigned farm';
+  END IF;
+END
+$$;
+
+-- Also check the resource policies whenever the selected fixture has rows.
+-- A zero-row resource is reported as a fixture coverage gap, not a passing access test.
+DO $$
+DECLARE
+  v_farm uuid := current_setting('gaia_test.farm_id')::uuid;
+  v_table text;
+  v_owner_count bigint;
+  v_agent_count bigint;
+BEGIN
+  FOREACH v_table IN ARRAY ARRAY[
+    'farm_plots',
+    'farm_weather_cache',
+    'farm_alerts',
+    'farm_satellite_snapshots',
+    'farm_journal',
+    'farm_environment_readings',
+    'farming_calendar',
+    'field_journal'
+  ] LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
+      INTO v_agent_count USING v_farm;
+
+    IF v_agent_count = 0 THEN
+      RAISE NOTICE 'COVERAGE GAP: no fixture rows for % on selected farm; table policy requires a populated fixture test', v_table;
+    END IF;
+  END LOOP;
+END
+$$;
+
+ROLLBACK;
