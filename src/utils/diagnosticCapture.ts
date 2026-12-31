@@ -9,11 +9,15 @@ export type DiagnosticView =
   | 'sweetpotato_fibrous_root_system' | 'sweetpotato_storage_root_exterior'
   | 'sweetpotato_storage_root_cross_section' | 'sweetpotato_root_damage_closeup'
   | 'sweetpotato_field_pattern' | 'sweetpotato_planting_vine_cutting'
-  | 'sweetpotato_storage_root_storage';
+  | 'sweetpotato_storage_root_storage'
+  | 'soybean_whole_plant' | 'soybean_seedling' | 'soybean_upper_leaf' | 'soybean_lower_leaf'
+  | 'soybean_leaf_underside' | 'soybean_leaf_lesion_closeup' | 'soybean_leaf_pustule_closeup'
+  | 'soybean_stem_base' | 'soybean_stem_cross_section' | 'soybean_root_washed' | 'soybean_root_nodules'
+  | 'soybean_pod_cluster' | 'soybean_pod_closeup' | 'soybean_seed_closeup' | 'soybean_field_pattern';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage';
+  | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -62,18 +66,36 @@ export const SWEETPOTATO_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'sweetpotato_storage_root_storage', label: 'Sweet potato — stored root', organ: 'storage', instruction: 'Photograph the stored root and storage conditions, including any spread of decay between roots.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
 ];
 
+export const SOYBEAN_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'soybean_whole_plant', label: 'Soybean — whole plant', organ: 'whole_plant', instruction: 'Photograph the whole soybean plant and canopy, including its growth habit and surrounding plants.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'soybean_seedling', label: 'Soybean — seedling', organ: 'seedling', instruction: 'Photograph the complete seedling, cotyledons, first leaves and soil line.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'soybean_upper_leaf', label: 'Soybean — upper leaf surface', organ: 'leaf', instruction: 'Photograph a fully expanded upper leaf with the whole leaflet and visible symptoms.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'soybean_lower_leaf', label: 'Soybean — older/lower leaf', organ: 'leaf', instruction: 'Photograph an older lower leaf to compare symptom age and distribution.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'soybean_leaf_underside', label: 'Soybean — leaf underside', organ: 'leaf', instruction: 'Turn over an affected leaflet and photograph the underside in open shade; do not rub off pustules.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'soybean_leaf_lesion_closeup', label: 'Soybean — lesion close-up', organ: 'leaf', instruction: 'Take a sharply focused close-up of lesion centres and margins, including adjacent healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_leaf_pustule_closeup', label: 'Soybean — pustule close-up', organ: 'leaf', instruction: 'Photograph raised structures on the underside with sharp focus and scale; do not infer pathogen identity.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_stem_base', label: 'Soybean — stem base', organ: 'stem', instruction: 'Photograph the stem at the soil line, including basal discoloration, lesions or constriction.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'soybean_stem_cross_section', label: 'Soybean — stem cross-section', organ: 'stem', instruction: 'Cut a representative affected stem and photograph internal tissue and vascular discoloration.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_root_washed', label: 'Soybean — washed roots', organ: 'root', instruction: 'Carefully expose and rinse roots; photograph root lesions, branching and overall root condition.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'soybean_root_nodules', label: 'Soybean — root nodules', organ: 'root', instruction: 'Photograph nodules attached to washed roots. If cut, show internal colour; appearance alone does not prove nitrogen fixation.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_pod_cluster', label: 'Soybean — pod cluster', organ: 'pod', instruction: 'Photograph several attached pods on the plant, showing pod set, distribution and visible damage.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'soybean_pod_closeup', label: 'Soybean — pod close-up', organ: 'pod', instruction: 'Photograph affected pods closely, including punctures, discoloration and shrivelling.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_seed_closeup', label: 'Soybean — seed close-up', organ: 'seed', instruction: 'Photograph representative seeds against a plain background, showing seed coat discoloration or shrivelling.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'soybean_field_pattern', label: 'Soybean — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together to show field distribution and low-lying areas.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -89,6 +111,19 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['sweetpotato_whole_plant', 'sweetpotato_upper_leaf'],
     };
     return sweetPotatoViews[category || 'leaf'] || sweetPotatoViews.leaf;
+  }
+  if (cropKey === 'soybean') {
+    const soybeanViews: Record<string, DiagnosticView[]> = {
+      leaf: ['soybean_upper_leaf', 'soybean_lower_leaf', 'soybean_leaf_underside', 'soybean_leaf_lesion_closeup'],
+      stem: ['soybean_stem_base', 'soybean_stem_cross_section'],
+      root: ['soybean_root_washed', 'soybean_root_nodules', 'soybean_whole_plant'],
+      pod: ['soybean_pod_cluster', 'soybean_pod_closeup'],
+      seed: ['soybean_seed_closeup', 'soybean_pod_closeup'],
+      seedling: ['soybean_seedling', 'soybean_stem_base'],
+      field: ['soybean_field_pattern', 'soybean_whole_plant'],
+      whole_plant: ['soybean_whole_plant', 'soybean_upper_leaf'],
+    };
+    return soybeanViews[category || 'leaf'] || soybeanViews.leaf;
   }
   if (category === 'ear_rot' || category === 'fungal_ear_rot') {
     return ['ear_husk_intact', 'ear_husk_opened', 'ear_kernel_closeup', 'ear_base', 'ear_tip'];
