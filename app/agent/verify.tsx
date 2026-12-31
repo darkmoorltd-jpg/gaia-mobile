@@ -97,6 +97,10 @@ export default function Verify() {
   const [farmsBusy, setFarmsBusy] = useState(false);
   const [farmModal, setFarmModal] = useState<{ mode: 'add' | 'rename'; farm?: Farm } | null>(null);
   const [farmNameDraft, setFarmNameDraft] = useState('');
+  const [farmStateDraft, setFarmStateDraft] = useState('');
+  const [farmLgaDraft, setFarmLgaDraft] = useState('');
+  const [farmCommunityDraft, setFarmCommunityDraft] = useState('');
+  const [farmWardDraft, setFarmWardDraft] = useState('');
 
   const [enterprises, setEnterprises] = useState<Enterprise[]>([newEnterprise(true)]);
   const primaryCategory = enterprises[0]?.category || 'Arable Crops';
@@ -219,8 +223,12 @@ export default function Verify() {
     const { data: reg } = await supabase.from('farmer_registry').select('*').eq('user_id', f.user_id).maybeSingle();
     setFullName(reg?.full_name || f.name || '');
     setPhone(reg?.phone || f.phone || '');
-    setStateVal(reg?.state || f.state || 'Kaduna');
+    setStateVal(reg?.state || f.state || '');
     setLga(reg?.lga || f.lga || '');
+    setFarmStateDraft(reg?.state || f.state || '');
+    setFarmLgaDraft(reg?.lga || f.lga || '');
+    setFarmCommunityDraft(reg?.community || '');
+    setFarmWardDraft(reg?.ward || '');
     setDateOfBirth(reg?.date_of_birth || null);
     await loadFarms(f.user_id);
   };
@@ -279,6 +287,8 @@ export default function Verify() {
   // ── FARMS management ──
   const openAddFarm = () => {
     setFarmNameDraft('Farm ' + (farms.length + 1));
+    setFarmStateDraft(stateVal);
+    setFarmLgaDraft(lga);
     setFarmModal({ mode: 'add' });
   };
   const openRenameFarm = (farm: Farm) => {
@@ -297,6 +307,11 @@ export default function Verify() {
         p_farmer_id: selected.user_id,
         p_farm_id: farmModal?.mode === 'rename' ? farmModal.farm?.id || null : null,
         p_name: farmNameDraft.trim(),
+        p_country_code: farmModal?.mode === 'add' ? 'NG' : null,
+        p_state: farmModal?.mode === 'add' ? farmStateDraft.trim() || null : null,
+        p_lga: farmModal?.mode === 'add' ? farmLgaDraft.trim() || null : null,
+        p_community: farmModal?.mode === 'add' ? farmCommunityDraft.trim() || null : null,
+        p_ward: farmModal?.mode === 'add' ? farmWardDraft.trim() || null : null,
       });
       if (error) throw error;
       if (!data?.ok) throw new Error('Save failed');
@@ -964,8 +979,17 @@ export default function Verify() {
               placeholder="e.g. Plot 1 · Maize (North)"
               placeholderTextColor="#666"
               autoFocus
-              style={{ padding: 14, borderRadius: 12, backgroundColor: '#000', color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#333', marginBottom: 16 }}
+              style={{ padding: 14, borderRadius: 12, backgroundColor: '#000', color: '#fff', fontSize: 15, borderWidth: 1, borderColor: '#333', marginBottom: 12 }}
             />
+            {farmModal?.mode === 'add' ? (
+              <>
+                <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', marginBottom: 8 }}>FARM LOCATION · NIGERIA</Text>
+                <TextInput value={farmStateDraft} onChangeText={setFarmStateDraft} placeholder="State" placeholderTextColor="#666" style={{ padding: 12, borderRadius: 10, backgroundColor: '#000', color: '#fff', fontSize: 14, borderWidth: 1, borderColor: '#333', marginBottom: 8 }} />
+                <TextInput value={farmLgaDraft} onChangeText={setFarmLgaDraft} placeholder="LGA" placeholderTextColor="#666" style={{ padding: 12, borderRadius: 10, backgroundColor: '#000', color: '#fff', fontSize: 14, borderWidth: 1, borderColor: '#333', marginBottom: 8 }} />
+                <TextInput value={farmCommunityDraft} onChangeText={setFarmCommunityDraft} placeholder="Community / village" placeholderTextColor="#666" style={{ padding: 12, borderRadius: 10, backgroundColor: '#000', color: '#fff', fontSize: 14, borderWidth: 1, borderColor: '#333', marginBottom: 8 }} />
+                <TextInput value={farmWardDraft} onChangeText={setFarmWardDraft} placeholder="Ward (optional)" placeholderTextColor="#666" style={{ padding: 12, borderRadius: 10, backgroundColor: '#000', color: '#fff', fontSize: 14, borderWidth: 1, borderColor: '#333', marginBottom: 14 }} />
+              </>
+            ) : null}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Pressable onPress={() => setFarmModal(null)} style={{ flex: 1, padding: 14, borderRadius: 10, borderWidth: 1, borderColor: '#333', alignItems: 'center' }}>
                 <Text style={{ color: '#fff', fontWeight: '900' }}>CANCEL</Text>
