@@ -7,7 +7,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import MapView, { Polygon, Marker } from 'react-native-maps';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { loadMyActiveFarms } from '../src/services/myActiveFarms';
 import { parseBoundary, P, polygonCentroid } from '../src/utils/geo';
 
 const ACCENT = '#00F5A0';
@@ -31,24 +31,7 @@ export default function SatellitePicker() {
     if (!user) { setFarms([]); setLoading(false); return; }
     setLoading(true);
     try {
-      const [{ data: plotData, error: plotError }, { data: legacyData, error: legacyError }] = await Promise.all([
-        supabase.rpc('gaia_list_accessible_farm_plots'),
-        supabase.from('farms').select('id,user_id,name,crop,polygon,boundary,area_hectares,centroid_lat,centroid_lng,state,lga,community,created_at')
-          .eq('user_id', user.id).order('created_at', { ascending: false }),
-      ]);
-      if (plotError) throw plotError;
-      if (legacyError) throw legacyError;
-      const plots = (Array.isArray(plotData) ? plotData : []).map((plot: any) => ({
-        ...plot,
-        id: plot.plot_id,
-        name: plot.plot_name || plot.farm_name || 'Farm plot',
-        is_plot: true,
-      }));
-      const representedFarmIds = new Set(plots.map((plot: any) => String(plot.farm_id)));
-      const legacy = (legacyData || [])
-        .filter((farm: any) => !representedFarmIds.has(String(farm.id)))
-        .map((farm: any) => ({ ...farm, farm_id: farm.id, is_legacy_farm: true }));
-      const rows = [...plots, ...legacy];
+      const rows = await loadMyActiveFarms(user.id);
       setFarms(rows);
       setSelectedId(current => current && rows.some((farm: any) => String(farm.id) === current)
         ? current : (rows[0]?.id ? String(rows[0].id) : null));
