@@ -218,7 +218,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
         diagnostic_message: analysis.message,
         diagnostic_release_gate: analysis.release_gate || {},
         l4_candidate_pack: { candidates: analysis.candidates || [] },
-        recommended_capture_views: analysis.required_views || [],
+        recommended_capture_views: analysis.required_views || analysis.retake_views || [],
         multi_view_case: analysis,
       };
       setResult(mapped);
@@ -387,11 +387,15 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     <View key={item.card_id} style={styles.predCard}>
                       <Text style={styles.predLabel}>{item.common_name || item.card_id}</Text>
                       <Text style={{ color: '#fbbf24', fontSize: 10, marginTop: 4, fontWeight: '900' }}>{String(item.evidence_status || 'unreviewed').toUpperCase()} · {item.views_assessed.join(', ')}</Text>
+                  <Text style={{ color: '#94a3b8', fontSize: 9, marginTop: 4 }}>AI-reported visual observations; not expert-verified findings.</Text>
                       {item.supporting_evidence?.map((e: any, index: number) => (
                         <Text key={'s'+index} style={{ color: '#bbf7d0', fontSize: 11, lineHeight: 17, marginTop: 5 }}>+ [{e.view_tag}] {e.observation}</Text>
                       ))}
                       {item.contradicting_evidence?.map((e: any, index: number) => (
                         <Text key={'c'+index} style={{ color: '#fecaca', fontSize: 11, lineHeight: 17, marginTop: 5 }}>− [{e.view_tag}] {e.observation}</Text>
+                      ))}
+                      {item.view_assessments?.filter((view: any) => view.insufficient).map((view: any, index: number) => (
+                        <Text key={'i'+index} style={{ color: '#fbbf24', fontSize: 10, lineHeight: 16, marginTop: 5 }}>? [{view.view_tag}] Insufficient visual evidence{view.reason ? ': ' + view.reason : ''}</Text>
                       ))}
                       <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>
                         SOURCE TRACE: {item.source_refs?.length ? item.source_refs.map((source: any) => typeof source === 'string' ? source : source.source_id || source.id || source.title || source.url).join(' · ') : 'No source reference attached to this legacy card.'}
