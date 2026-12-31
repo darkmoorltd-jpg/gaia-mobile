@@ -207,6 +207,8 @@ test('MZ-23 adds crop-isolated cocoa, millet and sorghum capture profiles', () =
     assert.ok(profiles.every((profile) => profile.minimumPixels > 0 && profile.minimumSharpness > 0));
     assert.equal(getCaptureProfile('unknown', crop).key, crop === 'cocoa' ? 'cocoa_mature_leaf' : crop + '_upper_leaf');
   }
+  assert.equal(getCaptureProfiles('pearl_millet'), MILLET_CAPTURE_PROFILES);
+  assert.equal(getCaptureProfile('unknown', 'pearl_millet').key, 'millet_upper_leaf');
   const all = [...COCOA_CAPTURE_PROFILES, ...MILLET_CAPTURE_PROFILES, ...SORGHUM_CAPTURE_PROFILES];
   assert.equal(new Set(all.map((profile) => profile.key)).size, 53);
 });
