@@ -93,6 +93,44 @@ BEGIN
 END
 $$;
 
+-- Compare owner and active-Agent visibility for every populated farm-scoped table.
+DO $$
+DECLARE
+  v_farm uuid := current_setting('gaia_test.farm_id')::uuid;
+  v_owner uuid := current_setting('gaia_test.owner_id')::uuid;
+  v_agent uuid := current_setting('gaia_test.agent_id')::uuid;
+  v_table text;
+  v_owner_count bigint;
+  v_agent_count bigint;
+BEGIN
+  FOREACH v_table IN ARRAY ARRAY[
+    'farm_plots',
+    'farm_weather_cache',
+    'farm_alerts',
+    'farm_satellite_snapshots',
+    'farm_journal',
+    'farm_environment_readings',
+    'farming_calendar',
+    'field_journal'
+  ] LOOP
+    PERFORM set_config('request.jwt.claim.sub', v_owner::text, true);
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
+      INTO v_owner_count USING v_farm;
+
+    PERFORM set_config('request.jwt.claim.sub', v_agent::text, true);
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
+      INTO v_agent_count USING v_farm;
+
+    IF v_owner_count > 0 AND v_agent_count <> v_owner_count THEN
+      RAISE EXCEPTION 'FAIL: active Agent sees % of % rows in %, owner sees %',
+        v_agent_count, v_farm, v_table, v_owner_count;
+    ELSIF v_owner_count = 0 THEN
+      RAISE NOTICE 'COVERAGE GAP: no owner-visible fixture rows for % on selected farm', v_table;
+    END IF;
+  END LOOP;
+END
+$$;
+
 -- Unrelated authenticated user: must not see the target farm.
 SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.stranger_id'), true);
 DO $$
@@ -122,35 +160,6 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'FAIL: suspended Agent retains access to assigned farm';
   END IF;
-END
-$$;
-
--- Also check the resource policies whenever the selected fixture has rows.
--- A zero-row resource is reported as a fixture coverage gap, not a passing access test.
-DO $$
-DECLARE
-  v_farm uuid := current_setting('gaia_test.farm_id')::uuid;
-  v_table text;
-  v_owner_count bigint;
-  v_agent_count bigint;
-BEGIN
-  FOREACH v_table IN ARRAY ARRAY[
-    'farm_plots',
-    'farm_weather_cache',
-    'farm_alerts',
-    'farm_satellite_snapshots',
-    'farm_journal',
-    'farm_environment_readings',
-    'farming_calendar',
-    'field_journal'
-  ] LOOP
-    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
-      INTO v_agent_count USING v_farm;
-
-    IF v_agent_count = 0 THEN
-      RAISE NOTICE 'COVERAGE GAP: no fixture rows for % on selected farm; table policy requires a populated fixture test', v_table;
-    END IF;
-  END LOOP;
 END
 $$;
 
