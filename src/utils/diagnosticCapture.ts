@@ -1,7 +1,7 @@
 export type DiagnosticView =
   | 'ear_husk_intact' | 'ear_husk_opened' | 'ear_kernel_closeup' | 'ear_base' | 'ear_tip'
   | 'tassel_full' | 'tassel_closeup'
-  | 'upper_blade' | 'underside_shade' | 'whole_plant'
+  | 'upper_blade' | 'underside_shade' | 'lower_leaf' | 'upper_whorl' | 'whole_plant'
   | 'lower_stalk_external' | 'stalk_split'
   | 'root_crown' | 'root_washed';
 
@@ -25,6 +25,8 @@ export const DIAGNOSTIC_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'tassel_closeup', label: 'Tassel — close-up', organ: 'tassel', instruction: 'Photograph any abnormal sori, deformation, or discolouration closely.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
   { key: 'upper_blade', label: 'Leaf — upper surface', organ: 'leaf', instruction: 'Photograph the affected leaf surface with the full lesion visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
   { key: 'underside_shade', label: 'Leaf — underside', organ: 'leaf', instruction: 'Turn the leaf over and photograph the underside in open shade.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'lower_leaf', label: 'Leaf — older/lower leaves', organ: 'leaf', instruction: 'Photograph an older lower leaf, including its tip, midrib and margins; keep the leaf attached if possible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'upper_whorl', label: 'Leaf — newest whorl', organ: 'leaf', instruction: 'Photograph the newest emerging leaves and whorl to compare young-growth symptoms with older leaves.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
   { key: 'whole_plant', label: 'Whole plant', organ: 'whole_plant', instruction: 'Step back and photograph the whole plant and its surrounding canopy.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
   { key: 'lower_stalk_external', label: 'Stalk — external', organ: 'stalk', instruction: 'Photograph the lower stalk, including discolouration, lesions, or lodging.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
   { key: 'stalk_split', label: 'Stalk — split', organ: 'stalk', instruction: 'Split a representative stalk lengthwise and photograph internal tissue. Avoid handling suspected toxic material.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
@@ -48,5 +50,6 @@ export function getRecommendedViews(category?: string | null): DiagnosticView[] 
   if (category === 'head_smut') return ['tassel_full', 'tassel_closeup'];
   if (category === 'stalk_rot') return ['lower_stalk_external', 'stalk_split'];
   if (category === 'root_rot') return ['root_crown', 'root_washed', 'whole_plant'];
+  if (category === 'nutrient_deficiency') return ['lower_leaf', 'upper_whorl', 'upper_blade', 'whole_plant'];
   return ['upper_blade', 'underside_shade', 'whole_plant'];
 }
