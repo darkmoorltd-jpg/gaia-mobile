@@ -106,3 +106,15 @@ export async function loadMyActiveFarms(userId: string): Promise<any[]> {
     ...legacy,
   ];
 }
+
+
+/** Subscribe active farm views to changes made from any GAIA screen/session. */
+export function subscribeToMyFarmChanges(onChange: () => void): () => void {
+  const channel = supabase.channel('my-active-farm-registry')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'farms' }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'farm_plots' }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'farmer_farms' }, onChange)
+    .subscribe();
+
+  return () => { void supabase.removeChannel(channel); };
+}
