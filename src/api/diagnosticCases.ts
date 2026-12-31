@@ -60,7 +60,7 @@ export async function createDiagnosticCase(
   yamSpecies?: string,
 ): Promise<{ case_id: string; status: string; crop_key: string; yam_species?: string | null }> {
   const form = new FormData();
-  form.append('crop_key', cropKey);
+  form.append('crop_key', cropKey === 'pearl_millet' ? 'millet' : cropKey);
   if (growthStage) form.append('growth_stage', growthStage);
   if (regionCode) form.append('region_code', regionCode);
   if (yamSpecies) form.append('yam_species', yamSpecies);
