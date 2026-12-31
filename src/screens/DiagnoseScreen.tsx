@@ -122,7 +122,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   React.useEffect(() => {
     if (!autoTrigger || !imageUri) return;
     setAutoTrigger(false);
-    analyze();
+    // QuickScan must not bypass the crop evidence-case workflow.
+    if (config.contextType === 'crop') addCurrentViewToCase();
+    else analyze();
   }, [autoTrigger, imageUri]);
   const cameraRef = useRef<CameraView>(null);
 
@@ -247,7 +249,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setImageUri(null);
       setResult(null);
       const activeProfile = getCaptureProfile(viewTag, selected.key);
-      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam' || selected.key === 'tomato') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const category = (selected.key === 'sweet_potato' || selected.key === 'soybean' || selected.key === 'groundnut' || selected.key === 'yam' || selected.key === 'tomato' || selected.key === 'pepper' || selected.key === 'eggplant') ? activeProfile.organ : (viewTag === 'lower_leaf' || viewTag === 'upper_whorl') ? 'nutrient_deficiency' : viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : (viewTag === 'lower_stalk_external' || viewTag === 'stalk_split') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
       const recommended = getRecommendedViews(category, selected.key);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
