@@ -411,7 +411,11 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     <View key={domain} style={{ marginTop: 8 }}>
                       <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>{domain.replace(/_/g, ' ').toUpperCase()} · {Array.isArray(items) ? items.length : 0}</Text>
                       {(items as any[]).map((item: any) => (
-                        <Text key={item.card_id} style={{ color: '#fff', fontSize: 11, marginTop: 4 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
+                        <View key={item.card_id} style={{ marginTop: 5 }}>
+                          <Text style={{ color: '#fff', fontSize: 11 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
+                          {item.discovery_status === 'not_seeded_not_expert_reviewed' ? <Text style={{ color: '#fbbf24', fontSize: 9, marginTop: 3 }}>DRAFT DISCOVERY LEAD · NOT EXPERT REVIEWED</Text> : null}
+                          {(item.source_refs || []).length > 0 ? <Text style={{ color: '#93c5fd', fontSize: 9, marginTop: 3 }}>SOURCES: {item.source_refs.map((source: any) => typeof source === 'string' ? source : source.title || source.source_id).join(' · ')}</Text> : null}
+                        </View>
                       ))}
                     </View>
                   ))}
@@ -437,7 +441,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                   {result.multi_view_case.visual_evidence.map((item: any) => (
                     <View key={item.card_id} style={styles.predCard}>
                       <Text style={styles.predLabel}>{item.common_name || item.card_id}</Text>
-                      <Text style={{ color: '#fbbf24', fontSize: 10, marginTop: 4, fontWeight: '900' }}>{String(item.evidence_status || 'unreviewed').toUpperCase()} · {item.views_assessed.join(', ')}</Text>
+                      <Text style={{ color: '#fbbf24', fontSize: 10, marginTop: 4, fontWeight: '900' }}>{String(item.evidence_status || 'unreviewed').toUpperCase()} · {item.discovery_status === 'not_seeded_not_expert_reviewed' ? 'DRAFT DISCOVERY LEAD' : 'KB CANDIDATE'} · {item.views_assessed.join(', ')}</Text>
                   <Text style={{ color: '#94a3b8', fontSize: 9, marginTop: 4 }}>AI-reported visual observations; not expert-verified findings.</Text>
                       {item.supporting_evidence?.map((e: any, index: number) => (
                         <Text key={'s'+index} style={{ color: '#bbf7d0', fontSize: 11, lineHeight: 17, marginTop: 5 }}>+ [{e.view_tag}] {e.observation}</Text>
@@ -449,8 +453,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                         <Text key={'i'+index} style={{ color: '#fbbf24', fontSize: 10, lineHeight: 16, marginTop: 5 }}>? [{view.view_tag}] Insufficient visual evidence{view.reason ? ': ' + view.reason : ''}</Text>
                       ))}
                       <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>
-                        SOURCE TRACE: {item.source_refs?.length ? item.source_refs.map((source: any) => typeof source === 'string' ? source : source.source_id || source.id || source.title || source.url).join(' · ') : 'No source reference attached to this legacy card.'}
+                        SOURCE TRACE: {item.source_refs?.length ? item.source_refs.map((source: any) => typeof source === 'string' ? source : source.title || source.source_id || source.url).join(' · ') : 'No source reference attached to this legacy card.'}
                       </Text>
+                      {item.source_limitations ? <Text style={{ color: '#94a3b8', fontSize: 9, marginTop: 4 }}>{item.source_limitations}</Text> : null}
                     </View>
                   ))}
                 </>
