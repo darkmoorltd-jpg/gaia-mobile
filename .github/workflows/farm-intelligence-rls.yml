@@ -1,0 +1,92 @@
+name: Farm intelligence RLS regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/farm_intelligence_access.sql"
+      - ".github/workflows/farm-intelligence-rls.yml"
+  pull_request:
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/farm_intelligence_access.sql"
+      - ".github/workflows/farm-intelligence-rls.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: farm-intelligence-rls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rls-regression:
+    name: Owner / active Agent / suspended Agent / unrelated user
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Require isolated staging database
+        env:
+          STAGING_DATABASE_URL: ${{ secrets.GAIA_RLS_TEST_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${STAGING_DATABASE_URL}" ]; then
+            echo "::error::Configure GAIA_RLS_TEST_DATABASE_URL with the dedicated GAIA staging database connection string."
+            exit 1
+          fi
+          host="$(python3 -c 'import os, urllib.parse; print(urllib.parse.urlparse(os.environ["STAGING_DATABASE_URL"]).hostname or "")')"
+          if [ "${host}" != "db.ceyngigjjkdpejvqeuzq.supabase.co" ]; then
+            echo "::error::Refusing to run RLS fixtures against a non-staging database host."
+            exit 1
+          fi
+
+      - name: Verify required GAIA schema and fixture availability
+        env:
+          STAGING_DATABASE_URL: ${{ secrets.GAIA_RLS_TEST_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          psql "${STAGING_DATABASE_URL}" -v ON_ERROR_STOP=1 -X -c "
+            DO \$\$
+            BEGIN
+              IF to_regclass('public.farms') IS NULL
+                 OR to_regclass('public.farmer_registry') IS NULL
+                 OR to_regclass('public.agents') IS NULL THEN
+                RAISE EXCEPTION 'Staging schema is incomplete: apply the GAIA core and farm-intelligence migrations first';
+              END IF;
+              IF NOT EXISTS (
+                SELECT 1 FROM public.farms f
+                JOIN public.farmer_registry fr ON fr.user_id = f.user_id
+                JOIN public.agents a ON a.user_id = fr.registered_by_agent
+                WHERE a.status = 'active'
+              ) THEN
+                RAISE EXCEPTION 'Missing test fixture: farm owned by farmer registered by an active Agent';
+              END IF;
+              IF NOT EXISTS (
+                SELECT 1 FROM auth.users u
+                WHERE COALESCE(u.email, '') <> 'darkmoorltd@gmail.com'
+                  AND NOT EXISTS (SELECT 1 FROM public.agents a WHERE a.user_id=u.id AND a.status='active')
+              ) THEN
+                RAISE EXCEPTION 'Missing unrelated authenticated user fixture';
+              END IF;
+            END
+            \$\$;"
+
+      - name: Run farm intelligence RLS regression assertions
+        env:
+          STAGING_DATABASE_URL: ${{ secrets.GAIA_RLS_TEST_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          psql "${STAGING_DATABASE_URL}" \
+            --no-psqlrc \
+            --set ON_ERROR_STOP=1 \
+            --file supabase/tests/farm_intelligence_access.sql
