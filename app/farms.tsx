@@ -26,14 +26,21 @@ export default function FarmsList() {
     if (!user) return;
     setBusy(true);
     try {
-      const [{ data: plotData, error: plotError }, { data: legacyFarms, error: farmError }] = await Promise.all([
+      const [
+        { data: plotData, error: plotError },
+        { data: legacyFarms, error: farmError },
+        { data: plotRegistry, error: registryError },
+      ] = await Promise.all([
         supabase.rpc('gaia_list_accessible_farm_plots'),
         supabase.from('farms').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
+        supabase.from('farm_plots').select('farm_id').eq('farmer_id', user.id),
       ]);
       if (plotError) throw plotError;
       if (farmError) throw farmError;
+      if (registryError) throw registryError;
       const plots = Array.isArray(plotData) ? plotData : [];
-      const representedFarmIds = new Set(plots.map((p: any) => p.farm_id));
+      // Keep archived plot parents out of the legacy-farm list.
+      const representedFarmIds = new Set((plotRegistry || []).map((p: any) => p.farm_id));
       const legacy = (legacyFarms || [])
         .filter((f: any) => !representedFarmIds.has(f.id))
         .map((f: any) => ({ ...f, is_legacy_farm: true }));
