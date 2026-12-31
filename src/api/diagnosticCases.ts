@@ -1,6 +1,6 @@
 import * as FileSystem from 'expo-file-system/legacy';
 
-const API_BASE = 'https://gaia-api-xuly.onrender.com';
+const API_BASE = (process.env.EXPO_PUBLIC_GAIA_API_BASE_URL || 'https://gaia-api-xuly.onrender.com').replace(/\\/$/, '');
 
 export type DiagnosticCaseImage = {
   image_id: string;
