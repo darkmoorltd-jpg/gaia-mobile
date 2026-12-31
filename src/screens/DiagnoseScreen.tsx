@@ -187,7 +187,8 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setCaseImages(nextImages);
       setImageUri(null);
       setResult(null);
-      const recommended = getRecommendedViews(config.contextType === 'crop' ? 'leaf' : undefined);
+      const category = viewTag.startsWith('ear_') ? 'ear_rot' : viewTag.startsWith('tassel_') ? 'head_smut' : viewTag.startsWith('stalk_') ? 'stalk_rot' : viewTag.startsWith('root_') ? 'root_rot' : 'leaf';
+      const recommended = getRecommendedViews(category);
       const nextView = recommended.find((view) => !nextImages.some((item) => item.viewTag === view));
       if (nextView) setViewTag(nextView);
       setError('');
@@ -327,7 +328,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           <ConfettiBurst fire={confettiFire} origin="top" />
           <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)'] as any} style={styles.overlay}>
             <ScrollView contentContainerStyle={styles.scroll}>
-              <Pressable onPress={() => { setResult(null); setFollowUpOf(null); }}>
+              <Pressable onPress={() => { setResult(null); setFollowUpOf(null); setDiagnosticCaseId(null); setCaseImages([]); }}>
                 <Text style={styles.back}>NEW SCAN</Text>
               </Pressable>
 
@@ -796,7 +797,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               keyExtractor={(item) => item.key}
               renderItem={({ item }) => (
                 <Pressable
-                  onPress={() => { setSelected(item); setShowPicker(false); }}
+                  onPress={() => { setSelected(item); setShowPicker(false); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); }}
                   style={[styles.modalItem, selected.key === item.key && styles.modalItemActive]}
                 >
                   <Text style={styles.modalLabel}>{item.label}</Text>
