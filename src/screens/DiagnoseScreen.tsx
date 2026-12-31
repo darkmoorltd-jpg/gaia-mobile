@@ -313,6 +313,27 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               ) : null}
 
 
+              {result.capture_quality ? (
+                <View style={{ padding: 12, borderRadius: 10, marginBottom: 12, backgroundColor: 'rgba(59,130,246,0.08)', borderWidth: 1, borderColor: 'rgba(59,130,246,0.35)' }}>
+                  <Text style={{ color: '#93c5fd', fontSize: 10, fontWeight: '900' }}>CAPTURE QUALITY · {String(result.capture_quality.organ || 'ORGAN').toUpperCase()}</Text>
+                  <Text style={{ color: '#e5e7eb', fontSize: 11, marginTop: 4 }}>Sharpness {result.capture_quality.sharpness} · {result.capture_quality.width}×{result.capture_quality.height}px</Text>
+                  <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 4 }}>Image quality does not verify that the selected organ is correctly framed.</Text>
+                </View>
+              ) : null}
+
+              {result.diagnostic_status === 'provisional_triage' && (result.recommended_capture_views || []).length > 0 ? (
+                <View style={{ padding: 14, borderRadius: 12, marginBottom: 14, backgroundColor: 'rgba(0,255,136,0.07)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.35)' }}>
+                  <Text style={{ color: '#00ff88', fontSize: 11, fontWeight: '900', marginBottom: 8 }}>MORE VIEWS NEEDED</Text>
+                  <Text style={{ color: '#fff', fontSize: 11, lineHeight: 17, marginBottom: 10 }}>Capture these additional views to improve the evidence record. They are not yet jointly interpreted by the API.</Text>
+                  {result.recommended_capture_views.map((view: string) => (
+                    <Text key={view} style={{ color: '#d1fae5', fontSize: 11, marginBottom: 3 }}>• {getCaptureProfile(view).label}</Text>
+                  ))}
+                  <Pressable onPress={() => { setResult(null); setImageUri(null); setScanId(null); setViewTag(result.recommended_capture_views[0]); setFollowUpOf(scanId); }} style={{ padding: 11, borderRadius: 9, backgroundColor: '#00ff88', alignItems: 'center', marginTop: 8 }}>
+                    <Text style={{ color: '#001b10', fontSize: 11, fontWeight: '900' }}>CAPTURE NEXT VIEW</Text>
+                  </Pressable>
+                </View>
+              ) : null}
+
               {result.diagnostic_status === 'provisional_triage' ? (
                 <View style={{ padding: 14, borderRadius: 12, marginBottom: 14, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300' }}>
                   <Text style={{ color: '#ffb300', fontSize: 12, fontWeight: '900', marginBottom: 6 }}>NO CONFIRMED DIAGNOSIS</Text>
@@ -343,6 +364,30 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                         {(candidate.evidence_status || 'unreviewed').toUpperCase()} · {candidate.category || 'condition'}
                         {candidate.quarantine_flag ? ' · QUARANTINED' : ''}
                       </Text>
+                      {(candidate.discriminators?.for_traits || []).length > 0 ? (
+                        <View style={{ marginTop: 9 }}>
+                          <Text style={{ color: '#00ff88', fontSize: 10, fontWeight: '900', marginBottom: 4 }}>SUPPORTING FEATURES TO CHECK</Text>
+                          {candidate.discriminators.for_traits.slice(0, 4).map((item: any, i: number) => (
+                            <Text key={i} style={{ color: '#d1fae5', fontSize: 11, lineHeight: 16 }}>• {typeof item === 'string' ? item : item.description || item.feature || JSON.stringify(item)}</Text>
+                          ))}
+                        </View>
+                      ) : null}
+                      {(candidate.discriminators?.against_traits || []).length > 0 ? (
+                        <View style={{ marginTop: 8 }}>
+                          <Text style={{ color: '#ff6b6b', fontSize: 10, fontWeight: '900', marginBottom: 4 }}>CONTRADICTING FEATURES TO CHECK</Text>
+                          {candidate.discriminators.against_traits.slice(0, 4).map((item: any, i: number) => (
+                            <Text key={i} style={{ color: '#fecaca', fontSize: 11, lineHeight: 16 }}>• {typeof item === 'string' ? item : item.description || item.feature || JSON.stringify(item)}</Text>
+                          ))}
+                        </View>
+                      ) : null}
+                      {Array.isArray(candidate.source_refs) && candidate.source_refs.length > 0 ? (
+                        <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>SOURCE TRACE: {candidate.source_refs.map((s: any) => typeof s === 'string' ? s : s.source_id || s.id || s.title).join(' · ')}</Text>
+                      ) : (
+                        <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 8 }}>No source-level citation is attached to this legacy card.</Text>
+                      )}
+                      {candidate.discriminators?.lab_confirm ? (
+                        <Text style={{ color: '#ffb300', fontSize: 10, fontWeight: '900', marginTop: 8 }}>LAB CONFIRMATION: {Array.isArray(candidate.discriminators.lab_confirm) ? candidate.discriminators.lab_confirm.join('; ') : String(candidate.discriminators.lab_confirm)}</Text>
+                      ) : null}
                     </View>
                   ))}
                 </>
