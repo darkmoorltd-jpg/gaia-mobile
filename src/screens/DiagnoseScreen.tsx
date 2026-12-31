@@ -397,9 +397,16 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       setFollowUpOf(prevId);
                       // Auto-switch view tag based on retake suggestion
                       const p = (result.retakePrompt || '').toLowerCase();
-                      if (p.includes('underside')) setViewTag('underside_shade');
-                      else if (p.includes('stalk')) setViewTag('stalk_split');
-                      else if (p.includes('root')) setViewTag('root_washed');
+                      if (selected.key === 'sweet_potato') {
+                        if (p.includes('underside')) setViewTag('sweetpotato_leaf_underside');
+                        else if (p.includes('vine') || p.includes('stalk')) setViewTag('sweetpotato_vine_cross_section');
+                        else if (p.includes('root') || p.includes('tuber')) setViewTag('sweetpotato_storage_root_cross_section');
+                        else setViewTag('sweetpotato_leaf_lesion_closeup');
+                      } else {
+                        if (p.includes('underside')) setViewTag('underside_shade');
+                        else if (p.includes('stalk')) setViewTag('stalk_split');
+                        else if (p.includes('root')) setViewTag('root_washed');
+                      }
                     }}
                     style={{ paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, backgroundColor: '#ffb300', alignItems: 'center' }}
                   >
