@@ -109,7 +109,7 @@ export default function YamMorphologyCapture({ userId, declaredSpecies }: { user
       else setDraft({schemaVersion:'1.0.0',farmerDeclaredSpecies:declaredSpecies,cultivarOrLandrace:'',farmRegion:'',observationDate:new Date().toISOString().slice(0,10),plantingDate:'',growthStage:'vegetative',observerRole:'farmer',scaleReference:'',observations:[],updatedAt:new Date().toISOString()});
     }).catch(()=>setMessage('Could not load the local draft on this device.'));
     return ()=>{alive=false;};
-  },[storageKey,declaredSpecies]);
+  },[storageKey]);
 
   useEffect(()=>{
     // Keep the farmer's selected species declaration aligned with the field record.
