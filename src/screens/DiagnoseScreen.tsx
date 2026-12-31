@@ -768,6 +768,12 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </>
             ) : null}
 
+            {imageUri && config.contextType !== 'crop' ? (
+              <Pressable onPress={analyze} disabled={loading} style={styles.cta}>
+                {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>ANALYZE WITH AI</Text>}
+              </Pressable>
+            ) : null}
+
             {diagnosticCaseId && config.contextType === 'crop' ? (
               <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
