@@ -340,11 +340,13 @@ export default function FarmsList() {
 
 const countryName = (code?: string | null) => {
   if (!code) return null;
+  const normalized = code.toUpperCase();
+  if (normalized === 'NG') return 'Nigeria';
   try {
     const DisplayNames = (Intl as any).DisplayNames;
-    return DisplayNames ? new DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) || code : code.toUpperCase();
+    return DisplayNames ? new DisplayNames(['en'], { type: 'region' }).of(normalized) || normalized : normalized;
   } catch {
-    return code.toUpperCase();
+    return normalized;
   }
 };
 
