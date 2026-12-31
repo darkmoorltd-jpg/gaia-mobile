@@ -8,6 +8,7 @@ import {
   YAM_CAPTURE_PROFILES,
   TOMATO_CAPTURE_PROFILES,
   PEPPER_CAPTURE_PROFILES,
+  EGGPLANT_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -173,4 +174,18 @@ test('pepper capture avoids destructive sampling instructions and states evidenc
   assert.ok(stemCut?.instruction.includes('do not cut a healthy plant'));
   assert.ok(roots?.instruction.includes('already uprooted'));
   assert.equal(PEPPER_CAPTURE_PROFILES.length, 18);
+});
+
+test('eggplant exposes 19 isolated crop-specific views across vegetative and reproductive organs', () => {
+  assert.equal(EGGPLANT_CAPTURE_PROFILES.length, 19);
+  assert.equal(getCaptureProfiles('eggplant'), EGGPLANT_CAPTURE_PROFILES);
+  assert.ok(EGGPLANT_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('eggplant_')));
+  assert.ok(EGGPLANT_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'eggplant').key, 'eggplant_upper_leaf');
+});
+test('eggplant capture recommendations remain crop- and organ-specific', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'eggplant'), ['eggplant_upper_leaf','eggplant_lower_leaf','eggplant_leaf_underside','eggplant_leaf_lesion_closeup']);
+  assert.deepEqual(getRecommendedViews('stem', 'eggplant'), ['eggplant_stem_base_external','eggplant_stem_cross_section']);
+  assert.deepEqual(getRecommendedViews('fruit', 'eggplant'), ['eggplant_fruit_cluster','eggplant_green_fruit','eggplant_ripe_fruit','eggplant_fruit_lesion_closeup','eggplant_calyx_attachment']);
+  assert.deepEqual(getRecommendedViews('fruit_flesh', 'eggplant'), ['eggplant_fruit_lesion_closeup','eggplant_fruit_cross_section']);
 });
