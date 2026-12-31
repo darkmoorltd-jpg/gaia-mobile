@@ -41,7 +41,7 @@ export default function FarmsList() {
           .order('created_at', { ascending: false }),
         supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop')
           .eq('user_id', user.id).maybeSingle(),
-        supabase.from('user_profiles').select('country_code,operating_country_code,residence_country_code,operating_state,operating_lga,ward')
+        supabase.from('user_profiles').select('country_code,operating_country_code,country_code,operating_state,operating_lga,ward')
           .eq('user_id', user.id).maybeSingle(),
       ]);
       if (plotError) throw plotError;
