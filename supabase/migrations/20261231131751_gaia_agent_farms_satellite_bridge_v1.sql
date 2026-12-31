@@ -262,7 +262,7 @@ begin
   into v_result
   from (
     select
-      fp.id as plot_id, fp.farm_id, fp.farmer_id, fp.plot_name, fp.crop,
+      fp.id as plot_id, fp.farm_id, fp.farmer_id, fp.source_farmer_farm_id, fp.plot_name, fp.crop,
       fp.polygon, fp.area_hectares, fp.perimeter_m, fp.centroid_lat, fp.centroid_lon,
       fp.soil_quality_score, fp.soil_ph, fp.soil_texture_class,
       fp.soil_organic_carbon, fp.soil_nitrogen, fp.status, fp.created_at,
@@ -303,7 +303,7 @@ begin
   select to_jsonb(t) into v_result
   from (
     select
-      fp.id as plot_id, fp.farm_id, fp.farmer_id, fp.plot_name, fp.crop,
+      fp.id as plot_id, fp.farm_id, fp.farmer_id, fp.source_farmer_farm_id, fp.plot_name, fp.crop,
       fp.polygon, fp.area_hectares, fp.perimeter_m, fp.centroid_lat, fp.centroid_lon,
       fp.soil_quality_score, fp.soil_ph, fp.soil_texture_class,
       fp.soil_organic_carbon, fp.soil_nitrogen, fp.status,
