@@ -50,6 +50,6 @@ export function getRecommendedViews(category?: string | null): DiagnosticView[] 
   if (category === 'head_smut') return ['tassel_full', 'tassel_closeup'];
   if (category === 'stalk_rot') return ['lower_stalk_external', 'stalk_split'];
   if (category === 'root_rot') return ['root_crown', 'root_washed', 'whole_plant'];
-  if (category === 'nutrient_deficiency') return ['lower_leaf', 'upper_whorl', 'upper_blade', 'whole_plant'];
+  if (category === 'nutrient_deficiency') return ['lower_leaf', 'upper_whorl', 'upper_blade', 'underside_shade', 'whole_plant'];
   return ['upper_blade', 'underside_shade', 'whole_plant'];
 }
