@@ -330,20 +330,20 @@ export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : cropKey === 'eggplant' ? EGGPLANT_CAPTURE_PROFILES : cropKey === 'cocoa' ? COCOA_CAPTURE_PROFILES : cropKey === 'millet' ? MILLET_CAPTURE_PROFILES : cropKey === 'sorghum' ? SORGHUM_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : cropKey === 'eggplant' ? EGGPLANT_CAPTURE_PROFILES : cropKey === 'cocoa' ? COCOA_CAPTURE_PROFILES : (cropKey === 'millet' || cropKey === 'pearl_millet') ? MILLET_CAPTURE_PROFILES : cropKey === 'sorghum' ? SORGHUM_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : cropKey === 'eggplant' ? 'eggplant_upper_leaf' : cropKey === 'cocoa' ? 'cocoa_mature_leaf' : cropKey === 'millet' ? 'millet_upper_leaf' : cropKey === 'sorghum' ? 'sorghum_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : cropKey === 'eggplant' ? 'eggplant_upper_leaf' : cropKey === 'cocoa' ? 'cocoa_mature_leaf' : (cropKey === 'millet' || cropKey === 'pearl_millet') ? 'millet_upper_leaf' : cropKey === 'sorghum' ? 'sorghum_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
-  if (cropKey === 'cocoa' || cropKey === 'millet' || cropKey === 'sorghum') {
+  if (cropKey === 'cocoa' || cropKey === 'millet' || cropKey === 'pearl_millet' || cropKey === 'sorghum') {
     const prefix = cropKey;
     const views: Record<string, DiagnosticView[]> = {
-      leaf: cropKey === 'cocoa' ? ['cocoa_young_leaf','cocoa_mature_leaf','cocoa_leaf_underside','cocoa_leaf_lesion_closeup'] : cropKey === 'millet' ? ['millet_upper_leaf','millet_lower_leaf','millet_leaf_underside','millet_leaf_lesion_closeup'] : ['sorghum_upper_leaf','sorghum_lower_leaf','sorghum_leaf_underside','sorghum_leaf_lesion_closeup'],
+      leaf: cropKey === 'cocoa' ? ['cocoa_young_leaf','cocoa_mature_leaf','cocoa_leaf_underside','cocoa_leaf_lesion_closeup'] : (cropKey === 'millet' || cropKey === 'pearl_millet') ? ['millet_upper_leaf','millet_lower_leaf','millet_leaf_underside','millet_leaf_lesion_closeup'] : ['sorghum_upper_leaf','sorghum_lower_leaf','sorghum_leaf_underside','sorghum_leaf_lesion_closeup'],
       stem: cropKey === 'cocoa' ? ['cocoa_stem_canker_external','cocoa_stem_canker_margin','cocoa_bark_cross_section'] : cropKey === 'millet' ? ['millet_stem_base','millet_stem_cross_section'] : ['sorghum_stem_base','sorghum_stem_split'],
       root: cropKey === 'cocoa' ? ['cocoa_root_collar','cocoa_root_washed'] : cropKey === 'millet' ? ['millet_root_washed','millet_whole_plant'] : ['sorghum_root_washed','sorghum_whole_plant'],
       panicle: cropKey === 'cocoa' ? ['cocoa_flower_cushion','cocoa_cherelle'] : cropKey === 'millet' ? ['millet_boot_stage','millet_panicle_full','millet_panicle_closeup'] : ['sorghum_boot_stage','sorghum_panicle_full','sorghum_panicle_closeup'],
