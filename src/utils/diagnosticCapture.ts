@@ -89,7 +89,7 @@ export type DiagnosticView =
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh' | whole_plant | canopy | leaf | shoot | stem | flower | pod | pod_flesh | root | field | seedling | tiller | panicle | floret | grain | seed;
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh' | 'whole_plant' | 'canopy' | 'leaf' | 'shoot' | 'stem' | 'flower' | 'pod' | 'pod_flesh' | 'root' | 'field' | 'seedling' | 'tiller' | 'panicle' | 'floret' | 'grain' | 'seed';
 
 export type CaptureProfile = {
   key: DiagnosticView;
