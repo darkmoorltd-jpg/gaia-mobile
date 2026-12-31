@@ -43,7 +43,7 @@ export default function FarmsList() {
           .order('created_at', { ascending: false }),
         supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop,land_area_hectares,farm_size_acres')
           .eq('user_id', user.id).maybeSingle(),
-        supabase.from('user_profiles').select('country_code,operating_country_code,country_code,operating_state,operating_lga,ward')
+        supabase.from('user_profiles').select('country_code,operating_country_code,operating_state,operating_lga,ward')
           .eq('user_id', user.id).maybeSingle(),
       ]);
       if (plotError) throw plotError;
@@ -57,7 +57,7 @@ export default function FarmsList() {
       const allAgentRows = Array.isArray(agentFarms) ? agentFarms : [];
       const agentRows = allAgentRows.filter((f: any) => !f.is_archived);
       const location = {
-        country_code: userProfile?.operating_country_code || userProfile?.country_code || userProfile?.residence_country_code || null,
+        country_code: userProfile?.operating_country_code || userProfile?.country_code || null,
         state: farmerRegistry?.state || userProfile?.operating_state || null,
         lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
         community: farmerRegistry?.community || null,
