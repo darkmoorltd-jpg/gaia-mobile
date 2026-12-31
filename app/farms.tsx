@@ -96,14 +96,14 @@ export default function FarmsList() {
           plot_id: f.satellite_plot_id,
           name: f.name || 'Agent-registered farm',
           crop: farmerRegistry?.primary_crops || farmerRegistry?.crop || null,
-          area_hectares: f.polygon_area_hectares ?? (
+          area_hectares: f.polygon_area_hectares ?? (f.is_primary ? (
             Number(farmerRegistry?.land_area_hectares || 0) > 0
               ? Number(farmerRegistry?.land_area_hectares)
               : Number(farmerRegistry?.farm_size_acres || 0) > 0
                 ? Number(farmerRegistry?.farm_size_acres) * 0.40468564224
                 : null
-          ),
-          area_is_reported: f.polygon_area_hectares == null && (
+          ) : null),
+          area_is_reported: f.polygon_area_hectares == null && !!f.is_primary && (
             Number(farmerRegistry?.land_area_hectares || 0) > 0 || Number(farmerRegistry?.farm_size_acres || 0) > 0
           ),
           polygon: f.polygon_geojson,
