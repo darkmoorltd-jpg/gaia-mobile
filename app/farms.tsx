@@ -54,11 +54,17 @@ export default function FarmsList() {
       const plots = Array.isArray(plotData) ? plotData : [];
       const agentRows = Array.isArray(agentFarms) ? agentFarms : [];
       const linkedPlotIds = new Set(agentRows.map((f: any) => f.satellite_plot_id).filter(Boolean));
-      const representedFarmIds = new Set((plotRegistry || []).map((p: any) => p.farm_id));
-      const visiblePlots = plots.filter((p: any) => !linkedPlotIds.has(p.plot_id));
+      const agentSatelliteFarmIds = new Set(agentRows.map((f: any) => f.satellite_farm_id).filter(Boolean));
+      const representedFarmIds = new Set([
+        ...(plotRegistry || []).map((p: any) => p.farm_id),
+        ...Array.from(agentSatelliteFarmIds),
+      ]);
+      const visiblePlots = plots
+        .filter((p: any) => !linkedPlotIds.has(p.plot_id) && !agentSatelliteFarmIds.has(p.farm_id))
+        .map((p: any) => ({ ...location, ...p }));
       const legacy = (legacyFarms || [])
         .filter((f: any) => !representedFarmIds.has(f.id))
-        .map((f: any) => ({ ...f, is_legacy_farm: true }));
+        .map((f: any) => ({ ...location, ...f, is_legacy_farm: true }));
 
       const location = {
         country_code: userProfile?.operating_country_code || userProfile?.residence_country_code || null,
