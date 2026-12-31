@@ -1,4 +1,3 @@
-import { PEPPER_CAPTURE_VIEWS } from '../config/pepperDiagnosticCapture.ts';
 export type DiagnosticView =
   | 'ear_husk_intact' | 'ear_husk_opened' | 'ear_kernel_closeup' | 'ear_base' | 'ear_tip'
   | 'tassel_full' | 'tassel_closeup'
@@ -167,15 +166,26 @@ export const TOMATO_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'tomato_transplant_plug', label: 'Tomato — transplant plug', organ: 'planting_material', instruction: 'Photograph the transplant, stem base and root plug before planting; do not pull up established plants solely for inspection.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
 ];
 
-export const PEPPER_CAPTURE_PROFILES: CaptureProfile[] = PEPPER_CAPTURE_VIEWS.map((view) => ({
-  key: view.tag as DiagnosticView,
-  label: 'Pepper — ' + view.title,
-  organ: view.organ as CaptureOrgan,
-  instruction: view.instruction,
-  minimumPixels: view.organ === 'whole_plant' ? 400 : 350,
-  minimumSharpness: view.tag.includes('closeup') || view.tag.includes('cross_section') || view.tag.includes('lesion') ? 45 : view.organ === 'whole_plant' ? 25 : 35,
-  maximumGlareRatio: view.tag.includes('closeup') || view.tag.includes('cross_section') || view.tag.includes('lesion') ? 0.08 : view.organ === 'whole_plant' ? 0.15 : 0.12,
-}));
+export const PEPPER_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'pepper_whole_plant', label: 'Pepper — Whole plant', organ: 'whole_plant', instruction: 'Photograph the complete pepper plant and surrounding canopy.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_seedling', label: 'Pepper — Seedling', organ: 'seedling', instruction: 'Capture the seedling from above with the stem visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_upper_leaf', label: 'Pepper — Upper leaf surface', organ: 'leaf', instruction: 'Capture a representative mature upper leaf in even light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_lower_leaf', label: 'Pepper — Lower leaf surface', organ: 'leaf', instruction: 'Capture older/lower foliage and the full leaf blade.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_underside', label: 'Pepper — Leaf underside', organ: 'leaf', instruction: 'Turn the leaf gently; include veins and any visible insects.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.12 },
+  { key: 'pepper_leaf_lesion_closeup', label: 'Pepper — Leaf symptom close-up', organ: 'leaf', instruction: 'Photograph lesion margins sharply with surrounding healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_leaf_curl_detail', label: 'Pepper — Leaf curl detail', organ: 'leaf', instruction: 'Show leaf shape, underside and growing tip without detaching the plant.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_base_external', label: 'Pepper — Stem base', organ: 'stem', instruction: 'Show the collar and soil line without obscuring discoloration.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_stem_cross_section', label: 'Pepper — Stem cross-section', organ: 'stem', instruction: 'Only capture a fresh cut if already safely available; do not cut a healthy plant solely for the app.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_root_washed', label: 'Pepper — Washed roots', organ: 'root', instruction: 'If an affected plant is already uprooted, gently rinse roots and show the full root system.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_flower_cluster', label: 'Pepper — Flower cluster', organ: 'flower', instruction: 'Capture flowers and nearby nodes for flower drop or feeding observations.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_green_fruit_cluster', label: 'Pepper — Green fruit cluster', organ: 'fruit', instruction: 'Show fruit shape, calyx and attachment to the plant.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_ripe_fruit', label: 'Pepper — Ripe fruit', organ: 'fruit', instruction: 'Show colour and whole-fruit condition under neutral light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'pepper_fruit_lesion_closeup', label: 'Pepper — Fruit lesion close-up', organ: 'fruit', instruction: 'Capture the lesion edge, not only the damaged centre.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_calyx_attachment', label: 'Pepper — Calyx attachment', organ: 'fruit', instruction: 'Show the calyx, stem attachment and any rot or insect entry.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.1 },
+  { key: 'pepper_fruit_cross_section', label: 'Pepper — Fruit cross-section', organ: 'fruit_flesh', instruction: 'Use an already harvested affected fruit; show internal tissue and lesion depth.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'pepper_field_pattern', label: 'Pepper — Field pattern', organ: 'field', instruction: 'Photograph the affected patch and surrounding healthy plants.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'pepper_transplant_plug', label: 'Pepper — Transplant plug', organ: 'planting_material', instruction: 'Show the plug/root ball and stem base if available.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
 
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
