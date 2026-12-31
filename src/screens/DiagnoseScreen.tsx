@@ -169,6 +169,10 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   };
 
   const addCurrentViewToCase = async () => {
+    if (config.contextType !== 'crop') {
+      setError('Multi-image plant diagnostic cases are currently available for crop assessments only.');
+      return;
+    }
     if (!imageUri || !user) return;
     setLoading(true);
     setError('');
@@ -751,7 +755,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </Pressable>
             </View>
 
-            {imageUri ? (
+            {imageUri && config.contextType === 'crop' ? (
               <>
                 <Pressable onPress={addCurrentViewToCase} disabled={loading} style={styles.cta}>
                   {loading
@@ -764,7 +768,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </>
             ) : null}
 
-            {diagnosticCaseId ? (
+            {diagnosticCaseId && config.contextType === 'crop' ? (
               <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
                 <Text style={{ color: '#fff', fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
