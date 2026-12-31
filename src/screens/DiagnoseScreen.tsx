@@ -319,7 +319,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 </View>
               ) : null}
 
-              {result.diagnostic_status !== 'provisional_triage' ? <Text style={styles.sectionLabel}>ALL PREDICTIONS</Text> : null}
+              {result.diagnostic_status !== 'provisional_triage' ? <Text style={styles.sectionLabel}>MODEL OUTPUT SCORES · NOT PROBABILITIES</Text> : null}
               {result.diagnostic_status !== 'provisional_triage' ? (result.predictions || []).slice(0, 8).map((p: any, i: number) => (
                 <View key={i} style={styles.predCard}>
                   <View style={styles.predRow}>
@@ -491,7 +491,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 disease={result.diagnostic_status === 'provisional_triage' ? '' : (top?.label || '')}
                 cropLabel={selected.label}
                 contextType={config.contextType || 'crop'}
-                confidence={result.diagnostic_status === 'provisional_triage' ? undefined : (typeof top?.confidence === 'number' ? top.confidence : undefined)}
+                confidence={undefined}
                       scanId={scanId}
       />
 
