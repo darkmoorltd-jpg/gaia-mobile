@@ -849,7 +849,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               ].map((item) => (
                 <Pressable
                   key={item.key}
-                  onPress={() => setYamSpecies(item.key)}
+                  onPress={() => { setYamSpecies(item.key); setDiagnosticCaseId(null); setCaseImages([]); setImageUri(null); setResult(null); }}
                   style={{
                     paddingHorizontal: 10, paddingVertical: 8, borderRadius: 999,
                     backgroundColor: yamSpecies === item.key ? palette.neon : 'rgba(0,0,0,0.55)',
