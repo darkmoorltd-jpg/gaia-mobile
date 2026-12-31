@@ -218,7 +218,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
         diagnostic_message: analysis.message,
         diagnostic_release_gate: analysis.release_gate || {},
         l4_candidate_pack: { candidates: analysis.candidates || [] },
-        recommended_capture_views: analysis.required_views || analysis.retake_views || [],
+        recommended_capture_views: [...new Set([...(analysis.required_views || []), ...(analysis.retake_views || [])])],
         multi_view_case: analysis,
       };
       setResult(mapped);
