@@ -166,3 +166,11 @@ test('pepper recommendations remain crop- and organ-specific', () => {
     'pepper_fruit_lesion_closeup', 'pepper_fruit_cross_section',
   ]);
 });
+
+test('pepper capture avoids destructive sampling instructions and states evidence limits', () => {
+  const stemCut = PEPPER_CAPTURE_PROFILES.find((profile) => profile.key === 'pepper_stem_cross_section');
+  const roots = PEPPER_CAPTURE_PROFILES.find((profile) => profile.key === 'pepper_root_washed');
+  assert.ok(stemCut?.instruction.includes('do not cut a healthy plant'));
+  assert.ok(roots?.instruction.includes('already uprooted'));
+  assert.ok(PEPPER_CAPTURE_VIEWS.length === 18);
+});
