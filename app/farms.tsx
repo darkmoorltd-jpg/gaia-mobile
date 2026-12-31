@@ -84,7 +84,11 @@ export default function FarmsList() {
           name: p.plot_name || p.farm_name || 'Farm plot',
           is_plot: true,
         })),
-        ...agentRows.map((f: any) => ({
+        ...agentRows.map((f: any) => {
+          const canonicalFarm = (legacyFarms || []).find((candidate: any) =>
+            candidate.id === f.satellite_farm_id || candidate.source_farmer_farm_id === f.id
+          );
+          return ({
           ...f,
           id: f.satellite_plot_id || f.id,
           farmer_farm_id: f.id,
@@ -104,12 +108,18 @@ export default function FarmsList() {
           ),
           polygon: f.polygon_geojson,
           ...location,
+          country_code: canonicalFarm?.country_code || location.country_code,
+          state: canonicalFarm?.state || location.state,
+          lga: canonicalFarm?.lga || location.lga,
+          community: canonicalFarm?.community || location.community,
+          ward: canonicalFarm?.ward || location.ward,
           boundary_status: f.boundary_status,
           is_agent_farm: true,
           is_plot: !!f.satellite_plot_id,
           satellite_farm_id: f.satellite_farm_id,
           satellite_plot_id: f.satellite_plot_id,
-        })),
+        });
+        }),
         ...legacy,
       ]);
     } catch (e: any) {
