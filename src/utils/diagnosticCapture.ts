@@ -23,11 +23,15 @@ export type DiagnosticView =
   | 'yam_leaf_vein_pattern' | 'yam_tendril_and_leaf_node' | 'yam_root_system'
   | 'yam_tuber_whole' | 'yam_tuber_skin_closeup' | 'yam_tuber_eye_bud'
   | 'yam_tuber_cut_surface' | 'yam_tuber_rot_margin' | 'yam_tuber_cross_section'
-  | 'yam_field_pattern' | 'yam_storage_conditions';
+  | 'yam_field_pattern' | 'yam_storage_conditions'
+  | 'tomato_whole_plant' | 'tomato_seedling' | 'tomato_upper_leaf' | 'tomato_lower_leaf' | 'tomato_leaf_underside'
+  | 'tomato_leaf_lesion_closeup' | 'tomato_leaf_curl_detail' | 'tomato_stem_base_external' | 'tomato_stem_cross_section'
+  | 'tomato_root_washed' | 'tomato_flower_cluster' | 'tomato_green_fruit_cluster' | 'tomato_ripe_fruit'
+  | 'tomato_fruit_lesion_closeup' | 'tomato_calyx_attachment' | 'tomato_fruit_cross_section' | 'tomato_field_pattern' | 'tomato_transplant_plug';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node';
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -137,18 +141,39 @@ export const YAM_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'yam_storage_conditions', label: 'Yam — storage conditions', organ: 'storage', instruction: 'Photograph tuber arrangement, ventilation, floor contact and visible storage damage.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
 ];
 
+export const TOMATO_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'tomato_whole_plant', label: 'Tomato — whole plant', organ: 'whole_plant', instruction: 'Photograph the full plant, canopy, lower stem and surrounding soil; include neighbouring plants for context.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'tomato_seedling', label: 'Tomato — seedling', organ: 'seedling', instruction: 'Photograph the entire seedling, cotyledons, first true leaves and stem base.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_upper_leaf', label: 'Tomato — upper leaf', organ: 'leaf', instruction: 'Photograph a fully expanded upper leaf showing the complete leaflet arrangement, margins and veins.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_lower_leaf', label: 'Tomato — older/lower leaf', organ: 'leaf', instruction: 'Photograph an older lower leaf still attached if possible; include the petiole, full blade and surrounding canopy.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_leaf_underside', label: 'Tomato — leaf underside', organ: 'leaf', instruction: 'Photograph the underside in open shade, including veins, lesion margins and any visible insect/vector presence without disturbing it.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_leaf_lesion_closeup', label: 'Tomato — leaf lesion close-up', organ: 'leaf', instruction: 'Photograph lesion centres and margins sharply with adjacent apparently healthy tissue for comparison.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_leaf_curl_detail', label: 'Tomato — leaf curl detail', organ: 'leaf', instruction: 'Photograph new growth and curled or distorted leaflets; include a normal leaf for comparison. Do not infer a virus from appearance.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_stem_base_external', label: 'Tomato — stem base exterior', organ: 'stem', instruction: 'Photograph the stem at soil level, including cankers, cracks, discoloration and any visible mycelium.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_stem_cross_section', label: 'Tomato — stem cross-section', organ: 'stem', instruction: 'Only on an approved sample, cut a representative stem and photograph vascular and pith tissue; disinfect tools between plants.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_root_washed', label: 'Tomato — washed roots', organ: 'root', instruction: 'On an approved sample, gently wash roots and photograph the complete root system and any galls or lesions; retain sample for lab testing.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_flower_cluster', label: 'Tomato — flower cluster', organ: 'flower', instruction: 'Photograph the complete flower cluster and close enough to show flowers, pedicels and any abortion or deformity.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_green_fruit_cluster', label: 'Tomato — green fruit cluster', organ: 'fruit', instruction: 'Photograph attached green fruits, calyx and peduncle, including affected and unaffected fruit where available.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_ripe_fruit', label: 'Tomato — ripe fruit', organ: 'fruit', instruction: 'Photograph the entire ripe fruit with a scale reference and all visible surface abnormalities.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'tomato_fruit_lesion_closeup', label: 'Tomato — fruit lesion close-up', organ: 'fruit', instruction: 'Photograph the lesion edge, centre and adjacent healthy skin sharply; do not infer a pathogen from fruit spots alone.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_calyx_attachment', label: 'Tomato — calyx attachment', organ: 'fruit', instruction: 'Photograph the stem-end/calyx attachment and surrounding fruit surface.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'tomato_fruit_cross_section', label: 'Tomato — fruit cross-section', organ: 'fruit_flesh', instruction: 'On a harvested representative fruit only, photograph the cut surface and internal tissue; keep a separate sample for laboratory examination.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'tomato_field_pattern', label: 'Tomato — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together, showing row pattern, drainage and nearby crop boundaries.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'tomato_transplant_plug', label: 'Tomato — transplant plug', organ: 'planting_material', instruction: 'Photograph the transplant, stem base and root plug before planting; do not pull up established plants solely for inspection.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -192,6 +217,21 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['groundnut_whole_plant', 'groundnut_upper_leaf'],
     };
     return groundnutViews[category || 'leaf'] || groundnutViews.leaf;
+  }
+  if (cropKey === 'tomato') {
+    const tomatoViews: Record<string, DiagnosticView[]> = {
+      leaf: ['tomato_upper_leaf','tomato_lower_leaf','tomato_leaf_underside','tomato_leaf_lesion_closeup'],
+      stem: ['tomato_stem_base_external','tomato_stem_cross_section'],
+      root: ['tomato_root_washed','tomato_whole_plant'],
+      flower: ['tomato_flower_cluster','tomato_whole_plant'],
+      fruit: ['tomato_green_fruit_cluster','tomato_ripe_fruit','tomato_fruit_lesion_closeup'],
+      fruit_flesh: ['tomato_fruit_lesion_closeup','tomato_fruit_cross_section'],
+      seedling: ['tomato_seedling','tomato_transplant_plug'],
+      planting_material: ['tomato_transplant_plug','tomato_seedling'],
+      field: ['tomato_field_pattern','tomato_whole_plant'],
+      whole_plant: ['tomato_whole_plant','tomato_upper_leaf'],
+    };
+    return tomatoViews[category || 'leaf'] || tomatoViews.leaf;
   }
   if (cropKey === 'yam') {
     const yamViews: Record<string, DiagnosticView[]> = {
