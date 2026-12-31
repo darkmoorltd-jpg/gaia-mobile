@@ -21,7 +21,7 @@ BEGIN
   JOIN public.farmer_registry fr ON fr.user_id = f.user_id
   JOIN public.agents a ON a.user_id = fr.registered_by_agent
   WHERE a.status = 'active'
-  ORDER BY f.created_at NULLS LAST
+  ORDER BY f.id
   LIMIT 1;
 
   IF v_farm_id IS NULL THEN
@@ -127,6 +127,13 @@ BEGIN
     ELSIF v_owner_count = 0 THEN
       RAISE NOTICE 'COVERAGE GAP: no owner-visible fixture rows for % on selected farm', v_table;
     END IF;
+
+    PERFORM set_config('request.jwt.claim.sub', current_setting('gaia_test.stranger_id'), true);
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
+      INTO v_agent_count USING v_farm;
+    IF v_agent_count <> 0 THEN
+      RAISE EXCEPTION 'FAIL: unrelated user can read % rows from %', v_agent_count, v_table;
+    END IF;
   END LOOP;
 END
 $$;
@@ -152,15 +159,36 @@ WHERE user_id = current_setting('gaia_test.agent_id')::uuid;
 
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', current_setting('gaia_test.agent_id'), true);
-DO $$
+DO $
+DECLARE
+  v_table text;
+  v_count bigint;
+  v_farm uuid := current_setting('gaia_test.farm_id')::uuid;
 BEGIN
   IF EXISTS (
     SELECT 1 FROM public.farms
-    WHERE id = current_setting('gaia_test.farm_id')::uuid
+    WHERE id = v_farm
   ) THEN
     RAISE EXCEPTION 'FAIL: suspended Agent retains access to assigned farm';
   END IF;
+
+  FOREACH v_table IN ARRAY ARRAY[
+    'farm_plots',
+    'farm_weather_cache',
+    'farm_alerts',
+    'farm_satellite_snapshots',
+    'farm_journal',
+    'farm_environment_readings',
+    'farming_calendar',
+    'field_journal'
+  ] LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
+      INTO v_count USING v_farm;
+    IF v_count <> 0 THEN
+      RAISE EXCEPTION 'FAIL: suspended Agent can read % rows from %', v_count, v_table;
+    END IF;
+  END LOOP;
 END
-$$;
+$;
 
 ROLLBACK;
