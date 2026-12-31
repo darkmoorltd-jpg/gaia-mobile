@@ -7,6 +7,7 @@ import { useTheme } from 'src/theme';
 import { useAuth } from 'src/store/auth';
 import { supabase } from 'src/api/supabase';
 import { naira } from 'src/utils/marketplace'; // using existing util if available, or fallback
+import { loadMyActiveFarms } from '../src/services/myActiveFarms';
 
 export default function FarmsList() {
   const router = useRouter();
@@ -23,107 +24,12 @@ export default function FarmsList() {
 
   // Load farms every time the screen comes into focus
   const load = useCallback(async () => {
-    if (!user) return;
+    if (!user) { setFarms([]); setBusy(false); return; }
     setBusy(true);
     try {
-      const { error: primaryFarmError } = await supabase.rpc('gaia_ensure_primary_farmer_farm');
-      if (primaryFarmError) throw primaryFarmError;
-      const [
-        { data: plotData, error: plotError },
-        { data: legacyFarms, error: farmError },
-        { data: plotRegistry, error: registryError },
-        { data: agentFarms, error: agentFarmError },
-        { data: farmerRegistry, error: farmerRegistryError },
-        { data: userProfile, error: profileError },
-      ] = await Promise.all([
-        supabase.rpc('gaia_list_accessible_farm_plots'),
-        supabase.from('farms').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
-        supabase.from('farm_plots').select('farm_id').eq('farmer_id', user.id),
-        supabase.from('farmer_farms').select('*').eq('farmer_user_id', user.id)
-          .order('created_at', { ascending: false }),
-        supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop,land_area_hectares,farm_size_acres')
-          .eq('user_id', user.id).maybeSingle(),
-        supabase.from('user_profiles').select('country_code,operating_country_code,operating_state,operating_lga,ward')
-          .eq('user_id', user.id).maybeSingle(),
-      ]);
-      if (plotError) throw plotError;
-      if (farmError) throw farmError;
-      if (registryError) throw registryError;
-      if (agentFarmError) throw agentFarmError;
-      if (farmerRegistryError) throw farmerRegistryError;
-      if (profileError) throw profileError;
-
-      const plots = Array.isArray(plotData) ? plotData : [];
-      const allAgentRows = Array.isArray(agentFarms) ? agentFarms : [];
-      const agentRows = allAgentRows.filter((f: any) => !f.is_archived);
-      const location = {
-        country_code: userProfile?.operating_country_code || userProfile?.country_code || null,
-        state: farmerRegistry?.state || userProfile?.operating_state || null,
-        lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
-        community: farmerRegistry?.community || null,
-        ward: farmerRegistry?.ward || userProfile?.ward || null,
-      };
-      const linkedPlotIds = new Set(agentRows.map((f: any) => f.satellite_plot_id).filter(Boolean));
-      const agentSatelliteFarmIds = new Set(agentRows.map((f: any) => f.satellite_farm_id).filter(Boolean));
-      const representedFarmIds = new Set([
-        ...(plotRegistry || []).map((p: any) => p.farm_id),
-        ...Array.from(agentSatelliteFarmIds),
-      ]);
-      const visiblePlots = plots
-        .filter((p: any) => !linkedPlotIds.has(p.plot_id) && !agentSatelliteFarmIds.has(p.farm_id))
-        .map((p: any) => ({ ...location, ...p }));
-      const agentFarmIds = new Set(allAgentRows.map((f: any) => f.id));
-      const legacy = (legacyFarms || [])
-        .filter((f: any) => !representedFarmIds.has(f.id) && !agentFarmIds.has(f.source_farmer_farm_id))
-        .map((f: any) => ({ ...location, ...f, is_legacy_farm: true }));
-
-      setFarms([
-        ...visiblePlots.map((p: any) => ({
-          ...p,
-          id: p.plot_id,
-          name: p.plot_name || p.farm_name || 'Farm plot',
-          is_plot: true,
-        })),
-        ...agentRows.map((f: any) => {
-          const canonicalFarm = (legacyFarms || []).find((candidate: any) =>
-            candidate.id === f.satellite_farm_id || candidate.source_farmer_farm_id === f.id
-          );
-          return ({
-          ...f,
-          id: f.satellite_plot_id || f.id,
-          farmer_farm_id: f.id,
-          farm_id: f.satellite_farm_id,
-          plot_id: f.satellite_plot_id,
-          name: f.name || 'Agent-registered farm',
-          crop: farmerRegistry?.primary_crops || farmerRegistry?.crop || null,
-          area_hectares: f.polygon_area_hectares ?? (f.is_primary ? (
-            Number(farmerRegistry?.land_area_hectares || 0) > 0
-              ? Number(farmerRegistry?.land_area_hectares)
-              : Number(farmerRegistry?.farm_size_acres || 0) > 0
-                ? Number(farmerRegistry?.farm_size_acres) * 0.40468564224
-                : null
-          ) : null),
-          area_is_reported: f.polygon_area_hectares == null && !!f.is_primary && (
-            Number(farmerRegistry?.land_area_hectares || 0) > 0 || Number(farmerRegistry?.farm_size_acres || 0) > 0
-          ),
-          polygon: f.polygon_geojson,
-          ...location,
-          country_code: f.country_code || canonicalFarm?.country_code || location.country_code,
-          state: f.state || canonicalFarm?.state || location.state,
-          lga: f.lga || canonicalFarm?.lga || location.lga,
-          community: f.community || canonicalFarm?.community || location.community,
-          ward: f.ward || canonicalFarm?.ward || location.ward,
-          boundary_status: f.boundary_status,
-          is_agent_farm: true,
-          is_plot: !!f.satellite_plot_id,
-          satellite_farm_id: f.satellite_farm_id,
-          satellite_plot_id: f.satellite_plot_id,
-        });
-        }),
-        ...legacy,
-      ]);
+      setFarms(await loadMyActiveFarms(user.id));
     } catch (e: any) {
-      Alert.alert('Error', 'Could not load farms: ' + e.message);
+      Alert.alert('Error', 'Could not load farms: ' + (e?.message || 'Please try again.'));
     } finally {
       setBusy(false);
       setRef(false);
