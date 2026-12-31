@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DIAGNOSTIC_CAPTURE_PROFILES,
   SWEETPOTATO_CAPTURE_PROFILES,
+  SOYBEAN_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -51,4 +52,22 @@ test('sweet potato view recommendations stay within the selected organ', () => {
   assert.deepEqual(getRecommendedViews('vine', 'sweet_potato'), [
     'sweetpotato_vine_base', 'sweetpotato_vine_cross_section', 'sweetpotato_petiole_node',
   ]);
+});
+
+test('soybean exposes 15 isolated views including root nodules and reproductive organs', () => {
+  assert.equal(SOYBEAN_CAPTURE_PROFILES.length, 15);
+  assert.equal(getCaptureProfiles('soybean'), SOYBEAN_CAPTURE_PROFILES);
+  assert.ok(SOYBEAN_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('soybean_')));
+  assert.ok(SOYBEAN_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'soybean').key, 'soybean_upper_leaf');
+});
+
+test('soybean recommendations stay within the selected organ', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'soybean'), [
+    'soybean_upper_leaf', 'soybean_lower_leaf', 'soybean_leaf_underside', 'soybean_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('root', 'soybean'), [
+    'soybean_root_washed', 'soybean_root_nodules', 'soybean_whole_plant',
+  ]);
+  assert.deepEqual(getRecommendedViews('pod', 'soybean'), ['soybean_pod_cluster', 'soybean_pod_closeup']);
 });
