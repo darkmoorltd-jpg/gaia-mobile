@@ -4,6 +4,7 @@ import {
   DIAGNOSTIC_CAPTURE_PROFILES,
   SWEETPOTATO_CAPTURE_PROFILES,
   SOYBEAN_CAPTURE_PROFILES,
+  GROUNDNUT_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -70,4 +71,27 @@ test('soybean recommendations stay within the selected organ', () => {
     'soybean_root_washed', 'soybean_root_nodules', 'soybean_whole_plant',
   ]);
   assert.deepEqual(getRecommendedViews('pod', 'soybean'), ['soybean_pod_cluster', 'soybean_pod_closeup']);
+});
+
+test('groundnut exposes 17 isolated views including leaf surfaces, roots, pegs and pods', () => {
+  assert.equal(GROUNDNUT_CAPTURE_PROFILES.length, 17);
+  assert.equal(getCaptureProfiles('groundnut'), GROUNDNUT_CAPTURE_PROFILES);
+  assert.ok(GROUNDNUT_CAPTURE_PROFILES.every((profile) => profile.key.startsWith('groundnut_')));
+  assert.ok(GROUNDNUT_CAPTURE_PROFILES.every((profile) => profile.instruction.length > 10));
+  assert.equal(getCaptureProfile('unknown', 'groundnut').key, 'groundnut_upper_leaf');
+});
+
+test('groundnut recommendations remain crop- and organ-specific', () => {
+  assert.deepEqual(getRecommendedViews('leaf', 'groundnut'), [
+    'groundnut_upper_leaf', 'groundnut_lower_leaf', 'groundnut_leaf_underside', 'groundnut_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('root', 'groundnut'), [
+    'groundnut_root_system', 'groundnut_root_nodules', 'groundnut_whole_plant',
+  ]);
+  assert.deepEqual(getRecommendedViews('peg', 'groundnut'), [
+    'groundnut_peg_attachment', 'groundnut_peg_closeup', 'groundnut_pod_cluster',
+  ]);
+  assert.deepEqual(getRecommendedViews('pod', 'groundnut'), [
+    'groundnut_pod_cluster', 'groundnut_pod_shell_closeup',
+  ]);
 });
