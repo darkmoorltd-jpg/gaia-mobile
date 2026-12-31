@@ -9,6 +9,9 @@ import {
   TOMATO_CAPTURE_PROFILES,
   PEPPER_CAPTURE_PROFILES,
   EGGPLANT_CAPTURE_PROFILES,
+  COCOA_CAPTURE_PROFILES,
+  MILLET_CAPTURE_PROFILES,
+  SORGHUM_CAPTURE_PROFILES,
   getCaptureProfiles,
   getCaptureProfile,
   getRecommendedViews,
@@ -188,4 +191,34 @@ test('eggplant capture recommendations remain crop- and organ-specific', () => {
   assert.deepEqual(getRecommendedViews('stem', 'eggplant'), ['eggplant_stem_base_external','eggplant_stem_cross_section']);
   assert.deepEqual(getRecommendedViews('fruit', 'eggplant'), ['eggplant_fruit_cluster','eggplant_green_fruit','eggplant_ripe_fruit','eggplant_fruit_lesion_closeup','eggplant_calyx_attachment']);
   assert.deepEqual(getRecommendedViews('fruit_flesh', 'eggplant'), ['eggplant_fruit_lesion_closeup','eggplant_fruit_cross_section']);
+});
+
+
+test('MZ-23 adds crop-isolated cocoa, millet and sorghum capture profiles', () => {
+  for (const [crop, profiles, count] of [
+    ['cocoa', COCOA_CAPTURE_PROFILES, 19],
+    ['millet', MILLET_CAPTURE_PROFILES, 17],
+    ['sorghum', SORGHUM_CAPTURE_PROFILES, 17],
+  ] as const) {
+    assert.equal(profiles.length, count);
+    assert.equal(getCaptureProfiles(crop), profiles);
+    assert.ok(profiles.every((profile) => profile.key.startsWith(crop + '_')));
+    assert.ok(profiles.every((profile) => profile.instruction.length > 10));
+    assert.ok(profiles.every((profile) => profile.minimumPixels > 0 && profile.minimumSharpness > 0));
+    assert.equal(getCaptureProfile('unknown', crop).key, crop === 'cocoa' ? 'cocoa_mature_leaf' : crop + '_upper_leaf');
+  }
+  const all = [...COCOA_CAPTURE_PROFILES, ...MILLET_CAPTURE_PROFILES, ...SORGHUM_CAPTURE_PROFILES];
+  assert.equal(new Set(all.map((profile) => profile.key)).size, 53);
+});
+
+test('MZ-23 recommendations stay crop- and organ-specific', () => {
+  assert.deepEqual(getRecommendedViews('pod', 'cocoa'), [
+    'cocoa_immature_pod', 'cocoa_mature_pod', 'cocoa_pod_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('leaf', 'millet'), [
+    'millet_upper_leaf', 'millet_lower_leaf', 'millet_leaf_underside', 'millet_leaf_lesion_closeup',
+  ]);
+  assert.deepEqual(getRecommendedViews('panicle', 'sorghum'), [
+    'sorghum_boot_stage', 'sorghum_panicle_full', 'sorghum_panicle_closeup',
+  ]);
 });
