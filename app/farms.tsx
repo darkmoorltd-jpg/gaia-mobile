@@ -62,12 +62,13 @@ export default function FarmsList() {
       const visiblePlots = plots
         .filter((p: any) => !linkedPlotIds.has(p.plot_id) && !agentSatelliteFarmIds.has(p.farm_id))
         .map((p: any) => ({ ...location, ...p }));
+      const agentFarmIds = new Set(agentRows.map((f: any) => f.id));
       const legacy = (legacyFarms || [])
-        .filter((f: any) => !representedFarmIds.has(f.id))
+        .filter((f: any) => !representedFarmIds.has(f.id) && !agentFarmIds.has(f.source_farmer_farm_id))
         .map((f: any) => ({ ...location, ...f, is_legacy_farm: true }));
 
       const location = {
-        country_code: userProfile?.operating_country_code || userProfile?.residence_country_code || null,
+        country_code: userProfile?.operating_country_code || userProfile?.country_code || userProfile?.residence_country_code || null,
         state: farmerRegistry?.state || userProfile?.operating_state || null,
         lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
         community: farmerRegistry?.community || null,
@@ -271,7 +272,7 @@ export default function FarmsList() {
                   </Text>
                   {farm.is_agent_farm ? (
                     <Text style={styles.farmStatus}>
-                      {farm.boundary_status === 'approved' && farm.satellite_farm_id
+                      {farm.boundary_status === 'approved' && farm.satellite_farm_id && farm.satellite_plot_id
                         ? '● MINISTRY APPROVED · SATELLITE READY'
                         : farm.boundary_status === 'rejected'
                           ? '● REJECTED · RESUBMISSION REQUIRED'
