@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, Pressable, ScrollView, Image,
-  Modal, FlatList, ActivityIndicator, ImageBackground, Dimensions,
+  Modal, FlatList, ActivityIndicator, ImageBackground, Dimensions, TextInput,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
@@ -14,7 +14,7 @@ import { supabase } from '../api/supabase';
 import { diagnose, DiagnosisError } from '../api/models';
 import { qualityCheck } from '../api/quality';
 import { DIAGNOSTIC_CAPTURE_PROFILES, getCaptureProfile, getRecommendedViews } from '../utils/diagnosticCapture';
-import { createDiagnosticCase, addDiagnosticCaseImage, analyzeDiagnosticCase } from '../api/diagnosticCases';
+import { createDiagnosticCase, addDiagnosticCaseImage, analyzeDiagnosticCase, updateDiagnosticCaseContext } from '../api/diagnosticCases';
 import { applyClamp } from '../utils/cascadePolicy';
 import { logScan } from '../utils/scanLog';
 
@@ -77,6 +77,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
   const [diagnosticCaseId, setDiagnosticCaseId] = useState<string | null>(null);
   const [caseImages, setCaseImages] = useState<Array<{ viewTag: string; imageId: string }>>([]);
+  const [showViewPicker, setShowViewPicker] = useState(false);
+  const [fieldContext, setFieldContext] = useState({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' });
+  const [contextSaved, setContextSaved] = useState(false);
   const [regionCode, setRegionCode] = useState<string | null>(null);
 
   useEffect(() => {
@@ -198,6 +201,23 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
       setError('');
     } catch (e: any) {
       setError(e?.message || 'Could not add this view to the diagnostic case');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const saveDiagnosticFieldContext = async () => {
+    if (!diagnosticCaseId || !user) return;
+    setLoading(true);
+    setError('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token ?? '';
+      if (!token) throw new Error(t('diagnose.sessionExpired'));
+      await updateDiagnosticCaseContext(token, diagnosticCaseId, fieldContext);
+      setContextSaved(true);
+    } catch (e: any) {
+      setError(e?.message || 'Could not save field context');
     } finally {
       setLoading(false);
     }
@@ -383,6 +403,33 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 </View>
               ) : null}
 
+
+              {result.multi_view_case?.structured_differentials ? (
+                <View style={styles.predCard}>
+                  <Text style={styles.sectionLabel}>STRUCTURED DIFFERENTIALS · NOT DIAGNOSES</Text>
+                  {Object.entries(result.multi_view_case.structured_differentials.domains || {}).map(([domain, items]: [string, any]) => (
+                    <View key={domain} style={{ marginTop: 8 }}>
+                      <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>{domain.replace(/_/g, ' ').toUpperCase()} · {Array.isArray(items) ? items.length : 0}</Text>
+                      {(items as any[]).map((item: any) => (
+                        <Text key={item.card_id} style={{ color: '#fff', fontSize: 11, marginTop: 4 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
+                      ))}
+                    </View>
+                  ))}
+                  {(result.multi_view_case.structured_differentials.laboratory_escalations || []).length > 0 ? (
+                    <View style={{ marginTop: 12 }}>
+                      <Text style={{ color: '#fbbf24', fontSize: 11, fontWeight: '900' }}>LABORATORY / FIELD VERIFICATION ESCALATION</Text>
+                      {result.multi_view_case.structured_differentials.laboratory_escalations.map((item: any, index: number) => (
+                        <View key={item.card_id + index} style={{ marginTop: 7 }}>
+                          <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{item.card_id}</Text>
+                          <Text style={{ color: '#fcd34d', fontSize: 10, marginTop: 3 }}>{item.trigger}</Text>
+                          {item.recommended_tests.map((test: string, i: number) => <Text key={i} style={{ color: '#e5e7eb', fontSize: 10, marginTop: 3 }}>• {test}</Text>)}
+                        </View>
+                      ))}
+                    </View>
+                  ) : null}
+                  <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 10 }}>{result.multi_view_case.structured_differentials.safety_message}</Text>
+                </View>
+              ) : null}
 
               {result.multi_view_case?.visual_evidence?.length > 0 ? (
                 <>
@@ -743,6 +790,17 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               </Pressable>
             )}
 
+            {config.contextType === 'crop' ? (
+              <Pressable onPress={() => setShowViewPicker(true)} style={[styles.selector, { marginTop: 12 }]}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.selectorLabel}>CAPTURE VIEW · {getCaptureProfile(viewTag).label}</Text>
+                  <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 5 }}>{getCaptureProfile(viewTag).instruction}</Text>
+                  <Text style={{ color: '#64748b', fontSize: 9, marginTop: 4 }}>Minimum short edge {getCaptureProfile(viewTag).minimumPixels}px · sharpness threshold {getCaptureProfile(viewTag).minimumSharpness}</Text>
+                </View>
+                <Text style={styles.selectorCaret}>CHANGE</Text>
+              </Pressable>
+            ) : null}
+
             <View style={styles.actionRow}>
               <Pressable onPress={pickFromGallery} style={styles.actionBtn}>
                 <Text style={styles.actionBtnLabel}>ALBUM</Text>
@@ -778,6 +836,31 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
                 <Text style={{ color: '#fff', fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
+                <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: palette.border }}>
+                  <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', marginBottom: 8 }}>FIELD CONTEXT · OPTIONAL BUT IMPORTANT FOR NUTRIENT / ABIOTIC DIFFERENTIALS</Text>
+                  {([
+                    ['field_pattern', 'Field pattern (whole field, patches, rows, edges)'],
+                    ['soil_test', 'Soil test results / pH / EC'],
+                    ['tissue_test', 'Plant tissue test results'],
+                    ['weather_history', 'Recent drought, heat or heavy rain'],
+                    ['irrigation_or_waterlogging_history', 'Irrigation, flooding or drainage history'],
+                    ['fertilizer_history', 'Fertilizer / manure history'],
+                    ['herbicide_or_spray_history', 'Herbicide / pesticide / spray history'],
+                  ] as const).map(([key, label]) => (
+                    <TextInput
+                      key={key}
+                      value={(fieldContext as any)[key]}
+                      onChangeText={(value) => { setFieldContext((old) => ({ ...old, [key]: value })); setContextSaved(false); }}
+                      placeholder={label}
+                      placeholderTextColor="#94a3b8"
+                      multiline
+                      style={{ color: '#fff', fontSize: 11, minHeight: 38, paddingHorizontal: 10, paddingVertical: 8, marginTop: 6, borderRadius: 8, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(255,255,255,0.04)' }}
+                    />
+                  ))}
+                  <Pressable onPress={saveDiagnosticFieldContext} disabled={loading} style={[styles.actionBtn, { marginTop: 8 }]}>
+                    <Text style={styles.actionBtnLabel}>{contextSaved ? 'FIELD CONTEXT SAVED' : 'SAVE FIELD CONTEXT'}</Text>
+                  </Pressable>
+                </View>
                 {caseImages.length >= 2 ? (
                   <Pressable onPress={analyzeMultiViewCase} disabled={loading} style={[styles.cta, { marginTop: 10 }]}>
                     {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>ANALYZE {caseImages.length} VIEWS TOGETHER</Text>}
@@ -801,6 +884,28 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
           </ScrollView>
         </LinearGradient>
       </ImageBackground>
+
+      <Modal visible={showViewPicker} transparent animationType="slide" onRequestClose={() => setShowViewPicker(false)}>
+        <Pressable style={styles.modalBg} onPress={() => setShowViewPicker(false)}>
+          <View style={styles.modalSheet}>
+            <Text style={styles.modalTitle}>SELECT ORGAN-SPECIFIC CAPTURE VIEW</Text>
+            <FlatList
+              data={DIAGNOSTIC_CAPTURE_PROFILES}
+              keyExtractor={(item) => item.key}
+              renderItem={({ item }) => (
+                <Pressable onPress={() => { setViewTag(item.key); setShowViewPicker(false); setImageUri(null); }} style={[styles.modalItem, viewTag === item.key && styles.modalItemActive]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.modalLabel}>{item.label}</Text>
+                    <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 4 }}>{item.instruction}</Text>
+                    <Text style={{ color: '#64748b', fontSize: 9, marginTop: 3 }}>Minimum {item.minimumPixels}px · sharpness {item.minimumSharpness}</Text>
+                  </View>
+                  {viewTag === item.key && <Text style={styles.modalCheck}>✓</Text>}
+                </Pressable>
+              )}
+            />
+          </View>
+        </Pressable>
+      </Modal>
 
       <Modal visible={showPicker} transparent animationType="slide" onRequestClose={() => setShowPicker(false)}>
         <Pressable style={styles.modalBg} onPress={() => setShowPicker(false)}>
