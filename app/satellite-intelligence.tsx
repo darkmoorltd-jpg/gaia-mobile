@@ -363,7 +363,7 @@ export default function SatelliteIntelligence() {
         </Text>
         {farm.source_farmer_farm_id ? (
           <Text style={[styles.sub, { marginTop: 8 }]}>
-            Boundary managed by an authorised Agent. Changes require Agent resubmission and Ministry approval.
+            This farm boundary is part of a verified registration record. Changes must be resubmitted through the verification workflow and approved by the Ministry.
           </Text>
         ) : (
           <Pressable
