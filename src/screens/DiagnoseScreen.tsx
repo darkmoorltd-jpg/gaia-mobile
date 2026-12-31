@@ -380,8 +380,8 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                           ))}
                         </View>
                       ) : null}
-                      {Array.isArray(candidate.source_refs) && candidate.source_refs.length > 0 ? (
-                        <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>SOURCE TRACE: {candidate.source_refs.map((s: any) => typeof s === 'string' ? s : s.source_id || s.id || s.title).join(' · ')}</Text>
+                      {Array.isArray(candidate.source_refs || candidate.sources) && (candidate.source_refs || candidate.sources).length > 0 ? (
+                        <Text style={{ color: '#93c5fd', fontSize: 10, marginTop: 8 }}>SOURCE TRACE: {(candidate.source_refs || candidate.sources).map((s: any) => typeof s === 'string' ? s : s.source_id || s.id || s.title || s.url).join(' · ')}</Text>
                       ) : (
                         <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 8 }}>No source-level citation is attached to this legacy card.</Text>
                       )}
