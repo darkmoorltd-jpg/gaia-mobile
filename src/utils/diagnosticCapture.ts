@@ -13,11 +13,15 @@ export type DiagnosticView =
   | 'soybean_whole_plant' | 'soybean_seedling' | 'soybean_upper_leaf' | 'soybean_lower_leaf'
   | 'soybean_leaf_underside' | 'soybean_leaf_lesion_closeup' | 'soybean_leaf_pustule_closeup'
   | 'soybean_stem_base' | 'soybean_stem_cross_section' | 'soybean_root_washed' | 'soybean_root_nodules'
-  | 'soybean_pod_cluster' | 'soybean_pod_closeup' | 'soybean_seed_closeup' | 'soybean_field_pattern';
+  | 'soybean_pod_cluster' | 'soybean_pod_closeup' | 'soybean_seed_closeup' | 'soybean_field_pattern'
+  | 'groundnut_whole_plant' | 'groundnut_seedling' | 'groundnut_upper_leaf' | 'groundnut_lower_leaf' | 'groundnut_leaf_underside'
+  | 'groundnut_leaf_lesion_closeup' | 'groundnut_rust_pustule_closeup' | 'groundnut_stem_base' | 'groundnut_stem_cross_section'
+  | 'groundnut_root_system' | 'groundnut_root_nodules' | 'groundnut_peg_attachment' | 'groundnut_peg_closeup'
+  | 'groundnut_pod_cluster' | 'groundnut_pod_shell_closeup' | 'groundnut_kernel_closeup' | 'groundnut_field_pattern';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed';
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -84,18 +88,39 @@ export const SOYBEAN_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'soybean_field_pattern', label: 'Soybean — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together to show field distribution and low-lying areas.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
 ];
 
+
+export const GROUNDNUT_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'groundnut_whole_plant', label: 'Groundnut — whole plant', organ: 'whole_plant', instruction: 'Photograph the entire plant and canopy with nearby plants for comparison.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'groundnut_seedling', label: 'Groundnut — seedling', organ: 'seedling', instruction: 'Photograph the seedling, cotyledons, stem base and soil line.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'groundnut_upper_leaf', label: 'Groundnut — upper leaf surface', organ: 'leaf', instruction: 'Photograph a fully expanded leaflet from above with the full lesion and healthy margin visible.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'groundnut_lower_leaf', label: 'Groundnut — lower/older leaf', organ: 'leaf', instruction: 'Photograph an older lower leaf to show symptom age and distribution.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'groundnut_leaf_underside', label: 'Groundnut — leaflet underside', organ: 'leaf', instruction: 'Turn over an affected leaflet and photograph its underside in open shade.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'groundnut_leaf_lesion_closeup', label: 'Groundnut — leaf lesion close-up', organ: 'leaf', instruction: 'Take a sharply focused close-up of lesion centres and margins, including healthy tissue.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_rust_pustule_closeup', label: 'Groundnut — rust-like pustule close-up', organ: 'leaf', instruction: 'Photograph raised orange/brown structures on the leaflet underside without rubbing them off; image appearance is not pathogen confirmation.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_stem_base', label: 'Groundnut — stem base', organ: 'stem', instruction: 'Expose the soil-line stem base and photograph lesions, mycelium or discoloration before disturbing tissue.', minimumPixels: 350, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'groundnut_stem_cross_section', label: 'Groundnut — stem cross-section', organ: 'stem', instruction: 'Cut a representative affected stem and photograph internal tissue; clean tools between plants.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_root_system', label: 'Groundnut — root system', organ: 'root', instruction: 'Carefully lift and rinse a representative plant; photograph roots and crown without removing attached nodules.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'groundnut_root_nodules', label: 'Groundnut — root nodules', organ: 'root', instruction: 'Photograph nodules attached to washed roots. Nodule appearance alone does not prove effective nitrogen fixation.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_peg_attachment', label: 'Groundnut — peg attachment', organ: 'peg', instruction: 'Photograph pegs where they enter the soil and their attachment to the plant; include surrounding soil.', minimumPixels: 400, minimumSharpness: 40, maximumGlareRatio: 0.10 },
+  { key: 'groundnut_peg_closeup', label: 'Groundnut — peg close-up', organ: 'peg', instruction: 'Photograph representative pegs and any lesion, insect damage or abnormal development.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_pod_cluster', label: 'Groundnut — pod cluster', organ: 'pod', instruction: 'Photograph several pods attached to pegs and show the surrounding pegging-zone soil.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'groundnut_pod_shell_closeup', label: 'Groundnut — pod shell close-up', organ: 'pod', instruction: 'Photograph the pod shell, lesions, cracks, galleries or mould-like growth; do not infer aflatoxin.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_kernel_closeup', label: 'Groundnut — kernel close-up', organ: 'kernel', instruction: 'Photograph representative kernels against a clean background. Visual appearance cannot detect or quantify aflatoxin.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'groundnut_field_pattern', label: 'Groundnut — field pattern', organ: 'field', instruction: 'Photograph affected and apparently healthy patches together to show distribution and low-lying areas.', minimumPixels: 400, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
@@ -124,6 +149,21 @@ export function getRecommendedViews(category?: string | null, cropKey?: string |
       whole_plant: ['soybean_whole_plant', 'soybean_upper_leaf'],
     };
     return soybeanViews[category || 'leaf'] || soybeanViews.leaf;
+  }
+
+  if (cropKey === 'groundnut') {
+    const groundnutViews: Record<string, DiagnosticView[]> = {
+      leaf: ['groundnut_upper_leaf', 'groundnut_lower_leaf', 'groundnut_leaf_underside', 'groundnut_leaf_lesion_closeup'],
+      stem: ['groundnut_stem_base', 'groundnut_stem_cross_section'],
+      root: ['groundnut_root_system', 'groundnut_root_nodules', 'groundnut_whole_plant'],
+      peg: ['groundnut_peg_attachment', 'groundnut_peg_closeup', 'groundnut_pod_cluster'],
+      pod: ['groundnut_pod_cluster', 'groundnut_pod_shell_closeup'],
+      kernel: ['groundnut_kernel_closeup', 'groundnut_pod_shell_closeup'],
+      seedling: ['groundnut_seedling', 'groundnut_stem_base'],
+      field: ['groundnut_field_pattern', 'groundnut_whole_plant'],
+      whole_plant: ['groundnut_whole_plant', 'groundnut_upper_leaf'],
+    };
+    return groundnutViews[category || 'leaf'] || groundnutViews.leaf;
   }
   if (category === 'ear_rot' || category === 'fungal_ear_rot') {
     return ['ear_husk_intact', 'ear_husk_opened', 'ear_kernel_closeup', 'ear_base', 'ear_tip'];
