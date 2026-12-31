@@ -301,6 +301,9 @@ export default function Verify() {
     if (!farmNameDraft.trim() || farmNameDraft.trim().length < 2) {
       return Alert.alert('Name required', 'At least 2 characters');
     }
+    if (farmModal?.mode === 'add' && (!farmStateDraft.trim() || !farmLgaDraft.trim())) {
+      return Alert.alert('Farm location required', 'Enter the farm State and LGA. Community and Ward can be added when available.');
+    }
     setBusy(true);
     try {
       const { data, error } = await supabase.rpc('agent_save_farm_polygon', {
