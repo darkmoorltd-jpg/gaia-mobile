@@ -268,7 +268,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 <Text style={styles.resultIcon}>{isHealthy ? '✓' : '!'}</Text>
                 <Text style={styles.resultLabel}>{top?.label || 'Unknown'}</Text>
                 <Text style={styles.resultConf}>
-                  {typeof top?.confidence === 'number' ? top.confidence.toFixed(1) : '0'}% CONFIDENCE
+                  {result.diagnostic_status === 'provisional_triage'
+                    ? 'PROVISIONAL TRIAGE · NOT A CONFIRMED DIAGNOSIS'
+                    : 'MODEL OUTPUT · NOT A LAB CONFIRMATION'}
                 </Text>
               </LinearGradient>
 
@@ -310,8 +312,15 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               ) : null}
 
 
-              <Text style={styles.sectionLabel}>ALL PREDICTIONS</Text>
-              {(result.predictions || []).slice(0, 8).map((p: any, i: number) => (
+              {result.diagnostic_status === 'provisional_triage' ? (
+                <View style={{ padding: 14, borderRadius: 12, marginBottom: 14, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300' }}>
+                  <Text style={{ color: '#ffb300', fontSize: 12, fontWeight: '900', marginBottom: 6 }}>NO CONFIRMED DIAGNOSIS</Text>
+                  <Text style={{ color: '#fff', fontSize: 12, lineHeight: 18 }}>{result.diagnostic_message || 'The scientific evidence release gate is closed.'}</Text>
+                </View>
+              ) : null}
+
+              {result.diagnostic_status !== 'provisional_triage' ? <Text style={styles.sectionLabel}>ALL PREDICTIONS</Text> : null}
+              {result.diagnostic_status !== 'provisional_triage' ? (result.predictions || []).slice(0, 8).map((p: any, i: number) => (
                 <View key={i} style={styles.predCard}>
                   <View style={styles.predRow}>
                     <Text style={styles.predLabel}>{p.label}</Text>
@@ -321,7 +330,22 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     <View style={[styles.barFill, { width: (Math.min(p.confidence, 100) + '%') as any }]} />
                   </View>
                 </View>
-              ))}
+              )) : null}
+
+              {result.diagnostic_status === 'provisional_triage' && (result.l4_candidate_pack?.candidates || []).length > 0 ? (
+                <>
+                  <Text style={styles.sectionLabel}>UNVERIFIED CONDITIONS TO CHECK · NOT DIAGNOSES</Text>
+                  {(result.l4_candidate_pack?.candidates || []).slice(0, 8).map((candidate: any, index: number) => (
+                    <View key={candidate.card_id || index} style={styles.predCard}>
+                      <Text style={styles.predLabel}>{candidate.common_name || candidate.card_id}</Text>
+                      <Text style={{ color: '#ffb300', fontSize: 10, marginTop: 5, fontWeight: '800' }}>
+                        {(candidate.evidence_status || 'unreviewed').toUpperCase()} · {candidate.category || 'condition'}
+                        {candidate.quarantine_flag ? ' · QUARANTINED' : ''}
+                      </Text>
+                    </View>
+                  ))}
+                </>
+              ) : null}
 
               {result.l5_analysis && result.l5_analysis.differential ? (
                 <>
@@ -451,7 +475,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               ) : null}
 
 
-              <Text style={styles.sectionLabel}>GAIA'S ACTION PLAN</Text>
+              <Text style={styles.sectionLabel}>{result.diagnostic_status === 'provisional_triage' ? 'NEXT SAFE STEPS' : "GAIA'S ACTION PLAN"}</Text>
               {result.recommendations ? (
                 <View style={styles.adviceCard}>
                   <MarkdownOutput content={result.recommendations} />
@@ -467,7 +491,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                 disease={top?.label || ''}
                 cropLabel={selected.label}
                 contextType={config.contextType || 'crop'}
-                confidence={typeof top?.confidence === 'number' ? top.confidence : undefined}
+                confidence={result.diagnostic_status === 'provisional_triage' ? undefined : (typeof top?.confidence === 'number' ? top.confidence : undefined)}
                       scanId={scanId}
       />
 
