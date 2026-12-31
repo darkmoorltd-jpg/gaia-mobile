@@ -7,7 +7,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import MapView, { Polygon, Marker } from 'react-native-maps';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
-import { loadMyActiveFarms } from '../src/services/myActiveFarms';
+import { loadMyActiveFarms, subscribeToMyFarmChanges } from '../src/services/myActiveFarms';
 import { parseBoundary, P, polygonCentroid } from '../src/utils/geo';
 
 const ACCENT = '#00F5A0';
@@ -46,7 +46,11 @@ export default function SatellitePicker() {
     try { await load(); } finally { setRefreshing(false); }
   }, [load]);
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
+  useFocusEffect(useCallback(() => {
+    void load();
+    const unsubscribe = subscribeToMyFarmChanges(() => { void load(); });
+    return unsubscribe;
+  }, [load]));
 
   const filteredFarms = useMemo(() => farms.filter(f =>
     String(f.name || f.plot_name || '').toLowerCase().includes(query.toLowerCase()) ||
