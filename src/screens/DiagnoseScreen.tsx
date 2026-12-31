@@ -73,7 +73,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const [result, setResult] = useState<any | null>(null);
   const [scanId, setScanId] = useState<string | null>(null);
   const [viewTag, setViewTag] = useState<string>('upper_blade');
-  const [growthStage, setGrowthStage] = useState<'VE_V3'|'V4_V8'|'VT_R1'|'R2_R5'|'R6_STORAGE'>('V4_V8');
+  const [growthStage, setGrowthStage] = useState<string>('V4_V8');
   const [followUpOf, setFollowUpOf] = useState<string | null>(null);
   const [diagnosticCaseId, setDiagnosticCaseId] = useState<string | null>(null);
   const [caseImages, setCaseImages] = useState<Array<{ viewTag: string; imageId: string }>>([]);
@@ -130,11 +130,27 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
   const backdrop = BACKDROPS[config.key] || BACKDROPS.crops;
   const captureProfiles = getCaptureProfiles(selected.key);
+  const growthStageOptions = selected.key === 'sweet_potato' ? [
+    { k: 'PLANTING', l: 'Planting' },
+    { k: 'VINE_ESTABLISHMENT', l: 'Vine establishment' },
+    { k: 'CANOPY_DEVELOPMENT', l: 'Canopy development' },
+    { k: 'ROOT_INITIATION', l: 'Storage-root initiation' },
+    { k: 'ROOT_BULKING', l: 'Storage-root bulking' },
+    { k: 'MATURITY_HARVEST', l: 'Maturity / harvest' },
+    { k: 'POSTHARVEST_STORAGE', l: 'Postharvest storage' },
+  ] : [
+    { k: 'VE_V3', l: 'VE–V3' }, { k: 'V4_V8', l: 'V4–V8' }, { k: 'VT_R1', l: 'VT–R1' },
+    { k: 'R2_R5', l: 'R2–R5' }, { k: 'R6_STORAGE', l: 'R6' },
+  ];
 
   useEffect(() => {
     if (!captureProfiles.some((profile) => profile.key === viewTag)) {
       setViewTag(getRecommendedViews('leaf', selected.key)[0]);
     }
+  }, [selected.key]);
+
+  useEffect(() => {
+    setGrowthStage(selected.key === 'sweet_potato' ? 'VINE_ESTABLISHMENT' : 'V4_V8');
   }, [selected.key]);
 
   const requestCamera = async () => {
@@ -777,13 +793,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
         <Text style={styles.sectionLabel}>GROWTH STAGE</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-          {[
-            { k: 'VE_V3', l: 'VE–V3' },
-            { k: 'V4_V8', l: 'V4–V8' },
-            { k: 'VT_R1', l: 'VT–R1' },
-            { k: 'R2_R5', l: 'R2–R5' },
-            { k: 'R6_STORAGE', l: 'R6' },
-          ].map((s) => (
+          {growthStageOptions.map((s) => (
             <Pressable
               key={s.k}
               onPress={() => setGrowthStage(s.k as any)}
