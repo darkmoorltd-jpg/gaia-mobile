@@ -234,7 +234,7 @@ export default function FarmsList() {
           </View>
         ) : (
           farms.map((farm) => {
-            const ha = Number(farm.area_hectares || getHectares(farm.boundary || []));
+            const ha = Number(farm.area_hectares ?? farm.polygon_area_hectares ?? getHectares(farm.boundary || []));
             return (
               <Pressable
                 key={farm.id}
@@ -265,7 +265,7 @@ export default function FarmsList() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle}>{farm.name || 'Unnamed Farm'}</Text>
                   <Text style={styles.cardSub}>
-                    {farm.crop || 'Mixed Crops'} · {ha.toFixed(2)} ha
+                    {farm.crop || 'Mixed Crops'} · {ha > 0 ? `${ha.toFixed(2)} ha` : 'Area pending'}
                   </Text>
                   <Text style={styles.cardLoc}>
                     📍 {[farm.community, farm.ward, farm.lga, farm.state, countryName(farm.country_code || farm.country)].filter(Boolean).join(', ') || 'Location not provided'}
