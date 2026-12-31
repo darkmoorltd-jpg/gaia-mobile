@@ -41,7 +41,7 @@ export default function FarmsList() {
           .eq('is_archived', false).order('created_at', { ascending: false }),
         supabase.from('farmer_registry').select('state,lga,community,ward,primary_crops,crop')
           .eq('user_id', user.id).maybeSingle(),
-        supabase.from('user_profiles').select('operating_country_code,residence_country_code,operating_state,operating_lga,ward')
+        supabase.from('user_profiles').select('country_code,operating_country_code,residence_country_code,operating_state,operating_lga,ward')
           .eq('user_id', user.id).maybeSingle(),
       ]);
       if (plotError) throw plotError;
@@ -53,6 +53,13 @@ export default function FarmsList() {
 
       const plots = Array.isArray(plotData) ? plotData : [];
       const agentRows = Array.isArray(agentFarms) ? agentFarms : [];
+      const location = {
+        country_code: userProfile?.operating_country_code || userProfile?.country_code || userProfile?.residence_country_code || null,
+        state: farmerRegistry?.state || userProfile?.operating_state || null,
+        lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
+        community: farmerRegistry?.community || null,
+        ward: farmerRegistry?.ward || userProfile?.ward || null,
+      };
       const linkedPlotIds = new Set(agentRows.map((f: any) => f.satellite_plot_id).filter(Boolean));
       const agentSatelliteFarmIds = new Set(agentRows.map((f: any) => f.satellite_farm_id).filter(Boolean));
       const representedFarmIds = new Set([
@@ -66,14 +73,6 @@ export default function FarmsList() {
       const legacy = (legacyFarms || [])
         .filter((f: any) => !representedFarmIds.has(f.id) && !agentFarmIds.has(f.source_farmer_farm_id))
         .map((f: any) => ({ ...location, ...f, is_legacy_farm: true }));
-
-      const location = {
-        country_code: userProfile?.operating_country_code || userProfile?.country_code || userProfile?.residence_country_code || null,
-        state: farmerRegistry?.state || userProfile?.operating_state || null,
-        lga: farmerRegistry?.lga || userProfile?.operating_lga || null,
-        community: farmerRegistry?.community || null,
-        ward: farmerRegistry?.ward || userProfile?.ward || null,
-      };
 
       setFarms([
         ...visiblePlots.map((p: any) => ({
