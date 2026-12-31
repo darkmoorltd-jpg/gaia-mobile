@@ -95,8 +95,10 @@ export default function FarmsList() {
           area_hectares: f.polygon_area_hectares ?? (
             Number(farmerRegistry?.land_area_hectares || 0) > 0
               ? Number(farmerRegistry.land_area_hectares)
-              : Number(farmerRegistry?.farm_size_acres || 0) * 0.40468564224
-          ) || null,
+              : Number(farmerRegistry?.farm_size_acres || 0) > 0
+                ? Number(farmerRegistry.farm_size_acres) * 0.40468564224
+                : null
+          ),
           area_is_reported: f.polygon_area_hectares == null && (
             Number(farmerRegistry?.land_area_hectares || 0) > 0 || Number(farmerRegistry?.farm_size_acres || 0) > 0
           ),
