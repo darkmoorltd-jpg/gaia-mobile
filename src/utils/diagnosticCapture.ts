@@ -32,11 +32,64 @@ export type DiagnosticView =
   | 'pepper_leaf_lesion_closeup' | 'pepper_leaf_curl_detail' | 'pepper_stem_base_external' | 'pepper_stem_cross_section'
   | 'pepper_root_washed' | 'pepper_flower_cluster' | 'pepper_green_fruit_cluster' | 'pepper_ripe_fruit'
   | 'pepper_fruit_lesion_closeup' | 'pepper_calyx_attachment' | 'pepper_fruit_cross_section' | 'pepper_field_pattern' | 'pepper_transplant_plug'
-  | 'eggplant_whole_plant' | 'eggplant_seedling' | 'eggplant_upper_leaf' | 'eggplant_lower_leaf' | 'eggplant_leaf_underside' | 'eggplant_leaf_lesion_closeup' | 'eggplant_leaf_curl_detail' | 'eggplant_stem_base_external' | 'eggplant_stem_cross_section' | 'eggplant_root_washed' | 'eggplant_flower_cluster' | 'eggplant_fruit_cluster' | 'eggplant_green_fruit' | 'eggplant_ripe_fruit' | 'eggplant_fruit_lesion_closeup' | 'eggplant_calyx_attachment' | 'eggplant_fruit_cross_section' | 'eggplant_field_pattern' | 'eggplant_transplant_plug';
+  | 'eggplant_whole_plant' | 'eggplant_seedling' | 'eggplant_upper_leaf' | 'eggplant_lower_leaf' | 'eggplant_leaf_underside' | 'eggplant_leaf_lesion_closeup' | 'eggplant_leaf_curl_detail' | 'eggplant_stem_base_external' | 'eggplant_stem_cross_section' | 'eggplant_root_washed' | 'eggplant_flower_cluster' | 'eggplant_fruit_cluster' | 'eggplant_green_fruit' | 'eggplant_ripe_fruit' | 'eggplant_fruit_lesion_closeup' | 'eggplant_calyx_attachment' | 'eggplant_fruit_cross_section' | 'eggplant_field_pattern' | 'eggplant_transplant_plug'
+  | 'cocoa_whole_tree'
+  | 'cocoa_canopy'
+  | 'cocoa_young_leaf'
+  | 'cocoa_mature_leaf'
+  | 'cocoa_leaf_underside'
+  | 'cocoa_leaf_lesion_closeup'
+  | 'cocoa_swollen_shoot'
+  | 'cocoa_stem_canker_external'
+  | 'cocoa_stem_canker_margin'
+  | 'cocoa_bark_cross_section'
+  | 'cocoa_flower_cushion'
+  | 'cocoa_cherelle'
+  | 'cocoa_immature_pod'
+  | 'cocoa_mature_pod'
+  | 'cocoa_pod_lesion_closeup'
+  | 'cocoa_pod_cross_section'
+  | 'cocoa_root_collar'
+  | 'cocoa_root_washed'
+  | 'cocoa_field_pattern'
+  | 'millet_whole_plant'
+  | 'millet_seedling'
+  | 'millet_upper_leaf'
+  | 'millet_lower_leaf'
+  | 'millet_leaf_underside'
+  | 'millet_leaf_lesion_closeup'
+  | 'millet_stem_base'
+  | 'millet_stem_cross_section'
+  | 'millet_root_washed'
+  | 'millet_tiller_cluster'
+  | 'millet_boot_stage'
+  | 'millet_panicle_full'
+  | 'millet_panicle_closeup'
+  | 'millet_floret_closeup'
+  | 'millet_grain_closeup'
+  | 'millet_field_pattern'
+  | 'millet_seed_lot'
+  | 'sorghum_whole_plant'
+  | 'sorghum_seedling'
+  | 'sorghum_upper_leaf'
+  | 'sorghum_lower_leaf'
+  | 'sorghum_leaf_underside'
+  | 'sorghum_leaf_lesion_closeup'
+  | 'sorghum_stem_base'
+  | 'sorghum_stem_split'
+  | 'sorghum_root_washed'
+  | 'sorghum_tiller_cluster'
+  | 'sorghum_boot_stage'
+  | 'sorghum_panicle_full'
+  | 'sorghum_panicle_closeup'
+  | 'sorghum_floret_closeup'
+  | 'sorghum_grain_closeup'
+  | 'sorghum_field_pattern'
+  | 'sorghum_seed_lot';
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh';
+  | 'stem' | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed' | 'peg' | 'kernel' | 'tuber' | 'tuber_flesh' | 'vine_node' | 'flower' | 'fruit' | 'fruit_flesh' | 'whole_plant' | 'canopy' | 'leaf' | 'shoot' | 'stem' | 'flower' | 'pod' | 'pod_flesh' | 'root' | 'field' | 'seedling' | 'tiller' | 'panicle' | 'floret' | 'grain' | 'seed';
 
 export type CaptureProfile = {
   key: DiagnosticView;
@@ -210,21 +263,103 @@ export const PEPPER_CAPTURE_PROFILES: CaptureProfile[] = [
   { key: 'pepper_transplant_plug', label: 'Pepper — Transplant plug', organ: 'planting_material', instruction: 'Show the plug/root ball and stem base if available.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
 ];
 
+export const COCOA_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'cocoa_whole_tree', label: 'Cocoa — whole tree', organ: 'whole_plant', instruction: 'Photograph the entire plant and surrounding crop stand.', minimumPixels: 350, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'cocoa_canopy', label: 'Cocoa — canopy', organ: 'canopy', instruction: 'Capture the canopy clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_young_leaf', label: 'Cocoa — young leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_mature_leaf', label: 'Cocoa — mature leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_leaf_underside', label: 'Cocoa — leaf underside', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_leaf_lesion_closeup', label: 'Cocoa — leaf lesion closeup', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'cocoa_swollen_shoot', label: 'Cocoa — swollen shoot', organ: 'shoot', instruction: 'Capture the swollen shoot clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_stem_canker_external', label: 'Cocoa — stem canker external', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_stem_canker_margin', label: 'Cocoa — stem canker margin', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_bark_cross_section', label: 'Cocoa — bark cross section', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'cocoa_flower_cushion', label: 'Cocoa — flower cushion', organ: 'flower', instruction: 'Capture the flower cushion clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_cherelle', label: 'Cocoa — cherelle', organ: 'pod', instruction: 'Show pod shape, attachment and any affected surface clearly.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_immature_pod', label: 'Cocoa — immature pod', organ: 'pod', instruction: 'Show pod shape, attachment and any affected surface clearly.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_mature_pod', label: 'Cocoa — mature pod', organ: 'pod', instruction: 'Show pod shape, attachment and any affected surface clearly.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_pod_lesion_closeup', label: 'Cocoa — pod lesion closeup', organ: 'pod', instruction: 'Show pod shape, attachment and any affected surface clearly.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'cocoa_pod_cross_section', label: 'Cocoa — pod cross section', organ: 'pod_flesh', instruction: 'Capture the pod cross section clearly in even, natural light.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'cocoa_root_collar', label: 'Cocoa — root collar', organ: 'root', instruction: 'If already uprooted, gently wash and photograph the root system.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_root_washed', label: 'Cocoa — root washed', organ: 'root', instruction: 'If already uprooted, gently wash and photograph the root system.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'cocoa_field_pattern', label: 'Cocoa — field pattern', organ: 'field', instruction: 'Capture the field pattern clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
+export const MILLET_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'millet_whole_plant', label: 'Millet — whole plant', organ: 'whole_plant', instruction: 'Photograph the entire plant and surrounding crop stand.', minimumPixels: 350, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'millet_seedling', label: 'Millet — seedling', organ: 'seedling', instruction: 'Capture the seedling clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_upper_leaf', label: 'Millet — upper leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_lower_leaf', label: 'Millet — lower leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_leaf_underside', label: 'Millet — leaf underside', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_leaf_lesion_closeup', label: 'Millet — leaf lesion closeup', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'millet_stem_base', label: 'Millet — stem base', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_stem_cross_section', label: 'Millet — stem cross section', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'millet_root_washed', label: 'Millet — root washed', organ: 'root', instruction: 'If already uprooted, gently wash and photograph the root system.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_tiller_cluster', label: 'Millet — tiller cluster', organ: 'tiller', instruction: 'Capture the tiller cluster clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_boot_stage', label: 'Millet — boot stage', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_panicle_full', label: 'Millet — panicle full', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_panicle_closeup', label: 'Millet — panicle closeup', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'millet_floret_closeup', label: 'Millet — floret closeup', organ: 'floret', instruction: 'Show individual florets and any exudate or abnormal structures.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'millet_grain_closeup', label: 'Millet — grain closeup', organ: 'grain', instruction: 'Photograph a representative grain close-up; do not infer toxin or pathogen identity from appearance.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'millet_field_pattern', label: 'Millet — field pattern', organ: 'field', instruction: 'Capture the field pattern clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'millet_seed_lot', label: 'Millet — seed lot', organ: 'seed', instruction: 'Capture the seed lot clearly in even, natural light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
+export const SORGHUM_CAPTURE_PROFILES: CaptureProfile[] = [
+  { key: 'sorghum_whole_plant', label: 'Sorghum — whole plant', organ: 'whole_plant', instruction: 'Photograph the entire plant and surrounding crop stand.', minimumPixels: 350, minimumSharpness: 25, maximumGlareRatio: 0.15 },
+  { key: 'sorghum_seedling', label: 'Sorghum — seedling', organ: 'seedling', instruction: 'Capture the seedling clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_upper_leaf', label: 'Sorghum — upper leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_lower_leaf', label: 'Sorghum — lower leaf', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_leaf_underside', label: 'Sorghum — leaf underside', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_leaf_lesion_closeup', label: 'Sorghum — leaf lesion closeup', organ: 'leaf', instruction: 'Capture the full affected leaf surface; include veins, margins and lesion detail where present.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'sorghum_stem_base', label: 'Sorghum — stem base', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_stem_split', label: 'Sorghum — stem split', organ: 'stem', instruction: 'Show the stem base or affected tissue; use only already available cut material.', minimumPixels: 350, minimumSharpness: 45, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_root_washed', label: 'Sorghum — root washed', organ: 'root', instruction: 'If already uprooted, gently wash and photograph the root system.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_tiller_cluster', label: 'Sorghum — tiller cluster', organ: 'tiller', instruction: 'Capture the tiller cluster clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_boot_stage', label: 'Sorghum — boot stage', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_panicle_full', label: 'Sorghum — panicle full', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_panicle_closeup', label: 'Sorghum — panicle closeup', organ: 'panicle', instruction: 'Capture the full emerging or mature panicle, including its structure.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'sorghum_floret_closeup', label: 'Sorghum — floret closeup', organ: 'floret', instruction: 'Show individual florets and any exudate or abnormal structures.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'sorghum_grain_closeup', label: 'Sorghum — grain closeup', organ: 'grain', instruction: 'Photograph a representative grain close-up; do not infer toxin or pathogen identity from appearance.', minimumPixels: 400, minimumSharpness: 45, maximumGlareRatio: 0.08 },
+  { key: 'sorghum_field_pattern', label: 'Sorghum — field pattern', organ: 'field', instruction: 'Capture the field pattern clearly in even, natural light.', minimumPixels: 350, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+  { key: 'sorghum_seed_lot', label: 'Sorghum — seed lot', organ: 'seed', instruction: 'Capture the seed lot clearly in even, natural light.', minimumPixels: 400, minimumSharpness: 35, maximumGlareRatio: 0.12 },
+];
+
 export const DEFAULT_DIAGNOSTIC_VIEWS: DiagnosticView[] = [
   'upper_blade', 'underside_shade', 'whole_plant', 'lower_stalk_external', 'root_crown',
 ];
 
 export function getCaptureProfiles(cropKey?: string | null): CaptureProfile[] {
-  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : cropKey === 'eggplant' ? EGGPLANT_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
+  return cropKey === 'sweet_potato' ? SWEETPOTATO_CAPTURE_PROFILES : cropKey === 'soybean' ? SOYBEAN_CAPTURE_PROFILES : cropKey === 'groundnut' ? GROUNDNUT_CAPTURE_PROFILES : cropKey === 'yam' ? YAM_CAPTURE_PROFILES : cropKey === 'tomato' ? TOMATO_CAPTURE_PROFILES : cropKey === 'pepper' ? PEPPER_CAPTURE_PROFILES : cropKey === 'eggplant' ? EGGPLANT_CAPTURE_PROFILES : cropKey === 'cocoa' ? COCOA_CAPTURE_PROFILES : (cropKey === 'millet' || cropKey === 'pearl_millet') ? MILLET_CAPTURE_PROFILES : cropKey === 'sorghum' ? SORGHUM_CAPTURE_PROFILES : DIAGNOSTIC_CAPTURE_PROFILES;
 }
 
 export function getCaptureProfile(view: string, cropKey?: string | null): CaptureProfile {
   const profiles = getCaptureProfiles(cropKey);
   return profiles.find((item) => item.key === view)
-    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : cropKey === 'eggplant' ? 'eggplant_upper_leaf' : 'upper_blade'))!;
+    || profiles.find((item) => item.key === (cropKey === 'sweet_potato' ? 'sweetpotato_upper_leaf' : cropKey === 'soybean' ? 'soybean_upper_leaf' : cropKey === 'groundnut' ? 'groundnut_upper_leaf' : cropKey === 'yam' ? 'yam_leaf_upper' : cropKey === 'tomato' ? 'tomato_upper_leaf' : cropKey === 'pepper' ? 'pepper_upper_leaf' : cropKey === 'eggplant' ? 'eggplant_upper_leaf' : cropKey === 'cocoa' ? 'cocoa_mature_leaf' : (cropKey === 'millet' || cropKey === 'pearl_millet') ? 'millet_upper_leaf' : cropKey === 'sorghum' ? 'sorghum_upper_leaf' : 'upper_blade'))!;
 }
 
 export function getRecommendedViews(category?: string | null, cropKey?: string | null): DiagnosticView[] {
+  if (cropKey === 'cocoa' || cropKey === 'millet' || cropKey === 'pearl_millet' || cropKey === 'sorghum') {
+    const prefix = cropKey;
+    const views: Record<string, DiagnosticView[]> = {
+      leaf: cropKey === 'cocoa' ? ['cocoa_young_leaf','cocoa_mature_leaf','cocoa_leaf_underside','cocoa_leaf_lesion_closeup'] : (cropKey === 'millet' || cropKey === 'pearl_millet') ? ['millet_upper_leaf','millet_lower_leaf','millet_leaf_underside','millet_leaf_lesion_closeup'] : ['sorghum_upper_leaf','sorghum_lower_leaf','sorghum_leaf_underside','sorghum_leaf_lesion_closeup'],
+      stem: cropKey === 'cocoa' ? ['cocoa_stem_canker_external','cocoa_stem_canker_margin','cocoa_bark_cross_section'] : cropKey === 'millet' ? ['millet_stem_base','millet_stem_cross_section'] : ['sorghum_stem_base','sorghum_stem_split'],
+      root: cropKey === 'cocoa' ? ['cocoa_root_collar','cocoa_root_washed'] : cropKey === 'millet' ? ['millet_root_washed','millet_whole_plant'] : ['sorghum_root_washed','sorghum_whole_plant'],
+      panicle: cropKey === 'cocoa' ? ['cocoa_flower_cushion','cocoa_cherelle'] : cropKey === 'millet' ? ['millet_boot_stage','millet_panicle_full','millet_panicle_closeup'] : ['sorghum_boot_stage','sorghum_panicle_full','sorghum_panicle_closeup'],
+      pod: ['cocoa_immature_pod','cocoa_mature_pod','cocoa_pod_lesion_closeup'],
+      pod_flesh: ['cocoa_pod_lesion_closeup','cocoa_pod_cross_section'],
+      floret: cropKey === 'millet' ? ['millet_panicle_closeup','millet_floret_closeup'] : ['sorghum_panicle_closeup','sorghum_floret_closeup'],
+      grain: cropKey === 'millet' ? ['millet_panicle_closeup','millet_grain_closeup'] : ['sorghum_panicle_closeup','sorghum_grain_closeup'],
+      field: cropKey === 'cocoa' ? ['cocoa_field_pattern','cocoa_whole_tree'] : cropKey === 'millet' ? ['millet_field_pattern','millet_whole_plant'] : ['sorghum_field_pattern','sorghum_whole_plant'],
+      whole_plant: cropKey === 'cocoa' ? ['cocoa_whole_tree','cocoa_canopy'] : cropKey === 'millet' ? ['millet_whole_plant','millet_upper_leaf'] : ['sorghum_whole_plant','sorghum_upper_leaf'],
+      seedling: cropKey === 'millet' ? ['millet_seedling','millet_whole_plant'] : ['sorghum_seedling','sorghum_whole_plant'],
+      seed: cropKey === 'millet' ? ['millet_seed_lot','millet_grain_closeup'] : ['sorghum_seed_lot','sorghum_grain_closeup'],
+      tiller: cropKey === 'millet' ? ['millet_tiller_cluster','millet_whole_plant'] : ['sorghum_tiller_cluster','sorghum_whole_plant'],
+    };
+    return views[category || 'leaf'] || views.leaf;
+  }
+
   if (cropKey === 'sweet_potato') {
     const sweetPotatoViews: Record<string, DiagnosticView[]> = {
       leaf: ['sweetpotato_upper_leaf', 'sweetpotato_lower_leaf', 'sweetpotato_leaf_underside', 'sweetpotato_leaf_lesion_closeup'],
