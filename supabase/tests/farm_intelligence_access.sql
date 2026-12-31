@@ -136,11 +136,16 @@ BEGIN
     EXECUTE format('SELECT count(*) FROM public.%I WHERE farm_id = $1', v_table)
       INTO v_agent_count USING v_farm;
 
-    IF v_owner_count > 0 AND v_agent_count <> v_owner_count THEN
+    -- A passing run must exercise every table with at least one synthetic
+    -- row. Notices are insufficient: they allow a green run with no coverage.
+    IF v_owner_count = 0 THEN
+      RAISE EXCEPTION 'FIXTURE ERROR: no owner-visible test rows for % on selected farm %',
+        v_table, v_farm;
+    END IF;
+
+    IF v_agent_count <> v_owner_count THEN
       RAISE EXCEPTION 'FAIL: active Agent sees % of % rows in %, owner sees %',
         v_agent_count, v_farm, v_table, v_owner_count;
-    ELSIF v_owner_count = 0 THEN
-      RAISE NOTICE 'COVERAGE GAP: no owner-visible fixture rows for % on selected farm', v_table;
     END IF;
 
     PERFORM set_config('request.jwt.claim.sub', current_setting('gaia_test.stranger_id'), true);
