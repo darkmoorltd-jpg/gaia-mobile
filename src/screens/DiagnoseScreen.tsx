@@ -920,9 +920,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             {config.contextType === 'crop' ? (
               <Pressable onPress={() => setShowViewPicker(true)} style={[styles.selector, { marginTop: 12 }]}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.selectorLabel}>CAPTURE VIEW · {getCaptureProfile(viewTag).label}</Text>
-                  <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 5 }}>{getCaptureProfile(viewTag).instruction}</Text>
-                  <Text style={{ color: '#64748b', fontSize: 9, marginTop: 4 }}>Minimum short edge {getCaptureProfile(viewTag).minimumPixels}px · sharpness threshold {getCaptureProfile(viewTag).minimumSharpness}</Text>
+                  <Text style={styles.selectorLabel}>CAPTURE VIEW · {getCaptureProfile(viewTag, selected.key).label}</Text>
+                  <Text style={{ color: '#94a3b8', fontSize: 10, marginTop: 5 }}>{getCaptureProfile(viewTag, selected.key).instruction}</Text>
+                  <Text style={{ color: '#64748b', fontSize: 9, marginTop: 4 }}>Minimum short edge {getCaptureProfile(viewTag, selected.key).minimumPixels}px · sharpness threshold {getCaptureProfile(viewTag, selected.key).minimumSharpness}</Text>
                 </View>
                 <Text style={styles.selectorCaret}>CHANGE</Text>
               </Pressable>
@@ -947,9 +947,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     ? <ActivityIndicator color={palette.obsidian} />
                     : <Text style={styles.ctaText}>ADD THIS VIEW TO DIAGNOSTIC CASE</Text>}
                 </Pressable>
-                <Pressable onPress={analyze} disabled={loading} style={[styles.actionBtn, { marginTop: 8 }]}>
-                  <Text style={styles.actionBtnLabel}>SINGLE-IMAGE TRIAGE</Text>
-                </Pressable>
+                <Text style={{ color: '#94a3b8', fontSize: 10, lineHeight: 15, marginTop: 8 }}>
+                  Crop assessments require multiple crop-specific evidence views. A single photograph is not submitted as a standalone diagnosis.
+                </Text>
               </>
             ) : null}
 
