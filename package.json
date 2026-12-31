@@ -25,7 +25,8 @@
     "test:farm-twin": "node --experimental-transform-types --test tests/farmTemporalIntelligence.test.mts",
     "test:longitudinal-comparison": "node --experimental-transform-types --test tests/farmLongitudinalComparison.test.mts",
     "test:global-phone": "node --experimental-transform-types --test tests/globalPhone.test.mts",
-    "test:global-country-registry": "node --experimental-transform-types --test tests/globalCountryRegistry.test.mts"
+    "test:global-country-registry": "node --experimental-transform-types --test tests/globalCountryRegistry.test.mts",
+    "test:diagnostic-capture": "node --experimental-transform-types --test tests/diagnosticCaptureMatrix.test.mts"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",
