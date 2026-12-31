@@ -2,7 +2,7 @@
   "expo": {
     "name": "GAIA",
     "slug": "gaia",
-    "version": "1.0.2",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "gaia",
@@ -111,7 +111,7 @@
       "supabaseUrl": "https://pxvtvuwlpzwlkdoxjrep.supabase.co"
     },
     "owner": "darkmoorai",
-    "runtimeVersion": "1.0.2",
+    "runtimeVersion": "1.0.1",
     "updates": {
       "url": "https://u.expo.dev/48d7bb48-df02-4d67-b566-793649a2d0a6"
     },
