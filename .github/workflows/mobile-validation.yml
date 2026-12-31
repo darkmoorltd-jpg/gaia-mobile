@@ -2,7 +2,7 @@ name: GAIA mobile validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/mz20-1-tomato-diagnostic-engine]
     paths:
       - "app/**"
       - "src/**"
