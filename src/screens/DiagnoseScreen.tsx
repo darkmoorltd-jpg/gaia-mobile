@@ -23,6 +23,7 @@ import { playSound, primeSounds } from '../utils/sounds';
 import { success as hapticSuccess, warn as hapticWarn, error as hapticError, tap as hapticTap } from '../utils/haptics';
 import { MarkdownOutput } from '../components/MarkdownOutput';
 import AskGaiaPanel from '../components/AskGaiaPanel';
+import YamMorphologyCapture from '../components/YamMorphologyCapture';
 import { useTranslation } from 'react-i18next';
 
 
@@ -949,6 +950,10 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               <Pressable onPress={analyze} disabled={loading} style={styles.cta}>
                 {loading ? <ActivityIndicator color={palette.obsidian} /> : <Text style={styles.ctaText}>ANALYZE WITH AI</Text>}
               </Pressable>
+            ) : null}
+
+            {selected.key === 'yam' && user?.id ? (
+              <YamMorphologyCapture userId={user.id} declaredSpecies={yamSpecies || 'unknown'} />
             ) : null}
 
             {diagnosticCaseId && config.contextType === 'crop' ? (
