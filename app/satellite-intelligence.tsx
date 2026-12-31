@@ -52,6 +52,16 @@ function healthOf(v: number | null, idx: string) {
   return { color: '#ff3b5c', label: t.lowLabel };
 }
 
+const countryName = (code?: string | null) => {
+  if (!code) return null;
+  try {
+    const DisplayNames = (Intl as any).DisplayNames;
+    return DisplayNames ? new DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) || code : code.toUpperCase();
+  } catch {
+    return code.toUpperCase();
+  }
+};
+
 export default function SatelliteIntelligence() {
   const router = useRouter();
   const params = useLocalSearchParams<{ farmId?: string; plotId?: string }>();
@@ -110,6 +120,8 @@ export default function SatelliteIntelligence() {
           state: plot.state,
           lga: plot.lga,
           community: plot.community,
+          ward: plot.ward,
+          country_code: plot.country_code,
           soil_quality_score: plot.soil_quality_score,
           soil_ph: plot.soil_ph,
           soil_texture_class: plot.soil_texture_class,
@@ -122,7 +134,7 @@ export default function SatelliteIntelligence() {
       } else if (parentFarmId) {
         const { data, error } = await supabase
           .from('farms')
-          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community')
+          .select('id, user_id, name, crop, area_hectares, polygon, boundary, centroid_lat, centroid_lng, state, lga, community, ward, country_code')
           .eq('id', parentFarmId)
           .maybeSingle();
         if (error) throw error;
@@ -337,6 +349,9 @@ export default function SatelliteIntelligence() {
         <Text style={styles.sub}>
           {farm.crop || 'Farm'} · {farm.area_hectares ? `${Number(farm.area_hectares).toFixed(2)} ha` : '—'}
           {farm.is_plot && farm.soil_quality_score ? `  ·  SOIL ${Math.round(farm.soil_quality_score)}/100` : ''}
+        </Text>
+        <Text style={styles.sub}>
+          {[farm.community, farm.ward, farm.lga, farm.state, countryName(farm.country_code)].filter(Boolean).join(', ')}
         </Text>
         <Pressable
           onPress={() => router.push({
