@@ -65,6 +65,8 @@ jobs:
         run: npm ci
       - name: Global phone normalization tests
         run: npm run test:global-phone
+      - name: Diagnostic organ capture matrix tests
+        run: npm run test:diagnostic-capture
       - name: Install CPU ONNX Runtime validation dependency
         run: python -m pip install --disable-pip-version-check onnxruntime==1.24.3 numpy==2.2.6
       - name: Verify pinned Silero VAD artifact
