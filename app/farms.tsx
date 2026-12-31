@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, RefreshControl,
+  View, Text, TextInput, Modal, StyleSheet, ScrollView, Pressable, ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useTheme } from 'src/theme';
@@ -17,6 +17,9 @@ export default function FarmsList() {
   const [farms, setFarms] = useState<any[]>([]);
   const [busy, setBusy] = useState(true);
   const [ref, setRef] = useState(false);
+  const [editingFarm, setEditingFarm] = useState<any>(null);
+  const [editedName, setEditedName] = useState('');
+  const [savingName, setSavingName] = useState(false);
 
   // Load farms every time the screen comes into focus
   const load = useCallback(async () => {
@@ -58,12 +61,57 @@ export default function FarmsList() {
     load();
   };
 
-  const deleteFarm = (id: string, name: string) => {
+
+  const saveFarmName = async () => {
+    const name = editedName.trim();
+    if (!editingFarm || !name) {
+      Alert.alert('Farm name required', 'Enter a name before saving.');
+      return;
+    }
+    setSavingName(true);
+    try {
+      if (editingFarm.is_plot) {
+        const { error: plotError } = await supabase.from('farm_plots')
+          .update({ plot_name: name, updated_at: new Date().toISOString() })
+          .eq('id', editingFarm.id).eq('farmer_id', user?.id);
+        if (plotError) throw plotError;
+        const { error: farmError } = await supabase.from('farms')
+          .update({ name, updated_at: new Date().toISOString() })
+          .eq('id', editingFarm.farm_id).eq('user_id', user?.id);
+        if (farmError) throw farmError;
+      } else {
+        const { error } = await supabase.from('farms')
+          .update({ name, updated_at: new Date().toISOString() })
+          .eq('id', editingFarm.id).eq('user_id', user?.id);
+        if (error) throw error;
+      }
+      setEditingFarm(null);
+      await load();
+    } catch (e: any) {
+      Alert.alert('Could not rename farm', e?.message || 'Please try again.');
+    } finally {
+      setSavingName(false);
+    }
+  };
+
+  const deleteFarm = (id: string, name: string, isPlot = false) => {
     Alert.alert('Delete Farm?', `Are you sure you want to delete "${name}"?`, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: async () => {
-        await supabase.from('farms').delete().eq('id', id);
-        load();
+        try {
+          if (isPlot) {
+            const { error } = await supabase.from('farm_plots')
+              .update({ status: 'archived', is_active: false, updated_at: new Date().toISOString() })
+              .eq('id', id).eq('farmer_id', user?.id);
+            if (error) throw error;
+          } else {
+            const { error } = await supabase.from('farms').delete().eq('id', id).eq('user_id', user?.id);
+            if (error) throw error;
+          }
+          await load();
+        } catch (e: any) {
+          Alert.alert('Could not delete farm', e?.message || 'Please try again.');
+        }
       }},
     ]);
   };
@@ -140,19 +188,37 @@ export default function FarmsList() {
                     {farm.crop || 'Mixed Crops'} · {ha.toFixed(2)} ha
                   </Text>
                   <Text style={styles.cardLoc}>
-                    📍 {farm.community ? farm.community + ', ' : ''}{farm.lga ? farm.lga + ', ' : ''}{farm.state || 'Unknown Location'}
+                    📍 {[farm.community, farm.lga, farm.state, farm.country].filter(Boolean).join(', ') || 'Location not provided'}
                   </Text>
                 </View>
-                {!farm.is_plot ? (
-                  <Pressable onPress={() => deleteFarm(farm.id, farm.name)} style={styles.delBtn}>
+                <View style={styles.actions}>
+                  <Pressable onPress={() => { setEditingFarm(farm); setEditedName(farm.name || ''); }} style={styles.editBtn}>
+                    <Text style={styles.editBtnTxt}>EDIT</Text>
+                  </Pressable>
+                  <Pressable onPress={() => deleteFarm(farm.id, farm.name, !!farm.is_plot)} style={styles.delBtn}>
                     <Text style={styles.delBtnTxt}>×</Text>
                   </Pressable>
-                ) : null}
+                </View>
               </Pressable>
             );
           })
         )}
         <View style={{ height: 100 }} />
+      <Modal visible={!!editingFarm} transparent animationType="fade" onRequestClose={() => setEditingFarm(null)}>
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Rename farm</Text>
+            <TextInput value={editedName} onChangeText={setEditedName} placeholder="Enter farm name"
+              placeholderTextColor={palette.textMuted} autoFocus maxLength={80} style={styles.nameInput} />
+            <View style={styles.modalActions}>
+              <Pressable onPress={() => setEditingFarm(null)} style={styles.cancelBtn}><Text style={styles.cancelTxt}>CANCEL</Text></Pressable>
+              <Pressable onPress={saveFarmName} disabled={savingName} style={styles.saveBtn}>
+                <Text style={styles.saveTxt}>{savingName ? 'SAVING…' : 'SAVE NAME'}</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
       </ScrollView>
     </View>
   );
@@ -189,6 +255,18 @@ const createStyles = (p: any) => StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '800', color: p.text },
   cardSub: { fontSize: 12, color: p.neon, fontWeight: '600', marginTop: 2 },
   cardLoc: { fontSize: 11, color: p.textMuted, marginTop: 6 },
+  actions: { alignItems: 'center', gap: 8 },
+  editBtn: { paddingHorizontal: 9, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: p.neon },
+  editBtnTxt: { fontSize: 9, color: p.neon, fontWeight: '900', letterSpacing: 0.5 },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.72)', justifyContent: 'center', padding: 24 },
+  modalCard: { backgroundColor: p.surface, borderRadius: 18, borderWidth: 1, borderColor: p.border, padding: 20 },
+  modalTitle: { color: p.text, fontSize: 20, fontWeight: '900', marginBottom: 16 },
+  nameInput: { color: p.text, borderWidth: 1, borderColor: p.border, borderRadius: 10, padding: 13, fontSize: 15 },
+  modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 18 },
+  cancelBtn: { paddingHorizontal: 14, paddingVertical: 11 },
+  cancelTxt: { color: p.textMuted, fontSize: 10, fontWeight: '900' },
+  saveBtn: { paddingHorizontal: 16, paddingVertical: 11, borderRadius: 9, backgroundColor: p.neon },
+  saveTxt: { color: p.obsidian, fontSize: 10, fontWeight: '900' },
   delBtn: {
     width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(255,59,92,0.1)',
     alignItems: 'center', justifyContent: 'center',
