@@ -7,7 +7,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import MapView, { UrlTile, Polygon } from 'react-native-maps';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
-import { supabase } from '../src/api/supabase';
+import { loadMyActiveFarms } from '../src/services/myActiveFarms';
 import { parseBoundary, boundingBox } from '../src/utils/geo';
 
 export default function SatellitePicker() {
@@ -21,21 +21,10 @@ export default function SatellitePicker() {
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user) { setLoading(false); return; }
+    if (!user) { setFarms([]); setLoading(false); return; }
     setLoading(true);
     try {
-      const [{ data: plotData, error: plotError }, { data: legacyFarms, error: farmError }] = await Promise.all([
-        supabase.rpc('gaia_list_accessible_farm_plots'),
-        supabase.from('farms').select('id,name,crop,polygon,boundary,area_hectares,centroid_lat,centroid_lng,state,lga,community,user_id').eq('user_id', user.id),
-      ]);
-      if (plotError) throw plotError;
-      if (farmError) throw farmError;
-      const plots = (Array.isArray(plotData) ? plotData : []).map((p: any) => ({
-        ...p, id: p.plot_id, name: p.plot_name || p.farm_name || 'Farm plot', is_plot: true,
-      }));
-      const parentIds = new Set(plots.map((p: any) => p.farm_id));
-      const legacy = (legacyFarms || []).filter((f: any) => !parentIds.has(f.id)).map((f: any) => ({ ...f, is_plot: false }));
-      setFarms([...plots, ...legacy]);
+      setFarms(await loadMyActiveFarms(user.id));
     } catch (e: any) {
       console.warn('Satellite farm list failed:', e?.message);
       setFarms([]);
