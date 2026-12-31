@@ -17,7 +17,7 @@ export type DiagnosticView =
 
 export type CaptureOrgan =
   | 'ear' | 'tassel' | 'leaf' | 'stalk' | 'root' | 'whole_plant'
-  | 'vine' | 'storage_root' | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed';
+  | 'stem' | 'vine' | 'storage_root | 'field' | 'planting_material' | 'storage' | 'seedling' | 'pod' | 'seed';
 
 export type CaptureProfile = {
   key: DiagnosticView;
