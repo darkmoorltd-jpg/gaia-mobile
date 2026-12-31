@@ -7,7 +7,7 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import MapView, { UrlTile, Polygon } from 'react-native-maps';
 import { useTheme } from '../src/theme';
 import { useAuth } from '../src/store/auth';
-import { loadMyActiveFarms } from '../src/services/myActiveFarms';
+import { loadMyActiveFarms, subscribeToMyFarmChanges } from '../src/services/myActiveFarms';
 import { parseBoundary, boundingBox } from '../src/utils/geo';
 
 export default function SatellitePicker() {
@@ -35,7 +35,11 @@ export default function SatellitePicker() {
     try { await load(); } finally { setRefreshing(false); }
   }, [load]);
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
+  useFocusEffect(useCallback(() => {
+    void load();
+    const unsubscribe = subscribeToMyFarmChanges(() => { void load(); });
+    return unsubscribe;
+  }, [load]));
 
   const openFarm = (farm: any) => router.push({
     pathname: '/satellite-intelligence',
