@@ -45,8 +45,8 @@ export function getRecommendedViews(category?: string | null): DiagnosticView[] 
   if (category === 'ear_rot' || category === 'fungal_ear_rot') {
     return ['ear_husk_intact', 'ear_husk_opened', 'ear_kernel_closeup', 'ear_base', 'ear_tip'];
   }
-  if (category === 'head_smut') return ['tassel_full', 'tassel_closeup', 'ear_husk_opened'];
-  if (category === 'stalk_rot') return ['lower_stalk_external', 'stalk_split', 'root_crown'];
+  if (category === 'head_smut') return ['tassel_full', 'tassel_closeup'];
+  if (category === 'stalk_rot') return ['lower_stalk_external', 'stalk_split'];
   if (category === 'root_rot') return ['root_crown', 'root_washed', 'whole_plant'];
   return ['upper_blade', 'underside_shade', 'whole_plant'];
 }
