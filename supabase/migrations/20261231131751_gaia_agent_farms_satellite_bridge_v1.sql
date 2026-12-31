@@ -50,12 +50,67 @@ declare
   v_crop text;
   v_country_code text;
 begin
-  if new.is_archived or new.boundary_status <> 'approved' then
+  select fr.state, fr.lga, fr.community, fr.ward,
+         coalesce(nullif(fr.primary_crops,''), nullif(fr.crop,'')),
+         coalesce(up.operating_country_code, up.country_code, up.residence_country_code)
+    into v_state, v_lga, v_community, v_ward, v_crop, v_country_code
+  from public.farmer_registry fr
+  left join public.user_profiles up on up.user_id = fr.user_id
+  where fr.user_id = new.farmer_user_id;
+
+  -- Keep archived source records and satellite history, but remove them from active
+  -- farm discovery and active plot analysis.
+  if new.is_archived then
     if new.satellite_plot_id is not null then
       update public.farm_plots
       set status = 'archived', is_active = false, updated_at = now()
       where id = new.satellite_plot_id;
     end if;
+    return new;
+  end if;
+
+  -- Every agent-created farm gets a canonical farms.id immediately, even before
+  -- boundary capture or Ministry approval. This makes it discoverable in My Farms.
+  if new.boundary_status <> 'approved' then
+    insert into public.farms (
+      user_id, name, crop, boundary, area_hectares, perimeter_m,
+      centroid_lat, centroid_lng, polygon, completed,
+      state, lga, community, ward, country_code, source_farmer_farm_id
+    ) values (
+      new.farmer_user_id, new.name, v_crop, null, null, null,
+      null, null, null, false,
+      v_state, v_lga, v_community, v_ward, v_country_code, new.id
+    )
+    on conflict (source_farmer_farm_id) where source_farmer_farm_id is not null
+    do update set
+      user_id = excluded.user_id,
+      name = excluded.name,
+      crop = excluded.crop,
+      boundary = null,
+      area_hectares = null,
+      perimeter_m = null,
+      centroid_lat = null,
+      centroid_lng = null,
+      polygon = null,
+      completed = false,
+      state = excluded.state,
+      lga = excluded.lga,
+      community = excluded.community,
+      ward = excluded.ward,
+      country_code = excluded.country_code,
+      updated_at = now()
+    returning id into v_farm_id;
+
+    if new.satellite_plot_id is not null then
+      update public.farm_plots
+      set status = 'archived', is_active = false, updated_at = now()
+      where id = new.satellite_plot_id;
+    end if;
+
+    update public.farmer_farms
+    set satellite_farm_id = v_farm_id,
+        updated_at = now()
+    where id = new.id;
     return new;
   end if;
 
@@ -77,14 +132,6 @@ begin
   end if;
   v_perimeter := public.ST_Perimeter(v_geom::public.geography)::numeric(14,2);
   v_centroid := public.ST_Centroid(v_geom);
-
-  select fr.state, fr.lga, fr.community, fr.ward,
-         coalesce(nullif(fr.primary_crops,''), nullif(fr.crop,'')),
-         up.operating_country_code
-    into v_state, v_lga, v_community, v_ward, v_crop, v_country_code
-  from public.farmer_registry fr
-  left join public.user_profiles up on up.user_id = fr.user_id
-  where fr.user_id = new.farmer_user_id;
 
   insert into public.farms (
     user_id, name, crop, boundary, area_hectares, perimeter_m,
