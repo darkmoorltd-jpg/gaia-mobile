@@ -44,6 +44,10 @@ export interface DiagnosisResult {
   top_class_index?: number;
   recommendations?: string | null;
   l5_analysis?: L5Analysis;
+  l4_candidate_pack?: { candidates?: Array<{ card_id: string; common_name?: string; category?: string; evidence_status?: string; quarantine_flag?: boolean }> };
+  diagnostic_status?: 'provisional_triage' | 'diagnostic_allowed';
+  diagnostic_message?: string | null;
+  diagnostic_release_gate?: Record<string, unknown>;
   model_provenance?: Record<string, unknown>;
 }
 
@@ -78,7 +82,14 @@ export async function diagnose(
       fieldName: 'image',
       mimeType: 'image/jpeg',
       headers: { Authorization: 'Bearer ' + token },
-      parameters: { language: resolveLanguage(),  model: modelFor(modelKey) },
+      parameters: {
+        language: resolveLanguage(),
+        model: modelFor(modelKey),
+        crop_hint: opts?.cropHint || modelKey,
+        view_tag: opts?.viewTag || 'upper_blade',
+        growth_stage: opts?.growthStage || '',
+        region_code: opts?.regionCode || '',
+      },
     });
     if (res.status < 200 || res.status >= 300) {
       let msg = 'Diagnosis failed';
