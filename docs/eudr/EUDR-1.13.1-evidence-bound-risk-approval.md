@@ -18,3 +18,12 @@ This is an independent workflow approval control, not a legal opinion or a deter
 3. Add an end-to-end test using separate exporter, reviewer and unrelated exporter accounts.
 4. Validate exact archive/risk-assessment lineage assumptions against production data and migration replay before deployment.
 5. Do not deploy this migration to production until these checks pass.
+
+## Fail-closed production-schema finding
+
+Inspection of the live `eudr_risk_assessments` constraints found:
+- `legal_compliance_status` is currently constrained to `not_assessed` only.
+- `risk_band` is a screening category (`high`, `elevated`, `indeterminate`, `low_screening_concern`), not a legal conclusion.
+- No dedicated EUDR evidence registry table was found in the queried production schema.
+
+Accordingly, the insert guard now rejects every risk review while legal compliance remains `not_assessed`, and rejects all screening categories except `low_screening_concern`. This intentionally means an approved review cannot currently be recorded against today's production risk schema. Do not weaken this guard to make the workflow appear functional. A separate evidence-backed legal assessment capability and evidence registry must exist before a negligible-risk decision can be approved.
