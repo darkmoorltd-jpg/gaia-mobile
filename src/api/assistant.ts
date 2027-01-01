@@ -1,7 +1,11 @@
-import * as Crypto from 'expo-crypto';
 import { supabase } from './supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
+
+const makeUuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+  const r = Math.floor(Math.random() * 16);
+  return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+});
 
 export type AssistantMessage = {
   id: string;
@@ -80,7 +84,7 @@ export async function streamAssistantMessage(
     conversation_id: conversationId,
     message,
     language: 'auto',
-    client_message_id: Crypto.randomUUID(),
+    client_message_id: makeUuid(),
   });
   const response = await fetch(API_BASE + '/assistant/chat/stream', {
     method: 'POST',
