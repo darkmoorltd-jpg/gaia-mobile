@@ -1,0 +1,2 @@
+alter table public.eudr_suppliers add column if not exists directory_visible boolean not null default false;
+comment on column public.eudr_suppliers.directory_visible is 'Explicit opt-in for limited legal-name supplier discovery; never exposes contact details or registration identifiers.';
