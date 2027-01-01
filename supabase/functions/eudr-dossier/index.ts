@@ -21,7 +21,7 @@ Deno.serve(async(req:Request)=>{
    if(!farm|| (farm.user_id!==user.id&&isAdmin!==true))return reply(404,{error:"Farm not found"});
    const {data:dossier,error}=await admin.from("eudr_due_diligence_dossiers").select("*").eq("farm_id",farmId).order("version",{ascending:false}).limit(1).maybeSingle();
    if(error)return reply(400,{error:"Could not load dossier"});
-   if(dossier)await admin.from("eudr_dossier_events").insert({dossier_id:dossier.id,actor_id:user.id,event_type:"retrieved",details:{access:"latest_dossier"}});
+   if(dossier){const {error:auditError}=await admin.rpc("record_eudr_dossier_retrieval_service",{p_dossier_id:dossier.id,p_actor_id:user.id});if(auditError)return reply(500,{error:"Dossier retrieval audit could not be recorded"});}
    return reply(200,{ok:true,dossier:dossier||null});
   }
   if(action!=="generate")return reply(400,{error:"Unsupported action"});
