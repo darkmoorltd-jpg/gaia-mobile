@@ -153,7 +153,7 @@ export default function EUDRPDF() {
       const { uri } = await Print.printToFileAsync({ html });
 
       // Upload to Supabase storage
-      let pdfUrl: string | null = null;
+      let archivePath: string | null = null;
       try {
         const base64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' as any });
         const path = data.id + '/eudr-' + data.batch_code + '-' + Date.now() + '.pdf';
@@ -163,18 +163,20 @@ export default function EUDRPDF() {
 
         const { error: upErr } = await supabase.storage
           .from('eudr-docs')
-          .upload(path, bytes.buffer, { contentType: 'application/pdf', upsert: true });
+          .upload(path, bytes.buffer, { contentType: 'application/pdf', upsert: false });
 
         if (!upErr) {
-          pdfUrl = supabase.storage.from('eudr-docs').getPublicUrl(path).data.publicUrl;
-          // Save to batches
-          await supabase.from('batches').update({ eudr_pdf_url: pdfUrl }).eq('id', data.id);
+          archivePath = path;
+          // Persist only the private object path. Never persist or expose a public URL.
+          const { error: batchUpdateError } = await supabase.from('batches').update({ eudr_pdf_url: archivePath }).eq('id', data.id);
+          if (batchUpdateError) throw batchUpdateError;
           // Save to linked container if present
           const containerId = (data.container_batches || [])[0]?.container_id;
           if (containerId) {
-            await supabase.from('containers').update({ eudr_pdf_url: pdfUrl }).eq('id', containerId);
+            const { error: containerUpdateError } = await supabase.from('containers').update({ eudr_pdf_url: archivePath }).eq('id', containerId);
+            if (containerUpdateError) throw containerUpdateError;
           }
-          console.log('[eudr] PDF archived:', pdfUrl);
+          console.log('[eudr] PDF archived in private storage:', archivePath);
         }
       } catch (e) {
         console.warn('[eudr] upload failed (PDF still shared)', e);
@@ -184,10 +186,10 @@ export default function EUDRPDF() {
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, {
           mimeType: 'application/pdf',
-          dialogTitle: pdfUrl ? 'EUDR PDF (archived)' : 'Share EUDR PDF'
+          dialogTitle: archivePath ? 'EUDR evidence PDF (privately archived)' : 'Share EUDR evidence PDF'
         });
       } else {
-        Alert.alert('Generated', pdfUrl ? 'Archived at: ' + pdfUrl : 'PDF saved at: ' + uri);
+        Alert.alert('Generated', archivePath ? 'Privately archived. Access is restricted to authorised users.' : 'PDF saved locally: ' + uri);
       }
     } catch (e: any) {
       setBusy(false);
