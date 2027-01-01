@@ -12,7 +12,7 @@ export default function EudrDossier(){
  const {palette}=useTheme();const [busy,setBusy]=useState(false);const [dossier,setDossier]=useState<any>(null);
  const load=useCallback(async()=>{
   if(!farmId)return;setBusy(true);
-  try{const {data,error}=await supabase.functions.invoke("eudr-dossier",{body:{action:"latest",farm_id:farmId}});
+  try{const {data,error}=await supabase.functions.invoke("eudr-dossier",{body:{action:"latest",farm_id:farmId,plot_id:plotId||null}});
    if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Could not load dossier");setDossier(data.dossier||null);
   }catch(e:any){Alert.alert("Dossier unavailable",e?.message||"Could not load dossier");}finally{setBusy(false);}
  },[farmId]);
