@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import * as Location from 'expo-location';
-import { NIGERIA_STATES, lgasForState } from '../../data/nigeria_locations';
+import { getFirstLevelDivisions, getSecondLevelDivisions, geographicFieldLevel } from '../../data/global_geography';
+import { ALL_COUNTRIES } from '../../data/countries';
 
 export type PhaseOneField = {
   key: string; label: string; type?: string; required?: boolean;
@@ -10,6 +11,7 @@ export type PhaseOneField = {
 
 type Props = {
   fields: PhaseOneField[];
+  countryCode?: string;
   payload: Record<string, any>;
   setField: (key: string, value: any) => void;
   palette: any;
@@ -21,14 +23,16 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 const WEEKDAYS = ['S','M','T','W','T','F','S'];
 const dateKey = (d: Date) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-export default function PhaseOneRegistrationFields({ fields, payload, setField, palette, editableForField, fieldMeta }: Props) {
+export default function PhaseOneRegistrationFields({ fields, payload, setField, palette, editableForField, fieldMeta, countryCode = 'NG' }: Props) {
   const [picker, setPicker] = useState<{key:string;title:string;items:string[]}|null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => new Date(new Date().getFullYear()-18, new Date().getMonth(), 1));
   const [gpsBusy, setGpsBusy] = useState(false);
   const [gpsMessage, setGpsMessage] = useState('');
   const [search, setSearch] = useState('');
-  const hasNigeriaLocationFields = fields.some(f => ['state','lga'].includes(f.key)) && fields.some(f => f.key === 'residential_address');
+  const [divisionBusy, setDivisionBusy] = useState(false);
+  const [divisionNotice, setDivisionNotice] = useState('');
+  const hasNigeriaLocationFields = fields.some(f => geographicFieldLevel(f.key) !== null) && fields.some(f => ['residential_address','address'].includes(f.key));
   const styles = {
     field:{marginBottom:10},
     label:{color:palette.text,fontSize:11,fontWeight:'800' as const,marginBottom:7},
@@ -66,18 +70,26 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
       const place:any = places?.[0] || {};
       const address = [place.name,place.street,place.district,place.city,place.region,place.postalCode].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
       if (address) setField('residential_address',address);
-      const region = String(place.region || '').trim();
-      const stateMatch = NIGERIA_STATES.find(s=>s.toLowerCase()===region.toLowerCase()) ||
-        NIGERIA_STATES.find(s=>region.toLowerCase().includes(s.toLowerCase()) || s.toLowerCase().includes(region.toLowerCase()));
-      if (stateMatch) {
-        setField('state',stateMatch);
-        const lgaCandidate = [place.district,place.subregion,place.city,place.name].filter(Boolean).map(String);
-        const availableLgas = lgasForState(stateMatch);
-        const lgaMatch = availableLgas.find(l=>lgaCandidate.some(c=>c.toLowerCase()===l.toLowerCase()));
-        if (lgaMatch) setField('lga',lgaMatch);
+      const country = ALL_COUNTRIES.find(c=>c.code===countryCode.toUpperCase());
+      const region = String(place.region || place.state || '').trim();
+      const firstKey = fields.find(f=>geographicFieldLevel(f.key)===1)?.key;
+      const secondKey = fields.find(f=>geographicFieldLevel(f.key)===2)?.key;
+      let firstMatch = '';
+      if (firstKey && region) {
+        const divisions = await getFirstLevelDivisions(countryCode, country?.name || countryCode);
+        firstMatch = divisions.items.find(x=>x.name.toLowerCase()===region.toLowerCase())?.name || '';
+        if (firstMatch) {
+          setField(firstKey,firstMatch);
+          if (secondKey) {
+            const candidates = [place.district,place.subregion,place.city,place.name].filter(Boolean).map(String);
+            const second = await getSecondLevelDivisions(countryCode,country?.name||countryCode,firstMatch);
+            const match = second.items.find(x=>candidates.some(v=>v.toLowerCase()===x.name.toLowerCase()));
+            if (match) setField(secondKey,match.name);
+          }
+        }
       }
       const accuracy = position.coords.accuracy ? Math.round(position.coords.accuracy) : null;
-      setGpsMessage((address?'Address captured from GPS. ':'')+(stateMatch?'State detected: '+stateMatch+'. ':'State could not be reliably identified; choose it manually. ')+(accuracy?'GPS accuracy about '+accuracy+' m.':''));
+      setGpsMessage((address?'Address captured from GPS. ':'')+(firstMatch?'Administrative area detected: '+firstMatch+'. ':'Administrative area could not be reliably identified; select it manually. ')+(accuracy?'GPS accuracy about '+accuracy+' m.':''));
     } catch (e:any) {
       setGpsMessage(e?.message || 'Could not read GPS location. Enter the address manually.');
     } finally { setGpsBusy(false); }
@@ -97,14 +109,26 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
       </View>;
       if (field.type === 'boolean') return <Pressable key={field.key} disabled={!editable} onPress={()=>setField(field.key,!value)} style={[styles.field,!editable&&{opacity:0.65}]}><Text style={styles.label}>{field.label}{field.required?' *':''} · {value?'YES':'NO'}{suffix}</Text>{instruction?<Text style={styles.copy}>{instruction}</Text>:null}</Pressable>;
 
-      const isState = field.key === 'state' && fields.some(f=>f.key==='lga');
-      const isLga = field.key === 'lga' && fields.some(f=>f.key==='state');
+      const divisionLevel = geographicFieldLevel(field.key);
+      const firstDivisionField = fields.find(f=>geographicFieldLevel(f.key)===1);
       const isDob = field.key === 'date_of_birth' || field.type === 'date';
-      if (isState || isLga) return <View key={field.key} style={[styles.field,!editable&&{opacity:0.65}]}>
+      if (divisionLevel) return <View key={field.key} style={[styles.field,!editable&&{opacity:0.65}]}>
         <Text style={styles.label}>{field.label}{field.required?' *':''}{suffix}</Text>
-        <Pressable disabled={!editable} onPress={()=>{setSearch('');setPicker({key:field.key,title:field.label,items:isState?NIGERIA_STATES:lgasForState(String(payload.state||''))});}} style={styles.input}>
-          <Text style={{color:value?palette.text:palette.textDim,fontSize:13}}>{String(value|| (isLga&&!payload.state?'Select state first': 'Select '+field.label.toLowerCase()))}  ▾</Text>
+        <Pressable disabled={!editable || (divisionLevel===2&&!payload[firstDivisionField?.key||'']) || divisionBusy} onPress={async()=>{
+          setSearch('');setDivisionNotice('');
+          const country = ALL_COUNTRIES.find(c=>c.code===countryCode.toUpperCase());
+          setDivisionBusy(true);
+          try {
+            const result = divisionLevel===1
+              ? await getFirstLevelDivisions(countryCode,country?.name||countryCode)
+              : await getSecondLevelDivisions(countryCode,country?.name||countryCode,String(payload[firstDivisionField?.key||'']||''));
+            if(result.items.length) setPicker({key:field.key,title:field.label,items:result.items.map(x=>x.name)});
+            else setDivisionNotice('A verified dropdown dataset is not available for this location yet. Enter the '+field.label.toLowerCase()+' manually.');
+          } finally { setDivisionBusy(false); }
+        }} style={styles.input}>
+          <Text style={{color:value?palette.text:palette.textDim,fontSize:13}}>{String(value|| (divisionLevel===2&&!payload[firstDivisionField?.key||'']?'Select '+(firstDivisionField?.label||'first region')+' first': 'Select '+field.label.toLowerCase()))}  ▾</Text>
         </Pressable>
+        {divisionNotice?<Text style={styles.copy}>{divisionNotice}</Text>:null}
         {instruction?<Text style={styles.copy}>{instruction}</Text>:null}
       </View>;
       if (isDob) return <View key={field.key} style={[styles.field,!editable&&{opacity:0.65}]}>
@@ -124,7 +148,7 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
       <Pressable disabled={gpsBusy || (editableForField && (!editableForField('state')||!editableForField('lga')||!editableForField('residential_address')))} onPress={useGps} style={[styles.action,{backgroundColor:palette.surface}]}>
         {gpsBusy?<ActivityIndicator color={palette.neon}/>:<Text style={{color:palette.neon,fontWeight:'900',fontSize:11}}>◎ USE GPS TO FILL MY LOCATION</Text>}
       </Pressable>
-      <Text style={styles.copy}>GPS requires your permission. It can suggest your address and state; verify the result and select your LGA manually if it cannot be identified accurately. GPS does not determine your permanent residence or replace your confirmation.</Text>
+      <Text style={styles.copy}>GPS requires your permission. It suggests your address and available administrative divisions for the selected country. Verify every result; enter missing divisions manually. GPS does not prove permanent residence. GPS does not determine your permanent residence or replace your confirmation.</Text>
       {gpsMessage?<Text style={styles.copy}>{gpsMessage}</Text>:null}
     </View>:null}
     <Modal visible={!!picker} animationType="slide" onRequestClose={()=>setPicker(null)}>
