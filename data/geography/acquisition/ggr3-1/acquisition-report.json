@@ -1,0 +1,27 @@
+{
+  "schema": "gaia-ggr3-1-acquisition-report/v1",
+  "retrieved_at": "2027-01-01T08:00:46.074Z",
+  "results": [
+    {
+      "key": "abs_asgs_ed4_other_territories_localities",
+      "status": "acquisition_failed",
+      "error": "HTTP 503 https://geo.abs.gov.au/arcgis/rest/services/ASGS2026/SAL/MapServer/0/query?where=STATE_NAME_2026+%3D+%27Other+Territories%27&outFields=SAL_CODE_2026%2CSAL_NAME_2026%2CSTATE_CODE_2026%2CSTATE_NAME_2026%2CAUS_CODE_2026%2CAUS_NAME_2026%2CAREA_ALBERS_SQKM&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=2000"
+    },
+    {
+      "key": "geonorge_b20_bouvetoya",
+      "status": "capabilities_retrieved",
+      "url": "https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649",
+      "file": "geonorge-b20-bouvetoya-capabilities.json",
+      "sha256": "be9e424ccfbf8e0add26aff2ef129eadd68584b08a0060ebf44efd2131cd53f8",
+      "bytes": 999,
+      "licence": "CC BY 4.0 as listed by data.norge.no; verify current product terms and attribution",
+      "use_class": "official_topographic_land_data_candidate",
+      "next_step": "Inspect advertised format/area/projection links; complete the Geonorge order/download protocol and convert the delivered land dataset to validated GeoJSON. Do not treat coastline as a legal maritime boundary."
+    }
+  ],
+  "governance": {
+    "no_automatic_adm_promotion": true,
+    "geometry_validation": "Only GeoJSON structural validation is performed here. CRS, topology, positional accuracy, completeness and administrative/legal authority require separate QA.",
+    "license_gate": "Files remain candidates until the precise dataset licence, attribution, currency and permitted commercial reuse are reviewed."
+  }
+}

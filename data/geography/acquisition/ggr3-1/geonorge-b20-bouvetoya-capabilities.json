@@ -1,0 +1,35 @@
+{
+  "supportsProjectionSelection": true,
+  "supportsFormatSelection": true,
+  "supportsPolygonSelection": false,
+  "supportsAreaSelection": true,
+  "supportsDownloadBundling": true,
+  "distributedBy": "Geonorge",
+  "deliveryNotificationByEmail": false,
+  "_links": [
+    {
+      "href": "https://nedlasting.geonorge.no/api/codelists/projection/687232b8-a662-4c68-8868-005034c30649",
+      "rel": "http://rel.geonorge.no/download/projection"
+    },
+    {
+      "href": "https://nedlasting.geonorge.no/api/codelists/format/687232b8-a662-4c68-8868-005034c30649",
+      "rel": "http://rel.geonorge.no/download/format"
+    },
+    {
+      "href": "https://nedlasting.geonorge.no/api/codelists/area/687232b8-a662-4c68-8868-005034c30649",
+      "rel": "http://rel.geonorge.no/download/area"
+    },
+    {
+      "href": "https://nedlasting.geonorge.no/api/order",
+      "rel": "http://rel.geonorge.no/download/order"
+    },
+    {
+      "href": "https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649",
+      "rel": "self"
+    },
+    {
+      "href": "https://nedlasting.geonorge.no/api/can-download",
+      "rel": "http://rel.geonorge.no/download/can-download"
+    }
+  ]
+}
