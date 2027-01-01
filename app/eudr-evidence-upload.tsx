@@ -106,6 +106,11 @@ export default function EudrEvidenceUpload() {
       uploadedPath = null; // Registered object is now retained in the private evidence archive.
       Alert.alert("Evidence registered", "The document is stored privately. Its SHA-256 hash is recorded and its review status is pending. It has not been verified.");
     } catch (error: any) {
+      if (uploadedPath) {
+        try { await supabase.storage.from("eudr-docs").remove([uploadedPath]); } catch (cleanupError) {
+          console.warn("[eudr] orphan cleanup pending:", cleanupError);
+        }
+      }
       Alert.alert("Upload failed", error?.message || "Evidence could not be registered.");
     } finally {
       setBusy(false);
