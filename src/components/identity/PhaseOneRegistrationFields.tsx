@@ -130,7 +130,7 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
           <Text style={{color:value?palette.text:palette.textDim,fontSize:13}}>{String(value|| (divisionLevel===2&&!payload[firstDivisionField?.key||'']?'Select '+(firstDivisionField?.label||'first region')+' first': 'Select '+field.label.toLowerCase()))}  ▾</Text>
         </Pressable>
         {divisionNotice?<Text style={styles.copy}>{divisionNotice}</Text>:null}
-        {divisionNotice?<TextInput editable={editable} value={String(value)} onChangeText={next=>setField(field.key,next)} placeholder={'Enter '+field.label.toLowerCase()} placeholderTextColor={palette.textDim} style={styles.input}/>:null}
+        {divisionNotice?<TextInput editable={editable} value={String(value)} onChangeText={next=>{setField(field.key,next);if(divisionLevel===1){const dependent=fields.find(f=>geographicFieldLevel(f.key)===2);if(dependent)setField(dependent.key,'');}}} placeholder={'Enter '+field.label.toLowerCase()} placeholderTextColor={palette.textDim} style={styles.input}/>:null}
         {instruction?<Text style={styles.copy}>{instruction}</Text>:null}
       </View>;
       if (isDob) return <View key={field.key} style={[styles.field,!editable&&{opacity:0.65}]}>
