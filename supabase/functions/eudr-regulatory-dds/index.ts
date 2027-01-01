@@ -67,8 +67,13 @@ export async function handler(req:Request){
   }
   if(action==="mark_ready"){
    const id=String(b.dds_id||"");
+   const {data:current,error:readError}=await db.from("eudr_regulatory_dds").select("id,status,source_archive_id,statement_payload,validation_result").eq("id",id).eq("owner_id",user.id).maybeSingle();
+   if(readError)throw readError;if(!current)return json({error:"dds_not_found_or_forbidden"},404);
+   if(current.status!=="validated" || current.validation_result?.valid!==true)return json({error:"validated_dds_required"},409);
+   if(!current.source_archive_id)return json({error:"archived_evidence_dossier_required"},409);
+   if(current.statement_payload?.risk_conclusion!=="negligible")return json({error:"negligible_risk_conclusion_required_before_submission"},409);
    const {data,error}=await db.from("eudr_regulatory_dds").update({status:"ready_to_submit",updated_by:user.id}).eq("id",id).eq("owner_id",user.id).eq("status","validated").select("id,status,dds_reference").maybeSingle();
-   if(error)throw error;if(!data)return json({error:"validated_dds_required"},409);return json({dds:data});
+   if(error)throw error;if(!data)return json({error:"dds_state_changed_retry"},409);return json({dds:data,notice:"Readiness is a workflow gate, not an independent legal determination."});
   }
   if(action==="record_submission"){
    const id=String(b.dds_id||""),authority=String(b.authority_name||"").trim(),reference=String(b.external_submission_reference||"").trim(),submittedAt=String(b.submitted_at||"");
@@ -95,6 +100,6 @@ export async function handler(req:Request){
    if(ee)throw ee;return json({dds:data,events:events||[]});
   }
   return json({error:"unknown_action"},400);
- }catch(e){return json({error:e instanceof Error?e.message:"internal_error"},400);}
+ }catch(e){console.error("eudr-regulatory-dds failure",e);return json({error:"internal_error"},500);}
 }
 if(import.meta.main)Deno.serve(handler);
