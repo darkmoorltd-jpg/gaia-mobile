@@ -5,8 +5,11 @@ on:
     branches: [main]
     paths:
       - "supabase/functions/eudr-supply-chain/**"
+      - "supabase/functions/eudr-regulatory-dds/**"
       - "supabase/functions/_shared/eudr-integrity.ts"
       - "supabase/functions/tests/eudr-supply-chain/**"
+      - "supabase/functions/eudr-regulatory-dds/tests/**"
+      - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
       - "supabase/migrations/*eudr_archive_path_regex_integrity_v1.sql"
       - ".github/workflows/eudr-shipment-validation.yml"
   pull_request:
@@ -28,7 +31,9 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Type-check shipment Edge Function and tests
-        run: deno check --no-config supabase/functions/eudr-supply-chain/index.ts supabase/functions/tests/eudr-supply-chain/index.test.ts
+      - name: Type-check EUDR Edge Functions and tests
+        run: deno check --no-config supabase/functions/eudr-supply-chain/index.ts supabase/functions/tests/eudr-supply-chain/index.test.ts supabase/functions/eudr-regulatory-dds/index.ts supabase/functions/eudr-regulatory-dds/tests/index.test.ts
       - name: Run shipment dossier integrity and adversarial access tests
         run: deno test --no-config --allow-env --allow-net supabase/functions/tests/eudr-supply-chain/index.test.ts
+      - name: Run regulatory DDS validation tests
+        run: deno test --no-config --allow-env --allow-net supabase/functions/eudr-regulatory-dds/tests/index.test.ts
