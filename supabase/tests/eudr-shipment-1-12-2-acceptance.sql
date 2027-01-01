@@ -1,7 +1,7 @@
 -- EUDR-1.12.2 structural and adversarial preflight.
 -- Run as a privileged database test role. No production user or shipment rows are created.
 do $$
-declare v_count integer; v_bad integer; v_previous text;
+declare v_count integer; v_bad integer; v_previous text; v_previous_claims text;
 begin
  select count(*) into v_count from pg_class c join pg_namespace n on n.oid=c.relnamespace
  where n.nspname='public' and c.relname in('eudr_shipments','eudr_shipment_batch_lines','eudr_shipment_events','eudr_shipment_dossier_archives','eudr_shipment_dossier_archive_events') and c.relrowsecurity;
@@ -23,10 +23,18 @@ begin
  if not exists(select 1 from pg_policies where schemaname='public' and tablename='eudr_shipment_dossier_archives' and policyname='eudr_shipment_dossier_archive_owner_read' and qual like '%owner_id%auth.uid%') then raise exception 'FAIL: archive owner read policy missing'; end if;
 
  v_previous:=coalesce(current_setting('request.jwt.claim.role',true),'');
+ v_previous_claims:=coalesce(current_setting('request.jwt.claims',true),'');
  perform set_config('request.jwt.claim.role','authenticated',true);
+ perform set_config('request.jwt.claims','{"role":"authenticated"}',true);
  begin
   perform public.eudr_register_shipment_dossier_archive_service(null,null,null,null,null,null,null,null);
   raise exception 'FAIL: authenticated claim executed archive registration RPC';
+ exception when others then
+  if sqlerrm not like '%service_role_required%' then raise; end if;
+ end;
+ begin
+  perform public.eudr_get_shipment_lineage_service(null,null);
+  raise exception 'FAIL: authenticated claim executed shipment lineage RPC';
  exception when others then
   if sqlerrm not like '%service_role_required%' then raise; end if;
  end;
@@ -37,5 +45,6 @@ begin
   if sqlerrm not like '%service_role_required%' then raise; end if;
  end;
  perform set_config('request.jwt.claim.role',v_previous,true);
+ perform set_config('request.jwt.claims',v_previous_claims,true);
  raise notice 'PASS: EUDR-1.12.2 RLS, direct-write denial, private PDF bucket, immutable records, owner policy and authenticated-claim RPC denial';
 end $$;
