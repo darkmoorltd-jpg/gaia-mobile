@@ -8,6 +8,7 @@ on:
       - 'scripts/ingest-geography.mjs'
       - 'scripts/build-ggr3-gap-worklist.mjs'
       - 'data/geography/source-register/**'
+      - 'tests/globalGeographicRegistry.test.mjs'
       - 'src/data/countries.ts'
       - '.github/workflows/ggr-ingestion.yml'
 
