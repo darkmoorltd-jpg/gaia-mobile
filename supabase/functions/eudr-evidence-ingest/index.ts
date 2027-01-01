@@ -36,8 +36,8 @@ Deno.serve(async(req:Request)=>{
  const digest=hex(await crypto.subtle.digest("SHA-256",bytes));
  const {data:duplicate}=await user.from("eudr_evidence_records").select("id").eq("farm_id",farmId).eq("sha256_hex",digest).maybeSingle();
  if(duplicate){await admin.storage.from("eudr-docs").remove([path]);return json(409,{error:"Duplicate evidence already exists for this farm",duplicate_evidence_id:duplicate.id});}
- const {data:registered,error:registerErr}=await user.rpc("register_eudr_evidence",{
-  p_farm_id:farmId,p_plot_id:plotId,p_batch_id:batchId,p_storage_path:path,p_original_filename:filename,
+ const {data:registered,error:registerErr}=await admin.rpc("register_eudr_evidence",{
+  p_recorded_by:auth.user.id,p_farm_id:farmId,p_plot_id:plotId,p_batch_id:batchId,p_storage_path:path,p_original_filename:filename,
   p_byte_size:object.size,p_sha256_hex:digest,p_evidence_type:evidenceType,p_source_type:sourceType,
   p_source_name:typeof input.source_name==="string"?input.source_name.slice(0,200):null,
   p_source_reference:typeof input.source_reference==="string"?input.source_reference.slice(0,200):null,
