@@ -39,6 +39,6 @@ test('GGR migration uses a private schema and version lifecycle', () => {
   assert.equal(files.length,1);
   const sql=fs.readFileSync(path.join('supabase/migrations',files[0]),'utf8');
   assert.match(sql,/create schema if not exists gaia_geo/i);
-  assert.match(sql,/published dataset content is immutable/i);
+  assert.match(sql,/published geographic dataset content is immutable/i);
   assert.match(sql,/revoke all on schema gaia_geo from public, anon, authenticated/i);
 });
