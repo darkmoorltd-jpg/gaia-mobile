@@ -1,0 +1,2 @@
+alter table public.eudr_dossier_events drop constraint if exists eudr_dossier_events_event_type_check;
+alter table public.eudr_dossier_events add constraint eudr_dossier_events_event_type_check check (event_type = any(array['generated'::text,'retrieved'::text,'risk_assessment_created'::text]));
