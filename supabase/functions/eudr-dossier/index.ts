@@ -35,7 +35,7 @@ Deno.serve(async(req:Request)=>{
    const {data,error}=await admin.from("farm_plots").select("id,farm_id,plot_name,polygon,area_hectares,perimeter_m,centroid_lat,centroid_lon,crop,status,created_at,updated_at,vertices_count,notes").eq("id",plotId).eq("farm_id",farmId).maybeSingle();
    if(error||!data)return reply(404,{error:"Plot not found within this farm"});plot=data;
   }
-  const {data:farmerFarm}=await admin.from("farmer_farms").select("id,farmer_user_id,name,polygon_geojson,polygon_area_hectares,centroid_lat,centroid_lon,boundary_status,boundary_verified_at,boundary_verified_by,country_code,state,lga,community,ward,enterprise_category,enterprise_subcategory").eq("satellite_farm_id",farmId).maybeSingle();
+  const {data:farmerFarm}=await admin.from("farmer_farms").select("id,farmer_user_id,name,polygon_geojson,polygon_area_hectares,centroid_lat,centroid_lon,boundary_status,boundary_verified_at,boundary_verified_by,country_code,state,lga,community,ward,enterprise_category,enterprise_subcategory").eq("satellite_farm_id",farmId).limit(1).maybeSingle();
   let batches:any[]=[];
   if(farmerFarm?.id){const q=admin.from("batches").select("id,batch_code,crop_name,quantity_kg,quality_grade,harvest_date,status,created_at,source_farm_id,gps_lat,gps_lon,location,farm_area_hectares,verified_weight_kg,verified_moisture_pct,verified_grade,quality_verified_at").eq("source_farm_id",farmerFarm.id).is("archived_at",null).order("created_at",{ascending:false}).limit(250);const {data}=await q;batches=data||[];}
   let evidenceQuery=admin.from("eudr_evidence_records").select("id,farm_id,plot_id,batch_id,original_filename,mime_type,byte_size,sha256_hex,evidence_type,source_type,source_name,source_reference,collected_at,recorded_by,recorded_at,metadata").eq("farm_id",farmId).order("recorded_at",{ascending:false}).limit(500);
@@ -73,7 +73,7 @@ Deno.serve(async(req:Request)=>{
   const decisions=new Map<string,any>();for(const ev of evidenceEvents){if(["verified","rejected","superseded"].includes(ev.event_type)&&!decisions.has(ev.evidence_id))decisions.set(ev.evidence_id,ev);}
   const evidenceWithReview=(evidence||[]).map((e:any)=>({...e,review_status:decisions.get(e.id)?.event_type||"pending_review",latest_review_event:decisions.get(e.id)||null,assignments:assignments.filter((a:any)=>a.evidence_id===e.id)}));
   const missing:string[]=[];
-  if(!farm.boundary)missing.push("Farm boundary geometry is missing");
+  if(!(farm.boundary||farmerFarm?.polygon_geojson))missing.push("Farm boundary geometry is missing");
   if(!plot)missing.push("No plot selected; plot-level coordinates are not included");
   if(!(farmerFarm?.enterprise_category||farmerFarm?.enterprise_subcategory||farm.crop||plot?.crop))missing.push("Commodity identification is missing");
   if(!batches.length)missing.push("No production batches linked to this farm");
@@ -87,7 +87,7 @@ Deno.serve(async(req:Request)=>{
   const riskStatus=hasPotential?"review_required":(forest||[]).length&&completeForest?"no_alerts_returned_not_proof":"insufficient_data";
   const snapshot={
    dossier_schema:"gaia.eudr.due_diligence_dossier.v1",farm,plot,producer_farm_link:farmerFarm||null,commodity_and_production:{commodity:farmerFarm?.enterprise_category||farmerFarm?.enterprise_subcategory||plot?.crop||farm.crop||null,batches},
-   geolocation:{farm_boundary:farm.boundary,plot_boundary:plot?.polygon||null,farm_centroid:{latitude:farm.centroid_lat,longitude:farm.centroid_lng},plot_centroid:plot?{latitude:plot.centroid_lat,longitude:plot.centroid_lon}:null,area_hectares:plot?.area_hectares??farm.area_hectares??null,boundary_status:farmerFarm?.boundary_status||null,boundary_verified_at:farmerFarm?.boundary_verified_at||null,boundary_verified_by:farmerFarm?.boundary_verified_by||null},
+   geolocation:{farm_boundary:farm.boundary||farmerFarm?.polygon_geojson||null,boundary_source:farm.boundary?"farms.boundary":farmerFarm?.polygon_geojson?"farmer_farms.polygon_geojson":null,plot_boundary:plot?.polygon||null,farm_centroid:{latitude:farm.centroid_lat??farmerFarm?.centroid_lat,longitude:farm.centroid_lng??farmerFarm?.centroid_lon},plot_centroid:plot?{latitude:plot.centroid_lat,longitude:plot.centroid_lon}:null,area_hectares:plot?.area_hectares??farm.area_hectares??farmerFarm?.polygon_area_hectares??null,boundary_status:farmerFarm?.boundary_status||null,boundary_verified_at:farmerFarm?.boundary_verified_at||null,boundary_verified_by:farmerFarm?.boundary_verified_by||null},
    satellite:{observations:satellite||[],earth_jobs:(earthJobs||[]).filter((x:any)=>["satellite","agricultural_monitoring","land_use"].includes(x.engine)),results:earthResults.filter((x:any)=>["satellite","agricultural_monitoring","land_use"].includes(x.engine)),source_evidence:earthEvidence.filter((x:any)=>["satellite","land_use"].includes(x.evidence_type))},
    forest_screening:{snapshots:forest||[],alerts:forestAlerts||[],earth_jobs:(earthJobs||[]).filter((x:any)=>x.engine==="forest"),results:earthResults.filter((x:any)=>x.engine==="forest"),source_evidence:earthEvidence.filter((x:any)=>x.evidence_type==="forest")},
    supporting_evidence:evidenceWithReview,evidence_audit_events:evidenceEvents,
