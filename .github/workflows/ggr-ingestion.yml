@@ -8,6 +8,7 @@ on:
       - 'scripts/ingest-geography.mjs'
       - 'scripts/build-ggr3-gap-worklist.mjs'
       - 'scripts/acquire-ggr3-special-geometries.mjs'
+      - 'scripts/inspect-bouvetoya-sosi.mjs'
       - 'scripts/build-ggr-national-source-queue.mjs'
       - 'data/geography/source-register/**'
       - 'tests/globalGeographicRegistry.test.mjs'
@@ -32,6 +33,11 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Install GDAL and unzip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gdal-bin unzip
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -42,12 +48,14 @@ jobs:
           node --check scripts/ingest-geography.mjs
           node --check scripts/build-ggr3-gap-worklist.mjs
           node --check scripts/acquire-ggr3-special-geometries.mjs
+          node --check scripts/inspect-bouvetoya-sosi.mjs
           node --check scripts/build-ggr-national-source-queue.mjs
           node --test tests/globalGeographicRegistry.test.mjs
           node scripts/ingest-geography.mjs
           node scripts/build-ggr3-gap-worklist.mjs
           node scripts/build-ggr-national-source-queue.mjs
           node scripts/acquire-ggr3-special-geometries.mjs
+          node scripts/inspect-bouvetoya-sosi.mjs
 
       - name: Upload ingestion outputs
         uses: actions/upload-artifact@v4
