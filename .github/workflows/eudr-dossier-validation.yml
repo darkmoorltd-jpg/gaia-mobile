@@ -1,0 +1,21 @@
+name: EUDR dossier Edge Function validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/eudr-dossier/**"
+      - ".github/workflows/eudr-dossier-validation.yml"
+  pull_request:
+    paths:
+      - "supabase/functions/eudr-dossier/**"
+      - ".github/workflows/eudr-dossier-validation.yml"
+jobs:
+  deno-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check EUDR dossier Edge Function
+        run: deno check supabase/functions/eudr-dossier/index.ts
