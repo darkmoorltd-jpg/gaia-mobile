@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, KeyboardAvoidingView, Modal, Platform,
+  ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform,
   Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,17 +9,25 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../theme';
 import { useAuth } from '../store/auth';
-import { supabase } from '../api/supabase';
 import { MarkdownOutput } from '../components/MarkdownOutput';
+import {
+  AssistantConversation, AssistantMessage, createAssistantConversation,
+  getAssistantMessages, listAssistantConversations, streamAssistantMessage,
+} from '../api/assistant';
 
-const API_BASE = 'https://gaia-api-xuly.onrender.com';
-const STORAGE_KEY = '@gaia:assistant-conversations:v1';
+const STORAGE_KEY = '@gaia:assistant-conversations:v2';
 
-type Message = { id: string; role: 'user' | 'assistant'; content: string; createdAt: string; attachment?: string };
+type Message = { id: string; role: 'user' | 'assistant'; content: string; createdAt: string; attachment?: string; status?: string };
 type Conversation = { id: string; title: string; updatedAt: string; messages: Message[] };
 
 const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const newConversation = (): Conversation => ({ id: makeId(), title: 'New chat', updatedAt: new Date().toISOString(), messages: [] });
+const mapConversation = (c: AssistantConversation): Conversation => ({
+  id: c.id, title: c.title || 'New chat', updatedAt: c.updated_at, messages: [],
+});
+const mapMessage = (m: AssistantMessage): Message => ({
+  id: m.id, role: m.role === 'user' ? 'user' : 'assistant',
+  content: m.content, createdAt: m.created_at, status: m.status,
+});
 
 export default function UnifiedAssistantScreen() {
   const palette = useTheme((s) => s.palette);
@@ -43,33 +51,62 @@ export default function UnifiedAssistantScreen() {
     let mounted = true;
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        const saved: Conversation[] = raw ? JSON.parse(raw) : [];
-        const initial = saved.length ? saved : [newConversation()];
+        let cloud = await listAssistantConversations();
+        if (!cloud.length) cloud = [await createAssistantConversation()];
+        const initial = cloud.map(mapConversation);
+        const messages = await getAssistantMessages(initial[0].id);
+        initial[0].messages = messages.map(mapMessage);
         if (mounted) { setConversations(initial); setActiveId(initial[0].id); }
-      } catch {
-        const initial = newConversation();
-        if (mounted) { setConversations([initial]); setActiveId(initial.id); }
+      } catch (error: any) {
+        // Keep a local read-only cache available during an outage. Sending still
+        // requires the authenticated cloud service; it never silently writes local-only.
+        try {
+          const raw = await AsyncStorage.getItem(STORAGE_KEY);
+          const saved: Conversation[] = raw ? JSON.parse(raw) : [];
+          if (mounted && saved.length) { setConversations(saved); setActiveId(saved[0].id); }
+        } catch {}
+        if (mounted && !conversations.length) {
+          Alert.alert('GAIA is offline', error?.message || 'Cloud conversations could not be loaded.');
+        }
       } finally { if (mounted) setReady(true); }
     })();
     return () => { mounted = false; };
   }, []);
 
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(conversations)).catch(() => {});
+    if (ready && conversations.length) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(conversations)).catch(() => {});
   }, [conversations, ready]);
 
-  const patchActive = useCallback((fn: (c: Conversation) => Conversation) => {
-    setConversations(prev => prev.map(c => c.id === activeId ? fn(c) : c));
-  }, [activeId]);
+  const patchConversation = useCallback((conversationId: string, fn: (c: Conversation) => Conversation) => {
+    setConversations(prev => prev.map(c => c.id === conversationId ? fn(c) : c));
+  }, []);
 
-  const startNew = () => {
-    const c = newConversation();
-    setConversations(prev => [c, ...prev]);
-    setActiveId(c.id);
-    setInput('');
-    setAttachment(null);
+  const startNew = async () => {
+    if (busy) return;
+    try {
+      const cloud = await createAssistantConversation();
+      const c = mapConversation(cloud);
+      setConversations(prev => [c, ...prev]);
+      setActiveId(c.id);
+      setInput('');
+      setAttachment(null);
+      setDrawer(false);
+    } catch (error: any) {
+      Alert.alert('Could not start a new chat', error?.message || 'Check your connection and try again.');
+    }
+  };
+
+  const selectConversation = async (conversationId: string) => {
+    setActiveId(conversationId);
     setDrawer(false);
+    const current = conversations.find(c => c.id === conversationId);
+    if (current?.messages.length) return;
+    try {
+      const messages = await getAssistantMessages(conversationId);
+      patchConversation(conversationId, c => ({ ...c, messages: messages.map(mapMessage) }));
+    } catch (error: any) {
+      Alert.alert('Could not load conversation', error?.message || 'Try again.');
+    }
   };
 
   const chooseDocument = async () => {
@@ -91,29 +128,41 @@ export default function UnifiedAssistantScreen() {
   const send = async () => {
     const text = input.trim();
     if ((!text && !attachment) || busy || !active) return;
-    const userMessage: Message = { id: makeId(), role: 'user', content: text || 'Please review this attachment.', createdAt: new Date().toISOString(), attachment: attachment?.name };
-    const history = [...active.messages, userMessage];
-    patchActive(c => ({ ...c, title: c.messages.length ? c.title : (text.slice(0, 42) || 'Attachment'), updatedAt: userMessage.createdAt, messages: [...c.messages, userMessage] }));
+    if (attachment) {
+      Alert.alert('File analysis is not connected yet', 'GAIA has not uploaded this file. Remove the attachment and send your text, or wait for the file-ingestion milestone.');
+      return;
+    }
+    const conversationId = active.id;
+    const userMessage: Message = { id: makeId(), role: 'user', content: text, createdAt: new Date().toISOString() };
+    const streamId = 'stream-' + makeId();
+    patchConversation(conversationId, c => ({
+      ...c, title: c.messages.length ? c.title : (text.slice(0, 72) || 'New chat'),
+      updatedAt: userMessage.createdAt,
+      messages: [...c.messages, userMessage, { id: streamId, role: 'assistant', content: '', createdAt: new Date().toISOString(), status: 'streaming' }],
+    }));
     setInput('');
-    setAttachment(null);
     setBusy(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error('Your session has expired. Sign in again.');
-      const response = await fetch(`${API_BASE}/chat`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: userMessage.content, history: history.map(m => ({ role: m.role, content: m.content })) }),
+      const result = await streamAssistantMessage(conversationId, text, token => {
+        patchConversation(conversationId, c => ({
+          ...c, messages: c.messages.map(m => m.id === streamId ? { ...m, content: m.content + token } : m),
+        }));
       });
-      if (!response.ok) throw new Error(`GAIA request failed (${response.status}).`);
-      const payload = await response.json();
-      const answer = payload.answer || payload.reply || payload.response || payload.content;
-      if (typeof answer !== 'string' || !answer.trim()) throw new Error('GAIA returned an empty response.');
-      const reply: Message = { id: makeId(), role: 'assistant', content: answer, createdAt: new Date().toISOString() };
-      patchActive(c => ({ ...c, updatedAt: reply.createdAt, messages: [...c.messages, reply] }));
+      patchConversation(conversationId, c => ({
+        ...c, updatedAt: result.message.created_at,
+        messages: c.messages.map(m => m.id === streamId ? mapMessage(result.message) : m),
+      }));
+      try {
+        const cloud = await listAssistantConversations();
+        const latest = cloud.find(c => c.id === conversationId);
+        if (latest) patchConversation(conversationId, c => ({ ...c, title: latest.title, updatedAt: latest.updated_at }));
+      } catch {}
     } catch (error: any) {
-      const failure: Message = { id: makeId(), role: 'assistant', content: `I couldn't complete that request. ${error?.message || 'Please try again.'}`, createdAt: new Date().toISOString() };
-      patchActive(c => ({ ...c, messages: [...c.messages, failure] }));
+      patchConversation(conversationId, c => ({
+        ...c, messages: c.messages.map(m => m.id === streamId
+          ? { ...m, content: error?.message || 'GAIA could not complete this request. Please try again.', status: 'failed' }
+          : m),
+      }));
     } finally { setBusy(false); }
   };
 
@@ -141,8 +190,9 @@ export default function UnifiedAssistantScreen() {
               <View style={[styles.messageBubble, item.role === 'user' && styles.userBubble]}>
                 {item.attachment ? <Text style={styles.attachmentLabel}>▧  {item.attachment}</Text> : null}
                 {item.role === 'assistant'
-                  ? <MarkdownOutput content={item.content} />
+                  ? <MarkdownOutput content={item.content || (item.status === 'streaming' ? ' ' : '')} />
                   : <Text style={styles.userText}>{item.content}</Text>}
+                {item.status === 'streaming' && !item.content ? <ActivityIndicator size="small" color={palette.neon} /> : null}
               </View>
             </View>
           )}
@@ -196,7 +246,7 @@ export default function UnifiedAssistantScreen() {
             <Text style={styles.sectionLabel}>RECENT CHATS</Text>
             <ScrollView style={styles.history}>
               {conversations.slice().sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)).map(c =>
-                <Pressable key={c.id} onPress={() => { setActiveId(c.id); setDrawer(false); }} style={[styles.historyItem, c.id === activeId && styles.historyActive]}>
+                <Pressable key={c.id} onPress={() => selectConversation(c.id)} style={[styles.historyItem, c.id === activeId && styles.historyActive]}>
                   <Text numberOfLines={1} style={styles.historyText}>{c.title}</Text>
                 </Pressable>
               )}
