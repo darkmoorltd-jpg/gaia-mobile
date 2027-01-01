@@ -53,6 +53,9 @@ export default function EudrScreening() {
         <Text style={styles.label}>WHAT THIS CHECK DOES</Text>
         <Text style={styles.text}>Screens for forest disturbance alerts from 1 January 2021 onward inside this mapped boundary. It is an evidence-screening tool, not a legal EUDR compliance certificate.</Text>
       </View>
+      <Pressable onPress={()=>router.push({ pathname: "/eudr-evidence-upload" as any, params: { farmId, plotId: plotId || "", farmName: farmName || "" } })} style={[styles.button,{backgroundColor:palette.surface,borderWidth:1,borderColor:palette.neon}]}>
+        <Text style={[styles.buttonText,{color:palette.neon}]}>UPLOAD SUPPORTING EVIDENCE</Text>
+      </Pressable>
       <Pressable onPress={run} disabled={loading} style={[styles.button,loading&&{opacity:.55}]}>
         {loading?<ActivityIndicator color="#000"/>:<Text style={styles.buttonText}>RUN FOREST DISTURBANCE SCREEN</Text>}
       </Pressable>
