@@ -94,15 +94,6 @@ export async function streamAssistantMessage(
   }
 
   const reader = response.body?.getReader?.();
-  if (!reader) {
-    const fallback = await request<{ answer: string; message: AssistantMessage; gate: Record<string, unknown> }>(
-      '/assistant/chat',
-      { method: 'POST', body },
-    );
-    onToken(fallback.answer);
-    return { message: fallback.message, gate: fallback.gate };
-  }
-
   const decoder = new TextDecoder();
   let buffer = '';
   let result: StreamResult | null = null;
@@ -120,6 +111,15 @@ export async function streamAssistantMessage(
     if (eventName === 'done') result = { message: payload.message, gate: payload.gate || {} };
     if (eventName === 'error') throw new Error(payload.error || 'GAIA could not complete the request.');
   };
+
+  if (!reader) {
+    const raw = await response.text();
+    for (const frame of raw.replace(/\\r\\n/g, '\\n').split('\\n\\n')) {
+      if (frame.trim()) consume(frame);
+    }
+    if (!result) throw new Error('GAIA stream ended before a completion event.');
+    return result;
+  }
 
   try {
     while (true) {
