@@ -83,7 +83,7 @@ Deno.serve(async(req:Request)=>{
   const unresolved=(evidenceWithReview||[]).filter((e:any)=>e.review_status==="pending_review"||e.review_status==="rejected"||e.review_status==="superseded").length;
   if(unresolved)missing.push(unresolved+" evidence item(s) are not currently verified");
   const hasPotential= (forestAlerts||[]).length>0 || (forest||[]).some((x:any)=>Number(x.alert_count)>0);
-  const completeForest=(forest||[]).some((x:any)=>x.is_complete&&!x.truncated_at_limit);
+  const latestForest=(forest||[])[0]||null;const completeForest=!!latestForest?.is_complete&&!latestForest?.truncated_at_limit;
   const riskStatus=hasPotential?"review_required":(forest||[]).length&&completeForest?"no_alerts_returned_not_proof":"insufficient_data";
   const snapshot={
    dossier_schema:"gaia.eudr.due_diligence_dossier.v1",service_version:"eudr-dossier-v1.0.0",farm,plot,producer_farm_link:farmerFarm||null,commodity_and_production:{commodity:farmerFarm?.enterprise_category||farmerFarm?.enterprise_subcategory||plot?.crop||farm.crop||null,batches},
