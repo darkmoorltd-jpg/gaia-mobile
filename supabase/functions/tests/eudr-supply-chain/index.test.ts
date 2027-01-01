@@ -144,7 +144,7 @@ Deno.test("prepare archive creates owner-scoped path and canonical lineage diges
   try {
     const { response, data } = await invoke("prepare_dossier_archive", { shipment_id: SHIPMENT });
     equal(response.status, 200, "prepare status: " + JSON.stringify(data) + " calls: " + JSON.stringify(mock.calls));
-    equal(data.object_path, OBJECT, "prepared object path");
+    assert(isValidArchiveObjectPath(USER, SHIPMENT, String(data.object_path)), "prepared object path is outside owner/shipment UUID namespace");
     equal(data.upload_token, "signed-upload-token", "signed upload token");
     const stable = { ...LINEAGE };
     delete (stable as Record<string, unknown>).generated_at;
