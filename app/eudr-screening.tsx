@@ -58,10 +58,10 @@ export default function EudrScreening() {
       </Pressable>
       {result ? <>
         <View style={[styles.card,result.alert_count?styles.alert:null]}>
-          <Text style={styles.label}>SCREENING RESULT</Text>
+          <Text style={styles.label}>DISTURBANCE SCREENING · LEGAL STATUS NOT ASSESSED</Text>
           <Text style={styles.value}>{result.alert_count ? "POTENTIAL DISTURBANCE DETECTED" : "NO GLAD ALERTS RETURNED"}</Text>
           <Text style={styles.text}>{result.alert_count} alert records · {Number(result.alert_area_ha||0).toFixed(4)} ha reported alert area</Text>
-          <Text style={styles.text}>{result.screening_scope}</Text>
+          <Text style={styles.text}>{result.screening_scope?.dataset || "Global Forest Watch GLAD disturbance alerts"} · {result.screening_scope?.start_date || "2021-01-01"} to {result.screening_scope?.end_date || "latest"}</Text>
         </View>
         <View style={styles.card}>
           <Text style={styles.label}>2020 FOREST BASELINE</Text>
@@ -77,7 +77,7 @@ export default function EudrScreening() {
         </View>:null}
         <View style={styles.card}>
           <Text style={styles.label}>IMPORTANT LIMITATION</Text>
-          <Text style={styles.text}>{result.limitation}</Text>
+          {(result.limitations || [result.limitation]).filter(Boolean).map((item:string,i:number)=><Text key={i} style={styles.text}>{item}</Text>)}
           <Text style={styles.text}>No alerts does not prove no deforestation. Cloud cover, sensor limitations, small clearings and dataset coverage can produce omissions. Confirm with historical imagery and land-use evidence.</Text>
         </View>
       </>:null}
