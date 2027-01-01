@@ -45,7 +45,7 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
     copy:{color:palette.textMuted,fontSize:11,lineHeight:17,marginTop:4,marginBottom:8},
     modal:{flex:1,backgroundColor:palette.obsidian,paddingTop:55,paddingHorizontal:18},
     modalHeader:{color:palette.text,fontSize:18,fontWeight:'900' as const,marginBottom:16},
-    action:{padding:14,borderRadius:10,borderWidth:1,borderColor:palette.neon,alignItems:'center',marginVertical:6},
+    action:{padding:14,borderRadius:10,borderWidth:1,borderColor:palette.neon,alignItems:'center' as const,marginVertical:6},
   };
   const selectedDate = String(payload.date_of_birth || '');
   const parsedDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(selectedDate) ? new Date(selectedDate+'T12:00:00') : null;
