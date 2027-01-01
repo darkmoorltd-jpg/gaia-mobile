@@ -92,13 +92,40 @@ try{
   }
   const codelistFile='geonorge-b20-bouvetoya-codelists.json';
   await fs.writeFile(path.join(OUT,codelistFile),JSON.stringify(codelists,null,2)+'\n');
+  let acquisition={status:'capabilities_retrieved'};
+  const area=(codelists.area||[]).find(x=>x.name==='Bouvetøya'&&x.code==='2421');
+  const format=area?.formats?.find(x=>x.name==='SOSI');
+  const projection=format?.projections?.find(x=>x.code==='32731');
+  if(area&&format&&projection){
+    const orderBody={orderLines:[{metadataUuid:GEONORGE_UUID,areas:[{code:area.code,type:area.type,name:area.name}],formats:[{name:format.name}],projections:[{code:projection.code,name:projection.name}]}]};
+    const orderResponse=await fetch('https://nedlasting.geonorge.no/api/order',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json','User-Agent':'GAIA-GGR-3.1/1.0'},body:JSON.stringify(orderBody)});
+    if(!orderResponse.ok)throw new Error('Geonorge order failed HTTP '+orderResponse.status);
+    let order=await orderResponse.json();
+    if(!order.referenceNumber)throw new Error('Geonorge order response omitted referenceNumber: '+JSON.stringify(order));
+    for(let poll=0;poll<8;poll++){
+      const ready=(order.files||[]).find(x=>x.downloadUrl&&x.status==='ReadyForDownload');
+      if(ready){
+        const archive=await get(ready.downloadUrl,'application/zip');
+        const archiveName='bouvetoya-b20-kartdata-'+sha256(archive).slice(0,16)+'.zip';
+        await fs.writeFile(path.join(OUT,archiveName),archive);
+        acquisition={status:'archive_downloaded',order_reference:order.referenceNumber,file:archiveName,sha256:sha256(archive),bytes:archive.length,metadata_uuid:GEONORGE_UUID,area,format:format.name,projection:projection.code,source_download_url:ready.downloadUrl,licence:'CC BY 4.0 as listed in data.norge.no; retain attribution and validate product notice',next_step:'Inspect archive contents and convert SOSI layers to GeoJSON with GDAL; verify layer semantics and CRS before classifying the island land footprint.'};
+        break;
+      }
+      await new Promise(resolve=>setTimeout(resolve,3000));
+      const statusResponse=await fetch('https://nedlasting.geonorge.no/api/order/'+encodeURIComponent(order.referenceNumber),{headers:{'Accept':'application/json','User-Agent':'GAIA-GGR-3.1/1.0'}});
+      if(!statusResponse.ok)throw new Error('Geonorge order status failed HTTP '+statusResponse.status);
+      order=await statusResponse.json();
+    }
+    if(acquisition.status!=='archive_downloaded')acquisition={status:'order_pending_or_not_ready',order_reference:order.referenceNumber,files:order.files||[],note:'No file was downloaded because no ReadyForDownload file appeared during polling.'};
+  }else acquisition={status:'capabilities_retrieved_but_no_supported_area_format_projection',area,format,projection};
   results.push({
-    key:'geonorge_b20_bouvetoya',status:'capabilities_retrieved',
+    key:'geonorge_b20_bouvetoya',status:acquisition.status,acquisition,
     url:GEONORGE_CAPS,file:filename,sha256:sha256(bytes),bytes:bytes.length,codelists_file:codelistFile,codelists,
     licence:'CC BY 4.0 as listed by data.norge.no; verify current product terms and attribution',
     use_class:'official_topographic_land_data_candidate',
-    next_step:'Inspect advertised format/area/projection links; complete the Geonorge order/download protocol and convert the delivered land dataset to validated GeoJSON. Do not treat coastline as a legal maritime boundary.'
+    next_step:'Inspect downloaded SOSI archive and convert with GDAL; do not treat coastline as a legal maritime boundary.'
   });
+
 }catch(error){results.push({key:'geonorge_b20_bouvetoya',status:'capabilities_unavailable',error:String(error?.message||error)});}
 const report={schema:'gaia-ggr3-1-acquisition-report/v1',retrieved_at:new Date().toISOString(),results,governance:{
   no_automatic_adm_promotion:true,
