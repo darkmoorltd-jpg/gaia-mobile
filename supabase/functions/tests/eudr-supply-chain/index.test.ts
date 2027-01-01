@@ -1,4 +1,4 @@
-import "../eudr-regulatory-dds/tests/index.test.ts";
+import "../../eudr-regulatory-dds/tests/index.test.ts";
 import { handler } from "../../eudr-supply-chain/index.ts";
 import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } from "../../eudr-supply-chain/integrity.ts";
 
