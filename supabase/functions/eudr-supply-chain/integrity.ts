@@ -18,8 +18,10 @@ export async function sha256Hex(input: string | Uint8Array): Promise<string> {
 }
 
 export function isValidArchiveObjectPath(actorId: string, shipmentId: string, path: string): boolean {
-  const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-  return new RegExp("^" + actorId + "/" + shipmentId + "/" + uuid + "\\.pdf$").test(path);
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!uuid.test(actorId) || !uuid.test(shipmentId)) return false;
+  const file = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+  return new RegExp("^" + actorId + "/" + shipmentId + "/" + file + "\\.pdf$", "i").test(path);
 }
 
 export function validatePdfBytes(bytes: Uint8Array): "empty" | "too_large" | "invalid_signature" | null {
