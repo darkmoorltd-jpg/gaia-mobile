@@ -335,15 +335,30 @@ export default function ForestIntelligenceScreen() {
             <Text style={styles.muted}>Valid pixels — baseline: {safe(forest.baseline?.valid_pixel_percentage)}%; recent: {safe(forest.recent?.valid_pixel_percentage)}%.</Text>
           </View>
 
-          <Text style={styles.sectionTitle}>ALERT REGISTER ({alerts.length})</Text>
-          {alerts.slice(0, 100).map((alert, index) => <View key={index} style={styles.alertRow}>
+          <Text style={styles.sectionTitle}>ALERT REGISTER ({filteredAlerts.length})</Text>
+          {filteredAlerts.slice(0, 100).map((alert, index) => <View key={index} style={styles.alertRow}>
             <View style={{ flex: 1 }}>
               <Text style={styles.alertTitle}>{formatDate(alert.umd_glad_landsat_alerts__date)} · {safe(alert.umd_glad_landsat_alerts__confidence)} confidence</Text>
               <Text style={styles.muted}>{safe(alert.latitude)}, {safe(alert.longitude)} · {safe(alert.area__ha)} ha</Text>
             </View>
             <Text style={styles.alertIntensity}>{safe(alert.umd_glad_dist_alerts__intensity, '—')}</Text>
           </View>)}
-          {alerts.length > 100 ? <Text style={styles.muted}>Showing first 100 of {alerts.length} returned alert records.</Text> : null}
+          {filteredAlerts.length > 100 ? <Text style={styles.muted}>Showing first 100 of {filteredAlerts.length} filtered alert records.</Text> : null}
+
+          <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
+          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No earlier completed assessments found for this farm. History accumulates as assessments are completed.</Text> : history.map((item: any) => {
+            const itemEvidence = (item.evidence || []).find((entry: any) => entry.evidence_type === 'glad_disturbance_query');
+            const meta = itemEvidence?.metadata || {};
+            const itemAlerts = Array.isArray(meta.alerts) ? meta.alerts : [];
+            const counts = meta.confidence_counts || {};
+            return <View key={item.job?.id} style={styles.historyRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.alertTitle}>{formatDate(item.job?.completed_at || item.job?.created_at)}</Text>
+                <Text style={styles.muted}>{itemAlerts.length} alerts · high {safe(counts.high, '0')} · nominal {safe(counts.nominal, '0')} · low {safe(counts.low, '0')}</Text>
+                <Text style={styles.muted}>Dataset {safe(meta.dataset_version)} · {safe(item.result?.quality_status)}</Text>
+              </View>
+            </View>;
+          })}
 
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>EVIDENCE PROVENANCE</Text>
@@ -387,6 +402,14 @@ const createStyles = (p: any) => StyleSheet.create({
   link: { color: p.neon, fontSize: 10, fontWeight: '900', marginTop: 9 },
   card: { backgroundColor: p.surface, borderColor: p.border, borderWidth: 1, borderRadius: 14, padding: 14, marginTop: 12 },
   mapFrame: { height: 280, borderRadius: 15, overflow: 'hidden', borderWidth: 1, borderColor: p.border, marginTop: 4 },
+  filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 7 },
+  filterChip: { paddingVertical: 7, paddingHorizontal: 10, borderRadius: 20, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface },
+  filterChipActive: { borderColor: p.neon, backgroundColor: p.neonSoft },
+  filterText: { color: p.textMuted, fontSize: 8, fontWeight: '800' },
+  filterTextActive: { color: p.neon },
+  clusterMarker: { minWidth: 32, height: 32, borderRadius: 16, paddingHorizontal: 7, backgroundColor: '#b92f35', borderWidth: 2, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
+  clusterText: { color: '#ffffff', fontSize: 11, fontWeight: '900' },
+  historyRow: { flexDirection: 'row', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: p.border },
   mapLegend: { position: 'absolute', bottom: 9, left: 9, right: 9, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: 'rgba(0,0,0,0.78)', borderRadius: 8, padding: 9 },
   legendDot: { width: 8, height: 8, borderRadius: 5, backgroundColor: '#e14c4c' },
   boundaryDot: { width: 8, height: 8, borderRadius: 5, backgroundColor: '#00ff88' },
