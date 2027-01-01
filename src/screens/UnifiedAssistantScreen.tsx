@@ -245,7 +245,7 @@ export default function UnifiedAssistantScreen() {
             <Pressable style={styles.drawerItem} onPress={() => openSpecialist('/knowledge')}><Text style={styles.drawerItemIcon}>▤</Text><Text style={styles.drawerItemText}>Library</Text></Pressable>
             <Text style={styles.sectionLabel}>SPECIALIST INTELLIGENCE</Text>
             {[['Agriculture','/(tabs)/crops'],['Veterinary','/animalid'],['Aquaculture','/aquacultureid'],['Earth & satellite','/earth-intelligence'],['Climate','/early-warning']].map(([label, route]) =>
-              <Pressable key={label} style={styles.drawerItem} onPress={() => openSpecialist(route)}><Text style={styles.drawerItemIcon}>✧</Text><Text style={styles.drawerItemText}>{label}</Text></Pressable>
+              <Pressable key={label} style={styles.drawerItem} onPress={() => openSpecialist(route as any)}><Text style={styles.drawerItemIcon}>✧</Text><Text style={styles.drawerItemText}>{label}</Text></Pressable>
             )}
             <Pressable style={styles.drawerItem} onPress={() => openSpecialist('/(tabs)/voice')}><Text style={styles.drawerItemIcon}>◖</Text><Text style={styles.drawerItemText}>Voice assistant</Text></Pressable>
             <Text style={styles.sectionLabel}>RECENT CHATS</Text>
