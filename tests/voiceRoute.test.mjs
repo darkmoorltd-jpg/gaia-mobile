@@ -34,8 +34,9 @@ test('Voice Agronomist route and every direct local import resolve', () => {
   assert.deepEqual(unresolved, [], 'Unresolved Voice screen imports: ' + unresolved.join(', '));
 });
 
-test('Home Agronomist tile, tab registration and root tabs navigator point to the same route', () => {
-  assert.match(home, /router\.push\(['"]\/\(tabs\)\/voice['"]/);
+test('Unified assistant navigation preserves access to the voice specialist route', () => {
+  assert.match(assistant, /Voice assistant/);
+  assert.match(assistant, /openSpecialist\(['"]\/\(tabs\)\/voice['"]\)/);
   assert.match(tabs, /<Tabs\.Screen[\s\S]*?name="voice"/);
   assert.match(rootLayout, /<Stack\.Screen name="\(tabs\)"/);
 });
