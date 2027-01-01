@@ -59,6 +59,7 @@ export default function ForestIntelligenceScreen() {
   const [dateFilter, setDateFilter] = useState('all');
   const [mapViewport, setMapViewport] = useState<any>(null);
   const [history, setHistory] = useState<any[]>([]);
+  const [timelineAlerts, setTimelineAlerts] = useState<any[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
 
   const selectedFarm = farms.find((farm) => String(farm.id) === String(selectedFarmId));
@@ -99,14 +100,15 @@ export default function ForestIntelligenceScreen() {
   const loadHistory = useCallback(async (token: string, farmId: string) => {
     setHistoryLoading(true);
     try {
-      const response = await apiRequest('/jobs?limit=100', token);
-      const previous = (response.jobs || []).filter((item: any) => item.engine === 'forest' && String(item.farm_id) === String(farmId) && ['succeeded', 'completed'].includes(String(item.status))).slice(0, 12);
-      const details = await Promise.all(previous.map(async (item: any) => {
-        try { return await apiRequest('/jobs/' + encodeURIComponent(item.id), token); } catch { return null; }
-      }));
-      setHistory(details.filter(Boolean));
-    } catch { setHistory([]); }
-    finally { setHistoryLoading(false); }
+      const response = await apiRequest('/farms/' + encodeURIComponent(farmId) + '/forest-timeline?limit=30', token);
+      setHistory(Array.isArray(response.snapshots) ? response.snapshots : []);
+      setTimelineAlerts(Array.isArray(response.alerts) ? response.alerts : []);
+    } catch {
+      setHistory([]);
+      setTimelineAlerts([]);
+    } finally {
+      setHistoryLoading(false);
+    }
   }, []);
 
 
@@ -129,7 +131,7 @@ export default function ForestIntelligenceScreen() {
   useEffect(() => { loadFarms(); }, [loadFarms]);
 
   useEffect(() => {
-    if (!selectedFarmId) { setHistory([]); return; }
+    if (!selectedFarmId) { setHistory([]); setTimelineAlerts([]); return; }
     let active = true;
     (async () => {
       const { data } = await supabase.auth.getSession();
@@ -300,16 +302,17 @@ export default function ForestIntelligenceScreen() {
 
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
-          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No earlier completed assessments found for this farm. History accumulates as assessments are completed.</Text> : history.map((item: any) => {
-            const itemEvidence = (item.evidence || []).find((entry: any) => entry.evidence_type === 'glad_disturbance_query');
-            const meta = itemEvidence?.metadata || {};
-            const itemAlerts = Array.isArray(meta.alerts) ? meta.alerts : [];
-            const counts = meta.confidence_counts || {};
-            return <View key={item.job?.id} style={styles.historyRow}>
+          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No durable forest observations exist for this farm yet. The timeline begins after a worker completes and records an assessment.</Text> : history.map((snapshot: any) => {
+            const observed = timelineAlerts.filter((item: any) => String(item.snapshot_id) === String(snapshot.id));
+            const countStatus = (status: string) => observed.filter((item: any) => item.observation_status === status).length;
+            return <View key={snapshot.id} style={styles.historyRow}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.alertTitle}>{formatDate(item.job?.completed_at || item.job?.created_at)}</Text>
-                <Text style={styles.muted}>{itemAlerts.length} alerts · high {safe(counts.high, '0')} · nominal {safe(counts.nominal, '0')} · low {safe(counts.low, '0')}</Text>
-                <Text style={styles.muted}>Dataset {safe(meta.dataset_version)} · {safe(item.result?.quality_status)}</Text>
+                <Text style={styles.alertTitle}>{formatDate(snapshot.observed_at)} · {snapshot.is_complete ? 'COMPLETE SOURCE SNAPSHOT' : 'INCOMPLETE SOURCE SNAPSHOT'}</Text>
+                <Text style={styles.muted}>{snapshot.alert_count} reported alerts · {countStatus('newly_appearing')} newly appearing · {countStatus('recurring')} recurring · {countStatus('no_longer_reported')} no longer reported</Text>
+                <Text style={styles.muted}>High {safe(snapshot.high_count, '0')} · nominal {safe(snapshot.nominal_count, '0')} · low {safe(snapshot.low_count, '0')} · unknown {safe(snapshot.unknown_count, '0')}</Text>
+                <Text style={styles.muted}>Dataset {safe(snapshot.dataset_version)} · window {safe(snapshot.query_start_date)} to {safe(snapshot.query_end_date)}</Text>
+                {snapshot.truncated_at_limit ? <Text style={styles.warning}>Source query reached the 1,000-record cap. Missing alerts are not classified as no longer reported.</Text> : null}
+                {snapshot.comparison_status !== 'compared' ? <Text style={styles.muted}>No comparable prior complete snapshot was available; this is a baseline.</Text> : null}
               </View>
             </View>;
           })}
