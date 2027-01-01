@@ -152,44 +152,58 @@ export default function EUDRPDF() {
       const html = buildHtml(data);
       const { uri } = await Print.printToFileAsync({ html });
 
-      // Upload to Supabase storage
+      // EUDR-1.4: upload to the private farm namespace, then register server-verified metadata.
       let archivePath: string | null = null;
       try {
+        const farmId = data.source_farm_id;
+        if (!farmId) throw new Error('This batch is not linked to a registered source farm. The PDF can be shared locally, but cannot enter the EUDR evidence registry.');
+
         const base64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' as any });
-        const path = data.id + '/eudr-' + data.batch_code + '-' + Date.now() + '.pdf';
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
 
-        const { error: upErr } = await supabase.storage
+        const objectName = Date.now() + '-' + Math.random().toString(16).slice(2, 10) + '.pdf';
+        const path = farmId + '/' + objectName;
+        const { error: uploadError } = await supabase.storage
           .from('eudr-docs')
-          .upload(path, bytes.buffer, { contentType: 'application/pdf', upsert: false });
+          .upload(path, bytes, { contentType: 'application/pdf', upsert: false });
 
-        if (!upErr) {
-          archivePath = path;
-          // Persist only the private object path. Never persist or expose a public URL.
-          const { error: batchUpdateError } = await supabase.from('batches').update({ eudr_pdf_url: archivePath }).eq('id', data.id);
-          if (batchUpdateError) throw batchUpdateError;
-          // Save to linked container if present
-          const containerId = (data.container_batches || [])[0]?.container_id;
-          if (containerId) {
-            const { error: containerUpdateError } = await supabase.from('containers').update({ eudr_pdf_url: archivePath }).eq('id', containerId);
-            if (containerUpdateError) throw containerUpdateError;
+        if (uploadError) throw uploadError;
+
+        const { data: ingestion, error: ingestionError } = await supabase.functions.invoke('eudr-evidence-ingest', {
+          body: {
+            farm_id: farmId,
+            batch_id: data.id,
+            plot_id: null,
+            storage_path: path,
+            original_filename: 'GAIA-EUDR-' + String(data.batch_code).replace(/[^A-Za-z0-9._-]/g, '-') + '.pdf',
+            evidence_type: 'production_record',
+            source_type: 'operator_submitted',
+            source_name: 'GAIA traceability report',
+            source_reference: data.batch_code,
+            collected_at: new Date().toISOString(),
+            metadata: { report_type: 'traceability_evidence_report', generated_by: 'GAIA Mobile' }
           }
-          console.log('[eudr] PDF archived in private storage:', archivePath);
+        });
+        if (ingestionError) throw ingestionError;
+        if (!ingestion?.success || !ingestion?.evidence?.id) {
+          throw new Error(ingestion?.error || 'Evidence registry did not confirm registration');
         }
+        archivePath = ingestion.evidence.storage_path;
+        console.log('[eudr] Evidence registered:', ingestion.evidence.id, ingestion.evidence.sha256_hex);
       } catch (e) {
-        console.warn('[eudr] upload failed (PDF still shared)', e);
+        console.warn('[eudr] Evidence ingestion failed; PDF remains available for local sharing:', e);
       }
 
       setBusy(false);
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, {
           mimeType: 'application/pdf',
-          dialogTitle: archivePath ? 'EUDR evidence PDF (privately archived)' : 'Share EUDR evidence PDF'
+          dialogTitle: archivePath ? 'EUDR evidence PDF (registered privately)' : 'Share EUDR evidence PDF'
         });
       } else {
-        Alert.alert('Generated', archivePath ? 'Privately archived. Access is restricted to authorised users.' : 'PDF saved locally: ' + uri);
+        Alert.alert('Generated', archivePath ? 'Evidence registered in private storage. Verification is still pending.' : 'PDF saved locally. It was not registered in the evidence registry: ' + uri);
       }
     } catch (e: any) {
       setBusy(false);
