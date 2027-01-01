@@ -66,7 +66,8 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
       const permission = await Location.requestForegroundPermissionsAsync();
       if (!permission.granted) throw new Error('Allow location access to use GPS. You can still enter your address manually.');
       const position = await Location.getCurrentPositionAsync({accuracy:Location.Accuracy.Balanced});
-      setField('residential_gps_lat',position.coords.latitude);\n      setField('residential_gps_lng',position.coords.longitude);\n      const places = await Location.reverseGeocodeAsync({latitude:position.coords.latitude,longitude:position.coords.longitude});
+      setField('residential_gps_lat',position.coords.latitude);
+      setField('residential_gps_lng',position.coords.longitude);\n      const places = await Location.reverseGeocodeAsync({latitude:position.coords.latitude,longitude:position.coords.longitude});
       const place:any = places?.[0] || {};
       const address = [place.name,place.street,place.district,place.city,place.region,place.postalCode].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
       if (address) setField('residential_address',address);
