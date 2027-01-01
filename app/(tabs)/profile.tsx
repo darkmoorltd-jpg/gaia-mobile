@@ -230,7 +230,8 @@ export default function Profile() {
         gender: prof.gender || '',
         date_of_birth: prof.date_of_birth || '',
         marital_status: prof.marital_status || '',
-        country: prof.country || '',
+        country: prof.country || pendingFromAS?.name || '',
+        country_code: String(prof.country_code || pendingFromAS?.code || ALL_COUNTRIES.find((item) => item.name.toLowerCase() === String(prof.country || pendingFromAS?.name || '').trim().toLowerCase())?.code || '').toUpperCase(),
         state: prof.state || verif?.state || '',
         lga: prof.lga || verif?.lga || '',
         city: prof.city || '',
@@ -630,17 +631,17 @@ export default function Profile() {
             );
           }
           const countries = useLocale.getState().countries || [];
-          let info = null;
-          for (let ci = 0; ci < countries.length; ci++) {
-            if (countries[ci].code === dbCode) { info = countries[ci]; break; }
-            if (dbCountry && countries[ci].name && countries[ci].name.toLowerCase() === dbCountry.toLowerCase()) { info = countries[ci]; break; }
-          }
-          const display = (info && info.name) ? info.name : (dbCountry || dbCode);
-          const codeForFlag = dbCode || (info ? info.code : "NG");
-          const flag = countryFlag(codeForFlag);
-          const provider = (info && info.payment_provider) ? info.payment_provider : "paystack";
+          const info = ALL_COUNTRIES.find((item) => item.code === dbCode)
+            || countries.find((item: any) => item.code === dbCode)
+            || ALL_COUNTRIES.find((item) => dbCountry && item.name.toLowerCase() === dbCountry.toLowerCase())
+            || countries.find((item: any) => dbCountry && item.name?.toLowerCase() === dbCountry.toLowerCase())
+            || null;
+          const resolvedCode = (dbCode || info?.code || '').toUpperCase();
+          const display = info?.name || dbCountry || resolvedCode;
+          const flag = /^[A-Z]{2}$/.test(resolvedCode) ? countryFlag(resolvedCode) : '🌍';
+          const provider = info?.payment_provider || null;
           let pColor = "#666";
-          let pLabel: string = provider;
+          let pLabel: string = provider || "Payment setup pending";
           if (provider === "paystack") { pColor = "#00C3F7"; pLabel = "Paystack"; }
           else if (provider === "flutterwave") { pColor = "#F5A623"; pLabel = "Flutterwave"; }
           else if (provider === "stripe") { pColor = "#635BFF"; pLabel = "Stripe"; }
