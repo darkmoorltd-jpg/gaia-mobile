@@ -68,8 +68,18 @@ begin
  end if;
  if new.version < old.version or new.version > old.version + 1 then raise exception 'EUDR DDS version must increase by at most one'; end if;
  if old.status in ('submitted','acknowledged','rejected','withdrawn') and
-    (new.statement_payload is distinct from old.statement_payload or new.snapshot_sha256_hex is distinct from old.snapshot_sha256_hex or new.source_lineage_sha256_hex is distinct from old.source_lineage_sha256_hex) then
+    (new.statement_payload is distinct from old.statement_payload or new.snapshot_sha256_hex is distinct from old.snapshot_sha256_hex or new.source_lineage_sha256_hex is distinct from old.source_lineage_sha256_hex or new.source_archive_id is distinct from old.source_archive_id) then
    raise exception 'Submitted EUDR DDS content is immutable; create a new statement version';
+ end if;
+ if new.status in ('validated','ready_to_submit') and coalesce((new.validation_result->>'valid')::boolean,false) is not true then
+   raise exception 'DDS must pass structural validation before readiness';
+ end if;
+ if new.status in ('acknowledged','rejected') and new.authority_response='{}'::jsonb then
+   raise exception 'Authority response evidence is required';
+ end if;
+ if old.status in ('acknowledged','rejected','withdrawn') and
+   (new.status is distinct from old.status or new.authority_response is distinct from old.authority_response or new.external_submission_reference is distinct from old.external_submission_reference or new.submitted_at is distinct from old.submitted_at) then
+   raise exception 'Terminal EUDR DDS records are immutable';
  end if;
  if new.status<>old.status and not (
    (old.status='draft' and new.status in ('validated','withdrawn')) or
