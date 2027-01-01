@@ -9,7 +9,6 @@ begin
  if has_table_privilege('authenticated','public.eudr_dossier_events','INSERT') then raise exception 'FAIL: authenticated can insert dossier events directly'; end if;
  if has_table_privilege('authenticated','public.eudr_dossier_events','UPDATE') then raise exception 'FAIL: authenticated can update dossier events'; end if;
  if has_table_privilege('authenticated','public.eudr_dossier_events','DELETE') then raise exception 'FAIL: authenticated can delete dossier events'; end if;
- if not has_table_privilege('service_role','public.eudr_due_diligence_dossiers','INSERT') then raise exception 'FAIL: service_role cannot insert dossier snapshots'; end if;
  if has_table_privilege('service_role','public.eudr_dossier_events','INSERT') then raise exception 'FAIL: service_role has direct dossier-event insert privilege'; end if;
  if has_table_privilege('service_role','public.eudr_due_diligence_dossiers','INSERT') then raise exception 'FAIL: service_role has direct dossier insert privilege'; end if;
  if not has_function_privilege('service_role','public.create_eudr_dossier_service(uuid,uuid,uuid,text,jsonb,jsonb,jsonb,uuid)','EXECUTE') then raise exception 'FAIL: service_role cannot execute atomic dossier RPC'; end if;
