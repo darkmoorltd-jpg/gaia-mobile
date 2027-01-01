@@ -22,7 +22,10 @@ const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 const newConversation = (): Conversation => ({ id: makeId(), title: 'New chat', updatedAt: new Date().toISOString(), messages: [] });
 
 export default function UnifiedAssistantScreen() {
-  const { palette, mode, toggle } = useTheme();
+  const palette = useTheme((s) => s.palette);
+  const mode = useTheme((s) => s.mode);
+  const setMode = useTheme((s) => s.setMode);
+  const toggle = () => setMode(mode === 'dark' ? 'light' : 'dark');
   const styles = useMemo(() => createStyles(palette), [palette]);
   const user = useAuth((s: any) => s.user);
   const router = useRouter();
