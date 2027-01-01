@@ -143,7 +143,7 @@ Deno.test("prepare archive creates owner-scoped path and canonical lineage diges
   const mock = installFetch();
   try {
     const { response, data } = await invoke("prepare_dossier_archive", { shipment_id: SHIPMENT });
-    equal(response.status, 200, "prepare status");
+    equal(response.status, 200, "prepare status: " + JSON.stringify(data) + " calls: " + JSON.stringify(mock.calls));
     equal(data.object_path, OBJECT, "prepared object path");
     equal(data.upload_token, "signed-upload-token", "signed upload token");
     const stable = { ...LINEAGE };
