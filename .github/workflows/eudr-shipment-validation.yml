@@ -31,4 +31,4 @@ jobs:
       - name: Type-check shipment Edge Function and tests
         run: deno check --no-config supabase/functions/eudr-supply-chain/index.ts supabase/functions/tests/eudr-supply-chain/index.test.ts
       - name: Run shipment dossier integrity and adversarial access tests
-        run: deno test --allow-env --allow-net supabase/functions/tests/eudr-supply-chain/index.test.ts
+        run: deno test --no-config --allow-env --allow-net supabase/functions/tests/eudr-supply-chain/index.test.ts
