@@ -34,13 +34,12 @@ for(const candidate of conversionCandidates){
   const outName='bouvetoya-'+path.basename(candidate.file).replace(/[^a-zA-Z0-9._-]/g,'-')+'.geojson';
   const output=path.join(DIR,outName);
   try{
-    execFileSync('ogr2ogr',['-f','GeoJSON','-overwrite','-nln','bouvetoya_land_polygons','-s_srs','EPSG:32731','-t_srs','EPSG:4326',output,input,'polygons'],{stdio:'pipe'});
+    const geojson=execFileSync('ogr2ogr',['-f','GeoJSON','/vsistdout/','-s_srs','EPSG:32731','-t_srs','EPSG:4326',input,'polygons'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+    const parsed=JSON.parse(geojson);
+    if(parsed.type!=='FeatureCollection'||!Array.isArray(parsed.features)||!parsed.features.length)throw new Error('Converted output is not a non-empty GeoJSON FeatureCollection');
+    await fs.writeFile(output,JSON.stringify(parsed));
     const stat=await fs.stat(output);
-    if(stat.size>0){
-      const parsed=JSON.parse(await fs.readFile(output,'utf8'));
-      if(parsed.type!=='FeatureCollection'||!Array.isArray(parsed.features)||!parsed.features.length)throw new Error('Converted output is not a non-empty GeoJSON FeatureCollection');
-      outputFiles.push({file:outName,bytes:stat.size,feature_count:parsed.features.length,status:'converted_candidate',source_layer:'polygons',source_crs:'EPSG:32731 (Geonorge advertised projection)',target_crs:'EPSG:4326'});
-    }
+    outputFiles.push({file:outName,bytes:stat.size,feature_count:parsed.features.length,status:'converted_candidate',source_layer:'polygons',source_crs:'EPSG:32731 (Geonorge advertised projection)',target_crs:'EPSG:4326'});
   }catch(error){outputFiles.push({file:outName,status:'conversion_failed',error:String(error.stderr||error.message||error)});}
 }
 const result={
