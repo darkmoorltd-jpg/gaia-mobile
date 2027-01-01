@@ -1,6 +1,6 @@
 {
   "schema": "gaia-ggr3-1-acquisition-report/v1",
-  "retrieved_at": "2027-01-01T08:00:46.074Z",
+  "retrieved_at": "2027-01-01T08:01:35.123Z",
   "results": [
     {
       "key": "abs_asgs_ed4_other_territories_localities",
@@ -9,14 +9,8 @@
     },
     {
       "key": "geonorge_b20_bouvetoya",
-      "status": "capabilities_retrieved",
-      "url": "https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649",
-      "file": "geonorge-b20-bouvetoya-capabilities.json",
-      "sha256": "be9e424ccfbf8e0add26aff2ef129eadd68584b08a0060ebf44efd2131cd53f8",
-      "bytes": 999,
-      "licence": "CC BY 4.0 as listed by data.norge.no; verify current product terms and attribution",
-      "use_class": "official_topographic_land_data_candidate",
-      "next_step": "Inspect advertised format/area/projection links; complete the Geonorge order/download protocol and convert the delivered land dataset to validated GeoJSON. Do not treat coastline as a legal maritime boundary."
+      "status": "capabilities_unavailable",
+      "error": "codelistFile is not defined"
     }
   ],
   "governance": {
