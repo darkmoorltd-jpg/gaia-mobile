@@ -1,0 +1,1 @@
+grant insert on public.eudr_dossier_events to service_role;
