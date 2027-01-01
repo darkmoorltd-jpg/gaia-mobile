@@ -137,9 +137,19 @@ export default function ForestIntelligenceScreen() {
     if (!selectedFarmId) { setHistory([]); setTimelineAlerts([]); setHistoryError(''); return; }
     let active = true;
     (async () => {
-      const { data } = await supabase.auth.getSession();
-      const token = data.session?.access_token;
-      if (token && active) await loadHistory(token, selectedFarmId);
+      try {
+        const { data, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        const token = data.session?.access_token;
+        if (!token) throw new Error('Sign in again to view this farm timeline.');
+        if (active) await loadHistory(token, selectedFarmId);
+      } catch (e: any) {
+        if (active) {
+          setHistory([]);
+          setTimelineAlerts([]);
+          setHistoryError(e?.message || 'Could not authenticate timeline request.');
+        }
+      }
     })();
     return () => { active = false; };
   }, [selectedFarmId, loadHistory]);
