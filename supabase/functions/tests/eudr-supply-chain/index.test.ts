@@ -69,7 +69,7 @@ function installFetch(options: MockOptions = {}) {
       return new Response(null, { status: 204 });
     }
     if (url.pathname.includes("/storage/v1/object/upload/sign/")) {
-      return Response.json({ url: "/object/upload/sign/eudr-shipment-dossiers/" + OBJECT, token: "signed-upload-token", path: OBJECT });
+      return Response.json({ url: "/object/upload/sign/eudr-shipment-dossiers/" + OBJECT + "?token=signed-upload-token" });
     }
     if (url.pathname.includes("/storage/v1/object/authenticated/eudr-shipment-dossiers/") ||
         url.pathname.includes("/storage/v1/object/eudr-shipment-dossiers/")) {
