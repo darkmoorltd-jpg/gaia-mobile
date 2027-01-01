@@ -1,0 +1,53 @@
+{
+  "projection": [
+    {
+      "code": "32731",
+      "name": "32731",
+      "formats": [
+        {
+          "name": "SOSI"
+        }
+      ]
+    }
+  ],
+  "format": [
+    {
+      "name": "SOSI",
+      "projections": [
+        {
+          "code": "32731",
+          "name": "32731"
+        }
+      ]
+    }
+  ],
+  "area": [
+    {
+      "type": "kommune",
+      "name": "Bouvetøya",
+      "code": "2421",
+      "projections": [
+        {
+          "code": "32731",
+          "name": "32731",
+          "formats": [
+            {
+              "name": "SOSI"
+            }
+          ]
+        }
+      ],
+      "formats": [
+        {
+          "name": "SOSI",
+          "projections": [
+            {
+              "code": "32731",
+              "name": "32731"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

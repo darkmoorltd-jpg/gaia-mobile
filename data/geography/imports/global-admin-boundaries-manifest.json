@@ -2,7 +2,7 @@
   "schema": "gaia-ggr-source-manifest/v2",
   "dataset_key": "gaia-global-admin-boundaries",
   "source_release": "current (mutable upstream aliases; archive exact files before publication)",
-  "retrieved_at": "2027-01-01T08:01:29.048Z",
+  "retrieved_at": "2027-01-01T08:02:09.954Z",
   "jurisdiction_count": 249,
   "sources": [
     {

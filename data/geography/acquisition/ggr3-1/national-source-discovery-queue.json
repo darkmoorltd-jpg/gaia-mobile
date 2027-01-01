@@ -1,6 +1,6 @@
 {
   "schema": "gaia-ggr-national-source-discovery-queue/v1",
-  "generated_at": "2027-01-01T08:01:29.838Z",
+  "generated_at": "2027-01-01T08:02:10.452Z",
   "summary": {
     "jurisdictions_with_ADM2_catalogue_gap": 57,
     "jurisdictions_with_ADM3_gap": 148,
