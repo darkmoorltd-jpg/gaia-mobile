@@ -24,12 +24,17 @@ const GEONORGE_UUID='687232b8-a662-4c68-8868-005034c30649';
 const GEONORGE_CAPS='https://nedlasting.geonorge.no/api/capabilities/'+GEONORGE_UUID;
 
 function sha256(b){return crypto.createHash('sha256').update(b).digest('hex');}
-async function get(url,accept='application/json'){
-  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),TIMEOUT);
-  try{const r=await fetch(url,{signal:ctl.signal,headers:{Accept:accept,'User-Agent':'GAIA-GGR-3.1/1.0'}});
-    if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
-    return Buffer.from(await r.arrayBuffer());
-  }finally{clearTimeout(timer);}
+async function get(url,accept='application/json',attempts=3){
+  let last;
+  for(let attempt=1;attempt<=attempts;attempt++){
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),TIMEOUT);
+    try{const r=await fetch(url,{signal:ctl.signal,headers:{Accept:accept,'User-Agent':'GAIA-GGR-3.1/1.0'}});
+      if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
+      return Buffer.from(await r.arrayBuffer());
+    }catch(error){last=error;if(attempt<attempts)await new Promise(resolve=>setTimeout(resolve,1000*attempt));}
+    finally{clearTimeout(timer);}
+  }
+  throw last;
 }
 function validateGeoJSON(gj){
   if(!gj||gj.type!=='FeatureCollection'||!Array.isArray(gj.features)||!gj.features.length)throw new Error('ABS response is not a non-empty GeoJSON FeatureCollection');
@@ -81,7 +86,7 @@ try{
   await fs.writeFile(path.join(OUT,filename),JSON.stringify(parsed,null,2)+'\n');
   results.push({
     key:'geonorge_b20_bouvetoya',status:'capabilities_retrieved',
-    url:GEONORGE_CAPS,file:filename,sha256:sha256(bytes),bytes:bytes.length,
+    url:GEONORGE_CAPS,file:filename,sha256:sha256(bytes),bytes:bytes.length,codelists_file:codelistFile,codelists,
     licence:'CC BY 4.0 as listed by data.norge.no; verify current product terms and attribution',
     use_class:'official_topographic_land_data_candidate',
     next_step:'Inspect advertised format/area/projection links; complete the Geonorge order/download protocol and convert the delivered land dataset to validated GeoJSON. Do not treat coastline as a legal maritime boundary.'
