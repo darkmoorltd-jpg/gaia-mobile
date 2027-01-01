@@ -50,6 +50,7 @@ export default function EudrDossier(){
  <View style={[styles.card,styles.warning]}><Text style={styles.label}>LEGAL STATUS · NOT ASSESSED</Text><Text style={styles.value}>NO AUTOMATIC COMPLIANCE DECLARATION</Text><Text style={styles.text}>GAIA compiles recorded information. It does not infer missing evidence, certify compliance or replace the operator’s legal assessment.</Text></View>
  <Pressable style={styles.button} disabled={busy||!farmId} onPress={generate}>{busy?<ActivityIndicator color="#000"/>:<Text style={styles.buttonText}>GENERATE NEW IMMUTABLE DOSSIER SNAPSHOT</Text>}</Pressable>
  <Pressable style={styles.secondary} disabled={busy||!dossier} onPress={exportPdf}><Text style={styles.secondaryText}>EXPORT DOSSIER PDF</Text></Pressable>
+ <Pressable style={styles.secondary} disabled={busy||!dossier} onPress={()=>router.push({pathname:"/eudr-risk-assessment",params:{farmId,plotId:plotId||"",dossierId:dossier.id,farmName:farmName||""}})}><Text style={styles.secondaryText}>RISK ASSESSMENT & MITIGATION</Text></Pressable>
  <Pressable style={styles.secondary} disabled={busy} onPress={load}><Text style={styles.secondaryText}>REFRESH LATEST DOSSIER</Text></Pressable>
  {busy?<ActivityIndicator color={palette.neon} style={{margin:12}}/>:null}
  {!dossier&&!busy?<View style={styles.card}><Text style={styles.value}>No saved dossier snapshot yet</Text><Text style={styles.text}>Generate a snapshot to assemble the farm’s currently persisted geolocation, commodity, satellite, forest, evidence and audit records.</Text></View>:null}
