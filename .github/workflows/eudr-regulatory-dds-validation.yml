@@ -5,6 +5,8 @@ on:
       - "supabase/functions/eudr-regulatory-dds/**"
       - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
       - "supabase/tests/eudr-1-13-regulatory-dds-contract.sql"
+      - "supabase/migrations/*eudr_dds_evidence_bound_independent_risk_approval_v1.sql"
+      - "supabase/tests/eudr-1-13-1-risk-approval-contract.sql"
       - "supabase/tests/fixtures/eudr-1-13-bootstrap.sql"
       - ".github/workflows/eudr-regulatory-dds-validation.yml"
   push:
@@ -13,6 +15,8 @@ on:
       - "supabase/functions/eudr-regulatory-dds/**"
       - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
       - "supabase/tests/eudr-1-13-regulatory-dds-contract.sql"
+      - "supabase/migrations/*eudr_dds_evidence_bound_independent_risk_approval_v1.sql"
+      - "supabase/tests/eudr-1-13-1-risk-approval-contract.sql"
       - ".github/workflows/eudr-regulatory-dds-validation.yml"
 permissions:
   contents: read
@@ -50,8 +54,14 @@ jobs:
       - name: Apply DDS migration to disposable PostgreSQL 17
         env:
           PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/migrations/20270101140000_eudr_regulatory_dds_submission_intelligence_v1.sql
+        run: |
+          BASE_MIGRATION=$(find supabase/migrations -maxdepth 1 -type f -name '*eudr_regulatory_dds_submission_intelligence_v1.sql' -print -quit)
+          test -n "$BASE_MIGRATION"
+          psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f "$BASE_MIGRATION"
+          psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/migrations/20270101123000_eudr_dds_evidence_bound_independent_risk_approval_v1.sql
       - name: Verify DDS RLS, grants, audit and lifecycle guards
         env:
           PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/tests/eudr-1-13-regulatory-dds-contract.sql
+        run: |
+          psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/tests/eudr-1-13-regulatory-dds-contract.sql
+          psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/tests/eudr-1-13-1-risk-approval-contract.sql
