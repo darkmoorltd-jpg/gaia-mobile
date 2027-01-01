@@ -17,7 +17,7 @@ import {
 
 const STORAGE_KEY = '@gaia:assistant-conversations:v2';
 
-type Message = { id: string; role: 'user' | 'assistant'; content: string; createdAt: string; attachment?: string; status?: string };
+type Message = { id: string; role: 'user' | 'assistant'; content: string; createdAt: string; attachment?: string; status?: string; metadata?: Record<string, unknown> };
 type Conversation = { id: string; title: string; updatedAt: string; messages: Message[] };
 
 const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -26,7 +26,7 @@ const mapConversation = (c: AssistantConversation): Conversation => ({
 });
 const mapMessage = (m: AssistantMessage): Message => ({
   id: m.id, role: m.role === 'user' ? 'user' : 'assistant',
-  content: m.content, createdAt: m.created_at, status: m.status,
+  content: m.content, createdAt: m.created_at, status: m.status, metadata: m.metadata,
 });
 
 export default function UnifiedAssistantScreen() {
@@ -193,6 +193,10 @@ export default function UnifiedAssistantScreen() {
                   ? <MarkdownOutput content={item.content || (item.status === 'streaming' ? ' ' : '')} />
                   : <Text style={styles.userText}>{item.content}</Text>}
                 {item.status === 'streaming' && !item.content ? <ActivityIndicator size="small" color={palette.neon} /> : null}
+                {item.role === 'assistant' && item.metadata?.verification_status === 'not_verified'
+                  ? <Text style={styles.verificationNote}>Unverified answer · check important information</Text> : null}
+                {item.status === 'withheld'
+                  ? <Text style={styles.verificationNote}>Withheld by GAIA safety and evidence checks</Text> : null}
               </View>
             </View>
           )}
@@ -271,7 +275,7 @@ const createStyles = (p: any) => StyleSheet.create({
   messages:{flex:1},messageContent:{paddingHorizontal:16,paddingTop:20,paddingBottom:24,gap:20},messageRow:{flexDirection:'row',alignItems:'flex-start',gap:10},userRow:{justifyContent:'flex-end'},
   avatar:{width:29,height:29,borderRadius:15,backgroundColor:p.surfaceHi,alignItems:'center',justifyContent:'center'},avatarText:{color:p.neon,fontSize:18},
   messageBubble:{maxWidth:'88%',paddingVertical:3,flexShrink:1},userBubble:{backgroundColor:p.surfaceHi,borderRadius:20,paddingHorizontal:15,paddingVertical:11},userText:{fontSize:15,lineHeight:23,color:p.text},
-  attachmentLabel:{fontSize:12,color:p.neon,marginBottom:7},thinking:{flexDirection:'row',alignItems:'center',gap:9,paddingHorizontal:20,paddingBottom:8},thinkingText:{fontSize:13,color:p.textMuted},
+  attachmentLabel:{fontSize:12,color:p.neon,marginBottom:7},verificationNote:{fontSize:10,color:p.textDim,marginTop:7},thinking:{flexDirection:'row',alignItems:'center',gap:9,paddingHorizontal:20,paddingBottom:8},thinkingText:{fontSize:13,color:p.textMuted},
   composerWrap:{paddingHorizontal:12,paddingTop:8,paddingBottom:5},composer:{minHeight:54,maxHeight:150,borderWidth:1,borderColor:p.borderHi,borderRadius:27,backgroundColor:p.surfaceHi,flexDirection:'row',alignItems:'center',paddingHorizontal:7,gap:4},
   addButton:{width:36,height:38,alignItems:'center',justifyContent:'center'},addText:{fontSize:26,color:p.textMuted},input:{flex:1,maxHeight:116,minHeight:38,paddingTop:9,paddingBottom:8,fontSize:15,color:p.text},toolButton:{width:34,height:38,alignItems:'center',justifyContent:'center'},toolText:{fontSize:20,color:p.textMuted},
   sendButton:{width:38,height:38,borderRadius:20,backgroundColor:p.neon,alignItems:'center',justifyContent:'center'},sendDisabled:{opacity:.35},sendText:{fontSize:23,fontWeight:'800',color:p.obsidian,marginTop:-2},
