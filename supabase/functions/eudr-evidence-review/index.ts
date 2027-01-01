@@ -22,6 +22,17 @@ Deno.serve(async(req:Request)=>{
   const {data,error}=await admin.rpc("assign_eudr_evidence_reviewer_service",{p_evidence_id:body.evidence_id,p_reviewer_id:body.reviewer_id,p_assigned_by:actor});
   if(error)return reply(400,{error:error.message});return reply(200,{success:true,assignment_id:data});
  }
+ if(action==="admin_queue"){
+  if(!isAdmin)return reply(403,{error:"Administrator authorization required"});
+  const {data:records,error}=await admin.from("eudr_evidence_records").select("id,farm_id,plot_id,batch_id,original_filename,mime_type,byte_size,sha256_hex,evidence_type,source_type,source_name,source_reference,collected_at,recorded_by,recorded_at").order("recorded_at",{ascending:false}).limit(250);
+  if(error)return reply(400,{error:"Administrator evidence queue could not be loaded"});
+  const ids=(records||[]).map((r:any)=>r.id);
+  const {data:events,error:eventError}=ids.length?await admin.from("eudr_evidence_events").select("evidence_id,event_type,actor_id,event_at,reason,details").in("evidence_id",ids).order("event_at",{ascending:false}):{data:[],error:null};
+  if(eventError)return reply(400,{error:"Evidence audit history could not be loaded"});
+  const latest=new Map<string,any>(),decisions=new Map<string,any>();
+  for(const e of events||[]){if(!latest.has(e.evidence_id))latest.set(e.evidence_id,e);if(["verified","rejected","superseded"].includes(e.event_type)&&!decisions.has(e.evidence_id))decisions.set(e.evidence_id,e);}
+  return reply(200,{success:true,evidence:(records||[]).map((r:any)=>({...r,status:decisions.get(r.id)?.event_type||"pending_review",latest_event:latest.get(r.id)||null}))});
+ }
  if(action==="list"||action==="reviewer_queue"){
   let records:any[]=[];
   if(action==="list"){
