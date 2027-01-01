@@ -22,6 +22,8 @@ create table public.eudr_risk_assessments (
   id uuid primary key,
   owner_id uuid not null references auth.users(id),
   outstanding_information jsonb not null default '[]'::jsonb,
+  risk_band text not null default 'indeterminate',
+  legal_compliance_status text not null default 'not_assessed',
   source_dossier_version integer not null,
   source_snapshot_sha256 text not null
 );
