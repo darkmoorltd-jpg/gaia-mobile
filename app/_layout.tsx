@@ -208,6 +208,7 @@ function RootNavigator() {
       <Stack.Screen name="eudr" options={{ headerShown: false }} />
       <Stack.Screen name="eudr-pdf" options={{ headerShown: false }} />
       <Stack.Screen name="eudr-evidence-upload" options={{ headerShown: false }} />
+      <Stack.Screen name="eudr-dossier" options={{ headerShown: false }} />
     </Stack>
   );
 }
