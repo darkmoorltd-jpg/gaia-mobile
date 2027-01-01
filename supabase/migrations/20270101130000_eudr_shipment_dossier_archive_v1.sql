@@ -46,7 +46,7 @@ declare v_id uuid;
 begin
  if coalesce(current_setting('request.jwt.claim.role',true),'')<>'service_role' and coalesce((current_setting('request.jwt.claims',true)::jsonb->>'role'),'')<>'service_role' then raise exception 'service_role_required'; end if;
  if not exists(select 1 from public.eudr_shipments s where s.id=p_shipment_id and s.owner_id=p_actor_id) then raise exception 'shipment_not_found_or_forbidden'; end if;
- if p_object_path !~ ('^'||p_actor_id::text||'/'||p_shipment_id::text||'/[0-9a-f-]{36}\\.pdf$') then raise exception 'invalid_archive_object_path'; end if;
+ if p_object_path !~ ('^'||p_actor_id::text||'/'||p_shipment_id::text||'/[0-9a-f-]{36}\.pdf$') then raise exception 'invalid_archive_object_path'; end if;
  if p_byte_size not between 1 and 10485760 or p_sha256_hex !~ '^[0-9a-f]{64}$' or p_snapshot_sha256_hex !~ '^[0-9a-f]{64}$' then raise exception 'invalid_archive_integrity_metadata'; end if;
  if jsonb_typeof(p_lineage_snapshot)<>'object' or p_lineage_snapshot->'shipment'->>'id'<>p_shipment_id::text then raise exception 'invalid_lineage_snapshot'; end if;
  insert into public.eudr_shipment_dossier_archives(shipment_id,owner_id,object_path,filename,content_type,byte_size,sha256_hex,lineage_snapshot,snapshot_sha256_hex,archived_by)
