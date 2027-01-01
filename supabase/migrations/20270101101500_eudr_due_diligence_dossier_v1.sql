@@ -15,7 +15,6 @@ create table if not exists public.eudr_due_diligence_dossiers (
 );
 create index if not exists eudr_dossiers_owner_farm_idx on public.eudr_due_diligence_dossiers(owner_id,farm_id,generated_at desc);
 create index if not exists eudr_dossiers_plot_idx on public.eudr_due_diligence_dossiers(plot_id,generated_at desc);
-create unique index if not exists eudr_dossiers_version_scope_uidx on public.eudr_due_diligence_dossiers(farm_id,(coalesce(plot_id,'00000000-0000-0000-0000-000000000000'::uuid)),version);
 alter table public.eudr_due_diligence_dossiers enable row level security;
 drop policy if exists eudr_dossiers_owner_read on public.eudr_due_diligence_dossiers;
 create policy eudr_dossiers_owner_read on public.eudr_due_diligence_dossiers for select to authenticated using(owner_id=auth.uid() or public.is_admin());
