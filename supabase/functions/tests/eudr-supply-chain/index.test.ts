@@ -128,6 +128,7 @@ Deno.test("archive object path accepts only actor/shipment UUID PDF namespace", 
   assert(!isValidArchiveObjectPath("99999999-2222-3333-4444-555555555555", SHIPMENT, OBJECT), "cross-owner path accepted");
   assert(!isValidArchiveObjectPath(USER, "99999999-bbbb-cccc-dddd-eeeeeeeeeeee", OBJECT), "cross-shipment path accepted");
   assert(!isValidArchiveObjectPath(USER, SHIPMENT, USER + "/" + SHIPMENT + "/../../escape.pdf"), "path traversal accepted");
+  assert(!isValidArchiveObjectPath(USER, "shipment.*", USER + "/shipment.*/01234567-89ab-cdef-0123-456789abcdef.pdf"), "regex metacharacters in shipment id accepted");
 });
 
 Deno.test("PDF validation rejects empty, oversized and non-PDF payloads", () => {
