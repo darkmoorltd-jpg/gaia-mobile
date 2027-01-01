@@ -55,6 +55,11 @@ export default function ForestIntelligenceScreen() {
   const [detail, setDetail] = useState<any>(null);
   const [error, setError] = useState('');
   const [reportBusy, setReportBusy] = useState(false);
+  const [confidenceFilter, setConfidenceFilter] = useState('all');
+  const [dateFilter, setDateFilter] = useState('all');
+  const [mapViewport, setMapViewport] = useState<any>(null);
+  const [history, setHistory] = useState<any[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
 
   const selectedFarm = farms.find((farm) => String(farm.id) === String(selectedFarmId));
   const boundary = useMemo(() => {
@@ -69,6 +74,40 @@ export default function ForestIntelligenceScreen() {
   const result = detail?.result?.result_payload || {};
   const forest = result.sentinel2_ndvi || result.forest_comparison || result.comparison || result;
   const summary = result.glad_disturbance || result.summary || {};
+  const filteredAlerts = useMemo(() => {
+    const cutoff = dateFilter === 'all' ? null : Date.now() - Number(dateFilter) * 86400000;
+    return alerts.filter((alert) => {
+      const confidence = String(alert.umd_glad_landsat_alerts__confidence || 'unknown').toLowerCase();
+      const ts = Date.parse(String(alert.umd_glad_landsat_alerts__date || ''));
+      return (confidenceFilter === 'all' || confidence === confidenceFilter) &&
+        (cutoff === null || (Number.isFinite(ts) && ts >= cutoff));
+    });
+  }, [alerts, confidenceFilter, dateFilter]);
+  const riskAssessment = useMemo(() => {
+    const quality = String(detail?.result?.quality_status || '').toLowerCase();
+    const truncated = Boolean(glad.truncated_at_limit ?? result.glad_disturbance?.truncated_at_limit);
+    const hasSource = Boolean(gladEvidence && (glad.dataset || result.glad_disturbance?.dataset));
+    const counts = glad.confidence_counts || result.glad_disturbance?.confidence_counts || {};
+    const high = Number(counts.high || 0), nominal = Number(counts.nominal || 0), low = Number(counts.low || 0);
+    const returned = Number(glad.returned_alert_count ?? glad.alert_count_returned ?? result.glad_disturbance?.alert_count_returned ?? 0);
+    if (!hasSource || quality !== 'valid' || truncated) return { level: 'INSUFFICIENT EVIDENCE', reason: truncated ? 'The source query reached its record cap; inventory incomplete.' : 'Source evidence is missing or quality is not valid. Do not infer low risk.', high, nominal, low, returned };
+    if (high > 0) return { level: 'ELEVATED SCREENING PRIORITY', reason: 'High-confidence GLAD disturbance alerts returned. This is not verified deforestation.', high, nominal, low, returned };
+    if (nominal > 0 || low > 0 || returned > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, returned };
+    return { level: 'NO ALERTS RETURNED', reason: 'No GLAD disturbance alerts returned. This does not prove disturbance or forest loss is absent.', high, nominal, low, returned };
+  }, [detail, glad, gladEvidence, result]);
+  const loadHistory = useCallback(async (token: string, farmId: string) => {
+    setHistoryLoading(true);
+    try {
+      const response = await apiRequest('/jobs?limit=100', token);
+      const previous = (response.jobs || []).filter((item: any) => item.engine === 'forest' && String(item.farm_id) === String(farmId) && ['succeeded', 'completed'].includes(String(item.status))).slice(0, 12);
+      const details = await Promise.all(previous.map(async (item: any) => {
+        try { return await apiRequest('/jobs/' + encodeURIComponent(item.id), token); } catch { return null; }
+      }));
+      setHistory(details.filter(Boolean));
+    } catch { setHistory([]); }
+    finally { setHistoryLoading(false); }
+  }, []);
+
 
   const loadFarms = useCallback(async () => {
     setLoadingFarms(true);
@@ -122,6 +161,7 @@ export default function ForestIntelligenceScreen() {
       }
       if (['succeeded', 'completed'].includes(latest?.job?.status)) {
         setDetail(latest);
+        await loadHistory(token, selectedFarmId);
       } else if (latest?.job?.status === 'queued' || latest?.job?.status === 'processing' || latest?.job?.status === 'running') {
         setError('Assessment is queued but has not completed yet. The processing worker may not be deployed. Refresh this job later.');
       } else if (latest?.job?.status && !['succeeded', 'completed'].includes(latest.job.status)) {
@@ -140,7 +180,8 @@ export default function ForestIntelligenceScreen() {
       const { data } = await supabase.auth.getSession();
       const token = data.session?.access_token;
       if (!token) throw new Error('Please sign in again.');
-      await loadJob(job.id, token);
+      const latest = await loadJob(job.id, token);
+      if (['succeeded', 'completed'].includes(latest?.job?.status)) await loadHistory(token, selectedFarmId);
     } catch (e: any) { setError(e.message); }
   };
 
