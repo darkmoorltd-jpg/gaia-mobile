@@ -67,14 +67,14 @@ export default function ForestIntelligenceScreen() {
   const glad = gladEvidence?.metadata || {};
   const alerts: AlertPoint[] = Array.isArray(glad.alerts) ? glad.alerts : [];
   const result = detail?.result?.result_payload || {};
-  const forest = result.forest_comparison || result.comparison || result;
-  const summary = result.summary || forest.summary || {};
+  const forest = result.sentinel2_ndvi || result.forest_comparison || result.comparison || result;
+  const summary = result.glad_disturbance || result.summary || {};
 
   const loadFarms = useCallback(async () => {
     setLoadingFarms(true);
     const { data, error: farmError } = await supabase
       .from('farms')
-      .select('id,name,crop,polygon,boundary,centroid_lat,centroid_lng,centroid_lon')
+      .select('*')
       .order('name', { ascending: true });
     if (farmError) {
       setError(farmError.message);
@@ -118,11 +118,11 @@ export default function ForestIntelligenceScreen() {
         await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
         latest = await loadJob(createdJob.id, token);
         const status = latest?.job?.status;
-        if (['completed', 'failed', 'cancelled', 'dead_letter'].includes(status)) break;
+        if (['succeeded', 'completed', 'failed', 'cancelled', 'dead_letter'].includes(status)) break;
       }
-      if (latest?.job?.status === 'completed') {
+      if (['succeeded', 'completed'].includes(latest?.job?.status)) {
         setDetail(latest);
-      } else if (latest?.job?.status === 'queued' || latest?.job?.status === 'processing') {
+      } else if (latest?.job?.status === 'queued' || latest?.job?.status === 'processing' || latest?.job?.status === 'running') {
         setError('Assessment is queued but has not completed yet. The processing worker may not be deployed. Refresh this job later.');
       } else if (latest?.job?.status && latest.job.status !== 'completed') {
         setError(`Assessment ended with status: ${latest.job.status} (${latest.job.error_code || 'no error code'}).`);
@@ -160,10 +160,10 @@ export default function ForestIntelligenceScreen() {
       <p><b>Farm:</b> ${safe(selectedFarm.name)}<br/><b>Farm ID:</b> ${safe(selectedFarm.id)}<br/>
       <b>Generated:</b> ${new Date().toLocaleString()}<br/><b>Job ID:</b> ${safe(detail.job?.id)}</p>
       <div class="notice"><b>Interpretation boundary:</b> GLAD DIST alerts indicate vegetation disturbance. They do not, by themselves, prove deforestation, forest conversion, illegality, or EUDR non-compliance. NDVI change is a vegetation-greenness signal, not a validated tree-cover-loss measurement.</div>
-      <h2>Disturbance screening</h2><p>Dataset: ${safe(glad.dataset, 'umd_glad_dist_alerts')} · Version: ${safe(glad.dataset_version)}<br/>
-      Alerts returned: ${safe(glad.alert_count_returned, '0')} · Returned alert area: ${safe(glad.alert_area_ha_returned)} ha<br/>
-      High confidence: ${safe(glad.confidence_counts?.high, '0')} · Nominal: ${safe(glad.confidence_counts?.nominal, '0')} · Low: ${safe(glad.confidence_counts?.low, '0')}</p>
-      <h2>Vegetation comparison</h2><p>Baseline mean NDVI: ${safe(forest.baseline?.mean_ndvi)} · Recent mean NDVI: ${safe(forest.recent?.mean_ndvi)} · Difference: ${safe(forest.ndvi_change)}<br/>
+      <h2>Disturbance screening</h2><p>Dataset: ${safe(glad.dataset || result.glad_disturbance?.dataset, 'umd_glad_dist_alerts')} · Version: ${safe(glad.dataset_version || result.glad_disturbance?.dataset_version)}<br/>
+      Alerts returned: ${safe(glad.returned_alert_count ?? glad.returned_alert_count ?? glad.alert_count_returned, '0')} · Returned alert area: ${safe(glad.returned_alert_area_ha ?? glad.returned_alert_area_ha ?? glad.alert_area_ha_returned)} ha<br/>
+      High confidence: ${safe((glad.confidence_counts || result.glad_disturbance?.confidence_counts)?.high, '0')} · Nominal: ${safe(glad.confidence_counts?.nominal, '0')} · Low: ${safe(glad.confidence_counts?.low, '0')}</p>
+      <h2>Vegetation comparison</h2><p>Baseline mean NDVI: ${safe(forest.baseline?.mean_ndvi)} · Recent mean NDVI: ${safe(forest.recent?.mean_ndvi)} · Difference: ${safe(forest.mean_ndvi_change ?? forest.mean_ndvi_change ?? forest.ndvi_change)}<br/>
       Baseline valid pixels: ${safe(forest.baseline?.valid_pixel_percentage)}% · Recent valid pixels: ${safe(forest.recent?.valid_pixel_percentage)}%</p>
       <h2>Alert records (maximum 250 shown)</h2><table><thead><tr><th>Date</th><th>Confidence</th><th>Area ha</th><th>Latitude, longitude</th></tr></thead><tbody>${reportAlerts || '<tr><td colspan="4">No alert records were returned.</td></tr>'}</tbody></table>
       <p class="muted">Sources and provenance are recorded in the associated GAIA Earth Intelligence job evidence. Report is a screening summary, not a legal determination.</p></body></html>`;
@@ -225,7 +225,7 @@ export default function ForestIntelligenceScreen() {
           {job.status !== 'completed' ? <Pressable onPress={refreshJob}><Text style={styles.link}>REFRESH STATUS</Text></Pressable> : null}
         </View> : null}
 
-        {detail?.job?.status === 'completed' ? <>
+        {['succeeded', 'completed'].includes(detail?.job?.status) ? <>
           <Text style={styles.sectionTitle}>FARM DISTURBANCE MAP</Text>
           {mapRegion ? <View style={styles.mapFrame}>
             <MapView style={StyleSheet.absoluteFill} initialRegion={mapRegion} mapType="none">
@@ -243,8 +243,8 @@ export default function ForestIntelligenceScreen() {
           </View> : <View style={styles.card}><Text style={styles.body}>No mapped farm boundary or alert coordinates are available in this assessment response.</Text></View>}
 
           <View style={styles.metricGrid}>
-            <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.alert_count_returned, '0')}</Text><Text style={styles.metricLabel}>ALERTS RETURNED</Text></View>
-            <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.alert_area_ha_returned)}</Text><Text style={styles.metricLabel}>RETURNED AREA (HA)</Text></View>
+            <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.returned_alert_count ?? glad.alert_count_returned, '0')}</Text><Text style={styles.metricLabel}>ALERTS RETURNED</Text></View>
+            <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.returned_alert_area_ha ?? glad.alert_area_ha_returned)}</Text><Text style={styles.metricLabel}>RETURNED AREA (HA)</Text></View>
             <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.confidence_counts?.high, '0')}</Text><Text style={styles.metricLabel}>HIGH CONFIDENCE</Text></View>
           </View>
 
@@ -270,11 +270,11 @@ export default function ForestIntelligenceScreen() {
 
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>EVIDENCE PROVENANCE</Text>
-            <Text style={styles.body}>GLAD dataset: {safe(glad.dataset)} / {safe(glad.dataset_version)}</Text>
+            <Text style={styles.body}>GLAD dataset: {safe(glad.dataset || result.glad_disturbance?.dataset)} / {safe(glad.dataset_version || result.glad_disturbance?.dataset_version)}</Text>
             <Text style={styles.body}>Sentinel-2 evidence: {safe(sentinelEvidence?.source_name)}</Text>
             <Text style={styles.body}>Quality: {safe(detail.result?.quality_status)}</Text>
             <Text style={styles.body}>Evidence records: {evidence.length}</Text>
-            {glad.truncated_at_limit ? <Text style={styles.warning}>Alert query reached its 1,000-record cap. Returned area/counts are incomplete.</Text> : null}
+            {(glad.truncated_at_limit ?? result.glad_disturbance?.truncated_at_limit) ? <Text style={styles.warning}>Alert query reached its 1,000-record cap. Returned area/counts are incomplete.</Text> : null}
             <Text style={styles.muted}>Evidence hashes and source metadata are stored with the completed job.</Text>
           </View>
           <Pressable disabled={reportBusy} onPress={exportReport} style={styles.secondaryButton}>
