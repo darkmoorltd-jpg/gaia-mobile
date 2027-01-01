@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * GGR-2: ingest multiple geoBoundaries source catalogues and report jurisdiction/level gaps.
+ * GGR-2: ingest multiple geoBoundaries source catalogues and report jurisdiction/level gaps.\n * Pipeline revision: 2.1 — per-source and union coverage, with explicit ADM0–ADM5 catalogue gaps.
  *
  * Usage:
  *   node scripts/ingest-geography.mjs
