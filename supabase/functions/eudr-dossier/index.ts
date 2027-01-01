@@ -94,12 +94,8 @@ Deno.serve(async(req:Request)=>{
    assessment:{risk_status:riskStatus,legal_compliance_status:"not_assessed",potential_disturbance_detected:hasPotential,forest_query_complete:completeForest,outstanding_information:missing,methodology:"This dossier compiles persisted GAIA records only. Satellite vegetation indices are not proof of forest status or deforestation. Forest alerts indicate potential disturbance and require corroboration. Missing observations are not treated as absence of risk. No legal compliance determination is made."},
    provenance:{generated_by:user.id,generated_at:new Date().toISOString(),sources:["farms","farm_plots","farmer_farms","batches","farm_satellite_snapshots","forest_observation_snapshots","forest_alert_observations","earth_intelligence_jobs","earth_intelligence_results","earth_intelligence_evidence","eudr_evidence_records","eudr_evidence_events","eudr_evidence_reviewer_assignments"],record_counts:{batches:batches.length,satellite_observations:(satellite||[]).length,forest_snapshots:(forest||[]).length,forest_alerts:(forestAlerts||[]).length,earth_jobs:(earthJobs||[]).length,earth_results:earthResults.length,earth_evidence:earthEvidence.length,supporting_documents:(evidence||[]).length,evidence_events:evidenceEvents.length}}
   };
-  const {data:previous}=await admin.from("eudr_due_diligence_dossiers").select("version").eq("farm_id",farmId).order("version",{ascending:false}).limit(1).maybeSingle();
-  const version=(previous?.version||0)+1;
-  const {data:dossier,error:insertError}=await admin.from("eudr_due_diligence_dossiers").insert({owner_id:farm.user_id,farm_id:farmId,plot_id:plotId,version,legal_compliance_status:"not_assessed",risk_status:riskStatus,snapshot,completeness:{missing,has_potential_disturbance:hasPotential,forest_query_complete:completeForest},risk_summary:snapshot.assessment}).select("*").single();
-  if(insertError)return reply(500,{error:"Dossier snapshot could not be persisted"});
-  const {error:eventError}=await admin.from("eudr_dossier_events").insert({dossier_id:dossier.id,actor_id:user.id,event_type:"generated",details:{version,risk_status:riskStatus,source_counts:snapshot.provenance.record_counts}});
-  if(eventError)return reply(500,{error:"Dossier saved but audit event could not be written"});
+  const {data:dossier,error:insertError}=await admin.rpc("create_eudr_dossier_service",{p_owner_id:farm.user_id,p_farm_id:farmId,p_plot_id:plotId,p_risk_status:riskStatus,p_snapshot:snapshot,p_completeness:{missing,has_potential_disturbance:hasPotential,forest_query_complete:completeForest},p_risk_summary:snapshot.assessment,p_actor_id:user.id});
+  if(insertError||!dossier)return reply(500,{error:"Atomic dossier snapshot and audit event could not be persisted"});
   return reply(200,{ok:true,dossier});
  }catch(e){console.error("eudr-dossier failure",e);return reply(500,{error:"Dossier generation failed"});}
 });
