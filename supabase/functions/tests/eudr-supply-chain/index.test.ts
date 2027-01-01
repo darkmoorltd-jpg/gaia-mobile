@@ -1,5 +1,5 @@
-import { handler } from "../eudr-supply-chain/index.ts";
-import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } from "../eudr-supply-chain/integrity.ts";
+import { handler } from "../../eudr-supply-chain/index.ts";
+import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } from "../../eudr-supply-chain/integrity.ts";
 
 const BASE = "https://test-project.supabase.co";
 const USER = "11111111-2222-3333-4444-555555555555";
@@ -65,7 +65,7 @@ function installFetch(options: MockOptions = {}) {
     }
     if (url.pathname.includes("/storage/v1/object/authenticated/eudr-shipment-dossiers/") ||
         url.pathname.includes("/storage/v1/object/eudr-shipment-dossiers/")) {
-      if (method === "GET") return new Response(options.pdf ?? PDF, { status: 200, headers: { "Content-Type": "application/pdf" } });
+      if (method === "GET") return new Response((options.pdf ?? PDF).slice().buffer as ArrayBuffer, { status: 200, headers: { "Content-Type": "application/pdf" } });
       if (method === "DELETE") return Response.json({ message: "removed" });
     }
     if (url.pathname.includes("/storage/v1/object/sign/eudr-shipment-dossiers/")) {
