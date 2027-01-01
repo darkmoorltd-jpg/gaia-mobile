@@ -16,7 +16,10 @@ Deno.serve(async(req:Request)=>{
  if(action==="assign"){
   if(!isAdmin)return reply(403,{error:"Administrator authorization required"});
   if(!uuid(body.evidence_id)||!uuid(body.reviewer_id))return reply(400,{error:"Valid evidence_id and reviewer_id required"});
-  const {data,error}=await user.rpc("assign_eudr_evidence_reviewer",{p_evidence_id:body.evidence_id,p_reviewer_id:body.reviewer_id});
+  const {data:target}=await admin.from("eudr_evidence_records").select("id,recorded_by").eq("id",body.evidence_id).maybeSingle();
+  if(!target)return reply(404,{error:"Evidence record not found"});
+  if(target.recorded_by===body.reviewer_id)return reply(400,{error:"Reviewer must differ from evidence submitter"});
+  const {data,error}=await admin.rpc("assign_eudr_evidence_reviewer_service",{p_evidence_id:body.evidence_id,p_reviewer_id:body.reviewer_id,p_assigned_by:actor});
   if(error)return reply(400,{error:error.message});return reply(200,{success:true,assignment_id:data});
  }
  if(action==="list"||action==="reviewer_queue"){
