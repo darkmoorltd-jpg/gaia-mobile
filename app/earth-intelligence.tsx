@@ -26,8 +26,8 @@ const MODULES: Module[] = [
     number: '02', title: 'Forest Intelligence',
     purpose: 'Detect potential forest disturbance and distinguish a screening signal from a verified land-use change.',
     capabilities: ['Global Forest Watch GLAD disturbance screening', 'Plot-level alert intersection', 'Historical forest baseline assessment is still required', 'Field and documentary review before conclusions'],
-    status: 'Disturbance screening exists; 2020 baseline is not assessed', statusTone: 'partial',
-    action: 'OPEN FARM SCREENING', route: '/satellite-picker',
+    status: 'Mobile evidence view implemented; worker deployment pending', statusTone: 'partial',
+    action: 'OPEN FOREST INTELLIGENCE', route: '/forest-intelligence',
   },
   {
     number: '03', title: 'EUDR Compliance',
