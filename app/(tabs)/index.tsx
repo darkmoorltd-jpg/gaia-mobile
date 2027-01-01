@@ -51,6 +51,7 @@ export default function Home() {
       { key: 'aquacultureid', title: 'AquacultureID', sub: 'Fish & water intelligence', img: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=800', route: '/aquacultureid' },
       { key: 'agro',      title: 'Agro Tools',sub: 'Calculators',           img: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800', route: '/agro-tools' },
       { key: 'satellite', title: 'Satellite', sub: 'Farm monitoring',       img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800', route: '/satellite', flag: 'satellite' },
+      { key: 'earth-intelligence', title: 'Earth Intelligence', sub: 'Satellite, forest, EUDR & climate', img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800', route: '/earth-intelligence' },
       { key: 'video-scan',title: 'Video Scan',sub: 'Walk & scan',           img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800', route: '/video-scan' },
     ]},
     { id: 'my_farm', label: 'MY FARM', tiles: [
