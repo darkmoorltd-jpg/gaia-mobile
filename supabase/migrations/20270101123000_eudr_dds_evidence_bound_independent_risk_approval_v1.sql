@@ -71,6 +71,18 @@ begin
  if jsonb_array_length(coalesce(v_risk.outstanding_information,'[]'::jsonb))>0 then
    raise exception 'Risk assessment has outstanding information';
  end if;
+ -- Screening categories are not legal due-diligence conclusions. The current
+ -- production schema only permits legal_compliance_status='not_assessed';
+ -- therefore no reviewer may convert a screening result into negligible risk.
+ if v_risk.legal_compliance_status='not_assessed' then
+   raise exception 'Legal compliance is not assessed; screening cannot support DDS negligible-risk approval';
+ end if;
+ if v_risk.legal_compliance_status<>'compliant' then
+   raise exception 'Risk assessment does not contain a positive legal-compliance determination';
+ end if;
+ if v_risk.risk_band<>'low_screening_concern' then
+   raise exception 'Screening concern must be low before independent legal review can approve';
+ end if;
  select * into v_archive from public.eudr_shipment_dossier_archives where id=new.archive_id and owner_id=new.owner_id;
  if not found or v_archive.sha256_hex<>new.archive_sha256_hex then raise exception 'Archived dossier hash mismatch'; end if;
  if v_risk.source_dossier_version<>v_archive.dossier_version or v_risk.source_snapshot_sha256<>v_archive.snapshot_sha256_hex then
