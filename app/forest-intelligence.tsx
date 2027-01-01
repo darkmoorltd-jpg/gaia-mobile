@@ -229,6 +229,26 @@ export default function ForestIntelligenceScreen() {
       longitudeDelta: Math.max(0.01, (maxLng - minLng) * 1.8),
     };
   }, [boundary, alerts]);
+  const clusteredAlerts = useMemo(() => {
+    if (!filteredAlerts.length) return [];
+    const region = mapViewport || mapRegion;
+    const latCell = Math.max(0.0005, (region?.latitudeDelta || 0.08) / 8);
+    const lngCell = Math.max(0.0005, (region?.longitudeDelta || 0.08) / 8);
+    const buckets = new Map<string, AlertPoint[]>();
+    filteredAlerts.forEach((alert) => {
+      const lat = Number(alert.latitude), lng = Number(alert.longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+      const key = Math.floor(lat / latCell) + ':' + Math.floor(lng / lngCell);
+      buckets.set(key, [...(buckets.get(key) || []), alert]);
+    });
+    return Array.from(buckets.entries()).map(([key, points]) => ({
+      key, points,
+      coordinate: {
+        latitude: points.reduce((sum, point) => sum + Number(point.latitude), 0) / points.length,
+        longitude: points.reduce((sum, point) => sum + Number(point.longitude), 0) / points.length,
+      },
+    }));
+  }, [filteredAlerts, mapRegion, mapViewport]);
 
   return (
     <View style={styles.root}>
@@ -268,21 +288,37 @@ export default function ForestIntelligenceScreen() {
 
         {['succeeded', 'completed'].includes(detail?.job?.status) ? <>
           <Text style={styles.sectionTitle}>FARM DISTURBANCE MAP</Text>
+          <View style={styles.filterRow}>
+            {['all', 'high', 'nominal', 'low'].map((value) => <Pressable key={value} onPress={() => setConfidenceFilter(value)} style={[styles.filterChip, confidenceFilter === value && styles.filterChipActive]}><Text style={[styles.filterText, confidenceFilter === value && styles.filterTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
+          </View>
+          <View style={styles.filterRow}>
+            {[['all', 'ALL TIME'], ['30', '30 DAYS'], ['90', '90 DAYS'], ['365', '1 YEAR']].map(([value, label]) => <Pressable key={value} onPress={() => setDateFilter(value)} style={[styles.filterChip, dateFilter === value && styles.filterChipActive]}><Text style={[styles.filterText, dateFilter === value && styles.filterTextActive]}>{label}</Text></Pressable>)}
+          </View>
+          <Text style={styles.muted}>Showing {filteredAlerts.length} of {alerts.length} current-assessment alerts. Clusters are a map display aid, not merged events or area measurements.</Text>
           {mapRegion ? <View style={styles.mapFrame}>
-            <MapView style={StyleSheet.absoluteFill} initialRegion={mapRegion} mapType="none">
+            <MapView style={StyleSheet.absoluteFill} initialRegion={mapRegion} onRegionChangeComplete={setMapViewport} mapType="none">
               <UrlTile urlTemplate="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg" maximumZ={15} />
               {boundary.length >= 3 ? <Polygon coordinates={boundary} strokeColor={palette.neon} fillColor={palette.neon + '24'} strokeWidth={2} /> : null}
-              {alerts.map((alert, index) => {
-                const latitude = Number(alert.latitude), longitude = Number(alert.longitude);
-                if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
-                return <Marker key={`${index}-${alert.umd_glad_landsat_alerts__date || 'alert'}`} coordinate={{ latitude, longitude }} pinColor="#e14c4c"
-                  title={`GLAD ${safe(alert.umd_glad_landsat_alerts__confidence)} confidence`}
-                  description={`${formatDate(alert.umd_glad_landsat_alerts__date)} · ${safe(alert.area__ha)} ha`} />;
-              })}
+              {clusteredAlerts.map((cluster) => cluster.points.length === 1 ? (
+                <Marker key={cluster.key} coordinate={cluster.coordinate} pinColor="#e14c4c"
+                  title={'GLAD ' + String(cluster.points[0].umd_glad_landsat_alerts__confidence || 'unknown') + ' confidence'}
+                  description={formatDate(cluster.points[0].umd_glad_landsat_alerts__date)} />
+              ) : (
+                <Marker key={cluster.key} coordinate={cluster.coordinate} anchor={{ x: 0.5, y: 0.5 }}>
+                  <View style={styles.clusterMarker}><Text style={styles.clusterText}>{cluster.points.length}</Text></View>
+                </Marker>
+              ))}
             </MapView>
             <View style={styles.mapLegend}><View style={styles.legendDot} /><Text style={styles.legendText}>GLAD disturbance alert</Text><View style={styles.boundaryDot} /><Text style={styles.legendText}>Farm boundary</Text></View>
           </View> : <View style={styles.card}><Text style={styles.body}>No mapped farm boundary or alert coordinates are available in this assessment response.</Text></View>}
 
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>EVIDENCE-BASED FARM SCREENING</Text>
+            <Text style={styles.metricValue}>{riskAssessment.level}</Text>
+            <Text style={styles.body}>{riskAssessment.reason}</Text>
+            <Text style={styles.muted}>High: {riskAssessment.high} · Nominal: {riskAssessment.nominal} · Low: {riskAssessment.low} · Returned: {riskAssessment.returned}</Text>
+            <Text style={styles.muted}>Uses GLAD confidence counts and evidence completeness only. No NDVI threshold or probability score is applied.</Text>
+          </View>
           <View style={styles.metricGrid}>
             <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.returned_alert_count ?? glad.alert_count_returned, '0')}</Text><Text style={styles.metricLabel}>ALERTS RETURNED</Text></View>
             <View style={styles.metric}><Text style={styles.metricValue}>{safe(glad.returned_alert_area_ha ?? glad.alert_area_ha_returned)}</Text><Text style={styles.metricLabel}>RETURNED AREA (HA)</Text></View>
