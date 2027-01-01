@@ -240,7 +240,7 @@ export default function UnifiedAssistantScreen() {
             <Pressable style={styles.drawerItem} onPress={() => { setDrawer(false); }}><Text style={styles.drawerItemIcon}>⌕</Text><Text style={styles.drawerItemText}>Search chats</Text></Pressable>
             <Pressable style={styles.drawerItem} onPress={() => openSpecialist('/knowledge')}><Text style={styles.drawerItemIcon}>▤</Text><Text style={styles.drawerItemText}>Library</Text></Pressable>
             <Text style={styles.sectionLabel}>SPECIALIST INTELLIGENCE</Text>
-            {[['Agriculture','/(tabs)/crops'],['Veterinary','/animalid'],['Aquaculture','/aquacultureid'],['Earth & satellite','/earth-intelligence'],['Climate','/early-warning']].map(([label, route]) =>
+            {[['Agriculture','/(tabs)/crops'],['Veterinary','/animalid'],['Aquaculture','/aquacultureid'],['Earth & satellite','/earth-intelligence'],['Climate','/early-warning'],['Voice assistant','/(tabs)/voice']].map(([label, route]) =>
               <Pressable key={label} style={styles.drawerItem} onPress={() => openSpecialist(route)}><Text style={styles.drawerItemIcon}>✧</Text><Text style={styles.drawerItemText}>{label}</Text></Pressable>
             )}
             <Text style={styles.sectionLabel}>RECENT CHATS</Text>
