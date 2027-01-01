@@ -129,6 +129,7 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
           <Text style={{color:value?palette.text:palette.textDim,fontSize:13}}>{String(value|| (divisionLevel===2&&!payload[firstDivisionField?.key||'']?'Select '+(firstDivisionField?.label||'first region')+' first': 'Select '+field.label.toLowerCase()))}  ▾</Text>
         </Pressable>
         {divisionNotice?<Text style={styles.copy}>{divisionNotice}</Text>:null}
+        {divisionNotice?<TextInput editable={editable} value={String(value)} onChangeText={next=>setField(field.key,next)} placeholder={'Enter '+field.label.toLowerCase()} placeholderTextColor={palette.textDim} style={styles.input}/>:null}
         {instruction?<Text style={styles.copy}>{instruction}</Text>:null}
       </View>;
       if (isDob) return <View key={field.key} style={[styles.field,!editable&&{opacity:0.65}]}>
@@ -154,7 +155,7 @@ export default function PhaseOneRegistrationFields({ fields, payload, setField, 
     <Modal visible={!!picker} animationType="slide" onRequestClose={()=>setPicker(null)}>
       <View style={styles.modal}><Text style={styles.modalHeader}>Select {picker?.title}</Text>
         <TextInput value={search} onChangeText={setSearch} placeholder="Search..." placeholderTextColor={palette.textDim} style={styles.input}/>
-        <ScrollView keyboardShouldPersistTaps="handled">{filteredItems.map(item=><Pressable key={item} onPress={()=>{if(picker?.key==='state'&&payload.state!==item)setField('lga','');if(picker)setField(picker.key,item);setPicker(null);}} style={{paddingVertical:15,borderBottomWidth:1,borderBottomColor:palette.border}}><Text style={{color:palette.text,fontSize:14}}>{item}</Text></Pressable>)}</ScrollView>
+        <ScrollView keyboardShouldPersistTaps="handled">{filteredItems.map(item=><Pressable key={item} onPress={()=>{if(picker&&geographicFieldLevel(picker.key)===1){const second=fields.find(f=>geographicFieldLevel(f.key)===2);if(second&&payload[picker.key]!==item)setField(second.key,'');}if(picker)setField(picker.key,item);setPicker(null);}} style={{paddingVertical:15,borderBottomWidth:1,borderBottomColor:palette.border}}><Text style={{color:palette.text,fontSize:14}}>{item}</Text></Pressable>)}</ScrollView>
         <Pressable onPress={()=>setPicker(null)} style={styles.action}><Text style={{color:palette.neon,fontWeight:'900'}}>CANCEL</Text></Pressable>
       </View>
     </Modal>
