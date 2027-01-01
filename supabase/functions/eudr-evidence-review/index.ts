@@ -57,17 +57,18 @@ Deno.serve(async(req:Request)=>{
   if(!reviewer||record.recorded_by===actor)return reply(403,{error:"Only the independently assigned reviewer may decide this evidence"});
   const decision=body.decision,reason=typeof body.reason==="string"?body.reason.trim():"";
   if(!["verified","rejected","superseded"].includes(String(decision))||reason.length<10||reason.length>2000)return reply(400,{error:"A valid decision and a reason of 10–2000 characters are required"});
-  const {data:priorDecision}=await admin.from("eudr_evidence_events").select("id").eq("evidence_id",evidenceId).in("event_type",["verified","rejected","superseded"]).limit(1).maybeSingle();
-  if(priorDecision)return reply(409,{error:"A final review decision already exists; submit a new evidence record for reconsideration"});
-  const details:Record<string,unknown>={assignment_id:assignment.id,decision};
-  if(decision==="superseded"){
-   if(!uuid(body.replacement_evidence_id)||body.replacement_evidence_id===evidenceId)return reply(400,{error:"A different replacement_evidence_id is required"});
-   const {data:replacement}=await admin.from("eudr_evidence_records").select("id,farm_id").eq("id",body.replacement_evidence_id).maybeSingle();
-   if(!replacement||replacement.farm_id!==record.farm_id)return reply(400,{error:"Replacement evidence must belong to the same farm"});
-   details.replacement_evidence_id=replacement.id;
+  const replacementId=decision==="superseded"&&uuid(body.replacement_evidence_id)?body.replacement_evidence_id:null;
+  if(decision==="superseded"&&!replacementId)return reply(400,{error:"A valid replacement_evidence_id is required"});
+  if(decision!=="superseded"&&body.replacement_evidence_id)return reply(400,{error:"Replacement ID is only valid for superseded decisions"});
+  const {data:eventId,error:reviewError}=await admin.rpc("record_eudr_evidence_review_service",{
+   p_evidence_id:evidenceId,p_reviewer_id:actor,p_decision:decision,p_reason:reason,p_replacement_evidence_id:replacementId
+  });
+  if(reviewError){
+   if(reviewError.code==="23505")return reply(409,{error:"Evidence already has a final review decision"});
+   if(reviewError.code==="42501")return reply(403,{error:"Active independent reviewer assignment required"});
+   if(reviewError.code==="P0002")return reply(404,{error:"Evidence record not found"});
+   return reply(400,{error:reviewError.message});
   }
-  const {error:insertError}=await admin.from("eudr_evidence_events").insert({evidence_id:evidenceId,event_type:decision,actor_id:actor,reason,details});
-  if(insertError)return reply(500,{error:"Review decision could not be recorded"});
   return reply(200,{success:true,evidence_id:evidenceId,status:decision,immutable_record:true});
  }
  return reply(400,{error:"Unsupported action"});
