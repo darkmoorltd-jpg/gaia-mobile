@@ -59,3 +59,14 @@ test('GGR-3.1 acquisition keeps statistical locality geometry separate from ADM 
   assert.match(workflow,/node scripts\/build-ggr-national-source-queue.mjs/);
   assert.match(workflow,/data\/geography\/acquisition\/ggr3-1/);
 });
+
+test('Bouvetøya conversion requires GDAL inspection and never auto-promotes legal boundaries', () => {
+  const script=fs.readFileSync('scripts/inspect-bouvetoya-sosi.mjs','utf8');
+  assert.match(script,/ogrinfo/);
+  assert.match(script,/ogr2ogr/);
+  assert.match(script,/EPSG:4326/);
+  assert.match(script,/No automatic ADM promotion/);
+  const workflow=fs.readFileSync('.github/workflows/ggr-ingestion.yml','utf8');
+  assert.match(workflow,/apt-get install -y gdal-bin unzip/);
+  assert.match(workflow,/node scripts\/inspect-bouvetoya-sosi.mjs/);
+});
