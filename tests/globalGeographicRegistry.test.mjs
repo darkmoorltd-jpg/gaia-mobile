@@ -42,3 +42,20 @@ test('GGR migration uses a private schema and version lifecycle', () => {
   assert.match(sql,/published geographic dataset content is immutable/i);
   assert.match(sql,/revoke all on schema gaia_geo from public, anon, authenticated/i);
 });
+
+test('GGR-3.1 acquisition keeps statistical locality geometry separate from ADM units', () => {
+  const acquire=fs.readFileSync('scripts/acquire-ggr3-special-geometries.mjs','utf8');
+  assert.match(acquire,/ASGS2026\/SAL\/MapServer\/0/);
+  assert.match(acquire,/statistical_locality_only/);
+  assert.match(acquire,/Do not import as ADM0\/ADM1\/ADM2/);
+  assert.match(acquire,/GEONORGE_UUID/);
+  assert.match(acquire,/sha256/);
+  const queue=fs.readFileSync('scripts/build-ggr-national-source-queue.mjs','utf8');
+  assert.match(queue,/national mapping agency/);
+  assert.match(queue,/discovery_not_yet_completed/);
+  assert.match(queue,/Do not manufacture units/);
+  const workflow=fs.readFileSync('.github/workflows/ggr-ingestion.yml','utf8');
+  assert.match(workflow,/node scripts\/acquire-ggr3-special-geometries.mjs/);
+  assert.match(workflow,/node scripts\/build-ggr-national-source-queue.mjs/);
+  assert.match(workflow,/data\/geography\/acquisition\/ggr3-1/);
+});
