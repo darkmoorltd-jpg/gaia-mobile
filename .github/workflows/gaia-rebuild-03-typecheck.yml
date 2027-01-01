@@ -1,0 +1,23 @@
+name: GAIA unified assistant typecheck
+on:
+  pull_request:
+    paths:
+      - "src/api/assistant.ts"
+      - "src/screens/UnifiedAssistantScreen.tsx"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/gaia-rebuild-03-typecheck.yml"
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
