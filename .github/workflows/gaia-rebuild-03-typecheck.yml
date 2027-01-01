@@ -4,6 +4,7 @@ on:
     paths:
       - "src/api/assistant.ts"
       - "src/screens/UnifiedAssistantScreen.tsx"
+      - "tests/voiceRoute.test.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/gaia-rebuild-03-typecheck.yml"
@@ -21,3 +22,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: npm run test:voice-route
