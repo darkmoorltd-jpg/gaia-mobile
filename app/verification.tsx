@@ -46,11 +46,15 @@ export default function Verification() {
   const [config,setConfig]=useState<any>(null); const [jurisdictionStatus,setJurisdictionStatus]=useState<any>(null); const [globalBaseline,setGlobalBaseline]=useState<any>(null); const [caseId,setCaseId]=useState<string|null>(null);
   const [payload,setPayload]=useState<Record<string,any>>({}); const [docs,setDocs]=useState<Record<string,string>>({}); const [privateNin,setPrivateNin]=useState(''); const [privateBvn,setPrivateBvn]=useState(''); const [privateNinPresent,setPrivateNinPresent]=useState(false); const [privateBvnPresent,setPrivateBvnPresent]=useState(false);
   const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [claimBusy,setClaimBusy]=useState(false); const [status,setStatus]=useState(''); const [caseStatus,setCaseStatus]=useState(''); const [correctionRequest,setCorrectionRequest]=useState<any>(null); const [phase2Gate,setPhase2Gate]=useState<any>(null); const [lockedPhone,setLockedPhone]=useState(''); const [lockedEmail,setLockedEmail]=useState(String(user?.email||''));
-  const fields:Field[]=config?.configuration?.registration_form?.fields||[];
+  const configuredFields:Field[]=config?.configuration?.registration_form?.fields||[];
+  const globalFields:Field[]=(country.toUpperCase()==='NG'?[]:(globalBaseline?.template?.fields||[])).map((f:Field)=>({...f,locked:['contact_email','contact_phone'].includes(f.key)}));
+  const fields:Field[]=country.toUpperCase()==='NG'?configuredFields:[...globalFields,...configuredFields.filter(f=>!globalFields.some(g=>g.key===f.key))];
   const configuredDocs:DocRequirement[]=config?.configuration?.registration_form?.required_documents||[];
-  const allDocs:DocRequirement[]=[...configuredDocs,...(correctionRequest?.requested_document_types||[]).filter((type:string)=>!configuredDocs.some(d=>d.type===type)).map((type:string)=>({type,label:type,required:false}))];
+  const globalDocs:DocRequirement[]=country.toUpperCase()==='NG'?[]:(globalBaseline?.template?.documents||[]);
+  const baselineDocTypes=new Set(globalDocs.map(d=>d.type));
+  const allDocs:DocRequirement[]=[...globalDocs,...configuredDocs.filter(d=>!baselineDocTypes.has(d.type)),...(correctionRequest?.requested_document_types||[]).filter((type:string)=>!globalDocs.some(d=>d.type===type)&&!configuredDocs.some(d=>d.type===type)).map((type:string)=>({type,label:type,required:false}))];
   const requiredDocs:DocRequirement[]=allDocs.filter((d:DocRequirement)=>d.required!==false);
-  const globalPreviewPayload={...payload,contact_phone:String(user?.phone||''),contact_email:String(user?.email||'')};
+  const globalPreviewPayload={...payload,contact_phone:String(user?.phone||''),contact_email:String(user?.email||''),country_of_residence:residence};
   const loadCountries=useCallback(async()=>{const {data,error}=await supabase.from('countries').select('code,name').order('name');if(error)throw error;setCountries(data||[]);},[]);
   const loadConfig=useCallback(async(code:string)=>{setLoading(true);setConfig(null);setJurisdictionStatus(null);setGlobalBaseline(null);setCaseId(null);setDocs({});setPayload({});setPrivateNin('');setPrivateBvn('');setPrivateNinPresent(false);setPrivateBvnPresent(false);setCaseStatus('');setCorrectionRequest(null);try{const {data,error}=await supabase.rpc('identity_farmer_registration_config',{p_country_code:code});if(error)throw error;const {data:serviceStatus,error:serviceStatusError}=await supabase.rpc('identity_jurisdiction_service_status',{p_country_code:code});if(serviceStatusError)throw serviceStatusError;setJurisdictionStatus(serviceStatus);if(code.toUpperCase()!=='NG'){const {data:baselineData,error:baselineError}=await supabase.rpc('identity_global_phase1_baseline',{p_country_code:code.toUpperCase()});if(baselineError)throw baselineError;setGlobalBaseline(baselineData);}else{setGlobalBaseline(null);}setConfig({...data,...serviceStatus,registration_enabled:serviceStatus?.registration_enabled===true});setStatus('');if(serviceStatus?.registration_enabled===true){const {data:resume,error:resumeError}=await supabase.rpc('identity_farmer_registration_resume',{p_country_code:code});if(resumeError)throw resumeError;if(resume?.found){setCaseId(resume.case_id);setPayload(resume.payload||{});setDocs(resume.documents||{});setCaseStatus(String(resume.status||''));setCorrectionRequest(resume.correction_request||null);setPrivateNinPresent(resume.nin_present===true);setPrivateBvnPresent(resume.bvn_present===true);setStatus('Existing application status: '+resume.status);}}}catch(e:any){setStatus(e.message||'Could not load jurisdiction configuration.');}finally{setLoading(false);}},[]);
   useEffect(()=>{loadCountries().catch((e:any)=>setStatus(e.message));},[loadCountries]);
@@ -63,8 +67,8 @@ export default function Verification() {
     const {data,error}=await supabase.rpc('identity_farmer_registration_create_draft',{p_nationality_country_code:country.toUpperCase(),p_residence_country_code:residence.toUpperCase(),p_idempotency_key:'FARMER-'+user.id+'-'+country.toUpperCase()});
     if(error)throw error;setCaseId(data.case_id);return data.case_id as string;
   };
-  const setField=(key:string,value:any)=>setPayload(p=>({...p,[key]:value}));
-  const normalizedPayload=()=>country.toUpperCase()==='NG'?(()=>{if(!lockedPhone)throw new Error('Verify a Nigerian mobile number on your GAIA account before starting Phase 1.');return {...payload,phone:normalizeNigeriaPhone(lockedPhone),email:lockedEmail||''};})():payload;
+  const setField=(key:string,value:any)=>{if(key==='country_of_residence'){setResidence(String(value||'').toUpperCase().slice(0,2));return;}setPayload(p=>({...p,[key]:value}));};
+  const normalizedPayload=()=>country.toUpperCase()==='NG'?(()=>{if(!lockedPhone)throw new Error('Verify a Nigerian mobile number on your GAIA account before starting Phase 1.');return {...payload,phone:normalizeNigeriaPhone(lockedPhone),email:lockedEmail||''};})():({...payload,contact_phone:String(user?.phone||''),contact_email:String(user?.email||''),country_of_residence:residence});
   const claimAgentAssistedApplication=async()=>{
     setClaimBusy(true);
     try{
@@ -102,7 +106,7 @@ export default function Verification() {
       let file:any;
       if(req.type==='SELFIE_PHOTOGRAPH'){
         const permission=await ImagePicker.requestCameraPermissionsAsync();
-        if(!permission.granted)throw new Error('Camera permission is required to take your optional selfie. You can enable it in device settings.');
+        if(!permission.granted)throw new Error('Camera permission is required to take your required selfie. You can enable it in device settings.');
         const captured=await ImagePicker.launchCameraAsync({mediaTypes:['images'],cameraType:ImagePicker.CameraType.front,allowsEditing:true,aspect:[1,1],quality:0.85});
         if(captured.canceled||!captured.assets?.[0])return;
         const asset=captured.assets[0];
