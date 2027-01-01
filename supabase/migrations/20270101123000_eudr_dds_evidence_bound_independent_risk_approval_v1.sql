@@ -114,3 +114,38 @@ revoke all on function public.reject_eudr_dds_risk_review_mutation() from public
 drop trigger if exists eudr_dds_risk_reviews_immutable on public.eudr_dds_risk_reviews;
 create trigger eudr_dds_risk_reviews_immutable before update or delete on public.eudr_dds_risk_reviews
  for each row execute function public.reject_eudr_dds_risk_review_mutation();
+
+-- Service-only RPC. The Edge Function supplies the authenticated JWT subject;
+-- the insert trigger independently verifies assignment, ownership and fingerprints.
+create or replace function public.eudr_record_dds_risk_review_service(
+ p_dds_id uuid,
+ p_reviewer_id uuid,
+ p_risk_assessment_id uuid,
+ p_decision text,
+ p_risk_conclusion text,
+ p_evidence_refs jsonb,
+ p_reviewer_note text
+) returns uuid
+language plpgsql security definer set search_path=pg_catalog,public as $$
+declare v_dds public.eudr_regulatory_dds%rowtype;
+declare v_archive public.eudr_shipment_dossier_archives%rowtype;
+declare v_review_id uuid;
+begin
+ select * into v_dds from public.eudr_regulatory_dds where id=p_dds_id;
+ if not found then raise exception 'DDS not found'; end if;
+ if not exists(select 1 from public.eudr_dds_reviewer_assignments a where a.dds_id=p_dds_id and a.owner_id=v_dds.owner_id and a.reviewer_id=p_reviewer_id and a.revoked_at is null) then
+   raise exception 'Reviewer has no active DDS assignment';
+ end if;
+ select * into v_archive from public.eudr_shipment_dossier_archives where id=v_dds.source_archive_id and owner_id=v_dds.owner_id;
+ if not found then raise exception 'Archived dossier required'; end if;
+ insert into public.eudr_dds_risk_reviews(
+   dds_id,owner_id,reviewer_id,risk_assessment_id,decision,risk_conclusion,
+   statement_sha256_hex,lineage_sha256_hex,archive_id,archive_sha256_hex,evidence_refs,reviewer_note
+ ) values (
+   v_dds.id,v_dds.owner_id,p_reviewer_id,p_risk_assessment_id,p_decision,p_risk_conclusion,
+   v_dds.snapshot_sha256_hex,v_dds.source_lineage_sha256_hex,v_archive.id,v_archive.sha256_hex,p_evidence_refs,p_reviewer_note
+ ) returning id into v_review_id;
+ return v_review_id;
+end; $$;
+revoke all on function public.eudr_record_dds_risk_review_service(uuid,uuid,uuid,text,text,jsonb,text) from public,anon,authenticated;
+grant execute on function public.eudr_record_dds_risk_review_service(uuid,uuid,uuid,text,text,jsonb,text) to service_role;
