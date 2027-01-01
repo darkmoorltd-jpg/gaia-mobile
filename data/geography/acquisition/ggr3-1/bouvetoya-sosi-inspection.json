@@ -1,6 +1,6 @@
 {
   "schema": "gaia-bouvetoya-sosi-inspection/v1",
-  "inspected_at": "2027-01-01T08:06:18.005Z",
+  "inspected_at": "2027-01-01T08:07:22.711Z",
   "archive": "bouvetoya-b20-kartdata-267b334131ae920c.zip",
   "archive_sha256": "267b334131ae920c90dab732ecb2cb29c554d6fabc3b1f962336c07251441866",
   "gdal_sosi_driver_available": true,
@@ -17,22 +17,22 @@
     {
       "file": "B20_Isbreer.sos",
       "status": "inspected",
-      "info": "INFO: Open of `/tmp/gaia-bouvetoya-NC5vH8/B20_Isbreer.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
+      "info": "INFO: Open of `/tmp/gaia-bouvetoya-uqLmBf/B20_Isbreer.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
     },
     {
       "file": "B20_Koter.sos",
       "status": "inspected",
-      "info": "INFO: Open of `/tmp/gaia-bouvetoya-NC5vH8/B20_Koter.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n"
+      "info": "INFO: Open of `/tmp/gaia-bouvetoya-uqLmBf/B20_Koter.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n"
     },
     {
       "file": "B20_Land.sos",
       "status": "inspected",
-      "info": "INFO: Open of `/tmp/gaia-bouvetoya-NC5vH8/B20_Land.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
+      "info": "INFO: Open of `/tmp/gaia-bouvetoya-uqLmBf/B20_Land.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
     },
     {
       "file": "B20_Vann.sos",
       "status": "inspected",
-      "info": "INFO: Open of `/tmp/gaia-bouvetoya-NC5vH8/B20_Vann.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
+      "info": "INFO: Open of `/tmp/gaia-bouvetoya-uqLmBf/B20_Vann.sos'\n      using driver `SOSI' successful.\n1: lines (Line String)\n2: polygons (Polygon)\n"
     }
   ],
   "conversion_candidates": [
@@ -41,8 +41,12 @@
   "converted_candidates": [
     {
       "file": "bouvetoya-B20_Land.sos.geojson",
-      "status": "conversion_failed",
-      "error": "Warning 1: (Yet) unsupported coordinate system in SOSI-file: 99. Defaulting to EPSG:4326.\nERROR 1: Layer 'bouvetoya_land_polygons' does not already exist in the output dataset, and cannot be created by the output driver.\nERROR 1: Terminating translation prematurely after failed\ntranslation of layer polygons (use -skipfailures to skip errors)\n"
+      "bytes": 153887,
+      "feature_count": 176,
+      "status": "converted_candidate",
+      "source_layer": "polygons",
+      "source_crs": "EPSG:32731 (Geonorge advertised projection)",
+      "target_crs": "EPSG:4326"
     }
   ],
   "policy": "Converted files remain candidate geometry. No automatic ADM promotion. A topographic land/coastline polygon is not a maritime or legal sovereign boundary."

@@ -1,6 +1,6 @@
 {
   "schema": "gaia-ggr3-1-acquisition-report/v1",
-  "retrieved_at": "2027-01-01T08:06:17.341Z",
+  "retrieved_at": "2027-01-01T08:07:22.150Z",
   "results": [
     {
       "key": "abs_asgs_ed4_other_territories_localities",
@@ -12,7 +12,7 @@
       "status": "archive_downloaded",
       "acquisition": {
         "status": "archive_downloaded",
-        "order_reference": "b1702337-fe3c-426b-83dd-d9889a3e9211",
+        "order_reference": "7e8a5601-ecc8-48a2-b3df-52fae3147bca",
         "file": "bouvetoya-b20-kartdata-267b334131ae920c.zip",
         "sha256": "267b334131ae920c90dab732ecb2cb29c554d6fabc3b1f962336c07251441866",
         "bytes": 71562,
@@ -46,7 +46,7 @@
         },
         "format": "SOSI",
         "projection": "32731",
-        "source_download_url": "https://nedlasting.geonorge.no/api/download/order/b1702337-fe3c-426b-83dd-d9889a3e9211/83fa337b-97e8-4f30-adf0-5adf828f0c4c",
+        "source_download_url": "https://nedlasting.geonorge.no/api/download/order/7e8a5601-ecc8-48a2-b3df-52fae3147bca/479ae166-f0ba-48b9-b680-8c4ed59923a0",
         "licence": "CC BY 4.0 as listed in data.norge.no; retain attribution and validate product notice",
         "next_step": "Inspect archive contents and convert SOSI layers to GeoJSON with GDAL; verify layer semantics and CRS before classifying the island land footprint."
       },
