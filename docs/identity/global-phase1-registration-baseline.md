@@ -7,8 +7,8 @@
 ## Required common fields (non-Nigeria only)
 
 - Full legal name.
-- Email address from the authenticated GAIA signup account; required and read-only.
-- Phone number from the authenticated GAIA signup account; required and read-only.
+- Verified email address from the authenticated GAIA signup account; required and read-only.
+- Verified phone number from the authenticated GAIA signup account; required and read-only.
 - Country of residence, inherited from the selected jurisdiction.
 - Residential address.
 - Privacy-notice acknowledgement.
@@ -20,7 +20,7 @@ At least one authenticated signup contact must exist. The applicant cannot repla
 - Applicant selfie captured using the front camera.
 - At least one government-issued identity document, uploaded as a private evidence file and reviewed by an authorised Admin.
 
-The generic government-document category is a product-level evidence class. Each jurisdiction must configure the accepted document types, validation rules, retention, access controls, and reviewer guidance before activation. This baseline does not request a national identity number, tax number, or passport number as a separate text field. The selfie requirement does not authorise face recognition, face matching, biometric-template creation, or automated identity decisions.
+The generic government-document category is a product-level evidence class. The app allows uploads only for an activated jurisdiction, and the database independently enforces the required common fields, verified account contacts, selfie, and government document at submission. Each jurisdiction must configure the accepted document types, validation rules, retention, access controls, and reviewer guidance before activation. This baseline does not request a national identity number, tax number, or passport number as a separate text field. The selfie requirement does not authorise face recognition, face matching, biometric-template creation, or automated identity decisions.
 
 ## Nigeria parity boundary
 
