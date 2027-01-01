@@ -36,7 +36,8 @@ test('Voice Agronomist route and every direct local import resolve', () => {
 
 test('Unified assistant navigation preserves access to the voice specialist route', () => {
   assert.match(assistant, /Voice assistant/);
-  assert.match(assistant, /openSpecialist\(['"]\/\(tabs\)\/voice['"]\)/);
+  assert.match(assistant, /\['Voice assistant', '\/\(tabs\)\/voice'\]/);
+  assert.match(assistant, /openSpecialist\(route as any\)/);
   assert.match(tabs, /<Tabs\.Screen[\s\S]*?name="voice"/);
   assert.match(rootLayout, /<Stack\.Screen name="\(tabs\)"/);
 });
