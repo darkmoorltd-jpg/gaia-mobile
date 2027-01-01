@@ -5,7 +5,7 @@ import NotificationSetup from '../../src/components/NotificationSetup';
 import FloatingBell from '../../src/components/FloatingBell';
 
 export default function TabsLayout() {
-  const { palette } = useTheme();
+  const palette = useTheme((s) => s.palette);
   return (
     <View style={{ flex: 1, backgroundColor: palette.obsidian }}>
       <Tabs screenOptions={{ headerShown: false, tabBarStyle: { display: 'none' }, sceneStyle: { backgroundColor: palette.obsidian } }}>
