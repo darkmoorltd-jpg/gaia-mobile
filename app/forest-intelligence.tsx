@@ -297,6 +297,23 @@ export default function ForestIntelligenceScreen() {
           {job.status !== 'completed' ? <Pressable onPress={refreshJob}><Text style={styles.link}>REFRESH STATUS</Text></Pressable> : null}
         </View> : null}
 
+        <View style={styles.card}>
+          <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
+          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No earlier completed assessments found for this farm. History accumulates as assessments are completed.</Text> : history.map((item: any) => {
+            const itemEvidence = (item.evidence || []).find((entry: any) => entry.evidence_type === 'glad_disturbance_query');
+            const meta = itemEvidence?.metadata || {};
+            const itemAlerts = Array.isArray(meta.alerts) ? meta.alerts : [];
+            const counts = meta.confidence_counts || {};
+            return <View key={item.job?.id} style={styles.historyRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.alertTitle}>{formatDate(item.job?.completed_at || item.job?.created_at)}</Text>
+                <Text style={styles.muted}>{itemAlerts.length} alerts · high {safe(counts.high, '0')} · nominal {safe(counts.nominal, '0')} · low {safe(counts.low, '0')}</Text>
+                <Text style={styles.muted}>Dataset {safe(meta.dataset_version)} · {safe(item.result?.quality_status)}</Text>
+              </View>
+            </View>;
+          })}
+        </View>
+
         {['succeeded', 'completed'].includes(detail?.job?.status) ? <>
           <Text style={styles.sectionTitle}>FARM DISTURBANCE MAP</Text>
           <View style={styles.filterRow}>
@@ -356,20 +373,7 @@ export default function ForestIntelligenceScreen() {
           </View>)}
           {filteredAlerts.length > 100 ? <Text style={styles.muted}>Showing first 100 of {filteredAlerts.length} filtered alert records.</Text> : null}
 
-          <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
-          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No earlier completed assessments found for this farm. History accumulates as assessments are completed.</Text> : history.map((item: any) => {
-            const itemEvidence = (item.evidence || []).find((entry: any) => entry.evidence_type === 'glad_disturbance_query');
-            const meta = itemEvidence?.metadata || {};
-            const itemAlerts = Array.isArray(meta.alerts) ? meta.alerts : [];
-            const counts = meta.confidence_counts || {};
-            return <View key={item.job?.id} style={styles.historyRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.alertTitle}>{formatDate(item.job?.completed_at || item.job?.created_at)}</Text>
-                <Text style={styles.muted}>{itemAlerts.length} alerts · high {safe(counts.high, '0')} · nominal {safe(counts.nominal, '0')} · low {safe(counts.low, '0')}</Text>
-                <Text style={styles.muted}>Dataset {safe(meta.dataset_version)} · {safe(item.result?.quality_status)}</Text>
-              </View>
-            </View>;
-          })}
+
 
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>EVIDENCE PROVENANCE</Text>
