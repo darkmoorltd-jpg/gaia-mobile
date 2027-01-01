@@ -1,5 +1,5 @@
 import { handler } from "../eudr-supply-chain/index.ts";
-import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } from "../_shared/eudr-integrity.ts";
+import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } from "../eudr-supply-chain/integrity.ts";
 
 const BASE = "https://test-project.supabase.co";
 const USER = "11111111-2222-3333-4444-555555555555";
