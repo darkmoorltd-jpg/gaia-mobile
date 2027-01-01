@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useState} from "react";
-import {ActivityIndicator,Alert,Pressable,ScrollView,Share,StyleSheet,Text,View} from "react-native";
+import {ActivityIndicator,Alert,Pressable,ScrollView,StyleSheet,Text,View} from "react-native";
 import {useLocalSearchParams,useRouter} from "expo-router";
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
