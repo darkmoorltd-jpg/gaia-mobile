@@ -1,0 +1,1 @@
+create unique index if not exists eudr_supplier_country_registration_unique on public.eudr_suppliers(registration_country,registration_number) where registration_number is not null and btrim(registration_number)<>'';
