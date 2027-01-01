@@ -114,7 +114,7 @@ export async function streamAssistantMessage(
 
   if (!reader) {
     const raw = await response.text();
-    for (const frame of raw.replace(/\\r\\n/g, '\\n').split('\\n\\n')) {
+    for (const frame of raw.replace(/\r\n/g, '\n').split('\n\n')) {
       if (frame.trim()) consume(frame);
     }
     if (!result) throw new Error('GAIA stream ended before a completion event.');
