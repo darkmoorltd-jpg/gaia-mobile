@@ -4,23 +4,50 @@ on:
   push:
     branches: [main]
     paths:
-      - "supabase/functions/eudr-supply-chain/**"
-      - "supabase/functions/_shared/eudr-integrity.ts"
-      - "supabase/functions/tests/eudr-supply-chain/**"
-      - "supabase/migrations/*eudr_archive_path_regex_integrity_v1.sql"
+      - "supabase/**"
+      - "supabase/config.toml"
       - ".github/workflows/eudr-shipment-validation.yml"
   pull_request:
     paths:
-      - "supabase/functions/eudr-supply-chain/**"
-      - "supabase/functions/_shared/eudr-integrity.ts"
-      - "supabase/functions/tests/eudr-supply-chain/**"
-      - "supabase/migrations/*eudr_archive_path_regex_integrity_v1.sql"
+      - "supabase/**"
       - ".github/workflows/eudr-shipment-validation.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  isolated-database-integration:
+    name: Ephemeral Supabase database migration and security preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start disposable local Supabase stack
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+      - name: Replay the complete migration history into the disposable database
+        run: supabase db reset --local
+      - name: Run EUDR shipment and dossier database security preflight
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            -v ON_ERROR_STOP=1 \
+            -f supabase/tests/eudr-shipment-1-12-3-preflight.sql
+      - name: Run EUDR database contract checks
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            -v ON_ERROR_STOP=1 \
+            -f supabase/tests/eudr-shipment-1-12-4-database-contract.sql
+      - name: Stop disposable database stack
+        if: always()
+        run: supabase stop --no-backup
+
   shipment-edge-tests:
     runs-on: ubuntu-latest
     steps:
