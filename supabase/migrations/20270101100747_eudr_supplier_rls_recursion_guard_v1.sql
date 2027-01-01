@@ -1,0 +1,2 @@
+drop policy if exists eudr_suppliers_read_scope on public.eudr_suppliers;
+create policy eudr_suppliers_owner_read on public.eudr_suppliers for select to authenticated using(owner_id=(select auth.uid()));
