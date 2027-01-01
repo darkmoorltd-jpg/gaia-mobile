@@ -127,6 +127,17 @@ export default function ForestIntelligenceScreen() {
 
   useEffect(() => { loadFarms(); }, [loadFarms]);
 
+  useEffect(() => {
+    if (!selectedFarmId) { setHistory([]); return; }
+    let active = true;
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token && active) await loadHistory(token, selectedFarmId);
+    })();
+    return () => { active = false; };
+  }, [selectedFarmId, loadHistory]);
+
   const loadJob = useCallback(async (jobId: string, token: string) => {
     const response = await apiRequest(`/jobs/${encodeURIComponent(jobId)}`, token);
     setDetail(response);
