@@ -88,12 +88,13 @@ export default function ForestIntelligenceScreen() {
     const truncated = Boolean(glad.truncated_at_limit ?? result.glad_disturbance?.truncated_at_limit);
     const hasSource = Boolean(gladEvidence && (glad.dataset || result.glad_disturbance?.dataset));
     const counts = glad.confidence_counts || result.glad_disturbance?.confidence_counts || {};
-    const high = Number(counts.high || 0), nominal = Number(counts.nominal || 0), low = Number(counts.low || 0);
+    const high = Number(counts.high || 0), nominal = Number(counts.nominal || 0), low = Number(counts.low || 0), unknown = Number(counts.unknown || 0);
     const returned = Number(glad.returned_alert_count ?? glad.alert_count_returned ?? result.glad_disturbance?.alert_count_returned ?? 0);
-    if (!hasSource || quality !== 'valid' || truncated) return { level: 'INSUFFICIENT EVIDENCE', reason: truncated ? 'The source query reached its record cap; inventory incomplete.' : 'Source evidence is missing or quality is not valid. Do not infer low risk.', high, nominal, low, returned };
-    if (high > 0) return { level: 'ELEVATED SCREENING PRIORITY', reason: 'High-confidence GLAD disturbance alerts returned. This is not verified deforestation.', high, nominal, low, returned };
-    if (nominal > 0 || low > 0 || returned > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, returned };
-    return { level: 'NO ALERTS RETURNED', reason: 'No GLAD disturbance alerts returned. This does not prove disturbance or forest loss is absent.', high, nominal, low, returned };
+    if (!hasSource || quality !== 'valid' || truncated) return { level: 'INSUFFICIENT EVIDENCE', reason: truncated ? 'The source query reached its record cap; inventory incomplete.' : 'Source evidence is missing or quality is not valid. Do not infer low risk.', high, nominal, low, unknown, returned };
+    if (high > 0) return { level: 'ELEVATED SCREENING PRIORITY', reason: 'High-confidence GLAD disturbance alerts returned. This is not verified deforestation.', high, nominal, low, unknown, returned };
+    if (nominal > 0 || low > 0 || returned > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, unknown, returned };
+    if (unknown > 0 || returned > 0) return { level: 'INSUFFICIENT CLASSIFICATION', reason: 'Returned records do not have a usable confidence classification. Manual review is required.', high, nominal, low, unknown, returned };
+    return { level: 'NO ALERTS RETURNED', reason: 'No GLAD disturbance alerts returned. This does not prove disturbance or forest loss is absent.', high, nominal, low, unknown, returned };
   }, [detail, glad, gladEvidence, result]);
   const loadHistory = useCallback(async (token: string, farmId: string) => {
     setHistoryLoading(true);
@@ -294,7 +295,7 @@ export default function ForestIntelligenceScreen() {
         {job ? <View style={styles.card}>
           <Text style={styles.sectionTitle}>ASSESSMENT JOB</Text>
           <Text style={styles.body}>Status: {safe(job.status)} · ID: {job.id}</Text>
-          {job.status !== 'completed' ? <Pressable onPress={refreshJob}><Text style={styles.link}>REFRESH STATUS</Text></Pressable> : null}
+          {!['completed', 'succeeded'].includes(job.status) ? <Pressable onPress={refreshJob}><Text style={styles.link}>REFRESH STATUS</Text></Pressable> : null}
         </View> : null}
 
         <View style={styles.card}>
@@ -344,7 +345,7 @@ export default function ForestIntelligenceScreen() {
             <Text style={styles.sectionTitle}>EVIDENCE-BASED FARM SCREENING</Text>
             <Text style={styles.metricValue}>{riskAssessment.level}</Text>
             <Text style={styles.body}>{riskAssessment.reason}</Text>
-            <Text style={styles.muted}>High: {riskAssessment.high} · Nominal: {riskAssessment.nominal} · Low: {riskAssessment.low} · Returned: {riskAssessment.returned}</Text>
+            <Text style={styles.muted}>High: {riskAssessment.high} · Nominal: {riskAssessment.nominal} · Low: {riskAssessment.low} · Unknown: {riskAssessment.unknown} · Returned: {riskAssessment.returned}</Text>
             <Text style={styles.muted}>Uses GLAD confidence counts and evidence completeness only. No NDVI threshold or probability score is applied.</Text>
           </View>
           <View style={styles.metricGrid}>
