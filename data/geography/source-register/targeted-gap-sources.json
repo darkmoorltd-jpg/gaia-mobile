@@ -1,0 +1,112 @@
+{
+  "schema": "gaia-ggr-targeted-source-register/v1",
+  "prepared_at": "2027-01-01",
+  "policy": "Candidate-source register only. No geometry is ingested or promoted by this file. Confirm dataset-level licence, terms, currency, spatial scope and attribution before commercial use.",
+  "jurisdictions": [
+    {
+      "country_code": "BV",
+      "iso_alpha3": "BVT",
+      "name": "Bouvet Island",
+      "resolution": "special_case_no_subnational_administration_identified",
+      "administrative_model": "Norwegian dependency; no permanent population; no conventional subnational administrative hierarchy identified in reviewed sources.",
+      "required_geometry": "One territory/island extent for map selection only; coastline/topographic footprint must not be misrepresented as a legally surveyed maritime or sovereign boundary.",
+      "expected_admin_levels": [],
+      "candidate_sources": [
+        {
+          "name": "Norwegian Polar Institute — Bouvetøya map data",
+          "url": "https://data.npolar.no/geodata",
+          "authority": "Norwegian Polar Institute",
+          "data_type": "official polar topographic basemap; inspect Bouvetøya products for land/coastline geometry",
+          "license_status": "terms_review_required",
+          "commercial_use": "not_assumed",
+          "notes": "Official map-data catalogue lists Bouvetøya. A topographic coastline is not automatically a legal territorial boundary."
+        }
+      ],
+      "next_action": "Inspect Bouvetøya product metadata and terms; obtain written clarification if the dataset terms do not clearly permit GAIA's commercial use. Store only a territory footprint and explicitly record no subnational units."
+    },
+    {
+      "country_code": "CX",
+      "iso_alpha3": "CXR",
+      "name": "Christmas Island",
+      "resolution": "territory_boundary_candidate_identified_subnational_admin_not_expected",
+      "administrative_model": "Australian external territory administered by the Commonwealth; Shire of Christmas Island is the local government district and its district boundary is described by the Shire as the island shoreline.",
+      "required_geometry": "Territory/shoreline polygon; one Shire district if a distinct administrative feature is required.",
+      "expected_admin_levels": [
+        0,
+        1
+      ],
+      "candidate_sources": [
+        {
+          "name": "Australian Bureau of Statistics — ASGS Edition 4 digital boundary files",
+          "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files",
+          "authority": "Australian Bureau of Statistics",
+          "data_type": "official statistical digital boundaries; CC BY 4.0 stated for ASGS digital boundary content unless otherwise noted",
+          "license_status": "candidate_cc_by_4_0_verify_dataset_notice",
+          "commercial_use": "candidate_permitted_with_attribution_subject_to_dataset_notice",
+          "notes": "ABS describes Christmas Island as an Other Territory at State/Territory level and one Suburb and Locality. Statistical geography is not necessarily the legal administrative hierarchy."
+        },
+        {
+          "name": "Shire of Christmas Island — Council",
+          "url": "https://www.shire.gov.cx/council",
+          "authority": "Shire of Christmas Island",
+          "data_type": "official district-boundary description",
+          "license_status": "terms_review_required",
+          "commercial_use": "not_assumed",
+          "notes": "Shire states its district boundary is the shoreline of Christmas Island; page is evidence of administrative model, not a downloadable licensed polygon."
+        },
+        {
+          "name": "Geoscience Australia — Christmas Island topographic data catalogue",
+          "url": "https://www.ga.gov.au/static/christmas/metadata/auslig.html",
+          "authority": "Geoscience Australia / historical AUSLIG metadata",
+          "data_type": "historical topographic and cultural layers",
+          "license_status": "historical_licence_arrangement_unverified",
+          "commercial_use": "not_assumed",
+          "notes": "Metadata describes island-wide 1:25,000 topographic coverage; vintage and licence arrangement require review."
+        }
+      ],
+      "next_action": "Obtain the current ABS ASGS Edition 4 locality boundary and confirm whether it provides a distinct Christmas Island polygon. Request the current Shire boundary dataset or written reuse permission. Do not treat the single locality as a second administrative tier."
+    },
+    {
+      "country_code": "CC",
+      "iso_alpha3": "CCK",
+      "name": "Cocos (Keeling) Islands",
+      "resolution": "territory_boundary_candidate_identified_subnational_admin_not_expected",
+      "administrative_model": "Australian external territory administered by the Commonwealth; one Shire municipality covers the territory. Home Island and West Island are named inhabited localities, not proven separate administrative units.",
+      "required_geometry": "Territory/atoll footprint; one Shire district; optionally locality geometries for Home Island and West Island in a separate non-administrative locality layer.",
+      "expected_admin_levels": [
+        0,
+        1
+      ],
+      "candidate_sources": [
+        {
+          "name": "Australian Bureau of Statistics — ASGS Edition 4 digital boundary files",
+          "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files",
+          "authority": "Australian Bureau of Statistics",
+          "data_type": "official statistical digital boundaries; CC BY 4.0 stated for ASGS digital boundary content unless otherwise noted",
+          "license_status": "candidate_cc_by_4_0_verify_dataset_notice",
+          "commercial_use": "candidate_permitted_with_attribution_subject_to_dataset_notice",
+          "notes": "ABS states Cocos is represented by two Suburbs and Localities, Home Island and West Island; these are statistical/locality objects, not automatically ADM2."
+        },
+        {
+          "name": "Shire of Cocos (Keeling) Islands — Profile",
+          "url": "https://www.shire.cc/en/your-council/about-us/40-profile.html",
+          "authority": "Shire of Cocos (Keeling) Islands",
+          "data_type": "official municipal extent and inhabited-island description",
+          "license_status": "terms_review_required",
+          "commercial_use": "not_assumed",
+          "notes": "Shire states the municipality encompasses the entire territory and identifies Home Island and West Island as inhabited islands."
+        },
+        {
+          "name": "Australian Bureau of Statistics — ASGS Edition 4 digital boundary files",
+          "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files",
+          "authority": "Australian Bureau of Statistics",
+          "data_type": "Suburbs and Localities statistical boundary layer",
+          "license_status": "candidate_cc_by_4_0_verify_dataset_notice",
+          "commercial_use": "candidate_permitted_with_attribution_subject_to_dataset_notice",
+          "notes": "Use Home Island and West Island as locality features only unless authoritative evidence establishes administrative status."
+        }
+      ],
+      "next_action": "Obtain current ABS locality geometries and verify whether a separate territory polygon is available. Request Shire boundary data or written reuse permission. Keep Home Island and West Island in the locality layer, not the administrative hierarchy, unless proven otherwise."
+    }
+  ]
+}
