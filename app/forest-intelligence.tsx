@@ -61,6 +61,7 @@ export default function ForestIntelligenceScreen() {
   const [history, setHistory] = useState<any[]>([]);
   const [timelineAlerts, setTimelineAlerts] = useState<any[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
 
   const selectedFarm = farms.find((farm) => String(farm.id) === String(selectedFarmId));
   const boundary = useMemo(() => {
@@ -99,13 +100,15 @@ export default function ForestIntelligenceScreen() {
   }, [detail, glad, gladEvidence, result]);
   const loadHistory = useCallback(async (token: string, farmId: string) => {
     setHistoryLoading(true);
+    setHistoryError('');
     try {
       const response = await apiRequest('/farms/' + encodeURIComponent(farmId) + '/forest-timeline?limit=30', token);
       setHistory(Array.isArray(response.snapshots) ? response.snapshots : []);
       setTimelineAlerts(Array.isArray(response.alerts) ? response.alerts : []);
-    } catch {
+    } catch (e: any) {
       setHistory([]);
       setTimelineAlerts([]);
+      setHistoryError(e?.message || 'Timeline service is unavailable.');
     } finally {
       setHistoryLoading(false);
     }
@@ -131,7 +134,7 @@ export default function ForestIntelligenceScreen() {
   useEffect(() => { loadFarms(); }, [loadFarms]);
 
   useEffect(() => {
-    if (!selectedFarmId) { setHistory([]); setTimelineAlerts([]); return; }
+    if (!selectedFarmId) { setHistory([]); setTimelineAlerts([]); setHistoryError(''); return; }
     let active = true;
     (async () => {
       const { data } = await supabase.auth.getSession();
@@ -303,7 +306,7 @@ export default function ForestIntelligenceScreen() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
           <Text style={styles.muted}>Transitions compare overlapping query windows for the same saved boundary and GLAD dataset version. “No longer reported” means absent from a later complete source query; it does not prove recovery or clearance.</Text>
-          {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No durable forest observations exist for this farm yet. The timeline begins after a worker completes and records an assessment.</Text> : history.map((snapshot: any) => {
+          {historyLoading ? <ActivityIndicator color={palette.neon} /> : historyError ? <Text style={styles.warning}>{historyError}</Text> : history.length === 0 ? <Text style={styles.muted}>No durable forest observations exist for this farm yet. The timeline begins after a worker completes and records an assessment.</Text> : history.map((snapshot: any) => {
             const observed = timelineAlerts.filter((item: any) => String(item.snapshot_id) === String(snapshot.id));
             const countStatus = (status: string) => observed.filter((item: any) => item.observation_status === status).length;
             return <View key={snapshot.id} style={styles.historyRow}>
