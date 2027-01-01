@@ -84,6 +84,14 @@ try{
   let parsed;try{parsed=JSON.parse(body);}catch{parsed={raw_text:body};}
   const filename='geonorge-b20-bouvetoya-capabilities.json';
   await fs.writeFile(path.join(OUT,filename),JSON.stringify(parsed,null,2)+'\n');
+  const codelists={};
+  for(const link of (parsed._links||[]).filter(x=>/projection|format|area/.test(x.rel||''))){
+    const key=(link.rel||'').split('/').pop();
+    try{const listBytes=await get(link.href);codelists[key]=JSON.parse(listBytes.toString('utf8'));}
+    catch(error){codelists[key]={error:String(error?.message||error)};}
+  }
+  const codelistFile='geonorge-b20-bouvetoya-codelists.json';
+  await fs.writeFile(path.join(OUT,codelistFile),JSON.stringify(codelists,null,2)+'\n');
   results.push({
     key:'geonorge_b20_bouvetoya',status:'capabilities_retrieved',
     url:GEONORGE_CAPS,file:filename,sha256:sha256(bytes),bytes:bytes.length,codelists_file:codelistFile,codelists,
