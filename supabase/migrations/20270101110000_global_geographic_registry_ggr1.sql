@@ -97,18 +97,22 @@ language plpgsql
 set search_path = ''
 as $$
 declare
-  current_status text;
+  old_status text;
+  new_status text;
 begin
-  select d.status into current_status
-  from gaia_geo.datasets d
-  where d.id = coalesce(new.dataset_id, old.dataset_id);
+  if tg_op <> 'INSERT' then
+    select d.status into old_status
+    from gaia_geo.datasets d where d.id = old.dataset_id;
+  end if;
+  if tg_op <> 'DELETE' then
+    select d.status into new_status
+    from gaia_geo.datasets d where d.id = new.dataset_id;
+  end if;
 
-  if current_status in ('published','superseded') then
+  if old_status in ('published','superseded') or new_status in ('published','superseded') then
     raise exception 'Published geographic dataset content is immutable; create a new version';
   end if;
-  if tg_op = 'DELETE' then
-    return old;
-  end if;
+  if tg_op = 'DELETE' then return old; end if;
   return new;
 end;
 $$;
@@ -130,3 +134,52 @@ for each row execute function gaia_geo.prevent_mutating_published_dataset();
 
 comment on schema gaia_geo is
   'Private, versioned geographic registry. Registration must only consume published datasets through a controlled backend interface.';
+
+
+-- Enforce that an administrative unit's parent and source belong to the
+-- same dataset/jurisdiction and that hierarchy levels strictly increase.
+create or replace function gaia_geo.validate_admin_unit_relationships()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  parent_dataset uuid;
+  parent_jurisdiction uuid;
+  parent_level integer;
+  source_dataset uuid;
+  jurisdiction_dataset uuid;
+begin
+  select j.dataset_id into jurisdiction_dataset
+  from gaia_geo.jurisdictions j where j.id = new.jurisdiction_id;
+  if jurisdiction_dataset is distinct from new.dataset_id then
+    raise exception 'Administrative unit and jurisdiction must belong to the same dataset';
+  end if;
+
+  if new.parent_id is not null then
+    select a.dataset_id, a.jurisdiction_id, a.level
+      into parent_dataset, parent_jurisdiction, parent_level
+    from gaia_geo.admin_units a where a.id = new.parent_id;
+    if parent_dataset is distinct from new.dataset_id
+       or parent_jurisdiction is distinct from new.jurisdiction_id
+       or parent_level is null
+       or parent_level >= new.level then
+      raise exception 'Administrative parent must belong to the same jurisdiction/dataset and have a lower level';
+    end if;
+  end if;
+
+  if new.source_id is not null then
+    select s.dataset_id into source_dataset
+    from gaia_geo.sources s where s.id = new.source_id;
+    if source_dataset is distinct from new.dataset_id then
+      raise exception 'Administrative unit source must belong to the same dataset';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists admin_units_relationships_valid on gaia_geo.admin_units;
+create trigger admin_units_relationships_valid
+before insert or update on gaia_geo.admin_units
+for each row execute function gaia_geo.validate_admin_unit_relationships();
