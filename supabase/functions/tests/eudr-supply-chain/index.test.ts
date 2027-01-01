@@ -3,6 +3,10 @@ import { canonicalJson, isValidArchiveObjectPath, sha256Hex, validatePdfBytes } 
 
 const BASE = "https://test-project.supabase.co";
 const USER = "11111111-2222-3333-4444-555555555555";
+const FARMER = "10000000-0000-4000-8000-000000000001";
+const AGGREGATOR = "10000000-0000-4000-8000-000000000002";
+const PROCESSOR = "10000000-0000-4000-8000-000000000003";
+const EXPORTER = "10000000-0000-4000-8000-000000000004";
 const SHIPMENT = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
 const ARCHIVE = "bbbbbbbb-cccc-dddd-eeee-ffffffffffff";
 const OBJECT = USER + "/" + SHIPMENT + "/01234567-89ab-cdef-0123-456789abcdef.pdf";
@@ -29,6 +33,7 @@ function setEnv() {
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-service-role-key");
 }
 type MockOptions = {
+  userId?: string;
   lineage?: unknown;
   lineageError?: string;
   pdf?: Uint8Array;
@@ -47,7 +52,7 @@ function installFetch(options: MockOptions = {}) {
     const body = typeof rawBody === "string" ? rawBody : rawBody ? new TextDecoder().decode(rawBody as ArrayBuffer) : "";
     calls.push({ method, path: url.pathname, body, query: url.search });
     if (url.pathname === "/auth/v1/user") {
-      return Response.json({ id: USER, aud: "authenticated", role: "authenticated", email: "eudr-test@example.invalid", app_metadata: {}, user_metadata: {} });
+      return Response.json({ id: options.userId ?? USER, aud: "authenticated", role: "authenticated", email: "eudr-test@example.invalid", app_metadata: {}, user_metadata: {} });
     }
     if (url.pathname.endsWith("/rpc/eudr_get_shipment_lineage_service")) {
       if (options.lineageError) return Response.json({ message: options.lineageError, code: "P0001" }, { status: 400 });
@@ -57,6 +62,9 @@ function installFetch(options: MockOptions = {}) {
       if (options.registerError) return Response.json({ message: options.registerError, code: "P0001" }, { status: 400 });
       return Response.json(ARCHIVE);
     }
+    if (url.pathname.endsWith("/rpc/eudr_record_custody_event_service")) return Response.json("custody-event-id");
+    if (url.pathname.endsWith("/rpc/eudr_record_batch_transformation_service")) return Response.json("transformation-id");
+    if (url.pathname.endsWith("/rpc/eudr_create_shipment_service")) return Response.json(SHIPMENT);
     if (url.pathname.endsWith("/rpc/eudr_record_shipment_dossier_archive_access_service")) {
       return new Response(null, { status: 204 });
     }
@@ -87,6 +95,27 @@ async function invoke(action: string, payload: Record<string, unknown> = {}) {
   const response = await handler(req);
   return { response, data: await response.json() as Record<string, unknown> };
 }
+
+
+Deno.test("four-party workflow binds every write to the authenticated party, never caller-supplied actor IDs", async () => {
+  const scenarios = [
+    { userId: FARMER, action: "record_event", rpc: "eudr_record_custody_event_service", actorField: "p_recorded_by", payload: { batch_id: "batch-1", supplier_id: "farmer-supplier", event_type: "origin_created", source_type: "supplier_submitted", occurred_at: "2027-01-01T00:00:00Z", p_recorded_by: EXPORTER } },
+    { userId: AGGREGATOR, action: "record_event", rpc: "eudr_record_custody_event_service", actorField: "p_recorded_by", payload: { batch_id: "batch-1", supplier_id: "aggregator-supplier", event_type: "received", source_type: "operator_recorded", occurred_at: "2027-01-01T01:00:00Z", p_recorded_by: FARMER } },
+    { userId: PROCESSOR, action: "record_transformation", rpc: "eudr_record_batch_transformation_service", actorField: "p_operator_id", payload: { transformation_type: "processing", occurred_at: "2027-01-01T02:00:00Z", lines: [{ batch_id: "batch-1", direction: "input", quantity_kg: 100 }, { batch_id: "batch-2", direction: "output", quantity_kg: 95 }], p_operator_id: FARMER } },
+    { userId: EXPORTER, action: "create_shipment", rpc: "eudr_create_shipment_service", actorField: "p_actor_id", payload: { shipment_ref: "GAIA-TEST-001", exporter_supplier_id: "exporter-supplier", commodity: "cocoa", destination_country: "DE", lines: [{ batch_id: "batch-2", quantity_kg: 90 }], p_actor_id: FARMER } },
+  ];
+  for (const scenario of scenarios) {
+    setEnv();
+    const mock = installFetch({ userId: scenario.userId });
+    try {
+      const { response } = await invoke(scenario.action, scenario.payload);
+      equal(response.status, 201, scenario.action + " status for " + scenario.userId);
+      const call = mock.calls.find((entry) => entry.path.endsWith("/rpc/" + scenario.rpc));
+      assert(call, scenario.action + " RPC missing");
+      equal(JSON.parse(call.body)[scenario.actorField], scenario.userId, scenario.action + " authenticated actor binding");
+    } finally { mock.restore(); }
+  }
+});
 
 Deno.test("canonical JSON and SHA-256 are deterministic across key order", async () => {
   equal(canonicalJson({ z: 1, a: { y: 2, b: 3 } }), canonicalJson({ a: { b: 3, y: 2 }, z: 1 }), "canonical JSON");
