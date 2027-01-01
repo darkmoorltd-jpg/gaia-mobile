@@ -1,0 +1,57 @@
+name: EUDR regulatory DDS validation
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/eudr-regulatory-dds/**"
+      - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
+      - "supabase/tests/eudr-1-13-regulatory-dds-contract.sql"
+      - "supabase/tests/fixtures/eudr-1-13-bootstrap.sql"
+      - ".github/workflows/eudr-regulatory-dds-validation.yml"
+  push:
+    branches: [eudr-1-13-regulatory-dds]
+    paths:
+      - "supabase/functions/eudr-regulatory-dds/**"
+      - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
+      - "supabase/tests/eudr-1-13-regulatory-dds-contract.sql"
+      - ".github/workflows/eudr-regulatory-dds-validation.yml"
+permissions:
+  contents: read
+jobs:
+  dds-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gaia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d gaia_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check DDS Edge Function and tests
+        run: deno check --no-config supabase/functions/eudr-regulatory-dds/index.ts supabase/functions/eudr-regulatory-dds/tests/index.test.ts
+      - name: Run DDS unit tests
+        run: deno test --no-config --allow-env --allow-net supabase/functions/eudr-regulatory-dds/tests/index.test.ts
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Bootstrap isolated schema dependencies
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/tests/fixtures/eudr-1-13-bootstrap.sql
+      - name: Apply DDS migration to disposable PostgreSQL 17
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/migrations/20270101140000_eudr_regulatory_dds_submission_intelligence_v1.sql
+      - name: Verify DDS RLS, grants, audit and lifecycle guards
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d gaia_test -v ON_ERROR_STOP=1 -f supabase/tests/eudr-1-13-regulatory-dds-contract.sql
