@@ -181,6 +181,7 @@ function RootNavigator() {
       <Stack.Screen name="reset-password" options={{ headerShown: false }} />
       <Stack.Screen name="farm-mapping" />
       <Stack.Screen name="farm-detail" />
+      <Stack.Screen name="earth-intelligence" options={{ headerShown: false }} />
       <Stack.Screen name="farms" />
       <Stack.Screen name="boa-portal" options={{ headerShown: false }} />
       <Stack.Screen name="soil-data" options={{ headerShown: false }} />
