@@ -65,15 +65,29 @@ export async function handler(req:Request){
    const {data,error}=await db.from("eudr_regulatory_dds").update({status:nextStatus,validation_result:{...validation,validated_at:new Date().toISOString()},updated_by:user.id}).eq("id",id).eq("owner_id",user.id).select("id,status,validation_result,snapshot_sha256_hex").single();
    if(error)throw error;return json({dds:data,legal_effect:"structural_validation_only"});
   }
+  if(action==="record_risk_review"){
+   const ddsId=String(b.dds_id||""),riskId=String(b.risk_assessment_id||"");
+   const decision=String(b.decision||""),conclusion=String(b.risk_conclusion||"");
+   const refs=b.evidence_refs,note=String(b.reviewer_note||"").trim();
+   if(!ddsId||!riskId||!["approved","rejected"].includes(decision)||!["negligible","non_negligible","insufficient"].includes(conclusion)||!Array.isArray(refs)||refs.length===0||refs.length>100||note.length<20||note.length>4000)return json({error:"invalid_independent_risk_review"},400);
+   const {data:reviewId,error}=await db.rpc("eudr_record_dds_risk_review_service",{p_dds_id:ddsId,p_reviewer_id:user.id,p_risk_assessment_id:riskId,p_decision:decision,p_risk_conclusion:conclusion,p_evidence_refs:refs,p_reviewer_note:note});
+   if(error){console.warn("DDS review rejected",error.message);return json({error:"review_not_authorized_or_evidence_binding_failed"},409);}
+   return json({review_id:reviewId,decision,risk_conclusion:conclusion,legal_effect:"independent_workflow_review_not_statutory_certification"},201);
+  }
   if(action==="mark_ready"){
    const id=String(b.dds_id||"");
-   const {data:current,error:readError}=await db.from("eudr_regulatory_dds").select("id,status,source_archive_id,statement_payload,validation_result").eq("id",id).eq("owner_id",user.id).maybeSingle();
+   const {data:current,error:readError}=await db.from("eudr_regulatory_dds").select("id,owner_id,status,source_archive_id,statement_payload,validation_result,snapshot_sha256_hex,source_lineage_sha256_hex").eq("id",id).eq("owner_id",user.id).maybeSingle();
    if(readError)throw readError;if(!current)return json({error:"dds_not_found_or_forbidden"},404);
    if(current.status!=="validated" || current.validation_result?.valid!==true)return json({error:"validated_dds_required"},409);
    if(!current.source_archive_id)return json({error:"archived_evidence_dossier_required"},409);
    if(current.statement_payload?.risk_conclusion!=="negligible")return json({error:"negligible_risk_conclusion_required_before_submission"},409);
+   const {data:approval,error:approvalError}=await db.from("eudr_dds_risk_reviews").select("id,reviewer_id").eq("dds_id",id).eq("owner_id",user.id).eq("decision","approved").eq("risk_conclusion","negligible").eq("statement_sha256_hex",current.snapshot_sha256_hex).eq("lineage_sha256_hex",current.source_lineage_sha256_hex).eq("archive_id",current.source_archive_id).limit(1).maybeSingle();
+   if(approvalError)throw approvalError;
+   if(!approval || approval.reviewer_id===user.id)return json({error:"independent_evidence_bound_risk_approval_required"},409);
+   const {data:assignment,error:assignmentError}=await db.from("eudr_dds_reviewer_assignments").select("id").eq("dds_id",id).eq("reviewer_id",approval.reviewer_id).is("revoked_at",null).limit(1).maybeSingle();
+   if(assignmentError)throw assignmentError;if(!assignment)return json({error:"reviewer_assignment_no_longer_active"},409);
    const {data,error}=await db.from("eudr_regulatory_dds").update({status:"ready_to_submit",updated_by:user.id}).eq("id",id).eq("owner_id",user.id).eq("status","validated").select("id,status,dds_reference").maybeSingle();
-   if(error)throw error;if(!data)return json({error:"dds_state_changed_retry"},409);return json({dds:data,notice:"Readiness is a workflow gate, not an independent legal determination."});
+   if(error)throw error;if(!data)return json({error:"dds_state_changed_retry"},409);return json({dds:data,notice:"Independent evidence-bound review recorded. This is not statutory certification or proof of EU authority acceptance."});
   }
   if(action==="record_submission"){
    const id=String(b.dds_id||""),authority=String(b.authority_name||"").trim(),reference=String(b.external_submission_reference||"").trim(),submittedAt=String(b.submitted_at||"");
