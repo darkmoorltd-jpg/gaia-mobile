@@ -106,7 +106,10 @@ begin
   if current_status in ('published','superseded') then
     raise exception 'Published geographic dataset content is immutable; create a new version';
   end if;
-  return coalesce(new, old);
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
 end;
 $$;
 
