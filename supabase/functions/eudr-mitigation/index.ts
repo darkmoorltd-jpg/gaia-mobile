@@ -16,10 +16,12 @@ Deno.serve(async(req:Request)=>{
   if(action==="list"){
    if(!dossierId)return reply(400,{error:"dossier_id required"});
    const {data:d,error}=await admin.from("eudr_due_diligence_dossiers").select("id,owner_id").eq("id",dossierId).maybeSingle();
-   if(!d||(!adminUser&&d.owner_id!==user.id))return reply(404,{error:"Dossier not found"});
-   const {data:rows,error}=await admin.from("eudr_mitigation_actions").select("*").eq("dossier_id",dossierId).order("created_at",{ascending:false});
+   if(!d)return reply(404,{error:"Dossier not found"});
+   const {data:allRows,error}=await admin.from("eudr_mitigation_actions").select("*").eq("dossier_id",dossierId).order("created_at",{ascending:false});
    if(error)return reply(500,{error:"Could not load mitigation actions"});
-   const ids=(rows||[]).map((x:any)=>x.id);let events:any[]=[];
+   const rows=adminUser||d.owner_id===user.id?(allRows||[]):(allRows||[]).filter((x:any)=>x.assigned_to===user.id||x.reviewer_id===user.id);
+   if(!adminUser&&d.owner_id!==user.id&&!rows.length)return reply(404,{error:"Dossier not found"});
+   const ids=rows.map((x:any)=>x.id);let events:any[]=[];
    if(ids.length){const r=await admin.from("eudr_mitigation_action_events").select("*").in("action_id",ids).order("created_at",{ascending:true});if(r.error)return reply(500,{error:"Could not load action history"});events=r.data||[];}
    return reply(200,{ok:true,actions:rows||[],events});
   }
