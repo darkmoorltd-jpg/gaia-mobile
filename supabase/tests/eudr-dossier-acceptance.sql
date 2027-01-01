@@ -13,6 +13,8 @@ begin
  if has_table_privilege('service_role','public.eudr_due_diligence_dossiers','INSERT') then raise exception 'FAIL: service_role has direct dossier insert privilege'; end if;
  if not has_function_privilege('service_role','public.create_eudr_dossier_service(uuid,uuid,uuid,text,jsonb,jsonb,jsonb,uuid)','EXECUTE') then raise exception 'FAIL: service_role cannot execute atomic dossier RPC'; end if;
  if has_function_privilege('authenticated','public.create_eudr_dossier_service(uuid,uuid,uuid,text,jsonb,jsonb,jsonb,uuid)','EXECUTE') then raise exception 'FAIL: authenticated can execute atomic dossier RPC'; end if;
+ if not has_function_privilege('service_role','public.record_eudr_dossier_retrieval_service(uuid,uuid)','EXECUTE') then raise exception 'FAIL: service_role cannot append retrieval audit'; end if;
+ if has_function_privilege('authenticated','public.record_eudr_dossier_retrieval_service(uuid,uuid)','EXECUTE') then raise exception 'FAIL: authenticated can execute retrieval audit RPC'; end if;
  if not exists(select 1 from pg_trigger where tgname='eudr_dossier_immutable' and not tgisinternal) then raise exception 'FAIL: dossier immutability trigger missing'; end if;
  if not exists(select 1 from pg_trigger where tgname='eudr_dossier_event_immutable' and not tgisinternal) then raise exception 'FAIL: dossier event immutability trigger missing'; end if;
  if not exists(select 1 from pg_indexes where schemaname='public' and indexname='eudr_dossiers_version_scope_uidx') then raise exception 'FAIL: unique dossier version index missing'; end if;
