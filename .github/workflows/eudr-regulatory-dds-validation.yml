@@ -5,6 +5,7 @@ on:
       - "supabase/functions/eudr-regulatory-dds/**"
       - "supabase/migrations/*eudr_regulatory_dds_submission_intelligence_v1.sql"
       - "supabase/tests/eudr-1-13-regulatory-dds-contract.sql"
+      - "supabase/tests/fixtures/eudr-1-13-bootstrap.sql"
       - ".github/workflows/eudr-regulatory-dds-validation.yml"
   push:
     branches: [eudr-1-13-regulatory-dds]
