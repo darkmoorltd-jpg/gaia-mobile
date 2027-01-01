@@ -36,7 +36,9 @@ jobs:
 
       - name: Validate jurisdiction parser and run ingestion
         run: |
-          node --check scripts/ingest-geography.mjs\n          node --check scripts/build-ggr3-gap-worklist.mjs\n          node --test tests/globalGeographicRegistry.test.mjs
+          node --check scripts/ingest-geography.mjs
+          node --check scripts/build-ggr3-gap-worklist.mjs
+          node --test tests/globalGeographicRegistry.test.mjs
           node scripts/ingest-geography.mjs
           node scripts/build-ggr3-gap-worklist.mjs
 
