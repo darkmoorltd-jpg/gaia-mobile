@@ -302,6 +302,7 @@ export default function ForestIntelligenceScreen() {
 
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>TEMPORAL ALERT HISTORY</Text>
+          <Text style={styles.muted}>Transitions compare overlapping query windows for the same saved boundary and GLAD dataset version. “No longer reported” means absent from a later complete source query; it does not prove recovery or clearance.</Text>
           {historyLoading ? <ActivityIndicator color={palette.neon} /> : history.length === 0 ? <Text style={styles.muted}>No durable forest observations exist for this farm yet. The timeline begins after a worker completes and records an assessment.</Text> : history.map((snapshot: any) => {
             const observed = timelineAlerts.filter((item: any) => String(item.snapshot_id) === String(snapshot.id));
             const countStatus = (status: string) => observed.filter((item: any) => item.observation_status === status).length;
