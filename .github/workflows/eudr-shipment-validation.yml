@@ -1,0 +1,34 @@
+name: EUDR shipment integration and integrity tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/eudr-supply-chain/**"
+      - "supabase/functions/_shared/eudr-integrity.ts"
+      - "supabase/functions/tests/eudr-supply-chain/**"
+      - "supabase/migrations/*eudr_archive_path_regex_integrity_v1.sql"
+      - ".github/workflows/eudr-shipment-validation.yml"
+  pull_request:
+    paths:
+      - "supabase/functions/eudr-supply-chain/**"
+      - "supabase/functions/_shared/eudr-integrity.ts"
+      - "supabase/functions/tests/eudr-supply-chain/**"
+      - "supabase/migrations/*eudr_archive_path_regex_integrity_v1.sql"
+      - ".github/workflows/eudr-shipment-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  shipment-edge-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check shipment Edge Function and tests
+        run: deno check --no-config supabase/functions/eudr-supply-chain/index.ts supabase/functions/tests/eudr-supply-chain/index.test.ts
+      - name: Run shipment dossier integrity and adversarial access tests
+        run: deno test --allow-env --allow-net supabase/functions/tests/eudr-supply-chain/index.test.ts
