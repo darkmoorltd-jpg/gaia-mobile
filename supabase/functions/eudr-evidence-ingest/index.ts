@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const corsHeaders={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const json=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders,"Content-Type":"application/json"}});
 const EVIDENCE_TYPES=new Set(["land_tenure","plot_geolocation","production_record","harvest_record","supply_chain_transaction","transport_record","customs_record","government_document","satellite_observation","independent_audit","other"]);
-const SOURCE_TYPES=new Set(["farmer_submitted","operator_submitted","platform_generated"]);
+const SOURCE_TYPES=new Set(["farmer_submitted","operator_submitted"]);
 const validUuid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 const hex=(b:ArrayBuffer)=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
 Deno.serve(async(req:Request)=>{
