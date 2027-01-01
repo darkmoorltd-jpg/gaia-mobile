@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/ingest-geography.mjs'\n      - 'scripts/build-ggr3-gap-worklist.mjs'\n      - 'data/geography/source-register/**'
+      - 'scripts/ingest-geography.mjs'
+      - 'scripts/build-ggr3-gap-worklist.mjs'
+      - 'data/geography/source-register/**'
       - 'src/data/countries.ts'
       - '.github/workflows/ggr-ingestion.yml'
 
@@ -35,7 +37,8 @@ jobs:
       - name: Validate jurisdiction parser and run ingestion
         run: |
           node --check scripts/ingest-geography.mjs
-          node scripts/ingest-geography.mjs\n          node scripts/build-ggr3-gap-worklist.mjs
+          node scripts/ingest-geography.mjs
+          node scripts/build-ggr3-gap-worklist.mjs
 
       - name: Upload ingestion outputs
         uses: actions/upload-artifact@v4
