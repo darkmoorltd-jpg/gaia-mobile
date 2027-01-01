@@ -50,6 +50,12 @@ Deno.serve(async(req:Request)=>{
    const {data:target}=await admin.auth.admin.getUserById(assignee);if(!target?.user)return reply(400,{error:"Assignee account not found"});
    if(assignee===row.created_by)return reply(400,{error:"Action creator cannot be its assignee"});
    update.assigned_to=assignee;update.status="assigned";
+  }else if(type==="assign_reviewer"){
+   if(!adminUser&&row.owner_id!==user.id)return reply(403,{error:"Only dossier owner or administrator can assign a reviewer"});
+   const reviewer=String(b.reviewer_id||"");if(!reviewer)return reply(400,{error:"reviewer_id required"});
+   const {data:target}=await admin.auth.admin.getUserById(reviewer);if(!target?.user)return reply(400,{error:"Reviewer account not found"});
+   if(reviewer===row.owner_id||reviewer===row.created_by||reviewer===row.assigned_to||reviewer===row.submitted_by)return reply(400,{error:"Reviewer must be independent of owner, creator and executor"});
+   update.reviewer_id=reviewer;
   }else if(type==="start"){
    if(row.assigned_to!==user.id&&!adminUser)return reply(403,{error:"Only the assigned user can start this action"});
    if(!["assigned","rejected"].includes(row.status))return reply(409,{error:"Action cannot be started from its current state"});
@@ -65,8 +71,8 @@ Deno.serve(async(req:Request)=>{
    if(review?.event_type==="rejected")return reply(400,{error:"Rejected evidence cannot support mitigation resolution"});
    update.status="submitted_for_review";update.resolution_note=note;update.resolution_evidence_id=evidenceId;update.submitted_by=user.id;update.submitted_at=new Date().toISOString();
   }else if(type==="review"){
-   if(row.owner_id===user.id)return reply(403,{error:"Submitter and reviewer must be different people"});
-   if(!adminUser&&row.assigned_to!==user.id)return reply(403,{error:"Only an assigned independent reviewer or administrator can review"});
+   if(row.owner_id===user.id||row.submitted_by===user.id||row.assigned_to===user.id)return reply(403,{error:"Reviewer must be different from the owner, executor and submitter"});
+   if(!adminUser&&row.reviewer_id!==user.id)return reply(403,{error:"Only the separately assigned independent reviewer or administrator can review"});
    if(row.status!=="submitted_for_review")return reply(409,{error:"Action is not awaiting review"});
    const decision=String(b.decision||""),note=String(b.review_note||"").trim();
    if(!["accepted","rejected"].includes(decision)||note.length<20||note.length>3000)return reply(400,{error:"Provide accepted/rejected decision and review note (20–3000 characters)"});
@@ -86,7 +92,7 @@ Deno.serve(async(req:Request)=>{
   }else return reply(400,{error:"Unsupported action"});
   const {data:saved,error:saveError}=await admin.from("eudr_mitigation_actions").update(update).eq("id",actionId).select("*").single();
   if(saveError||!saved)return reply(500,{error:"Action update failed"});
-  const typeMap:any={assign:"assigned",start:"started",submit:"submitted",review:update.status==="accepted"?"accepted":"rejected",cancel:"cancelled",set_due_date:"due_date_changed"};
+  const typeMap:any={assign:"assigned",assign_reviewer:"assigned",start:"started",submit:"submitted",review:update.status==="accepted"?"accepted":"rejected",cancel:"cancelled",set_due_date:"due_date_changed"};
   const audit=await event(actionId,row.dossier_id,typeMap[type],{from_status:row.status,to_status:saved.status,assigned_to:saved.assigned_to,resolution_evidence_id:saved.resolution_evidence_id,review_note:saved.review_note||null,due_at:saved.due_at});
   if(audit.error)return reply(500,{error:"Action updated but history recording failed; administrator review required"});
   return reply(200,{ok:true,action:saved});
