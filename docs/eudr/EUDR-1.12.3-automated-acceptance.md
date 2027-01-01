@@ -42,3 +42,14 @@ The archive registry binds:
 - Immutable archive metadata and archive/access audit events.
 
 The PDF displays the lineage snapshot digest so an auditor can compare it to the archive registry. The server validates the PDF signature/header, size and both hashes. It does not parse every PDF page to prove semantic correspondence between each rendered table cell and the snapshot. Do not describe this as a cryptographic attestation of PDF semantic correctness or as legal EUDR compliance.
+
+## Verification recorded for this milestone
+- Deno type-check: passed.
+- Deno request-level suite: 11 passed, 0 failed (GitHub Actions run 53126814294).
+- Production database preflight: passed without SQL exception.
+- Live archive bucket check: private, PDF-only, 10 MiB limit.
+- Archive service RPC privilege check: authenticated denied, service_role allowed.
+- Supabase security advisor: no EUDR shipment/archive-specific findings.
+- GAIA mobile validation after PDF digest display change: passed.
+- Android APK build: pending at the time of this update.
+- Live four-account Postgres workflow: still pending; no test identities or production records were fabricated.
