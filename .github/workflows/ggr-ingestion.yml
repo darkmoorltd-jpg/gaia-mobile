@@ -53,9 +53,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ggr-source-coverage-${{ github.run_id }}
-          path: data/geography/imports/*.json
-                data/geography/acquisition/ggr3-1/*.json
-                data/geography/acquisition/ggr3-1/*.geojson
+          path: |
+            data/geography/imports/*.json
+            data/geography/acquisition/ggr3-1/*.json
+            data/geography/acquisition/ggr3-1/*.geojson
           if-no-files-found: error
           retention-days: 30
 
