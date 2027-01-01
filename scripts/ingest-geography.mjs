@@ -141,7 +141,7 @@ const manifest = {
   metadata_record_count:sourceResults.reduce((sum,source)=>sum+source.metadata.length,0),
   jurisdictions
 };
-const manifestText = JSON.stringify(manifest,null,2)+'\\n';
+const manifestText = JSON.stringify(manifest,null,2)+'\n';
 const manifestPath = path.join(OUT,'global-admin-boundaries-manifest.json');
 await fs.writeFile(manifestPath,manifestText);
 
@@ -180,7 +180,7 @@ for (let level=0;level<=5;level++) {
   };
 }
 const reportPath = path.join(OUT,'coverage-report.json');
-await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\\n');
+await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');
 
 if (DOWNLOAD) {
   const filesDir=path.join(OUT,'geojson');
@@ -197,7 +197,7 @@ if (DOWNLOAD) {
     await fs.writeFile(path.join(filesDir,filename),bytes);
     downloads.push({iso:country.iso_alpha3,source:layer.source_key,level:layer.level,status:'downloaded',file:filename,sha256:checksum,bytes:bytes.length,source_url:url,license:layer.license});
   }
-  await fs.writeFile(path.join(OUT,'download-report.json'),JSON.stringify({retrieved_at:new Date().toISOString(),downloads},null,2)+'\\n');
+  await fs.writeFile(path.join(OUT,'download-report.json'),JSON.stringify({retrieved_at:new Date().toISOString(),downloads},null,2)+'\n');
 }
 console.log(JSON.stringify({
   manifest:manifestPath,
