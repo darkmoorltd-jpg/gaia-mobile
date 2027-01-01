@@ -1,6 +1,6 @@
 {
   "schema": "gaia-ggr3-1-acquisition-report/v1",
-  "retrieved_at": "2027-01-01T08:02:17.273Z",
+  "retrieved_at": "2027-01-01T08:03:06.929Z",
   "results": [
     {
       "key": "abs_asgs_ed4_other_territories_localities",
@@ -9,7 +9,47 @@
     },
     {
       "key": "geonorge_b20_bouvetoya",
-      "status": "capabilities_retrieved",
+      "status": "archive_downloaded",
+      "acquisition": {
+        "status": "archive_downloaded",
+        "order_reference": "d93248fd-cfb4-44a1-9dfe-79061e1cb727",
+        "file": "bouvetoya-b20-kartdata-267b334131ae920c.zip",
+        "sha256": "267b334131ae920c90dab732ecb2cb29c554d6fabc3b1f962336c07251441866",
+        "bytes": 71562,
+        "metadata_uuid": "687232b8-a662-4c68-8868-005034c30649",
+        "area": {
+          "type": "kommune",
+          "name": "Bouvetøya",
+          "code": "2421",
+          "projections": [
+            {
+              "code": "32731",
+              "name": "32731",
+              "formats": [
+                {
+                  "name": "SOSI"
+                }
+              ]
+            }
+          ],
+          "formats": [
+            {
+              "name": "SOSI",
+              "projections": [
+                {
+                  "code": "32731",
+                  "name": "32731"
+                }
+              ]
+            }
+          ]
+        },
+        "format": "SOSI",
+        "projection": "32731",
+        "source_download_url": "https://nedlasting.geonorge.no/api/download/order/d93248fd-cfb4-44a1-9dfe-79061e1cb727/4684ab7d-8c45-4e74-808d-7ed9fc771322",
+        "licence": "CC BY 4.0 as listed in data.norge.no; retain attribution and validate product notice",
+        "next_step": "Inspect archive contents and convert SOSI layers to GeoJSON with GDAL; verify layer semantics and CRS before classifying the island land footprint."
+      },
       "url": "https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649",
       "file": "geonorge-b20-bouvetoya-capabilities.json",
       "sha256": "be9e424ccfbf8e0add26aff2ef129eadd68584b08a0060ebf44efd2131cd53f8",
@@ -70,7 +110,7 @@
       },
       "licence": "CC BY 4.0 as listed by data.norge.no; verify current product terms and attribution",
       "use_class": "official_topographic_land_data_candidate",
-      "next_step": "Inspect advertised format/area/projection links; complete the Geonorge order/download protocol and convert the delivered land dataset to validated GeoJSON. Do not treat coastline as a legal maritime boundary."
+      "next_step": "Inspect downloaded SOSI archive and convert with GDAL; do not treat coastline as a legal maritime boundary."
     }
   ],
   "governance": {
