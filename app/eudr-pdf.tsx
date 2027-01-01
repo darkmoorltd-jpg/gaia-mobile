@@ -154,6 +154,7 @@ export default function EUDRPDF() {
 
       // EUDR-1.4: upload to the private farm namespace, then register server-verified metadata.
       let archivePath: string | null = null;
+      let pendingPath: string | null = null;
       try {
         const farmId = data.source_farm_id;
         if (!farmId) throw new Error('This batch is not linked to a registered source farm. The PDF can be shared locally, but cannot enter the EUDR evidence registry.');
@@ -165,6 +166,7 @@ export default function EUDRPDF() {
 
         const objectName = Date.now() + '-' + Math.random().toString(16).slice(2, 10) + '.pdf';
         const path = farmId + '/' + objectName;
+        pendingPath = path;
         const { error: uploadError } = await supabase.storage
           .from('eudr-docs')
           .upload(path, bytes, { contentType: 'application/pdf', upsert: false });
@@ -191,8 +193,14 @@ export default function EUDRPDF() {
           throw new Error(ingestion?.error || 'Evidence registry did not confirm registration');
         }
         archivePath = ingestion.evidence.storage_path;
+        pendingPath = null;
         console.log('[eudr] Evidence registered:', ingestion.evidence.id, ingestion.evidence.sha256_hex);
       } catch (e) {
+        if (pendingPath) {
+          try { await supabase.storage.from('eudr-docs').remove([pendingPath]); } catch (cleanupError) {
+            console.warn('[eudr] orphan cleanup pending:', cleanupError);
+          }
+        }
         console.warn('[eudr] Evidence ingestion failed; PDF remains available for local sharing:', e);
       }
 
