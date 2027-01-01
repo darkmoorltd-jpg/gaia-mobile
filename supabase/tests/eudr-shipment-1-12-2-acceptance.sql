@@ -44,6 +44,20 @@ begin
  exception when others then
   if sqlerrm not like '%service_role_required%' then raise; end if;
  end;
+ perform set_config('request.jwt.claim.role','service_role',true);
+ perform set_config('request.jwt.claims','{"role":"service_role"}',true);
+ begin
+  perform public.eudr_get_shipment_lineage_service('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002');
+  raise exception 'FAIL: nonexistent/non-owned shipment returned lineage';
+ exception when others then
+  if sqlerrm not like '%shipment_not_found_or_forbidden%' then raise; end if;
+ end;
+ begin
+  perform public.eudr_register_shipment_dossier_archive_service('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002/00000000-0000-4000-8000-000000000003.pdf','test.pdf',10,repeat('a',64),'{"shipment":{"id":"00000000-0000-4000-8000-000000000002"}}',repeat('b',64));
+  raise exception 'FAIL: non-owned shipment dossier was registered';
+ exception when others then
+  if sqlerrm not like '%shipment_not_found_or_forbidden%' then raise; end if;
+ end;
  perform set_config('request.jwt.claim.role',v_previous,true);
  perform set_config('request.jwt.claims',v_previous_claims,true);
  raise notice 'PASS: EUDR-1.12.2 RLS, direct-write denial, private PDF bucket, immutable records, owner policy and authenticated-claim RPC denial';
