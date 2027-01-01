@@ -179,7 +179,7 @@ export default function EUDRPDF() {
             storage_path: path,
             original_filename: 'GAIA-EUDR-' + String(data.batch_code).replace(/[^A-Za-z0-9._-]/g, '-') + '.pdf',
             evidence_type: 'production_record',
-            source_type: 'operator_submitted',
+            source_type: 'platform_generated',
             source_name: 'GAIA traceability report',
             source_reference: data.batch_code,
             collected_at: new Date().toISOString(),
