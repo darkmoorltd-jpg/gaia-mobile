@@ -67,7 +67,7 @@ Deno.serve(async(req:Request)=>{
    if(note.length<20||note.length>3000||!evidenceId)return reply(400,{error:"Provide a resolution note (20–3000 characters) and registered evidence ID"});
    const {data:evidence}=await admin.from("eudr_evidence_records").select("id,farm_id,plot_id").eq("id",evidenceId).eq("farm_id",row.farm_id).maybeSingle();
    if(!evidence)return reply(400,{error:"Evidence must be registered against the same farm"});
-   const {data:review}=await admin.from("eudr_evidence_events").select("event_type").eq("evidence_id",evidenceId).order("created_at",{ascending:false}).limit(1).maybeSingle();
+   const {data:review}=await admin.from("eudr_evidence_events").select("event_type").eq("evidence_id",evidenceId).order("event_at",{ascending:false}).limit(1).maybeSingle();
    if(review?.event_type==="rejected")return reply(400,{error:"Rejected evidence cannot support mitigation resolution"});
    update.status="submitted_for_review";update.resolution_note=note;update.resolution_evidence_id=evidenceId;update.submitted_by=user.id;update.submitted_at=new Date().toISOString();
   }else if(type==="review"){
@@ -77,7 +77,7 @@ Deno.serve(async(req:Request)=>{
    const decision=String(b.decision||""),note=String(b.review_note||"").trim();
    if(!["accepted","rejected"].includes(decision)||note.length<20||note.length>3000)return reply(400,{error:"Provide accepted/rejected decision and review note (20–3000 characters)"});
    if(decision==="accepted"){
-    const {data:ev}=await admin.from("eudr_evidence_events").select("event_type").eq("evidence_id",row.resolution_evidence_id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+    const {data:ev}=await admin.from("eudr_evidence_events").select("event_type").eq("evidence_id",row.resolution_evidence_id).order("event_at",{ascending:false}).limit(1).maybeSingle();
     if(!ev||ev.event_type!=="verified")return reply(409,{error:"Mitigation evidence must have a latest independent verified review before acceptance"});
    }
    update.status=decision;update.reviewed_by=user.id;update.reviewed_at=new Date().toISOString();update.review_note=note;
