@@ -1265,7 +1265,6 @@ function Voice() {
             <Ionicons name="pulse" size={20} color={theme.inkInverse} />
           </Pressable>
         </View>
-        </View>
 
         <ScrollView ref={scrollRef} contentContainerStyle={styles.chatList}
           onContentSizeChange={()=>scrollRef.current?.scrollToEnd({animated:true})}>
