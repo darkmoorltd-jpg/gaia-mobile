@@ -264,7 +264,8 @@ function Voice() {
   const router = useRouter();
   const { user } = useAuth();
 
-  const [screen, setScreen] = useState<Screen>('welcome');
+  const [screen, setScreen] = useState<Screen>('chat');
+  const [showSidebar, setShowSidebar] = useState(false);
   const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
   const theme = useMemo(() => getVoicePalette(themeMode), [themeMode]);
 
@@ -1249,52 +1250,47 @@ function Voice() {
     return (
       <SafeAreaView style={[styles.screen,{backgroundColor:theme.bg}]}>
         <StatusBar barStyle={theme.mode==='dark'?'light-content':'dark-content'} />
-        <View style={[styles.header,{backgroundColor:theme.bg}]}>
-          <View style={styles.brand}>
-            <View style={[styles.brandMark,{backgroundColor:theme.accentDeep}]}>
-              <MaterialCommunityIcons name="leaf" size={21} color="#fff" />
-            </View>
-            <View>
-              <Text style={[styles.brandName,{color:theme.accent}]}>GAIA</Text>
-              <Text style={[styles.brandSub,{color:theme.muted}]}>Agronomist</Text>
-            </View>
-          </View>
-          <Pressable onPress={startConversation} style={[styles.voiceIconBtn,{backgroundColor:theme.accentDeep}]}>
-            <Ionicons name="pulse" size={20} color="#fff" />
+        <View style={[styles.gptHeader,{backgroundColor:theme.bg,borderBottomColor:theme.border}]}>
+          <Pressable accessibilityLabel="Open navigation" onPress={()=>setShowSidebar(true)} style={[styles.gptHeaderButton,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+            <Ionicons name="menu-outline" size={22} color={theme.ink} />
           </Pressable>
-          <Pressable onPress={()=>setScreen('history')} style={[styles.iconBtn,{backgroundColor:theme.surface,borderColor:theme.border}]}>
-            <Ionicons name="ellipsis-vertical" size={18} color={theme.ink} />
+          <View style={styles.gptHeaderTitle}>
+            <Text style={[styles.gptBrand,{color:theme.ink}]}>GAIAGPT</Text>
+            <View style={styles.modelBadge}><View style={[styles.onlineDot,{backgroundColor:theme.accent}]} /><Text style={[styles.modelBadgeText,{color:theme.muted}]}>Agricultural Intelligence</Text></View>
+          </View>
+          <Pressable accessibilityLabel="New chat" onPress={newChat} style={[styles.gptHeaderButton,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+            <Ionicons name="create-outline" size={21} color={theme.ink} />
+          </Pressable>
+          <Pressable accessibilityLabel="Start voice conversation" onPress={startConversation} style={[styles.gptHeaderButton,{backgroundColor:theme.accent,borderColor:theme.accent}]}>
+            <Ionicons name="pulse" size={20} color={theme.inkInverse} />
           </Pressable>
         </View>
-
-        <View style={styles.poweredPillWrap}>
-          <View style={[styles.poweredPillSmall,{backgroundColor:theme.accentSoftBg,borderColor:theme.accent}]}>
-            <MaterialCommunityIcons name="leaf" size={12} color={theme.accent} />
-            <Text style={[styles.poweredPillTxt,{color:theme.accent}]}>Powered by African Intelligence</Text>
-          </View>
         </View>
 
         <ScrollView ref={scrollRef} contentContainerStyle={styles.chatList}
           onContentSizeChange={()=>scrollRef.current?.scrollToEnd({animated:true})}>
           {messages.length === 0 ? (
-            <View style={styles.chatEmpty}>
-              <View style={[styles.emptyLeaf,{backgroundColor:theme.accentDeep}]}>
-                <MaterialCommunityIcons name="leaf" size={42} color="#fff" />
+            <View style={styles.gptEmpty}>
+              <View style={[styles.gptMark,{backgroundColor:theme.accentSoftBg,borderColor:theme.accent}]}>
+                <MaterialCommunityIcons name="sprout" size={30} color={theme.accent} />
               </View>
-              <Text style={[styles.chatEmptyTitle,{color:theme.ink}]}>
-                Hello{user?.email ? ' ' + user.email.split('@')[0] : ''}! 👋
-              </Text>
-              <Text style={[styles.chatEmptySub,{color:theme.muted}]}>
-                I'm GAIA, your AI Agronomist.{'\n'}How can I help you today?
-              </Text>
-              <Pressable onPress={()=>router.push('/knowledge' as any)} style={{marginTop:12,paddingHorizontal:14,paddingVertical:8,borderRadius:10,borderWidth:1,borderColor:theme.accent,flexDirection:'row',alignItems:'center',gap:6}}>
-                <MaterialCommunityIcons name="book-open-variant" size={14} color={theme.accent} />
-                <Text style={{fontSize:11,fontWeight:'800',color:theme.accent}}>Open Knowledge Centre</Text>
-              </Pressable>
-              <Pressable onPress={()=>setInput('What is the best fertilizer for tomatoes in Rivers State?')}
-                style={[styles.chatSuggest,{backgroundColor:theme.surface,borderColor:theme.border}]}>
-                <Text style={[styles.chatSuggestTxt,{color:theme.ink}]}>What is the best fertilizer for tomatoes?</Text>
-              </Pressable>
+              <Text style={[styles.gptGreeting,{color:theme.ink}]}>What can I help you grow?</Text>
+              <Text style={[styles.gptSubheading,{color:theme.muted}]}>Ask about crops, soil, livestock, weather, markets or your farm.</Text>
+              <View style={styles.promptGrid}>
+                {[
+                  {icon:'leaf-outline',title:'Crop health',prompt:'Help me diagnose a crop disease from its symptoms.'},
+                  {icon:'bug-outline',title:'Pest control',prompt:'How do I identify and manage common crop pests safely?'},
+                  {icon:'flask-outline',title:'Soil analysis',prompt:'Help me interpret my soil test and improve soil fertility.'},
+                  {icon:'cloud-outline',title:'Weather & climate',prompt:'How should I plan farm operations around the weather?'},
+                ].map(item=>(
+                  <Pressable key={item.title} onPress={()=>setInput(item.prompt)} style={[styles.promptCard,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+                    <Ionicons name={item.icon as any} size={18} color={theme.accent} />
+                    <Text style={[styles.promptTitle,{color:theme.ink}]}>{item.title}</Text>
+                    <Text style={[styles.promptText,{color:theme.muted}]} numberOfLines={2}>{item.prompt}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              <Text style={[styles.gptDisclaimer,{color:theme.muted}]}>GAIA supports decisions with agricultural intelligence. Verify high-impact advice with a qualified professional.</Text>
             </View>
           ) : (
             messages.map((m,i)=>(
@@ -1327,22 +1323,72 @@ function Voice() {
               </Pressable>
             </View>
           ) : null}
-          <View style={[styles.composerWrap,{backgroundColor:theme.bg}]}>
-            <Pressable onPress={()=>router.push('/knowledge/upload' as any)} style={[styles.attachBtn,{backgroundColor:theme.surface,borderColor:theme.border}]}>
-              <Ionicons name="document-attach-outline" size={20} color={theme.accent} />
-            </Pressable>
-            <TextInput value={input} onChangeText={setInput}
-              placeholder="Ask GAIA anything..." placeholderTextColor={theme.muted}
-              style={[styles.composerInput,{backgroundColor:theme.surface,color:theme.ink,borderColor:theme.border}]}
-              multiline />
-            <Pressable onPress={sendText} disabled={busy || !input.trim()}
-              style={[styles.sendBtn,{backgroundColor:theme.accent,opacity:(!input.trim()||busy)?0.4:1}]}>
-              <Ionicons name="arrow-up" size={20} color={theme.inkInverse} />
-            </Pressable>
+          <View style={[styles.gptComposerOuter,{backgroundColor:theme.bg,borderTopColor:theme.border}]}>
+            <View style={[styles.gptComposer,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+              <Pressable accessibilityLabel="Attach a document" onPress={()=>router.push('/knowledge/upload' as any)} style={styles.gptComposerIcon}>
+                <Ionicons name="add-circle-outline" size={25} color={theme.ink} />
+              </Pressable>
+              <TextInput value={input} onChangeText={setInput} placeholder="Message GAIAGPT" placeholderTextColor={theme.muted}
+                style={[styles.gptInput,{color:theme.ink}]} multiline returnKeyType="default" />
+              {input.trim().length > 0 ? (
+                <Pressable accessibilityLabel="Send message" onPress={sendText} disabled={busy} style={[styles.gptSend,{backgroundColor:theme.accent,opacity:busy?0.45:1}]}>
+                  {busy ? <ActivityIndicator size="small" color={theme.inkInverse} /> : <Ionicons name="arrow-up" size={20} color={theme.inkInverse} />}
+                </Pressable>
+              ) : (
+                <Pressable accessibilityLabel="Start voice conversation" onPress={startConversation} style={[styles.gptSend,{backgroundColor:theme.accent}]}>
+                  <Ionicons name="mic" size={19} color={theme.inkInverse} />
+                </Pressable>
+              )}
+            </View>
+            <Text style={[styles.gptFooter,{color:theme.muted}]}>GAIAGPT can make mistakes. Check important information.</Text>
           </View>
         </KeyboardAvoidingView>
 
-        <TabBar active={screen} onChange={setScreen} theme={theme} onExternal={onTabExternal} />
+        <Modal visible={showSidebar} transparent animationType="fade" onRequestClose={()=>setShowSidebar(false)}>
+          <View style={styles.sidebarOverlay}>
+            <Pressable style={styles.sidebarScrim} onPress={()=>setShowSidebar(false)} />
+            <SafeAreaView style={[styles.sidebarPanel,{backgroundColor:theme.surface,borderRightColor:theme.border}]}>
+              <View style={styles.sidebarTop}>
+                <View style={styles.sidebarBrandRow}>
+                  <View style={[styles.sidebarLogo,{backgroundColor:theme.accent}]}>
+                    <MaterialCommunityIcons name="sprout" size={20} color={theme.inkInverse} />
+                  </View>
+                  <Text style={[styles.sidebarBrand,{color:theme.ink}]}>GAIAGPT</Text>
+                </View>
+                <Pressable onPress={()=>setShowSidebar(false)} style={[styles.gptHeaderButton,{borderColor:theme.border}]}>
+                  <Ionicons name="close" size={21} color={theme.ink} />
+                </Pressable>
+              </View>
+              <Pressable onPress={()=>{setShowSidebar(false);newChat();}} style={[styles.sidebarAction,{backgroundColor:theme.bg,borderColor:theme.border}]}>
+                <Ionicons name="add" size={19} color={theme.ink} /><Text style={[styles.sidebarActionText,{color:theme.ink}]}>New chat</Text>
+              </Pressable>
+              <Pressable onPress={()=>{setShowSidebar(false);setScreen('history');}} style={[styles.sidebarAction,{backgroundColor:theme.bg,borderColor:theme.border}]}>
+                <Ionicons name="search-outline" size={18} color={theme.ink} /><Text style={[styles.sidebarActionText,{color:theme.ink}]}>Search & history</Text>
+              </Pressable>
+              <Text style={[styles.sidebarSection,{color:theme.muted}]}>WORKSPACE</Text>
+              {[
+                {icon:'book-outline',label:'Knowledge centre',run:()=>router.push('/knowledge' as any)},
+                {icon:'cloud-upload-outline',label:'Upload knowledge',run:()=>router.push('/knowledge/upload' as any)},
+                {icon:'map-outline',label:'Farm mapping',run:()=>router.push('/farming-map' as any)},
+                {icon:'home-outline',label:'My farms',run:()=>router.push('/farms' as any)},
+              ].map(item=>(
+                <Pressable key={item.label} onPress={()=>{setShowSidebar(false);item.run();}} style={styles.sidebarLink}>
+                  <Ionicons name={item.icon as any} size={18} color={theme.muted} />
+                  <Text style={[styles.sidebarLinkText,{color:theme.ink}]}>{item.label}</Text>
+                </Pressable>
+              ))}
+              <View style={{flex:1}} />
+              <Pressable onPress={()=>{setShowSidebar(false);setShowVoiceControls(true);}} style={[styles.sidebarAccount,{borderTopColor:theme.border}]}>
+                <View style={[styles.sidebarAvatar,{backgroundColor:theme.accentSoftBg}]}><Ionicons name="person" size={17} color={theme.accent} /></View>
+                <View style={{flex:1}}>
+                  <Text style={[styles.sidebarAccountName,{color:theme.ink}]} numberOfLines={1}>{user?.email?.split('@')[0] || 'Farmer account'}</Text>
+                  <Text style={[styles.sidebarAccountSub,{color:theme.muted}]}>Voice, language & preferences</Text>
+                </View>
+                <Ionicons name="settings-outline" size={18} color={theme.muted} />
+              </Pressable>
+            </SafeAreaView>
+          </View>
+        </Modal>
       </SafeAreaView>
     );
   }
@@ -1471,7 +1517,7 @@ function Voice() {
             </Pressable>
            ))}
         </ScrollView>
-        <TabBar active={screen} onChange={setScreen} theme={theme} onExternal={onTabExternal} />
+
       </SafeAreaView>
     );
   }
@@ -1672,6 +1718,43 @@ function Voice() {
 // ─── Styles ───
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  gptHeader: { minHeight: 62, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', gap: 9, borderBottomWidth: StyleSheet.hairlineWidth },
+  gptHeaderButton: { width: 39, height: 39, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  gptHeaderTitle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  gptBrand: { fontSize: 17, fontWeight: '900', letterSpacing: 1.1 },
+  modelBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
+  modelBadgeText: { fontSize: 9, fontWeight: '700' },
+  gptEmpty: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, paddingVertical: 28 },
+  gptMark: { width: 62, height: 62, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
+  gptGreeting: { fontSize: 23, fontWeight: '800', textAlign: 'center', letterSpacing: -0.4 },
+  gptSubheading: { fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 8, marginBottom: 24, maxWidth: 290 },
+  promptGrid: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
+  promptCard: { width: '48%', minHeight: 112, borderRadius: 16, borderWidth: 1, padding: 13 },
+  promptTitle: { fontSize: 12, fontWeight: '800', marginTop: 8 },
+  promptText: { fontSize: 10, lineHeight: 15, marginTop: 4 },
+  gptDisclaimer: { fontSize: 9, textAlign: 'center', lineHeight: 14, marginTop: 20, paddingHorizontal: 12 },
+  gptComposerOuter: { paddingHorizontal: 12, paddingTop: 9, paddingBottom: Platform.OS === 'ios' ? 8 : 12, borderTopWidth: StyleSheet.hairlineWidth },
+  gptComposer: { minHeight: 52, maxHeight: 132, borderRadius: 26, borderWidth: 1, paddingLeft: 9, paddingRight: 6, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  gptComposerIcon: { width: 34, height: 40, alignItems: 'center', justifyContent: 'center' },
+  gptInput: { flex: 1, fontSize: 14, lineHeight: 20, maxHeight: 104, paddingVertical: 12, paddingHorizontal: 2 },
+  gptSend: { width: 38, height: 38, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  gptFooter: { fontSize: 9, textAlign: 'center', marginTop: 7 },
+  sidebarOverlay: { flex: 1, flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.48)' },
+  sidebarScrim: { flex: 1 },
+  sidebarPanel: { width: '82%', maxWidth: 340, height: '100%', paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderRightWidth: 1 },
+  sidebarTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 },
+  sidebarBrandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  sidebarLogo: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  sidebarBrand: { fontSize: 17, fontWeight: '900', letterSpacing: 1 },
+  sidebarAction: { minHeight: 45, borderRadius: 12, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 13, marginBottom: 9 },
+  sidebarActionText: { fontSize: 13, fontWeight: '700' },
+  sidebarSection: { fontSize: 10, fontWeight: '900', letterSpacing: 1.2, marginTop: 24, marginBottom: 10, marginLeft: 4 },
+  sidebarLink: { flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 43, paddingHorizontal: 8 },
+  sidebarLinkText: { fontSize: 13, fontWeight: '600' },
+  sidebarAccount: { borderTopWidth: 1, paddingTop: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  sidebarAvatar: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  sidebarAccountName: { fontSize: 12, fontWeight: '800' },
+  sidebarAccountSub: { fontSize: 10, marginTop: 2 },
   header: { height: 62, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerTitle: { fontSize: 17, fontWeight: '800', flex: 1, textAlign: 'center' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 },
