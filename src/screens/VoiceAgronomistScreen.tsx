@@ -159,9 +159,9 @@ function TabBar({ active, onChange, theme, onExternal }:{
 }
 
 // ─── Message bubble with Copy / Speak / Regenerate chips ───
-function MessageBubble({ item, theme, onCopy, onSpeak, onRegenerate, onDelete }:{
+function MessageBubble({ item, theme, onCopy, onSpeak, onRegenerate, onBranch, onDelete }:{
   item: ChatMsg; theme: VoicePalette;
-  onCopy:()=>void; onSpeak:()=>void; onRegenerate?:()=>void; onDelete:()=>void;
+  onCopy:()=>void; onSpeak:()=>void; onRegenerate?:()=>void; onBranch?:()=>void; onDelete:()=>void;
 }) {
   const isUser = item.role === 'user';
   return (
@@ -171,11 +171,11 @@ function MessageBubble({ item, theme, onCopy, onSpeak, onRegenerate, onDelete }:
           <MaterialCommunityIcons name="leaf" size={15} color="#fff" />
         </View>
       )}
-      <View style={{ maxWidth: '85%' }}>
+      <View style={isUser ? { maxWidth: '85%' } : { flex: 1, width: '100%' }}>
         <View style={[styles.bubble,
           isUser
             ? { backgroundColor: theme.userBubble, borderColor: theme.userBubbleBorder, borderWidth:1, borderTopRightRadius:5 }
-            : { backgroundColor: theme.assistantBubble, borderColor: theme.border, borderWidth:1, borderTopLeftRadius:5 }
+            : { backgroundColor: 'transparent', borderColor: 'transparent', borderWidth:0, borderTopLeftRadius:0, paddingHorizontal:0, paddingVertical:2 }
         ]}>
           {isUser ? (
             <View>
@@ -203,12 +203,18 @@ function MessageBubble({ item, theme, onCopy, onSpeak, onRegenerate, onDelete }:
             </Pressable>
             <Pressable onPress={onSpeak} style={[styles.chip,{backgroundColor:theme.surface,borderColor:theme.border}]}>
               <Ionicons name="volume-medium-outline" size={13} color={theme.accent} />
-              <Text style={[styles.chipTxt,{color:theme.ink}]}>Speak</Text>
+              <Text style={[styles.chipTxt,{color:theme.ink}]}>Read aloud</Text>
             </Pressable>
             {onRegenerate ? (
               <Pressable onPress={onRegenerate} style={[styles.chip,{backgroundColor:theme.surface,borderColor:theme.border}]}>
                 <Ionicons name="refresh-outline" size={13} color={theme.accent} />
                 <Text style={[styles.chipTxt,{color:theme.ink}]}>Regenerate</Text>
+              </Pressable>
+            ) : null}
+            {onBranch ? (
+              <Pressable onPress={onBranch} style={[styles.chip,{backgroundColor:theme.surface,borderColor:theme.border}]}>
+                <Ionicons name="git-branch-outline" size={13} color={theme.accent} />
+                <Text style={[styles.chipTxt,{color:theme.ink}]}>Branch in new chat</Text>
               </Pressable>
             ) : null}
           </View>
@@ -598,11 +604,11 @@ function Voice() {
   };
 
   // ── Persistence ──
-  const persistSession = async (msgs: ChatMsg[]) => {
+  const persistSession = async (msgs: ChatMsg[], targetSessionId: string = sessionId) => {
     if (!user) return;
     try {
       await supabase.from('agronomist_sessions').upsert(
-        { user_id: user.id, session_id: sessionId, messages: msgs, updated_at: new Date().toISOString() },
+        { user_id: user.id, session_id: targetSessionId, messages: msgs, updated_at: new Date().toISOString() },
         { onConflict: 'user_id,session_id' },
       );
     } catch (e) { console.log('persist failed', e); }
@@ -680,7 +686,26 @@ function Voice() {
       }},
     ]);
   };
-  const newChat = () => { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null;  setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
+  const newChat = () => { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null; setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
+
+  // Fork the visible transcript up to this assistant answer into an independent chat.
+  const branchInNewChat = async (messageIndex: number) => {
+    const forkedMessages = messages.slice(0, messageIndex + 1);
+    const forkSessionId = newSessionId();
+    setMessages(forkedMessages);
+    setSessionId(forkSessionId);
+    assistantConversationIdRef.current = null;
+    setPendingAttachments([]);
+    setShowComplete(false);
+    setScreen('chat');
+    await persistSession(forkedMessages, forkSessionId);
+    setSessions(previous => [{
+      session_id: forkSessionId,
+      preview: forkedMessages.find(message => message.role === 'user')?.content?.slice(0, 80) || '(branched conversation)',
+      count: forkedMessages.length,
+      updated_at: new Date().toISOString(),
+    }, ...previous]);
+  };
 
   const ensureAssistantConversation = async (): Promise<string> => {
     if (assistantConversationIdRef.current) return assistantConversationIdRef.current;
@@ -1456,7 +1481,8 @@ function Voice() {
               <MessageBubble key={m.msg_id} item={m} theme={theme}
                 onCopy={async()=>{ try { await Clipboard.setStringAsync(m.content); } catch {} }}
                 onSpeak={()=>speak(m.content.replace(/\*\*/g,''), detectLanguage(m.content, voiceLang === 'auto' ? 'en' : voiceLang))}
-                onRegenerate={i === messages.length-1 ? regenerate : undefined}
+                onRegenerate={i === messages.length-1 && m.role === 'assistant' ? regenerate : undefined}
+                onBranch={m.role === 'assistant' ? () => branchInNewChat(i) : undefined}
                 onDelete={()=>deleteMessage(i)}
               />
             ))
