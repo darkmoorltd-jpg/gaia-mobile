@@ -790,7 +790,7 @@ function Voice() {
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify({
         conversation_id: conversationId, message: prompt, language: normalizeDetectedLanguage(lang) || lang || 'en',
-        attachment_ids: attachmentIds, history: Array.isArray(history) ? history.slice(-20) : [],
+        attachment_ids: attachmentIds, history: Array.isArray(history) ? history.slice(-20) : [], channel,
       }),
     });
     if (!response.ok) {
