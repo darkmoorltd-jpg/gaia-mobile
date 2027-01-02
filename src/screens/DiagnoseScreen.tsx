@@ -55,7 +55,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const multiViewCasesEnabled = process.env.EXPO_PUBLIC_GAIA_DIAGNOSTIC_CASES_ENABLED === 'true';
   const { t } = useTranslation();
   const { palette } = useTheme();
-  const styles = createStyles(palette);
+  const styles = createStyles(palette, config.contextType === 'soil');
   const { user, scansRemaining, refreshScans } = useAuth();
   const [permission, requestPermission] = useCameraPermissions();
   const [selected, setSelected] = useState(config.options[0]);
@@ -428,7 +428,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     ⚠ CONFIDENCE CAPPED AT {typeof result.top?.confidence === 'number' ? result.top.confidence.toFixed(0) : '70'}%
                   </Text>
                   {result.clampReason ? (
-                    <Text style={{ fontSize: 12, color: '#fff', lineHeight: 18, marginBottom: 8 }}>
+                    <Text style={{ fontSize: 12, color: (soilMode ? '#000000' : '#fff'), lineHeight: 18, marginBottom: 8 }}>
                       {result.clampReason}
                     </Text>
                   ) : null}
@@ -498,7 +498,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>{domain.replace(/_/g, ' ').toUpperCase()} · {Array.isArray(items) ? items.length : 0}</Text>
                       {(items as any[]).map((item: any) => (
                         <View key={item.card_id} style={{ marginTop: 5 }}>
-                          <Text style={{ color: '#fff', fontSize: 11 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
+                          <Text style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 11 }}>• {item.label} — {item.evidence_status || 'unreviewed'}; missing context: {(item.missing_context || []).join(', ') || 'none reported'}</Text>
                           {item.discovery_status === 'not_seeded_not_expert_reviewed' ? <Text style={{ color: '#fbbf24', fontSize: 9, marginTop: 3 }}>DRAFT DISCOVERY LEAD · NOT EXPERT REVIEWED</Text> : null}
                           {(item.source_refs || []).length > 0 ? (
                             <View style={{ marginTop: 4 }}>
@@ -518,7 +518,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       <Text style={{ color: '#fbbf24', fontSize: 11, fontWeight: '900' }}>LABORATORY / FIELD VERIFICATION ESCALATION</Text>
                       {result.multi_view_case.structured_differentials.laboratory_escalations.map((item: any, index: number) => (
                         <View key={item.card_id + index} style={{ marginTop: 7 }}>
-                          <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{item.card_id}</Text>
+                          <Text style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 11, fontWeight: '800' }}>{item.card_id}</Text>
                           <Text style={{ color: '#fcd34d', fontSize: 10, marginTop: 3 }}>{item.trigger}</Text>
                           {item.recommended_tests.map((test: string, i: number) => <Text key={i} style={{ color: '#e5e7eb', fontSize: 10, marginTop: 3 }}>• {test}</Text>)}
                         </View>
@@ -570,7 +570,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               {result.diagnostic_status === 'provisional_triage' && (result.recommended_capture_views || []).length > 0 ? (
                 <View style={{ padding: 14, borderRadius: 12, marginBottom: 14, backgroundColor: 'rgba(0,255,136,0.07)', borderWidth: 1, borderColor: 'rgba(0,255,136,0.35)' }}>
                   <Text style={{ color: '#00ff88', fontSize: 11, fontWeight: '900', marginBottom: 8 }}>MORE VIEWS NEEDED</Text>
-                  <Text style={{ color: '#fff', fontSize: 11, lineHeight: 17, marginBottom: 10 }}>Capture these additional views to improve the evidence record. They are not yet jointly interpreted by the API.</Text>
+                  <Text style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 11, lineHeight: 17, marginBottom: 10 }}>Capture these additional views to improve the evidence record. They are not yet jointly interpreted by the API.</Text>
                   {result.recommended_capture_views.map((view: string) => (
                     <Text key={view} style={{ color: '#d1fae5', fontSize: 11, marginBottom: 3 }}>• {getCaptureProfile(view).label}</Text>
                   ))}
@@ -583,7 +583,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
               {result.diagnostic_status === 'provisional_triage' ? (
                 <View style={{ padding: 14, borderRadius: 12, marginBottom: 14, backgroundColor: 'rgba(255,179,0,0.12)', borderWidth: 1, borderColor: '#ffb300' }}>
                   <Text style={{ color: '#ffb300', fontSize: 12, fontWeight: '900', marginBottom: 6 }}>NO CONFIRMED DIAGNOSIS</Text>
-                  <Text style={{ color: '#fff', fontSize: 12, lineHeight: 18 }}>{result.diagnostic_message || 'The scientific evidence release gate is closed.'}</Text>
+                  <Text style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 12, lineHeight: 18 }}>{result.diagnostic_message || 'The scientific evidence release gate is closed.'}</Text>
                 </View>
               ) : null}
 
@@ -665,7 +665,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                           }}>
                             ⚠ {String(flag.type || '').toUpperCase().replace('_', ' ')} · {String(flag.severity || '').toUpperCase()}
                           </Text>
-                          <Text style={{ fontSize: 12, color: '#fff', lineHeight: 18 }}>
+                          <Text style={{ fontSize: 12, color: (soilMode ? '#000000' : '#fff'), lineHeight: 18 }}>
                             {flag.message}
                           </Text>
                         </View>
@@ -693,7 +693,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                         >
                           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
                             <Text style={{
-                              fontSize: 13, fontWeight: '900', color: '#fff', flex: 1,
+                              fontSize: 13, fontWeight: '900', color: (soilMode ? '#000000' : '#fff'), flex: 1,
                             }}>
                               {d.card_id}
                             </Text>
@@ -758,7 +758,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       <Text style={{ fontSize: 11, fontWeight: '900', color: '#ffb300', letterSpacing: 1 }}>
                         🧪 LAB CONFIRMATION RECOMMENDED
                       </Text>
-                      <Text style={{ fontSize: 11, color: '#fff', marginTop: 4, lineHeight: 16 }}>
+                      <Text style={{ fontSize: 11, color: (soilMode ? '#000000' : '#fff'), marginTop: 4, lineHeight: 16 }}>
                         Visual evidence alone is insufficient for a definitive diagnosis. Contact your nearest extension office for a sample test.
                       </Text>
                     </View>
@@ -833,7 +833,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             >
               <Text style={{
                 fontSize: 10, fontWeight: '900',
-                color: viewTag === v.key ? palette.obsidian : '#fff',
+                color: viewTag === v.key ? palette.obsidian : (soilMode ? '#000000' : '#fff'),
                 letterSpacing: 0.3,
               }}>{v.label}</Text>
               <Text style={{ fontSize: 9, color: viewTag === v.key ? palette.obsidian : '#9ca3af', marginTop: 3 }}>
@@ -867,7 +867,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                     borderWidth: 1, borderColor: yamSpecies === item.key ? palette.neon : palette.border,
                   }}
                 >
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: yamSpecies === item.key ? palette.obsidian : '#fff' }}>
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: yamSpecies === item.key ? palette.obsidian : (soilMode ? '#000000' : '#fff') }}>
                     {item.label}
                   </Text>
                 </Pressable>
@@ -892,7 +892,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             >
               <Text style={{
                 fontSize: 11, fontWeight: '800',
-                color: growthStage === s.k ? palette.obsidian : '#fff',
+                color: growthStage === s.k ? palette.obsidian : (soilMode ? '#000000' : '#fff'),
               }}>{s.l}</Text>
             </Pressable>
           ))}
@@ -965,7 +965,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
             {diagnosticCaseId && config.contextType === 'crop' && multiViewCasesEnabled ? (
               <View style={{ marginTop: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ color: palette.neon, fontSize: 11, fontWeight: '900' }}>ACTIVE MULTI-IMAGE CASE</Text>
-                <Text style={{ color: '#fff', fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
+                <Text style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 11, marginTop: 5 }}>{caseImages.length} image(s) attached · {caseImages.map((item) => item.viewTag).join(', ')}</Text>
                 <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: palette.border }}>
                   <Text style={{ color: palette.neon, fontSize: 10, fontWeight: '900', marginBottom: 8 }}>FIELD CONTEXT · OPTIONAL BUT IMPORTANT FOR NUTRIENT / ABIOTIC DIFFERENTIALS</Text>
                   {([
@@ -984,7 +984,7 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
                       placeholder={label}
                       placeholderTextColor="#94a3b8"
                       multiline
-                      style={{ color: '#fff', fontSize: 11, minHeight: 38, paddingHorizontal: 10, paddingVertical: 8, marginTop: 6, borderRadius: 8, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(255,255,255,0.04)' }}
+                      style={{ color: (soilMode ? '#000000' : '#fff'), fontSize: 11, minHeight: 38, paddingHorizontal: 10, paddingVertical: 8, marginTop: 6, borderRadius: 8, borderWidth: 1, borderColor: palette.border, backgroundColor: 'rgba(255,255,255,0.04)' }}
                     />
                   ))}
                   <Pressable onPress={saveDiagnosticFieldContext} disabled={loading} style={[styles.actionBtn, { marginTop: 8 }]}>
@@ -1061,14 +1061,14 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   );
 }
 
-const createStyles = (p: any) => StyleSheet.create({
-  root: { flex: 1, backgroundColor: p.obsidian },
+const createStyles = (p: any, soilMode = false) => StyleSheet.create({
+  root: { flex: 1, backgroundColor: soilMode ? '#ffffff' : p.obsidian },
   bg: { flex: 1 },
-  overlay: { flex: 1 },
+  overlay: { flex: 1, backgroundColor: soilMode ? '#ffffff' : 'transparent' },
   scroll: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
   back: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: p.neon, marginBottom: 16 },
   kicker: { fontSize: 11, fontWeight: '800', letterSpacing: 2, color: p.neon },
-  title: { fontSize: 30, fontWeight: '900', color: '#fff', letterSpacing: -1, marginTop: 6 },
+  title: { fontSize: 30, fontWeight: '900', color: soilMode ? '#000000' : '#fff', letterSpacing: -1, marginTop: 6 },
   scanBar: {
     marginTop: 18, padding: 12, borderRadius: 12,
     backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.borderHi,
@@ -1080,7 +1080,7 @@ const createStyles = (p: any) => StyleSheet.create({
     marginTop: 14, padding: 16, borderRadius: 14,
     backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.border,
   },
-  selectorLabel: { fontSize: 15, color: '#fff', fontWeight: '700' },
+  selectorLabel: { fontSize: 15, color: (soilMode ? '#000000' : '#fff'), fontWeight: '700' },
   selectorCaret: { color: p.neon, fontWeight: '900', fontSize: 14 },
   cameraBox: {
     marginTop: 16, aspectRatio: 1, borderRadius: 24, overflow: 'hidden',
@@ -1113,7 +1113,7 @@ const createStyles = (p: any) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.border,
     alignItems: 'center',
   },
-  actionBtnLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: '#fff' },
+  actionBtnLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: (soilMode ? '#000000' : '#fff') },
   cta: {
     marginTop: 16, paddingVertical: 20, borderRadius: 16,
     backgroundColor: p.neon, alignItems: 'center',
@@ -1136,7 +1136,7 @@ const createStyles = (p: any) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
   },
   predRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  predLabel: { fontSize: 14, color: '#fff', fontWeight: '600', flex: 1 },
+  predLabel: { fontSize: 14, color: (soilMode ? '#000000' : '#fff'), fontWeight: '600', flex: 1 },
   predPct: { fontSize: 14, color: p.neon, fontWeight: '900' },
   barBg: { height: 6, backgroundColor: 'rgba(0,255,136,0.15)', borderRadius: 3, overflow: 'hidden' },
   barFill: { height: '100%', backgroundColor: p.neon, borderRadius: 3 },
@@ -1161,6 +1161,6 @@ const createStyles = (p: any) => StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.05)',
   },
   modalItemActive: { backgroundColor: p.neonSoft, borderWidth: 1, borderColor: p.borderHi },
-  modalLabel: { fontSize: 15, color: '#fff', fontWeight: '600', flex: 1 },
+  modalLabel: { fontSize: 15, color: (soilMode ? '#000000' : '#fff'), fontWeight: '600', flex: 1 },
   modalCheck: { color: p.neon, fontSize: 18, fontWeight: '900' },
 });
