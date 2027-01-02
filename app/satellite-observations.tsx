@@ -141,7 +141,7 @@ export default function SatelliteObservationsScreen() {
           farm = data;
         }
         if (cancelled || !farm) return;
-        const boundary = parseBoundary(farm.polygon || farm.boundary);
+        const boundary = parseBoundary(farm.boundary || farm.polygon);
         setFarmBoundary(boundary);
         const center = boundary.length >= 3
           ? { latitude: boundary.reduce((sum, point) => sum + point.latitude, 0) / boundary.length, longitude: boundary.reduce((sum, point) => sum + point.longitude, 0) / boundary.length }
