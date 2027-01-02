@@ -63,6 +63,7 @@ type WeedResult = {
   leaf_morphology?: { class?: string; description?: string; visual_evidence?: string[] };
   growth_stage_assessment?: { stage?: string; confidence?: number; visual_evidence?: string[] };
   chemical_recommendations?: Array<Record<string, any>>;
+  registered_product_options?: Array<Record<string, any>>;
   chemical_status?: string;
   management?: Record<string, any>;
   threat?: Record<string, any>;
@@ -435,6 +436,8 @@ export default function WeedIDScreen() {
             crop_verification_id: cropVerificationId,
             crop_key: cropScientific || cropName,
             ...(locationInfo?.countryCode ? { country_code: locationInfo.countryCode } : {}),
+            ...(locationInfo?.state ? { state_name: locationInfo.state } : {}),
+            ...(locationInfo?.lga ? { lga_name: locationInfo.lga } : {}),
             ...(locationInfo?.state ? { region_code: locationInfo.countryCode === 'NG' ? ({
               'Abia':'NG-AB','Adamawa':'NG-AD','Akwa Ibom':'NG-AK','Anambra':'NG-AN','Bauchi':'NG-BA',
               'Bayelsa':'NG-BY','Benue':'NG-BE','Borno':'NG-BO','Cross River':'NG-CR','Delta':'NG-DE',
@@ -848,9 +851,9 @@ export default function WeedIDScreen() {
 
             {result.chemical_recommendations?.length ? (
               <View style={styles.infoCard}>
-                <Text style={styles.cardKicker}>VERIFIED REGISTERED CHEMICAL OPTIONS</Text>
+                <Text style={styles.cardKicker}>REGISTERED PRODUCT · LOCAL STOCK VERIFIED</Text>
                 <Text style={styles.infoBody}>{pretty(result.chemical_recommendations)}</Text>
-                <Text style={styles.metricSub}>Follow the current product label and local regulatory guidance. Stock availability is shown only when supplier data is verified.</Text>
+                <Text style={styles.metricSub}>Stock records are location- and time-bound. Confirm the supplier still has stock and follow the exact approved label. GAIA does not invent application rates.</Text>
               </View>
             ) : (
               <View style={styles.warningCard}>
@@ -858,10 +861,22 @@ export default function WeedIDScreen() {
                 <Text style={styles.warningBody}>
                   {result.chemical_status === 'country_unknown'
                     ? 'Country not established. GAIA will not recommend a pesticide until jurisdiction is known.'
-                    : 'No verified country-registered product and crop/weed label match was found. Do not select a herbicide based on an AI guess.'}
+                    : result.chemical_status === 'registered_but_stock_unverified'
+                    ? 'A registered product may match this crop, weed and growth stage, but GAIA has no current verified supplier stock in this LGA. Do not treat it as available to buy.'
+                    : 'No current country-registered product with a verified crop, weed and growth-stage label match was found. Do not select a herbicide based on an AI guess.'}
                 </Text>
+                {result.registered_product_options?.length ? (
+                  <Text style={styles.metricSub}>Registration records found (local stock not verified): {pretty(result.registered_product_options)}</Text>
+                ) : null}
               </View>
             )}
+
+            {result.prevention?.length ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>PREVENTION · STOP RE-INFESTATION</Text>
+                <Text style={styles.infoBody}>{pretty(result.prevention)}</Text>
+              </View>
+            ) : null}
 
             {result.management ? (
               <View style={styles.infoCard}>
