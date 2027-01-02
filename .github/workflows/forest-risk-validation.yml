@@ -1,0 +1,28 @@
+name: GAIA forest risk classification tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/utils/forestRisk.ts"
+      - "tests/forestRisk.test.mts"
+      - ".github/workflows/forest-risk-validation.yml"
+      - "app/forest-intelligence.tsx"
+  pull_request:
+    paths:
+      - "src/utils/forestRisk.ts"
+      - "tests/forestRisk.test.mts"
+      - ".github/workflows/forest-risk-validation.yml"
+      - "app/forest-intelligence.tsx"
+
+jobs:
+  forest-risk-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run forest risk classification tests
+        run: node --experimental-transform-types --test tests/forestRisk.test.mts
