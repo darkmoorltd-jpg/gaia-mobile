@@ -33,12 +33,12 @@ export default function SurveyPlan() {
     setLoading(true);
     const { data } = await supabase
       .from('farms')
-      .select('id, name, crop, state, lga, polygon, area_hectares, centroid_lat, centroid_lng, centroid_lon')
+      .select('id, name, crop, state, lga, polygon, boundary, area_hectares, centroid_lat, centroid_lng, centroid_lon')
       .eq('id', farmId)
       .maybeSingle();
     if (data) {
       setFarm(data);
-      setPoints(parseBoundary(data.polygon));
+      setPoints(parseBoundary(data.boundary || data.polygon));
     } else {
       setFarm(null);
     }
