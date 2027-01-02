@@ -805,7 +805,8 @@ function Voice() {
     }
     setLastCitations(citations);
     const sourceNote = citations.length ? '\n\n_Sources retrieved: ' + citations.map((item: any) => `[${item.id}] ${item.document_title || 'Knowledge source'}${item.page ? ' p.' + item.page : ''}`).join(' · ') + '_' : '';
-    return String(data.answer || '').trim() + sourceNote;
+    const evidenceNote = data?.gate?.verification_status === 'verified' ? '' : '\n\n_Evidence status: NOT INDEPENDENTLY VERIFIED. Confirm important agricultural, veterinary and safety-critical decisions with a qualified professional._';
+    return String(data.answer || '').trim() + sourceNote + evidenceNote;
   };
   // ── Send text ──
   const sendText = async () => {
