@@ -1345,7 +1345,6 @@ function Voice() {
 
         <Modal visible={showSidebar} transparent animationType="fade" onRequestClose={()=>setShowSidebar(false)}>
           <View style={styles.sidebarOverlay}>
-            <Pressable style={styles.sidebarScrim} onPress={()=>setShowSidebar(false)} />
             <SafeAreaView style={[styles.sidebarPanel,{backgroundColor:theme.surface,borderRightColor:theme.border}]}>
               <View style={styles.sidebarTop}>
                 <View style={styles.sidebarBrandRow}>
@@ -1386,6 +1385,7 @@ function Voice() {
                 <Ionicons name="settings-outline" size={18} color={theme.muted} />
               </Pressable>
             </SafeAreaView>
+            <Pressable style={styles.sidebarScrim} onPress={()=>setShowSidebar(false)} />
           </View>
         </Modal>
       </SafeAreaView>
