@@ -748,7 +748,7 @@ function Voice() {
         const result: any = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, quality: 0.85 });
         if (!result.canceled && result.assets?.length) await uploadSelectedFiles(result.assets.map((a: any) => ({ uri: a.uri, name: a.fileName || 'image.jpg', mimeType: a.mimeType || 'image/jpeg' })));
       } },
-      { text: 'Files (PDF, Word, PowerPoint, Excel, TXT)', onPress: async () => {
+      { text: 'Files (PDF, Word, PowerPoint, Excel, CSV, TXT, MD, JSON)', onPress: async () => {
         const result: any = await DocumentPicker.getDocumentAsync({
           type: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/plain', 'text/csv', 'text/markdown', 'application/json'],
           multiple: true, copyToCacheDirectory: true,
@@ -1488,7 +1488,7 @@ function Voice() {
                 </Pressable>
               )}
             </View>
-            <Text style={[styles.gptFooter,{color:theme.muted}]}>Upload photos, scanned PDFs, Word, PowerPoint, Excel and TXT files for DeepSeek analysis. Files stay private to this conversation.</Text>
+            <Text style={[styles.gptFooter,{color:theme.muted}]}>Upload photos, scanned PDFs, Word, PowerPoint, Excel, CSV, TXT, MD and JSON files (up to 10 MB each). Files stay private to this conversation.</Text>
             <Text style={[styles.gptFooter,{color:theme.muted}]}>GAIAGPT can make mistakes. Check important information.</Text>
           </View>
         </KeyboardAvoidingView>
