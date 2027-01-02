@@ -405,9 +405,9 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
 
     return (
       <View style={styles.root}>
-        <ImageBackground source={{ uri: backdrop }} style={styles.bg} imageStyle={{ opacity: 0.18 }}>
+        <ImageBackground source={{ uri: backdrop }} style={styles.bg} imageStyle={{ opacity: soilMode ? 0 : 0.18 }}>
           <ConfettiBurst fire={confettiFire} origin="top" />
-          <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)'] as any} style={styles.overlay}>
+          <LinearGradient colors={(soilMode ? ['#ffffff', '#ffffff'] : ['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.9)']) as any} style={styles.overlay}>
             <ScrollView contentContainerStyle={styles.scroll}>
               <Pressable onPress={() => { setResult(null); setFollowUpOf(null); setDiagnosticCaseId(null); setCaseImages([]); setFieldContext({ field_pattern: '', soil_test: '', tissue_test: '', soil_ph: '', weather_history: '', irrigation_or_waterlogging_history: '', fertilizer_history: '', herbicide_or_spray_history: '' }); setContextSaved(false); }}>
                 <Text style={styles.back}>NEW SCAN</Text>
@@ -1072,14 +1072,14 @@ const createStyles = (p: any, soilMode = false) => StyleSheet.create({
   title: { fontSize: 30, fontWeight: '900', color: soilMode ? '#000000' : '#fff', letterSpacing: -1, marginTop: 6 },
   scanBar: {
     marginTop: 18, padding: 12, borderRadius: 12,
-    backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.borderHi,
+    backgroundColor: soilMode ? '#f3f4f6' : 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.borderHi,
     alignSelf: 'flex-start',
   },
   scanText: { fontSize: 12, fontWeight: '800', letterSpacing: 1.5, color: p.neon },
   selector: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     marginTop: 14, padding: 16, borderRadius: 14,
-    backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.border,
+    backgroundColor: soilMode ? '#f3f4f6' : 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: p.border,
   },
   selectorLabel: { fontSize: 15, color: (soilMode ? '#000000' : '#fff'), fontWeight: '700' },
   selectorCaret: { color: p.neon, fontWeight: '900', fontSize: 14 },
@@ -1134,7 +1134,7 @@ const createStyles = (p: any, soilMode = false) => StyleSheet.create({
   sectionLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1.5, color: 'rgba(255,255,255,0.6)', marginTop: 22, marginBottom: 10 },
   predCard: {
     padding: 14, borderRadius: 14, marginBottom: 8,
-    backgroundColor: 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
+    backgroundColor: soilMode ? '#f3f4f6' : 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
   },
   predRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
   predLabel: { fontSize: 14, color: (soilMode ? '#000000' : '#fff'), fontWeight: '600', flex: 1 },
@@ -1146,7 +1146,7 @@ const createStyles = (p: any, soilMode = false) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)', borderWidth: 1, borderColor: p.border,
   },
   actionTitle: { fontSize: 14, color: p.neon, fontWeight: '800' },
-  adviceCard: { padding: 16, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: 1, borderColor: p.border, marginBottom: 12 },
+  adviceCard: { padding: 16, borderRadius: 14, backgroundColor: soilMode ? '#f3f4f6' : 'rgba(0,0,0,0.45)', borderWidth: 1, borderColor: p.border, marginBottom: 12 },
   adviceLoading: { color: p.textMuted, fontSize: 12, marginTop: 8, textAlign: 'center' },
   actionBody: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 6, lineHeight: 19 },
   divider: { height: 1, backgroundColor: p.border, marginVertical: 12 },
