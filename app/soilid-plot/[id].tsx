@@ -123,7 +123,7 @@ export default function SoilPlot() {
               {texture ? (
                 <View style={{ marginTop: 10, padding: 10, backgroundColor: 'rgba(0,255,136,0.08)', borderRadius: 8 }}>
                   <Text style={{ fontSize: 11, fontWeight: '900', color: palette.neon, letterSpacing: 1 }}>CLASSIFICATION</Text>
-                  <Text style={{ fontSize: 13, color: palette.text, marginTop: 4 }}>
+                  <Text style={{ fontSize: 13, color: '#111827', marginTop: 4 }}>
                     {TEXTURE_LABELS[texture] || texture}
                   </Text>
                 </View>
@@ -166,27 +166,27 @@ export default function SoilPlot() {
 
 function KV({ k, v }: { k: string; v: string }) {
   return (
-    <View style={{ flexDirection: 'row', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.04)' }}>
-      <Text style={{ fontSize: 12, color: '#888', width: 130 }}>{k}</Text>
-      <Text style={{ flex: 1, fontSize: 13, color: '#fff', fontWeight: '600' }}>{v}</Text>
+    <View style={{ flexDirection: 'row', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: '#e5e7eb' }}>
+      <Text style={{ fontSize: 12, color: '#4b5563', width: 130 }}>{k}</Text>
+      <Text style={{ flex: 1, fontSize: 13, color: '#111827', fontWeight: '700' }}>{v}</Text>
     </View>
   );
 }
 
 const createStyles = (p: any) => StyleSheet.create({
-  container: { flex: 1, backgroundColor: p.obsidian },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: p.obsidian },
+  container: { flex: 1, backgroundColor: '#ffffff' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#ffffff' },
   scroll: { padding: 20, paddingTop: 60, paddingBottom: 60 },
-  back: { fontSize: 11, fontWeight: '800', color: p.textMuted, letterSpacing: 1.5, marginBottom: 12 },
+  back: { fontSize: 11, fontWeight: '800', color: '#4b5563', letterSpacing: 1.5, marginBottom: 12 },
   kicker: { fontSize: 11, fontWeight: '800', color: p.neon, letterSpacing: 2 },
-  title: { fontSize: 26, fontWeight: '900', color: p.text, letterSpacing: -0.5, marginTop: 6 },
+  title: { fontSize: 26, fontWeight: '900', color: '#111827', letterSpacing: -0.5, marginTop: 6 },
   sub: { fontSize: 12, color: p.textMuted, marginTop: 4, marginBottom: 20 },
-  scoreCard: { padding: 24, borderRadius: 20, borderWidth: 2, backgroundColor: p.surface, alignItems: 'center', marginBottom: 16 },
+  scoreCard: { padding: 24, borderRadius: 20, borderWidth: 2, backgroundColor: '#f8fafc', alignItems: 'center', marginBottom: 16 },
   scoreLabel: { fontSize: 10, fontWeight: '900', color: p.textMuted, letterSpacing: 1.5 },
   scoreVal: { fontSize: 64, fontWeight: '900', letterSpacing: -3 },
   scoreSub: { fontSize: 11, color: p.textMuted, marginTop: 4 },
-  scoreMeta: { fontSize: 10, color: p.textDim, marginTop: 8 },
-  emptyCard: { padding: 24, borderRadius: 16, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface, alignItems: 'center', marginBottom: 16 },
+  scoreMeta: { fontSize: 10, color: '#6b7280', marginTop: 8 },
+  emptyCard: { padding: 24, borderRadius: 16, borderWidth: 1, borderColor: '#e5e7eb', backgroundColor: p.surface, alignItems: 'center', marginBottom: 16 },
   emptyIcon: { fontSize: 48, marginBottom: 8 },
   emptyTitle: { fontSize: 16, fontWeight: '900', color: p.text, marginBottom: 6 },
   emptyBody: { fontSize: 12, color: p.textMuted, textAlign: 'center', lineHeight: 18, marginBottom: 16 },
