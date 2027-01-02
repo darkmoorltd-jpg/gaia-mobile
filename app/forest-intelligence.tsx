@@ -171,6 +171,11 @@ export default function ForestIntelligenceScreen() {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !sessionData.session?.access_token) throw new Error('Please sign in again to run Forest Intelligence.');
       const token = sessionData.session.access_token;
+      const capabilities = await apiRequest('/capabilities', token);
+      if (capabilities?.processing_jobs?.worker_execution_configured !== true) {
+        setError('Forest processing is not available yet. Your farm data has not been submitted or queued. The processing worker must be deployed and verified first.');
+        return;
+      }
       const idempotencyKey = `forest-${selectedFarmId}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
       const created = await apiRequest('/jobs', token, {
         method: 'POST',
