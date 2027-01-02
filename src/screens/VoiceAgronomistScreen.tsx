@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform,
   Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet,
-  Text, TextInput, View,
+  Text, TextInput, View, useColorScheme,
 } from 'react-native';
 import { useAudioRecorder, useAudioStream, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -26,7 +26,8 @@ import type { StreamingOnnxVad } from 'src/utils/streamingOnnxVad';
 import { StreamingVadPcmFramer } from 'src/utils/streamingVadPcmFramer';
 import { resolveLanguage } from 'src/utils/language';
 import VoiceHero from 'src/components/VoiceHero';
-import { getVoicePalette, ThemeMode, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
+import { getVoicePalette, VoiceState, VoicePalette } from 'src/theme/voiceTheme';
+import { useThemeMode } from 'src/store/themeMode';
 import { captureAgriculturalEvent, classifyAgriculturalConversation, sanitizeAgriculturalResearchText } from 'src/utils/agriculturalData';
 import { toByteArray } from 'base64-js';
 import { GaiaAudioEngine, GaiaAecMode, AecPcmTrialRecorder, PcmEvidenceTrial } from '../../modules/gaia-audio-engine';
@@ -266,7 +267,13 @@ function Voice() {
 
   const [screen, setScreen] = useState<Screen>('chat');
   const [showSidebar, setShowSidebar] = useState(false);
-  const [themeMode, setThemeMode] = useState<ThemeMode>('dark');
+  // Follow the app-wide Settings > Theme preference (including System/Auto).
+  const savedThemeMode = useThemeMode((state) => state.mode);
+  const systemColorScheme = useColorScheme();
+  const themeMode: 'light' | 'dark' =
+    savedThemeMode === 'auto'
+      ? (systemColorScheme === 'dark' ? 'dark' : 'light')
+      : savedThemeMode;
   const theme = useMemo(() => getVoicePalette(themeMode), [themeMode]);
 
   const [sessionId, setSessionId] = useState<string>(newSessionId());
@@ -1369,6 +1376,7 @@ function Voice() {
                 {icon:'cloud-upload-outline',label:'Upload knowledge',run:()=>router.push('/knowledge/upload' as any)},
                 {icon:'map-outline',label:'Farm mapping',run:()=>router.push('/farming-map' as any)},
                 {icon:'home-outline',label:'My farms',run:()=>router.push('/farms' as any)},
+                {icon:'settings-outline',label:'App settings',run:()=>router.push('/settings' as any)},
               ].map(item=>(
                 <Pressable key={item.label} onPress={()=>{setShowSidebar(false);item.run();}} style={styles.sidebarLink}>
                   <Ionicons name={item.icon as any} size={18} color={theme.muted} />
