@@ -85,10 +85,11 @@ serve(async (req) => {
     const body = await req.json();
     const farmId = body.farm_id as string | undefined;
     const plotId = body.plot_id as string | undefined;
-    const indexType = (body.index_type || "NDVI") as IndexType;
+    const requestedIndex = String(body.index_type || "NDVI").toUpperCase();
+    const indexTypes: IndexType[] = requestedIndex === "ALL" ? ["NDVI", "NDMI", "NDWI", "SAVI", "EVI"] : [requestedIndex as IndexType];
     const daysBack = Math.min(90, Math.max(5, Number(body.days_back || 30)));
     if (!farmId) throw new Error("farm_id is required");
-    if (!["NDVI", "NDMI", "NDWI", "SAVI", "EVI"].includes(indexType)) {
+    if (indexTypes.some((value) => !["NDVI", "NDMI", "NDWI", "SAVI", "EVI"].includes(value))) {
       throw new Error("Unsupported satellite index");
     }
 
@@ -137,113 +138,68 @@ serve(async (req) => {
       throw new Error("A saved GeoJSON farm polygon is required before satellite analysis");
     }
 
-    const clientId = Deno.env.get("COPERNICUS_CLIENT_ID");
-    const clientSecret = Deno.env.get("COPERNICUS_CLIENT_SECRET");
-    if (!clientId || !clientSecret) {
-      return new Response(JSON.stringify({
-        ok: false,
-        error: "Real satellite processing is not configured. Copernicus credentials are required; no synthetic readings will be generated.",
-      }), { status: 503, headers: { ...cors, "Content-Type": "application/json" } });
-    }
-
-    const token = await getCopernicusToken(clientId, clientSecret);
-    const to = new Date();
-    const from = new Date(to.getTime() - daysBack * 86400000);
-    const isoDay = (d: Date) => d.toISOString().slice(0, 10);
-    const fromDay = isoDay(from);
-    const toDay = isoDay(to);
-
-    const requestBody = {
-      input: {
-        bounds: {
-          geometry: polygon,
-          properties: { crs: "http://www.opengis.net/def/crs/EPSG/0/4326" },
-        },
-        data: [{
-          type: "sentinel-2-l2a",
-          dataFilter: { maxCloudCoverage: 80, mosaickingOrder: "leastCC" },
-        }],
-      },
-      aggregation: {
-        timeRange: { from: `${fromDay}T00:00:00Z`, to: `${toDay}T23:59:59Z` },
-        aggregationInterval: { of: "P5D" },
-        lastIntervalBehavior: "SHORTEN",
-        evalscript: evalscriptFor(indexType),
-        resx: 10,
-        resy: 10,
-      },
-      calculations: {
-        index: { statistics: { default: { percentiles: { k: [10, 50, 90] } } } },
-      },
-    };
-
-    const statsResponse = await fetch("https://sh.dataspace.copernicus.eu/statistics/v1", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(requestBody),
-    });
-    if (!statsResponse.ok) {
-      const detail = (await statsResponse.text()).slice(0, 1200);
-      throw new Error(`Copernicus Statistics API failed (${statsResponse.status}): ${detail}`);
-    }
-
-    const statsPayload = await statsResponse.json();
-    const intervals = Array.isArray(statsPayload?.data) ? statsPayload.data : [];
-    const rows = [];
-    for (const item of intervals) {
-      const stats = item?.outputs?.index?.bands?.B0?.stats;
-      const sampleCount = Number(stats?.sampleCount ?? 0);
-      const noDataCount = Number(stats?.noDataCount ?? 0);
-      const validPixelCount = Math.max(0, sampleCount - noDataCount);
-      if (!stats || !Number.isFinite(Number(stats.mean)) || validPixelCount <= 0) continue;
-      const intervalStart = item?.interval?.from || item?.interval?.to;
-      if (!intervalStart) continue;
-      const capturedDate = String(intervalStart).slice(0, 10);
-      const percentile = (key: string) => {
-        const values = stats.percentiles || {};
-        const match = Object.keys(values).find((candidate) => Number(candidate) === Number(key));
-        return match == null ? null : Number(values[match]);
-      };
-      const row = {
-        farm_id: farmId,
-        plot_id: plotId || null,
-        captured_date: capturedDate,
-        index_type: indexType,
-        mean_value: Number(stats.mean),
-        min_value: Number(stats.min),
-        max_value: Number(stats.max),
-        p10: percentile("10"),
-        p50: percentile("50"),
-        p90: percentile("90"),
-        std_dev: stats.stDev == null ? null : Number(stats.stDev),
-        pixel_count: validPixelCount,
-        cloud_pct: null,
-        healthy_pct: null,
-        moderate_pct: null,
-        stressed_pct: null,
-        bare_pct: null,
-        source: "copernicus-sentinel-2-l2a-statistics",
-        raw_response: item,
-      };
-      const { error: writeError } = await admin.from("farm_satellite_snapshots")
-        .upsert(row, { onConflict: "farm_id,plot_scope_id,captured_date,index_type" });
-      if (writeError) throw new Error(`Could not persist satellite observation: ${writeError.message}`);
-      rows.push({ captured_date: capturedDate, mean_value: row.mean_value, pixel_count: row.pixel_count });
-    }
+    const indexResults = await Promise.all(indexTypes.map(async (indexType) => {
+      const renderResponse = await fetch("https://gaia-api-xuly.onrender.com/satellite/plot-statistics", {
+        method: "POST",
+        headers: { Authorization: authHeader, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ polygon, index_type: indexType, days_back: daysBack }),
+      });
+      if (!renderResponse.ok) {
+        const detail = (await renderResponse.text()).slice(0, 500);
+        throw new Error(`Render satellite proxy failed for ${indexType} (${renderResponse.status}): ${detail || "No error detail returned"}`);
+      }
+      const statsPayload = await renderResponse.json();
+      if (!statsPayload?.ok) throw new Error(statsPayload?.error || `Invalid Render response for ${indexType}`);
+      const intervals = Array.isArray(statsPayload?.data) ? statsPayload.data : [];
+      const saved: any[] = [];
+      for (const item of intervals) {
+        const bands = item?.outputs?.index?.bands || {};
+        const bandStats = bands.B0?.stats || bands.b0?.stats || Object.values(bands)[0]?.stats;
+        const stats: any = bandStats;
+        if (!stats || stats.mean == null || !Number.isFinite(Number(stats.mean))) continue;
+        const sampleCount = Number(stats.sampleCount ?? 0);
+        const noDataCount = Number(stats.noDataCount ?? 0);
+        const validPixelCount = Math.max(0, sampleCount - noDataCount);
+        if (validPixelCount <= 0) continue;
+        const intervalStart = item?.interval?.from || item?.interval?.to;
+        if (!intervalStart) continue;
+        const capturedDate = String(intervalStart).slice(0, 10);
+        const percentile = (key: string) => {
+          const values = stats.percentiles || {};
+          const match = Object.keys(values).find((candidate) => Number(candidate) === Number(key));
+          return match == null ? null : Number(values[match]);
+        };
+        const row = {
+          farm_id: farmId, plot_id: plotId || null, captured_date: capturedDate, index_type: indexType,
+          mean_value: Number(stats.mean), min_value: stats.min == null ? null : Number(stats.min),
+          max_value: stats.max == null ? null : Number(stats.max), p10: percentile("10"), p50: percentile("50"),
+          p90: percentile("90"), std_dev: stats.stDev == null ? null : Number(stats.stDev),
+          pixel_count: validPixelCount, cloud_pct: null, healthy_pct: null, moderate_pct: null,
+          stressed_pct: null, bare_pct: null, source: "copernicus-sentinel-2-l2a-statistics", raw_response: item,
+        };
+        const { error: writeError } = await admin.from("farm_satellite_snapshots")
+          .upsert(row, { onConflict: "farm_id,plot_scope_id,captured_date,index_type" });
+        if (writeError) throw new Error(`Could not persist ${indexType} observation: ${writeError.message}`);
+        saved.push({ captured_date: capturedDate, mean_value: row.mean_value, pixel_count: row.pixel_count });
+      }
+      return { index_type: indexType, rows: saved };
+    }));
+    const rows = indexResults.flatMap((result) => result.rows.map((row) => ({ ...row, index_type: result.index_type })));
+    const completedIndices = [...new Set(rows.map((row) => row.index_type))];
+    const emptyIndices = indexTypes.filter((indexType) => !completedIndices.includes(indexType));
 
     return new Response(JSON.stringify({
       ok: true,
       farm_id: farmId,
       plot_id: plotId || null,
-      index_type: indexType,
+      index_types: indexTypes,
+      completed_indices: completedIndices,
+      empty_indices: emptyIndices,
       source: "copernicus-sentinel-2-l2a",
       rows_written: rows.length,
       observations: rows,
-      message: rows.length ? "Real Sentinel-2 observations stored." : "No usable Sentinel-2 observations were returned for this period. Try a wider date range.",
+      distribution_status: "unavailable_without_pixel_class_histogram",
+      message: rows.length ? "Sentinel-2 index observations stored. Pixel-class distribution is not yet computed." : "Copernicus returned no usable observations for the requested period and polygon. Existing database readings were not refreshed.",
     }), { headers: { ...cors, "Content-Type": "application/json" } });
   } catch (error: any) {
     return new Response(JSON.stringify({ ok: false, error: error?.message || "Satellite analysis failed" }), {
