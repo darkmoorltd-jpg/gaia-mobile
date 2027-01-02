@@ -763,7 +763,7 @@ function Voice() {
         const result: any = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 });
         if (!result.canceled && result.assets?.length) {
           const a = result.assets[0];
-          await uploadSelectedFiles([{ uri: a.uri, name: a.fileName || 'camera-image.jpg', mimeType: a.mimeType || 'image/jpeg' }]);
+          await uploadSelectedFiles([{ uri: a.uri, name: a.fileName || 'camera-image.jpg', mimeType: attachmentMimeType(a.fileName || 'image.jpg', a.mimeType) }]);
         }
       } },
       { text: 'Photo library', onPress: async () => {
