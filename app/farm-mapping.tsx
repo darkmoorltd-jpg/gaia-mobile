@@ -452,7 +452,7 @@ export default function FarmMapping() {
 
   const addAtMe = () => {
     if (!liveLocation) return Alert.alert('Waiting for GPS');
-    if (liveLocation.accuracy > 20) {
+    if (liveLocation.accuracy == null || liveLocation.accuracy <= 0 || liveLocation.accuracy > 20) {
       Alert.alert('Poor GPS', `${gps.short}. Continue?`, [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Continue', onPress: () => pushPoint({ latitude: liveLocation.latitude, longitude: liveLocation.longitude }) },
@@ -529,7 +529,7 @@ export default function FarmMapping() {
       }
     }
     if (!liveLocation) warnings.push('No live GPS — manual placement only');
-    else if (liveLocation.accuracy > 20) warnings.push(`GPS ${gps.short} — boundaries may be off 20m+`);
+    else if (liveLocation.accuracy == null || liveLocation.accuracy <= 0 || liveLocation.accuracy > 20) warnings.push(`GPS ${gps.short} — accuracy is unavailable or worse than 20m`);
     for (const p of points) {
       if (!Number.isFinite(p.latitude) || !Number.isFinite(p.longitude) || Math.abs(p.latitude) > 90 || Math.abs(p.longitude) > 180) {
         errors.push('Invalid coordinate'); break;
