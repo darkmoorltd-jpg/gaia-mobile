@@ -642,10 +642,20 @@ function Voice() {
     const { data: { session } } = await supabase.auth.getSession();
     const token = session?.access_token;
     if (!token) throw new Error('Please sign in again to upload or analyse files.');
+    const sessionTitle = 'GAIAGPT session ' + sessionId;
+    const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token };
+    const existingResponse = await fetch(API_BASE + '/assistant/conversations?limit=100', { headers });
+    if (existingResponse.ok) {
+      const existingData = await existingResponse.json();
+      const existing = (existingData?.conversations || []).find((item: any) => item.title === sessionTitle);
+      if (existing?.id) {
+        assistantConversationIdRef.current = String(existing.id);
+        setAssistantConversationId(String(existing.id));
+        return String(existing.id);
+      }
+    }
     const response = await fetch(API_BASE + '/assistant/conversations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ title: 'GAIAGPT conversation' }),
+      method: 'POST', headers, body: JSON.stringify({ title: sessionTitle }),
     });
     if (!response.ok) throw new Error('GAIAGPT could not create a secure conversation.');
     const data = await response.json();
@@ -734,11 +744,15 @@ function Voice() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
-      if (token && assistantConversationId) {
-        await fetch(API_BASE + '/assistant/conversations/' + assistantConversationId + '/attachments/' + attachment.id, {
+      if (token && assistantConversationIdRef.current) {
+        const removed = await fetch(API_BASE + '/assistant/conversations/' + assistantConversationIdRef.current + '/attachments/' + attachment.id, {
           method: 'DELETE', headers: { Authorization: 'Bearer ' + token },
         });
+        if (!removed.ok) throw new Error('GAIA could not securely remove this attachment.');
       }
+    } catch (error: any) {
+      Alert.alert('Could not remove file', error?.message || 'Try again.');
+      return;
     } finally {
       setPendingAttachments(previous => previous.filter(item => item.id !== attachment.id));
     }
