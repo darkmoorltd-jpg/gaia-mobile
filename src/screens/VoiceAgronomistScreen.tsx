@@ -320,6 +320,7 @@ function Voice() {
   const assistantConversationIdRef = useRef<string | null>(null);
   const [pendingAttachments, setPendingAttachments] = useState<ChatAttachment[]>([]);
   const [attachmentBusy, setAttachmentBusy] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -739,7 +740,7 @@ function Voice() {
     const token = session?.access_token;
     if (!token) throw new Error('Please sign in again.');
     const conversationId = await ensureAssistantConversation();
-    const result = await FileSystem.uploadAsync(
+    const task = FileSystem.createUploadTask(
       API_BASE + '/assistant/conversations/' + conversationId + '/attachments',
       file.uri,
       {
@@ -749,7 +750,13 @@ function Voice() {
         mimeType: file.mimeType,
         headers: { Authorization: 'Bearer ' + token },
       },
+      progress => {
+        const total = progress.totalBytesExpectedToSend || 0;
+        setUploadProgress(total > 0 ? Math.min(100, Math.round(progress.totalBytesSent / total * 100)) : 0);
+      },
     );
+    const result = await task.uploadAsync();
+    if (!result) throw new Error('Upload was interrupted before the server responded.');
     if (result.status !== 200 && result.status !== 201) {
       let detail = 'Upload failed (' + result.status + ').';
       try { detail = JSON.parse(result.body || '{}')?.detail || detail; } catch {}
@@ -767,6 +774,7 @@ function Voice() {
       return;
     }
     setAttachmentBusy(true);
+    setUploadProgress(0);
     try {
       for (const file of files) {
         const uploaded = await uploadChatFile(file);
@@ -776,6 +784,7 @@ function Voice() {
       Alert.alert('Upload failed', error?.message || 'GAIA could not upload this file.');
     } finally {
       setAttachmentBusy(false);
+      setUploadProgress(0);
     }
   };
 
@@ -1541,7 +1550,7 @@ function Voice() {
             ) : null}
             <View style={[styles.gptComposer,{backgroundColor:theme.surface,borderColor:theme.border}]}>
               <Pressable accessibilityLabel="Attach a document" onPress={chooseChatAttachments} style={styles.gptComposerIcon}>
-                {attachmentBusy ? <ActivityIndicator size="small" color={theme.accent} /> : <Ionicons name="add-circle-outline" size={25} color={theme.ink} />}
+                {attachmentBusy ? <View style={{alignItems:'center',justifyContent:'center'}}><ActivityIndicator size="small" color={theme.accent} /><Text style={{fontSize:8,color:theme.accent,fontWeight:'800',marginTop:1}}>{uploadProgress}%</Text></View> : <Ionicons name="add-circle-outline" size={25} color={theme.ink} />}
               </Pressable>
               <TextInput value={input} onChangeText={setInput} placeholder="Message GAIAGPT" placeholderTextColor={theme.muted}
                 style={[styles.gptInput,{color:theme.ink}]} multiline returnKeyType="default" />
