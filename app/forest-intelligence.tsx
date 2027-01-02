@@ -9,6 +9,7 @@ import * as Sharing from 'expo-sharing';
 import { supabase } from '../src/api/supabase';
 import { useTheme } from '../src/theme';
 import { parseBoundary } from '../src/utils/geo';
+import { classifyForestRisk } from '../src/utils/forestRisk';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 const POLL_INTERVAL_MS = 5000;
@@ -85,26 +86,14 @@ export default function ForestIntelligenceScreen() {
         (cutoff === null || (Number.isFinite(ts) && ts >= cutoff));
     });
   }, [alerts, confidenceFilter, dateFilter]);
-  const riskAssessment = useMemo(() => {
-    const quality = String(detail?.result?.quality_status || '').toLowerCase();
-    const truncated = Boolean(glad.truncated_at_limit ?? result.glad_disturbance?.truncated_at_limit);
-    const hasSource = Boolean(gladEvidence && (glad.dataset || result.glad_disturbance?.dataset));
-    const counts = glad.confidence_counts || result.glad_disturbance?.confidence_counts || {};
-    const observedCount = (level: string) => alerts.filter((alert) =>
-      String(alert.umd_glad_landsat_alerts__confidence || 'unknown').toLowerCase() === level
-    ).length;
-    const high = Math.max(Number(counts.high || 0), observedCount('high'));
-    const nominal = Math.max(Number(counts.nominal || 0), observedCount('nominal'));
-    const low = Math.max(Number(counts.low || 0), observedCount('low'));
-    const unknown = Math.max(Number(counts.unknown || 0), observedCount('unknown'));
-    const reportedReturned = Number(glad.returned_alert_count ?? glad.alert_count_returned ?? result.glad_disturbance?.alert_count_returned ?? 0);
-    const returned = Math.max(Number.isFinite(reportedReturned) ? reportedReturned : 0, alerts.length);
-    if (!hasSource || quality !== 'valid' || truncated) return { level: 'INSUFFICIENT EVIDENCE', reason: truncated ? 'The source query reached its record cap; inventory incomplete.' : 'Source evidence is missing or quality is not valid. Do not infer low risk.', high, nominal, low, unknown, returned };
-    if (high > 0) return { level: 'ELEVATED SCREENING PRIORITY', reason: 'High-confidence GLAD disturbance alerts returned. This is not verified deforestation.', high, nominal, low, unknown, returned };
-    if (nominal > 0 || low > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, unknown, returned };
-    if (unknown > 0 || returned > 0) return { level: 'INSUFFICIENT CLASSIFICATION', reason: 'Returned records do not have a usable confidence classification. Manual review is required.', high, nominal, low, unknown, returned };
-    return { level: 'NO ALERTS RETURNED', reason: 'No GLAD disturbance alerts returned. This does not prove disturbance or forest loss is absent.', high, nominal, low, unknown, returned };
-  }, [detail, glad, gladEvidence, result, alerts]);
+  const riskAssessment = useMemo(() => classifyForestRisk({
+    hasSource: Boolean(gladEvidence && (glad.dataset || result.glad_disturbance?.dataset)),
+    qualityStatus: detail?.result?.quality_status,
+    truncated: Boolean(glad.truncated_at_limit ?? result.glad_disturbance?.truncated_at_limit),
+    confidenceCounts: glad.confidence_counts || result.glad_disturbance?.confidence_counts || {},
+    reportedReturned: glad.returned_alert_count ?? glad.alert_count_returned ?? result.glad_disturbance?.alert_count_returned ?? 0,
+    alerts,
+  }), [detail, glad, gladEvidence, result, alerts]);
   const loadHistory = useCallback(async (token: string, farmId: string) => {
     setHistoryLoading(true);
     setHistoryError('');
