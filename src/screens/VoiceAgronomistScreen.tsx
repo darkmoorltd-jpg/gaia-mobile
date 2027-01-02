@@ -744,17 +744,14 @@ function Voice() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
-      if (token && assistantConversationIdRef.current) {
-        const removed = await fetch(API_BASE + '/assistant/conversations/' + assistantConversationIdRef.current + '/attachments/' + attachment.id, {
-          method: 'DELETE', headers: { Authorization: 'Bearer ' + token },
-        });
-        if (!removed.ok) throw new Error('GAIA could not securely remove this attachment.');
-      }
+      if (!token || !assistantConversationIdRef.current) throw new Error('Your secure conversation is unavailable.');
+      const removed = await fetch(API_BASE + '/assistant/conversations/' + assistantConversationIdRef.current + '/attachments/' + attachment.id, {
+        method: 'DELETE', headers: { Authorization: 'Bearer ' + token },
+      });
+      if (!removed.ok) throw new Error('GAIA could not securely remove this attachment.');
+      setPendingAttachments(previous => previous.filter(item => item.id !== attachment.id));
     } catch (error: any) {
       Alert.alert('Could not remove file', error?.message || 'Try again.');
-      return;
-    } finally {
-      setPendingAttachments(previous => previous.filter(item => item.id !== attachment.id));
     }
   };
 
