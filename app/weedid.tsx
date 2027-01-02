@@ -9,7 +9,6 @@ import {
   StatusBar,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
@@ -24,22 +23,7 @@ import { supabase } from '../src/api/supabase';
 
 const API_BASE = 'https://gaia-api-xuly.onrender.com';
 
-const FALLBACK_CROPS = [
-  { key: 'maize', label: 'Maize' },
-  { key: 'cassava', label: 'Cassava' },
-  { key: 'rice', label: 'Rice' },
-  { key: 'yam', label: 'Yam' },
-  { key: 'tomato', label: 'Tomato' },
-  { key: 'cowpea', label: 'Cowpea' },
-  { key: 'plantain', label: 'Plantain' },
-  { key: 'sorghum', label: 'Sorghum' },
-  { key: 'groundnut', label: 'Groundnut' },
-  { key: 'cocoa', label: 'Cocoa' },
-  { key: 'oil_palm', label: 'Oil palm' },
-  { key: 'pepper', label: 'Pepper' },
-  { key: 'okra', label: 'Okra' },
-  { key: 'soybean', label: 'Soybean' },
-];
+
 
 type WeedResult = {
   weed_name?: string;
@@ -138,8 +122,6 @@ export default function WeedIDScreen() {
   const [cropVerificationId, setCropVerificationId] = useState<string | null>(null);
   const [cropVerifying, setCropVerifying] = useState(false);
   const [cropCandidates, setCropCandidates] = useState<any[]>([]);
-  const [manualCropOpen, setManualCropOpen] = useState(false);
-  const [manualCropText, setManualCropText] = useState('');
 
   const [weedImageUri, setWeedImageUri] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -340,7 +322,7 @@ export default function WeedIDScreen() {
     } catch (e: any) {
       setError(
         e?.message ||
-          'DarkmoorAI crop verification failed. Try a clearer leaf photo or choose the crop manually.'
+          'DarkmoorAI crop verification failed. Try a clearer leaf photo.'
       );
       setStatusNote('');
     } finally {
@@ -348,46 +330,6 @@ export default function WeedIDScreen() {
     }
   };
 
-  const selectManualCrop = async (name: string) => {
-    if (!user) {
-      setError('Sign in to select a crop.');
-      return;
-    }
-    setCropVerifying(true);
-    setError('');
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const token = session?.access_token;
-      if (!token) throw new Error('Your session has expired. Sign in again.');
-      const form = new FormData();
-      form.append('declared_crop', name);
-      if (locationInfo?.countryCode) form.append('country_code', locationInfo.countryCode);
-      if (locationInfo?.state) form.append('state', locationInfo.state);
-      if (locationInfo?.lga) form.append('lga', locationInfo.lga);
-      if (locationInfo?.latitude != null) form.append('latitude', String(locationInfo.latitude));
-      if (locationInfo?.longitude != null) form.append('longitude', String(locationInfo.longitude));
-      const response = await fetch(API_BASE + '/weed/verify-crop', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token },
-        body: form,
-      });
-      const payload: any = await response.json();
-      if (!response.ok || !payload.crop_verification_id || payload.verification_status !== 'manual') {
-        throw new Error(payload.detail || 'This crop could not be matched to GAIA’s crop catalogue.');
-      }
-      setCropName(name);
-      setCropScientific(payload.top_species?.scientific_name || '');
-      setCropVerificationId(payload.crop_verification_id);
-      setCropCandidates([]);
-      setStep(2);
-      setManualCropOpen(false);
-      setStatusNote('');
-    } catch (e: any) {
-      setError(e?.message || 'Manual crop verification failed.');
-    } finally {
-      setCropVerifying(false);
-    }
-  };
 
   const diagnoseWeed = async (uriOverride?: string) => {
     const targetUri = uriOverride || weedImageUri;
@@ -580,7 +522,6 @@ export default function WeedIDScreen() {
     setCropCandidates([]);
     setWeedImageUri(null);
     setCameraMode(null);
-    setManualCropOpen(false);
   };
 
   const gpsSummary = useMemo(() => {
@@ -986,50 +927,7 @@ export default function WeedIDScreen() {
               </View>
             </View>
 
-            <Pressable
-              onPress={() => setManualCropOpen((v) => !v)}
-              style={styles.fallbackToggle}
-            >
-              <Text style={styles.fallbackToggleText}>
-                {manualCropOpen ? 'Hide manual crop selection' : 'No crop photo? Select crop manually ›'}
-              </Text>
-            </Pressable>
 
-            {manualCropOpen ? (
-              <View style={styles.infoCard}>
-                <View style={styles.chipWrap}>
-                  {FALLBACK_CROPS.map((item) => (
-                    <Pressable
-                      key={item.key}
-                      onPress={() => {
-                        void selectManualCrop(item.label);
-                      }}
-                      style={styles.cropChip}
-                    >
-                      <Text style={styles.cropChipText}>{item.label}</Text>
-                    </Pressable>
-                  ))}
-                </View>
-                <View style={styles.manualRow}>
-                  <TextInput
-                    value={manualCropText}
-                    onChangeText={setManualCropText}
-                    placeholder="Or type crop name..."
-                    placeholderTextColor={C.inkDim}
-                    style={styles.manualInput}
-                  />
-                  <Pressable
-                    onPress={() => {
-                      if (!manualCropText.trim()) return;
-                      void selectManualCrop(manualCropText.trim());
-                    }}
-                    style={styles.manualGoBtn}
-                  >
-                    <Text style={styles.manualGoText}>GO</Text>
-                  </Pressable>
-                </View>
-              </View>
-            ) : null}
           </>
         ) : (
           <>
