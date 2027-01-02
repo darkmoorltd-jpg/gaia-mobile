@@ -57,7 +57,7 @@ export async function loadMyActiveFarms(userId: string): Promise<any[]> {
   const agentFarmIds = new Set(allAgentRows.map((farm: any) => farm.id));
   const legacy = (legacyFarms || [])
     .filter((farm: any) => !representedFarmIds.has(farm.id) && !agentFarmIds.has(farm.source_farmer_farm_id))
-    .map((farm: any) => ({ ...location, ...farm, is_legacy_farm: true }));
+    .map((farm: any) => ({ ...location, ...farm, polygon: farm.boundary || farm.polygon, is_legacy_farm: true }));
 
   return [
     ...visiblePlots.map((plot: any) => ({
