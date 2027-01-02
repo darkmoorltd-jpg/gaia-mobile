@@ -94,7 +94,7 @@ export default function ForestIntelligenceScreen() {
     const returned = Number(glad.returned_alert_count ?? glad.alert_count_returned ?? result.glad_disturbance?.alert_count_returned ?? 0);
     if (!hasSource || quality !== 'valid' || truncated) return { level: 'INSUFFICIENT EVIDENCE', reason: truncated ? 'The source query reached its record cap; inventory incomplete.' : 'Source evidence is missing or quality is not valid. Do not infer low risk.', high, nominal, low, unknown, returned };
     if (high > 0) return { level: 'ELEVATED SCREENING PRIORITY', reason: 'High-confidence GLAD disturbance alerts returned. This is not verified deforestation.', high, nominal, low, unknown, returned };
-    if (nominal > 0 || low > 0 || returned > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, unknown, returned };
+    if (nominal > 0 || low > 0) return { level: 'WATCH', reason: 'Disturbance alerts returned without high-confidence classifications. Corroborate independently.', high, nominal, low, unknown, returned };
     if (unknown > 0 || returned > 0) return { level: 'INSUFFICIENT CLASSIFICATION', reason: 'Returned records do not have a usable confidence classification. Manual review is required.', high, nominal, low, unknown, returned };
     return { level: 'NO ALERTS RETURNED', reason: 'No GLAD disturbance alerts returned. This does not prove disturbance or forest loss is absent.', high, nominal, low, unknown, returned };
   }, [detail, glad, gladEvidence, result]);
