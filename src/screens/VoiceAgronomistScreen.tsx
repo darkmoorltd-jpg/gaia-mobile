@@ -48,6 +48,28 @@ interface SessionRow { session_id: string; preview: string; count: number; updat
 
 function newSessionId() { const s='abcdefghijklmnopqrstuvwxyz0123456789'; let o=''; for(let i=0;i<16;i++) o+=s[Math.floor(Math.random()*s.length)]; return 'sess-'+o; }
 function newMsgId() { return 'm-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function attachmentMimeType(name: string, supplied?: string): string {
+  const extension = name.toLowerCase().split('.').pop() || '';
+  const byExtension: Record<string, string> = {
+    pdf: 'application/pdf',
+    doc: 'application/msword',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ppt: 'application/vnd.ms-powerpoint',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    xls: 'application/vnd.ms-excel',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    txt: 'text/plain',
+    csv: 'text/csv',
+    md: 'text/markdown',
+    json: 'application/json',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    webp: 'image/webp',
+  };
+  return byExtension[extension] || (supplied && supplied !== 'application/octet-stream' ? supplied : 'application/octet-stream');
+}
+
 function detectLanguage(text: string, fallback: string = voiceLanguageFallback): string {
   return detectNativeLanguage(text, fallback);
 }
@@ -754,7 +776,7 @@ function Voice() {
           multiple: true, copyToCacheDirectory: true,
         });
         if (!result.canceled && result.assets?.length) await uploadSelectedFiles(result.assets.map((a: any) => ({
-          uri: a.uri, name: a.name, mimeType: a.mimeType || (a.name?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : a.name?.toLowerCase().endsWith('.doc') ? 'application/msword' : a.name?.toLowerCase().endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : a.name?.toLowerCase().endsWith('.pptx') ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : a.name?.toLowerCase().endsWith('.ppt') ? 'application/vnd.ms-powerpoint' : a.name?.toLowerCase().endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : a.name?.toLowerCase().endsWith('.xls') ? 'application/vnd.ms-excel' : a.name?.toLowerCase().endsWith('.csv') ? 'text/csv' : a.name?.toLowerCase().endsWith('.md') ? 'text/markdown' : a.name?.toLowerCase().endsWith('.json') ? 'application/json' : 'text/plain'),
+          uri: a.uri, name: a.name, mimeType: attachmentMimeType(a.name, a.mimeType),
         })));
       } },
       { text: 'Cancel', style: 'cancel' },
