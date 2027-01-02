@@ -613,7 +613,7 @@ function Voice() {
     const { data } = await supabase.from('agronomist_sessions').select('messages')
       .eq('user_id', user.id).eq('session_id', sid).maybeSingle();
     const msgs = (data?.messages as ChatMsg[]) || [];
-    setMessages(msgs); setSessionId(sid); setScreen('chat');
+    setMessages(msgs); setSessionId(sid); setAssistantConversationId(null); setPendingAttachments([]); setScreen('chat');
   };
   const deleteSession = (sid: string) => {
     Alert.alert('Delete conversation','Remove entire conversation?',[
@@ -626,7 +626,7 @@ function Voice() {
       }},
     ]);
   };
-  const newChat = () => { setMessages([]); setSessionId(newSessionId()); setShowComplete(false); setScreen('chat'); };
+  const newChat = () => { setMessages([]); setSessionId(newSessionId()); setAssistantConversationId(null); setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
 
   const ensureAssistantConversation = async (): Promise<string> => {
     if (assistantConversationId) return assistantConversationId;
@@ -782,15 +782,17 @@ function Voice() {
   };
   // ── Send text ──
   const sendText = async () => {
-    if (!input.trim() || busy) return;
-    const q = input.trim();
+    if ((!input.trim() && pendingAttachments.length === 0) || busy || attachmentBusy) return;
+    const q = input.trim() || 'Please analyse the attached file(s) and explain the key findings.';
+    const selectedAttachments = [...pendingAttachments];
     setInput(''); setBusy(true);
     try {
-      const userMessage = await appendMsg('user', q);
+      const userMessage = await appendMsg('user', q, selectedAttachments);
       const lang = detectLanguage(q, voiceLang === 'auto' ? 'en' : voiceLang);
-      const reply = await askAI(q, lang, 'text', userMessage.msg_id);
+      const reply = await askAI(q, lang, 'text', userMessage.msg_id, undefined, selectedAttachments.map(item => item.id));
       const answer = reply || 'Sorry, I could not reach the server.';
       await appendMsg('assistant', answer);
+      setPendingAttachments([]);
       if (reply) {
         const classification = classifyAgriculturalConversation(q);
         // This stores agricultural research content only after separate user opt-in.
@@ -820,7 +822,7 @@ function Voice() {
     if (!lastUser) return;
     setBusy(true);
     try {
-      const reply = await askAI(lastUser.content, detectLanguage(lastUser.content, voiceLang === 'auto' ? 'en' : voiceLang));
+      const reply = await askAI(lastUser.content, detectLanguage(lastUser.content, voiceLang === 'auto' ? 'en' : voiceLang), 'text', undefined, undefined, (lastUser.attachments || []).map(item => item.id));
       if (reply) {
         const next = [...messages];
         const lastIdx = next.map((m,i)=>({m,i})).filter(x=>x.m.role==='assistant').pop()?.i;
