@@ -622,7 +622,7 @@ function Voice() {
     const { data } = await supabase.from('agronomist_sessions').select('messages')
       .eq('user_id', user.id).eq('session_id', sid).maybeSingle();
     const msgs = (data?.messages as ChatMsg[]) || [];
-    setMessages(msgs); setSessionId(sid); setAssistantConversationId(null); setPendingAttachments([]); setScreen('chat');
+    setMessages(msgs); setSessionId(sid); assistantConversationIdRef.current = null; setAssistantConversationId(null); setPendingAttachments([]); setScreen('chat');
   };
   const deleteSession = (sid: string) => {
     Alert.alert('Delete conversation','Remove entire conversation?',[
@@ -635,10 +635,10 @@ function Voice() {
       }},
     ]);
   };
-  const newChat = () => { setMessages([]); setSessionId(newSessionId()); setAssistantConversationId(null); setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
+  const newChat = () => { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null; setAssistantConversationId(null); setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
 
   const ensureAssistantConversation = async (): Promise<string> => {
-    if (assistantConversationId) return assistantConversationId;
+    if (assistantConversationIdRef.current) return assistantConversationIdRef.current;
     const { data: { session } } = await supabase.auth.getSession();
     const token = session?.access_token;
     if (!token) throw new Error('Please sign in again to upload or analyse files.');
@@ -651,6 +651,7 @@ function Voice() {
     const data = await response.json();
     const id = String(data?.conversation?.id || '');
     if (!id) throw new Error('GAIAGPT returned an invalid conversation identifier.');
+    assistantConversationIdRef.current = id;
     setAssistantConversationId(id);
     return id;
   };
@@ -689,9 +690,10 @@ function Voice() {
     }
     setAttachmentBusy(true);
     try {
-      const uploaded: ChatAttachment[] = [];
-      for (const file of files) uploaded.push(await uploadChatFile(file));
-      setPendingAttachments(previous => [...previous, ...uploaded]);
+      for (const file of files) {
+        const uploaded = await uploadChatFile(file);
+        setPendingAttachments(previous => [...previous, uploaded]);
+      }
     } catch (error: any) {
       Alert.alert('Upload failed', error?.message || 'GAIA could not upload this file.');
     } finally {
