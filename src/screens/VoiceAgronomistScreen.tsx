@@ -748,13 +748,13 @@ function Voice() {
         const result: any = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, quality: 0.85 });
         if (!result.canceled && result.assets?.length) await uploadSelectedFiles(result.assets.map((a: any) => ({ uri: a.uri, name: a.fileName || 'image.jpg', mimeType: a.mimeType || 'image/jpeg' })));
       } },
-      { text: 'Files (PDF, DOCX, TXT)', onPress: async () => {
+      { text: 'Files (PDF, Word, PowerPoint, Excel, TXT)', onPress: async () => {
         const result: any = await DocumentPicker.getDocumentAsync({
-          type: ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'],
+          type: ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/plain'],
           multiple: true, copyToCacheDirectory: true,
         });
         if (!result.canceled && result.assets?.length) await uploadSelectedFiles(result.assets.map((a: any) => ({
-          uri: a.uri, name: a.name, mimeType: a.mimeType || (a.name?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : a.name?.toLowerCase().endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'text/plain'),
+          uri: a.uri, name: a.name, mimeType: a.mimeType || (a.name?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : a.name?.toLowerCase().endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : a.name?.toLowerCase().endsWith('.pptx') ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : a.name?.toLowerCase().endsWith('.ppt') ? 'application/vnd.ms-powerpoint' : a.name?.toLowerCase().endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : a.name?.toLowerCase().endsWith('.xls') ? 'application/vnd.ms-excel' : a.name?.toLowerCase().endsWith('.doc') ? 'application/msword' : 'text/plain'),
         })));
       } },
       { text: 'Cancel', style: 'cancel' },
@@ -1488,7 +1488,7 @@ function Voice() {
                 </Pressable>
               )}
             </View>
-            <Text style={[styles.gptFooter,{color:theme.muted}]}>Upload photos or PDF, DOCX and TXT files for DeepSeek analysis. Files stay private to this conversation.</Text>
+            <Text style={[styles.gptFooter,{color:theme.muted}]}>Upload photos, scanned PDFs, Word, PowerPoint, Excel and TXT files for DeepSeek analysis. Files stay private to this conversation.</Text>
             <Text style={[styles.gptFooter,{color:theme.muted}]}>GAIAGPT can make mistakes. Check important information.</Text>
           </View>
         </KeyboardAvoidingView>
