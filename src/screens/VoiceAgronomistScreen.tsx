@@ -152,8 +152,17 @@ function MessageBubble({ item, theme, onCopy, onSpeak, onRegenerate, onDelete }:
             ? { backgroundColor: theme.userBubble, borderColor: theme.userBubbleBorder, borderWidth:1, borderTopRightRadius:5 }
             : { backgroundColor: theme.assistantBubble, borderColor: theme.border, borderWidth:1, borderTopLeftRadius:5 }
         ]}>
-          {isUser ? <Text style={[styles.bubbleTxt, { color: theme.userBubbleText }]}>{item.content}</Text>
-                  : <MarkdownOutput content={item.content} />}
+          {isUser ? (
+            <View>
+              <Text style={[styles.bubbleTxt, { color: theme.userBubbleText }]}>{item.content}</Text>
+              {item.attachments?.map(file => (
+                <View key={file.id} style={{flexDirection:'row',alignItems:'center',gap:6,marginTop:7}}>
+                  <Ionicons name={file.mime_type.startsWith('image/')?'image-outline':'document-text-outline'} size={14} color={theme.accent} />
+                  <Text numberOfLines={1} style={{fontSize:11,color:theme.userBubbleText,flexShrink:1}}>{file.file_name}</Text>
+                </View>
+              ))}
+            </View>
+          ) : <MarkdownOutput content={item.content} />}
           <View style={{flexDirection:'row',alignItems:'center',justifyContent:isUser?'flex-end':'flex-start',gap:4,marginTop:6}}>
             <Text style={[styles.bubbleTime,{color:theme.muted}]}>
               {new Date(item.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
