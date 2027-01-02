@@ -203,7 +203,7 @@ const LEAFLET_HTML = `<!DOCTYPE html>
 </html>`;
 
 function gpsTier(m: number | null) {
-  if (m == null) return { color: '#8899a6', label: 'NO SIGNAL', short: '—', status: 'none' as const };
+  if (m == null || !Number.isFinite(m) || m <= 0) return { color: '#8899a6', label: 'NO SIGNAL', short: '—', status: 'none' as const };
   if (m <= 10)   return { color: '#00ff88', label: 'EXCELLENT', short: `±${Math.round(m)}m`, status: 'good' as const };
   if (m <= 20)   return { color: '#ffb300', label: 'GOOD',      short: `±${Math.round(m)}m`, status: 'ok' as const };
   return           { color: '#ff3b5c', label: 'POOR',          short: `±${Math.round(m)}m`, status: 'poor' as const };
@@ -238,7 +238,7 @@ export default function FarmMapping() {
   const lastWalkRef = useRef<P | null>(null);
 
   // ─── Location ───
-  const [liveLocation, setLiveLocation] = useState<{ latitude: number; longitude: number; accuracy: number; timestamp: number } | null>(null);
+  const [liveLocation, setLiveLocation] = useState<{ latitude: number; longitude: number; accuracy: number | null; timestamp: number } | null>(null);
   const [locating, setLocating] = useState(true);
   const watchSubRef = useRef<Location.LocationSubscription | null>(null);
   const [accuracyHistory, setAccuracyHistory] = useState<number[]>([]);
@@ -266,7 +266,7 @@ export default function FarmMapping() {
   const perimeter = useMemo(() => polygonPerimeter(points), [points]);
   const centroid = useMemo(() => polygonCentroid(points), [points]);
   const gps = useMemo(() => gpsTier(liveLocation?.accuracy ?? null), [liveLocation]);
-  const areaUncertaintyHa = useMemo(() => (!liveLocation || perimeter <= 0) ? null : (perimeter * liveLocation.accuracy) / 10000, [perimeter, liveLocation]);
+  const areaUncertaintyHa = useMemo(() => (!liveLocation || liveLocation.accuracy == null || liveLocation.accuracy <= 0 || perimeter <= 0) ? null : (perimeter * liveLocation.accuracy) / 10000, [perimeter, liveLocation]);
   const signature = useMemo(() => JSON.stringify(points), [points]);
   const hasUnsaved = useMemo(() => signature !== savedSignature && points.length > 0, [signature, savedSignature, points.length]);
 
@@ -345,14 +345,14 @@ export default function FarmMapping() {
         if (perm.status !== 'granted') { Alert.alert('Location needed'); setLocating(false); return; }
         const first = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
         if (cancelled) return;
-        setLiveLocation({ latitude: first.coords.latitude, longitude: first.coords.longitude, accuracy: first.coords.accuracy ?? 0, timestamp: Date.now() });
+        setLiveLocation({ latitude: first.coords.latitude, longitude: first.coords.longitude, accuracy: first.coords.accuracy ?? null, timestamp: Date.now() });
         const sub = await Location.watchPositionAsync(
           { accuracy: Location.Accuracy.High, timeInterval: 2000, distanceInterval: 1 },
           (loc) => {
             if (cancelled) return;
-            const acc = loc.coords.accuracy ?? 0;
-            setLiveLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude, accuracy: acc, timestamp: Date.now() });
-            if (acc > 0 && Number.isFinite(acc)) setAccuracyHistory(prev => [...prev, acc].slice(-30));
+            const acc = loc.coords.accuracy;
+            setLiveLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude, accuracy: acc ?? null, timestamp: Date.now() });
+            if (acc != null && acc > 0 && Number.isFinite(acc)) setAccuracyHistory(prev => [...prev, acc].slice(-30));
           },
         );
         watchSubRef.current = sub;
