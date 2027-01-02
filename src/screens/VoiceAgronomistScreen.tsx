@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { useAudioRecorder, useAudioStream, RecordingPresets, AudioModule, setAudioModeAsync } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
+import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -40,7 +42,8 @@ const MAX_FAILURES = 3;
 
 type Screen = 'welcome' | 'chat' | 'voice' | 'history';
 
-interface ChatMsg { msg_id: string; role: 'user' | 'assistant'; content: string; created_at: string; }
+interface ChatAttachment { id: string; file_name: string; mime_type: string; byte_size?: number; }
+interface ChatMsg { msg_id: string; role: 'user' | 'assistant'; content: string; created_at: string; attachments?: ChatAttachment[]; }
 interface SessionRow { session_id: string; preview: string; count: number; updated_at: string; }
 
 function newSessionId() { const s='abcdefghijklmnopqrstuvwxyz0123456789'; let o=''; for(let i=0;i<16;i++) o+=s[Math.floor(Math.random()*s.length)]; return 'sess-'+o; }
@@ -286,6 +289,9 @@ function Voice() {
   const theme = useMemo(() => getVoicePalette(themeMode), [themeMode]);
 
   const [sessionId, setSessionId] = useState<string>(newSessionId());
+  const assistantConversationIdRef = useRef<string | null>(null);
+  const [pendingAttachments, setPendingAttachments] = useState<ChatAttachment[]>([]);
+  const [attachmentBusy, setAttachmentBusy] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -622,7 +628,7 @@ function Voice() {
     const { data } = await supabase.from('agronomist_sessions').select('messages')
       .eq('user_id', user.id).eq('session_id', sid).maybeSingle();
     const msgs = (data?.messages as ChatMsg[]) || [];
-    setMessages(msgs); setSessionId(sid); assistantConversationIdRef.current = null; setAssistantConversationId(null); setPendingAttachments([]); setScreen('chat');
+    setMessages(msgs); setSessionId(sid); assistantConversationIdRef.current = null;  setPendingAttachments([]); setScreen('chat');
   };
   const deleteSession = (sid: string) => {
     Alert.alert('Delete conversation','Remove entire conversation?',[
@@ -650,8 +656,7 @@ function Voice() {
       const existing = (existingData?.conversations || []).find((item: any) => item.title === sessionTitle);
       if (existing?.id) {
         assistantConversationIdRef.current = String(existing.id);
-        setAssistantConversationId(String(existing.id));
-        return String(existing.id);
+            return String(existing.id);
       }
     }
     const response = await fetch(API_BASE + '/assistant/conversations', {
@@ -662,7 +667,6 @@ function Voice() {
     const id = String(data?.conversation?.id || '');
     if (!id) throw new Error('GAIAGPT returned an invalid conversation identifier.');
     assistantConversationIdRef.current = id;
-    setAssistantConversationId(id);
     return id;
   };
 
