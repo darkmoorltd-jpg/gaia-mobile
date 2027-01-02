@@ -863,6 +863,8 @@ export default function WeedIDScreen() {
                     ? 'DeepSeek Vision analysis did not complete. Chemical advice was not assessed; retake the image or retry later.'
                     : result.chemical_status === 'country_unknown'
                     ? 'Country not established. GAIA will not recommend a pesticide until jurisdiction is known.'
+                    : result.chemical_status === 'registry_data_unavailable'
+                    ? 'The country pesticide registry has not yet been populated with verified product labels. GAIA cannot safely name a chemical to buy yet.'
                     : result.chemical_status === 'registered_but_stock_unverified'
                     ? 'A registered product may match this crop, weed and growth stage, but GAIA has no current verified supplier stock in this LGA. Do not treat it as available to buy.'
                     : 'No current country-registered product with a verified crop, weed and growth-stage label match was found. Do not select a herbicide based on an AI guess.'}
