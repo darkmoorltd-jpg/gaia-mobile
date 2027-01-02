@@ -782,6 +782,7 @@ function Voice() {
       } catch (error) { console.warn('Knowledge Centre retrieval unavailable', error); }
     }
     if (signal?.aborted) throw new Error('GAIA turn interrupted');
+    prompt = prompt.slice(0, 12000);
     const conversationId = await ensureAssistantConversation();
     const history = buildConversationalHistory(messages, MAX_HISTORY_SENT);
     const response = await fetch(API_BASE + '/assistant/chat', {
