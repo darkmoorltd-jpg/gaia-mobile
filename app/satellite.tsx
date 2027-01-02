@@ -13,7 +13,7 @@ import { parseBoundary, P, polygonCentroid } from '../src/utils/geo';
 const ACCENT = '#00F5A0';
 
 function getFarmPoints(farm: any): P[] {
-  return parseBoundary(farm?.polygon || farm?.boundary || farm?.geojson || farm?.geometry);
+  return parseBoundary(farm?.boundary || farm?.polygon || farm?.geojson || farm?.geometry);
 }
 
 export default function SatellitePicker() {
