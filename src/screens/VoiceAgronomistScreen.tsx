@@ -750,11 +750,11 @@ function Voice() {
       } },
       { text: 'Files (PDF, Word, PowerPoint, Excel, TXT)', onPress: async () => {
         const result: any = await DocumentPicker.getDocumentAsync({
-          type: ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/plain'],
+          type: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/plain', 'text/csv', 'text/markdown', 'application/json'],
           multiple: true, copyToCacheDirectory: true,
         });
         if (!result.canceled && result.assets?.length) await uploadSelectedFiles(result.assets.map((a: any) => ({
-          uri: a.uri, name: a.name, mimeType: a.mimeType || (a.name?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : a.name?.toLowerCase().endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : a.name?.toLowerCase().endsWith('.pptx') ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : a.name?.toLowerCase().endsWith('.ppt') ? 'application/vnd.ms-powerpoint' : a.name?.toLowerCase().endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : a.name?.toLowerCase().endsWith('.xls') ? 'application/vnd.ms-excel' : 'text/plain'),
+          uri: a.uri, name: a.name, mimeType: a.mimeType || (a.name?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : a.name?.toLowerCase().endsWith('.doc') ? 'application/msword' : a.name?.toLowerCase().endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : a.name?.toLowerCase().endsWith('.pptx') ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : a.name?.toLowerCase().endsWith('.ppt') ? 'application/vnd.ms-powerpoint' : a.name?.toLowerCase().endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : a.name?.toLowerCase().endsWith('.xls') ? 'application/vnd.ms-excel' : a.name?.toLowerCase().endsWith('.csv') ? 'text/csv' : a.name?.toLowerCase().endsWith('.md') ? 'text/markdown' : a.name?.toLowerCase().endsWith('.json') ? 'application/json' : 'text/plain'),
         })));
       } },
       { text: 'Cancel', style: 'cancel' },
