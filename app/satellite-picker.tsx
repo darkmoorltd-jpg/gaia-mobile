@@ -80,7 +80,7 @@ export default function SatellitePicker() {
         ) : null}
 
         {farms.map((f) => {
-          const pts = parseBoundary(f.polygon);
+          const pts = parseBoundary(f.boundary || f.polygon);
           const hasPolygon = pts.length >= 3;
           const bbox = hasPolygon ? boundingBox(pts) : null;
 
