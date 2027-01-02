@@ -641,7 +641,7 @@ function Voice() {
       }},
     ]);
   };
-  const newChat = () => { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null; setAssistantConversationId(null); setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
+  const newChat = () => { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null;  setPendingAttachments([]); setShowComplete(false); setScreen('chat'); };
 
   const ensureAssistantConversation = async (): Promise<string> => {
     if (assistantConversationIdRef.current) return assistantConversationIdRef.current;
