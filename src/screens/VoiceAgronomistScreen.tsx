@@ -3,7 +3,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform,
+  ActivityIndicator, Alert, Image, KeyboardAvoidingView, Modal, Platform,
   Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet,
   Text, TextInput, View, useColorScheme,
 } from 'react-native';
@@ -42,7 +42,7 @@ const MAX_FAILURES = 3;
 
 type Screen = 'welcome' | 'chat' | 'voice' | 'history';
 
-interface ChatAttachment { id: string; file_name: string; mime_type: string; byte_size?: number; }
+interface ChatAttachment { id: string; file_name: string; mime_type: string; byte_size?: number; local_uri?: string; processing_status?: string; }
 interface ChatMsg { msg_id: string; role: 'user' | 'assistant'; content: string; created_at: string; attachments?: ChatAttachment[]; }
 interface SessionRow { session_id: string; preview: string; count: number; updated_at: string; }
 
@@ -770,7 +770,7 @@ function Voice() {
     try {
       for (const file of files) {
         const uploaded = await uploadChatFile(file);
-        setPendingAttachments(previous => [...previous, uploaded]);
+        setPendingAttachments(previous => [...previous, { ...uploaded, local_uri: file.uri, processing_status: uploaded.processing_status || 'ready' }]);
       }
     } catch (error: any) {
       Alert.alert('Upload failed', error?.message || 'GAIA could not upload this file.');
@@ -1510,14 +1510,33 @@ function Voice() {
           ) : null}
           <View style={[styles.gptComposerOuter,{backgroundColor:theme.bg,borderTopColor:theme.border}]}>
             {pendingAttachments.length > 0 ? (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7,paddingHorizontal:3,paddingBottom:7}}>
-                {pendingAttachments.map(file => (
-                  <View key={file.id} style={{flexDirection:'row',alignItems:'center',gap:6,maxWidth:220,paddingHorizontal:10,paddingVertical:7,borderRadius:12,borderWidth:1,borderColor:theme.border,backgroundColor:theme.surface}}>
-                    <Ionicons name={file.mime_type.startsWith('image/')?'image-outline':'document-text-outline'} size={15} color={theme.accent} />
-                    <Text numberOfLines={1} style={{fontSize:11,color:theme.ink,flexShrink:1}}>{file.file_name}</Text>
-                    <Pressable onPress={()=>removePendingAttachment(file)} hitSlop={8}><Ionicons name="close-circle" size={17} color={theme.muted} /></Pressable>
-                  </View>
-                ))}
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:9,paddingHorizontal:3,paddingBottom:9}}>
+                {pendingAttachments.map(file => {
+                  const isImage = file.mime_type.startsWith('image/');
+                  return (
+                    <View key={file.id} style={{width: isImage ? 132 : 188, minHeight: isImage ? 126 : 82, borderRadius:14, borderWidth:1, borderColor:theme.border, backgroundColor:theme.surface, overflow:'hidden'}}>
+                      {isImage && file.local_uri ? (
+                        <Image source={{uri:file.local_uri}} resizeMode="cover" style={{width:'100%',height:88,backgroundColor:theme.bg}} />
+                      ) : (
+                        <View style={{height:42,flexDirection:'row',alignItems:'center',paddingHorizontal:11,gap:8}}>
+                          <View style={{width:30,height:30,borderRadius:8,backgroundColor:theme.accentSoftBg,alignItems:'center',justifyContent:'center'}}>
+                            <Ionicons name="document-text-outline" size={17} color={theme.accent} />
+                          </View>
+                          <Text style={{fontSize:9,fontWeight:'900',color:theme.accent}}>{file.file_name.split('.').pop()?.toUpperCase() || 'FILE'}</Text>
+                        </View>
+                      )}
+                      <View style={{flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:8,paddingVertical:7}}>
+                        <View style={{flex:1}}>
+                          <Text numberOfLines={1} style={{fontSize:10,fontWeight:'700',color:theme.ink}}>{file.file_name}</Text>
+                          <Text style={{fontSize:9,color:theme.muted,marginTop:2}}>Uploaded · Ready to send</Text>
+                        </View>
+                        <Pressable accessibilityLabel={'Remove '+file.file_name} onPress={()=>removePendingAttachment(file)} hitSlop={8}>
+                          <Ionicons name="close-circle" size={18} color={theme.muted} />
+                        </Pressable>
+                      </View>
+                    </View>
+                  );
+                })}
               </ScrollView>
             ) : null}
             <View style={[styles.gptComposer,{backgroundColor:theme.surface,borderColor:theme.border}]}>
