@@ -631,13 +631,30 @@ function Voice() {
     setMessages(msgs); setSessionId(sid); assistantConversationIdRef.current = null;  setPendingAttachments([]); setScreen('chat');
   };
   const deleteSession = (sid: string) => {
-    Alert.alert('Delete conversation','Remove entire conversation?',[
+    Alert.alert('Delete conversation','Delete its messages and uploaded files permanently?',[
       { text:'Cancel', style:'cancel' },
       { text:'Delete', style:'destructive', onPress: async()=>{
         if (!user) return;
-        await supabase.from('agronomist_sessions').delete().eq('user_id', user.id).eq('session_id', sid);
-        setSessions(prev=>prev.filter(s=>s.session_id!==sid));
-        if (sid===sessionId) { setMessages([]); setSessionId(newSessionId()); }
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          const token = session?.access_token;
+          if (!token) throw new Error('Your sign-in session has expired.');
+          const headers = { Authorization: 'Bearer ' + token };
+          const list = await fetch(API_BASE + '/assistant/conversations?limit=100', { headers });
+          if (!list.ok) throw new Error('GAIA could not verify the secure conversation before deletion.');
+          const data = await list.json();
+          const linked = (data?.conversations || []).find((item: any) => item.title === 'GAIAGPT session ' + sid);
+          if (linked?.id) {
+            const removed = await fetch(API_BASE + '/assistant/conversations/' + linked.id, { method: 'DELETE', headers });
+            if (!removed.ok) throw new Error('GAIA could not delete the uploaded files securely. The conversation was kept.');
+          }
+          const { error } = await supabase.from('agronomist_sessions').delete().eq('user_id', user.id).eq('session_id', sid);
+          if (error) throw error;
+          setSessions(prev=>prev.filter(s=>s.session_id!==sid));
+          if (sid===sessionId) { setMessages([]); setSessionId(newSessionId()); assistantConversationIdRef.current = null; setPendingAttachments([]); }
+        } catch (error: any) {
+          Alert.alert('Could not delete conversation', error?.message || 'Try again.');
+        }
       }},
     ]);
   };
