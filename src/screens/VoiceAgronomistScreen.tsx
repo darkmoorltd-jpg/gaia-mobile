@@ -1416,15 +1416,26 @@ function Voice() {
             </View>
           ) : null}
           <View style={[styles.gptComposerOuter,{backgroundColor:theme.bg,borderTopColor:theme.border}]}>
+            {pendingAttachments.length > 0 ? (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7,paddingHorizontal:3,paddingBottom:7}}>
+                {pendingAttachments.map(file => (
+                  <View key={file.id} style={{flexDirection:'row',alignItems:'center',gap:6,maxWidth:220,paddingHorizontal:10,paddingVertical:7,borderRadius:12,borderWidth:1,borderColor:theme.border,backgroundColor:theme.surface}}>
+                    <Ionicons name={file.mime_type.startsWith('image/')?'image-outline':'document-text-outline'} size={15} color={theme.accent} />
+                    <Text numberOfLines={1} style={{fontSize:11,color:theme.ink,flexShrink:1}}>{file.file_name}</Text>
+                    <Pressable onPress={()=>removePendingAttachment(file)} hitSlop={8}><Ionicons name="close-circle" size={17} color={theme.muted} /></Pressable>
+                  </View>
+                ))}
+              </ScrollView>
+            ) : null}
             <View style={[styles.gptComposer,{backgroundColor:theme.surface,borderColor:theme.border}]}>
-              <Pressable accessibilityLabel="Attach a document" onPress={()=>router.push('/knowledge/upload' as any)} style={styles.gptComposerIcon}>
-                <Ionicons name="add-circle-outline" size={25} color={theme.ink} />
+              <Pressable accessibilityLabel="Attach a document" onPress={chooseChatAttachments} style={styles.gptComposerIcon}>
+                {attachmentBusy ? <ActivityIndicator size="small" color={theme.accent} /> : <Ionicons name="add-circle-outline" size={25} color={theme.ink} />}
               </Pressable>
               <TextInput value={input} onChangeText={setInput} placeholder="Message GAIAGPT" placeholderTextColor={theme.muted}
                 style={[styles.gptInput,{color:theme.ink}]} multiline returnKeyType="default" />
               {input.trim().length > 0 ? (
-                <Pressable accessibilityLabel="Send message" onPress={sendText} disabled={busy} style={[styles.gptSend,{backgroundColor:theme.accent,opacity:busy?0.45:1}]}>
-                  {busy ? <ActivityIndicator size="small" color={theme.inkInverse} /> : <Ionicons name="arrow-up" size={20} color={theme.inkInverse} />}
+                <Pressable accessibilityLabel="Send message" onPress={sendText} disabled={busy || attachmentBusy} style={[styles.gptSend,{backgroundColor:theme.accent,opacity:busy?0.45:1}]}>
+                  {busy || attachmentBusy ? <ActivityIndicator size="small" color={theme.inkInverse} /> : <Ionicons name="arrow-up" size={20} color={theme.inkInverse} />}
                 </Pressable>
               ) : (
                 <Pressable accessibilityLabel="Start voice conversation" onPress={startConversation} style={[styles.gptSend,{backgroundColor:theme.accent}]}>
@@ -1432,6 +1443,7 @@ function Voice() {
                 </Pressable>
               )}
             </View>
+            <Text style={[styles.gptFooter,{color:theme.muted}]}>Upload photos or PDF, DOCX and TXT files for DeepSeek analysis. Files stay private to this conversation.</Text>
             <Text style={[styles.gptFooter,{color:theme.muted}]}>GAIAGPT can make mistakes. Check important information.</Text>
           </View>
         </KeyboardAvoidingView>
