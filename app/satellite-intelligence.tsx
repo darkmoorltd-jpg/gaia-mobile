@@ -142,7 +142,7 @@ export default function SatelliteIntelligence() {
           .maybeSingle();
         if (error) throw error;
         farmData = data;
-        if (farmData?.boundary && !farmData?.polygon) farmData.polygon = farmData.boundary;
+        
       }
 
       if (!parentFarmId) throw new Error('The mapped plot is not linked to a parent farm.');
@@ -154,7 +154,7 @@ export default function SatelliteIntelligence() {
       );
       if (summaryError) throw summaryError;
       setFarm(farmData);
-      setPolygon(parseBoundary(farmData?.polygon || farmData?.boundary));
+      setPolygon(parseBoundary(farmData?.boundary || farmData?.polygon));
       setSummary(summaryData);
       try {
         let observationQuery = supabase.from('farm_satellite_snapshots')
