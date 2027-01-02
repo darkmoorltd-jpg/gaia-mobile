@@ -60,6 +60,13 @@ type WeedResult = {
   identification_status?: string;
   identification_note?: string;
   top_species_id?: string | null;
+  leaf_morphology?: { class?: string; description?: string; visual_evidence?: string[] };
+  growth_stage_assessment?: { stage?: string; confidence?: number; visual_evidence?: string[] };
+  chemical_recommendations?: Array<Record<string, any>>;
+  chemical_status?: string;
+  management?: Record<string, any>;
+  threat?: Record<string, any>;
+  vision_analysis?: Record<string, any>;
 };
 
 type LocationInfo = {
@@ -340,6 +347,47 @@ export default function WeedIDScreen() {
     }
   };
 
+  const selectManualCrop = async (name: string) => {
+    if (!user) {
+      setError('Sign in to select a crop.');
+      return;
+    }
+    setCropVerifying(true);
+    setError('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) throw new Error('Your session has expired. Sign in again.');
+      const form = new FormData();
+      form.append('declared_crop', name);
+      if (locationInfo?.countryCode) form.append('country_code', locationInfo.countryCode);
+      if (locationInfo?.state) form.append('state', locationInfo.state);
+      if (locationInfo?.lga) form.append('lga', locationInfo.lga);
+      if (locationInfo?.latitude != null) form.append('latitude', String(locationInfo.latitude));
+      if (locationInfo?.longitude != null) form.append('longitude', String(locationInfo.longitude));
+      const response = await fetch(API_BASE + '/weed/verify-crop', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token },
+        body: form,
+      });
+      const payload: any = await response.json();
+      if (!response.ok || !payload.crop_verification_id || payload.verification_status !== 'manual') {
+        throw new Error(payload.detail || 'This crop could not be matched to GAIA’s crop catalogue.');
+      }
+      setCropName(name);
+      setCropScientific(payload.top_species?.scientific_name || '');
+      setCropVerificationId(payload.crop_verification_id);
+      setCropCandidates([]);
+      setStep(2);
+      setManualCropOpen(false);
+      setStatusNote('');
+    } catch (e: any) {
+      setError(e?.message || 'Manual crop verification failed.');
+    } finally {
+      setCropVerifying(false);
+    }
+  };
+
   const diagnoseWeed = async (uriOverride?: string) => {
     const targetUri = uriOverride || weedImageUri;
     if (!user) {
@@ -386,6 +434,17 @@ export default function WeedIDScreen() {
           parameters: {
             crop_verification_id: cropVerificationId,
             crop_key: cropScientific || cropName,
+            ...(locationInfo?.countryCode ? { country_code: locationInfo.countryCode } : {}),
+            ...(locationInfo?.state ? { region_code: locationInfo.countryCode === 'NG' ? ({
+              'Abia':'NG-AB','Adamawa':'NG-AD','Akwa Ibom':'NG-AK','Anambra':'NG-AN','Bauchi':'NG-BA',
+              'Bayelsa':'NG-BY','Benue':'NG-BE','Borno':'NG-BO','Cross River':'NG-CR','Delta':'NG-DE',
+              'Ebonyi':'NG-EB','Edo':'NG-ED','Ekiti':'NG-EK','Enugu':'NG-EN','Federal Capital Territory':'NG-FC',
+              'Gombe':'NG-GO','Imo':'NG-IM','Jigawa':'NG-JI','Kaduna':'NG-KD','Kano':'NG-KN',
+              'Katsina':'NG-KT','Kebbi':'NG-KE','Kogi':'NG-KO','Kwara':'NG-KW','Lagos':'NG-LA',
+              'Nasarawa':'NG-NA','Niger':'NG-NI','Ogun':'NG-OG','Ondo':'NG-ON','Osun':'NG-OS',
+              'Oyo':'NG-OY','Plateau':'NG-PL','Rivers':'NG-RI','Sokoto':'NG-SO','Taraba':'NG-TA',
+              'Yobe':'NG-YO','Zamfara':'NG-ZA'
+            } as Record<string,string>)[locationInfo.state] || 'NG' : locationInfo.state } : {}),
             ...(locationInfo ? {
               latitude: String(locationInfo.latitude),
               longitude: String(locationInfo.longitude),
@@ -758,6 +817,66 @@ export default function WeedIDScreen() {
               </View>
             ) : null}
 
+            {result.leaf_morphology ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>LEAF MORPHOLOGY · DEEPSEEK VISION</Text>
+                <Text style={styles.infoBody}>
+                  {String(result.leaf_morphology.class || 'Uncertain').replace(/_/g, ' ').toUpperCase()}
+                  {result.leaf_morphology.description ? '\\n' + result.leaf_morphology.description : ''}
+                  {result.leaf_morphology.visual_evidence?.length ? '\\n' + result.leaf_morphology.visual_evidence.join('\\n') : ''}
+                </Text>
+              </View>
+            ) : null}
+
+            {result.growth_stage_assessment ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>WEED GROWTH STAGE · DEEPSEEK VISION</Text>
+                <Text style={styles.infoBody}>
+                  {String(result.growth_stage_assessment.stage || 'Uncertain').replace(/_/g, ' ')}
+                  {typeof result.growth_stage_assessment.confidence === 'number' ? ` · ${result.growth_stage_assessment.confidence}% assessment confidence` : ''}
+                  {result.growth_stage_assessment.visual_evidence?.length ? '\\n' + result.growth_stage_assessment.visual_evidence.join('\\n') : ''}
+                </Text>
+              </View>
+            ) : null}
+
+            {result.threat ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>CROP THREAT ASSESSMENT</Text>
+                <Text style={styles.infoBody}>{pretty(result.threat)}</Text>
+              </View>
+            ) : null}
+
+            {result.chemical_recommendations?.length ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>VERIFIED REGISTERED CHEMICAL OPTIONS</Text>
+                <Text style={styles.infoBody}>{pretty(result.chemical_recommendations)}</Text>
+                <Text style={styles.metricSub}>Follow the current product label and local regulatory guidance. Stock availability is shown only when supplier data is verified.</Text>
+              </View>
+            ) : (
+              <View style={styles.warningCard}>
+                <Text style={styles.warningKicker}>CHEMICAL RECOMMENDATION STATUS</Text>
+                <Text style={styles.warningBody}>
+                  {result.chemical_status === 'country_unknown'
+                    ? 'Country not established. GAIA will not recommend a pesticide until jurisdiction is known.'
+                    : 'No verified country-registered product and crop/weed label match was found. Do not select a herbicide based on an AI guess.'}
+                </Text>
+              </View>
+            )}
+
+            {result.management ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>INTEGRATED WEED CONTROL</Text>
+                <Text style={styles.infoBody}>{pretty(result.management)}</Text>
+              </View>
+            ) : null}
+
+            {result.vision_analysis ? (
+              <View style={styles.infoCard}>
+                <Text style={styles.cardKicker}>VISION ANALYSIS PROVENANCE</Text>
+                <Text style={styles.infoBody}>{pretty(result.vision_analysis)}</Text>
+              </View>
+            ) : null}
+
             {advice ? (
               <View style={styles.infoCard}>
                 <Text style={styles.cardKicker}>RECOMMENDED ACTION</Text>
@@ -864,9 +983,7 @@ export default function WeedIDScreen() {
                     <Pressable
                       key={item.key}
                       onPress={() => {
-                        setCropName(item.label);
-                        setCropVerificationId('manual-' + item.key);
-                        setStep(2);
+                        void selectManualCrop(item.label);
                       }}
                       style={styles.cropChip}
                     >
@@ -885,9 +1002,7 @@ export default function WeedIDScreen() {
                   <Pressable
                     onPress={() => {
                       if (!manualCropText.trim()) return;
-                      setCropName(manualCropText.trim());
-                      setCropVerificationId('manual-custom');
-                      setStep(2);
+                      void selectManualCrop(manualCropText.trim());
                     }}
                     style={styles.manualGoBtn}
                   >
