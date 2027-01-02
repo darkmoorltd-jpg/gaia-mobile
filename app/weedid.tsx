@@ -859,7 +859,9 @@ export default function WeedIDScreen() {
               <View style={styles.warningCard}>
                 <Text style={styles.warningKicker}>CHEMICAL RECOMMENDATION STATUS</Text>
                 <Text style={styles.warningBody}>
-                  {result.chemical_status === 'country_unknown'
+                  {result.chemical_status === 'not_assessed' || !result.vision_analysis?.image_analyzed
+                    ? 'DeepSeek Vision analysis did not complete. Chemical advice was not assessed; retake the image or retry later.'
+                    : result.chemical_status === 'country_unknown'
                     ? 'Country not established. GAIA will not recommend a pesticide until jurisdiction is known.'
                     : result.chemical_status === 'registered_but_stock_unverified'
                     ? 'A registered product may match this crop, weed and growth stage, but GAIA has no current verified supplier stock in this LGA. Do not treat it as available to buy.'
