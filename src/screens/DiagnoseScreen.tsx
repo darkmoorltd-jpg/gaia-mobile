@@ -55,7 +55,8 @@ export function DiagnoseScreen({ config }: { config: DiagnoseConfig }) {
   const multiViewCasesEnabled = process.env.EXPO_PUBLIC_GAIA_DIAGNOSTIC_CASES_ENABLED === 'true';
   const { t } = useTranslation();
   const { palette } = useTheme();
-  const styles = createStyles(palette, config.contextType === 'soil');
+  const soilMode = config.contextType === 'soil';
+  const styles = createStyles(palette, soilMode);
   const { user, scansRemaining, refreshScans } = useAuth();
   const [permission, requestPermission] = useCameraPermissions();
   const [selected, setSelected] = useState(config.options[0]);
