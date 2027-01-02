@@ -40,12 +40,12 @@ export default function FarmDetail() {
     setLoading(true);
     const { data, error } = await supabase
       .from('farms')
-      .select('id, name, crop, polygon, area_hectares, centroid_lat, centroid_lng, centroid_lon, created_at')
+      .select('id, name, crop, polygon, boundary, area_hectares, centroid_lat, centroid_lng, centroid_lon, created_at')
       .eq('id', id)
       .maybeSingle();
     if (!error && data) {
       setFarm(data);
-      setPoints(parseBoundary(data.polygon));
+      setPoints(parseBoundary(data.boundary || data.polygon));
       try { setPhotos(await listFarmPhotos(id)); } catch {}
 
       // Fetch all farm intelligence in parallel
